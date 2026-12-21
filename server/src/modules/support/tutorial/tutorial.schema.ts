@@ -21,6 +21,13 @@ export const tutorialTypeDefs = /* GraphQL */ `
     updated_at: String!
   }
 
+  "The same recording spoken in another language, on the same timeline, so a player can change the language at the playhead."
+  type TutorialAudioVersion {
+    language: TutorialLanguage!
+    video_url: String!
+    duration_sec: Int!
+  }
+
   "A short how-to video members watch from the app's Tutorials menu."
   type Tutorial {
     id: ID!
@@ -31,6 +38,8 @@ export const tutorialTypeDefs = /* GraphQL */ `
     video_url: String!
     thumbnail_url: String!
     duration_sec: Int!
+    "The other languages it can be heard in; empty when it is only spoken in 'language'."
+    audio_versions: [TutorialAudioVersion!]!
     status: TutorialStatus!
     sort_order: Int!
     "The duncit.com/apps ids (duncit, venue, host, club, brand, gig) it is listed under."
@@ -297,6 +306,15 @@ export const tutorialTypeDefs = /* GraphQL */ `
     page_size: Int!
   }
 
+  input TutorialAudioVersionInput {
+    "Not the tutorial's own language, and each language once."
+    language: TutorialLanguage!
+    "https link of the same recording spoken in this language, under the same rules as video_url."
+    video_url: String!
+    "Within 2 seconds of the tutorial's own length."
+    duration_sec: Int
+  }
+
   input TutorialInput {
     title: String!
     description: String
@@ -309,6 +327,8 @@ export const tutorialTypeDefs = /* GraphQL */ `
     sort_order: Int
     "duncit.com/apps ids to list it under; left out, an edit keeps the stored ones."
     apps: [String!]
+    "The same video spoken in other languages; left out, an edit keeps the stored ones, [] removes them."
+    audio_versions: [TutorialAudioVersionInput!]
   }
 
   input TutorialTopicInput {

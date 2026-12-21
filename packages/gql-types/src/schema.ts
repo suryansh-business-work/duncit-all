@@ -80334,6 +80334,8 @@ export type Tutorial = {
   __typename?: 'Tutorial';
   /** The duncit.com/apps ids (duncit, venue, host, club, brand, gig) it is listed under. */
   apps: Array<Scalars['String']['output']>;
+  /** The other languages it can be heard in; empty when it is only spoken in 'language'. */
+  audio_versions: Array<TutorialAudioVersion>;
   comment_count: Scalars['Int']['output'];
   created_at: Scalars['String']['output'];
   description: Scalars['String']['output'];
@@ -80379,6 +80381,23 @@ export type TutorialActivityResult = {
   tutorial_id: Scalars['ID']['output'];
 };
 
+/** The same recording spoken in another language, on the same timeline, so a player can change the language at the playhead. */
+export type TutorialAudioVersion = {
+  __typename?: 'TutorialAudioVersion';
+  duration_sec: Scalars['Int']['output'];
+  language: TutorialLanguage;
+  video_url: Scalars['String']['output'];
+};
+
+export type TutorialAudioVersionInput = {
+  /** Within 2 seconds of the tutorial's own length. */
+  duration_sec?: InputMaybe<Scalars['Int']['input']>;
+  /** Not the tutorial's own language, and each language once. */
+  language: TutorialLanguage;
+  /** https link of the same recording spoken in this language, under the same rules as video_url. */
+  video_url: Scalars['String']['input'];
+};
+
 export type TutorialComment = {
   __typename?: 'TutorialComment';
   author?: Maybe<User>;
@@ -80411,6 +80430,8 @@ export type TutorialDownload = {
 export type TutorialInput = {
   /** duncit.com/apps ids to list it under; left out, an edit keeps the stored ones. */
   apps?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** The same video spoken in other languages; left out, an edit keeps the stored ones, [] removes them. */
+  audio_versions?: InputMaybe<Array<TutorialAudioVersionInput>>;
   description?: InputMaybe<Scalars['String']['input']>;
   duration_sec?: InputMaybe<Scalars['Int']['input']>;
   language: TutorialLanguage;

@@ -36,33 +36,56 @@ function assertDuration(seconds: number, settings: TutorialSettingsPub): void {
   }
 }
 
-async function assertVideoFile(link: string, settings: TutorialSettingsPub): Promise<void> {
+/** `field` is where a refusal points: the video itself, or its versions in other languages. */
+async function assertVideoFile(link: string, settings: TutorialSettingsPub, field = 'video_url'): Promise<void> {
   const ext = extensionOf(link);
   if (ext && !(settings.allowed_video_formats as string[]).includes(ext)) {
-    refuse('video_url', `Video format not allowed (allowed: ${settings.allowed_video_formats.join(', ')})`);
+    refuse(field, `Video format not allowed (allowed: ${settings.allowed_video_formats.join(', ')})`);
   }
   const file = await MediaFileModel.findOne({ url: storedUrl(link) }).select('size_bytes width height').lean();
   if (!file) return;
   if (file.size_bytes > settings.max_video_mb * MB) {
-    refuse('video_url', `The video is too large (max ${settings.max_video_mb} MB)`);
+    refuse(field, `The video is too large (max ${settings.max_video_mb} MB)`);
   }
   if (settings.require_vertical && file.width && file.height && file.width >= file.height) {
-    refuse('video_url', 'The video must be vertical (taller than it is wide)');
+    refuse(field, 'The video must be vertical (taller than it is wide)');
   }
 }
 
 /**
- * `previousVideoUrl` is the link already saved on an edit: an untouched video is
+ * The other languages are the same recording: the player changes the language at
+ * the playhead and the subtitles are timed to the first one, so each must be as
+ * long as it. Mirrors TUTORIAL_AUDIO_MAX_DRIFT_SEC in @duncit/utils.
+ */
+export const AUDIO_VERSION_MAX_DRIFT_SEC = 2;
+
+async function assertAudioVersions(input: TutorialInput, settings: TutorialSettingsPub, previous: readonly string[]): Promise<void> {
+  const main = input.duration_sec ?? 0;
+  for (const version of input.audio_versions ?? []) {
+    if (version.language === input.language) {
+      refuse('audio_versions', 'The other language must differ from the language of the video');
+    }
+    const length = version.duration_sec ?? 0;
+    if (main > 0 && length > 0 && Math.abs(main - length) > AUDIO_VERSION_MAX_DRIFT_SEC) {
+      refuse('audio_versions', `The other language must be the same video, within ${AUDIO_VERSION_MAX_DRIFT_SEC} seconds of its length`);
+    }
+    if (!previous.includes(version.video_url)) await assertVideoFile(version.video_url, settings, 'audio_versions');
+  }
+}
+
+/**
+ * `previous` holds the links already saved on an edit: an untouched video is
  * never re-judged, so tightening a limit cannot lock an older learning's title.
  */
 export async function assertTutorialRules(
   input: TutorialInput,
   settings: TutorialSettingsPub,
-  previousVideoUrl = ''
+  previous: readonly string[] = []
 ): Promise<void> {
   if (settings.require_thumbnail && !input.thumbnail_url) refuse('thumbnail_url', 'Add a thumbnail');
   if (settings.require_description && !input.description) refuse('description', 'Add a description');
-  if (input.video_url === previousVideoUrl) return;
+  await assertAudioVersions(input, settings, previous);
+  if (previous.includes(input.video_url)) return;
   assertDuration(input.duration_sec ?? 0, settings);
   await assertVideoFile(input.video_url, settings);
 }

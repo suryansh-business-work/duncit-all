@@ -13,6 +13,13 @@ export type TutorialLanguage = (typeof TUTORIAL_LANGUAGES)[number];
 export const TUTORIAL_STATUSES = ['DRAFT', 'PUBLISHED'] as const;
 export type TutorialStatus = (typeof TUTORIAL_STATUSES)[number];
 
+/** The same recording spoken in another language, on the same timeline. */
+export interface ITutorialAudioVersion {
+  language: TutorialLanguage;
+  video_url: string;
+  duration_sec: number;
+}
+
 export interface ITutorial extends Document {
   title: string;
   description: string;
@@ -22,6 +29,8 @@ export interface ITutorial extends Document {
   video_url: string;
   thumbnail_url: string;
   duration_sec: number;
+  /** [] when it is only spoken in `language`. */
+  audio_versions: ITutorialAudioVersion[];
   status: TutorialStatus;
   sort_order: number;
   /** The duncit.com/apps ids this learning is listed under; [] for none. */
@@ -42,6 +51,15 @@ export interface ITutorial extends Document {
   updated_at: Date;
 }
 
+const tutorialAudioVersionSchema = new Schema<ITutorialAudioVersion>(
+  {
+    language: { type: String, enum: TUTORIAL_LANGUAGES, required: true },
+    video_url: { type: String, required: true, trim: true },
+    duration_sec: { type: Number, default: 0, min: 0 },
+  },
+  { _id: false }
+);
+
 const tutorialSchema = new Schema<ITutorial>(
   {
     title: { type: String, required: true, trim: true },
@@ -51,6 +69,7 @@ const tutorialSchema = new Schema<ITutorial>(
     video_url: { type: String, required: true, trim: true },
     thumbnail_url: { type: String, default: '', trim: true },
     duration_sec: { type: Number, default: 0, min: 0 },
+    audio_versions: { type: [tutorialAudioVersionSchema], default: [] },
     status: { type: String, enum: TUTORIAL_STATUSES, default: 'DRAFT' },
     sort_order: { type: Number, default: 0 },
     apps: { type: [String], default: [] },

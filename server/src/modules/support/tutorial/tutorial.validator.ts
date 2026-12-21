@@ -26,9 +26,35 @@ const appIds = arr(
     .optional()
 );
 
+const videoUrl = str(
+  z
+    .string()
+    .check(filled('Upload the video first'), maxLen(1000))
+    .refine(isHttpsUrl, 'The video must be an https link'),
+  { required: 'Upload the video first', transforms: [trim] }
+);
+
+const durationSec = () => num(finite().check(int(), gte(0), lte(TUTORIAL_MAX_DURATION_SEC)), { default: 0 });
+
 /** Longest tutorial the feed accepts — the format is "2–3 minutes", with room. */
 export const TUTORIAL_MAX_DURATION_SEC = 15 * 60;
 export const TUTORIAL_COMMENT_MAX = 500;
+
+/** The same video in other languages, each named once. Left out, an edit keeps what is stored. */
+const audioVersions = arr(
+  z
+    .array(
+      obj(
+        shape({
+          language: str(z.enum(TUTORIAL_LANGUAGES), { oneOf: TUTORIAL_LANGUAGES, required: true }),
+          video_url: videoUrl,
+          duration_sec: durationSec(),
+        })
+      )
+    )
+    .refine((versions) => new Set(versions.map((version) => version.language)).size === versions.length, 'Add each language once')
+    .optional()
+);
 
 export const tutorialInputSchema = obj(
   shape({
@@ -39,21 +65,16 @@ export const tutorialInputSchema = obj(
     description: str(z.string().check(maxLen(1000)), { transforms: [trim], default: '' }),
     topic: str(z.string().check(filled('Pick a topic'), maxLen(60)), { required: 'Pick a topic', transforms: [trim] }),
     language: str(z.enum(TUTORIAL_LANGUAGES), { oneOf: TUTORIAL_LANGUAGES, required: true }),
-    video_url: str(
-      z
-        .string()
-        .check(filled('Upload the video first'), maxLen(1000))
-        .refine(isHttpsUrl, 'The video must be an https link'),
-      { required: 'Upload the video first', transforms: [trim] }
-    ),
+    video_url: videoUrl,
     thumbnail_url: str(
       z.string().check(maxLen(1000)).refine(optionalHttpsUrl, 'The thumbnail must be an https link'),
       { transforms: [trim], default: '' }
     ),
-    duration_sec: num(finite().check(int(), gte(0), lte(TUTORIAL_MAX_DURATION_SEC)), { default: 0 }),
+    duration_sec: durationSec(),
     status: str(z.enum(TUTORIAL_STATUSES), { oneOf: TUTORIAL_STATUSES, default: 'DRAFT' }),
     sort_order: num(finite().check(int(), gte(0), lte(9999)), { default: 0 }),
     apps: appIds,
+    audio_versions: audioVersions,
   })
 );
 

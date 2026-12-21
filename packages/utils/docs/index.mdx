@@ -217,7 +217,16 @@ exports:
   - 'TUTORIALS_PATH'
   - 'TUTORIAL_LANGUAGES'
   - 'TUTORIAL_LANGUAGE_OPTIONS'
+  - 'TUTORIAL_LANGUAGE_LABEL_KEYS'
   - 'TUTORIAL_CAPTION_LABEL_KEYS'
+  - 'TUTORIAL_AUDIO_MAX_DRIFT_SEC'
+  - 'tutorialAudio'
+  - 'nextTutorialAudio'
+  - 'toTutorialAudioChoice'
+  - 'isSameRecordingLength'
+  - 'TutorialAudio'
+  - 'TutorialAudioVersionLike'
+  - 'TutorialSpoken'
   - 'TUTORIAL_WATCHED_RATIO'
   - 'TUTORIAL_COMMENT_MAX'
   - 'TUTORIAL_PAGE_SIZE'
@@ -1910,6 +1919,10 @@ if (hasWatchedEnough(video.currentTime, video.duration)) markWatched();
 | `TUTORIAL_SHOW_OPTIONS` | `{ value, labelKey }[]` | — | Saved / Not watched yet in the filter sheet. |
 | `TUTORIAL_LANGUAGE_OPTIONS` | `{ value, labelKey }[]` | — | The English / Hindi toggle; labels are `mweb.tutorials.*` keys. |
 | `TUTORIAL_CAPTION_LABEL_KEYS` | `Record<'en' \| 'hi' \| 'off', string>` | — | The Learnings subtitles button's label per choice (`mweb.tutorials.captions*` keys), the same on mWeb and native. |
+| `tutorialAudio` | `(item, wanted) => TutorialAudio` | — | The language a tutorial is heard in and the video to play: the first of `wanted` (saved choice, feed filter, UI language) it has, else its own. The audio button shows when `available` has two. |
+| `nextTutorialAudio` / `toTutorialAudioChoice` | `(audio) => code` / `(value) => code \| null` | — | The language after a tap on that button, and a saved choice read back safely. |
+| `TUTORIAL_LANGUAGE_LABEL_KEYS` | `Record<'en' \| 'hi', string>` | — | The audio button's label per language. |
+| `isSameRecordingLength` | `(mainSec, versionSec) => boolean` | — | Two recordings of one video may differ by `TUTORIAL_AUDIO_MAX_DRIFT_SEC` (2); an unknown length is never a mismatch. |
 | `TUTORIAL_COMMENT_MAX` | `500` | — | Same limit the server enforces. |
 
 ### Common video player — `video-player`

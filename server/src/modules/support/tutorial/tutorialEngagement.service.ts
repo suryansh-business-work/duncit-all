@@ -95,14 +95,17 @@ export const tutorialEngagementService = {
     const filter: Record<string, unknown> = { status: 'PUBLISHED' };
     const ids = await idCondition(viewer, args);
     if (ids) filter._id = ids;
-    if (args.language) filter.language = args.language;
     if (args.topic?.trim()) filter.topic = args.topic.trim();
     if (args.app?.trim()) filter.apps = args.app.trim();
+    const conditions: Record<string, unknown>[] = [];
+    // Spoken in it, or with a version that is.
+    if (args.language) conditions.push({ $or: [{ language: args.language }, { 'audio_versions.language': args.language }] });
     const search = args.search?.trim();
     if (search) {
       const regex = escapedSearchRegex(search);
-      filter.$or = [{ title: regex }, { description: regex }];
+      conditions.push({ $or: [{ title: regex }, { description: regex }] });
     }
+    if (conditions.length > 0) filter.$and = conditions;
     const [docs, total] = await Promise.all([
       TutorialModel.find(filter).sort({ sort_order: 1, created_at: -1, _id: 1 }).skip(skip).limit(pageSize),
       TutorialModel.countDocuments(filter),

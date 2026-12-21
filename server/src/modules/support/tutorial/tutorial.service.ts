@@ -92,6 +92,8 @@ const tutorialFields = (input: TutorialInput) => ({
   sort_order: input.sort_order ?? 0,
   // Left out, an edit keeps the stored apps (Support portal builds from before the field send none).
   ...(input.apps ? { apps: input.apps } : {}),
+  // The same for its other languages (builds from before that field).
+  ...(input.audio_versions ? { audio_versions: input.audio_versions } : {}),
 });
 
 /** A new video has its subtitles made; a refused request never fails the save. */
@@ -119,10 +121,15 @@ export const tutorialService = {
   async update(id: string, input: TutorialInput, actorId = '') {
     const _id = toObjectId(id, 'tutorial_id');
     await assertTopicExists(input.topic);
-    const current = await TutorialModel.findById(_id).select('video_url').lean();
+    const current = await TutorialModel.findById(_id).select('video_url audio_versions').lean();
     if (!current) throw notFound('Tutorial');
-    await assertTutorialRules(input, await tutorialSettingsService.get(), current.video_url);
-    const doc = await TutorialModel.findByIdAndUpdate(_id, { $set: tutorialFields(input) }, { new: true });
+    await assertTutorialRules(input, await tutorialSettingsService.get(), [
+      current.video_url,
+      ...(current.audio_versions ?? []).map((version) => version.video_url),
+    ]);
+    // The other languages are the old video spoken again: a new video leaves without them unless the edit brings its own.
+    const stale = input.video_url === current.video_url || input.audio_versions ? {} : { audio_versions: [] };
+    const doc = await TutorialModel.findByIdAndUpdate(_id, { $set: { ...tutorialFields(input), ...stale } }, { new: true });
     if (!doc) throw notFound('Tutorial');
     if (doc.video_url !== current.video_url) await captionVideo(doc, actorId);
     return toTutorialPub(doc);

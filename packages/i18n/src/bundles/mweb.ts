@@ -6444,6 +6444,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // The player.
       // Subtitles (EN / HI / off), speed and full screen — the same controls on mWeb and native.
       captions: 'Subtitles',
+      audioState: 'Audio: {language}',
+      tapForSound: 'Tap for sound',
       captionsState: 'Subtitles: {language}',
       captionsOff: 'Off',
       captionsEn: 'English',

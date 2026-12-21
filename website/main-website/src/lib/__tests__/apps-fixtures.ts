@@ -28,6 +28,7 @@ export const video = (over: Partial<AppVideo> = {}): AppVideo => ({
   description: 'How to accept a slot request.',
   language: 'en',
   video_url: 'https://cdn.test/v1.mp4',
+  audio_versions: [],
   thumbnail_url: 'https://cdn.test/v1.jpg',
   duration_sec: 65,
   view_count: 12,

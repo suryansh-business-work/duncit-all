@@ -1,5 +1,5 @@
 /** The player's shared looks (one control-bar button style and a helper that makes such a button) and what it needs from the page that uses it. */
-import type { CaptionCue, CaptionLanguage } from '@duncit/utils';
+import type { CaptionCue, CaptionLanguage, TutorialSpoken } from '@duncit/utils';
 import { el, icon } from '../survey/dom';
 
 export const PLAYER_BUTTON =
@@ -16,7 +16,7 @@ export function relabel(button: HTMLButtonElement, label: string, glyph: string)
   button.replaceChildren(icon(glyph));
 }
 
-/** Every word the player shows or says, already in the visitor's language. `{title}` / `{seconds}` are filled in here. */
+/** Every word the player shows or says, already in the visitor's language. `{title}` / `{seconds}` / `{language}` are filled in here. */
 export interface PlayerCopy {
   label: string;
   play: string;
@@ -29,6 +29,8 @@ export interface PlayerCopy {
   forward: string;
   speed: string;
   normalSpeed: string;
+  /** The spoken-language button: "Language: {language}". */
+  audio: string;
   captions: string;
   captionsOff: string;
   captionsEn: string;
@@ -53,6 +55,8 @@ export interface PlayerSource {
   src: string;
   poster: string;
   title: string;
+  /** The languages it can be heard in; left out for a video with one recording. */
+  spoken?: TutorialSpoken;
 }
 
 export interface PlayerHooks {

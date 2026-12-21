@@ -86,6 +86,21 @@ describe('startLearning for a visitor', () => {
     await settle();
   });
 
+  it('plays a video in its other language from the player, and hides the button for one without', async () => {
+    const api = stubApi({ SiteTutorialComments: noComments, SiteVideoCaptions: { videoCaptions: [] } });
+    const { pick, video: element, control } = mount([video({ audio_versions: [{ language: 'hi', video_url: 'https://cdn.test/v1-hi.mp4' }] }), video({ id: 'v2' })]);
+    const english = control('Language: English');
+    expect(english.hidden).toBe(false);
+    english.click();
+    expect(element.getAttribute('src')).toBe('https://cdn.test/v1-hi.mp4');
+    expect(control('Language: हिन्दी')).toBe(english);
+    pick<HTMLButtonElement>('next').click();
+    expect(element.getAttribute('src')).toBe('https://cdn.test/v1.mp4');
+    expect(english.hidden).toBe(true);
+    await settle();
+    expect(api.ops()).toContain('SiteVideoCaptions');
+  });
+
   it('ticks a video watched on the page alone, and stops at the end of the course', async () => {
     const api = stubApi({ SiteTutorialComments: noComments, SiteVideoCaptions: { videoCaptions: [] } });
     const { pick, media, video: element } = mount([video()]);

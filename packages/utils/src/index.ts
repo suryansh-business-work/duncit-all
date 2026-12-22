@@ -1,5 +1,15 @@
 export { copyToClipboard } from './clipboard';
 export {
+  HERE_PAGE_LIMIT,
+  MIN_SEARCH_CHARS,
+  OTHER_PAGE_LIMIT,
+  RECORDS_PER_GROUP,
+  SEARCH_DEBOUNCE_MS,
+  matchPages,
+  scorePage,
+  type SearchablePage,
+} from './global-search';
+export {
   clubAdminVenueOptions,
   clubCountsByCategory,
   filterClubs,

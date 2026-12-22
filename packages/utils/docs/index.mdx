@@ -1148,6 +1148,16 @@ searchStudio(studioSearchEntries(['VENUE', 'HOST'], roles, { autoPods, current: 
 venuePodPhase('ONGOING'); // 'CURRENT' — the Upcoming / Current / Past tabs of Pods at your venue
 ```
 
+The header search's page matching (`global-search.ts`): `matchPages(pages, query, limit)` ranks pages of a console by the words typed — a name that starts with the word first, then a word of the name, the name, and last the menu path, extra words or address; every typed word has to fit, equal scores keep menu order. `scorePage` is the same score for one page (`null` when nothing fits). `MIN_SEARCH_CHARS`, `SEARCH_DEBOUNCE_MS`, `RECORDS_PER_GROUP`, `HERE_PAGE_LIMIT` and `OTHER_PAGE_LIMIT` are the limits both the portals' search dialog (`@duncit/shell`) and the CRM app's search screen use, so the two rank and ask the server the same way.
+
+```ts
+import { matchPages } from '@duncit/utils';
+
+const pages = [{ label: 'Lead Stages', section: 'Leads › Settings', path: '/lead-stages' }, { label: 'Leads', path: '/leads' }];
+matchPages(pages, 'leads', 5); // [Leads, Lead Stages] — the name that is the word first, the one found only by its menu path after
+matchPages(pages, 'settings', 5); // [Lead Stages] — found by its menu path
+```
+
 The Studio role switcher (mWeb and native). The apps show ONE "Studio" sidebar entry for every partner and put the role switcher at the top of the Studio page itself; which roles it offers, which role the Studio opens on and where the entry points are one rule, here.
 
 | Export | Signature | Meaning |

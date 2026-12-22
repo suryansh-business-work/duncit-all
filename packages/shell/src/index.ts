@@ -30,6 +30,8 @@ export { PortalAppShell, type PortalAppShellProps } from './chrome/PortalAppShel
 export { socketOrigin } from './lib/socket-origin';
 export { AppHeader, type AppHeaderProps } from './chrome/AppHeader';
 export { HeaderSearch, deriveSearchItems, type HeaderSearchProps, type SearchRanker } from './chrome/HeaderSearch';
+export { matchPages } from './chrome/global-search/page-match';
+export { PORTAL_PAGES } from './chrome/global-search/portal-pages.generated';
 export { AppSidebar, type AppSidebarProps } from './chrome/AppSidebar';
 export { SidebarUserCard, type SidebarUserCardProps } from './chrome/AppSidebar/SidebarUserCard';
 export { NavCountBadge, NavBadgeTooltip } from './chrome/AppSidebar/NavCountBadge';

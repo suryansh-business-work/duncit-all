@@ -3,9 +3,7 @@ import { Link as RouterLink } from 'react-router';
 import { AppBar, Box, Toolbar, Tooltip, Typography } from '@mui/material';
 import { useTranslation } from '../i18n/useTranslation';
 import AppsIcon from '@mui/icons-material/Apps';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import MenuIcon from '@mui/icons-material/Menu';
-import SearchIcon from '@mui/icons-material/Search';
 import { DuncitIconButton } from '@duncit/buttons';
 import { tokens } from '@duncit/theme';
 import type { AppNavItem, SearchItem } from '../types';
@@ -24,6 +22,8 @@ export interface AppHeaderProps {
   title: string;
   /** Portal short name — avatar/initials fallback. */
   name: string;
+  /** `appConfig.key`: the search opens this console's own pages and records without leaving it. */
+  portalKey?: string;
   nav: AppNavItem[];
   searchItems?: SearchItem[];
   /** Ranks the header search's results (see HeaderSearch `rank`). */
@@ -50,6 +50,7 @@ export interface AppHeaderProps {
 export function AppHeader({
   title,
   name,
+  portalKey,
   nav,
   searchItems,
   user,
@@ -65,7 +66,6 @@ export function AppHeader({
   actions,
 }: Readonly<AppHeaderProps>) {
   const { t } = useTranslation();
-  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [appsOpen, setAppsOpen] = useState(false);
   // Only people who can sign into a staff console have coworkers to chat with,
   // and the server refuses the query to anyone else — so it is not asked.
@@ -75,69 +75,40 @@ export function AppHeader({
   return (
     <AppBar position="sticky" color="inherit" elevation={0} sx={{ borderBottom: 1, borderColor: 'divider' }}>
       <Toolbar sx={{ minHeight: `${tokens.size.headerHeight}px !important`, gap: 1, px: { xs: 1.25, sm: 2 } }}>
-        {mobileSearchOpen ? (
-          <>
-            <DuncitIconButton size="small" edge="start" onClick={() => setMobileSearchOpen(false)} aria-label={t('shell.chrome.closeSearch')} data-testid="shell-header-close-search">
-              <ArrowBackIcon fontSize="small" />
+        <DuncitIconButton
+          size="small"
+          edge="start"
+          onClick={onOpenMobileNav}
+          data-testid="shell-header-open-nav"
+          aria-label={t('shell.chrome.openNav')}
+          sx={{ display: { md: 'none' } }}
+        >
+          <MenuIcon />
+        </DuncitIconButton>
+        <Box component={RouterLink} to="/" data-testid="shell-header-brand" sx={{ color: 'inherit', textDecoration: 'none', minWidth: 0 }}>
+          <Typography variant="subtitle2" noWrap>
+            {title}
+          </Typography>
+        </Box>
+        <Box sx={{ flex: 1, minWidth: 0, display: { xs: 'none', sm: 'flex' }, justifyContent: 'center' }}>
+          <HeaderSearch items={searchItems} nav={nav} rank={rankSearch} portalKey={portalKey} />
+        </Box>
+        <Box sx={{ flex: 1, display: { xs: 'block', sm: 'none' } }} />
+        <Box sx={{ display: { sm: 'none' } }}>
+          <HeaderSearch variant="icon" items={searchItems} nav={nav} rank={rankSearch} portalKey={portalKey} disableSlashShortcut />
+        </Box>
+        {actions}
+        <BackgroundJobsIndicator />
+        {showChat && onToggleChat && <StaffChatButton meId={user?.user_id} open={chatOpen} onToggle={onToggleChat} />}
+        {appsEnabled && (
+          <Tooltip title={t('shell.chrome.apps')}>
+            <DuncitIconButton size="small" onClick={() => setAppsOpen(true)} aria-label={t('shell.chrome.openApps')} data-testid="shell-header-apps">
+              <AppsIcon fontSize="small" />
             </DuncitIconButton>
-            <Box sx={{ flex: 1, minWidth: 0 }}>
-              <HeaderSearch
-                items={searchItems}
-                nav={nav}
-                rank={rankSearch}
-                // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves into the search overlay the user just opened (WCAG 2.4.3)
-                autoFocus
-                disableSlashShortcut
-                onNavigated={() => setMobileSearchOpen(false)}
-              />
-            </Box>
-          </>
-        ) : (
-          <>
-            <DuncitIconButton
-              size="small"
-              edge="start"
-              onClick={onOpenMobileNav}
-              data-testid="shell-header-open-nav"
-              aria-label={t('shell.chrome.openNav')}
-              sx={{ display: { md: 'none' } }}
-            >
-              <MenuIcon />
-            </DuncitIconButton>
-            <Box component={RouterLink} to="/" data-testid="shell-header-brand" sx={{ color: 'inherit', textDecoration: 'none', minWidth: 0 }}>
-              <Typography variant="subtitle2" noWrap>
-                {title}
-              </Typography>
-            </Box>
-            <Box sx={{ flex: 1, minWidth: 0, display: { xs: 'none', sm: 'flex' }, justifyContent: 'center' }}>
-              <HeaderSearch items={searchItems} nav={nav} rank={rankSearch} />
-            </Box>
-            <Box sx={{ flex: 1, display: { xs: 'block', sm: 'none' } }} />
-            <DuncitIconButton
-              size="small"
-              onClick={() => setMobileSearchOpen(true)}
-              data-testid="shell-header-open-search"
-              aria-label={t('shell.chrome.openSearch')}
-              sx={{ display: { sm: 'none' } }}
-            >
-              <SearchIcon fontSize="small" />
-            </DuncitIconButton>
-            {actions}
-            <BackgroundJobsIndicator />
-            {showChat && onToggleChat && (
-              <StaffChatButton meId={user?.user_id} open={chatOpen} onToggle={onToggleChat} />
-            )}
-            {appsEnabled && (
-              <Tooltip title={t('shell.chrome.apps')}>
-                <DuncitIconButton size="small" onClick={() => setAppsOpen(true)} aria-label={t('shell.chrome.openApps')} data-testid="shell-header-apps">
-                  <AppsIcon fontSize="small" />
-                </DuncitIconButton>
-              </Tooltip>
-            )}
-            <HeaderAppearance />
-            <UserMenu user={user} fallbackName={name} profileTo={profileTo} onLogout={onLogout} />
-          </>
+          </Tooltip>
         )}
+        <HeaderAppearance />
+        <UserMenu user={user} fallbackName={name} profileTo={profileTo} onLogout={onLogout} />
       </Toolbar>
       {appsEnabled && (
         <AppsDrawer

@@ -132,6 +132,7 @@ export function AppShell({
                 <AppHeader
                   title={config.fullName ?? config.name}
                   name={config.name}
+                  portalKey={config.key}
                   nav={localizedNav}
                   searchItems={localizedSearch}
                   rankSearch={rankSearch}

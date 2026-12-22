@@ -9,8 +9,9 @@ vi.mock('@apollo/client', () => ({
 vi.mock('@apollo/client/react', () => ({
   useQuery: vi.fn(),
 }));
+const navigateSpy = vi.hoisted(() => vi.fn());
 vi.mock('react-router', () => ({
-  useNavigate: () => vi.fn(),
+  useNavigate: () => navigateSpy,
   Link: ({ children, to }: { children: ReactNode; to: string }) => <a href={to}>{children}</a>,
 }));
 
@@ -68,23 +69,20 @@ describe('AppHeader', () => {
     expect(onOpenMobileNav).toHaveBeenCalledTimes(1);
   });
 
-  it('opens and closes the mobile search overlay', async () => {
+  it('has the search field for wide screens and a search button for phones, both opening the same search', async () => {
     const u = userEvent.setup();
-    renderHeader('light');
-    await u.click(screen.getByLabelText('open search'));
-    expect(screen.getByLabelText('close search')).toBeInTheDocument();
-    await u.click(screen.getByLabelText('close search'));
-    expect(screen.getByLabelText('open search')).toBeInTheDocument();
+    renderHeader('light', { portalKey: 'crm' });
+    expect(screen.getByTestId('shell-header-search')).toBeInTheDocument();
+    await u.click(screen.getByTestId('shell-header-open-search'));
+    expect(await screen.findByTestId('global-search-dialog')).toBeInTheDocument();
   });
 
-  it('closes the mobile search overlay after navigating to a result', async () => {
+  it('opens a page of the console from the search and closes it', async () => {
     const u = userEvent.setup();
     renderHeader('light');
-    await u.click(screen.getByLabelText('open search'));
-    const input = screen.getByPlaceholderText('Search');
-    await u.type(input, 'Home');
+    await u.click(screen.getByTestId('shell-header-search'));
     await u.click(await screen.findByText('Home'));
-    expect(screen.getByLabelText('open search')).toBeInTheDocument();
+    expect(navigateSpy).toHaveBeenCalledWith('/');
   });
 
   it('opens the apps drawer, and closes it from its own close button', async () => {

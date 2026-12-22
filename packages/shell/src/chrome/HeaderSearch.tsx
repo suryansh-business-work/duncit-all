@@ -1,26 +1,25 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router';
-import { Autocomplete, Box, InputAdornment, TextField, Typography } from '@mui/material';
-import { useTranslation } from '../i18n/useTranslation';
-import { createFilterOptions } from '@mui/material/Autocomplete';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ButtonBase, Chip, Tooltip, Typography } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
+import { DuncitIconButton } from '@duncit/buttons';
+import { useTranslation } from '../i18n/useTranslation';
 import type { AppNavItem, SearchItem } from '../types';
+import { GlobalSearchDialog } from './global-search/GlobalSearchDialog';
 
-const filterOptions = createFilterOptions<SearchItem>({
-  stringify: (option) => [option.label, option.to, option.section ?? '', ...(option.keywords ?? [])].join(' '),
-});
-
-/** Flattens the sidebar nav tree into search entries (leaf label + parent section). */
+/** Flattens the sidebar nav tree into search entries: every level deep, the menu path above each as its section. */
 export function deriveSearchItems(nav: AppNavItem[], section?: string): SearchItem[] {
   return nav.flatMap((item) => {
-    const children = item.children?.length ? deriveSearchItems(item.children, item.label) : [];
+    const children = item.children?.length ? deriveSearchItems(item.children, section ? `${section} › ${item.label}` : item.label) : [];
     if (!item.to) return children;
     return [{ label: item.label, to: item.to, section, ...(item.keywords ? { keywords: item.keywords } : {}) }, ...children];
   });
 }
 
-/** '/' only focuses the search when the user isn't already typing somewhere. */
+/** The shortcuts only start a search when the person is not already typing somewhere. */
 const TYPING_TAGS = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
+
+/** `HeaderSearchProps.rank`: the entries to list, best first, for a query. */
+export type SearchRanker = (items: SearchItem[], query: string) => SearchItem[];
 
 export interface HeaderSearchProps {
   /** Explicit search entries; derived from `nav` when omitted. */
@@ -28,114 +27,76 @@ export interface HeaderSearchProps {
   /** Nav tree to derive entries from when `items` isn't passed. */
   nav?: AppNavItem[];
   placeholder?: string;
-  autoFocus?: boolean;
-  /** The always-mounted header instance owns the '/' shortcut; overlays opt out. */
+  /** `field` is the header's search box; `icon` is the phone's search button. Both open the same search. */
+  variant?: 'field' | 'icon';
+  /** The always-mounted header instance owns the '/' and Ctrl+K shortcuts; the others opt out. */
   disableSlashShortcut?: boolean;
-  /** Called after navigating to a picked result (e.g. close the mobile overlay). */
+  /** Called when a result is opened. */
   onNavigated?: () => void;
-  /**
-   * Orders and filters the entries for what was typed, in place of the default
-   * substring match — a portal whose search must rank exactly like its apps
-   * (the Partner app's Studio search) passes its own. An empty query may return
-   * entries too (recent pages).
-   */
+  /** Orders and filters this console's pages in place of the default match (the Partner app's Studio search). */
   rank?: SearchRanker;
+  /** `appConfig.key` of the console, so its own pages and records open without leaving it. */
+  portalKey?: string;
 }
 
-/** `HeaderSearchProps.rank`: the entries to list, best first, for a query. */
-export type SearchRanker = (items: SearchItem[], query: string) => SearchItem[];
-
-/** Config-driven global search rendered in the AppBar: pick a result to navigate. */
-export function HeaderSearch({
-  items,
-  nav,
-  placeholder,
-  autoFocus,
-  disableSlashShortcut,
-  onNavigated,
-  rank,
-}: Readonly<HeaderSearchProps>) {
+/** The header's global search: a box that opens the search dialog (pages, records and AI across every console). */
+export function HeaderSearch({ items, nav, placeholder, variant = 'field', disableSlashShortcut, onNavigated, rank, portalKey }: Readonly<HeaderSearchProps>) {
   const { t } = useTranslation();
   const label = placeholder ?? t('shell.chrome.search');
-  const navigate = useNavigate();
-  const [inputValue, setInputValue] = useState('');
-  const inputRef = useRef<HTMLInputElement>(null);
-  const options = useMemo(() => (items?.length ? items : deriveSearchItems(nav ?? [])), [items, nav]);
+  const [open, setOpen] = useState(false);
+  const entries = useMemo(() => (items?.length ? items : deriveSearchItems(nav ?? [])), [items, nav]);
+  const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     if (disableSlashShortcut) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== '/') return;
+      const chord = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k';
+      if (event.key !== '/' && !chord) return;
       const target = event.target as HTMLElement | null;
-      if (target && (TYPING_TAGS.has(target.tagName) || target.isContentEditable)) return;
+      if (!chord && target && (TYPING_TAGS.has(target.tagName) || target.isContentEditable)) return;
       event.preventDefault();
-      inputRef.current?.focus();
+      setOpen(true);
     };
     globalThis.window.addEventListener('keydown', onKey);
     return () => globalThis.window.removeEventListener('keydown', onKey);
   }, [disableSlashShortcut]);
 
   return (
-    <Autocomplete
-      size="small"
-      options={options}
-      value={null}
-      inputValue={inputValue}
-      filterOptions={rank ? (all, state) => rank(all, state.inputValue) : filterOptions}
-      getOptionLabel={(option) => option.label}
-      onInputChange={(_, nextValue) => setInputValue(nextValue)}
-      onChange={(_, option) => {
-        if (!option) return;
-        setInputValue('');
-        navigate(option.to);
-        onNavigated?.();
-      }}
-      blurOnSelect
-      noOptionsText="No matches"
-      sx={{ width: '100%', maxWidth: 420, '& .MuiInputBase-root': { bgcolor: 'background.default' } }}
-      renderInput={(params) => (
-        <TextField
-          {...params}
-          placeholder={label}
-          // Only the mobile search overlay passes it, as the user opens that overlay.
-          // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves into the search overlay the user just opened (WCAG 2.4.3)
-          autoFocus={autoFocus}
-          inputRef={inputRef}
-          slotProps={{
-            ...params.slotProps,
-            // A placeholder vanishes on the first keystroke and is no label.
-            htmlInput: { ...params.slotProps.htmlInput, 'aria-label': label, 'data-testid': 'shell-header-search' },
-            input: {
-              ...params.slotProps.input,
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon fontSize="small" />
-                </InputAdornment>
-              ),
-            }
+    <>
+      {variant === 'icon' ? (
+        <Tooltip title={label}>
+          <DuncitIconButton size="small" onClick={() => setOpen(true)} aria-label={t('shell.chrome.openSearch')} data-testid="shell-header-open-search">
+            <SearchIcon fontSize="small" />
+          </DuncitIconButton>
+        </Tooltip>
+      ) : (
+        <ButtonBase
+          onClick={() => setOpen(true)}
+          aria-label={t('shell.chrome.openSearch')}
+          aria-haspopup="dialog"
+          data-testid="shell-header-search"
+          sx={{
+            width: '100%',
+            maxWidth: 420,
+            gap: 1,
+            px: 1.5,
+            py: 0.75,
+            borderRadius: 1,
+            border: 1,
+            borderColor: 'divider',
+            bgcolor: 'background.default',
+            color: 'text.secondary',
+            justifyContent: 'flex-start',
           }}
-        />
+        >
+          <SearchIcon fontSize="small" />
+          <Typography variant="body2" noWrap sx={{ flex: 1, textAlign: 'start' }}>
+            {label}
+          </Typography>
+          <Chip size="small" variant="outlined" label="/" aria-hidden />
+        </ButtonBase>
       )}
-      renderOption={(props, option) => (
-        <Box component="li" {...props} key={option.to} data-testid={`shell-header-search-option-${option.to}`} sx={{ alignItems: 'flex-start' }}>
-          <Box sx={{ minWidth: 0 }}>
-            <Typography variant="body2" noWrap sx={{
-              fontWeight: 700
-            }}>
-              {option.label}
-            </Typography>
-            <Typography
-              variant="caption"
-              noWrap
-              sx={{
-                color: "text.secondary",
-                display: 'block'
-              }}>
-              {option.section ? `${option.section} · ${option.to}` : option.to}
-            </Typography>
-          </Box>
-        </Box>
-      )}
-    />
+      <GlobalSearchDialog open={open} onClose={close} onOpened={onNavigated} items={entries} rank={rank} currentPortal={portalKey} />
+    </>
   );
 }

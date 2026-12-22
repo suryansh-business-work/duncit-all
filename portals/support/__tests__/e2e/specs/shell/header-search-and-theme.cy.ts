@@ -22,17 +22,20 @@ describe('Portal Shell · Header, search and theme (Support, run account)', () =
 
   it('HST-01 picking a search result navigates there and clears the box', () => {
     openSignedIn('support', '/');
-    cy.byTestId('shell-header-search').type('Submissions');
-    cy.byTestId('shell-header-search-option-/faqs/submissions').should('contain.text', 'FAQ Submissions').click();
+    cy.byTestId('shell-header-search').click();
+    cy.byTestId('global-search-input').type('Submissions');
+    cy.byTestId('global-search-option-here:/faqs/submissions').should('contain.text', 'FAQ Submissions').click();
     cy.location('pathname').should('eq', '/faqs/submissions');
-    cy.byTestId('shell-header-search').should('have.value', '');
+    cy.byTestId('global-search-dialog').should('not.exist');
   });
 
-  it('HST-02 "/" focuses the header search, but is typed as a slash inside another field', () => {
+  it('HST-02 "/" opens the header search, but is typed as a slash inside another field', () => {
     openSignedIn('support', '/');
     cy.get('body').type('/');
-    cy.focused().should('have.attr', 'data-testid', 'shell-header-search');
-    cy.byTestId('shell-header-search').should('have.value', '');
+    cy.byTestId('global-search-dialog').should('be.visible');
+    cy.focused().should('have.attr', 'data-testid', 'global-search-input');
+    cy.byTestId('global-search-input').should('have.value', '').type('{esc}');
+    cy.byTestId('global-search-dialog').should('not.exist');
 
     visibleTestId('shell-nav-search').click().type('a/b');
     visibleTestId('shell-nav-search').should('have.value', 'a/b');

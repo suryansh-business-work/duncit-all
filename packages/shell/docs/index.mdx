@@ -580,9 +580,13 @@ non-empty one, else `http://localhost:2001/graphql` under `vite dev`, else
 | `items` | `SearchItem[]` | no | `undefined` | Explicit entries; wins over `nav`. |
 | `nav` | `AppNavItem[]` | no | `undefined` | Derived via `deriveSearchItems` when `items` is empty. |
 | `placeholder` | `string` | no | `'Search'` | Input placeholder. |
-| `autoFocus` | `boolean` | no | `undefined` | Focus on mount. |
-| `disableSlashShortcut` | `boolean` | no | `undefined` | Overlays opt out; the header instance owns `/`. |
-| `onNavigated` | `() => void` | no | `undefined` | Fires after navigating to a result. |
+| `variant` | `'field' | 'icon'` | no | `'field'` | `field` is the header box (wide screens); `icon` is the phone's search button. Both open the same dialog. |
+| `rank` | `(items, query) => SearchItem[]` | no | built-in match | This console's own ordering of its pages (the Partner app's Studio search). |
+| `portalKey` | `string` | no | `undefined` | `appConfig.key`; pages and records of this console open as a route change, every other console at its own address. |
+| `disableSlashShortcut` | `boolean` | no | `undefined` | Only one header instance owns `/` and Ctrl/Cmd+K; the others opt out. |
+| `onNavigated` | `() => void` | no | `undefined` | Fires after a result was opened. |
+
+`autoFocus` is gone: the box lives in a dialog that focuses it when it opens.
 
 ### Functions and hooks
 
@@ -1119,6 +1123,33 @@ The Profile tab of the shared `ProfilePage` (every portal, the Partners app incl
 `BrandSocialLinks` from `@duncit/ui`. The links are set in Marketing → Social Accounts → Profile Links.
 It draws nothing while loading, when every network is off, or when the query fails (logged through the
 portal logger). mWeb's account page and the apps' Account / More screens show the same links.
+
+## The header search finds everything
+
+The header search is a button that opens one dialog (`GlobalSearchDialog`, `/` or Ctrl/Cmd+K, full screen on a phone).
+It has two modes:
+
+- **Search.** Pages of this console at every menu level (`Leads › Settings › Lead Stages`), pages of the other
+  consoles the person can open (a GENERATED list, below), and records the server finds through each console's own
+  lists (`globalSearch`). Arrows move, Enter opens, Ctrl/Cmd+Enter opens a new tab. Another console's result
+  opens at that console's address; this console's is a route change.
+- **Ask AI.** A question in plain Hindi, Hinglish or English (`globalSearchAi`). The AI only plans the searches;
+  they run as the signed-in person, so it can never show more than the plain search. The words it searched for are
+  shown, with a short answer when one could be written.
+
+What a person finds is decided by the server: every kind of record is read through its console's own `<name>Table`
+list as them. Nothing here hides or shows a record. `failed` sources are reported ("N sources did not answer") so an
+empty list is never read as "nothing exists".
+
+A crash inside the dialog shows Retry and Report an Issue in the dialog (`DuncitErrorBoundary`), not in the page.
+
+### The other consoles' pages are generated
+
+Each console's menu lives in its own package, so `global-search/portal-pages.generated.ts` is written by
+`node scripts/generate-portal-pages.mjs` from every `portals/*/src/config/app-config.ts` `nav`. Run it after changing
+a console's menu; `--check` runs in CI (Shared Gates). A menu built by code cannot be read as data: Marketing and
+the Partner app are listed in `DYNAMIC_NAV` (their own pages are still searched from inside them), and Tech's
+per-app and simulator entries are left out.
 
 ## Coverage gate
 

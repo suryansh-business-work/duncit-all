@@ -105,6 +105,13 @@ jobs:
       - name: HR constants match the server
         run: node scripts/generate-hr-constants.mjs --check
 
+      # The header search offers pages of every console from a GENERATED list of their
+      # menus. A stale list would miss a new page or open one that no longer exists.
+      - name: Header search pages match the consoles' menus
+        run: |
+          node --test scripts/lib/generate-portal-pages.test.mjs
+          node scripts/generate-portal-pages.mjs --check
+
       # The server runs its tests in shards; this is what puts their results and
       # coverage back together for the Tests console.
       - name: Sharded test results add up

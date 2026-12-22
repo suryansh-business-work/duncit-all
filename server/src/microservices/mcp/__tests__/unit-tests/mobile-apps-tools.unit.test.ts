@@ -70,7 +70,7 @@ describe('parity with the screens', () => {
 
   it('has every operation the module declares, by its own name', () => {
     const declared = declaredBy('mobileAppTypeDefs');
-    expect(declared).toHaveLength(22);
+    expect(declared).toHaveLength(23);
     expect(declared.filter((operation) => !tools.has(operation))).toEqual([
       'MUTATION:recordStoreDeclaration',
       'MUTATION:confirmMobileDistribution',

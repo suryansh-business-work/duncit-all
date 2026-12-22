@@ -10,6 +10,7 @@ import { recordStoreDeclaration } from '../../declarations';
 import { setMobileAvailability } from '../../availability';
 import { latestReleasePreflight, releasePreflight } from '../../preflight';
 import { storeChecklist } from '../../storeChecklist';
+import { storeStatusTable } from '../../storeStatus';
 import { changePlayRollout, mobileReleaseHistory } from '../../releaseHistory';
 import { studioApps } from '../../studioApps';
 import { addTestFlightBuildToGroup, disableTestFlightPublicLink, testFlight } from '../../testflight';
@@ -22,6 +23,7 @@ jest.mock('../../mobileApp.state', () => ({ mobileAppState: jest.fn(async () => 
 jest.mock('../../ownership', () => ({ applyMobileOwnership: jest.fn(), mobileOwnershipReport: jest.fn() }));
 jest.mock('../../preflight', () => ({ latestReleasePreflight: jest.fn(), releasePreflight: jest.fn() }));
 jest.mock('../../storeChecklist', () => ({ storeChecklist: jest.fn(async () => ({ items: [] })) }));
+jest.mock('../../storeStatus', () => ({ storeStatusTable: jest.fn(async () => []) }));
 jest.mock('../../declarations', () => ({ recordStoreDeclaration: jest.fn() }));
 jest.mock('../../availability', () => ({ setMobileAvailability: jest.fn() }));
 jest.mock('../../releaseHistory', () => ({ changePlayRollout: jest.fn(), mobileReleaseHistory: jest.fn() }));
@@ -72,6 +74,10 @@ describe('what each operation passes on', () => {
     Q.mobileOwnershipReport({}, {}, tech);
     await expect(Q.storeChecklist({}, ARGS, tech)).resolves.toEqual({ items: [] });
     expect(storeChecklist).toHaveBeenCalledWith('CRM', 'IOS');
+    await expect(Q.storeStatusTable({}, {}, tech)).resolves.toEqual([]);
+    expect(storeStatusTable).toHaveBeenLastCalledWith(false);
+    await Q.storeStatusTable({}, { refresh: true }, tech);
+    expect(storeStatusTable).toHaveBeenLastCalledWith(true);
     await expect(Q.mobileDistribution({}, ARGS, tech)).resolves.toEqual({ pub: 'doc' });
     expect(mobileApps).toHaveBeenCalled();
     expect(mobileApp).toHaveBeenCalledWith('CRM');

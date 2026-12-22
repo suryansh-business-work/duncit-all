@@ -22,6 +22,7 @@ import RateLimitBlockedPage from './pages/rate-limiting/blocked';
 import RateLimitSettingsPage from './pages/rate-limiting/settings';
 import MobileAppsPage from './pages/mobile-apps';
 import AppWorkspacePage from './pages/mobile-apps/AppWorkspace';
+import StoreStatusPage from './pages/mobile-apps/status';
 import { appPath } from './pages/mobile-apps/apps';
 import MovedTo from './components/MovedTo';
 import TableApiSettingsPage from './pages/table-api-settings';
@@ -151,6 +152,7 @@ export default function App() {
         {/* Mobile Applications: the two apps, each a workspace of its own — builds,
             testing, releases, store listing and settings, per platform. */}
         <Route path="/mobile-apps" element={authed(<MobileAppsPage />)} />
+        <Route path="/mobile-apps/status" element={authed(<StoreStatusPage />)} />
         <Route path="/mobile-apps/:slug/:tab?/:section?" element={authed(<AppWorkspacePage />)} />
         {/* App Builds' old addresses, kept for bookmarks and the links in mails already sent. */}
         <Route path="/app-builds" element={<MovedTo to={appPath('duncit', 'android', 'builds')} />} />

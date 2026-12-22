@@ -56595,6 +56595,12 @@ export type Query = {
   storeShipmentCouriers: Array<StoreCourierOption>;
   storeShiprocketStatus: StoreShiprocketStatus;
   storeSitemap: Array<StoreSitemapEntry>;
+  /**
+   * Every application on Android and iOS in one list: version, what the store says (in review, waiting for review, live), when it was
+   * last sent, and the pre-flight items that block. Read from Google Play and App Store Connect; refresh reads the live versions again.
+   * Reads only. Tech/Super admin only.
+   */
+  storeStatusTable: Array<StoreStatusRow>;
   storeStockAlertsTable: StoreStockAlertTablePage;
   storeSubscriptionsTable: StoreSubscriptionTablePage;
   storeSuggest: StoreSuggest;
@@ -63532,6 +63538,11 @@ export type QueryStoreServiceablePincodesTableArgs = {
 
 export type QueryStoreShipmentCouriersArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QueryStoreStatusTableArgs = {
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -76760,6 +76771,35 @@ export type StoreStatusCount = {
   __typename?: 'StoreStatusCount';
   count: Scalars['Int']['output'];
   status: Scalars['String']['output'];
+};
+
+/**
+ * One line of the Status table: an application on one store, with what the store says about it and what the pre-flight check would stop a
+ * release on. A store or a check that could not be read puts the reason in the error field.
+ */
+export type StoreStatusRow = {
+  __typename?: 'StoreStatusRow';
+  app: AppBuildApp;
+  app_name: Scalars['String']['output'];
+  availability: Scalars['String']['output'];
+  /** The pre-flight items that block a release. */
+  blockers: Array<ReleaseCheck>;
+  build_number: Scalars['String']['output'];
+  configured: Scalars['Boolean']['output'];
+  error: Scalars['String']['output'];
+  fetched_at: Scalars['String']['output'];
+  last_submit_at?: Maybe<Scalars['String']['output']>;
+  /** The newest version everyone can update to. Empty when none is known. */
+  live_version: Scalars['String']['output'];
+  platform: AppBuildPlatform;
+  rollout_pct?: Maybe<Scalars['Int']['output']>;
+  state?: Maybe<MobileReleaseState>;
+  store: ReleaseStore;
+  /** The store's own word for the state. */
+  store_state: Scalars['String']['output'];
+  /** The release the row is about: one in flight first, then the live one. Empty when the store lists none. */
+  version: Scalars['String']['output'];
+  warning_count: Scalars['Int']['output'];
 };
 
 export type StoreStockAlertRow = {

@@ -261,6 +261,34 @@ export const mobileAppTypeDefs = gql`
     declarations: StoreDeclarations
   }
 
+  """
+  One line of the Status table: an application on one store, with what the store says about it and what the pre-flight check would stop a
+  release on. A store or a check that could not be read puts the reason in the error field.
+  """
+  type StoreStatusRow {
+    app: AppBuildApp!
+    app_name: String!
+    platform: AppBuildPlatform!
+    store: ReleaseStore!
+    configured: Boolean!
+    "The release the row is about: one in flight first, then the live one. Empty when the store lists none."
+    version: String!
+    build_number: String!
+    state: MobileReleaseState
+    "The store's own word for the state."
+    store_state: String!
+    rollout_pct: Int
+    "The newest version everyone can update to. Empty when none is known."
+    live_version: String!
+    last_submit_at: String
+    availability: String!
+    "The pre-flight items that block a release."
+    blockers: [ReleaseCheck!]!
+    warning_count: Int!
+    error: String!
+    fetched_at: String!
+  }
+
   "Exactly what a release would send, where, and everything in its way."
   type ReleasePreflight {
     build_id: ID!
@@ -459,6 +487,15 @@ export const mobileAppTypeDefs = gql`
     16 KB alignment and Advertising ID of the Android bundle. Reads only. Tech/Super admin only.
     """
     storeChecklist(app: AppBuildApp!, platform: AppBuildPlatform!): StoreChecklist!
+    """
+    Every application on Android and iOS in one list: version, what the store says (in review, waiting for review, live), when it was
+    last sent, and the pre-flight items that block. Read from Google Play and App Store Connect; refresh reads the live versions again.
+    Reads only. Tech/Super admin only.
+    """
+    storeStatusTable(
+      "True reads the live versions from the stores again instead of the five-minute copy."
+      refresh: Boolean = false
+    ): [StoreStatusRow!]!
     "The production preflight of an application's newest releasable build on one store: what submitLatestBuildToStore would send. Tech/Super admin only."
     latestReleasePreflight(
       "Whose build: any AppBuildApp."

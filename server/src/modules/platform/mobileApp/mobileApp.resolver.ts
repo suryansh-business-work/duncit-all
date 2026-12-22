@@ -21,6 +21,7 @@ import { setMobileAvailability } from './availability';
 import type { MobileAvailability } from './mobileApp.model';
 import { latestReleasePreflight, releasePreflight } from './preflight';
 import { storeChecklist } from './storeChecklist';
+import { storeStatusTable } from './storeStatus';
 import { changePlayRollout, mobileReleaseHistory, type RolloutInput } from './releaseHistory';
 import { addTestFlightBuildToGroup, disableTestFlightPublicLink, testFlight } from './testflight';
 
@@ -68,6 +69,10 @@ export const mobileAppResolvers = {
     storeChecklist: (_p: unknown, args: PlatformArgs, ctx: GraphQLContext) => {
       actor(ctx);
       return storeChecklist(args.app, args.platform);
+    },
+    storeStatusTable: (_p: unknown, args: { refresh?: boolean }, ctx: GraphQLContext) => {
+      actor(ctx);
+      return storeStatusTable(args.refresh === true);
     },
     latestReleasePreflight: (_p: unknown, args: AppArgs & { store: ReleaseStore }, ctx: GraphQLContext) => {
       actor(ctx);

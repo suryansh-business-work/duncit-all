@@ -136,6 +136,8 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   officialStatusTypeDefs: 'platform',
   entityAuditTypeDefs: 'platform',
   tableChangeLogTypeDefs: 'platform',
+  // A search-box helper: it turns words into table filters and reads no data, so it is not an MCP tool.
+  tableAiSearchTypeDefs: null,
   backgroundJobTypeDefs: 'platform',
   portalModeTypeDefs: 'platform',
   dashboardLayoutTypeDefs: 'platform',

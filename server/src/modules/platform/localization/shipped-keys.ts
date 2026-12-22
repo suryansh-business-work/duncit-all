@@ -47719,6 +47719,7 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "tech.storeListing.description": "Description",
   "tech.storeListing.descriptionHint": "The full listing text on both stores. Up to {max} characters.",
   "tech.storeListing.invalidEmail": "Must be an email address.",
+  "tech.storeListing.invalidPhone": "Write it as +<country code><number> with no spaces, for example +919876543210.",
   "tech.storeListing.invalidUrl": "Must be an https:// URL.",
   "tech.storeListing.ipadScreenshots": "iPad screenshots",
   "tech.storeListing.ipadScreenshotsHint": "1–10 at 2064×2752 or 2048×2732 (13″). Required — the app supports iPad.",

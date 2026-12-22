@@ -33,7 +33,6 @@ jest.mock('@modules/platform/appBuild/ascListing.gateway', () => ({
   setPrimaryCategory: jest.fn(),
   ensureAppStoreVersion: jest.fn(),
   upsertVersionLocalization: jest.fn(),
-  upsertReviewDetail: jest.fn(),
   ensureBuildAttached: jest.fn(),
 }));
 jest.mock('@modules/platform/appBuild/ascScreenshots.gateway', () => ({
@@ -45,6 +44,7 @@ jest.mock('@modules/platform/appBuild/ascReview.gateway', () => ({
   openReviewSubmission: jest.fn(),
   addVersionToSubmission: jest.fn(),
   submitForReview: jest.fn(),
+  upsertReviewDetail: jest.fn(),
 }));
 jest.mock('@modules/platform/appBuild/storeListing.service', () => ({
   ...jest.requireActual('@modules/platform/appBuild/storeListing.service'),
@@ -81,7 +81,7 @@ import { requireAscConfig } from '../../iosSigning.service';
 import * as uploads from '../../ascBuildUpload.gateway';
 import * as listings from '../../ascListing.gateway';
 import { syncScreenshotSet } from '../../ascScreenshots.gateway';
-import { addVersionToSubmission, openReviewSubmission, submitForReview } from '../../ascReview.gateway';
+import { addVersionToSubmission, openReviewSubmission, submitForReview, upsertReviewDetail } from '../../ascReview.gateway';
 import { getStoreListing } from '../../storeListing.service';
 import { fetchStoreAssets } from '../../storeAssets';
 import { announceRelease, storedArtifactPath } from '../../releaseGuards';
@@ -127,7 +127,7 @@ const GATEWAYS = [
   listings.setPrimaryCategory,
   listings.ensureAppStoreVersion,
   listings.upsertVersionLocalization,
-  listings.upsertReviewDetail,
+  upsertReviewDetail,
   listings.ensureBuildAttached,
   syncScreenshotSet,
   openReviewSubmission,
@@ -545,7 +545,7 @@ describe('resumeAppStoreReleases — each step', () => {
     expect(m(listings.upsertVersionLocalization).mock.calls[0]).toEqual(['asc-token', 'version-1', { ...appleListing, whatsNew: '' }]);
     expect(syncScreenshotSet).toHaveBeenCalledWith('asc-token', 'loc-1', 'APP_IPHONE_67', [{ url: 'https://cdn/iphone-1.png' }]);
     expect(syncScreenshotSet).toHaveBeenCalledWith('asc-token', 'loc-1', 'APP_IPAD_PRO_3GEN_129', [{ url: 'https://cdn/ipad-1.png' }]);
-    expect(listings.upsertReviewDetail).toHaveBeenCalledWith('asc-token', 'version-1', appleListing.review);
+    expect(upsertReviewDetail).toHaveBeenCalledWith('asc-token', 'version-1', appleListing.review);
     expect(listings.ensureBuildAttached).toHaveBeenCalledWith('asc-token', 'app-1', 'version-1', '1.5.0', 'asc-build-1');
     expect(openReviewSubmission).toHaveBeenCalledWith('asc-token', 'app-1');
     expect(addVersionToSubmission).toHaveBeenCalledWith('asc-token', 'submission-1', 'version-1');

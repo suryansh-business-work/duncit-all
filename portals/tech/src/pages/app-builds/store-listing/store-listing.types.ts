@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isPhoneE164 } from '@duncit/regex';
 import type { AppBuildPlatform } from '../queries';
 
 /** Character and count limits, the stores' own. The server checks the same numbers on save. */
@@ -22,6 +23,7 @@ export interface StoreListingMessages {
   copyrightNoUrl: string;
   invalidUrl: string;
   invalidEmail: string;
+  invalidPhone: string;
   tooFewImages: (min: number) => string;
   tooManyImages: (max: number) => string;
 }
@@ -85,7 +87,7 @@ export const storeListingSchema = (m: StoreListingMessages, { platform, supports
       support_url: apple ? neededHttpsUrl(m) : httpsUrl(m),
       marketing_url: httpsUrl(m),
       contact_email: neededPlain(m).refine((v) => EMAIL.safeParse(v).success, m.invalidEmail),
-      contact_phone: apple ? neededPlain(m) : plain(),
+      contact_phone: (apple ? neededPlain(m) : plain()).refine((v) => v === '' || isPhoneE164(v), m.invalidPhone),
       review_first_name: apple ? neededPlain(m) : plain(),
       review_last_name: apple ? neededPlain(m) : plain(),
       demo_account_name: plain(),

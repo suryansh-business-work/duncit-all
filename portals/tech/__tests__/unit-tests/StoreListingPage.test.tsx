@@ -138,6 +138,34 @@ describe('Store listing page', () => {
     expect(screen.getByText('Must be an email address.')).toBeInTheDocument();
   });
 
+  it('asks for the review phone as +<country code><number> and sends it as typed', async () => {
+    seed({ contact_phone: '98765 43210' });
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
+    await screen.findByLabelText(/^App name/);
+    save();
+    expect(await screen.findByText(/Write it as \+<country code><number>/)).toBeInTheDocument();
+    expect(mutation('UpdateStoreListing')).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText(/^Contact phone/), { target: { value: '+919876543210' } });
+    save();
+    await waitFor(() => expect(mutation('UpdateStoreListing')).toHaveBeenCalled());
+    expect(mutation('UpdateStoreListing').mock.calls[0][0].variables.input).toMatchObject({ contact_phone: '+919876543210' });
+  });
+
+  it('lets Google Play leave the review phone blank but not malformed', async () => {
+    seed({ contact_phone: '' });
+    const { unmount } = renderWithProviders(<StoreListingPage app={memberApp()} platform="ANDROID" />);
+    await screen.findByLabelText(/^App name/);
+    save();
+    await waitFor(() => expect(mutation('UpdateStoreListing')).toHaveBeenCalledTimes(1));
+    unmount();
+    seed({ contact_phone: '12345' });
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="ANDROID" />);
+    await screen.findByLabelText(/^App name/);
+    save();
+    expect(await screen.findByText(/Write it as \+<country code><number>/)).toBeInTheDocument();
+    expect(mutation('UpdateStoreListing')).toHaveBeenCalledTimes(1);
+  });
+
   it('requires demo credentials only when App Review needs an account', async () => {
     renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
     await screen.findByLabelText(/^App name/);

@@ -8,10 +8,8 @@ import {
   openAppStoreVersion,
   setPrimaryCategory,
   upsertAppInfoLocalization,
-  upsertReviewDetail,
   upsertVersionLocalization,
   type AppleListing,
-  type AppleReviewContact,
 } from '../../ascListing.gateway';
 import { asc, AscError } from '../../appStoreConnect.gateway';
 
@@ -24,7 +22,7 @@ const get = asc.get as jest.Mock;
 const post = asc.post as jest.Mock;
 const patch = asc.patch as jest.Mock;
 
-const review: AppleReviewContact = {
+const review: AppleListing['review'] = {
   contactFirstName: 'Asha', contactLastName: 'Rao', contactEmail: 'a@duncit.com', contactPhone: '+91 99999',
   demoAccountName: 'demo', demoAccountPassword: 'pw', demoAccountRequired: true, notes: 'Use the demo login',
 };
@@ -217,41 +215,6 @@ describe('upsertVersionLocalization', () => {
       attributes: expect.objectContaining({ locale: 'en-US', whatsNew: 'Fixes' }),
       relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: 'v1' } } },
     }));
-  });
-});
-
-describe('upsertReviewDetail', () => {
-  it('updates the version’s review detail when Apple has one', async () => {
-    get.mockResolvedValue({ data: { id: 'rd1' } });
-    await upsertReviewDetail('t', 'v1', { ...review, demoAccountName: '', notes: '', demoAccountRequired: false });
-    expect(patch).toHaveBeenCalledWith('t', '/appStoreReviewDetails/rd1', {
-      type: 'appStoreReviewDetails', id: 'rd1',
-      attributes: {
-        contactFirstName: 'Asha', contactLastName: 'Rao', contactEmail: 'a@duncit.com', contactPhone: '+91 99999',
-        demoAccountPassword: 'pw', demoAccountRequired: false,
-      },
-    });
-  });
-
-  it('creates the review detail when Apple answers 404 or an empty record', async () => {
-    get.mockRejectedValueOnce(new AscError(404, 'not found'));
-    await upsertReviewDetail('t', 'v1', review);
-    expect(post).toHaveBeenCalledWith('t', '/appStoreReviewDetails', {
-      type: 'appStoreReviewDetails',
-      attributes: expect.objectContaining({ demoAccountRequired: true, notes: 'Use the demo login' }),
-      relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: 'v1' } } },
-    });
-    get.mockResolvedValueOnce({ data: null });
-    await upsertReviewDetail('t', 'v1', review);
-    expect(post).toHaveBeenCalledTimes(2);
-  });
-
-  it('does not hide any other failure', async () => {
-    get.mockRejectedValueOnce(new AscError(500, 'down'));
-    await expect(upsertReviewDetail('t', 'v1', review)).rejects.toMatchObject({ status: 500 });
-    get.mockRejectedValueOnce(new Error('network'));
-    await expect(upsertReviewDetail('t', 'v1', review)).rejects.toThrow('network');
-    expect(post).not.toHaveBeenCalled();
   });
 });
 

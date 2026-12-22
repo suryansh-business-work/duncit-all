@@ -1,4 +1,5 @@
-import { asc, AscError } from './appStoreConnect.gateway';
+import { asc } from './appStoreConnect.gateway';
+import type { AppleReviewContact } from './ascReview.gateway';
 
 /**
  * The App Store listing, as far as one release needs it: the app-level record
@@ -8,17 +9,6 @@ import { asc, AscError } from './appStoreConnect.gateway';
  * whatever App Store Connect already has, so a listing first typed into the
  * website by hand is updated in place rather than duplicated.
  */
-
-export interface AppleReviewContact {
-  contactFirstName: string;
-  contactLastName: string;
-  contactEmail: string;
-  contactPhone: string;
-  demoAccountName: string;
-  demoAccountPassword: string;
-  demoAccountRequired: boolean;
-  notes: string;
-}
 
 export interface AppleListing {
   locale: string;
@@ -55,7 +45,7 @@ const stateOf = (record: any): string =>
   String(record?.attributes?.appVersionState ?? record?.attributes?.state ?? record?.attributes?.appStoreState ?? '');
 
 /** Attributes with the empty ones dropped: Apple keeps a field it was not sent, and refuses some blanks. */
-const compact = (attributes: Record<string, string | boolean>): Record<string, string | boolean> =>
+export const compact = (attributes: Record<string, string | boolean>): Record<string, string | boolean> =>
   Object.fromEntries(Object.entries(attributes).filter(([, v]) => v !== ''));
 
 const findByLocale = (records: unknown, locale: string): any =>
@@ -263,37 +253,6 @@ export async function upsertVersionLocalization(
     relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: versionId } } },
   });
   return String(created.data.id);
-}
-
-/** Who App Review contacts and how they sign in. One record per version. */
-export async function upsertReviewDetail(token: string, versionId: string, review: AppleReviewContact): Promise<void> {
-  // Apple answers 404, not an empty body, for a version with no review detail yet.
-  const current = await asc.get(token, `/appStoreVersions/${versionId}/appStoreReviewDetail`).catch((err) => {
-    if (err instanceof AscError && err.status === 404) return { data: null };
-    throw err;
-  });
-  const attributes = {
-    ...compact({
-      contactFirstName: review.contactFirstName,
-      contactLastName: review.contactLastName,
-      contactEmail: review.contactEmail,
-      contactPhone: review.contactPhone,
-      demoAccountName: review.demoAccountName,
-      demoAccountPassword: review.demoAccountPassword,
-      notes: review.notes,
-    }),
-    demoAccountRequired: review.demoAccountRequired,
-  };
-  const id = current.data?.id ? String(current.data.id) : '';
-  if (id) {
-    await asc.patch(token, `/appStoreReviewDetails/${id}`, { type: 'appStoreReviewDetails', id, attributes });
-    return;
-  }
-  await asc.post(token, '/appStoreReviewDetails', {
-    type: 'appStoreReviewDetails',
-    attributes,
-    relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: versionId } } },
-  });
 }
 
 /** Apple's top-level iOS category ids, for the listing form's picker. */

@@ -186,6 +186,30 @@ describe('updateStoreListing: urls, lists and plain fields', () => {
     expect(doc.demo_account_required).toBe(false);
   });
 
+  it('saves the review phone without spaces and refuses one Apple would refuse at submit', async () => {
+    const doc = fakeDoc();
+    withDoc(doc);
+    await updateStoreListing({ contact_phone: '+91 98765-43210' }, 'a');
+    expect(doc.contact_phone).toBe('+919876543210');
+    await expect(updateStoreListing({ contact_phone: '98765 43210' }, 'a')).rejects.toMatchObject({
+      message: 'contact_phone must be written as +<country code><number>, for example +919876543210.',
+    });
+    expect(doc.contact_phone).toBe('+919876543210');
+    await updateStoreListing({ contact_phone: '  ' }, 'a');
+    expect(doc.contact_phone).toBe('');
+  });
+
+  it('refuses a review contact email that is not an address, and lets it be cleared', async () => {
+    const doc = fakeDoc();
+    withDoc(doc);
+    await expect(updateStoreListing({ contact_email: 'not-an-address' }, 'a')).rejects.toMatchObject({
+      message: 'contact_email must be an email address.',
+    });
+    expect(doc.contact_email).not.toBe('not-an-address');
+    await updateStoreListing({ contact_email: '' }, 'a');
+    expect(doc.contact_email).toBe('');
+  });
+
   it('seals the reviewer password, and keeps it when a save sends it blank', async () => {
     const doc = fakeDoc();
     withDoc(doc);

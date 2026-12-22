@@ -3970,6 +3970,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       tooLong: 'At most {max} characters.',
       invalidUrl: 'Must be an https:// URL.',
       invalidEmail: 'Must be an email address.',
+      invalidPhone: 'Write it as +<country code><number> with no spaces, for example +919876543210.',
       tooFewImages: 'At least {min} images.',
       tooManyImages: 'At most {max} images.',
       checklistTitle: 'Done once, by hand, in each console',

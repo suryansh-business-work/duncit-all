@@ -1,5 +1,6 @@
 import { appleListingOf, writeAppleAppInfo, writeAppleVersionListing } from '../../appleListing';
 import * as listings from '../../ascListing.gateway';
+import { upsertReviewDetail } from '../../ascReview.gateway';
 import { syncScreenshotSet } from '../../ascScreenshots.gateway';
 import { fetchStoreAssets } from '../../storeAssets';
 import { sealDemoPassword } from '../../storeListing.secret';
@@ -9,8 +10,8 @@ jest.mock('../../ascListing.gateway', () => ({
   upsertAppInfoLocalization: jest.fn(),
   setPrimaryCategory: jest.fn(),
   upsertVersionLocalization: jest.fn(),
-  upsertReviewDetail: jest.fn(),
 }));
+jest.mock('../../ascReview.gateway', () => ({ upsertReviewDetail: jest.fn() }));
 jest.mock('../../ascScreenshots.gateway', () => ({ syncScreenshotSet: jest.fn() }));
 jest.mock('../../storeAssets', () => ({ fetchStoreAssets: jest.fn() }));
 
@@ -104,7 +105,7 @@ describe('writeAppleVersionListing', () => {
     expect(listings.upsertVersionLocalization).toHaveBeenCalledWith('t', 'v1', { ...listing, whatsNew: '' });
     expect(syncScreenshotSet).toHaveBeenCalledTimes(1);
     expect(syncScreenshotSet).toHaveBeenCalledWith('t', 'loc-1', 'APP_IPHONE_67', [{ url: 'https://img.test/i1.png' }]);
-    expect(listings.upsertReviewDetail).toHaveBeenCalledWith('t', 'v1', listing.review);
+    expect(upsertReviewDetail).toHaveBeenCalledWith('t', 'v1', listing.review);
   });
 
   it('keeps "What’s New" on a later version and syncs the iPad shots too', async () => {

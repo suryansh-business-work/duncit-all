@@ -1,6 +1,8 @@
 import { GraphQLError } from 'graphql';
 import { logs } from '@observability/log';
 import { recordMobileAudit } from '@modules/platform/mobileApp/mobileApp.audit';
+import { isInternationalPhone, normalizedPhone } from '@modules/platform/mobileApp/storeChecklist.listing';
+import { isEmailAddress } from '@utils/email';
 import type { AppBuildApp, AppBuildPlatform } from './appBuild.model';
 import { appFilter } from './appBuild.apps';
 import { MOBILE_APPS, otherApps } from './appRegistry';
@@ -45,8 +47,6 @@ const LIST_FIELDS = [
 const PLAIN_FIELDS = [
   'locale',
   'primary_category',
-  'contact_email',
-  'contact_phone',
   'review_first_name',
   'review_last_name',
   'demo_account_name',
@@ -198,9 +198,29 @@ function applyDemoPassword(doc: IStoreListing, input: Record<string, unknown>): 
   else if (doc.demo_account_password) doc.demo_account_password = resealDemoPassword(doc.demo_account_password);
 }
 
+/**
+ * Who App Review calls. Apple refuses a phone that is not +<country code><number>
+ * only at submit time, so a number is refused here and saved without spaces.
+ */
+function applyReviewContact(doc: IStoreListing, input: Record<string, unknown>): void {
+  if (input.contact_phone !== undefined) {
+    const phone = inputText(input.contact_phone);
+    if (phone && !isInternationalPhone(phone)) {
+      throw badInput('contact_phone must be written as +<country code><number>, for example +919876543210.');
+    }
+    doc.set('contact_phone', normalizedPhone(phone));
+  }
+  if (input.contact_email !== undefined) {
+    const email = inputText(input.contact_email);
+    if (email && !isEmailAddress(email)) throw badInput('contact_email must be an email address.');
+    doc.set('contact_email', email);
+  }
+}
+
 function applyListingInput(doc: IStoreListing, input: Record<string, unknown>): void {
   applyTextFields(doc, input);
   applyUrlFields(doc, input);
+  applyReviewContact(doc, input);
   for (const field of PLAIN_FIELDS) {
     if (input[field] === undefined) continue;
     doc.set(field, inputText(input[field]));

@@ -68,6 +68,8 @@ export type AppStackParamList = {
   WaGroupCreate: { accountKey: string; accountLabel: string };
   /** CRM › Tools › Email Verifier. */
   EmailVerifier: undefined;
+  /** The header's search: the CRM menu's pages and records from every console the person may open. */
+  GlobalSearch: undefined;
   /** More › AI usage: the person's own AI limit and what they used. */
   AiUsage: undefined;
   /** The portal header's background tasks: bulk deletes, re-scores, bulk checks. */

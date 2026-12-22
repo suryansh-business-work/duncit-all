@@ -8,11 +8,13 @@ interface Props {
   value: string;
   onChange: (value: string) => void;
   placeholder: string;
+  /** Called when the keyboard's search key is pressed (a field that sends on Enter, like Ask AI). */
+  onSubmit?: () => void;
   testID?: string;
 }
 
 /** A rounded search field with a magnifier and a clear button once something is typed. */
-export function SearchBar({ value, onChange, placeholder, testID }: Readonly<Props>) {
+export function SearchBar({ value, onChange, placeholder, onSubmit, testID }: Readonly<Props>) {
   const { t } = useTranslation();
   const theme = useTheme();
   return (
@@ -37,6 +39,7 @@ export function SearchBar({ value, onChange, placeholder, testID }: Readonly<Pro
         backgroundColor="transparent"
         autoCorrect={false}
         returnKeyType="search"
+        onSubmitEditing={onSubmit}
         testID={testID}
       />
       {value ? (

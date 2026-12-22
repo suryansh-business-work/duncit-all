@@ -11,6 +11,7 @@ import { MoreScreen } from '@/screens/more/MoreScreen';
 import { haptics } from '@/services/haptics';
 import { TAB_BAR_HEIGHT, TAB_BAR_PADDING, useConsoleChrome } from './chrome';
 import { HeaderBrand } from './HeaderBrand';
+import { HeaderSearchButton } from './HeaderSearchButton';
 import { screenLayout } from './screenLayout';
 import { TabIcon } from './TabIcon';
 import type { TabParamList } from './types';
@@ -60,6 +61,7 @@ export function MainTabs() {
         ...chrome.tabBar,
         tabBarStyle,
         headerTitle: ({ children }) => <HeaderBrand title={children} />,
+        headerRight: () => <HeaderSearchButton />,
         tabBarIcon: ({ color, focused }) => (
           <TabIcon
             name={ICONS[route.name]}

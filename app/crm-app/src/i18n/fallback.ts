@@ -12,6 +12,7 @@ import {
   CRM_WA_LEADS_BUNDLE,
   EXTERNAL_SURVEYS_BUNDLE,
   EXTERNAL_SURVEY_RECORDS_BUNDLE,
+  GLOBAL_SEARCH_BUNDLE,
   MAIL_PREFERENCE_BUNDLE,
   MARKETING_BUNDLE,
   MWEB_BUNDLE,
@@ -58,7 +59,11 @@ export const CRM_FALLBACK: NestedCatalogue = {
   ...SOCIAL_CHATS_BUNDLE,
   // strategic.*: a lead's Strategic Network tab, worded as the portals word it.
   ...STRATEGIC_BUNDLE,
-  ...SHELL_BUNDLE,
+  // shell.globalSearch.*: the header search's words, shared with the portals' search dialog.
+  shell: {
+    ...catalogueBranch(SHELL_BUNDLE, 'shell'),
+    globalSearch: catalogueBranch(catalogueBranch(GLOBAL_SEARCH_BUNDLE, 'shell'), 'globalSearch'),
+  },
   ...UI_BUNDLE,
   // verification.*: the Verification tab's row names, statuses and vendor notes, as the portal's tab shows them.
   ...VERIFICATION_BUNDLE,

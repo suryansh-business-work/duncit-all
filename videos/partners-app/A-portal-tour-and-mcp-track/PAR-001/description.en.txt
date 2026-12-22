@@ -1,0 +1,17 @@
+Partners console: sign in and find your way
+
+A first look at partners-app.duncit.com, one console for venue owners, hosts, club admins and brand partners. Sign in, switch studio, open the sidebar groups, search for a page, and see Earn with Duncit.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:21 Why it exists
+0:35 Who uses it
+0:51 What you can do
+1:32 Do it with MCP
+1:45 Outro
+
+MCP tools: 
+Sample prompt: "No MCP tool for this feature"
+
+#Duncit #PartnersApp #signin #studioswitcher #navigation #gettingstarted

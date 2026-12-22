@@ -1,0 +1,17 @@
+Partners console: साइन इन और रास्ता ढूँढना
+
+partners-app.duncit.com का पहला परिचय: venue owners, hosts, club admins और brand partners के लिए एक console। साइन इन करें, studio बदलें, sidebar groups खोलें, पेज search करें और Earn with Duncit देखें।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:24 यह क्यों है
+0:38 कौन इस्तेमाल करता है
+0:57 आप क्या कर सकते हैं
+1:41 MCP से कैसे करें
+1:56 समापन
+
+MCP tools: 
+सैंपल प्रॉम्प्ट: "इस फीचर के लिए कोई MCP tool नहीं"
+
+#Duncit #PartnersApp #signin #studioswitcher #navigation #gettingstarted

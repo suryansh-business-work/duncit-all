@@ -1,0 +1,63 @@
+{
+  "id": "SUP-001",
+  "lang": "en",
+  "duration": 104.53,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 19.03,
+      "text": "Welcome to the Duncit Support Portal at support.duncit.com. It is one desk for SOS alerts, callback requests, tickets, live chats, FAQs and the Learnings videos."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.69,
+      "end": 32.84,
+      "text": "Why does it exist? Members write, call and press SOS from many places. Here every request lands in one queue, so agents never hunt through mail and chat apps."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 33.5,
+      "end": 49.19,
+      "text": "Who can sign in? Support agents, support managers and super admins. The server checks the role. Here an account with no Support role tries to enter, and it is turned away with an access denied message."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 49.86,
+      "end": 58.7,
+      "text": "Now sign in as a support manager. Type your Duncit email and password, press the arrow, and you land on the Dashboard."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 60.05,
+      "end": 75.77,
+      "text": "The sidebar holds everything. Dashboard, SOS Alerts, Callback Requests, Tickets and Chat with Us are single pages. FAQs, Learnings and Reported Problems are groups that open into more pages."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 76.42,
+      "end": 88.53,
+      "text": "Mail Automation and Slack alerts sit below. At the top right, switch between light and dark, then click your name to open Profile, where you manage your account and sign out."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 89.18,
+      "end": 98.26,
+      "text": "There is no MCP tool for signing in, the sidebar or Profile. The read-only mcp whoami tool only lists your roles."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 99.93,
+      "end": 101.5,
+      "text": "Thanks for watching."
+    }
+  ]
+}

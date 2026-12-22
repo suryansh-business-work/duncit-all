@@ -1,0 +1,355 @@
+{
+ "portal": "partners-app",
+ "playlist": {
+  "letter": "A",
+  "name": "Portal tour and MCP track"
+ },
+ "videos": [
+  {
+   "id": "PAR-001",
+   "playlist": "A",
+   "order": 1,
+   "path": "A-portal-tour-and-mcp-track/PAR-001",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Partners console: sign in and find your way",
+    "hi": "Partners console: साइन इन और रास्ता ढूँढना"
+   },
+   "duration_seconds": {
+    "en": 110.3,
+    "hi": 121.3
+   },
+   "summary": {
+    "en": "A first look at partners-app.duncit.com, one console for venue owners, hosts, club admins and brand partners. Sign in, switch studio, open the sidebar groups, search for a page, and see Earn with Duncit.",
+    "hi": "partners-app.duncit.com का पहला परिचय: venue owners, hosts, club admins और brand partners के लिए एक console। साइन इन करें, studio बदलें, sidebar groups खोलें, पेज search करें और Earn with Duncit देखें।"
+   },
+   "tags": [
+    "Partners App",
+    "sign in",
+    "studio switcher",
+    "navigation",
+    "getting started"
+   ],
+   "mcp_tools": [],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 21.88,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 35.38,
+      "time": "0:35",
+      "title": "Who uses it"
+     },
+     {
+      "start": 51.45,
+      "time": "0:51",
+      "title": "What you can do"
+     },
+     {
+      "start": 92.25,
+      "time": "1:32",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 105.39,
+      "time": "1:45",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 24.2,
+      "time": "0:24",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 38.96,
+      "time": "0:38",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 57.13,
+      "time": "0:57",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 101.97,
+      "time": "1:41",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 116.4,
+      "time": "1:56",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Partners console is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one login for every partner role",
+      "start": 22.2,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: every partner, Earn for new people",
+      "start": 35.7,
+      "time": "0:35",
+      "seg": "s03"
+     },
+     {
+      "topic": "Sign in with password or e-mail OTP",
+      "start": 51.8,
+      "time": "0:51",
+      "seg": "s04"
+     },
+     {
+      "topic": "Studio switcher and All options",
+      "start": 64.5,
+      "time": "1:04",
+      "seg": "s05"
+     },
+     {
+      "topic": "Header search and light or dark",
+      "start": 79.2,
+      "time": "1:19",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: no tool for this feature",
+      "start": 92.5,
+      "time": "1:32",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the Partners console is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one login for every partner role",
+      "start": 24.5,
+      "time": "0:24",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: every partner, Earn for new people",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s03"
+     },
+     {
+      "topic": "Sign in with password or e-mail OTP",
+      "start": 57.4,
+      "time": "0:57",
+      "seg": "s04"
+     },
+     {
+      "topic": "Studio switcher and All options",
+      "start": 73.7,
+      "time": "1:13",
+      "seg": "s05"
+     },
+     {
+      "topic": "Header search and light or dark",
+      "start": 88.9,
+      "time": "1:28",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 102.3,
+      "time": "1:42",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p"
+    ],
+    "hi": [
+     "1080p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "What the Partners console is",
+   "language": "en",
+   "video": "PAR-001",
+   "title": "Partners console: sign in and find your way",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why one login for every partner role",
+   "language": "en",
+   "video": "PAR-001",
+   "title": "Partners console: sign in and find your way",
+   "start": 22.2,
+   "time": "0:22",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who uses it: every partner, Earn for new people",
+   "language": "en",
+   "video": "PAR-001",
+   "title": "Partners console: sign in and find your way",
+   "start": 35.7,
+   "time": "0:35",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Sign in with password or e-mail OTP",
+   "language": "en",
+   "video": "PAR-001",
+   "title": "Partners console: sign in and find your way",
+   "start": 51.8,
+   "time": "0:51",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Studio switcher and All options",
+   "language": "en",
+   "video": "PAR-001",
+   "title": "Partners console: sign in and find your way",
+   "start": 64.5,
+   "time": "1:04",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Header search and light or dark",
+   "language": "en",
+   "video": "PAR-001",
+   "title": "Partners console: sign in and find your way",
+   "start": 79.2,
+   "time": "1:19",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: no tool for this feature",
+   "language": "en",
+   "video": "PAR-001",
+   "title": "Partners console: sign in and find your way",
+   "start": 92.5,
+   "time": "1:32",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What the Partners console is",
+   "language": "hi",
+   "video": "PAR-001",
+   "title": "Partners console: साइन इन और रास्ता ढूँढना",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why one login for every partner role",
+   "language": "hi",
+   "video": "PAR-001",
+   "title": "Partners console: साइन इन और रास्ता ढूँढना",
+   "start": 24.5,
+   "time": "0:24",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who uses it: every partner, Earn for new people",
+   "language": "hi",
+   "video": "PAR-001",
+   "title": "Partners console: साइन इन और रास्ता ढूँढना",
+   "start": 39.3,
+   "time": "0:39",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Sign in with password or e-mail OTP",
+   "language": "hi",
+   "video": "PAR-001",
+   "title": "Partners console: साइन इन और रास्ता ढूँढना",
+   "start": 57.4,
+   "time": "0:57",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Studio switcher and All options",
+   "language": "hi",
+   "video": "PAR-001",
+   "title": "Partners console: साइन इन और रास्ता ढूँढना",
+   "start": 73.7,
+   "time": "1:13",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Header search and light or dark",
+   "language": "hi",
+   "video": "PAR-001",
+   "title": "Partners console: साइन इन और रास्ता ढूँढना",
+   "start": 88.9,
+   "time": "1:28",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+   "language": "hi",
+   "video": "PAR-001",
+   "title": "Partners console: साइन इन और रास्ता ढूँढना",
+   "start": 102.3,
+   "time": "1:42",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  }
+ ]
+}

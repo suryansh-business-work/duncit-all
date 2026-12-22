@@ -1,0 +1,304 @@
+{
+ "portal": "finance",
+ "recorded": 1,
+ "planned": 64,
+ "playlists": [
+  {
+   "letter": "A",
+   "name": "Portal level: Tour and MCP track",
+   "recorded": 1,
+   "planned": 5
+  },
+  {
+   "letter": "B",
+   "name": "Overview dashboards",
+   "recorded": 0,
+   "planned": 3
+  },
+  {
+   "letter": "C",
+   "name": "Pod settlements and payout cycles",
+   "recorded": 0,
+   "planned": 9
+  },
+  {
+   "letter": "D",
+   "name": "Payments",
+   "recorded": 0,
+   "planned": 8
+  },
+  {
+   "letter": "E",
+   "name": "Failed payments",
+   "recorded": 0,
+   "planned": 4
+  },
+  {
+   "letter": "F",
+   "name": "Cancellations and refunds",
+   "recorded": 0,
+   "planned": 5
+  },
+  {
+   "letter": "G",
+   "name": "Pod Shop and Ecomm",
+   "recorded": 0,
+   "planned": 2
+  },
+  {
+   "letter": "H",
+   "name": "Money Out (withdrawals, bank checks, send money, payroll)",
+   "recorded": 0,
+   "planned": 11
+  },
+  {
+   "letter": "I",
+   "name": "Rented items",
+   "recorded": 0,
+   "planned": 3
+  },
+  {
+   "letter": "J",
+   "name": "Invoices",
+   "recorded": 0,
+   "planned": 2
+  },
+  {
+   "letter": "K",
+   "name": "Expenses",
+   "recorded": 0,
+   "planned": 6
+  },
+  {
+   "letter": "L",
+   "name": "Settings",
+   "recorded": 0,
+   "planned": 4
+  },
+  {
+   "letter": "M",
+   "name": "Calculators",
+   "recorded": 0,
+   "planned": 2
+  }
+ ],
+ "videos": [
+  {
+   "id": "FIN-001",
+   "playlist": "A",
+   "order": 1,
+   "path": "A-portal-level-tour-and-mcp-track/FIN-001",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Finance Portal tour: sign in, roles and the sidebar",
+    "hi": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार"
+   },
+   "duration_seconds": {
+    "en": 143.67,
+    "hi": 152.4
+   },
+   "summary": {
+    "en": "A first look at the Duncit Finance Portal, the staff console for payouts, payments, refunds, expenses and invoices. You will see who can sign in and what each role may do, how to sign in, the Dashboard with its six money cards, all twelve sidebar groups and your Profile. The video ends with the read-only MCP prompt that tells you who you are and which Finance tools you may use.",
+    "hi": "Duncit Finance Portal का पहला परिचय: पेआउट, पेमेंट, रिफंड, खर्चे और इनवॉइस का स्टाफ कंसोल। आप देखेंगे कि कौन साइन इन कर सकता है और हर रोल क्या कर सकता है, साइन इन कैसे होता है, छह मनी कार्ड वाला Dashboard, साइडबार के सभी बारह ग्रुप और आपकी Profile। वीडियो के अंत में वह read-only MCP प्रॉम्प्ट है जो बताता है कि आप कौन हैं और कौन से Finance tools इस्तेमाल कर सकते हैं।"
+   },
+   "tags": [
+    "Finance",
+    "portal tour",
+    "sign in",
+    "roles",
+    "sidebar",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.74,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 35.29,
+      "time": "0:35",
+      "title": "Who uses it"
+     },
+     {
+      "start": 57.05,
+      "time": "0:57",
+      "title": "What you can do"
+     },
+     {
+      "start": 106.91,
+      "time": "1:46",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 134.22,
+      "time": "2:14",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.07,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 36.6,
+      "time": "0:36",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 61.03,
+      "time": "1:01",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 114.28,
+      "time": "1:54",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 143.45,
+      "time": "2:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Finance Portal is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why Duncit keeps money work in one console",
+      "start": 21,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Roles: Finance manager and Finance analyst",
+      "start": 35.6,
+      "time": "0:35",
+      "seg": "s03"
+     },
+     {
+      "topic": "Sign in with email and password or a one time code",
+      "start": 57.4,
+      "time": "0:57",
+      "seg": "s04"
+     },
+     {
+      "topic": "Dashboard cards and the twelve sidebar groups",
+      "start": 68.1,
+      "time": "1:08",
+      "seg": "s05"
+     },
+     {
+      "topic": "Profile and access roles",
+      "start": 97.3,
+      "time": "1:37",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: who am I and what can I do in Finance (mcp_whoami)",
+      "start": 107.2,
+      "time": "1:47",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Finance Portal क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पैसे का काम एक कंसोल में क्यों",
+      "start": 21.4,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "रोल: Finance manager और Finance analyst",
+      "start": 36.9,
+      "time": "0:36",
+      "seg": "s03"
+     },
+     {
+      "topic": "ईमेल-पासवर्ड या वन-टाइम कोड से साइन इन",
+      "start": 61.3,
+      "time": "1:01",
+      "seg": "s04"
+     },
+     {
+      "topic": "Dashboard कार्ड और साइडबार के बारह ग्रुप",
+      "start": 74.1,
+      "time": "1:14",
+      "seg": "s05"
+     },
+     {
+      "topic": "Profile और एक्सेस रोल",
+      "start": 103.7,
+      "time": "1:43",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: मैं कौन हूँ और Finance में क्या कर सकता हूँ (mcp_whoami)",
+      "start": 114.6,
+      "time": "1:54",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ]
+}

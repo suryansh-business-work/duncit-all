@@ -1,0 +1,25 @@
+CRM पोर्टल टूर: साइन इन, रोल और साइडबार
+CRM-001 · HI
+
+[0:05] यह क्या है
+Duncit CRM पोर्टल में आपका स्वागत है। यह crm.duncit.com पर Duncit के स्टाफ का वर्कस्पेस है, जहाँ हर venue lead, host lead, कॉल, WhatsApp मैसेज और pipeline रिपोर्ट एक ही जगह मिलती है।
+
+[0:21] यह क्यों है
+यह क्यों है? पहले sales, onboarding और support अपनी-अपनी शीट और चैट में काम करते थे। अब सब एक ही leads पर काम करते हैं, एक जैसी हिस्ट्री देखते हैं, और टीमों के बीच कुछ खोता नहीं है।
+
+[0:37] कौन इस्तेमाल करता है
+इसे कौन इस्तेमाल करता है? CRM manager या super admin रोल वाला Duncit स्टाफ। एक्सेस सर्वर पर चेक होता है, इसलिए जिसके पास यह रोल नहीं है, उसे साइन इन पर ही एक्सेस डिनाइड मैसेज के साथ रोक दिया जाता है।
+
+[0:54] आप क्या कर सकते हैं
+अब CRM manager के तौर पर साइन इन करते हैं। अपना Duncit ईमेल और पासवर्ड डालिए, या वन-टाइम कोड से लॉगिन कीजिए, तीर वाला बटन दबाइए, और आप Dashboard पर पहुँच जाते हैं।
+यह है Dashboard: आपकी हाल की गतिविधि, leads की गिनती और pipeline के चार्ट। बाईं तरफ का साइडबार सब कुछ नौ ग्रुप में रखता है।
+Leads में Venue, Host, Ecomm, Creator और Community leads हैं, साथ में Lead Research, Quality Analytics, Leads Dashboard और Funnel।
+Tools में WhatsApp lead generator, WhatsApp groups, email verifier और Move leads हैं। Reminders आपका follow-up कैलेंडर है। Data में services और venue के ऑप्शन मैनेज होते हैं। फिर Email Templates, AI Call Prompts और Settings, जहाँ lead quality और stages सेट होते हैं।
+सबसे नीचे CRM Mobile App से आप Android ऐप डाउनलोड कर सकते हैं, जो फोन पर यही सारा काम करता है। ऊपर हेडर में सर्च, स्टाफ चैट, apps drawer और colour theme हैं।
+अपने नाम पर क्लिक करके Profile खोलिए, जहाँ आप अपना अकाउंट मैनेज करते हैं और साइन आउट करते हैं।
+
+[2:14] MCP से कैसे करें
+आखिर में MCP से करने का तरीका। Duncit connector को Claude या ChatGPT में जोड़िए और सीधे पूछिए: Who am I on Duncit, and which CRM tools can I use? असिस्टेंट mcp_whoami और mcp_list_tools चलाता है। दोनों सिर्फ़ पढ़ते हैं, कुछ बदलते नहीं, और आपको आपके अपने रोल और अनुमत tools दिखते हैं। बाकी हर tool पर वही नियम लागू होते हैं जो इस पोर्टल पर हैं।
+
+[2:45] समापन
+अगले वीडियो में शेल टूल्स। धन्यवाद।

@@ -1,0 +1,468 @@
+{
+ "portal": "crm",
+ "playlist": {
+  "letter": "A",
+  "name": "Portal and MCP track"
+ },
+ "videos": [
+  {
+   "id": "CRM-001",
+   "playlist": "A",
+   "order": 1,
+   "path": "A-portal-and-mcp-track/CRM-001",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "CRM Portal tour: sign in, roles and the sidebar",
+    "hi": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार"
+   },
+   "duration_seconds": {
+    "en": 165.67,
+    "hi": 170.6
+   },
+   "summary": {
+    "en": "A tour of crm.duncit.com: who can sign in, signing in, the dashboard, every sidebar group, the mobile app link, profile, and the MCP prompt that lists your CRM tools.",
+    "hi": "crm.duncit.com का टूर: कौन साइन इन कर सकता है, साइन इन, dashboard, साइडबार के सभी ग्रुप, मोबाइल ऐप लिंक, profile और आपके CRM tools दिखाने वाला MCP प्रॉम्प्ट।"
+   },
+   "tags": [
+    "CRM",
+    "portal tour",
+    "sign in",
+    "roles",
+    "sidebar",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_list_tools",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.49,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 36.29,
+      "time": "0:36",
+      "title": "Who uses it"
+     },
+     {
+      "start": 51.37,
+      "time": "0:51",
+      "title": "What you can do"
+     },
+     {
+      "start": 131.15,
+      "time": "2:11",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 160.2,
+      "time": "2:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.68,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 37.05,
+      "time": "0:37",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 54.43,
+      "time": "0:54",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 134.43,
+      "time": "2:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 165.29,
+      "time": "2:45",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the CRM Portal is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why Duncit has one CRM for all leads",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who can sign in (CRM manager and super admin roles)",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s03"
+     },
+     {
+      "topic": "Sign in with email and password or a one time code",
+      "start": 51.7,
+      "time": "0:51",
+      "seg": "s04"
+     },
+     {
+      "topic": "Dashboard overview and sidebar",
+      "start": 64.1,
+      "time": "1:04",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sidebar group: Leads (venue, host, ecomm, creator, community, research, quality, funnel)",
+      "start": 75.3,
+      "time": "1:15",
+      "seg": "s06"
+     },
+     {
+      "topic": "Sidebar groups: Tools, Reminders, Data, Email Templates, AI Call Prompts, Settings",
+      "start": 86,
+      "time": "1:26",
+      "seg": "s07"
+     },
+     {
+      "topic": "CRM Mobile App download link",
+      "start": 107.6,
+      "time": "1:47",
+      "seg": "s08"
+     },
+     {
+      "topic": "Profile and sign out",
+      "start": 121.9,
+      "time": "2:01",
+      "seg": "s09"
+     },
+     {
+      "topic": "MCP: who am I and which CRM tools can I use (mcp_whoami, mcp_list_tools)",
+      "start": 131.5,
+      "time": "2:11",
+      "seg": "s10"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "CRM पोर्टल क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "सारे leads के लिए एक CRM क्यों",
+      "start": 22,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन साइन इन कर सकता है (CRM manager और super admin रोल)",
+      "start": 37.4,
+      "time": "0:37",
+      "seg": "s03"
+     },
+     {
+      "topic": "ईमेल-पासवर्ड या वन-टाइम कोड से साइन इन",
+      "start": 54.7,
+      "time": "0:54",
+      "seg": "s04"
+     },
+     {
+      "topic": "Dashboard और साइडबार",
+      "start": 69.2,
+      "time": "1:09",
+      "seg": "s05"
+     },
+     {
+      "topic": "साइडबार ग्रुप: Leads",
+      "start": 80.3,
+      "time": "1:20",
+      "seg": "s06"
+     },
+     {
+      "topic": "साइडबार ग्रुप: Tools, Reminders, Data, Email Templates, AI Call Prompts, Settings",
+      "start": 90.9,
+      "time": "1:30",
+      "seg": "s07"
+     },
+     {
+      "topic": "CRM Mobile App डाउनलोड लिंक",
+      "start": 111.9,
+      "time": "1:51",
+      "seg": "s08"
+     },
+     {
+      "topic": "Profile और साइन आउट",
+      "start": 125.7,
+      "time": "2:05",
+      "seg": "s09"
+     },
+     {
+      "topic": "MCP: मैं कौन हूँ और कौन से CRM tools (mcp_whoami, mcp_list_tools)",
+      "start": 134.7,
+      "time": "2:14",
+      "seg": "s10"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "What the CRM Portal is",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Why Duncit has one CRM for all leads",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 20.8,
+   "time": "0:20",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Who can sign in (CRM manager and super admin roles)",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 36.6,
+   "time": "0:36",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Sign in with email and password or a one time code",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 51.7,
+   "time": "0:51",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Dashboard overview and sidebar",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 64.1,
+   "time": "1:04",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Sidebar group: Leads (venue, host, ecomm, creator, community, research, quality, funnel)",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 75.3,
+   "time": "1:15",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Sidebar groups: Tools, Reminders, Data, Email Templates, AI Call Prompts, Settings",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 86,
+   "time": "1:26",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "CRM Mobile App download link",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 107.6,
+   "time": "1:47",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Profile and sign out",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 121.9,
+   "time": "2:01",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: who am I and which CRM tools can I use (mcp_whoami, mcp_list_tools)",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 131.5,
+   "time": "2:11",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "CRM पोर्टल क्या है",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "सारे leads के लिए एक CRM क्यों",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 22,
+   "time": "0:21",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "कौन साइन इन कर सकता है (CRM manager और super admin रोल)",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 37.4,
+   "time": "0:37",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "ईमेल-पासवर्ड या वन-टाइम कोड से साइन इन",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 54.7,
+   "time": "0:54",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Dashboard और साइडबार",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 69.2,
+   "time": "1:09",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "साइडबार ग्रुप: Leads",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 80.3,
+   "time": "1:20",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "साइडबार ग्रुप: Tools, Reminders, Data, Email Templates, AI Call Prompts, Settings",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 90.9,
+   "time": "1:30",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "CRM Mobile App डाउनलोड लिंक",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 111.9,
+   "time": "1:51",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Profile और साइन आउट",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 125.7,
+   "time": "2:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: मैं कौन हूँ और कौन से CRM tools (mcp_whoami, mcp_list_tools)",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 134.7,
+   "time": "2:14",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  }
+ ]
+}

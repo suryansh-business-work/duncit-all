@@ -1,0 +1,145 @@
+{
+ "portal": "finance",
+ "topics": [
+  {
+   "topic": "What the Finance Portal is",
+   "language": "en",
+   "video": "FIN-001",
+   "title": "Finance Portal tour: sign in, roles and the sidebar",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Why Duncit keeps money work in one console",
+   "language": "en",
+   "video": "FIN-001",
+   "title": "Finance Portal tour: sign in, roles and the sidebar",
+   "start": 21,
+   "time": "0:21",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Roles: Finance manager and Finance analyst",
+   "language": "en",
+   "video": "FIN-001",
+   "title": "Finance Portal tour: sign in, roles and the sidebar",
+   "start": 35.6,
+   "time": "0:35",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Sign in with email and password or a one time code",
+   "language": "en",
+   "video": "FIN-001",
+   "title": "Finance Portal tour: sign in, roles and the sidebar",
+   "start": 57.4,
+   "time": "0:57",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Dashboard cards and the twelve sidebar groups",
+   "language": "en",
+   "video": "FIN-001",
+   "title": "Finance Portal tour: sign in, roles and the sidebar",
+   "start": 68.1,
+   "time": "1:08",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Profile and access roles",
+   "language": "en",
+   "video": "FIN-001",
+   "title": "Finance Portal tour: sign in, roles and the sidebar",
+   "start": 97.3,
+   "time": "1:37",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: who am I and what can I do in Finance (mcp_whoami)",
+   "language": "en",
+   "video": "FIN-001",
+   "title": "Finance Portal tour: sign in, roles and the sidebar",
+   "start": 107.2,
+   "time": "1:47",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Finance Portal क्या है",
+   "language": "hi",
+   "video": "FIN-001",
+   "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "पैसे का काम एक कंसोल में क्यों",
+   "language": "hi",
+   "video": "FIN-001",
+   "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 21.4,
+   "time": "0:21",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "रोल: Finance manager और Finance analyst",
+   "language": "hi",
+   "video": "FIN-001",
+   "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 36.9,
+   "time": "0:36",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "ईमेल-पासवर्ड या वन-टाइम कोड से साइन इन",
+   "language": "hi",
+   "video": "FIN-001",
+   "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 61.3,
+   "time": "1:01",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Dashboard कार्ड और साइडबार के बारह ग्रुप",
+   "language": "hi",
+   "video": "FIN-001",
+   "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 74.1,
+   "time": "1:14",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Profile और एक्सेस रोल",
+   "language": "hi",
+   "video": "FIN-001",
+   "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 103.7,
+   "time": "1:43",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: मैं कौन हूँ और Finance में क्या कर सकता हूँ (mcp_whoami)",
+   "language": "hi",
+   "video": "FIN-001",
+   "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 114.6,
+   "time": "1:54",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  }
+ ]
+}

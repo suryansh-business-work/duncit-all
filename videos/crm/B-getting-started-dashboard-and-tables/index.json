@@ -1,0 +1,305 @@
+{
+ "portal": "crm",
+ "playlist": {
+  "letter": "B",
+  "name": "Getting started: dashboard and tables"
+ },
+ "videos": [
+  {
+   "id": "CRM-007",
+   "playlist": "B",
+   "order": 1,
+   "path": "B-getting-started-dashboard-and-tables/CRM-007",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Dashboard: Your recent activity card",
+    "hi": "डैशबोर्ड: आपकी हाल की गतिविधि"
+   },
+   "duration_seconds": {
+    "en": 101.33,
+    "hi": 106.87
+   },
+   "summary": {
+    "en": "Your own calls, stage moves and manual logs for Today, a day, a month, three months, a year or custom dates, plus the MCP prompt for the same numbers.",
+    "hi": "आपकी अपनी कॉल, stage बदलाव और मैनुअल लॉग: Today, एक दिन, महीना, तीन महीने, साल या custom तारीख़ें, और वही आँकड़े देने वाला MCP प्रॉम्प्ट।"
+   },
+   "tags": [
+    "CRM",
+    "dashboard",
+    "recent activity",
+    "calls",
+    "stage changes",
+    "manual logs",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_my_activity",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.07,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.24,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.65,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 79,
+      "time": "1:18",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 94.52,
+      "time": "1:34",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.02,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.58,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.56,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.96,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 100.36,
+      "time": "1:40",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Your recent activity card: what it counts",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why the card exists: see your own work without asking a manager",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Calls made, Lead status changes, Manual logs and Day by day",
+      "start": 38,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Period tabs: Today, Date, Month, Last 3 months, Year, Custom",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: how many calls and stage moves did I do (crm_crm_my_activity)",
+      "start": 79.3,
+      "time": "1:19",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Your recent activity कार्ड: क्या गिनता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कार्ड क्यों है: अपना काम बिना मैनेजर से पूछे देखना",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Calls made, Lead status changes, Manual logs और Day by day",
+      "start": 39.9,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "समय के टैब: Today, Date, Month, Last 3 months, Year, Custom",
+      "start": 65.2,
+      "time": "1:05",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: मैंने कितनी कॉल और stage बदलाव किए (crm_crm_my_activity)",
+      "start": 85.3,
+      "time": "1:25",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Your recent activity card: what it counts",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Why the card exists: see your own work without asking a manager",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Calls made, Lead status changes, Manual logs and Day by day",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 38,
+   "time": "0:37",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Period tabs: Today, Date, Month, Last 3 months, Year, Custom",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 60.8,
+   "time": "1:00",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: how many calls and stage moves did I do (crm_crm_my_activity)",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 79.3,
+   "time": "1:19",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Your recent activity कार्ड: क्या गिनता है",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "कार्ड क्यों है: अपना काम बिना मैनेजर से पूछे देखना",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Calls made, Lead status changes, Manual logs और Day by day",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 39.9,
+   "time": "0:39",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "समय के टैब: Today, Date, Month, Last 3 months, Year, Custom",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 65.2,
+   "time": "1:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: मैंने कितनी कॉल और stage बदलाव किए (crm_crm_my_activity)",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 85.3,
+   "time": "1:25",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "CRM-007",
+  "lang": "en",
+  "duration": 101.32,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.72,
+      "text": "This is the Your recent activity card, at the top of the CRM Dashboard. It counts the calls you placed, the lead stages you moved, and the manual logs you wrote, for the period you pick."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.37,
+      "end": 27.89,
+      "text": "Why does it exist? It shows your own work for the day, without asking a manager and without counting rows in a list."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.54,
+      "end": 37.3,
+      "text": "Who uses it? Everyone who works leads: at the start of the day to plan, and at the end of the day to check what got done."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.95,
+      "end": 60.09,
+      "text": "The card opens on Today. Calls made shows how many calls and to how many different people. Lead status changes counts the leads you moved to another stage. Manual logs counts the notes you added, edited or deleted. Below them, Day by day lists the activity, or says there is none yet."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 60.75,
+      "end": 77.72,
+      "text": "Use the tabs to change the period. Month shows this month, Last 3 months and Year go further back, and Custom lets you set your own From and To dates. The three cards and the list update each time. Click Today to come back."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 79.3,
+      "end": 93.13,
+      "text": "With MCP, ask: how many calls and stage moves did I do this week? The assistant runs crm_crm_my_activity. It only reads, and it counts your own work only."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 94.82,
+      "end": 100.42,
+      "text": "Next, the range filter and KPI tiles. Thanks for watching."
+    }
+  ]
+}

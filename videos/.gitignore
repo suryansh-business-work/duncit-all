@@ -1,0 +1,10 @@
+# Heavy binaries stay out of git until a storage decision is made (see README.md).
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m3u8
+*.ts
+
+# Short evidence clips for tickets are small and are committed.
+!evidence/**/*.mp4

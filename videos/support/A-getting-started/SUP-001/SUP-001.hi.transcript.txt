@@ -1,0 +1,22 @@
+Support पोर्टल टूर: साइन इन, रोल और साइडबार
+SUP-001 · HI
+
+[0:05] यह क्या है
+Duncit Support पोर्टल में आपका स्वागत है, support.duncit.com पर। यह एक ही डेस्क है जहाँ SOS अलर्ट, callback requests, tickets, live chats, FAQs और Learnings videos मिलते हैं।
+
+[0:21] यह क्यों है
+यह क्यों है? Members कई जगह से लिखते, कॉल करते और SOS दबाते हैं। यहाँ हर request एक ही queue में आती है, इसलिए agents को मेल और चैट ऐप में ढूँढना नहीं पड़ता।
+
+[0:34] कौन इस्तेमाल करता है
+कौन साइन इन कर सकता है? Support agents, support managers और super admins। रोल की जाँच सर्वर पर होती है। यहाँ बिना Support रोल वाला अकाउंट अंदर आने की कोशिश करता है, और उसे access denied मैसेज के साथ रोक दिया जाता है।
+
+[0:53] आप क्या कर सकते हैं
+अब support manager के तौर पर साइन इन करते हैं। अपना Duncit ईमेल और पासवर्ड डालिए, तीर वाला बटन दबाइए, और आप Dashboard पर पहुँच जाते हैं।
+साइडबार में सब कुछ है। Dashboard, SOS Alerts, Callback Requests, Tickets और Chat with Us अकेले पेज हैं। FAQs, Learnings और Reported Problems ग्रुप हैं जो खुलकर और पेज दिखाते हैं।
+Mail Automation और Slack alerts नीचे हैं। ऊपर दाईं तरफ light और dark बदलिए, फिर अपने नाम पर क्लिक करके Profile खोलिए, जहाँ आप अपना अकाउंट मैनेज करते हैं और साइन आउट करते हैं।
+
+[1:35] MCP से कैसे करें
+साइन इन, साइडबार या Profile के लिए कोई MCP tool नहीं है। Read-only mcp whoami tool सिर्फ़ आपके रोल दिखाता है।
+
+[1:46] समापन
+देखने के लिए धन्यवाद।

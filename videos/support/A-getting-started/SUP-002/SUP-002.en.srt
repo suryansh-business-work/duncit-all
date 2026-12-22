@@ -1,0 +1,96 @@
+1
+00:00:05,848 --> 00:00:07,923
+This is the Support Dashboard.
+
+2
+00:00:08,598 --> 00:00:13,753
+It shows six live counts:
+Active SOS alerts, Pending callbacks,
+
+3
+00:00:13,773 --> 00:00:18,898
+Open tickets, Open chats,
+New FAQ submissions and Learning views.
+
+4
+00:00:19,694 --> 00:00:20,957
+Why is it here?
+
+5
+00:00:21,619 --> 00:00:26,324
+A shift lead needs to know what needs
+attention first, without opening every
+
+6
+00:00:26,344 --> 00:00:27,781
+queue one by one.
+
+7
+00:00:28,444 --> 00:00:33,282
+Safety alerts come first,
+then callbacks, tickets and chats.
+
+8
+00:00:34,087 --> 00:00:37,987
+Every agent and manager uses it at the
+start of a shift.
+
+9
+00:00:38,649 --> 00:00:44,117
+The cards refresh on their own when a new
+alert, callback, ticket or chat arrives,
+
+10
+00:00:44,137 --> 00:00:46,575
+so you never have to reload the page.
+
+11
+00:00:47,380 --> 00:00:49,243
+Each card is a shortcut.
+
+12
+00:00:49,918 --> 00:00:54,098
+Click Open tickets and you land on the
+Tickets queue, already showing the work
+
+13
+00:00:54,118 --> 00:00:55,255
+waiting for you.
+
+14
+00:00:55,880 --> 00:00:59,118
+Then use the sidebar to come back to the
+Dashboard.
+
+15
+00:01:01,025 --> 00:01:05,450
+Above the cards you can Download the
+dashboard and Customise layout.
+
+16
+00:01:06,125 --> 00:01:10,643
+In customise mode the widgets can be
+dragged and resized, and your arrangement
+
+17
+00:01:10,663 --> 00:01:13,563
+is remembered the next time you open the
+page.
+
+18
+00:01:14,363 --> 00:01:18,638
+There is no MCP tool for the dashboard
+widgets or their layout.
+
+19
+00:01:19,313 --> 00:01:23,831
+The counts themselves come from the queue
+tools, which the morning triage video
+
+20
+00:01:23,851 --> 00:01:24,751
+shows.
+
+21
+00:01:26,428 --> 00:01:27,866
+Thanks for watching.

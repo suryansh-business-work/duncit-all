@@ -1,0 +1,39 @@
+# Bugs found while recording
+
+One row per bug. Severity: high (blocks or loses data), medium (wrong or confusing), low (cosmetic). Status: open until a fix is merged.
+
+| # | Portal | Video | Severity | What happens | Steps | Status |
+|---|---|---|---|---|---|---|
+| B-001 | CRM | CRM-001 | low | Right after sign-in the dashboard charts are still loading for about a second, so the first screen looks empty | Sign in to the CRM portal and watch the dashboard | open |
+| B-002 | Admin | audit | low | Contact-submissions page is orphaned: it exists in code but nothing links to it | Read the Admin routes and sidebar | open |
+| B-003 | Onboarding | audit | low | `badge.form.ts` has stale conditions | Read the form definition | open |
+| B-004 | Partners app | audit | low | Dead pages that no route reaches: PartnerHome, PartnerPods, slot-requests | Read the Partners app routes | open |
+| B-005 | Admin | audit | low | The `/dashboard` tiles link to routes that non-Admin roles cannot open | Open the dashboard as a non-Admin role | open |
+| B-006 | Onboarding | audit | medium | Host and venue create forms cannot be reached from the portal | Look for a create entry point in Onboarding | open |
+| B-007 | Marketing | audit | low | `shell.nav.analyticsAlerts` and `analyticsMails` keys exist but have no route or nav item | Search the shell bundle and routes | open |
+| B-008 | CRM | CRM-001 | low | The portal sends a `ReportCrmVoipStatus` telemetry mutation while it is being browsed; the recorder had to block it so the recording stayed read-only. To confirm: whether it fires before sign-in and whether it is meant to | Browse the live CRM portal with the network tab open | to confirm |
+
+Items B-002 to B-007 come from reading the code during the audit and have not been confirmed on screen yet. They will be confirmed or removed as each video is recorded.
+
+## Tickets on the Tests manual board (tests.duncit.com/manual/board)
+
+Each row above has a case in the Backlog column, label `tutorial-videos`. Confirmed rows carry `confirmed-on-screen`, code-read ones `unconfirmed-from-code`, B-008 `to-confirm`.
+
+| Bug | Ticket |
+|---|---|
+| B-001 | QA-2 |
+| B-002 | QA-3 |
+| B-003 | QA-4 |
+| B-004 | QA-5 |
+| B-005 | QA-6 |
+| B-006 | QA-7 |
+| B-007 | QA-8 |
+| B-008 | QA-9 |
+| B-009 | QA-2 (same bug as B-001; ticket updated with the measured 8-13 s) |
+| B-010 | QA-20 (also FIN-B01 in finance/findings.md) |
+| FIN-B01 | QA-20 |
+| FIN-B02 | QA-21 |
+| B-009 | CRM | CRM-001 | medium | For about 8 to 13 seconds after sign-in the dashboard shows empty states while its data is still loading: "Leads by Stage" has an empty 0-1 axis and "Leads by Priority" says "No leads in the selected period", although there are about 1,500 leads. A viewer reads this as "no data" until the real bars appear. Needs a loading state (skeleton or spinner) instead of the empty-state text | Sign in at crm.duncit.com and watch the dashboard for 10 seconds. Confirmed on screen (production, 2026-12-22). Evidence: `evidence/B-009/dashboard-loading-after-sign-in.jpg` and `.mp4` (clip of the 7.8 s load; the email address is masked) | open, confirmed on screen |
+| B-010 | CRM | CRM-001 | low | The Profile page shows the raw localization key "ui.brandSocial.title" as the heading of the social-links card (Facebook, Instagram, LinkedIn icons) instead of translated text. The key is missing from the server bundle and the local fallback | Sign in at crm.duncit.com, open Profile (avatar menu or sidebar user) and scroll below "Access roles". Confirmed on screen (production, 2026-12-22). Evidence: `evidence/B-010/profile-raw-localization-key.jpg` (the email address is masked) | open, confirmed on screen |
+
+Rule: every new row in this file and in `SUGGESTIONS.md` also gets a case on the board (Backlog, label `tutorial-videos`) when the playlist group report is made. Add the QA key to the tables.

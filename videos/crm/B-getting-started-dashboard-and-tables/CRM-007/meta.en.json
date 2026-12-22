@@ -1,0 +1,161 @@
+{
+  "id": "CRM-007",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "Getting started: dashboard and tables"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Your own calls, stage moves and manual logs for Today, a day, a month, three months, a year or custom dates, plus the MCP prompt for the same numbers.",
+  "covers": [
+    {
+      "topic": "Your recent activity card: what it counts",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why the card exists: see your own work without asking a manager",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Calls made, Lead status changes, Manual logs and Day by day",
+      "start": 38,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "Period tabs: Today, Date, Month, Last 3 months, Year, Custom",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: how many calls and stage moves did I do (crm_crm_my_activity)",
+      "start": 79.3,
+      "time": "1:19",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 101.33,
+  "title": "Dashboard: Your recent activity card",
+  "description": "The \"Your recent activity\" card sits at the top of the CRM Dashboard. It counts the calls you placed, the lead stages you moved and the manual logs you wrote. You will read the three cards and the day-by-day list, switch the period with the tabs, and finish with the read-only MCP prompt that gives the same numbers.",
+  "labels": [
+    "CRM",
+    "dashboard",
+    "recent activity",
+    "calls",
+    "stage changes",
+    "manual logs",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.07,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.24,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.65,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 79,
+      "time": "1:18",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 94.52,
+      "time": "1:34",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_my_activity",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "How many calls and stage moves did I do this week?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-007.en.1080p.mp4",
+    "CRM-007.en.720p.mp4",
+    "CRM-007.en.480p.mp4",
+    "CRM-007.en.360p.mp4",
+    "CRM-007.en.srt",
+    "CRM-007.en.vtt",
+    "CRM-007.en.transcript.txt",
+    "CRM-007.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-007.en.1080p.mp4",
+      "bytes": 11387176
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-007.en.720p.mp4",
+      "bytes": 5552430
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-007.en.480p.mp4",
+      "bytes": 3221316
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-007.en.360p.mp4",
+      "bytes": 2106322
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. The signed-in account has no calls or stage moves in the periods shown, so the cards read 0; the MCP result is a labelled sample."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T12:24:37.864Z",
+  "playlist_dir": "B-getting-started-dashboard-and-tables"
+}

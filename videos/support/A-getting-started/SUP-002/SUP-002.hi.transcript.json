@@ -1,0 +1,56 @@
+{
+  "id": "SUP-002",
+  "lang": "hi",
+  "duration": 92.61,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 18.72,
+      "text": "यह है Support Dashboard। इसमें छह लाइव गिनतियाँ हैं: Active SOS alerts, Pending callbacks, Open tickets, Open chats, New FAQ submissions और Learning views।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.38,
+      "end": 33.83,
+      "text": "यह यहाँ क्यों है? Shift lead को सबसे पहले जानना होता है कि क्या ज़रूरी है, हर queue को एक-एक करके खोले बिना। सबसे पहले safety alerts, फिर callbacks, tickets और chats।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 34.49,
+      "end": 47.57,
+      "text": "हर agent और manager शिफ्ट की शुरुआत में इसे देखता है। नया alert, callback, ticket या chat आते ही cards अपने आप refresh हो जाते हैं, इसलिए पेज reload नहीं करना पड़ता।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 48.23,
+      "end": 61.33,
+      "text": "हर card एक shortcut है। Open tickets पर क्लिक कीजिए और आप सीधे Tickets queue में पहुँच जाते हैं, जहाँ इंतज़ार कर रहा काम दिखता है। फिर साइडबार से वापस Dashboard पर आइए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 61.99,
+      "end": 75.13,
+      "text": "Cards के ऊपर Download और Customise layout बटन हैं। Customise mode में widgets को खींचकर और resize करके सजाया जा सकता है, और आपकी सजावट अगली बार पेज खोलने पर भी याद रहती है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 75.78,
+      "end": 86.35,
+      "text": "Dashboard के widgets या उनके layout के लिए कोई MCP tool नहीं है। गिनतियाँ queue वाले tools से आती हैं, जो morning triage वीडियो में दिखाए गए हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 88.01,
+      "end": 90.11,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

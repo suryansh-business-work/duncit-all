@@ -1,0 +1,17 @@
+Dashboard: छह queue cards
+
+Support Dashboard में छह लाइव गिनतियाँ हैं: Active SOS alerts, Pending callbacks, Open tickets, Open chats, New FAQ submissions और Learning views। आप देखेंगे कि हर card का मतलब क्या है, क्लिक से सीधे उसकी queue कैसे खुलती है, और widgets कैसे सजाए जाते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:34 कौन इस्तेमाल करता है
+0:47 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:27 समापन
+
+MCP tools: 
+सैंपल प्रॉम्प्ट: "इस फीचर के लिए कोई MCP tool नहीं"
+
+#Duncit #Support #dashboard #queues #SOS #tickets #chats #gettingstarted

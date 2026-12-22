@@ -1,0 +1,56 @@
+{
+  "id": "SUP-002",
+  "lang": "en",
+  "duration": 90.99,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19,
+      "text": "This is the Support Dashboard. It shows six live counts: Active SOS alerts, Pending callbacks, Open tickets, Open chats, New FAQ submissions and Learning views."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.65,
+      "end": 33.38,
+      "text": "Why is it here? A shift lead needs to know what needs attention first, without opening every queue one by one. Safety alerts come first, then callbacks, tickets and chats."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 34.05,
+      "end": 46.67,
+      "text": "Every agent and manager uses it at the start of a shift. The cards refresh on their own when a new alert, callback, ticket or chat arrives, so you never have to reload the page."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 47.34,
+      "end": 59.22,
+      "text": "Each card is a shortcut. Click Open tickets and you land on the Tickets queue, already showing the work waiting for you. Then use the sidebar to come back to the Dashboard."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 60.98,
+      "end": 73.66,
+      "text": "Above the cards you can Download the dashboard and Customise layout. In customise mode the widgets can be dragged and resized, and your arrangement is remembered the next time you open the page."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 74.32,
+      "end": 84.71,
+      "text": "There is no MCP tool for the dashboard widgets or their layout. The counts themselves come from the queue tools, which the morning triage video shows."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 86.39,
+      "end": 87.97,
+      "text": "Thanks for watching."
+    }
+  ]
+}

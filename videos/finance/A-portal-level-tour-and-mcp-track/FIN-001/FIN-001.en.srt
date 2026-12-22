@@ -1,0 +1,165 @@
+1
+00:00:05,848 --> 00:00:08,385
+Welcome to the Duncit Finance Portal.
+
+2
+00:00:09,048 --> 00:00:13,241
+This is the staff console where every
+rupee that moves through Duncit is
+
+3
+00:00:13,261 --> 00:00:18,203
+handled: payouts to hosts and venues,
+customer payments, refunds,
+
+4
+00:00:18,223 --> 00:00:20,286
+expenses and invoices.
+
+5
+00:00:21,082 --> 00:00:22,670
+Why does it exist?
+
+6
+00:00:23,332 --> 00:00:26,732
+Money work used to live in spreadsheets
+and chat threads.
+
+7
+00:00:27,395 --> 00:00:31,587
+Here it sits in one place,
+every action is checked on the server and
+
+8
+00:00:31,607 --> 00:00:34,845
+written to a history, so the numbers can
+be trusted.
+
+9
+00:00:35,634 --> 00:00:36,934
+Who uses it?
+
+10
+00:00:37,521 --> 00:00:42,514
+Finance managers, who can read and change
+things, and finance analysts,
+
+11
+00:00:42,534 --> 00:00:43,847
+who can only read.
+
+12
+00:00:44,534 --> 00:00:49,751
+The server enforces this on every request,
+so a hidden button is never the only
+
+13
+00:00:49,771 --> 00:00:50,671
+protection.
+
+14
+00:00:51,309 --> 00:00:56,597
+The old Coins, Gift Cards and Referrals
+links now open the Loyalty console.
+
+15
+00:00:57,394 --> 00:00:59,094
+Now let us sign in.
+
+16
+00:00:59,694 --> 00:01:03,949
+Type your Duncit email and password,
+or use a one time code,
+
+17
+00:01:03,969 --> 00:01:06,969
+press the arrow, and you land on the
+Dashboard.
+
+18
+00:01:08,159 --> 00:01:12,827
+This is the Dashboard, with six money
+cards: collected, revenue,
+
+19
+00:01:12,847 --> 00:01:17,822
+GST, pending payouts, completed payouts
+and pod expenses.
+
+20
+00:01:18,484 --> 00:01:20,872
+The sidebar holds twelve groups.
+
+21
+00:01:21,522 --> 00:01:25,689
+Click Expand all to see them:
+Overview, Pods and Settlements,
+
+22
+00:01:25,709 --> 00:01:30,527
+Payments, Cancel and Refunds,
+the Pod Shop, the Ecomm pet store,
+
+23
+00:01:30,547 --> 00:01:35,389
+Money Out, Rented Items,
+Invoices, Expenses, Settings and
+
+24
+00:01:35,409 --> 00:01:36,547
+Calculators.
+
+25
+00:01:37,345 --> 00:01:41,033
+Click your name at the bottom of the
+sidebar to open Profile.
+
+26
+00:01:41,695 --> 00:01:45,775
+It shows your access roles,
+your sign in activity and the log out
+
+27
+00:01:45,795 --> 00:01:46,695
+button.
+
+28
+00:01:47,251 --> 00:01:49,614
+Finally, the MCP way.
+
+29
+00:01:50,276 --> 00:01:55,351
+Connect the Duncit connector in Claude or
+ChatGPT and ask in plain words:
+
+30
+00:01:55,389 --> 00:01:59,226
+who am I on Duncit, and which Finance
+actions can I do?
+
+31
+00:01:59,901 --> 00:02:01,939
+The assistant runs mcp_whoami.
+
+32
+00:02:03,126 --> 00:02:07,806
+It only reads, so nothing changes,
+and you see your own roles and allowed
+
+33
+00:02:07,826 --> 00:02:08,726
+tools.
+
+34
+00:02:09,201 --> 00:02:12,751
+Every other tool follows the same rules as
+this portal.
+
+35
+00:02:14,557 --> 00:02:20,545
+Next, Finance MCP: connect Claude or
+ChatGPT to the Finance connector.
+
+36
+00:02:21,220 --> 00:02:22,657
+Thanks for watching.

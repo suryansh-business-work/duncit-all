@@ -1,0 +1,21 @@
+Dashboard: Your recent activity card
+CRM-007 · EN
+
+[0:05] What it is
+This is the Your recent activity card, at the top of the CRM Dashboard. It counts the calls you placed, the lead stages you moved, and the manual logs you wrote, for the period you pick.
+
+[0:19] Why it exists
+Why does it exist? It shows your own work for the day, without asking a manager and without counting rows in a list.
+
+[0:28] Who uses it
+Who uses it? Everyone who works leads: at the start of the day to plan, and at the end of the day to check what got done.
+
+[0:37] What you can do
+The card opens on Today. Calls made shows how many calls and to how many different people. Lead status changes counts the leads you moved to another stage. Manual logs counts the notes you added, edited or deleted. Below them, Day by day lists the activity, or says there is none yet.
+Use the tabs to change the period. Month shows this month, Last 3 months and Year go further back, and Custom lets you set your own From and To dates. The three cards and the list update each time. Click Today to come back.
+
+[1:18] Do it with MCP
+With MCP, ask: how many calls and stage moves did I do this week? The assistant runs crm_crm_my_activity. It only reads, and it counts your own work only.
+
+[1:34] Outro
+Next, the range filter and KPI tiles. Thanks for watching.

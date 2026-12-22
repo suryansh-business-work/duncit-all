@@ -1,0 +1,305 @@
+{
+ "portal": "crm",
+ "topics": [
+  {
+   "topic": "What the CRM Portal is",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Why Duncit has one CRM for all leads",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 20.8,
+   "time": "0:20",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Who can sign in (CRM manager and super admin roles)",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 36.6,
+   "time": "0:36",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Sign in with email and password or a one time code",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 51.7,
+   "time": "0:51",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Dashboard overview and sidebar",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 64.1,
+   "time": "1:04",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Sidebar group: Leads (venue, host, ecomm, creator, community, research, quality, funnel)",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 75.3,
+   "time": "1:15",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Sidebar groups: Tools, Reminders, Data, Email Templates, AI Call Prompts, Settings",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 86,
+   "time": "1:26",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "CRM Mobile App download link",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 107.6,
+   "time": "1:47",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Profile and sign out",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 121.9,
+   "time": "2:01",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: who am I and which CRM tools can I use (mcp_whoami, mcp_list_tools)",
+   "language": "en",
+   "video": "CRM-001",
+   "title": "CRM Portal tour: sign in, roles and the sidebar",
+   "start": 131.5,
+   "time": "2:11",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "CRM पोर्टल क्या है",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "सारे leads के लिए एक CRM क्यों",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 22,
+   "time": "0:21",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "कौन साइन इन कर सकता है (CRM manager और super admin रोल)",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 37.4,
+   "time": "0:37",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "ईमेल-पासवर्ड या वन-टाइम कोड से साइन इन",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 54.7,
+   "time": "0:54",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Dashboard और साइडबार",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 69.2,
+   "time": "1:09",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "साइडबार ग्रुप: Leads",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 80.3,
+   "time": "1:20",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "साइडबार ग्रुप: Tools, Reminders, Data, Email Templates, AI Call Prompts, Settings",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 90.9,
+   "time": "1:30",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "CRM Mobile App डाउनलोड लिंक",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 111.9,
+   "time": "1:51",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Profile और साइन आउट",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 125.7,
+   "time": "2:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: मैं कौन हूँ और कौन से CRM tools (mcp_whoami, mcp_list_tools)",
+   "language": "hi",
+   "video": "CRM-001",
+   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 134.7,
+   "time": "2:14",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Your recent activity card: what it counts",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Why the card exists: see your own work without asking a manager",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Calls made, Lead status changes, Manual logs and Day by day",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 38,
+   "time": "0:37",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Period tabs: Today, Date, Month, Last 3 months, Year, Custom",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 60.8,
+   "time": "1:00",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: how many calls and stage moves did I do (crm_crm_my_activity)",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 79.3,
+   "time": "1:19",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Your recent activity कार्ड: क्या गिनता है",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "कार्ड क्यों है: अपना काम बिना मैनेजर से पूछे देखना",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Calls made, Lead status changes, Manual logs और Day by day",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 39.9,
+   "time": "0:39",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "समय के टैब: Today, Date, Month, Last 3 months, Year, Custom",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 65.2,
+   "time": "1:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: मैंने कितनी कॉल और stage बदलाव किए (crm_crm_my_activity)",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 85.3,
+   "time": "1:25",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  }
+ ]
+}

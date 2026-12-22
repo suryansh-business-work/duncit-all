@@ -1,0 +1,22 @@
+Finance Portal tour: sign in, roles and the sidebar
+FIN-001 · EN
+
+[0:05] What it is
+Welcome to the Duncit Finance Portal. This is the staff console where every rupee that moves through Duncit is handled: payouts to hosts and venues, customer payments, refunds, expenses and invoices.
+
+[0:20] Why it exists
+Why does it exist? Money work used to live in spreadsheets and chat threads. Here it sits in one place, every action is checked on the server and written to a history, so the numbers can be trusted.
+
+[0:35] Who uses it
+Who uses it? Finance managers, who can read and change things, and finance analysts, who can only read. The server enforces this on every request, so a hidden button is never the only protection. The old Coins, Gift Cards and Referrals links now open the Loyalty console.
+
+[0:57] What you can do
+Now let us sign in. Type your Duncit email and password, or use a one time code, press the arrow, and you land on the Dashboard.
+This is the Dashboard, with six money cards: collected, revenue, GST, pending payouts, completed payouts and pod expenses. The sidebar holds twelve groups. Click Expand all to see them: Overview, Pods and Settlements, Payments, Cancel and Refunds, the Pod Shop, the Ecomm pet store, Money Out, Rented Items, Invoices, Expenses, Settings and Calculators.
+Click your name at the bottom of the sidebar to open Profile. It shows your access roles, your sign in activity and the log out button.
+
+[1:46] Do it with MCP
+Finally, the MCP way. Connect the Duncit connector in Claude or ChatGPT and ask in plain words: who am I on Duncit, and which Finance actions can I do? The assistant runs mcp_whoami. It only reads, so nothing changes, and you see your own roles and allowed tools. Every other tool follows the same rules as this portal.
+
+[2:14] Outro
+Next, Finance MCP: connect Claude or ChatGPT to the Finance connector. Thanks for watching.

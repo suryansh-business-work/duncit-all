@@ -1,0 +1,140 @@
+{
+  "id": "PAR-001",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal tour and MCP track"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "A first look at partners-app.duncit.com, one console for venue owners, hosts, club admins and brand partners. Sign in, switch studio, open the sidebar groups, search for a page, and see Earn with Duncit.",
+  "covers": [
+    {
+      "topic": "What the Partners console is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one login for every partner role",
+      "start": 22.2,
+      "time": "0:22",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it: every partner, Earn for new people",
+      "start": 35.7,
+      "time": "0:35",
+      "seg": "s03"
+    },
+    {
+      "topic": "Sign in with password or e-mail OTP",
+      "start": 51.8,
+      "time": "0:51",
+      "seg": "s04"
+    },
+    {
+      "topic": "Studio switcher and All options",
+      "start": 64.5,
+      "time": "1:04",
+      "seg": "s05"
+    },
+    {
+      "topic": "Header search and light or dark",
+      "start": 79.2,
+      "time": "1:19",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: no tool for this feature",
+      "start": 92.5,
+      "time": "1:32",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 110.3,
+  "title": "Partners console: sign in and find your way",
+  "description": "A first look at partners-app.duncit.com, one console for venue owners, hosts, club admins and brand partners. Sign in, switch studio, open the sidebar groups, search for a page, and see Earn with Duncit.",
+  "labels": [
+    "Partners App",
+    "sign in",
+    "studio switcher",
+    "navigation",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 21.88,
+      "time": "0:21",
+      "title": "Why it exists"
+    },
+    {
+      "start": 35.38,
+      "time": "0:35",
+      "title": "Who uses it"
+    },
+    {
+      "start": 51.45,
+      "time": "0:51",
+      "title": "What you can do"
+    },
+    {
+      "start": 92.25,
+      "time": "1:32",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 105.39,
+      "time": "1:45",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [],
+  "mcp_sample_prompt": "No MCP tool for this feature",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-001.en.1080p.mp4",
+    "PAR-001.en.srt",
+    "PAR-001.en.vtt",
+    "PAR-001.en.transcript.txt",
+    "PAR-001.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-001.en.1080p.mp4",
+      "bytes": 15322714
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T12:29:17.394Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track"
+}

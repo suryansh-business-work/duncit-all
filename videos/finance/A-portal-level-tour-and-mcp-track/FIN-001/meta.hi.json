@@ -1,0 +1,170 @@
+{
+  "id": "FIN-001",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल लेवल: टूर और MCP ट्रैक"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Duncit Finance Portal का पहला परिचय: पेआउट, पेमेंट, रिफंड, खर्चे और इनवॉइस का स्टाफ कंसोल। आप देखेंगे कि कौन साइन इन कर सकता है और हर रोल क्या कर सकता है, साइन इन कैसे होता है, छह मनी कार्ड वाला Dashboard, साइडबार के सभी बारह ग्रुप और आपकी Profile। वीडियो के अंत में वह read-only MCP प्रॉम्प्ट है जो बताता है कि आप कौन हैं और कौन से Finance tools इस्तेमाल कर सकते हैं।",
+  "covers": [
+    {
+      "topic": "Finance Portal क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "पैसे का काम एक कंसोल में क्यों",
+      "start": 21.4,
+      "time": "0:21",
+      "seg": "s02"
+    },
+    {
+      "topic": "रोल: Finance manager और Finance analyst",
+      "start": 36.9,
+      "time": "0:36",
+      "seg": "s03"
+    },
+    {
+      "topic": "ईमेल-पासवर्ड या वन-टाइम कोड से साइन इन",
+      "start": 61.3,
+      "time": "1:01",
+      "seg": "s04"
+    },
+    {
+      "topic": "Dashboard कार्ड और साइडबार के बारह ग्रुप",
+      "start": 74.1,
+      "time": "1:14",
+      "seg": "s05"
+    },
+    {
+      "topic": "Profile और एक्सेस रोल",
+      "start": 103.7,
+      "time": "1:43",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: मैं कौन हूँ और Finance में क्या कर सकता हूँ (mcp_whoami)",
+      "start": 114.6,
+      "time": "1:54",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 152.4,
+  "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+  "description": "Duncit Finance Portal का पहला परिचय: पेआउट, पेमेंट, रिफंड, खर्चे और इनवॉइस का स्टाफ कंसोल। आप देखेंगे कि कौन साइन इन कर सकता है और हर रोल क्या कर सकता है, साइन इन कैसे होता है, छह मनी कार्ड वाला Dashboard, साइडबार के सभी बारह ग्रुप और आपकी Profile। वीडियो के अंत में वह read-only MCP प्रॉम्प्ट है जो बताता है कि आप कौन हैं और कौन से Finance tools इस्तेमाल कर सकते हैं।",
+  "labels": [
+    "Finance",
+    "portal tour",
+    "sign in",
+    "roles",
+    "sidebar",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 21.07,
+      "time": "0:21",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 36.6,
+      "time": "0:36",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 61.03,
+      "time": "1:01",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 114.28,
+      "time": "1:54",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 143.45,
+      "time": "2:23",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Who am I on Duncit and which Finance actions am I allowed to do?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-001.hi.1080p.mp4",
+    "FIN-001.hi.720p.mp4",
+    "FIN-001.hi.480p.mp4",
+    "FIN-001.hi.360p.mp4",
+    "FIN-001.hi.srt",
+    "FIN-001.hi.vtt",
+    "FIN-001.hi.transcript.txt",
+    "FIN-001.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-001.hi.1080p.mp4",
+      "bytes": 16680446
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-001.hi.720p.mp4",
+      "bytes": 8121803
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-001.hi.480p.mp4",
+      "bytes": 4736631
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-001.hi.360p.mp4",
+      "bytes": 3098102
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "The Finance analyst (read-only) view and the Loyalty redirect are explained in the voice only: no analyst account was available and the redirect leaves the portal."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T12:22:24.072Z",
+  "playlist_dir": "A-portal-level-tour-and-mcp-track"
+}

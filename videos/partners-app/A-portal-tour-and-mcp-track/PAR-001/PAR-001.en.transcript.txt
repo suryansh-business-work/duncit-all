@@ -1,0 +1,22 @@
+Partners console: sign in and find your way
+PAR-001 · EN
+
+[0:05] What it is
+Welcome to the Duncit Partners console at partners-app dot duncit dot com. It is one console with four studios: Venue, Host, Club Admin and Brand. The roles on your account decide which studios you see.
+
+[0:21] Why it exists
+Why one console? Many partners run a venue, host pods and look after a club at the same time. With one login they move between all of that work without signing in again.
+
+[0:35] Who uses it
+Who uses it? Every new partner on day one: venue owners, hosts, club admins and brand managers. Someone with no partner role yet lands on Earn with Duncit, the page that explains how to join.
+
+[0:51] What you can do
+To sign in, type your Duncit email and password and press the arrow. You can also choose Login with OTP to get a code by email. New people use Create Duncit account first.
+At the top left is the studio switcher. Open it and pick Host Studio, and the sidebar changes to that studio. Each studio has its own groups, and All options lists every page as a card.
+Looking for one page? Type in the search box at the top, for example fees, and jump straight to Fees and Minimum Spend. The sun button switches between light and dark.
+
+[1:32] Do it with MCP
+There is no MCP tool for signing in. Passwords, OTP codes and two-step checks are kept out of AI chats on purpose, so sign in yourself on the console.
+
+[1:45] Outro
+Thanks for watching.

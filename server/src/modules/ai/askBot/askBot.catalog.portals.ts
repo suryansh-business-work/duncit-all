@@ -189,6 +189,12 @@ export const PORTAL_PAGES: readonly NavigationPage[] = [
   { surface: 'engagement', path: '/profile', label: 'Profile',
     description: 'View and edit your own account — name and profile photo, display language and assigned roles — and sign out.' },
 
+  // ---- Learning (learning) ------------------------------------------------
+  { surface: 'learning', path: '/', label: 'Dashboard',
+    description: 'The welcome page of the new Learning console, the home of Duncit learning. It has no learning screens yet.' },
+  { surface: 'learning', path: '/profile', label: 'Profile',
+    description: 'View and edit your own account — name and profile photo, display language and assigned roles — and sign out.' },
+
   // ---- Workflows (workflows) ------------------------------------------
   { surface: 'workflows', path: '/', label: 'Dashboard',
     description: 'See how Duncit\'s workflows do over the last 7, 30 or 90 days: runs, success rate, runs with no output, average time, changes made, approvals waiting, active workflows and how often AI decided right, with runs and time a day, what runs now, what comes up, the most used workflows and why runs fail. Panels can be moved.' },

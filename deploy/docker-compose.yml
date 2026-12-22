@@ -439,6 +439,13 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:2053:8080"
+  # The Learning console (learning.duncit.com).
+  learning:
+    image: ${DOCKERHUB_USERNAME}/duncit-learning:${IMAGE_TAG:-latest}
+    container_name: duncit-learning
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2054:8080"
 
   # The Targets console (targets.duncit.com).
   targets:

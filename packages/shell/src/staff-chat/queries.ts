@@ -495,6 +495,7 @@ export const ROLE_FILTERS = [
   { value: 'WORKFLOWS_MANAGER', labelKey: 'shell.chat.team.workflows' },
   { value: 'AGENTS_MANAGER', labelKey: 'shell.chat.team.agents' },
   { value: 'ENGAGEMENT_MANAGER', labelKey: 'shell.chat.team.engagement' },
+  { value: 'LEARNING_MANAGER', labelKey: 'shell.chat.team.learning' },
 ];
 
 /** Label KEYS for the chips under a coworker's name, by role. */

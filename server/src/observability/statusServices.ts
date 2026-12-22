@@ -69,6 +69,7 @@ const consoles: StatusService[] = [
   { key: 'workflows', name: 'Workflows', url: 'https://workflows.duncit.com/', description: 'Duncit workflows' },
   { key: 'agents', name: 'Agents', url: 'https://agents.duncit.com/', description: 'Duncit bots and automations' },
   { key: 'engagement', name: 'Engagement', url: 'https://engagement.duncit.com/', description: 'Duncit engagement' },
+  { key: 'learning', name: 'Learning', url: 'https://learning.duncit.com/', description: 'Duncit learning' },
   { key: 'ecomm', name: 'Pet Store', url: 'https://ecomm.duncit.com/', description: 'Online pet store' },
 ];
 

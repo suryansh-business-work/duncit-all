@@ -703,6 +703,11 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         promoTitle: 'All engagement, one console',
         promoText: 'The home of Duncit engagement. Its first screens are on the way.',
       },
+      learning: {
+        tagline: 'Duncit learning, in one place.',
+        promoTitle: 'All learning, one console',
+        promoText: 'The home of Duncit learning. Its first screens are on the way.',
+      },
       intel: {
         tagline: 'Internal Business Intelligence — your company’s knowledge, connected in one place.',
         promoTitle: 'Ask anything about Duncit',
@@ -2752,6 +2757,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         workflows: 'Workflows',
         agents: 'Agents',
         engagement: 'Engagement',
+        learning: 'Learning',
       },
       header: {
         back: 'Back to coworkers',

@@ -87,6 +87,7 @@ const REASONS_BY_CLASS: Readonly<Record<ExposureClass, readonly string[]>> = {
     'approving what a workflow asks is a human decision',
     'asked by a survey visitor for a new code to their own mailbox',
     'only a person who checked the store console confirms that Duncit CRM is private',
+    'only a person who made the declaration in the Play Console records it',
     'only the person at the screen signs it in',
     'only the person may approve a connection',
     'only the person may deny a connection',

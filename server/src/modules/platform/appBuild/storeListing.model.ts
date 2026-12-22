@@ -34,6 +34,8 @@ export interface IStoreListing extends Document {
   keywords: string;
   /** Release notes: Apple "What's New" and the Play release's notes. 500 keeps both stores happy. */
   whats_new: string;
+  /** App Store only: the line above the description that can change without a new version. */
+  promotional_text: string;
   /** Apple copyright line, e.g. "2026 Duncit". Required to submit. */
   copyright: string;
   /** Apple primary category id, e.g. SOCIAL_NETWORKING. Play's category has no API. */
@@ -90,6 +92,7 @@ const storeListingSchema = new Schema<IStoreListing>(
     description: { type: String, default: '' },
     keywords: text,
     whats_new: { type: String, default: '' },
+    promotional_text: { type: String, default: '' },
     copyright: text,
     primary_category: text,
     privacy_policy_url: text,

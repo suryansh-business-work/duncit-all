@@ -12,6 +12,7 @@ export const LISTING_TEXT_LIMITS = {
   description: 4000,
   keywords: 100,
   whats_new: 500,
+  promotional_text: 170,
   copyright: 100,
   review_notes: 4000,
 } as const;

@@ -33,6 +33,22 @@ export interface IMobileConnectionCheck {
   checked_at: Date | null;
 }
 
+/** The Advertising ID answer on Google Play's App content page. Play has no API to read it, so a person records it. */
+export const AD_ID_ANSWERS = ['UNSET', 'USES', 'NONE'] as const;
+export type AdIdAnswer = (typeof AD_ID_ANSWERS)[number];
+
+/**
+ * What a person confirmed on Google Play's App content page. Play's API reads
+ * none of these three, and they are legal answers, so nothing here is ever
+ * filled in by the server or by an assistant: a person records it.
+ */
+export interface IMobileDeclarations {
+  content_rating_at: Date | null;
+  data_safety_at: Date | null;
+  ad_id: AdIdAnswer;
+  recorded_by: string;
+}
+
 export interface IMobileAppState extends Document {
   app: AppBuildApp;
   platform: AppBuildPlatform;
@@ -53,6 +69,7 @@ export interface IMobileAppState extends Document {
   confirmation_note: string;
   public_check: IMobilePublicCheck;
   connection: IMobileConnectionCheck;
+  declarations: IMobileDeclarations;
   updated_by: string;
   created_at: Date;
   updated_at: Date;
@@ -85,6 +102,16 @@ const connectionSchema = new Schema<IMobileConnectionCheck>(
   { _id: false }
 );
 
+const declarationsSchema = new Schema<IMobileDeclarations>(
+  {
+    content_rating_at: { type: Date, default: null },
+    data_safety_at: { type: Date, default: null },
+    ad_id: { type: String, enum: AD_ID_ANSWERS, default: 'UNSET' },
+    recorded_by: text,
+  },
+  { _id: false }
+);
+
 const mobileAppStateSchema = new Schema<IMobileAppState>(
   {
     app: { type: String, enum: APP_BUILD_APPS, required: true },
@@ -98,6 +125,7 @@ const mobileAppStateSchema = new Schema<IMobileAppState>(
     confirmation_note: { type: String, default: '' },
     public_check: { type: publicCheckSchema, default: () => ({}) },
     connection: { type: connectionSchema, default: () => ({}) },
+    declarations: { type: declarationsSchema, default: () => ({}) },
     updated_by: text,
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }

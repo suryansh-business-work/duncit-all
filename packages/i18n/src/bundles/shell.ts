@@ -3904,6 +3904,8 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       descriptionHint: 'The full listing text on both stores. Up to {max} characters.',
       keywords: 'Keywords',
       keywordsHint: 'App Store search terms, comma-separated. Up to {max} characters.',
+      promotionalText: 'Promotional text',
+      promotionalTextHint: 'A line shown above the description on the App Store. It can change without a new version. Optional. Up to {max} characters.',
       whatsNew: 'What’s new',
       whatsNewHint: 'Release notes for this version, on both stores. Up to {max} characters.',
       copyright: 'Copyright',

@@ -17,6 +17,7 @@ export const storeListingTypeDefs = gql`
     description: String!
     keywords: String!
     whats_new: String!
+    promotional_text: String!
     copyright: String!
     primary_category: String!
     privacy_policy_url: String!
@@ -71,6 +72,8 @@ export const storeListingTypeDefs = gql`
     keywords: String
     "What's new in this version (Google Play's release notes), up to 500 characters."
     whats_new: String
+    "App Store only. Up to 170 characters."
+    promotional_text: String
     "Apple only: up to 100 characters, with no web address in it."
     copyright: String
     "Apple only: a category id that appStoreCategories lists, such as SOCIAL_NETWORKING."

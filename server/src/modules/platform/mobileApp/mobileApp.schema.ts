@@ -213,6 +213,44 @@ export const mobileAppTypeDefs = gql`
     key: String!
     status: ReleaseCheckStatus!
     detail: String!
+    "What to do about it, exactly. Empty when there is nothing to do."
+    fix: String!
+  }
+
+  enum AdIdAnswer {
+    "Nobody recorded the Advertising ID answer yet."
+    UNSET
+    USES
+    NONE
+  }
+
+  enum StoreDeclarationKey {
+    CONTENT_RATING
+    DATA_SAFETY
+    AD_ID
+  }
+
+  "What a person recorded from Google Play's App content page. Play has no API for any of it."
+  type StoreDeclarations {
+    content_rating_at: String
+    data_safety_at: String
+    ad_id: AdIdAnswer!
+  }
+
+  """
+  The pre-flight check of one application on one store: every item the store wants before a release, pass / warn / block, each
+  with its exact fix. Checks the newest releasable build's binary (16 KB alignment, Advertising ID, icon) when there is one.
+  """
+  type StoreChecklist {
+    app: AppBuildApp!
+    platform: AppBuildPlatform!
+    build_no: String!
+    version: String!
+    items: [ReleaseCheck!]!
+    "False while any item blocks. The release button stays off until it is true."
+    can_submit: Boolean!
+    "Android only."
+    declarations: StoreDeclarations
   }
 
   "Exactly what a release would send, where, and everything in its way."
@@ -408,6 +446,11 @@ export const mobileAppTypeDefs = gql`
       "PLAY_* takes an Android build; TESTFLIGHT and APP_REVIEW take an iOS one."
       target: MobileReleaseTarget!
     ): ReleasePreflight!
+    """
+    The pre-flight check of one application on one store: store listing, App Review details, age rating, build and icon,
+    16 KB alignment and Advertising ID of the Android bundle. Reads only. Tech/Super admin only.
+    """
+    storeChecklist(app: AppBuildApp!, platform: AppBuildPlatform!): StoreChecklist!
     "The production preflight of an application's newest releasable build on one store: what submitLatestBuildToStore would send. Tech/Super admin only."
     latestReleasePreflight(
       "Whose build: any AppBuildApp."
@@ -437,6 +480,19 @@ export const mobileAppTypeDefs = gql`
   }
 
   extend type Mutation {
+    """
+    Record that a person made one of Google Play's App content declarations (content rating, data safety, Advertising ID)
+    in the Play Console, or take that back. Play has no API for them, so the server only keeps the person's word.
+    Human only: never an assistant. Tech/Super admin only.
+    """
+    recordStoreDeclaration(
+      app: AppBuildApp!
+      key: StoreDeclarationKey!
+      "False takes a recorded declaration back."
+      done: Boolean! = true
+      "With AD_ID when done: USES or NONE, as the Play Console shows it."
+      ad_id: AdIdAnswer
+    ): StoreChecklist!
     """
     Save a private application's organizations and setup progress on one store.
     Saving an Organization ID never counts as the store's own setting being

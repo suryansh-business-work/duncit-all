@@ -16,7 +16,9 @@ import { mobileApp, mobileApps, testMobileConnection } from './mobileApp.service
 import { mobileAppState, pubMobileAppState } from './mobileApp.state';
 import { applyMobileOwnership, mobileOwnershipReport } from './ownership';
 import { studioApps } from './studioApps';
+import { recordStoreDeclaration, type DeclarationInput } from './declarations';
 import { latestReleasePreflight, releasePreflight } from './preflight';
+import { storeChecklist } from './storeChecklist';
 import { changePlayRollout, mobileReleaseHistory, type RolloutInput } from './releaseHistory';
 import { addTestFlightBuildToGroup, disableTestFlightPublicLink, testFlight } from './testflight';
 
@@ -61,6 +63,10 @@ export const mobileAppResolvers = {
       actor(ctx);
       return releasePreflight(args.build_id, args.target);
     },
+    storeChecklist: (_p: unknown, args: PlatformArgs, ctx: GraphQLContext) => {
+      actor(ctx);
+      return storeChecklist(args.app, args.platform);
+    },
     latestReleasePreflight: (_p: unknown, args: AppArgs & { store: ReleaseStore }, ctx: GraphQLContext) => {
       actor(ctx);
       return latestReleasePreflight(args.app, args.store);
@@ -82,7 +88,18 @@ export const mobileAppResolvers = {
       return mobileOwnershipReport();
     },
   },
+  // A check that left its fix out answers with an empty one: the field is not nullable.
+  ReleaseCheck: { fix: (check: { fix?: string }) => check.fix ?? '' },
+  StoreDeclarations: {
+    content_rating_at: (d: { content_rating_at: Date | null }) => d.content_rating_at?.toISOString() ?? null,
+    data_safety_at: (d: { data_safety_at: Date | null }) => d.data_safety_at?.toISOString() ?? null,
+  },
   Mutation: {
+    recordStoreDeclaration: async (_p: unknown, args: AppArgs & DeclarationInput, ctx: GraphQLContext) => {
+      const by = actor(ctx);
+      await recordStoreDeclaration(args.app, { key: args.key, done: args.done, ad_id: args.ad_id }, by);
+      return storeChecklist(args.app, 'ANDROID');
+    },
     updateMobileDistribution: async (
       _p: unknown,
       args: PlatformArgs & { input: MobileDistributionInput },

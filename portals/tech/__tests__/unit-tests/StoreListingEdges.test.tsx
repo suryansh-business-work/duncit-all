@@ -22,6 +22,7 @@ const listing = (over: Record<string, unknown> = {}) => ({
   description: 'A long description',
   keywords: '',
   whats_new: '',
+  promotional_text: '',
   copyright: '2026 Duncit',
   primary_category: 'SOCIAL_NETWORKING',
   privacy_policy_url: 'https://example.test/privacy',

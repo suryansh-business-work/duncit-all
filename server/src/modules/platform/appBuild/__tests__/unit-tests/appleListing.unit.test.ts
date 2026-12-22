@@ -34,6 +34,7 @@ const doc = (over: Partial<IStoreListing> = {}) =>
     description: 'Clubs, pods and Auto Pods.',
     keywords: 'clubs',
     whats_new: 'Faster',
+    promotional_text: 'New pods every week',
     support_url: 'https://duncit.com/support',
     marketing_url: 'https://duncit.com',
     review_first_name: 'Ops',
@@ -66,6 +67,7 @@ describe('appleListingOf', () => {
       description: 'Clubs, pods and Auto Pods.',
       keywords: 'clubs',
       whatsNew: 'Faster',
+      promotionalText: 'New pods every week',
       supportUrl: 'https://duncit.com/support',
       marketingUrl: 'https://duncit.com',
       review: {

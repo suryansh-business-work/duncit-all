@@ -30,6 +30,7 @@ export interface AppleListing {
   description: string;
   keywords: string;
   whatsNew: string;
+  promotionalText: string;
   supportUrl: string;
   marketingUrl: string;
   review: AppleReviewContact;
@@ -243,6 +244,7 @@ export async function upsertVersionLocalization(
     description: listing.description,
     keywords: listing.keywords,
     whatsNew: listing.whatsNew,
+    promotionalText: listing.promotionalText,
     supportUrl: listing.supportUrl,
     marketingUrl: listing.marketingUrl,
   });

@@ -10,6 +10,8 @@ jest.mock('@modules/platform/appBuild/releaseGuards', () => ({
   storedArtifactPath: jest.fn(),
 }));
 jest.mock('../../installs/storePresence', () => ({ storePresence: jest.fn() }));
+// The store checklist has its own tests; here the dialog's own checks are under test.
+jest.mock('../../storeChecklist', () => ({ checklistPolicyItems: jest.fn(async () => []) }));
 
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { AppBuildModel } from '@modules/platform/appBuild/appBuild.model';

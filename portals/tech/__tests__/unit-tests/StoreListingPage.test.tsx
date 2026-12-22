@@ -35,6 +35,7 @@ const listing = (over: Record<string, unknown> = {}) => ({
   description: 'A long description',
   keywords: '',
   whats_new: '',
+  promotional_text: '',
   copyright: '2026 Duncit',
   primary_category: 'SOCIAL_NETWORKING',
   privacy_policy_url: 'https://example.test/privacy',
@@ -94,6 +95,19 @@ describe('Store listing page', () => {
     expect(input).not.toHaveProperty('website_screenshots');
     expect(input).not.toHaveProperty('updated_by');
     await waitFor(() => expect(ops.notifySuccess).toHaveBeenCalledWith('Store listing saved.'));
+  });
+
+  it('sends the promotional text and refuses more than Apple allows', async () => {
+    renderWithProviders(<StoreListingPage app={memberApp()} platform="IOS" />);
+    const field = await screen.findByLabelText(/^Promotional text/);
+    fireEvent.change(field, { target: { value: 'x'.repeat(171) } });
+    save();
+    expect(await screen.findByText('At most 170 characters.')).toBeInTheDocument();
+    expect(mutation('UpdateStoreListing')).not.toHaveBeenCalled();
+    fireEvent.change(field, { target: { value: 'New pods every week' } });
+    save();
+    await waitFor(() => expect(mutation('UpdateStoreListing')).toHaveBeenCalled());
+    expect(mutation('UpdateStoreListing').mock.calls[0][0].variables.input).toMatchObject({ promotional_text: 'New pods every week' });
   });
 
   it('reports a failed save', async () => {

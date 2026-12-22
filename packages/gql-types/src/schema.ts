@@ -228,6 +228,12 @@ export type ActiveUserStats = {
   total_unique_users: Scalars['Int']['output'];
 };
 
+export type AdIdAnswer =
+  | 'NONE'
+  /** Nobody recorded the Advertising ID answer yet. */
+  | 'UNSET'
+  | 'USES';
+
 /** PLACEMENT = generic advertiser slot; PRODUCT_AD / BRAND_AD = brand promotes a product / storefront. */
 export type AdKind =
   | 'BRAND_AD'
@@ -31117,6 +31123,12 @@ export type Mutation = {
   recordShortLinkJourney: Scalars['Boolean']['output'];
   /** Record a message a person sent by hand in the network's own app. Nothing is sent. */
   recordSocialFollowerMessage: SocialFollowerSend;
+  /**
+   * Record that a person made one of Google Play's App content declarations (content rating, data safety, Advertising ID)
+   * in the Play Console, or take that back. Play has no API for them, so the server only keeps the person's word.
+   * Human only: never an assistant. Tech/Super admin only.
+   */
+  recordStoreDeclaration: StoreChecklist;
   /** Record that the signed-in viewer opened this story; idempotent (Bugs 2 & 4). */
   recordStoryView: Post;
   /** The video started playing. Counted once a day per member. */
@@ -38332,6 +38344,14 @@ export type MutationRecordShortLinkJourneyArgs = {
 
 export type MutationRecordSocialFollowerMessageArgs = {
   input: SocialFollowerMessageInput;
+};
+
+
+export type MutationRecordStoreDeclarationArgs = {
+  ad_id?: InputMaybe<AdIdAnswer>;
+  app: AppBuildApp;
+  done?: Scalars['Boolean']['input'];
+  key: StoreDeclarationKey;
 };
 
 
@@ -56469,6 +56489,11 @@ export type Query = {
   storeCart: StoreCart;
   storeCartsTable: StoreCartTablePage;
   storeCategory?: Maybe<StoreCategoryPage>;
+  /**
+   * The pre-flight check of one application on one store: store listing, App Review details, age rating, build and icon,
+   * 16 KB alignment and Advertising ID of the Android bundle. Reads only. Tech/Super admin only.
+   */
+  storeChecklist: StoreChecklist;
   storeCheckoutQuote: StoreCheckoutQuote;
   /** COD orders of the last N days and the cash collected on them. */
   storeCodLedger: StoreCodLedger;
@@ -63291,6 +63316,12 @@ export type QueryStoreCategoryArgs = {
 };
 
 
+export type QueryStoreChecklistArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
+};
+
+
 export type QueryStoreCheckoutQuoteArgs = {
   input: StoreQuoteInput;
 };
@@ -66646,6 +66677,8 @@ export type RejectVenuePosRefundInput = {
 export type ReleaseCheck = {
   __typename?: 'ReleaseCheck';
   detail: Scalars['String']['output'];
+  /** What to do about it, exactly. Empty when there is nothing to do. */
+  fix: Scalars['String']['output'];
   /** build, environment, identity, distribution, artifact, version, credentials, signing, listing, notes, testing or conflict. */
   key: Scalars['String']['output'];
   status: ReleaseCheckStatus;
@@ -74910,6 +74943,23 @@ export type StoreCategoryPage = {
   slug: Scalars['String']['output'];
 };
 
+/**
+ * The pre-flight check of one application on one store: every item the store wants before a release, pass / warn / block, each
+ * with its exact fix. Checks the newest releasable build's binary (16 KB alignment, Advertising ID, icon) when there is one.
+ */
+export type StoreChecklist = {
+  __typename?: 'StoreChecklist';
+  app: AppBuildApp;
+  build_no: Scalars['String']['output'];
+  /** False while any item blocks. The release button stays off until it is true. */
+  can_submit: Scalars['Boolean']['output'];
+  /** Android only. */
+  declarations?: Maybe<StoreDeclarations>;
+  items: Array<ReleaseCheck>;
+  platform: AppBuildPlatform;
+  version: Scalars['String']['output'];
+};
+
 export type StoreCheckoutMethod =
   | 'COD'
   /** Razorpay (UPI, cards, net banking, wallets) — or captured at once in dummy mode. */
@@ -75116,6 +75166,19 @@ export type StoreDashboardPoint = {
   date: Scalars['String']['output'];
   orders: Scalars['Int']['output'];
   revenue: Scalars['Float']['output'];
+};
+
+export type StoreDeclarationKey =
+  | 'AD_ID'
+  | 'CONTENT_RATING'
+  | 'DATA_SAFETY';
+
+/** What a person recorded from Google Play's App content page. Play has no API for any of it. */
+export type StoreDeclarations = {
+  __typename?: 'StoreDeclarations';
+  ad_id: AdIdAnswer;
+  content_rating_at?: Maybe<Scalars['String']['output']>;
+  data_safety_at?: Maybe<Scalars['String']['output']>;
 };
 
 /** The courier's answer for one product to one pincode. */
@@ -75333,6 +75396,7 @@ export type StoreListing = {
   name: Scalars['String']['output'];
   primary_category: Scalars['String']['output'];
   privacy_policy_url: Scalars['String']['output'];
+  promotional_text: Scalars['String']['output'];
   review_first_name: Scalars['String']['output'];
   review_last_name: Scalars['String']['output'];
   review_notes: Scalars['String']['output'];
@@ -75388,6 +75452,8 @@ export type StoreListingInput = {
   primary_category?: InputMaybe<Scalars['String']['input']>;
   /** An https link. */
   privacy_policy_url?: InputMaybe<Scalars['String']['input']>;
+  /** App Store only. Up to 170 characters. */
+  promotional_text?: InputMaybe<Scalars['String']['input']>;
   /** Who Apple's reviewers ask for. */
   review_first_name?: InputMaybe<Scalars['String']['input']>;
   /** Who Apple's reviewers ask for. */

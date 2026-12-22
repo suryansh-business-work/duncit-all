@@ -30,7 +30,7 @@ const review: AppleReviewContact = {
 };
 const listing = (over: Partial<AppleListing> = {}): AppleListing => ({
   locale: 'en-US', name: 'Duncit', subtitle: 'Meet people', privacyPolicyUrl: 'https://duncit.com/privacy', primaryCategory: 'LIFESTYLE',
-  copyright: '2026 Duncit', description: 'Desc', keywords: 'a,b', whatsNew: 'Fixes', supportUrl: 'https://duncit.com/support',
+  copyright: '2026 Duncit', description: 'Desc', keywords: 'a,b', whatsNew: 'Fixes', promotionalText: 'Fresh', supportUrl: 'https://duncit.com/support',
   marketingUrl: 'https://duncit.com', review, ...over,
 });
 
@@ -205,7 +205,7 @@ describe('upsertVersionLocalization', () => {
     await expect(upsertVersionLocalization('t', 'v1', listing({ marketingUrl: '', whatsNew: '' }))).resolves.toBe('9');
     expect(patch).toHaveBeenCalledWith('t', '/appStoreVersionLocalizations/9', {
       type: 'appStoreVersionLocalizations', id: '9',
-      attributes: { description: 'Desc', keywords: 'a,b', supportUrl: 'https://duncit.com/support' },
+      attributes: { description: 'Desc', keywords: 'a,b', promotionalText: 'Fresh', supportUrl: 'https://duncit.com/support' },
     });
   });
 

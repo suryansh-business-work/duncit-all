@@ -5,6 +5,7 @@
  */
 jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn() }));
 jest.mock('../../mobileApp.visibility', () => ({ readPublicVisibility: jest.fn() }));
+jest.mock('../../storeChecklist', () => ({ checklistPolicyItems: jest.fn() }));
 
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { logs } from '@observability/log';
@@ -12,6 +13,7 @@ import { MobileAppStateModel, MobileReleaseLockModel } from '../../mobileApp.mod
 import { distributionStateOf, mobileAppState, pubMobileAppState, setupGaps } from '../../mobileApp.state';
 import { readPublicVisibility } from '../../mobileApp.visibility';
 import { acquireReleaseLock, freeReleaseLock, isReleaseLocked } from '../../releaseLock';
+import { checklistPolicyItems } from '../../storeChecklist';
 import { assertConfirmed, assertReleasePolicy, policyChecks, releaseRecord } from '../../releasePolicy';
 
 const IDS: Record<string, string> = {
@@ -42,6 +44,30 @@ const confirmCrm = (platform: 'ANDROID' | 'IOS') =>
 beforeEach(() => {
   env();
   visible('NO');
+  (checklistPolicyItems as jest.Mock).mockReset().mockResolvedValue([]);
+});
+
+describe('what the stores themselves will ask for', () => {
+  const item = { key: 'ios_age_rating', status: 'BLOCK' as const, detail: 'The age rating questions are not answered.', fix: 'Answer them.' };
+
+  it('joins a production push’s checks, with the build being released', async () => {
+    (checklistPolicyItems as jest.Mock).mockResolvedValue([item]);
+    const checks = await policyChecks(member, 'APP_REVIEW');
+    expect(checks.map((check) => check.key)).toEqual(['identity', 'distribution', 'ios_age_rating']);
+    expect(checklistPolicyItems).toHaveBeenCalledWith(member);
+  });
+
+  it('refuses a production push while one of them blocks, in the store’s own words', async () => {
+    (checklistPolicyItems as jest.Mock).mockResolvedValue([item, { key: 'ios_icon', status: 'WARN', detail: 'later' }]);
+    await expect(assertReleasePolicy(member, 'APP_REVIEW')).rejects.toThrow('The age rating questions are not answered.');
+  });
+
+  it('asks for none of it on a testing push, which no store reviews', async () => {
+    (checklistPolicyItems as jest.Mock).mockResolvedValue([item]);
+    await expect(assertReleasePolicy(member, 'TESTFLIGHT')).resolves.toBeUndefined();
+    await expect(assertReleasePolicy(member, 'PLAY_INTERNAL')).resolves.toBeUndefined();
+    expect(checklistPolicyItems).not.toHaveBeenCalled();
+  });
 });
 
 describe('identity', () => {

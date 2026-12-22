@@ -7,6 +7,7 @@ import type {
   ReleasePreflight,
   TestFlightPage,
 } from '../../src/pages/mobile-apps/queries';
+import type { StoreChecklist } from '../../src/pages/mobile-apps/checklist/queries';
 
 const ref = (over: Record<string, unknown> = {}) => ({
   id: 'b1',
@@ -180,3 +181,20 @@ export const venueApp = (over: Partial<MobileApp> = {}): MobileApp => ({
  */
 export const studioApp = (app: string, slug: string, name: string, over: Partial<MobileApp> = {}): MobileApp =>
   venueApp({ app: app as MobileApp['app'], slug, name, ...over });
+
+export const storeChecklist = (over: Partial<StoreChecklist> = {}): StoreChecklist => ({
+  app: 'CRM',
+  platform: 'ANDROID',
+  build_no: 'DUN-BLD-9',
+  version: '2.1.0',
+  can_submit: false,
+  items: [
+    { key: 'android_text', status: 'PASS', detail: '', fix: '' },
+    { key: 'android_content_rating', status: 'BLOCK', detail: 'The content rating has not been confirmed.', fix: 'Finish App content in Google Play Console.' },
+    { key: 'android_data_safety', status: 'PASS', detail: 'Marked done on 2026-12-20.', fix: '' },
+    { key: 'android_ad_id', status: 'WARN', detail: 'The Advertising ID answer was not recorded here.', fix: 'Record Yes or No.' },
+    { key: 'android_16kb', status: 'BLOCK', detail: 'Not aligned to 16 KB: base/lib/arm64-v8a/libjsiudp.so.', fix: 'Link with max-page-size=16384.' },
+  ],
+  declarations: { content_rating_at: null, data_safety_at: '2026-12-20T10:00:00.000Z', ad_id: 'UNSET' },
+  ...over,
+});

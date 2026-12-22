@@ -70,8 +70,11 @@ describe('parity with the screens', () => {
 
   it('has every operation the module declares, by its own name', () => {
     const declared = declaredBy('mobileAppTypeDefs');
-    expect(declared).toHaveLength(19);
-    expect(declared.filter((operation) => !tools.has(operation))).toEqual(['MUTATION:confirmMobileDistribution']);
+    expect(declared).toHaveLength(21);
+    expect(declared.filter((operation) => !tools.has(operation))).toEqual([
+      'MUTATION:recordStoreDeclaration',
+      'MUTATION:confirmMobileDistribution',
+    ]);
     expect(declared.map((operation) => tools.get(operation)?.name)).toEqual(
       expect.arrayContaining(['tech_mobile_apps', 'tech_release_preflight', 'tech_update_mobile_distribution', 'tech_test_flight'])
     );
@@ -138,6 +141,7 @@ describe('what is left to CI or to a person', () => {
     ['reportAppBuild', 'called by CI'],
     ['appBuildUploadAuth', 'called by CI'],
     ['confirmMobileDistribution', 'only a person'],
+    ['recordStoreDeclaration', 'only a person who made the declaration'],
   ])('%s is never a tool', (field, reason) => {
     expect(deniedReason(field)).toContain(reason);
     expect(tools.has(`MUTATION:${field}`)).toBe(false);

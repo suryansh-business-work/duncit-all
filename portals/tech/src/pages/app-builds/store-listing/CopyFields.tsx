@@ -133,6 +133,13 @@ function AppleFields({ control, categories, currentCategory }: Readonly<Omit<Pro
       />
       <RhfTextField
         control={control}
+        name="promotional_text"
+        label={t('tech.storeListing.promotionalText')}
+        hint={t('tech.storeListing.promotionalTextHint', { vars: max(LISTING_LIMITS.promotional_text) })}
+        multiline
+      />
+      <RhfTextField
+        control={control}
         name="copyright"
         label={t('tech.storeListing.copyright')}
         hint={t('tech.storeListing.copyrightHint')}

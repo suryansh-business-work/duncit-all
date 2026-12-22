@@ -248,6 +248,7 @@ export function pubStoreListing(doc: IStoreListing) {
     description: doc.description,
     keywords: doc.keywords,
     whats_new: doc.whats_new,
+    promotional_text: doc.promotional_text,
     copyright: doc.copyright,
     primary_category: doc.primary_category,
     privacy_policy_url: doc.privacy_policy_url,

@@ -144,7 +144,7 @@ const PREFLIGHT_FIELDS = gql`
     release_notes
     production
     staged_rollout
-    checks { key status detail }
+    checks { key status detail fix }
     can_release
   }
 `;

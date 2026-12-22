@@ -6,7 +6,9 @@ import { checkMobileVisibility, confirmMobileDistribution, updateMobileDistribut
 import { mobileApp, mobileApps, testMobileConnection } from '../../mobileApp.service';
 import { mobileAppState } from '../../mobileApp.state';
 import { applyMobileOwnership, mobileOwnershipReport } from '../../ownership';
+import { recordStoreDeclaration } from '../../declarations';
 import { latestReleasePreflight, releasePreflight } from '../../preflight';
+import { storeChecklist } from '../../storeChecklist';
 import { changePlayRollout, mobileReleaseHistory } from '../../releaseHistory';
 import { studioApps } from '../../studioApps';
 import { addTestFlightBuildToGroup, disableTestFlightPublicLink, testFlight } from '../../testflight';
@@ -18,6 +20,8 @@ jest.mock('../../mobileApp.service', () => ({ mobileApp: jest.fn(), mobileApps: 
 jest.mock('../../mobileApp.state', () => ({ mobileAppState: jest.fn(async () => 'doc'), pubMobileAppState: (doc: unknown) => ({ pub: doc }) }));
 jest.mock('../../ownership', () => ({ applyMobileOwnership: jest.fn(), mobileOwnershipReport: jest.fn() }));
 jest.mock('../../preflight', () => ({ latestReleasePreflight: jest.fn(), releasePreflight: jest.fn() }));
+jest.mock('../../storeChecklist', () => ({ storeChecklist: jest.fn(async () => ({ items: [] })) }));
+jest.mock('../../declarations', () => ({ recordStoreDeclaration: jest.fn() }));
 jest.mock('../../releaseHistory', () => ({ changePlayRollout: jest.fn(), mobileReleaseHistory: jest.fn() }));
 jest.mock('../../testflight', () => ({ addTestFlightBuildToGroup: jest.fn(), disableTestFlightPublicLink: jest.fn(), testFlight: jest.fn() }));
 jest.mock('../../studioApps', () => ({ studioApps: jest.fn(async () => [{ app: 'HOST' }]) }));
@@ -30,6 +34,7 @@ const M = mobileAppResolvers.Mutation;
 /** Every operation, called with the same arguments. */
 const ARGS = {
   app: 'CRM' as const, platform: 'IOS' as const, store: 'APP_STORE' as const, build_id: 'b1', group_id: 'g1', target: 'APP_REVIEW' as const,
+  key: 'AD_ID' as const, done: true, ad_id: 'NONE' as const,
   action: 'SET' as const, rollout_pct: 20, input: {} as never, note: 'checked', query: { page: 1 },
 };
 
@@ -63,6 +68,8 @@ describe('what each operation passes on', () => {
     Q.testFlight({}, ARGS, tech);
     Q.mobileAppAuditTable({}, ARGS, tech);
     Q.mobileOwnershipReport({}, {}, tech);
+    await expect(Q.storeChecklist({}, ARGS, tech)).resolves.toEqual({ items: [] });
+    expect(storeChecklist).toHaveBeenCalledWith('CRM', 'IOS');
     await expect(Q.mobileDistribution({}, ARGS, tech)).resolves.toEqual({ pub: 'doc' });
     expect(mobileApps).toHaveBeenCalled();
     expect(mobileApp).toHaveBeenCalledWith('CRM');
@@ -100,6 +107,24 @@ describe('what each operation passes on', () => {
     expect(addTestFlightBuildToGroup).toHaveBeenCalledWith('CRM', 'b1', 'g1', 'ops@duncit.com');
     expect(disableTestFlightPublicLink).toHaveBeenCalledWith('CRM', 'g1', 'ops@duncit.com');
     expect(applyMobileOwnership).toHaveBeenCalledWith('ops@duncit.com');
+  });
+});
+
+describe('Google Play declarations', () => {
+  it('records what a person says as that person, always for Android, then answers with the fresh checklist', async () => {
+    await expect(M.recordStoreDeclaration({}, ARGS, tech)).resolves.toEqual({ items: [] });
+    expect(recordStoreDeclaration).toHaveBeenCalledWith('CRM', { key: 'AD_ID', done: true, ad_id: 'NONE' }, 'ops@duncit.com');
+    expect(storeChecklist).toHaveBeenLastCalledWith('CRM', 'ANDROID');
+  });
+
+  it('answers a check that has no fix with an empty one, and dates the declarations as text', () => {
+    expect(mobileAppResolvers.ReleaseCheck.fix({})).toBe('');
+    expect(mobileAppResolvers.ReleaseCheck.fix({ fix: 'Do this' })).toBe('Do this');
+    const at = new Date('2026-12-20T10:00:00Z');
+    expect(mobileAppResolvers.StoreDeclarations.content_rating_at({ content_rating_at: at })).toBe('2026-12-20T10:00:00.000Z');
+    expect(mobileAppResolvers.StoreDeclarations.data_safety_at({ data_safety_at: null })).toBeNull();
+    expect(mobileAppResolvers.StoreDeclarations.data_safety_at({ data_safety_at: at })).toBe('2026-12-20T10:00:00.000Z');
+    expect(mobileAppResolvers.StoreDeclarations.content_rating_at({ content_rating_at: null })).toBeNull();
   });
 });
 

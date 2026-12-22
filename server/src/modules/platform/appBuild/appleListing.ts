@@ -23,6 +23,7 @@ export function appleListingOf(doc: IStoreListing): listings.AppleListing {
     description: doc.description,
     keywords: doc.keywords,
     whatsNew: doc.whats_new,
+    promotionalText: doc.promotional_text,
     supportUrl: doc.support_url,
     marketingUrl: doc.marketing_url,
     review: {

@@ -12,6 +12,7 @@ const STORE_LISTING_FIELDS = gql`
     description
     keywords
     whats_new
+    promotional_text
     copyright
     primary_category
     privacy_policy_url

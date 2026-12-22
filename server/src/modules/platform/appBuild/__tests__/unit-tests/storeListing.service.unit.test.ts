@@ -105,6 +105,16 @@ describe('updateStoreListing: text fields', () => {
     expect(doc.save).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps the promotional text to the 170 characters Apple allows', async () => {
+    const doc = fakeDoc();
+    withDoc(doc);
+    await updateStoreListing({ promotional_text: 'x'.repeat(LISTING_LIMITS.promotional_text) }, 'a');
+    expect(doc.promotional_text).toHaveLength(170);
+    await expect(updateStoreListing({ promotional_text: 'x'.repeat(171) }, 'a')).rejects.toMatchObject({
+      message: 'promotional_text is 171 characters; the stores allow 170.', ...rejection(),
+    });
+  });
+
   it.each(['visit https://duncit.com', 'www.duncit.com', '2026 duncit.com', 'http://x'])('refuses a copyright carrying a web address (%s)', async (copyright) => {
     withDoc(fakeDoc());
     await expect(updateStoreListing({ copyright }, 'a')).rejects.toMatchObject({

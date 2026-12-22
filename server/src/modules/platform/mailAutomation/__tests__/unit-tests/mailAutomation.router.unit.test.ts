@@ -4,6 +4,7 @@ import { logs } from '@observability/log';
 import { getUrlConfigs } from '@config/url-configs';
 import { intelGmailAccounts } from '@modules/ai/intel/connectors/gmail/gmailAccount.service';
 import { googleDriveAccounts } from '@modules/platform/googleDrive/googleDrive.accounts';
+import { warmupAccounts } from '@modules/platform/emailWarmup/warmup.accounts';
 import { oauthStatePurpose } from '../../gmail.oauth';
 import { mailAutomationService } from '../../mailAutomation.service';
 import { buildGmailOAuthRouter } from '../../mailAutomation.router';
@@ -13,6 +14,7 @@ jest.mock('../../mailAutomation.service', () => ({ mailAutomationService: { comp
 jest.mock('../../gmail.oauth', () => ({ ...jest.requireActual('../../gmail.oauth'), oauthStatePurpose: jest.fn() }));
 jest.mock('@modules/ai/intel/connectors/gmail/gmailAccount.service', () => ({ intelGmailAccounts: { callbackRedirect: jest.fn() } }));
 jest.mock('@modules/platform/googleDrive/googleDrive.accounts', () => ({ GOOGLE_DRIVE_PURPOSE: 'google_drive_connect', googleDriveAccounts: { callbackRedirect: jest.fn() } }));
+jest.mock('@modules/platform/emailWarmup/warmup.accounts', () => ({ warmupAccounts: { callbackRedirect: jest.fn() } }));
 jest.mock('@observability/log', () => ({ logs: { server: { error: jest.fn() } } }));
 
 const app = express().use('/gmail', buildGmailOAuthRouter());
@@ -71,6 +73,16 @@ describe('the Gmail OAuth callback', () => {
 });
 
 describe('the flows that share the callback', () => {
+  it('hands an Email Warm-up mailbox to the warm-up pool, and to nothing else', async () => {
+    (oauthStatePurpose as jest.Mock).mockReturnValue('email_warmup_connect');
+    (warmupAccounts.callbackRedirect as jest.Mock).mockResolvedValue('https://communications.duncit.test/emails/warm-up?selectedtab=mailboxes&connected=a%40duncit.test');
+    const url = await land('?code=c&state=signed');
+    expect(url.pathname).toBe('/emails/warm-up');
+    expect(warmupAccounts.callbackRedirect).toHaveBeenCalledWith({ code: 'c', state: 'signed', denied: '' });
+    expect(googleDriveAccounts.callbackRedirect).not.toHaveBeenCalled();
+    expect(complete).not.toHaveBeenCalled();
+  });
+
   it('hands a Google Drive connection to the Drive accounts with what Google sent', async () => {
     (oauthStatePurpose as jest.Mock).mockReturnValue('google_drive_connect');
     (googleDriveAccounts.callbackRedirect as jest.Mock).mockResolvedValue('https://marketing.duncit.test/studio/google-drive?tab=accounts&connected=admin%40duncit.test');

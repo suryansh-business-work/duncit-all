@@ -42,7 +42,8 @@ function gmailErrorMessage(status: number, body: string): string {
   return `Gmail API ${status}: ${body.slice(0, 300)}`;
 }
 
-async function gmailFetch<T>(token: string, path: string, init?: RequestInit): Promise<T> {
+/** One authenticated Gmail REST call (Email Warm-up uses it too). */
+export async function gmailFetch<T>(token: string, path: string, init?: RequestInit): Promise<T> {
   const resp = await outboundFetch('Gmail', `${API_BASE}${path}`, {
     ...init,
     headers: {
@@ -419,7 +420,7 @@ export async function getMessage(token: string, id: string): Promise<InboundMess
  * accent in a subject line renders as mojibake in most clients. Character
  * codes rather than a regex: the regex form needs control-character escapes
  * and reads far worse than the loop. */
-function encodeHeader(value: string): string {
+export function encodeHeader(value: string): string {
   let printableAscii = true;
   for (const char of value) {
     const code = Number(char.codePointAt(0));

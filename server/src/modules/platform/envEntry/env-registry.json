@@ -3076,6 +3076,19 @@
           ]
         },
         {
+          "name": "communications",
+          "label": "Communications console",
+          "hint": "e.g. https://communications.duncit.com (blank: the server's own setting, then https://communications.duncit.com or its staging twin)",
+          "envKey": "COMMUNICATIONS_URL",
+          "description": "Where Email Warm-up sends the operator back after connecting a Gmail mailbox with Google.",
+          "validation": {
+            "type": "url"
+          },
+          "usedIn": [
+            "server/src/config/url-configs.ts"
+          ]
+        },
+        {
           "name": "tests",
           "label": "Tests console",
           "hint": "e.g. https://tests.duncit.com (blank: the server's own setting, then https://tests.duncit.com or its staging twin)",

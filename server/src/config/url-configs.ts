@@ -27,6 +27,7 @@ const developmentUrls = {
   financeUrl: 'http://localhost:2008',
   loyaltyUrl: 'http://localhost:2047',
   supportUrl: 'http://localhost:2010',
+  communicationsUrl: 'http://localhost:2035',
   supportEmail: 'support@duncit.local',
   fromEmail: 'Duncit <noreply@duncit.local>',
 };
@@ -56,6 +57,7 @@ const productionUrls = {
   financeUrl: 'https://finance.duncit.com',
   loyaltyUrl: 'https://loyalty.duncit.com',
   supportUrl: 'https://support.duncit.com',
+  communicationsUrl: 'https://communications.duncit.com',
   supportEmail: 'support@duncit.com',
   fromEmail: 'Duncit <noreply@duncit.com>',
 };
@@ -72,7 +74,7 @@ type ProductionUrls = typeof productionUrls;
 const STAGING_TWINS = [
   'adminUrl', 'mwebUrl', 'partnersUrl', 'adsUrl', 'websiteUrl', 'earnwithUrl', 'adsSiteUrl', 'partnersSiteUrl',
   'techUrl', 'testsUrl', 'marketingUrl', 'ecommUrl', 'productsUrl', 'intelUrl', 'uploadsUrl', 'podsUrl',
-  'financeUrl', 'loyaltyUrl', 'supportUrl',
+  'financeUrl', 'loyaltyUrl', 'supportUrl', 'communicationsUrl',
 ] as const satisfies readonly (keyof ProductionUrls)[];
 
 /** https://admin.duncit.com → https://staging.admin.duncit.com. */
@@ -154,6 +156,8 @@ export async function getUrlConfigs() {
     financeUrl: await configValue('FINANCE_URL', defaults.financeUrl),
     loyaltyUrl: await configValue('LOYALTY_URL', defaults.loyaltyUrl),
     supportUrl: await configValue('SUPPORT_URL', defaults.supportUrl),
+    // The Communications console (communications.duncit.com) — where Email Warm-up's Gmail connection returns to.
+    communicationsUrl: await configValue('COMMUNICATIONS_URL', defaults.communicationsUrl),
     supportEmail: await configValue('SUPPORT_EMAIL', defaults.supportEmail),
     mail: {
       host: await getRuntimeEnvValue('SMTP_HOST'),

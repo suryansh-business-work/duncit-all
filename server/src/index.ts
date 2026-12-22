@@ -29,6 +29,7 @@ import { aiLimitPlugin } from '@modules/ai/aiLimits/aiLimits.plugin';
 import { graphqlMonitorPlugin } from '@modules/platform/graphqlMonitor/graphqlMonitor.plugin';
 import { startGraphqlMonitorFlusher } from '@modules/platform/graphqlMonitor/graphqlMonitor.flusher';
 import { startMailAutomationScheduler } from '@modules/platform/mailAutomation/mailAutomation.poller';
+import { startEmailWarmupScheduler } from '@modules/platform/emailWarmup/warmup.engine';
 import { startSocialAccountsScheduler } from '@modules/crm/marketing/social/social.scheduler';
 import { startSocialAutomationScheduler } from '@modules/crm/marketing/social/social.automation.scheduler';
 import { startSocialFollowersScheduler } from '@modules/crm/marketing/social/followers/follower.scheduler';
@@ -834,6 +835,10 @@ async function bootstrap() {
   // Mail automation: read each connected Gmail mailbox forward from its cursor,
   // open a ticket for every new conversation and acknowledge it once.
   startMailAutomationScheduler();
+
+  // Email warm-up: send the pool's due warm-up mail, file and answer it in the
+  // receiving Gmail mailboxes, refresh each mailbox's health.
+  startEmailWarmupScheduler();
 
   // AI portal automation: wake runs whose delay is up, time out unanswered waits.
   startAutomationScheduler();

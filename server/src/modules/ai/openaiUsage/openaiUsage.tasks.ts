@@ -76,6 +76,18 @@ export const OPENAI_TASKS = {
     description: 'Drafts email template markup for the Communications portal.',
     when_off: ADMIN_ERROR,
   },
+  'communications.warmup_compose': {
+    label: 'Email warm-up mail',
+    module: 'Communications',
+    description: 'Writes each new warm-up email (subject and body) a pool mailbox sends, in Communications › Email › Warm-up.',
+    when_off: 'No new warm-up mail is sent; each skipped send is logged with the reason in the warm-up logs.',
+  },
+  'communications.warmup_reply': {
+    label: 'Email warm-up reply',
+    module: 'Communications',
+    description: 'Writes the reply a pool mailbox sends back in the same thread, in Communications › Email › Warm-up.',
+    when_off: 'Warm-up mail is still opened and rescued from Spam, but no reply is sent; each skipped reply is logged.',
+  },
   'ai.rich_text': {
     label: 'Rich text improvement',
     module: 'Portal Tools',

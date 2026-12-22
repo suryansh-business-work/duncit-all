@@ -58,7 +58,7 @@ export default function AppOverview({ app }: Readonly<{ app: MobileApp }>) {
         {platforms.map((platform) => (
           <Card key={platform.platform} sx={{ flex: 1 }}>
             <CardContent>
-              <PlatformFacts platform={platform} />
+              <PlatformFacts app={app.app} platform={platform} />
             </CardContent>
           </Card>
         ))}

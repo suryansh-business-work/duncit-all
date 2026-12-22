@@ -17,7 +17,8 @@ import { outboundFetch } from '@utils/outboundFetch';
  * records, the env connection test proves the key, and both call in here.
  */
 
-const API = 'https://api.appstoreconnect.apple.com/v1';
+const ORIGIN = 'https://api.appstoreconnect.apple.com';
+const API = `${ORIGIN}/v1`;
 
 /** Apple gets no longer than this per call. */
 const TIMEOUT_MS = 60_000;
@@ -103,18 +104,36 @@ export function isTransientAscError(err: unknown): boolean {
   return err instanceof GraphQLError && err.extensions?.code === 'BAD_GATEWAY';
 }
 
+/** One error object in Apple's answer, as far as it is read. */
+interface AscApiError {
+  detail?: string;
+  title?: string;
+  meta?: { associatedErrors?: Record<string, AscApiError[]> };
+}
+
+/**
+ * Everything Apple said was wrong. A refused review submission names the real
+ * problems (no screenshots, no age rating) in `meta.associatedErrors`, not in
+ * the headline error, so those are read too.
+ */
+function reasonOf(body: { errors?: AscApiError[] }): string {
+  const errors = Array.isArray(body.errors) ? body.errors : [];
+  const associated = errors.flatMap((e) => Object.values(e.meta?.associatedErrors ?? {}).flat());
+  const texts = [...errors, ...associated].map((e) => String(e.detail ?? e.title ?? '')).filter(Boolean);
+  return [...new Set(texts)].join(' · ') || 'no reason given';
+}
+
 async function call(token: string, path: string, init: RequestInit = {}): Promise<any> {
-  const res = await outboundFetch(STORE, `${API}${path}`, {
+  // App availability lives under /v2; every other path here is /v1.
+  const url = path.startsWith('/v2/') ? `${ORIGIN}${path}` : `${API}${path}`;
+  const res = await outboundFetch(STORE, url, {
     ...init,
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (res.status === 204) return {};
   const data: any = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const first = Array.isArray(data?.errors) ? data.errors[0] : null;
-    throw new AscError(res.status, String(first?.detail ?? first?.title ?? 'no reason given'));
-  }
+  if (!res.ok) throw new AscError(res.status, reasonOf(data));
   return data;
 }
 
@@ -132,6 +151,8 @@ export const asc = {
   patch: (token: string, path: string, data: unknown) =>
     call(token, path, { method: 'PATCH', body: JSON.stringify({ data }) }),
   delete: (token: string, path: string) => call(token, path, { method: 'DELETE' }),
+  /** A whole JSON:API document, for the calls that carry `included` beside `data`. */
+  document: (token: string, path: string, body: unknown) => call(token, path, { method: 'POST', body: JSON.stringify(body) }),
 };
 
 /** The App Store Connect app record for a bundle id, or null when none exists yet. */

@@ -77,6 +77,7 @@ beforeEach(() => {
         production: true, can_release: false, organizations: ['Duncit (LC0123abcd)'], release_notes: 'Fixes',
         checks: [
           { key: 'distribution', status: 'BLOCK', detail: 'Confirm the private distribution first.' },
+          { key: 'android_16kb', status: 'BLOCK', detail: 'Not aligned to 16 KB: libjsiudp.so.', fix: 'Link with max-page-size=16384.' },
           { key: 'testing', status: 'WARN', detail: 'No internal test of this build.' },
           { key: 'build', status: 'PASS', detail: '' },
         ],
@@ -125,7 +126,7 @@ describe('what it reports', () => {
     expect(crm.targets).toEqual([
       {
         target: 'PLAY_PRODUCTION', production: true, can_release: false,
-        blockers: ['distribution: Confirm the private distribution first.'], warnings: ['testing: No internal test of this build.'],
+        blockers: ['distribution: Confirm the private distribution first.', 'android_16kb: Not aligned to 16 KB: libjsiudp.so. Fix: Link with max-page-size=16384.'], warnings: ['testing: No internal test of this build.'],
         organizations: ['Duncit (LC0123abcd)'], release_notes: 'Fixes',
       },
     ]);

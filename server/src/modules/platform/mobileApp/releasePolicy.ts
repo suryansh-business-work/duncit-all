@@ -12,6 +12,8 @@ import {
 } from '@modules/platform/appBuild/appRegistry';
 import { distributionStateOf, mobileAppState, setupGaps } from './mobileApp.state';
 import { readPublicVisibility } from './mobileApp.visibility';
+import { block, pass, warn, type ReleaseCheck, type ReleaseCheckStatus } from './releaseCheck';
+import { checklistPolicyItems } from './storeChecklist';
 
 /**
  * The rules no release may break, checked on the server from the stored build
@@ -19,20 +21,9 @@ import { readPublicVisibility } from './mobileApp.visibility';
  * the same checks; this is what enforces them.
  */
 
-export type ReleaseCheckStatus = 'PASS' | 'WARN' | 'BLOCK';
+export { pass, warn, block, type ReleaseCheck, type ReleaseCheckStatus };
 
-export interface ReleaseCheck {
-  key: string;
-  status: ReleaseCheckStatus;
-  /** Why, in a sentence. Empty when it passed. */
-  detail: string;
-}
-
-export const pass = (key: string, detail = ''): ReleaseCheck => ({ key, status: 'PASS', detail });
-export const warn = (key: string, detail: string): ReleaseCheck => ({ key, status: 'WARN', detail });
-export const block = (key: string, detail: string): ReleaseCheck => ({ key, status: 'BLOCK', detail });
-
-type ReleasableBuild = Pick<IAppBuild, 'app' | 'bundle_id'>;
+type ReleasableBuild = Pick<IAppBuild, 'app' | 'platform' | 'bundle_id' | 'build_no' | 'version' | 'artifacts'>;
 
 /**
  * The artifact is this app's own: it was built under the identifier set for its
@@ -92,7 +83,13 @@ async function distributionCheck(app: AppBuildApp, target: MobileReleaseTarget):
 
 /** The checks every push obeys, whichever door it came through. */
 export async function policyChecks(build: ReleasableBuild, target: MobileReleaseTarget): Promise<ReleaseCheck[]> {
-  return Promise.all([identityCheck(build, target), distributionCheck(appOf(build.app), target)]);
+  const [identity, distribution, listing] = await Promise.all([
+    identityCheck(build, target),
+    distributionCheck(appOf(build.app), target),
+    // What the store itself will ask for is checked on a production push only.
+    isProductionTarget(target) ? checklistPolicyItems(build) : Promise.resolve([]),
+  ]);
+  return [identity, distribution, ...listing];
 }
 
 /** Refuse a push that breaks a rule, naming every rule it breaks. */

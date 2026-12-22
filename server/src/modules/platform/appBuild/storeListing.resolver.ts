@@ -9,6 +9,7 @@ import {
   updateStoreListing,
 } from './storeListing.service';
 import { publishStoreListing } from './storeListing.publish';
+import { storeAssetPlan, syncStoreAssets } from './storeAssets.sync';
 
 // The listing feeds the store pushes, which are a Tech-portal capability.
 const LISTING_MANAGE = ['SUPER_ADMIN', 'TECH_MANAGER'];
@@ -24,6 +25,10 @@ export const storeListingResolvers = {
     storeListing: async (_p: unknown, args: ListingScope, ctx: GraphQLContext) => {
       requireRole(ctx, LISTING_MANAGE);
       return pubStoreListing(await getStoreListing(args.app ?? 'DUNCIT', args.platform));
+    },
+    storeAssetPlan: (_p: unknown, args: { app: AppBuildApp; platform: AppBuildPlatform }, ctx: GraphQLContext) => {
+      requireRole(ctx, LISTING_MANAGE);
+      return storeAssetPlan(args.app, args.platform);
     },
     appStoreCategories: (_p: unknown, args: Pick<ListingScope, 'app'>, ctx: GraphQLContext) => {
       requireRole(ctx, LISTING_MANAGE);
@@ -42,6 +47,14 @@ export const storeListingResolvers = {
       return pubStoreListing(
         await updateStoreListing(args.input, user.email ?? user.id, args.app ?? 'DUNCIT', args.platform)
       );
+    },
+    syncStoreAssets: (
+      _p: unknown,
+      args: { app: AppBuildApp; platform: AppBuildPlatform; send: boolean },
+      ctx: GraphQLContext
+    ) => {
+      const user = requireRole(ctx, LISTING_MANAGE);
+      return syncStoreAssets(args.app, args.platform, args.send, user.email ?? user.id);
     },
     publishStoreListing: (
       _p: unknown,

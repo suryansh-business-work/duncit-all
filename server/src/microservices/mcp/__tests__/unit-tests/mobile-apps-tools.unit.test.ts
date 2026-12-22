@@ -70,8 +70,11 @@ describe('parity with the screens', () => {
 
   it('has every operation the module declares, by its own name', () => {
     const declared = declaredBy('mobileAppTypeDefs');
-    expect(declared).toHaveLength(19);
-    expect(declared.filter((operation) => !tools.has(operation))).toEqual(['MUTATION:confirmMobileDistribution']);
+    expect(declared).toHaveLength(23);
+    expect(declared.filter((operation) => !tools.has(operation))).toEqual([
+      'MUTATION:recordStoreDeclaration',
+      'MUTATION:confirmMobileDistribution',
+    ]);
     expect(declared.map((operation) => tools.get(operation)?.name)).toEqual(
       expect.arrayContaining(['tech_mobile_apps', 'tech_release_preflight', 'tech_update_mobile_distribution', 'tech_test_flight'])
     );
@@ -99,6 +102,8 @@ describe('what may not run without a person', () => {
     'triggerAppBuild',
     'updateStoreReleaseSettings',
     'publishStoreListing',
+    'syncStoreAssets',
+    'setMobileAvailability',
   ])('%s waits for mcp_confirm', (field) => {
     expect(tools.get(`MUTATION:${field}`)?.confirm).toBe(true);
   });
@@ -116,12 +121,13 @@ describe('what may not run without a person', () => {
     'checkMobileVisibility',
     'logStoreRejection',
     'publishStoreListing',
+    'syncStoreAssets',
   ])('%s says it reaches outside Duncit', (field) => {
     expect(tools.get(`MUTATION:${field}`)?.outward).toBe(true);
   });
 
   it('what only changes Duncit’s own records does not claim to', () => {
-    for (const field of ['updateMobileDistribution', 'applyMobileOwnership', 'updateStoreListing', 'resolveStoreIssue', 'updateAppBuildSettings']) {
+    for (const field of ['updateMobileDistribution', 'applyMobileOwnership', 'setMobileAvailability', 'updateStoreListing', 'resolveStoreIssue', 'updateAppBuildSettings']) {
       expect(tools.get(`MUTATION:${field}`)?.outward).toBe(false);
     }
   });
@@ -138,6 +144,7 @@ describe('what is left to CI or to a person', () => {
     ['reportAppBuild', 'called by CI'],
     ['appBuildUploadAuth', 'called by CI'],
     ['confirmMobileDistribution', 'only a person'],
+    ['recordStoreDeclaration', 'only a person who made the declaration'],
   ])('%s is never a tool', (field, reason) => {
     expect(deniedReason(field)).toContain(reason);
     expect(tools.has(`MUTATION:${field}`)).toBe(false);

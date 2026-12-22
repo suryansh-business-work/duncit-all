@@ -7,6 +7,7 @@ import { formatDateTime } from '@duncit/app-settings';
 import { parseApiError } from '@duncit/utils';
 import StoreListingForm from './store-listing.form';
 import PublishListingCard from './PublishListingCard';
+import SyncAssetsCard from './SyncAssetsCard';
 import { APP_STORE_CATEGORIES, STORE_LISTING, UPDATE_STORE_LISTING } from './queries';
 import type { AppBuildPlatform } from '../queries';
 import { DISTRIBUTION_KEY } from '../../mobile-apps/labels';
@@ -89,6 +90,7 @@ export default function StoreListingPage({ app, platform }: Readonly<Props>) {
           )}
         </CardContent>
       </Card>
+      {listing && <SyncAssetsCard app={app} platform={platform} />}
       {listing && <PublishListingCard app={app} platform={platform} />}
     </Box>
   );

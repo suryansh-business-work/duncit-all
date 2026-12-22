@@ -273,6 +273,9 @@ jobs:
           filters: |
             server:
               - 'server/**'
+              - 'app/mobile-app/store/**'
+              - 'app/crm-app/store/**'
+              - 'app/studio-app/store/**'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'

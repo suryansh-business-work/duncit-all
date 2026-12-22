@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation } from '@apollo/client/react';
 import { useTranslation } from '@duncit/shell';
-import { notifyError, notifySuccess } from '@duncit/dialogs';
+import { notify, notifyError } from '@duncit/dialogs';
 import { parseApiError } from '@duncit/utils';
 import { PUSH_APP_BUILD_TO_APP_STORE, PUSH_APP_BUILD_TO_PLAY_STORE } from '../../app-builds/queries';
 import { SUBMIT_LATEST_BUILD_TO_STORE, type ReleaseStore } from '../../app-builds/releases/queries';
@@ -48,7 +48,8 @@ export function useReleaseAction(onReleased: () => void) {
   const release = async (request: ReleaseRequest, preflight: ReleasePreflight, rolloutPct: number | null) => {
     try {
       await send(request, preflight, rolloutPct);
-      notifySuccess(t('techMobile.releaseStarted', { vars: { build: preflight.build_no, version: preflight.version } }));
+      // The server has only queued it: success is what the build's own row says once the store accepts.
+      notify(t('techMobile.releaseQueued', { vars: { build: preflight.build_no, version: preflight.version } }), 'info', 8000);
       onReleased();
     } catch (err) {
       notifyError(parseApiError(err));

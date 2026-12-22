@@ -5,6 +5,8 @@ import { DuncitTabs, useTabParam, type DuncitTabItem } from '@duncit/tabs';
 import ReleasesPanel from '../../app-builds/releases/ReleasesPanel';
 import type { AppBuildPlatform } from '../../app-builds/queries';
 import type { MobileApp } from '../queries';
+import PreflightButton from '../checklist/PreflightButton';
+import CustomAppGuide from '../release/CustomAppGuide';
 import ReleaseHistory from './ReleaseHistory';
 
 type View = 'store' | 'history';
@@ -28,6 +30,10 @@ export default function PlatformReleases({ app, platform }: Readonly<Props>) {
   const store = platform === 'IOS' ? 'APP_STORE' : 'GOOGLE_PLAY';
   return (
     <Stack spacing={2}>
+      {platform === 'IOS' && <CustomAppGuide app={app} />}
+      <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
+        <PreflightButton app={app} platform={platform} />
+      </Stack>
       <DuncitTabs {...tabs} aria-label={t('techMobile.releasesViews')} />
       {tabs.value === 'store' ? <ReleasesPanel app={app} store={store} /> : <ReleaseHistory app={app} platform={platform} />}
     </Stack>

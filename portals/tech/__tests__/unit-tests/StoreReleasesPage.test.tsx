@@ -105,7 +105,8 @@ describe('Release actions', () => {
       app: 'DUNCIT',
       confirm: { app: 'DUNCIT', identifier: 'test.example.app', version: '1.2.0', idempotency_key: expect.any(String) },
     });
-    expect(ops.notifySuccess).toHaveBeenCalledWith(expect.stringContaining('DUN-BLD-1'));
+    expect(ops.notify).toHaveBeenCalledWith(expect.stringContaining('DUN-BLD-1'), 'info', 8000);
+    expect(ops.notifySuccess).not.toHaveBeenCalled();
   });
 
   it('reports a refused submit and keeps the check open', async () => {

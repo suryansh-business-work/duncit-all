@@ -111,6 +111,8 @@ export const mobileAppTypeDefs = gql`
     connection_message: String!
     connection_checked_at: String
     connection_checked_by: String!
+    "Where this application is sold. The App Store is set to it on every release; Google Play's countries are only compared."
+    availability: MobileAvailability!
   }
 
   "One of the two mobile applications."
@@ -213,6 +215,78 @@ export const mobileAppTypeDefs = gql`
     key: String!
     status: ReleaseCheckStatus!
     detail: String!
+    "What to do about it, exactly. Empty when there is nothing to do."
+    fix: String!
+  }
+
+  "Where an application is sold: India only (the default) or everywhere its store allows."
+  enum MobileAvailability {
+    INDIA
+    GLOBAL
+  }
+
+  enum AdIdAnswer {
+    "Nobody recorded the Advertising ID answer yet."
+    UNSET
+    USES
+    NONE
+  }
+
+  enum StoreDeclarationKey {
+    CONTENT_RATING
+    DATA_SAFETY
+    AD_ID
+  }
+
+  "What a person recorded from Google Play's App content page. Play has no API for any of it."
+  type StoreDeclarations {
+    content_rating_at: String
+    data_safety_at: String
+    ad_id: AdIdAnswer!
+  }
+
+  """
+  The pre-flight check of one application on one store: every item the store wants before a release, pass / warn / block, each
+  with its exact fix. Checks the newest releasable build's binary (16 KB alignment, Advertising ID, icon) when there is one.
+  """
+  type StoreChecklist {
+    app: AppBuildApp!
+    platform: AppBuildPlatform!
+    build_no: String!
+    version: String!
+    items: [ReleaseCheck!]!
+    "False while any item blocks. The release button stays off until it is true."
+    can_submit: Boolean!
+    "Android only."
+    declarations: StoreDeclarations
+  }
+
+  """
+  One line of the Status table: an application on one store, with what the store says about it and what the pre-flight check would stop a
+  release on. A store or a check that could not be read puts the reason in the error field.
+  """
+  type StoreStatusRow {
+    app: AppBuildApp!
+    app_name: String!
+    platform: AppBuildPlatform!
+    store: ReleaseStore!
+    configured: Boolean!
+    "The release the row is about: one in flight first, then the live one. Empty when the store lists none."
+    version: String!
+    build_number: String!
+    state: MobileReleaseState
+    "The store's own word for the state."
+    store_state: String!
+    rollout_pct: Int
+    "The newest version everyone can update to. Empty when none is known."
+    live_version: String!
+    last_submit_at: String
+    availability: String!
+    "The pre-flight items that block a release."
+    blockers: [ReleaseCheck!]!
+    warning_count: Int!
+    error: String!
+    fetched_at: String!
   }
 
   "Exactly what a release would send, where, and everything in its way."
@@ -408,6 +482,20 @@ export const mobileAppTypeDefs = gql`
       "PLAY_* takes an Android build; TESTFLIGHT and APP_REVIEW take an iOS one."
       target: MobileReleaseTarget!
     ): ReleasePreflight!
+    """
+    The pre-flight check of one application on one store: store listing, App Review details, age rating, build and icon,
+    16 KB alignment and Advertising ID of the Android bundle. Reads only. Tech/Super admin only.
+    """
+    storeChecklist(app: AppBuildApp!, platform: AppBuildPlatform!): StoreChecklist!
+    """
+    Every application on Android and iOS in one list: version, what the store says (in review, waiting for review, live), when it was
+    last sent, and the pre-flight items that block. Read from Google Play and App Store Connect; refresh reads the live versions again.
+    Reads only. Tech/Super admin only.
+    """
+    storeStatusTable(
+      "True reads the live versions from the stores again instead of the five-minute copy."
+      refresh: Boolean = false
+    ): [StoreStatusRow!]!
     "The production preflight of an application's newest releasable build on one store: what submitLatestBuildToStore would send. Tech/Super admin only."
     latestReleasePreflight(
       "Whose build: any AppBuildApp."
@@ -437,6 +525,29 @@ export const mobileAppTypeDefs = gql`
   }
 
   extend type Mutation {
+    """
+    Choose where an application is sold: India only or Global. The App Store is
+    set to it on the next release; Google Play's API cannot change a live app's
+    countries, so there it is only checked. Tech/Super admin only.
+    """
+    setMobileAvailability(
+      app: AppBuildApp!
+      platform: AppBuildPlatform!
+      availability: MobileAvailability!
+    ): MobileApp!
+    """
+    Record that a person made one of Google Play's App content declarations (content rating, data safety, Advertising ID)
+    in the Play Console, or take that back. Play has no API for them, so the server only keeps the person's word.
+    Human only: never an assistant. Tech/Super admin only.
+    """
+    recordStoreDeclaration(
+      app: AppBuildApp!
+      key: StoreDeclarationKey!
+      "False takes a recorded declaration back."
+      done: Boolean! = true
+      "With AD_ID when done: USES or NONE, as the Play Console shows it."
+      ad_id: AdIdAnswer
+    ): StoreChecklist!
     """
     Save a private application's organizations and setup progress on one store.
     Saving an Organization ID never counts as the store's own setting being

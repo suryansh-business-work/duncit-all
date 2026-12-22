@@ -179,6 +179,7 @@ export const appConfig = {
       icon: 'installMobile',
       children: [
         { label: 'Overview', labelKey: 'shell.nav.overview', to: '/mobile-apps', icon: 'dashboard' },
+        { label: 'Status', labelKey: 'techMobile.navStatus', to: `${MOBILE_APPS_PATH}/status`, icon: 'speed' },
         ...MOBILE_APP_LIST.map((entry) => ({
           label: entry.label, labelKey: entry.labelKey,
           to: `${MOBILE_APPS_PATH}/${entry.slug}`, icon: entry.icon, featured: true,

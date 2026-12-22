@@ -154,6 +154,9 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // "I opened the store's console and it is private" is a person's own word, and
   // what lets Duncit CRM out. An agent saving the setup must never also vouch for it.
   ['confirmMobileDistribution', 'only a person who checked the store console confirms that Duncit CRM is private'],
+  // Content rating, data safety and the Advertising ID answer are legal declarations the Play
+  // Console takes from a person; Play has no API to read them, so this is only the person's word.
+  ['recordStoreDeclaration', 'only a person who made the declaration in the Play Console records it'],
   ['requestDbBackupDownload', 'returns a link to a full database archive'],
   ['startE2eRun', 'hands the E2E workflow its test credentials; CI only'],
   // The unit-test reporter's writes: a CI run records what it ran, not a person.

@@ -24,6 +24,7 @@ import { mobileAppAuditTable } from '../../mobileApp.audit';
 import { mobileAppConfig } from '../../mobileApp.config';
 import { MobileAppStateModel } from '../../mobileApp.model';
 import { mobileApp, mobileApps, testMobileConnection } from '../../mobileApp.service';
+import { setMobileAvailability } from '../../availability';
 import { applyMobileOwnership, mobileOwnershipReport } from '../../ownership';
 import { changePlayRollout, mobileReleaseHistory } from '../../releaseHistory';
 
@@ -227,5 +228,16 @@ describe('record ownership', () => {
     await legacy({ bundle_id: 'com.duncit.mobile' });
     await legacy({ bundle_id: '' });
     expect(await mobileOwnershipReport()).toMatchObject({ provable_builds: 0, mismatched_builds: 0 });
+  });
+});
+
+describe('where an application is sold', () => {
+  it('is India only until someone chooses otherwise, per platform, and the choice is audited', async () => {
+    const before = await mobileApp('CRM');
+    expect([before.android.availability, before.ios.availability]).toEqual(['INDIA', 'INDIA']);
+    await setMobileAvailability('CRM', 'IOS', 'GLOBAL', 'ops');
+    const after = await mobileApp('CRM');
+    expect([after.android.availability, after.ios.availability]).toEqual(['INDIA', 'GLOBAL']);
+    expect((await mobileAppAuditTable('CRM')).rows[0]).toMatchObject({ action: 'AVAILABILITY_CHANGED', platform: 'IOS', summary: 'Availability set to GLOBAL.' });
   });
 });

@@ -86,6 +86,10 @@ const CONFIRM_FIELDS = new Set([
   'notifyOutdatedAppUsers',
   // Rewrites an app's public page on Google Play or the App Store: what everyone browsing the store sees.
   'publishStoreListing',
+  // Uploads the store images kept in the repository and sends the listing to Google Play or the App Store.
+  'syncStoreAssets',
+  // Decides where an app is sold: the next App Store release is set to it.
+  'setMobileAvailability',
   // An order a staff member places for a shopper (it can spend coins), a repeat order that
   // charges again on its own, and a table's food order: each is money the person agreed to.
   'storePlaceOrder',
@@ -537,6 +541,7 @@ const OUTWARD_WORDS = new Set([
  * notifies everybody on it.
  */
 const OUTWARD_FIELDS = new Set([
+  'syncStoreAssets',
   // An in-app notice that is also pushed to people's phones (scope GLOBAL: every active member).
   'createNotification',
   // Google Drive: every change is made in Google's Drive, and a share can email the person.

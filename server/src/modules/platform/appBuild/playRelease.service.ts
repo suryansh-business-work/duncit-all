@@ -22,6 +22,7 @@ import { applyPlayListing, playListingOf, type PlayListing } from './googlePlayL
 import { ROLLOUT_PCT } from './store.limits';
 import { getStoreListing, requirePlayListing } from './storeListing.service';
 import { announceRelease, badInput, releasableBuild, storedArtifactPath } from './releaseGuards';
+import { markResubmitted } from './storeRelease.resubmitted';
 
 /**
  * Pushing a build's stored AAB to Google Play from the Tech portal.
@@ -155,6 +156,7 @@ async function runRelease({ build, index, cfg, aabPath, track, by, listing, roll
     error,
   });
   if (isProductionTarget(playTarget(track))) await freeReleaseLock(app, 'ANDROID', lockOwner(build, index));
+  if (!error && track === 'PRODUCTION') await markResubmitted(app, 'GOOGLE_PLAY', build.build_no, by);
   const where = `${STORE} ${TRACK_LABEL[track]}`;
   const who = `${appLabel(app)}Android v${build.version} (${build.build_no})`;
   const waiting = draft ? ' as a draft — roll it out in the Play Console' : '';

@@ -12,6 +12,7 @@ const STORE_LISTING_FIELDS = gql`
     description
     keywords
     whats_new
+    promotional_text
     copyright
     primary_category
     privacy_policy_url
@@ -70,6 +71,36 @@ export const PUBLISH_STORE_LISTING = gql`
       platform
       app_details_sent
       version_details_sent
+    }
+  }
+`;
+
+/** What the repository holds for this app and store, against what the Store Listing already has. */
+export const STORE_ASSET_PLAN = gql`
+  query StoreAssetPlan($app: AppBuildApp!, $platform: AppBuildPlatform!) {
+    storeAssetPlan(app: $app, platform: $platform) {
+      field
+      label
+      status
+      count
+      detail
+    }
+  }
+`;
+
+/** Upload the repository's store images to the Store Listing, then send the listing to the store. */
+export const SYNC_STORE_ASSETS = gql`
+  mutation SyncStoreAssets($app: AppBuildApp!, $platform: AppBuildPlatform!, $send: Boolean!) {
+    syncStoreAssets(app: $app, platform: $platform, send: $send) {
+      sent
+      send_error
+      items {
+        field
+        label
+        status
+        count
+        detail
+      }
     }
   }
 `;

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isPhoneE164 } from '@duncit/regex';
 import type { AppBuildPlatform } from '../queries';
 
 /** Character and count limits, the stores' own. The server checks the same numbers on save. */
@@ -9,6 +10,7 @@ export const LISTING_LIMITS = {
   description: 4000,
   keywords: 100,
   whats_new: 500,
+  promotional_text: 170,
   copyright: 100,
   review_notes: 4000,
   screenshots: 10,
@@ -21,6 +23,7 @@ export interface StoreListingMessages {
   copyrightNoUrl: string;
   invalidUrl: string;
   invalidEmail: string;
+  invalidPhone: string;
   tooFewImages: (min: number) => string;
   tooManyImages: (max: number) => string;
 }
@@ -77,13 +80,14 @@ export const storeListingSchema = (m: StoreListingMessages, { platform, supports
       description: needed(LISTING_LIMITS.description, m),
       keywords: text(LISTING_LIMITS.keywords, m),
       whats_new: text(LISTING_LIMITS.whats_new, m),
+      promotional_text: text(LISTING_LIMITS.promotional_text, m),
       copyright: (apple ? needed(LISTING_LIMITS.copyright, m) : text(LISTING_LIMITS.copyright, m)).refine((v) => !URL_LIKE.test(v), m.copyrightNoUrl),
       primary_category: apple ? neededPlain(m) : plain(),
       privacy_policy_url: apple ? neededHttpsUrl(m) : httpsUrl(m),
       support_url: apple ? neededHttpsUrl(m) : httpsUrl(m),
       marketing_url: httpsUrl(m),
       contact_email: neededPlain(m).refine((v) => EMAIL.safeParse(v).success, m.invalidEmail),
-      contact_phone: apple ? neededPlain(m) : plain(),
+      contact_phone: (apple ? neededPlain(m) : plain()).refine((v) => v === '' || isPhoneE164(v), m.invalidPhone),
       review_first_name: apple ? neededPlain(m) : plain(),
       review_last_name: apple ? neededPlain(m) : plain(),
       demo_account_name: plain(),

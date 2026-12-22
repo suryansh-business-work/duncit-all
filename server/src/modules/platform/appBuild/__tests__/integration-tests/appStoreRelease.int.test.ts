@@ -28,23 +28,24 @@ jest.mock('@modules/platform/appBuild/ascBuildUpload.gateway', () => ({
 }));
 jest.mock('@modules/platform/appBuild/ascListing.gateway', () => ({
   ...jest.requireActual('@modules/platform/appBuild/ascListing.gateway'),
-  editableAppInfo: jest.fn(),
+  draftAppInfo: jest.fn(),
   upsertAppInfoLocalization: jest.fn(),
   setPrimaryCategory: jest.fn(),
   ensureAppStoreVersion: jest.fn(),
   upsertVersionLocalization: jest.fn(),
-  upsertReviewDetail: jest.fn(),
-  attachBuild: jest.fn(),
+  ensureBuildAttached: jest.fn(),
 }));
 jest.mock('@modules/platform/appBuild/ascScreenshots.gateway', () => ({
   ...jest.requireActual('@modules/platform/appBuild/ascScreenshots.gateway'),
   syncScreenshotSet: jest.fn(),
 }));
+jest.mock('@modules/platform/appBuild/appleAvailability', () => ({ applyAppleAvailability: jest.fn() }));
 jest.mock('@modules/platform/appBuild/ascReview.gateway', () => ({
   ...jest.requireActual('@modules/platform/appBuild/ascReview.gateway'),
   openReviewSubmission: jest.fn(),
   addVersionToSubmission: jest.fn(),
   submitForReview: jest.fn(),
+  upsertReviewDetail: jest.fn(),
 }));
 jest.mock('@modules/platform/appBuild/storeListing.service', () => ({
   ...jest.requireActual('@modules/platform/appBuild/storeListing.service'),
@@ -81,7 +82,8 @@ import { requireAscConfig } from '../../iosSigning.service';
 import * as uploads from '../../ascBuildUpload.gateway';
 import * as listings from '../../ascListing.gateway';
 import { syncScreenshotSet } from '../../ascScreenshots.gateway';
-import { addVersionToSubmission, openReviewSubmission, submitForReview } from '../../ascReview.gateway';
+import { addVersionToSubmission, openReviewSubmission, submitForReview, upsertReviewDetail } from '../../ascReview.gateway';
+import { applyAppleAvailability } from '../../appleAvailability';
 import { getStoreListing } from '../../storeListing.service';
 import { fetchStoreAssets } from '../../storeAssets';
 import { announceRelease, storedArtifactPath } from '../../releaseGuards';
@@ -122,13 +124,14 @@ const GATEWAYS = [
   uploads.deleteBuildUpload,
   uploads.readBuildUpload,
   uploads.readBuildProcessingState,
-  listings.editableAppInfo,
+  listings.draftAppInfo,
   listings.upsertAppInfoLocalization,
   listings.setPrimaryCategory,
   listings.ensureAppStoreVersion,
   listings.upsertVersionLocalization,
-  listings.upsertReviewDetail,
-  listings.attachBuild,
+  upsertReviewDetail,
+  applyAppleAvailability,
+  listings.ensureBuildAttached,
   syncScreenshotSet,
   openReviewSubmission,
   addVersionToSubmission,
@@ -484,7 +487,7 @@ describe('resumeAppStoreReleases — each step', () => {
     const build = await seeded(entry({ track: 'APP_STORE', step: 'LISTING', stage: STAGE.LISTING, asc_app_id: 'app-crm', asc_build_id: 'asc-build-1' }));
     await AppBuildModel.updateOne({ _id: build._id }, { $set: { app: 'CRM' } });
     m(getStoreListing).mockResolvedValue(completeListing({ ipad_screenshots: [] }));
-    m(listings.editableAppInfo).mockResolvedValue('info-1');
+    m(listings.draftAppInfo).mockResolvedValue('info-1');
     m(listings.ensureAppStoreVersion).mockResolvedValue({ id: 'version-1', first: true });
     m(listings.upsertVersionLocalization).mockResolvedValue('loc-1');
     m(fetchStoreAssets).mockResolvedValue([]);
@@ -516,7 +519,7 @@ describe('resumeAppStoreReleases — each step', () => {
     const listing = completeListing();
     m(uploads.readBuildProcessingState).mockResolvedValue('VALID');
     m(getStoreListing).mockResolvedValue(listing);
-    m(listings.editableAppInfo).mockResolvedValue('info-1');
+    m(listings.draftAppInfo).mockResolvedValue('info-1');
     m(listings.ensureAppStoreVersion).mockResolvedValue({ id: 'version-1', first: true });
     m(listings.upsertVersionLocalization).mockResolvedValue('loc-1');
     m(fetchStoreAssets).mockImplementation(async (urls: string[]) => urls.map((url) => ({ url })));
@@ -545,8 +548,9 @@ describe('resumeAppStoreReleases — each step', () => {
     expect(m(listings.upsertVersionLocalization).mock.calls[0]).toEqual(['asc-token', 'version-1', { ...appleListing, whatsNew: '' }]);
     expect(syncScreenshotSet).toHaveBeenCalledWith('asc-token', 'loc-1', 'APP_IPHONE_67', [{ url: 'https://cdn/iphone-1.png' }]);
     expect(syncScreenshotSet).toHaveBeenCalledWith('asc-token', 'loc-1', 'APP_IPAD_PRO_3GEN_129', [{ url: 'https://cdn/ipad-1.png' }]);
-    expect(listings.upsertReviewDetail).toHaveBeenCalledWith('asc-token', 'version-1', appleListing.review);
-    expect(listings.attachBuild).toHaveBeenCalledWith('asc-token', 'version-1', 'asc-build-1');
+    expect(upsertReviewDetail).toHaveBeenCalledWith('asc-token', 'version-1', appleListing.review);
+    expect(applyAppleAvailability).toHaveBeenCalledWith(expect.any(String), 'asc-token', 'app-1');
+    expect(listings.ensureBuildAttached).toHaveBeenCalledWith('asc-token', 'app-1', 'version-1', '1.5.0', 'asc-build-1');
     expect(openReviewSubmission).toHaveBeenCalledWith('asc-token', 'app-1');
     expect(addVersionToSubmission).toHaveBeenCalledWith('asc-token', 'submission-1', 'version-1');
     expect(submitForReview).toHaveBeenCalledWith('asc-token', 'submission-1');
@@ -557,7 +561,7 @@ describe('resumeAppStoreReleases — each step', () => {
   it('keeps What’s New on a later version and the listing locale as saved', async () => {
     const build = await seeded(entry({ track: 'APP_STORE', step: 'LISTING', stage: STAGE.LISTING, asc_app_id: 'app-1', asc_build_id: 'asc-build-1' }));
     m(getStoreListing).mockResolvedValue(completeListing({ locale: 'en-GB' }));
-    m(listings.editableAppInfo).mockResolvedValue('info-1');
+    m(listings.draftAppInfo).mockResolvedValue('info-1');
     m(listings.ensureAppStoreVersion).mockResolvedValue({ id: 'version-2', first: false });
     m(listings.upsertVersionLocalization).mockResolvedValue('loc-2');
     m(fetchStoreAssets).mockResolvedValue([]);

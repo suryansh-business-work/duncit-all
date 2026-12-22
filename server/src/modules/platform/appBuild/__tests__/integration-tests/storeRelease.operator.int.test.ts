@@ -38,6 +38,7 @@ import {
   submitLatestBuild,
   updateStoreReleaseSettings,
 } from '../../storeRelease.service';
+import { markResubmitted } from '../../storeRelease.resubmitted';
 
 const m = (fn: unknown) => fn as jest.Mock;
 const HOUR = 3_600_000;
@@ -208,49 +209,36 @@ describe('submitLatestBuild', () => {
     return ids;
   };
 
-  it('pushes the newest eligible iOS build to the App Store and marks the open App Store issues', async () => {
+  it('pushes the newest eligible iOS build and calls nothing resubmitted at the press', async () => {
     const ids = await insertBuilds();
     m(appBuildService.pushToAppStore).mockResolvedValue({ pushed: 'ios' });
     const open = await issueDoc();
-    const closed = await issueDoc({ resolved_at: new Date() });
-    const play = await issueDoc({ store: 'GOOGLE_PLAY' });
 
     expect(await submitLatestBuild('APP_STORE', OPS)).toEqual({ pushed: 'ios' });
     expect(appBuildService.pushToAppStore).toHaveBeenCalledWith(String(ids.newIos), 'APP_STORE', OPS, undefined);
     expect(appBuildService.pushToPlayStore).not.toHaveBeenCalled();
 
-    const [o, c, p] = await Promise.all([open, closed, play].map((d) => StoreReleaseIssueModel.findById(d._id).lean()));
-    expect(o).toMatchObject({ resubmitted_build_no: 'DUN-BLD-2', resubmitted_by: 'ops@duncit.com' });
-    expect(o?.resubmitted_at).toBeInstanceOf(Date);
-    expect(c?.resubmitted_build_no).toBe('');
-    expect(p?.resubmitted_build_no).toBe('');
+    expect((await StoreReleaseIssueModel.findById(open._id).lean())?.resubmitted_build_no).toBe('');
   });
 
-  it('never takes the other application’s build, however new, and marks only its own issues', async () => {
+  it('never takes the other application’s build, however new', async () => {
     const ids = await insertBuilds();
     const crm = { _id: new Types.ObjectId(), build_no: 'DUN-BLD-CRM', app: 'CRM', platform: 'IOS', status: 'SUCCESS', app_env: 'PRODUCTION', artifacts: [{ kind: 'IPA', file_id: 'fc' }], created_at: new Date('2026-09-01T00:00:00Z') };
     await AppBuildModel.collection.insertOne(crm as never);
     m(appBuildService.pushToAppStore).mockResolvedValue({ pushed: 'ios' });
-    const member = await issueDoc();
-    const crmIssue = await issueDoc({ app: 'CRM' });
     const confirm = { app: 'CRM' as const, identifier: 'com.duncit.crm', version: '1', idempotency_key: 'k' };
 
     await submitLatestBuild('APP_STORE', OPS);
     expect(appBuildService.pushToAppStore).toHaveBeenLastCalledWith(String(ids.newIos), 'APP_STORE', OPS, undefined);
-    expect((await StoreReleaseIssueModel.findById(crmIssue._id).lean())?.resubmitted_build_no).toBe('');
     await submitLatestBuild('APP_STORE', OPS, 'CRM', confirm);
     expect(appBuildService.pushToAppStore).toHaveBeenLastCalledWith(String(crm._id), 'APP_STORE', OPS, confirm);
-    expect((await StoreReleaseIssueModel.findById(crmIssue._id).lean())?.resubmitted_build_no).toBe('DUN-BLD-CRM');
-    expect((await StoreReleaseIssueModel.findById(member._id).lean())?.resubmitted_build_no).not.toBe('DUN-BLD-CRM');
   });
 
-  it('pushes the Android AAB to the Play production track, crediting the user id without an email', async () => {
+  it('pushes the Android AAB to the Play production track', async () => {
     const ids = await insertBuilds();
     m(appBuildService.pushToPlayStore).mockResolvedValue({ pushed: 'android' });
-    const open = await issueDoc({ store: 'GOOGLE_PLAY' });
     await submitLatestBuild('GOOGLE_PLAY', NO_MAIL);
     expect(appBuildService.pushToPlayStore).toHaveBeenCalledWith(String(ids.android), 'PRODUCTION', NO_MAIL, { confirm: undefined });
-    expect((await StoreReleaseIssueModel.findById(open._id).lean())?.resubmitted_by).toBe('user-2');
   });
 
   it('refuses when there is no eligible build, without pushing', async () => {
@@ -261,12 +249,10 @@ describe('submitLatestBuild', () => {
     expect(appBuildService.pushToPlayStore).not.toHaveBeenCalled();
   });
 
-  it('does not mark issues when the push itself fails', async () => {
+  it('passes on the refusal when the push itself cannot start', async () => {
     await insertBuilds();
     m(appBuildService.pushToAppStore).mockRejectedValue(new Error('push already running'));
-    const open = await issueDoc();
     await expect(submitLatestBuild('APP_STORE', OPS)).rejects.toThrow('push already running');
-    expect((await StoreReleaseIssueModel.findById(open._id).lean())?.resubmitted_build_no).toBe('');
   });
 });
 
@@ -419,5 +405,21 @@ describe('pollStoreReleases', () => {
       expect(error.mock.calls.filter(([, , data]) => data.app === 'HOST')).toHaveLength(2);
       expect(warn).not.toHaveBeenCalled();
     });
+  });
+});
+
+describe('markResubmitted', () => {
+  it('notes the build on that app’s open issues for that store only', async () => {
+    const open = await issueDoc();
+    const closed = await issueDoc({ resolved_at: new Date() });
+    const play = await issueDoc({ store: 'GOOGLE_PLAY' });
+    const crm = await issueDoc({ app: 'CRM' });
+
+    await markResubmitted('DUNCIT', 'APP_STORE', 'DUN-BLD-2', 'ops@duncit.com');
+
+    const [o, c, p, other] = await Promise.all([open, closed, play, crm].map((d) => StoreReleaseIssueModel.findById(d._id).lean()));
+    expect(o).toMatchObject({ resubmitted_build_no: 'DUN-BLD-2', resubmitted_by: 'ops@duncit.com' });
+    expect(o?.resubmitted_at).toBeInstanceOf(Date);
+    expect([c, p, other].map((d) => d?.resubmitted_build_no)).toEqual(['', '', '']);
   });
 });

@@ -263,6 +263,7 @@ const pub = (doc: IAppBuild) => ({
     ...pubReleaseRecord(r),
     release_state: appleEntryState(r),
     error: r.error,
+    steps: r.steps.map((s) => ({ key: s.key, status: s.status, detail: s.detail })),
     by: r.by,
     started_at: r.started_at.toISOString(),
     finished_at: r.finished_at?.toISOString() ?? null,

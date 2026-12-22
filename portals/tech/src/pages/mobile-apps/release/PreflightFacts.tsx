@@ -1,4 +1,5 @@
-import { List, ListItem, ListItemIcon, ListItemText, Stack } from '@mui/material';
+import type { ReactNode } from 'react';
+import { List, ListItem, ListItemIcon, ListItemText, Stack, Typography } from '@mui/material';
 import CancelIcon from '@mui/icons-material/Cancel';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import WarningIcon from '@mui/icons-material/Warning';
@@ -45,15 +46,35 @@ export function PreflightFacts({ preflight }: Readonly<{ preflight: ReleasePrefl
   );
 }
 
-/** Every check, with its result in words as well as colour. */
-export function PreflightChecks({ checks }: Readonly<{ checks: ReleaseCheck[] }>) {
+interface ChecksProps {
+  checks: ReleaseCheck[];
+  /** Something to do about one check, shown under it: a button that records a declaration, say. */
+  action?: (check: ReleaseCheck) => ReactNode;
+}
+
+/** Every check, with its result in words as well as colour, and how to fix what is not passing. */
+export function PreflightChecks({ checks, action }: Readonly<ChecksProps>) {
   const { t } = useTranslation();
   return (
     <List dense disablePadding data-testid="preflight-checks">
       {checks.map((check) => (
         <ListItem key={check.key} disableGutters sx={{ alignItems: 'flex-start' }} data-testid={`preflight-check-${check.key}`}>
           <ListItemIcon sx={{ minWidth: 32, mt: 0.5 }}>{CHECK_ICON[check.status]}</ListItemIcon>
-          <ListItemText primary={`${t(CHECK_KEY[check.key])} · ${t(CHECK_WORD[check.status])}`} secondary={check.detail || undefined} />
+          <ListItemText
+            primary={`${t(CHECK_KEY[check.key])} · ${t(CHECK_WORD[check.status])}`}
+            secondary={
+              <>
+                {check.detail}
+                {check.fix && check.status !== 'PASS' && (
+                  <Typography component="span" variant="body2" sx={{ display: 'block' }} data-testid={`preflight-fix-${check.key}`}>
+                    {t('techMobile.checkFix', { vars: { fix: check.fix } })}
+                  </Typography>
+                )}
+                {action?.(check)}
+              </>
+            }
+            slotProps={{ secondary: { component: 'div' } }}
+          />
         </ListItem>
       ))}
     </List>

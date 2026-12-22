@@ -228,6 +228,12 @@ export type ActiveUserStats = {
   total_unique_users: Scalars['Int']['output'];
 };
 
+export type AdIdAnswer =
+  | 'NONE'
+  /** Nobody recorded the Advertising ID answer yet. */
+  | 'UNSET'
+  | 'USES';
+
 /** PLACEMENT = generic advertiser slot; PRODUCT_AD / BRAND_AD = brand promotes a product / storefront. */
 export type AdKind =
   | 'BRAND_AD'
@@ -2665,6 +2671,8 @@ export type AppBuildAppStoreRelease = {
   started_at: Scalars['String']['output'];
   status: AppStoreReleaseStatus;
   step: AppStoreReleaseStep;
+  /** What the App Review push has done so far. Empty on a TestFlight push and on one from before steps were kept. */
+  steps: Array<AppStoreSubmitStep>;
   track: AppStoreTrack;
   /** Apple's id for the App Store version this build was attached to. APP_STORE track only. */
   version_id: Scalars['String']['output'];
@@ -3516,6 +3524,26 @@ export type AppStoreReleaseStep =
   | 'PROCESSING'
   | 'SUBMIT'
   | 'UPLOAD';
+
+export type AppStoreSubmitStep = {
+  __typename?: 'AppStoreSubmitStep';
+  /** App Store Connect's own words when the step FAILED. Empty otherwise. */
+  detail: Scalars['String']['output'];
+  key: AppStoreSubmitStepKey;
+  status: AppStoreSubmitStepStatus;
+};
+
+/** The parts of an App Review push that are reported one by one, in the order they run. */
+export type AppStoreSubmitStepKey =
+  | 'BUILD'
+  | 'LISTING'
+  | 'REVIEW'
+  | 'VERSION';
+
+export type AppStoreSubmitStepStatus =
+  | 'DONE'
+  | 'FAILED'
+  | 'PENDING';
 
 /** TESTFLIGHT uploads the IPA and waits for Apple to process it. APP_STORE also applies the store listing and submits the version to App Review. */
 export type AppStoreTrack =
@@ -28999,6 +29027,8 @@ export type MobileAppAuditPage = {
 
 export type MobileAppPlatform = {
   __typename?: 'MobileAppPlatform';
+  /** Where this application is sold. The App Store is set to it on every release; Google Play's countries are only compared. */
+  availability: MobileAvailability;
   connection_checked_at?: Maybe<Scalars['String']['output']>;
   connection_checked_by: Scalars['String']['output'];
   connection_message: Scalars['String']['output'];
@@ -29025,6 +29055,11 @@ export type MobileAppPlatform = {
   /** Whether a key and an identifier are set. Not whether the store accepts them: test the connection for that. */
   store_configured: Scalars['Boolean']['output'];
 };
+
+/** Where an application is sold: India only (the default) or everywhere its store allows. */
+export type MobileAvailability =
+  | 'GLOBAL'
+  | 'INDIA';
 
 export type MobileBuildRef = {
   __typename?: 'MobileBuildRef';
@@ -31377,6 +31412,12 @@ export type Mutation = {
   recordShortLinkJourney: Scalars['Boolean']['output'];
   /** Record a message a person sent by hand in the network's own app. Nothing is sent. */
   recordSocialFollowerMessage: SocialFollowerSend;
+  /**
+   * Record that a person made one of Google Play's App content declarations (content rating, data safety, Advertising ID)
+   * in the Play Console, or take that back. Play has no API for them, so the server only keeps the person's word.
+   * Human only: never an assistant. Tech/Super admin only.
+   */
+  recordStoreDeclaration: StoreChecklist;
   /** Record that the signed-in viewer opened this story; idempotent (Bugs 2 & 4). */
   recordStoryView: Post;
   /** The video started playing. Counted once a day per member. */
@@ -32464,6 +32505,12 @@ export type Mutation = {
   setMailPreferenceByToken: MailPreference;
   /** Move the lead to a stage. LOST needs a note; any note given is kept on the lead. */
   setMarketingLeadStage: MarketingLead;
+  /**
+   * Choose where an application is sold: India only or Global. The App Store is
+   * set to it on the next release; Google Play's API cannot change a live app's
+   * countries, so there it is only checked. Tech/Super admin only.
+   */
+  setMobileAvailability: MobileApp;
   /** Choose how the signed-in member is named in club WhatsApp attendee lists. */
   setMyAttendeeNameDisplay: AttendeeNameDisplay;
   /** Partner: enable or disable an own-brand pickup address. Disabling is refused while products ship from it or while it is the primary one. */
@@ -33062,6 +33109,11 @@ export type Mutation = {
   syncSocialAccount: SocialAccount;
   /** Points the named staging hosts at whatever production holds. Never writes production. */
   syncStagingDns: DnsSyncResult;
+  /**
+   * Upload the icon, feature graphic and screenshots kept in the repository (app/.../store) to the Store Listing, then
+   * send the listing to the store. Sends only real images: a missing set is reported, never generated. Tech/Super admin only.
+   */
+  syncStoreAssets: StoreAssetSync;
   /** Put one record in step with the CRM: link it, add it if the published quality score qualifies it, fill proven blanks. */
   syncStrategicCrm: StrategicCrmSync;
   /** Send the cash sales a register made offline. Each is applied once; card and UPI sales are refused. */
@@ -38611,6 +38663,14 @@ export type MutationRecordSocialFollowerMessageArgs = {
 };
 
 
+export type MutationRecordStoreDeclarationArgs = {
+  ad_id?: InputMaybe<AdIdAnswer>;
+  app: AppBuildApp;
+  done?: Scalars['Boolean']['input'];
+  key: StoreDeclarationKey;
+};
+
+
 export type MutationRecordStoryViewArgs = {
   post_doc_id: Scalars['ID']['input'];
 };
@@ -41059,6 +41119,13 @@ export type MutationSetMarketingLeadStageArgs = {
 };
 
 
+export type MutationSetMobileAvailabilityArgs = {
+  app: AppBuildApp;
+  availability: MobileAvailability;
+  platform: AppBuildPlatform;
+};
+
+
 export type MutationSetMyAttendeeNameDisplayArgs = {
   display: AttendeeNameDisplay;
 };
@@ -42595,6 +42662,13 @@ export type MutationSyncSocialAccountArgs = {
 
 export type MutationSyncStagingDnsArgs = {
   ids: Array<Scalars['String']['input']>;
+};
+
+
+export type MutationSyncStoreAssetsArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
+  send?: Scalars['Boolean']['input'];
 };
 
 
@@ -56768,10 +56842,20 @@ export type Query = {
   storeAdminSections: Array<StoreAdminSection>;
   storeAdminSettings: StoreSettings;
   storeAdminWarehouses: Array<StoreWarehouse>;
+  /**
+   * What the repository holds for one app and store (icon, feature graphic, screenshots), and whether the Store Listing
+   * already has it. Reads only; syncStoreAssets sends it. Tech/Super admin only.
+   */
+  storeAssetPlan: Array<StoreAssetItem>;
   storeBrands: Array<StoreBrandInfo>;
   storeCart: StoreCart;
   storeCartsTable: StoreCartTablePage;
   storeCategory?: Maybe<StoreCategoryPage>;
+  /**
+   * The pre-flight check of one application on one store: store listing, App Review details, age rating, build and icon,
+   * 16 KB alignment and Advertising ID of the Android bundle. Reads only. Tech/Super admin only.
+   */
+  storeChecklist: StoreChecklist;
   storeCheckoutQuote: StoreCheckoutQuote;
   /** COD orders of the last N days and the cash collected on them. */
   storeCodLedger: StoreCodLedger;
@@ -56836,6 +56920,12 @@ export type Query = {
   storeShipmentCouriers: Array<StoreCourierOption>;
   storeShiprocketStatus: StoreShiprocketStatus;
   storeSitemap: Array<StoreSitemapEntry>;
+  /**
+   * Every application on Android and iOS in one list: version, what the store says (in review, waiting for review, live), when it was
+   * last sent, and the pre-flight items that block. Read from Google Play and App Store Connect; refresh reads the live versions again.
+   * Reads only. Tech/Super admin only.
+   */
+  storeStatusTable: Array<StoreStatusRow>;
   storeStockAlertsTable: StoreStockAlertTablePage;
   storeSubscriptionsTable: StoreSubscriptionTablePage;
   storeSuggest: StoreSuggest;
@@ -63609,6 +63699,12 @@ export type QueryStoreAdminSectionsArgs = {
 };
 
 
+export type QueryStoreAssetPlanArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
+};
+
+
 export type QueryStoreCartArgs = {
   cart_token?: InputMaybe<Scalars['String']['input']>;
 };
@@ -63622,6 +63718,12 @@ export type QueryStoreCartsTableArgs = {
 
 export type QueryStoreCategoryArgs = {
   slug: Scalars['String']['input'];
+};
+
+
+export type QueryStoreChecklistArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
 };
 
 
@@ -63792,6 +63894,11 @@ export type QueryStoreServiceablePincodesTableArgs = {
 
 export type QueryStoreShipmentCouriersArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QueryStoreStatusTableArgs = {
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -66980,6 +67087,8 @@ export type RejectVenuePosRefundInput = {
 export type ReleaseCheck = {
   __typename?: 'ReleaseCheck';
   detail: Scalars['String']['output'];
+  /** What to do about it, exactly. Empty when there is nothing to do. */
+  fix: Scalars['String']['output'];
   /** build, environment, identity, distribution, artifact, version, credentials, signing, listing, notes, testing or conflict. */
   key: Scalars['String']['output'];
   status: ReleaseCheckStatus;
@@ -75088,6 +75197,39 @@ export type StoreAdminVariantInput = {
   weight_kg?: InputMaybe<Scalars['Float']['input']>;
 };
 
+export type StoreAssetItem = {
+  __typename?: 'StoreAssetItem';
+  count: Scalars['Int']['output'];
+  detail: Scalars['String']['output'];
+  field: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  status: StoreAssetStatus;
+};
+
+export type StoreAssetStatus =
+  /** Nothing in the repository for it. Real images are needed; none are generated. */
+  | 'MISSING'
+  /** Found in the repository and not yet in the Store Listing. */
+  | 'READY'
+  /** Already in the Store Listing. */
+  | 'SYNCED'
+  /** Uploaded to the Store Listing just now. */
+  | 'UPLOADED';
+
+/** What syncStoreAssets uploaded, what is missing, and what the store said. */
+export type StoreAssetSync = {
+  __typename?: 'StoreAssetSync';
+  app: AppBuildApp;
+  app_details_sent: Scalars['Boolean']['output'];
+  items: Array<StoreAssetItem>;
+  platform: AppBuildPlatform;
+  /** The store's reason when it did not take the listing. Empty otherwise. */
+  send_error: Scalars['String']['output'];
+  /** The Store Listing went to the store. */
+  sent: Scalars['Boolean']['output'];
+  version_details_sent: Scalars['Boolean']['output'];
+};
+
 /** What a retry of the failed bookings did. */
 export type StoreBookingRetry = {
   __typename?: 'StoreBookingRetry';
@@ -75242,6 +75384,23 @@ export type StoreCategoryPage = {
   seo_description: Scalars['String']['output'];
   seo_title: Scalars['String']['output'];
   slug: Scalars['String']['output'];
+};
+
+/**
+ * The pre-flight check of one application on one store: every item the store wants before a release, pass / warn / block, each
+ * with its exact fix. Checks the newest releasable build's binary (16 KB alignment, Advertising ID, icon) when there is one.
+ */
+export type StoreChecklist = {
+  __typename?: 'StoreChecklist';
+  app: AppBuildApp;
+  build_no: Scalars['String']['output'];
+  /** False while any item blocks. The release button stays off until it is true. */
+  can_submit: Scalars['Boolean']['output'];
+  /** Android only. */
+  declarations?: Maybe<StoreDeclarations>;
+  items: Array<ReleaseCheck>;
+  platform: AppBuildPlatform;
+  version: Scalars['String']['output'];
 };
 
 export type StoreCheckoutMethod =
@@ -75450,6 +75609,19 @@ export type StoreDashboardPoint = {
   date: Scalars['String']['output'];
   orders: Scalars['Int']['output'];
   revenue: Scalars['Float']['output'];
+};
+
+export type StoreDeclarationKey =
+  | 'AD_ID'
+  | 'CONTENT_RATING'
+  | 'DATA_SAFETY';
+
+/** What a person recorded from Google Play's App content page. Play has no API for any of it. */
+export type StoreDeclarations = {
+  __typename?: 'StoreDeclarations';
+  ad_id: AdIdAnswer;
+  content_rating_at?: Maybe<Scalars['String']['output']>;
+  data_safety_at?: Maybe<Scalars['String']['output']>;
 };
 
 /** The courier's answer for one product to one pincode. */
@@ -75667,6 +75839,7 @@ export type StoreListing = {
   name: Scalars['String']['output'];
   primary_category: Scalars['String']['output'];
   privacy_policy_url: Scalars['String']['output'];
+  promotional_text: Scalars['String']['output'];
   review_first_name: Scalars['String']['output'];
   review_last_name: Scalars['String']['output'];
   review_notes: Scalars['String']['output'];
@@ -75722,6 +75895,8 @@ export type StoreListingInput = {
   primary_category?: InputMaybe<Scalars['String']['input']>;
   /** An https link. */
   privacy_policy_url?: InputMaybe<Scalars['String']['input']>;
+  /** App Store only. Up to 170 characters. */
+  promotional_text?: InputMaybe<Scalars['String']['input']>;
   /** Who Apple's reviewers ask for. */
   review_first_name?: InputMaybe<Scalars['String']['input']>;
   /** Who Apple's reviewers ask for. */
@@ -76952,6 +77127,35 @@ export type StoreStatusCount = {
   __typename?: 'StoreStatusCount';
   count: Scalars['Int']['output'];
   status: Scalars['String']['output'];
+};
+
+/**
+ * One line of the Status table: an application on one store, with what the store says about it and what the pre-flight check would stop a
+ * release on. A store or a check that could not be read puts the reason in the error field.
+ */
+export type StoreStatusRow = {
+  __typename?: 'StoreStatusRow';
+  app: AppBuildApp;
+  app_name: Scalars['String']['output'];
+  availability: Scalars['String']['output'];
+  /** The pre-flight items that block a release. */
+  blockers: Array<ReleaseCheck>;
+  build_number: Scalars['String']['output'];
+  configured: Scalars['Boolean']['output'];
+  error: Scalars['String']['output'];
+  fetched_at: Scalars['String']['output'];
+  last_submit_at?: Maybe<Scalars['String']['output']>;
+  /** The newest version everyone can update to. Empty when none is known. */
+  live_version: Scalars['String']['output'];
+  platform: AppBuildPlatform;
+  rollout_pct?: Maybe<Scalars['Int']['output']>;
+  state?: Maybe<MobileReleaseState>;
+  store: ReleaseStore;
+  /** The store's own word for the state. */
+  store_state: Scalars['String']['output'];
+  /** The release the row is about: one in flight first, then the live one. Empty when the store lists none. */
+  version: Scalars['String']['output'];
+  warning_count: Scalars['Int']['output'];
 };
 
 export type StoreStockAlertRow = {

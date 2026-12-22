@@ -46,6 +46,16 @@ export type AppStoreReleaseStatus = 'PUSHING' | 'RELEASED' | 'FAILED';
 export type AppStoreReleaseStep = 'UPLOAD' | 'PROCESSING' | 'LISTING' | 'SUBMIT' | 'DONE';
 
 /** One push of the build's IPA to TestFlight or App Review. A build keeps every one it had. */
+export type AppStoreSubmitStepKey = 'VERSION' | 'BUILD' | 'LISTING' | 'REVIEW';
+export type AppStoreSubmitStepStatus = 'PENDING' | 'DONE' | 'FAILED';
+
+/** One part of an App Review push, and Apple's words when it was refused. */
+export interface AppStoreSubmitStep {
+  key: AppStoreSubmitStepKey;
+  status: AppStoreSubmitStepStatus;
+  detail: string;
+}
+
 export interface AppBuildAppStoreRelease {
   track: AppStoreTrack;
   status: AppStoreReleaseStatus;
@@ -57,6 +67,8 @@ export interface AppBuildAppStoreRelease {
   version_id: string;
   /** Why it FAILED. Empty otherwise. */
   error: string;
+  /** Empty on a TestFlight push. */
+  steps: AppStoreSubmitStep[];
   by: string;
   started_at: string;
   finished_at: string | null;
@@ -246,6 +258,11 @@ const APP_BUILD_ROW_FIELDS = `
           asc_build_id
           version_id
           error
+          steps {
+            key
+            status
+            detail
+          }
           by
           started_at
           finished_at
@@ -444,6 +461,11 @@ export const PUSH_APP_BUILD_TO_APP_STORE = gql`
         step
         stage
         error
+        steps {
+          key
+          status
+          detail
+        }
         finished_at
       }
     }

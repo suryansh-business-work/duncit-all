@@ -116,6 +116,7 @@ export type CaseRecord = CardRecord &
     | 'expected_result'
     | 'actual_result'
     | 'steps'
+    | 'attachments'
     | 'estimate_minutes'
     | 'executed_at'
   > & {
@@ -142,6 +143,7 @@ export function casePub(
     expected_result: doc.expected_result ?? '',
     actual_result: doc.actual_result ?? '',
     steps: (doc.steps ?? []).map((step) => ({ action: step.action, expected: step.expected ?? '' })),
+    attachments: doc.attachments ?? [],
     e2e_flow: linked.flow,
     e2e_sub_flow: linked.sub_flow,
     estimate_minutes: doc.estimate_minutes ?? null,

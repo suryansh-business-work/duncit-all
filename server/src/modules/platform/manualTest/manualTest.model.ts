@@ -76,6 +76,8 @@ export interface IManualTestCase extends Document {
   expected_result: string;
   actual_result: string;
   steps: IManualTestStep[];
+  /** URLs of the pictures and videos uploaded to the case, in the order added. */
+  attachments: string[];
   e2e_flow_id: Types.ObjectId | null;
   e2e_sub_flow_id: Types.ObjectId | null;
   due_date: Date | null;
@@ -114,6 +116,7 @@ const caseSchema = new Schema<IManualTestCase>(
     expected_result: { type: String, default: '' },
     actual_result: { type: String, default: '' },
     steps: { type: [stepSchema], default: [] },
+    attachments: { type: [String], default: [] },
     e2e_flow_id: { type: Schema.Types.ObjectId, ref: 'E2eFlow', default: null },
     e2e_sub_flow_id: { type: Schema.Types.ObjectId, default: null },
     due_date: { type: Date, default: null },

@@ -59,6 +59,7 @@ export type ManualCase = Pick<
   | 'preconditions'
   | 'expected_result'
   | 'actual_result'
+  | 'attachments'
   | 'due_date'
   | 'estimate_minutes'
   | 'created_at'

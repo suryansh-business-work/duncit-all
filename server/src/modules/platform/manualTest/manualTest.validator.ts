@@ -46,6 +46,26 @@ const optionalEnum = <T extends readonly [string, ...string[]]>(values: T) =>
 /** Rich-text HTML, bounded, null clears it; stored as the editor produced it. */
 const richText = () => str(z.string().check(maxLen(L.richTextMax)).nullish(), { transforms: [trim] });
 
+/** An uploaded file's address: http(s) only, so a saved link can never be a script URL. */
+const isWebUrl = (value: string): boolean => {
+  try {
+    return ['http:', 'https:'].includes(new URL(value).protocol);
+  } catch {
+    return false;
+  }
+};
+
+const attachmentUrl = () =>
+  str(
+    z
+      .string()
+      .check(
+        maxLen(L.attachmentUrlMax),
+        z.refine<string>(isWebUrl, { error: 'An attachment must be a valid http or https link' })
+      ),
+    { required: true, transforms: [trim] }
+  );
+
 const stepSchema = obj(
   shape({
     action: requiredText(1, L.stepTextMax),
@@ -71,6 +91,7 @@ const caseFields = {
   expected_result: richText(),
   actual_result: richText(),
   steps: arr(z.array(stepSchema).check(maxItems(L.stepsMax)).nullish()),
+  attachments: arr(z.array(attachmentUrl()).check(maxItems(L.attachmentsMax)).nullish()),
   e2e_flow_id: str(objectId('E2E flow').nullish()),
   e2e_sub_flow_id: str(objectId('E2E sub flow').nullish()),
   due_date: date(z.date().nullish()),

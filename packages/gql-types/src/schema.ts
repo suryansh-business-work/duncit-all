@@ -26901,6 +26901,8 @@ export type ManualTestCase = {
   actual_result: Scalars['String']['output'];
   assignee?: Maybe<ManualTestPerson>;
   assignee_id?: Maybe<Scalars['ID']['output']>;
+  /** Uploaded pictures and videos (http or https URLs), in the order added; empty when none. */
+  attachments: Array<Scalars['String']['output']>;
   column?: Maybe<ManualTestColumn>;
   column_id: Scalars['ID']['output'];
   created_at?: Maybe<Scalars['String']['output']>;
@@ -26938,6 +26940,8 @@ export type ManualTestCase = {
 export type ManualTestCaseInput = {
   actual_result?: InputMaybe<Scalars['String']['input']>;
   assignee_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Uploaded pictures and videos (http or https URLs), at most 10. The whole list is replaced; null or [] clears it. */
+  attachments?: InputMaybe<Array<Scalars['String']['input']>>;
   column_id?: InputMaybe<Scalars['ID']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   /** Calendar day, yyyy-MM-dd. */

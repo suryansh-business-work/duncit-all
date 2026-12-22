@@ -9822,6 +9822,9 @@ importers:
       '@duncit/logs':
         specifier: workspace:*
         version: link:../../packages/logs
+      '@duncit/media-picker':
+        specifier: workspace:*
+        version: link:../../packages/media-picker
       '@duncit/regex':
         specifier: workspace:*
         version: link:../../packages/regex

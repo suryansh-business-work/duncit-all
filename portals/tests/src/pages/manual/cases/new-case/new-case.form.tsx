@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Grid } from '@mui/material';
+import { FormHelperText, Grid } from '@mui/material';
 import { RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/shell';
 import { RhfOptionSelect } from '../../../../components/manual/RhfOptionSelect';
+import { CaseAttachmentsField } from '../../shared/CaseAttachmentsField';
 import { useCaseOptions, useColumnOptions } from '../../shared/useCaseOptions';
 import { MANUAL_LIMITS } from '../../shared/vocabulary';
 import { BLANK_NEW_CASE, newCaseSchema, type NewCaseValues } from './new-case.types';
@@ -87,6 +88,18 @@ export default function NewCaseForm({ onSubmit }: Readonly<Props>) {
             name="environment"
             label={t('testsManual.field.environment')}
             options={options.environments}
+          />
+        </Grid>
+        <Grid size={12}>
+          <Controller
+            control={control}
+            name="attachments"
+            render={({ field, fieldState }) => (
+              <>
+                <CaseAttachmentsField value={field.value} onChange={(next) => field.onChange(next)} />
+                {fieldState.error ? <FormHelperText error>{fieldState.error.message}</FormHelperText> : null}
+              </>
+            )}
           />
         </Grid>
       </Grid>

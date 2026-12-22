@@ -699,9 +699,9 @@ export const SHELL_BUNDLE: NestedCatalogue = {
         promoText: 'The home of Duncit’s bots: club WhatsApp rules, their runs and their health.',
       },
       engagement: {
-        tagline: 'Duncit engagement, in one place.',
+        tagline: 'Every onboarded partner, and how engaged they are.',
         promoTitle: 'All engagement, one console',
-        promoText: 'The home of Duncit engagement. Its first screens are on the way.',
+        promoText: 'Hosts, venues, club admins and Partner Brands with their pods, sales, clickstream and issues. Call the quiet ones and send lists to Marketing.',
       },
       learning: {
         tagline: 'Duncit learning, in one place.',

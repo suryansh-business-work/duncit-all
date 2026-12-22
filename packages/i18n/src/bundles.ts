@@ -45,6 +45,7 @@ import { AI_USAGE_LIMITS_BUNDLE } from './bundles/ai-usage-limits';
 import { LEGAL_BUNDLE } from './bundles/legal';
 import { LOCALIZATION_BUNDLE } from './bundles/localization';
 import { TARGETS_BUNDLE } from './bundles/targets';
+import { ENGAGEMENT_BUNDLE } from './bundles/engagement';
 import { MAIL_PREFERENCE_BUNDLE } from './bundles/mail-preference';
 import { MEDIA_BUNDLE } from './bundles/media';
 import { AD_REQUEST_BUNDLE } from './bundles/ad-request';
@@ -207,6 +208,7 @@ export {
   LEGAL_BUNDLE,
   LOCALIZATION_BUNDLE,
   TARGETS_BUNDLE,
+  ENGAGEMENT_BUNDLE,
   MAIL_PREFERENCE_BUNDLE,
   MEDIA_BUNDLE,
   LOCATION_BUNDLE,
@@ -479,6 +481,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   legal: LEGAL_BUNDLE,
   localization: LOCALIZATION_BUNDLE,
   targets: TARGETS_BUNDLE,
+  engagement: ENGAGEMENT_BUNDLE,
   mailPreference: MAIL_PREFERENCE_BUNDLE,
   media: MEDIA_BUNDLE,
   adRequest: AD_REQUEST_BUNDLE,

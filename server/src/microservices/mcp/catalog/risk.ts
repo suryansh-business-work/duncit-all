@@ -80,6 +80,8 @@ const CONFIRM_WORDS = new Set([
 const CONFIRM_FIELDS = new Set([
   // Sends ₹1 to a partner's saved bank account or UPI ID through Razorpay: real money leaves Duncit.
   'startRecordBankCheck',
+  // Rings a partner's own phone through Duncit's line, recorded: a real call to a real person.
+  'startEngagementCall',
   // Pushes a notice to every phone on an older version of an app: real people, at once.
   'notifyOutdatedAppUsers',
   // Rewrites an app's public page on Google Play or the App Store: what everyone browsing the store sees.

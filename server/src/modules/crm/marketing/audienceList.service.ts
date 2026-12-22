@@ -368,6 +368,43 @@ export const audienceListService = {
     return toPub(doc, await sizeOf(doc));
   },
 
+  /**
+   * A FIXED in-app list of exactly these accounts, picked by another desk (the
+   * Engagement console sends its partners to Marketing this way). It carries no
+   * criteria: its members are stored here, once, and a FIXED list reads only
+   * its stored members, so nobody else can ever join it.
+   */
+  async createFixedFromUsers(
+    input: Pick<AudienceListInput, 'name' | 'description' | 'owner' | 'owner_user_id'>,
+    userIds: readonly string[],
+    createdBy?: string | null
+  ) {
+    assertInput({ ...input, filters: [], search: '', mode: 'FIXED' });
+    const candidates = userIds.filter((raw) => Types.ObjectId.isValid(raw)).map((raw) => new Types.ObjectId(raw));
+    const users = candidates.length
+      ? await UserModel.find({ _id: { $in: candidates }, 'metadata.deleted_at': null }).select('_id').lean<{ _id: Types.ObjectId }[]>()
+      : [];
+    if (users.length === 0) throw bad('None of those accounts exist any more');
+    const doc = await AudienceListModel.create({
+      name: input.name.trim(),
+      description: input.description?.trim() ?? '',
+      owner: input.owner.trim(),
+      owner_user_id: toObjectId(input.owner_user_id),
+      filters: [],
+      search: '',
+      mode: 'FIXED',
+      created_by: toObjectId(createdBy),
+    });
+    await audienceMemberService.add(
+      doc._id,
+      users.map((user) => ({ entity_type: 'USER' as const, entity_id: user._id }))
+    );
+    const synced = new Date();
+    await AudienceListModel.updateOne({ _id: doc._id }, { $set: { members_synced_at: synced } }, { timestamps: false });
+    doc.members_synced_at = synced;
+    return toPub(doc, users.length);
+  },
+
   /** Save a list of CRM leads. */
   async createCrm(input: CrmAudienceListInput, createdBy?: string | null) {
     assertInput(input);

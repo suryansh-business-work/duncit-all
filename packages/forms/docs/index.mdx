@@ -210,6 +210,22 @@ exports:
   - 'CameraQrAddress'
   - 'VenueZoneWaits'
   - 'VenueZoneWaitsValues'
+  - 'ENGAGEMENT_CALL_OUTCOMES'
+  - 'ENGAGEMENT_NOTE_MAX'
+  - 'ENGAGEMENT_CALL_MINUTES_MAX'
+  - 'ENGAGEMENT_AUDIENCE_NAME_MAX'
+  - 'ENGAGEMENT_AUDIENCE_DESCRIPTION_MAX'
+  - 'ENGAGEMENT_AUDIENCE_MAX_PARTNERS'
+  - 'ENGAGEMENT_INACTIVE_DAYS'
+  - 'makeEngagementCallLogSchema'
+  - 'makeEngagementAudienceSchema'
+  - 'makeEngagementSettingsSchema'
+  - 'EngagementCallOutcome'
+  - 'EngagementCallLogValues'
+  - 'EngagementCallLogOutput'
+  - 'EngagementAudienceValues'
+  - 'EngagementSettingsValues'
+  - 'EngagementSettingsOutput'
 ---
 
 ## Why this exists
@@ -1667,6 +1683,18 @@ Club Admin › Your Clubs › Hosts › one host, in the Partners console, mWeb 
 every active status plus the host's current one when it has since been switched off.
 `hostEngagementValuesOf(host)` opens the form on what the host is filed under, and
 `toSetClubHostEngagementVariables(clubId, hostUserId, values)` is what a save sends (an empty note as null).
+
+### Partner engagement — `engagement-partner`
+
+The Engagement console (engagement.duncit.com), where the desk calls quiet hosts, venues, club admins and
+Partner Brands. `makeEngagementCallLogSchema(t)` logs a call: an outcome from `ENGAGEMENT_CALL_OUTCOMES`
+(required, the form opens on an empty string), whole minutes up to `ENGAGEMENT_CALL_MINUTES_MAX` typed as
+text and parsed to a number, and a note within `ENGAGEMENT_NOTE_MAX`. `makeEngagementAudienceSchema(t)`
+names the Marketing audience a selection of partners is sent to (name within `ENGAGEMENT_AUDIENCE_NAME_MAX`,
+description within `ENGAGEMENT_AUDIENCE_DESCRIPTION_MAX`; at most `ENGAGEMENT_AUDIENCE_MAX_PARTNERS` partners).
+`makeEngagementSettingsSchema(t)` keeps the inactive window, after how many days without activity a partner
+turns red, within `ENGAGEMENT_INACTIVE_DAYS` (1 to 365). The server checks the same limits.
+Copy: `engagement.call.*`, `engagement.audience.*`, `engagement.settings.*`.
 
 ### A club's WhatsApp automation — `club-whatsapp`
 

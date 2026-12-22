@@ -31,6 +31,9 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   // The Workflows console got its screens.
   "shell.portal.workflows.promoText": ["The home of Duncit’s workflows. Its first screens are on the way."],
   "shell.portal.workflows.tagline": ["Duncit workflows, in one place."],
+  // The Engagement console got its partner screens.
+  "shell.portal.engagement.promoText": ["The home of Duncit engagement. Its first screens are on the way."],
+  "shell.portal.engagement.tagline": ["Duncit engagement, in one place."],
   // New message finds an Instagram person by username, in the Inbox or not.
   "marketing.inbox.newMessageRecipientHint": [
     "Their Instagram or Facebook ID (shown on their conversation), or the @username of someone already in the Inbox.",

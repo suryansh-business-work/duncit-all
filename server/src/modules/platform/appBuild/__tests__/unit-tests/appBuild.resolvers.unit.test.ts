@@ -6,6 +6,7 @@ import { generateIosSigning, iosSigningBundle, iosSigningFile } from '../../iosS
 import { companionIosSigningBundle, crmIosSigningBundle, generateCompanionIosSigning } from '../../iosSigning.crm';
 import { appStoreCategories, getStoreListing, updateStoreListing, pubStoreListing } from '../../storeListing.service';
 import { publishStoreListing } from '../../storeListing.publish';
+import { storeAssetPlan, syncStoreAssets } from '../../storeAssets.sync';
 import { getStoreReleaseSettings, pubSettings, storeReleases, submitLatestBuild, updateStoreReleaseSettings } from '../../storeRelease.service';
 import { makeContext } from '@test/harness';
 
@@ -19,6 +20,7 @@ jest.mock('../../iosSigning.crm', () => ({
 }));
 jest.mock('../../storeListing.service', () => ({ appStoreCategories: jest.fn(), getStoreListing: jest.fn(), updateStoreListing: jest.fn(), pubStoreListing: jest.fn((doc) => ({ pub: doc })) }));
 jest.mock('../../storeListing.publish', () => ({ publishStoreListing: jest.fn() }));
+jest.mock('../../storeAssets.sync', () => ({ storeAssetPlan: jest.fn(), syncStoreAssets: jest.fn() }));
 jest.mock('../../storeRelease.service', () => ({
   getStoreReleaseSettings: jest.fn(),
   storeReleases: jest.fn(),
@@ -154,6 +156,30 @@ describe('storeListing.publishStoreListing', () => {
     expect(publishStoreListing).toHaveBeenLastCalledWith('CRM', 'IOS', withoutEmail.user?.id);
     expect(() => M.publishStoreListing({}, { app: 'HOST', platform: 'ANDROID' }, outsider)).toThrow('Access Denied');
     expect(publishStoreListing).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('storeListing.syncStoreAssets and storeAssetPlan', () => {
+  const M = storeListingResolvers.Mutation as Resolver;
+  const Q = storeListingResolvers.Query as Resolver;
+
+  it('syncs as the email, else the id, and refuses anyone outside Tech', async () => {
+    const done = { items: [], send_error: null };
+    (syncStoreAssets as jest.Mock).mockResolvedValue(done);
+    await expect(M.syncStoreAssets({}, { app: 'CRM', platform: 'IOS', send: true }, withEmail)).resolves.toEqual(done);
+    expect(syncStoreAssets).toHaveBeenLastCalledWith('CRM', 'IOS', true, 'ops@duncit.com');
+    await M.syncStoreAssets({}, { app: 'HOST', platform: 'ANDROID', send: false }, withoutEmail);
+    expect(syncStoreAssets).toHaveBeenLastCalledWith('HOST', 'ANDROID', false, withoutEmail.user?.id);
+    expect(() => M.syncStoreAssets({}, { app: 'CRM', platform: 'IOS', send: true }, outsider)).toThrow('Access Denied');
+    expect(syncStoreAssets).toHaveBeenCalledTimes(2);
+  });
+
+  it('reads the plan for one app and platform and refuses anyone outside Tech', async () => {
+    (storeAssetPlan as jest.Mock).mockResolvedValue([{ field: 'android_icon' }]);
+    await expect(Q.storeAssetPlan({}, { app: 'HOST', platform: 'ANDROID' }, withEmail)).resolves.toEqual([{ field: 'android_icon' }]);
+    expect(storeAssetPlan).toHaveBeenLastCalledWith('HOST', 'ANDROID');
+    expect(() => Q.storeAssetPlan({}, { app: 'HOST', platform: 'ANDROID' }, outsider)).toThrow('Access Denied');
+    expect(storeAssetPlan).toHaveBeenCalledTimes(1);
   });
 });
 

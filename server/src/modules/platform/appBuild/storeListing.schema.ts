@@ -47,6 +47,38 @@ export const storeListingTypeDefs = gql`
     updated_at: String
   }
 
+  enum StoreAssetStatus {
+    "Found in the repository and not yet in the Store Listing."
+    READY
+    "Uploaded to the Store Listing just now."
+    UPLOADED
+    "Already in the Store Listing."
+    SYNCED
+    "Nothing in the repository for it. Real images are needed; none are generated."
+    MISSING
+  }
+
+  type StoreAssetItem {
+    field: String!
+    label: String!
+    status: StoreAssetStatus!
+    count: Int!
+    detail: String!
+  }
+
+  "What syncStoreAssets uploaded, what is missing, and what the store said."
+  type StoreAssetSync {
+    app: AppBuildApp!
+    platform: AppBuildPlatform!
+    items: [StoreAssetItem!]!
+    "The Store Listing went to the store."
+    sent: Boolean!
+    app_details_sent: Boolean!
+    version_details_sent: Boolean!
+    "The store's reason when it did not take the listing. Empty otherwise."
+    send_error: String!
+  }
+
   "What publishStoreListing sent."
   type StoreListingPublishResult {
     platform: AppBuildPlatform!
@@ -120,6 +152,16 @@ export const storeListingTypeDefs = gql`
 
   extend type Query {
     """
+    What the repository holds for one app and store (icon, feature graphic, screenshots), and whether the Store Listing
+    already has it. Reads only; syncStoreAssets sends it. Tech/Super admin only.
+    """
+    storeAssetPlan(
+      "Whose images: any AppBuildApp."
+      app: AppBuildApp!
+      "ANDROID for Google Play, IOS for the App Store."
+      platform: AppBuildPlatform!
+    ): [StoreAssetItem!]!
+    """
     One app's store listing on one platform. Left without a platform, the member
     app's original listing that served both stores. Duncit CRM always names the
     platform. Tech/Super admin only.
@@ -162,6 +204,18 @@ export const storeListingTypeDefs = gql`
       "ANDROID for Google Play, IOS for the App Store. Required for CRM; left out, both of the member app's listings."
       platform: AppBuildPlatform
     ): StoreListing!
+    """
+    Upload the icon, feature graphic and screenshots kept in the repository (app/.../store) to the Store Listing, then
+    send the listing to the store. Sends only real images: a missing set is reported, never generated. Tech/Super admin only.
+    """
+    syncStoreAssets(
+      "Whose images: any AppBuildApp."
+      app: AppBuildApp!
+      "ANDROID for Google Play, IOS for the App Store."
+      platform: AppBuildPlatform!
+      "False uploads to the Store Listing only and sends nothing to the store."
+      send: Boolean! = true
+    ): StoreAssetSync!
     """
     Send one app's saved store listing to its store now, without a release.
     Google Play takes the whole listing; the App Store takes what can still be

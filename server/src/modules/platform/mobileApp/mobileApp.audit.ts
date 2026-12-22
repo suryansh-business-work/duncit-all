@@ -23,7 +23,8 @@ export type MobileAuditAction =
   | 'SETTINGS_SAVED'
   | 'OWNERSHIP_APPLIED'
   | 'USERS_NOTIFIED'
-  | 'DECLARATION_RECORDED';
+  | 'DECLARATION_RECORDED'
+  | 'ASSETS_SYNCED';
 
 export interface MobileAuditEntry {
   app: AppBuildApp;

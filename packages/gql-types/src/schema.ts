@@ -32810,6 +32810,11 @@ export type Mutation = {
   syncSocialAccount: SocialAccount;
   /** Points the named staging hosts at whatever production holds. Never writes production. */
   syncStagingDns: DnsSyncResult;
+  /**
+   * Upload the icon, feature graphic and screenshots kept in the repository (app/.../store) to the Store Listing, then
+   * send the listing to the store. Sends only real images: a missing set is reported, never generated. Tech/Super admin only.
+   */
+  syncStoreAssets: StoreAssetSync;
   /** Put one record in step with the CRM: link it, add it if the published quality score qualifies it, fill proven blanks. */
   syncStrategicCrm: StrategicCrmSync;
   /** Send the cash sales a register made offline. Each is applied once; card and UPI sales are refused. */
@@ -42333,6 +42338,13 @@ export type MutationSyncSocialAccountArgs = {
 
 export type MutationSyncStagingDnsArgs = {
   ids: Array<Scalars['String']['input']>;
+};
+
+
+export type MutationSyncStoreAssetsArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
+  send?: Scalars['Boolean']['input'];
 };
 
 
@@ -56485,6 +56497,11 @@ export type Query = {
   storeAdminSections: Array<StoreAdminSection>;
   storeAdminSettings: StoreSettings;
   storeAdminWarehouses: Array<StoreWarehouse>;
+  /**
+   * What the repository holds for one app and store (icon, feature graphic, screenshots), and whether the Store Listing
+   * already has it. Reads only; syncStoreAssets sends it. Tech/Super admin only.
+   */
+  storeAssetPlan: Array<StoreAssetItem>;
   storeBrands: Array<StoreBrandInfo>;
   storeCart: StoreCart;
   storeCartsTable: StoreCartTablePage;
@@ -63297,6 +63314,12 @@ export type QueryStoreAdminReturnArgs = {
 
 export type QueryStoreAdminSectionsArgs = {
   page?: InputMaybe<StoreSectionPage>;
+};
+
+
+export type QueryStoreAssetPlanArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
 };
 
 
@@ -74785,6 +74808,39 @@ export type StoreAdminVariantInput = {
   sku?: InputMaybe<Scalars['String']['input']>;
   stock: Scalars['Int']['input'];
   weight_kg?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type StoreAssetItem = {
+  __typename?: 'StoreAssetItem';
+  count: Scalars['Int']['output'];
+  detail: Scalars['String']['output'];
+  field: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  status: StoreAssetStatus;
+};
+
+export type StoreAssetStatus =
+  /** Nothing in the repository for it. Real images are needed; none are generated. */
+  | 'MISSING'
+  /** Found in the repository and not yet in the Store Listing. */
+  | 'READY'
+  /** Already in the Store Listing. */
+  | 'SYNCED'
+  /** Uploaded to the Store Listing just now. */
+  | 'UPLOADED';
+
+/** What syncStoreAssets uploaded, what is missing, and what the store said. */
+export type StoreAssetSync = {
+  __typename?: 'StoreAssetSync';
+  app: AppBuildApp;
+  app_details_sent: Scalars['Boolean']['output'];
+  items: Array<StoreAssetItem>;
+  platform: AppBuildPlatform;
+  /** The store's reason when it did not take the listing. Empty otherwise. */
+  send_error: Scalars['String']['output'];
+  /** The Store Listing went to the store. */
+  sent: Scalars['Boolean']['output'];
+  version_details_sent: Scalars['Boolean']['output'];
 };
 
 /** What a retry of the failed bookings did. */

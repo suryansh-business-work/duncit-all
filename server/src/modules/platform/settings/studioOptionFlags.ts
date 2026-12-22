@@ -49,6 +49,7 @@ export const STUDIO_OPTION_ROWS: Readonly<Record<StudioFlagStudio, readonly Opti
     ["food-orders", "foodOrders", "foodOrdersHint"],
     ["food-coupons", "foodCoupons", "foodCouponsHint"],
     ["food-settings", "foodSettings", "foodSettingsHint"],
+    ["smart-live-desk", "smartLiveDesk", "smartLiveDeskHint"],
     ["smart-pos", "smartPos", "smartPosHint"],
     ["smart-kitchen", "smartKitchen", "smartKitchenHint"],
     ["smart-tables", "smartTables", "smartTablesHint"],

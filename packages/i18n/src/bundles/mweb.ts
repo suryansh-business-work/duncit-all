@@ -5955,6 +5955,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       priceRulesHint: 'Weekday surcharges, date overrides and date ranges',
       foodSettings: 'Food Settings',
       foodSettingsHint: 'Serving food, licences, online ordering, GST number and tables',
+      smartLiveDesk: 'Live Desk',
+      smartLiveDeskHint: 'Who is inside, which tables are busy and what is selling, right now',
       smartPos: 'POS counter',
       smartPosHint: 'Ring up bills and take UPI, cash or card at the counter',
       smartKitchen: 'Kitchen orders',

@@ -10,6 +10,7 @@ import VenueSmartCameraPage from '../../venue-smart-cameras-page/VenueSmartCamer
 import VenueSmartCamerasPage from '../../venue-smart-cameras-page/VenueSmartCamerasPage';
 import VenueSmartDevicesPage from '../../venue-smart-devices-page/VenueSmartDevicesPage';
 import VenueSmartInsightsPage from '../../venue-smart-insights-page/VenueSmartInsightsPage';
+import VenueSmartLiveDeskPage from '../../venue-smart-live-desk-page/VenueSmartLiveDeskPage';
 import VenueSmartTablePage from '../../venue-smart-tables-page/VenueSmartTablePage';
 import VenueSmartTablesPage from '../../venue-smart-tables-page/VenueSmartTablesPage';
 import { useVenueSmartHost } from '../useVenueSmartHost';
@@ -57,6 +58,7 @@ describe('Venue Smart pages on the Partners console', () => {
     ['Devices', <VenueSmartDevicesPage key="devices" />, '/venues/smart/devices', 'venue-smart-devices'],
     ['Cameras', <VenueSmartCamerasPage key="cameras" />, '/venues/smart/cameras', 'venue-smart-cameras'],
     ['Reports', <VenueSmartInsightsPage key="insights" />, '/venues/smart/insights', 'venue-smart-insights'],
+    ['Live Desk', <VenueSmartLiveDeskPage key="live-desk" />, '/venues/smart/live-desk', 'venue-smart-live-desk'],
   ])('%s: the header, the venue picker, then the tool for the picked venue', async (title, ui, route, testId) => {
     mount(ui, { route });
     expect(screen.getByTestId(`${testId}-page`)).toBeTruthy();

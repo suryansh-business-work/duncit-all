@@ -10,6 +10,7 @@
     "./devices": "./src/devices/index.ts",
     "./cameras": "./src/cameras/index.ts",
     "./insights": "./src/insights/index.ts",
+    "./live-desk": "./src/live-desk/index.ts",
     "./pos": "./src/pos/index.ts",
     "./kitchen": "./src/kitchen/index.ts",
     "./pos-settings": "./src/pos-settings/index.ts",

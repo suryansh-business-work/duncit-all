@@ -50,7 +50,8 @@ describe('venueSmartRoutes', () => {
 
   it('has one route per page, and a page for every Venue Smart option the Studio catalogue lists', () => {
     expect(VENUE_SMART_ROUTES).toHaveLength(10);
-    const smart = STUDIO_OPTION_LIST.VENUE.filter((option) => option.group === 'smart');
+    // Live Desk is console-only for now: the app opens it in the Partner app, so it has no mWeb route yet.
+    const smart = STUDIO_OPTION_LIST.VENUE.filter((option) => option.group === 'smart' && !option.consoleOnly);
     expect(smart).toHaveLength(7);
     for (const option of smart) {
       cleanup();

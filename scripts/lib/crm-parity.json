@@ -1,5 +1,6 @@
 {
   "webOnly": {
+    "tableAiSearch": "The AI option in a grid’s search box: it turns typed words into that grid’s own column filters (DuncitTable, shared by every portal). The app’s lists have no column-filter grid; each keeps its own search.",
     "leadSurveyByToken": "The public survey page a lead opens from a shared link in a browser, signed out. The app only makes and shares the link.",
     "submitLeadSurveyByToken": "The public survey page a lead opens from a shared link in a browser, signed out. The app only makes and shares the link.",
     "strategicUserNetwork": "The Strategic Network tab on a user in the Admin portal, read by the same shared package (@duncit/strategic-network). The CRM portal opens leads, not users, so neither CRM surface calls it.",

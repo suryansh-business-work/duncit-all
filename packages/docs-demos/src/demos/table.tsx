@@ -14,6 +14,7 @@ import { TypedColumnsDemo, type TypedColumnsMock } from './table/TypedColumnsDem
 import { RowUpdateDemo, type RowUpdateMock } from './table/RowUpdateDemo';
 import { BulkScopeDemo, type ScopeMock } from './table/BulkScopeDemo';
 import { CHANGE_LOG_MOCK, ChangeLogDemo, type ChangeLogMock } from './table/ChangeLogDemo';
+import { SEARCH_SETTINGS_MOCK, SearchSettingsDemo, type SearchSettingsMock } from './table/SearchSettingsDemo';
 
 interface QueryMock {
   query: TableQueryState;
@@ -153,6 +154,15 @@ export default defineDemos('table', [
       'The History button beside Download carries how many changes a person made to the rows this view holds. Open it: each entry names who, when, the record, the field and the value before and after. Set detailed to false and the account’s email, roles, surface, address and browser drop out — only the Finance console asks for them.',
     mock: CHANGE_LOG_MOCK,
     render: (mock) => <ChangeLogDemo rows={mock.rows} logs={mock.logs} detailed={mock.detailed} />,
+  }),
+
+  defineDemo<SearchSettingsMock>({
+    id: 'search-settings',
+    title: 'Search that waits, submits, or understands a sentence',
+    note:
+      'The sliders button beside the search box opens three settings, saved per grid in this browser. Wait after typing sets how long the grid pauses before it searches (800 ms by default, 200 to 5000). Search only on Enter or the search icon stops the live search altogether. AI search turns a sentence into the grid’s own filters: try “pods in pune with more than 10 seats” and the City and Seats chips appear, each one removable. If the words cannot be understood the grid searches them as plain text and says so.',
+    mock: SEARCH_SETTINGS_MOCK,
+    render: (mock) => <SearchSettingsDemo rows={mock.rows} understood={mock.understood} />,
   }),
 
   defineDemo<RowsMock>({

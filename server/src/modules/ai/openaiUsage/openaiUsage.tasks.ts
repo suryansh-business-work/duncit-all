@@ -608,6 +608,12 @@ export const OPENAI_TASKS = {
       'Translates the auto-made subtitles of a Learning or an app promo video into the other language (English ↔ Hindi) for duncit.com/apps and the apps’ Learnings players.',
     when_off: 'Only the spoken language gets subtitles; the other language’s track is marked failed and can be written by hand in the Website portal.',
   },
+  'table.ai_search': {
+    label: 'Table search: understand the words',
+    module: 'Platform',
+    description: "The AI option of a table's search box turns what a person types (Hindi, Hinglish or English) into the table's own column filters and a keyword.",
+    when_off: "The table's AI search says AI is switched off and searches the typed words as an ordinary keyword search.",
+  },
 } as const satisfies Record<string, OpenAiTaskMeta>;
 
 export type OpenAiTaskKey = keyof typeof OPENAI_TASKS;

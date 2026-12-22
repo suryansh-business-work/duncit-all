@@ -11,6 +11,7 @@ import { useTranslation } from '../i18n';
 import { useBulkDelete } from '../bulk/useBulkDelete';
 import { useGridSelection } from '../useGridSelection';
 import { useTablePrefs } from '../useTablePrefs';
+import { useSearchQueryOptions } from '../search/useTableSearch';
 import { useTableQuery } from '../useTableQuery';
 import {
   HEADER_HEIGHT,
@@ -60,21 +61,19 @@ function DuncitTableBody<T>(props: Readonly<DuncitTableProps<T>>): JSX.Element {
     ariaLabel,
   } = props;
   const { t } = useTranslation();
+  const prefs = useTablePrefs(tableId);
   const table = useTableQuery({
     fetchRows,
     defaultSort,
     defaultPageSize,
     externalFilters,
     getRowId,
+    ...useSearchQueryOptions(prefs.search),
   });
-  const prefs = useTablePrefs(tableId);
   const gridRef = useRef<AgGridReact<T>>(null);
   const { refetch, setSort, updateRow, setFilters, appliedQuery, total } = table;
   const { sortBy, sortDir, filters } = table.query;
-  const headerState = useMemo(
-    () => ({ sortBy, sortDir, filters, setFilters }),
-    [sortBy, sortDir, filters, setFilters],
-  );
+  const headerState = useMemo(() => ({ sortBy, sortDir, filters, setFilters }), [sortBy, sortDir, filters, setFilters]);
   const bulk = useBulkDelete(fetchRows, refetch);
   const { selectable, selectedIds, handleSelectionChanged, clearSelection } = useGridSelection({
     gridRef,

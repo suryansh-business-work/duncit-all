@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import Box from '@mui/material/Box';
 import { TableBulkDelete } from '../bulk/TableBulkDelete';
+import { useTableSearch } from '../search/useTableSearch';
+import { SearchNotice } from '../toolbar/SearchNotice';
 import { TableChangeLog } from '../changeLog/TableChangeLog';
 import type { BulkDeleteBinding } from '../bulk/useBulkDelete';
 import { DuncitTableToolbar } from '../toolbar/DuncitTableToolbar';
@@ -39,6 +41,7 @@ export function TableToolbarArea<T>(props: Readonly<TableToolbarAreaProps<T>>) {
     ariaLabel,
   } = props;
   const { appliedQuery, total, refetch } = table;
+  const search = useTableSearch({ tableId, columns, table, prefs });
 
   return (
     <Box sx={{ p: 1.5 }}>
@@ -47,6 +50,7 @@ export function TableToolbarArea<T>(props: Readonly<TableToolbarAreaProps<T>>) {
         searchInput={table.searchInput}
         setSearchInput={table.setSearchInput}
         searchPlaceholder={searchPlaceholder}
+        search={search}
         filters={table.query.filters}
         setFilters={table.setFilters}
         toolbarActions={toolbarActions}
@@ -90,6 +94,7 @@ export function TableToolbarArea<T>(props: Readonly<TableToolbarAreaProps<T>>) {
         onRefresh={refetch}
         loading={table.loading}
       />
+      <SearchNotice search={search} />
     </Box>
   );
 }

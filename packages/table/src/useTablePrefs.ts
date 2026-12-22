@@ -3,10 +3,13 @@ import {
   clearColumnVisibility,
   loadColumnVisibility,
   loadDensity,
+  loadSearchSettings,
   saveColumnVisibility,
   saveDensity,
+  saveSearchSettings,
   type TableDensity,
 } from './persistence';
+import { normaliseSearchSettings, type TableSearchSettings } from './search/searchSettings';
 
 export interface UseTablePrefsResult {
   hiddenOverrides: Record<string, boolean>;
@@ -14,10 +17,25 @@ export interface UseTablePrefsResult {
   resetColumns: () => void;
   density: TableDensity;
   toggleDensity: () => void;
+  search: TableSearchSettings;
+  /** Change some of the search box's settings; the rest stay. Saved at once. */
+  updateSearch: (patch: Partial<TableSearchSettings>) => void;
 }
 
-/** Column visibility + density, persisted per tableId in localStorage. */
+/** Column visibility, density and search settings, persisted per tableId in localStorage. */
 export function useTablePrefs(tableId: string): UseTablePrefsResult {
+  const [search, setSearch] = useState<TableSearchSettings>(() => loadSearchSettings(tableId));
+  const updateSearch = useCallback(
+    (patch: Partial<TableSearchSettings>) => {
+      setSearch((prev) => {
+        const next = normaliseSearchSettings({ ...prev, ...patch });
+        saveSearchSettings(tableId, next);
+        return next;
+      });
+    },
+    [tableId],
+  );
+
   const [hiddenOverrides, setHiddenOverrides] = useState<Record<string, boolean>>(
     () => loadColumnVisibility(tableId) ?? {},
   );
@@ -47,5 +65,5 @@ export function useTablePrefs(tableId: string): UseTablePrefsResult {
     });
   }, [tableId]);
 
-  return { hiddenOverrides, toggleColumn, resetColumns, density, toggleDensity };
+  return { hiddenOverrides, toggleColumn, resetColumns, density, toggleDensity, search, updateSearch };
 }

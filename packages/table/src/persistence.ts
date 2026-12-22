@@ -1,7 +1,10 @@
+import { DEFAULT_SEARCH_SETTINGS, normaliseSearchSettings, type TableSearchSettings } from './search/searchSettings';
+
 export type TableDensity = 'compact' | 'standard';
 
 const COLS_PREFIX = 'duncit-table-cols:';
 const DENSITY_PREFIX = 'duncit-table-density:';
+const SEARCH_PREFIX = 'duncit-table-search:';
 
 function readItem(key: string): string | null {
   if (globalThis.window === undefined) return null;
@@ -63,4 +66,19 @@ export function loadDensity(tableId: string): TableDensity | null {
 
 export function saveDensity(tableId: string, density: TableDensity): void {
   writeItem(`${DENSITY_PREFIX}${tableId}`, density);
+}
+
+/** The search box's saved settings; the defaults when nothing is saved or what is saved cannot be read. */
+export function loadSearchSettings(tableId: string): TableSearchSettings {
+  const raw = readItem(`${SEARCH_PREFIX}${tableId}`);
+  if (raw === null) return DEFAULT_SEARCH_SETTINGS;
+  try {
+    return normaliseSearchSettings(JSON.parse(raw));
+  } catch {
+    return DEFAULT_SEARCH_SETTINGS;
+  }
+}
+
+export function saveSearchSettings(tableId: string, settings: TableSearchSettings): void {
+  writeItem(`${SEARCH_PREFIX}${tableId}`, JSON.stringify(settings));
 }

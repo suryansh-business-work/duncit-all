@@ -28,6 +28,7 @@ import { INTEL_PROMPTS } from './intel.prompts';
 import { SPEECH_PROMPTS } from './speech.prompts';
 import { WORKFLOW_PROMPTS } from './workflow.prompts';
 import { VIDEO_CAPTION_PROMPTS } from './videoCaptions.prompts';
+import { TABLE_AI_SEARCH_PROMPTS } from './tableAiSearch.prompts';
 
 /**
  * Every CODE prompt the product runs on — the "Code Inside Prompt" half of the
@@ -73,6 +74,7 @@ export const CODE_PROMPTS: readonly InAppPromptDef[] = [
   ...ASK_DUNCIT_PROMPTS,
   ...FINANCE_PROMPTS,
   ...INTEL_PROMPTS,
+  ...TABLE_AI_SEARCH_PROMPTS,
 ];
 
 export const CODE_PROMPT_BY_KEY = new Map(CODE_PROMPTS.map((p) => [p.key, p]));

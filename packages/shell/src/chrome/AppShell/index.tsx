@@ -15,7 +15,7 @@ import { AgentLauncher } from '../agent';
 import { usePortalAppFeatures } from '../usePortalAppFeatures';
 import { Taskbar, WorkspaceProvider, withTaskbarClearance } from '../../workspace';
 import { BackgroundJobsProvider } from '../../background-jobs';
-import { TableChangeLogsProvider } from '../../change-logs/TableChangeLogsProvider';
+import { TableToolsProvider } from '../../change-logs/TableToolsProvider';
 import { EmailValidationProvider } from '../../email-validation';
 import { AppShellMain, MAIN_ID } from './AppShellMain';
 import { SkipLink } from './SkipLink';
@@ -106,7 +106,7 @@ export function AppShell({
     <ThemeProvider theme={withTaskbarClearance}>
     <WorkspaceProvider enabled={Boolean(user)}>
       <BackgroundJobsProvider enabled={Boolean(user)}>
-        <TableChangeLogsProvider enabled={Boolean(user)} detailed={detailedChangeLogs}>
+        <TableToolsProvider enabled={Boolean(user)} detailed={detailedChangeLogs}>
         <EmailValidationProvider enabled={Boolean(user) && emailValidation} portal={config.key ?? ''}>
           <Box
             sx={{
@@ -192,7 +192,7 @@ export function AppShell({
             <AgentLauncher />
           </Box>
         </EmailValidationProvider>
-        </TableChangeLogsProvider>
+        </TableToolsProvider>
       </BackgroundJobsProvider>
     </WorkspaceProvider>
     </ThemeProvider>

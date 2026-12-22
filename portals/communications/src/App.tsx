@@ -6,6 +6,7 @@ import EmailTemplatesPage from './pages/email-templates-page/EmailTemplatesPage'
 import EmailFragmentsPage from './pages/email-fragments-page';
 import EmailLogsPage from './pages/email-logs-page';
 import MailAutomationPage from './pages/mail-automation';
+import EmailWarmupPage from './pages/email-warmup';
 import MailPreferencesPage from './pages/mail-preferences-page';
 import { AisensyWhatsappPage, OpenwaWhatsappPage, WhatsappLegacyRedirect } from './pages/whatsapp-page';
 import SlackSettingsPage from './pages/slack/SlackSettingsPage';
@@ -36,6 +37,7 @@ export default function App() {
       <Route path="/emails/fragments" element={authed(<EmailFragmentsPage />)} />
       <Route path="/emails/logs" element={authed(<EmailLogsPage />)} />
       <Route path="/emails/mail-preferences" element={authed(<MailPreferencesPage />)} />
+      <Route path="/emails/warm-up" element={authed(<EmailWarmupPage />)} />
       {/* Connecting a mailbox only. What it replies with lives in Support. */}
       <Route path="/mail-automation" element={authed(<MailAutomationPage />)} />
       {/* Old links: /whatsapp?selectedtab=<tab> lands on the page that owns the tab. */}

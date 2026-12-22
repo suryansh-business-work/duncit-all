@@ -187,8 +187,9 @@ it('registers the stack screens of every feature folder once, with no route name
 });
 
 describe('Venue Smart paths', () => {
+  // Live Desk is console-only for now: the app opens it in the Partner app, so it has no screen here yet.
   const smart = STUDIO_OPTION_LIST.VENUE.filter(
-    (item) => item.group === 'smart' || item.key === 'plans',
+    (item) => (item.group === 'smart' && !item.consoleOnly) || item.key === 'plans',
   );
 
   it('opens every Studio option on the path the catalogue gives it, mWeb’s path', () => {

@@ -2,10 +2,9 @@ import { useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FormHelperText, Stack } from '@mui/material';
-import { DuncitButton } from '@duncit/buttons';
 import { useTranslation } from '@duncit/shell';
 import { CaseAttachmentsField } from '../../shared/CaseAttachmentsField';
-import { SaveStatus } from '../SaveStatus';
+import { SectionActions } from '../SectionActions';
 import type { SaveState } from '../useSaveCase';
 import { caseAttachmentsSchema, type CaseAttachmentsValues } from './case-attachments.types';
 
@@ -24,7 +23,6 @@ export default function CaseAttachmentsForm({ initial, state, onSubmit, onCancel
     resolver: zodResolver(schema),
     defaultValues: { attachments: initial },
   });
-  const saving = state === 'saving';
 
   return (
     <Stack component="form" spacing={2} noValidate onSubmit={handleSubmit((values) => onSubmit(values.attachments))}>
@@ -33,24 +31,12 @@ export default function CaseAttachmentsForm({ initial, state, onSubmit, onCancel
         name="attachments"
         render={({ field, fieldState }) => (
           <>
-            <CaseAttachmentsField
-              value={field.value}
-              onChange={(next) => field.onChange(next)}
-              disabled={saving}
-            />
+            <CaseAttachmentsField value={field.value} onChange={(next) => field.onChange(next)} disabled={state === 'saving'} />
             {fieldState.error ? <FormHelperText error>{fieldState.error.message}</FormHelperText> : null}
           </>
         )}
       />
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'flex-end' }}>
-        <SaveStatus state={state} dirty={formState.isDirty} />
-        <DuncitButton onClick={onCancel} disabled={saving}>
-          {t('shell.common.cancel')}
-        </DuncitButton>
-        <DuncitButton type="submit" variant="contained" loading={saving} disabled={!formState.isDirty}>
-          {t('shell.common.save')}
-        </DuncitButton>
-      </Stack>
+      <SectionActions state={state} dirty={formState.isDirty} onCancel={onCancel} />
     </Stack>
   );
 }

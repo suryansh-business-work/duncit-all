@@ -111,6 +111,8 @@ export const mobileAppTypeDefs = gql`
     connection_message: String!
     connection_checked_at: String
     connection_checked_by: String!
+    "Where this application is sold. The App Store is set to it on every release; Google Play's countries are only compared."
+    availability: MobileAvailability!
   }
 
   "One of the two mobile applications."
@@ -215,6 +217,12 @@ export const mobileAppTypeDefs = gql`
     detail: String!
     "What to do about it, exactly. Empty when there is nothing to do."
     fix: String!
+  }
+
+  "Where an application is sold: India only (the default) or everywhere its store allows."
+  enum MobileAvailability {
+    INDIA
+    GLOBAL
   }
 
   enum AdIdAnswer {
@@ -480,6 +488,16 @@ export const mobileAppTypeDefs = gql`
   }
 
   extend type Mutation {
+    """
+    Choose where an application is sold: India only or Global. The App Store is
+    set to it on the next release; Google Play's API cannot change a live app's
+    countries, so there it is only checked. Tech/Super admin only.
+    """
+    setMobileAvailability(
+      app: AppBuildApp!
+      platform: AppBuildPlatform!
+      availability: MobileAvailability!
+    ): MobileApp!
     """
     Record that a person made one of Google Play's App content declarations (content rating, data safety, Advertising ID)
     in the Play Console, or take that back. Play has no API for them, so the server only keeps the person's word.

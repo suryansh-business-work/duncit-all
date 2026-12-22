@@ -39,6 +39,7 @@ export const mobilePlatform = (over: Partial<MobileAppPlatform> = {}): MobileApp
   connection_message: 'Connected to test.example.app',
   connection_checked_at: '2026-01-01T10:00:00.000Z',
   connection_checked_by: 'ops@example.test',
+  availability: 'INDIA',
   ...over,
 });
 

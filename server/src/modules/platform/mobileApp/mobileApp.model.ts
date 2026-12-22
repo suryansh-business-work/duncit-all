@@ -34,6 +34,10 @@ export interface IMobileConnectionCheck {
 }
 
 /** The Advertising ID answer on Google Play's App content page. Play has no API to read it, so a person records it. */
+/** Where the app is sold: India only (the default), or everywhere the store allows. */
+export const MOBILE_AVAILABILITIES = ['INDIA', 'GLOBAL'] as const;
+export type MobileAvailability = (typeof MOBILE_AVAILABILITIES)[number];
+
 export const AD_ID_ANSWERS = ['UNSET', 'USES', 'NONE'] as const;
 export type AdIdAnswer = (typeof AD_ID_ANSWERS)[number];
 
@@ -70,6 +74,8 @@ export interface IMobileAppState extends Document {
   public_check: IMobilePublicCheck;
   connection: IMobileConnectionCheck;
   declarations: IMobileDeclarations;
+  /** Applied to App Store Connect on release; Google Play's countries are only checked, since its API cannot change them. */
+  availability: MobileAvailability;
   updated_by: string;
   created_at: Date;
   updated_at: Date;
@@ -126,6 +132,7 @@ const mobileAppStateSchema = new Schema<IMobileAppState>(
     public_check: { type: publicCheckSchema, default: () => ({}) },
     connection: { type: connectionSchema, default: () => ({}) },
     declarations: { type: declarationsSchema, default: () => ({}) },
+    availability: { type: String, enum: MOBILE_AVAILABILITIES, default: 'INDIA' },
     updated_by: text,
   },
   { timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }

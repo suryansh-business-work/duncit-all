@@ -1,9 +1,13 @@
 jest.mock('@modules/platform/appBuild/aabInspect', () => ({ PAGE_ALIGN: 16384, inspectAab: jest.fn() }));
 jest.mock('@modules/platform/appBuild/releaseGuards', () => ({ storedArtifactPath: jest.fn() }));
+jest.mock('@modules/platform/appBuild/googlePlay.gateway', () => ({ readPlayCountries: jest.fn() }));
+jest.mock('@modules/platform/appBuild/playRelease.service', () => ({ requirePlayConfig: jest.fn() }));
 
 import { inspectAab, type AabReport } from '@modules/platform/appBuild/aabInspect';
 import { storedArtifactPath } from '@modules/platform/appBuild/releaseGuards';
-import { androidDeclarationItems, readAabFacts } from '../../storeChecklist.android';
+import { readPlayCountries } from '@modules/platform/appBuild/googlePlay.gateway';
+import { requirePlayConfig } from '@modules/platform/appBuild/playRelease.service';
+import { androidCountriesItem, androidDeclarationItems, readAabFacts } from '../../storeChecklist.android';
 
 const build = { artifacts: [] } as never;
 const NOW = new Date('2026-12-20T10:00:00Z');
@@ -124,5 +128,45 @@ describe('16 KB page alignment', () => {
       status: 'WARN',
       detail: 'Not checked: no AAB stored',
     });
+  });
+});
+
+describe('where Google Play offers the app', () => {
+  beforeEach(() => {
+    jest.resetAllMocks();
+    (requirePlayConfig as jest.Mock).mockResolvedValue({ packageName: 'com.duncit.crm' });
+  });
+
+  it('passes when Play matches the saved Availability, in either direction', async () => {
+    (readPlayCountries as jest.Mock).mockResolvedValue({ countries: ['IN'], restOfWorld: false });
+    await expect(androidCountriesItem('CRM', 'INDIA')).resolves.toMatchObject({ key: 'android_countries', status: 'PASS', detail: 'Offered in India only.' });
+    expect(requirePlayConfig).toHaveBeenCalledWith('CRM');
+    (readPlayCountries as jest.Mock).mockResolvedValue({ countries: ['IN', 'US'], restOfWorld: false });
+    await expect(androidCountriesItem('CRM', 'GLOBAL')).resolves.toMatchObject({ status: 'PASS', detail: 'Offered in more than one country.' });
+    (readPlayCountries as jest.Mock).mockResolvedValue({ countries: [], restOfWorld: true });
+    await expect(androidCountriesItem('CRM', 'GLOBAL')).resolves.toMatchObject({ status: 'PASS' });
+  });
+
+  it('warns, and says where to change it, when Play offers the app somewhere else', async () => {
+    (readPlayCountries as jest.Mock).mockResolvedValue({ countries: ['IN', 'US'], restOfWorld: false });
+    await expect(androidCountriesItem('CRM', 'INDIA')).resolves.toMatchObject({
+      status: 'WARN',
+      detail: 'Google Play offers the app in IN, US; Availability is India only.',
+      fix: expect.stringContaining('Production → Countries/regions'),
+    });
+    (readPlayCountries as jest.Mock).mockResolvedValue({ countries: ['IN'], restOfWorld: false });
+    await expect(androidCountriesItem('CRM', 'GLOBAL')).resolves.toMatchObject({ status: 'WARN', detail: 'Google Play offers the app in IN; Availability is Global.' });
+    (readPlayCountries as jest.Mock).mockResolvedValue({ countries: [], restOfWorld: true });
+    await expect(androidCountriesItem('CRM', 'INDIA')).resolves.toMatchObject({ detail: 'Google Play offers the app in every country; Availability is India only.' });
+    (readPlayCountries as jest.Mock).mockResolvedValue({ countries: [], restOfWorld: false });
+    await expect(androidCountriesItem('CRM', 'INDIA')).resolves.toMatchObject({ detail: 'Google Play offers the app in no country; Availability is India only.' });
+  });
+
+  it('warns that it could not be checked instead of failing the check', async () => {
+    (requirePlayConfig as jest.Mock).mockRejectedValue(new Error('Google Play is not connected.'));
+    await expect(androidCountriesItem('CRM', 'INDIA')).resolves.toMatchObject({ status: 'WARN', detail: 'Not checked: Google Play is not connected.' });
+    (requirePlayConfig as jest.Mock).mockResolvedValue({});
+    (readPlayCountries as jest.Mock).mockRejectedValue('HTTP 403');
+    await expect(androidCountriesItem('CRM', 'INDIA')).resolves.toMatchObject({ detail: 'Not checked: HTTP 403' });
   });
 });

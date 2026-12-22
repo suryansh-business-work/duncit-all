@@ -109,6 +109,7 @@ async function platformOf(definition: MobileAppDefinition, platform: AppBuildPla
     connection_message: state.connection.message,
     connection_checked_at: state.connection.checked_at?.toISOString() ?? null,
     connection_checked_by: state.connection.by,
+    availability: state.availability,
   };
 }
 

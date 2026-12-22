@@ -2,9 +2,10 @@ import { ascToken, findApp } from '@modules/platform/appBuild/appStoreConnect.ga
 import { MOBILE_APPS } from '@modules/platform/appBuild/appRegistry';
 import type { AppBuildApp, IAppBuild } from '@modules/platform/appBuild/appBuild.model';
 import { readAgeRating, readAttachedBuild, readBuildIcon } from '@modules/platform/appBuild/ascReadiness.gateway';
+import { matchesTarget, readAppAvailability } from '@modules/platform/appBuild/ascAvailability.gateway';
 import { readAscConfig } from '@modules/platform/appBuild/iosSigning.service';
 import { distributionStateOf, setupGaps } from './mobileApp.state';
-import type { IMobileAppState } from './mobileApp.model';
+import type { IMobileAppState, MobileAvailability } from './mobileApp.model';
 import { block, pass, warn, type ReleaseCheck } from './releaseCheck';
 
 /**
@@ -14,7 +15,7 @@ import { block, pass, warn, type ReleaseCheck } from './releaseCheck';
  * give is a warning that says so, never a block and never a guess.
  */
 
-const ASC_KEYS = ['ios_build', 'ios_icon', 'ios_age_rating'] as const;
+const ASC_KEYS = ['ios_build', 'ios_icon', 'ios_age_rating', 'ios_countries'] as const;
 
 const notChecked = (key: string, why: string): ReleaseCheck =>
   warn(key, `Not checked: ${why}`, 'Connect App Store Connect in Environment Variables → Builds & releases, then run the check again.');
@@ -62,8 +63,33 @@ async function ageRatingItem(token: string, appId: string): Promise<ReleaseCheck
   }
 }
 
-/** What App Store Connect says about this app, as three checks. */
-export async function iosAscItems(app: AppBuildApp, build: Pick<IAppBuild, 'version'> | undefined): Promise<ReleaseCheck[]> {
+const WORDS: Record<MobileAvailability, string> = { INDIA: 'India only', GLOBAL: 'Global' };
+
+/**
+ * Where the App Store sells the app against the saved Availability. A
+ * difference is a warning, not a block: the release sets the countries to what
+ * is saved, and the line says what that will change.
+ */
+async function countriesItem(token: string, appId: string, target: MobileAvailability): Promise<ReleaseCheck> {
+  const current = await readAppAvailability(token, appId);
+  if (current.territories.length === 0) {
+    return warn('ios_countries', 'No countries are set on the App Store yet.', `Releasing sets them to ${WORDS[target]}, the Availability saved for this app.`);
+  }
+  if (matchesTarget(current, target)) return pass('ios_countries', `Sold in ${WORDS[target]}.`);
+  const open = current.territories.filter((t) => t.available).length;
+  return warn(
+    'ios_countries',
+    `Sold in ${open} of ${current.territories.length} countries; Availability is ${WORDS[target]}.`,
+    `Releasing changes the App Store to ${WORDS[target]}. Change Availability on this app first if that is not wanted.`
+  );
+}
+
+/** What App Store Connect says about this app, as four checks. */
+export async function iosAscItems(
+  app: AppBuildApp,
+  build: Pick<IAppBuild, 'version'> | undefined,
+  availability: MobileAvailability
+): Promise<ReleaseCheck[]> {
   const config = await readAscConfig(app);
   if (!config) return ASC_KEYS.map((key) => notChecked(key, `App Store Connect is not connected for ${MOBILE_APPS[app].name}.`));
   const token = ascToken(config.creds);
@@ -79,6 +105,7 @@ export async function iosAscItems(app: AppBuildApp, build: Pick<IAppBuild, 'vers
     guarded('ios_build', () => buildItem(token, id)),
     guarded('ios_icon', () => iconItem(token, id, build?.version ?? '')),
     guarded('ios_age_rating', () => ageRatingItem(token, id)),
+    guarded('ios_countries', () => countriesItem(token, id, availability)),
   ]);
 }
 

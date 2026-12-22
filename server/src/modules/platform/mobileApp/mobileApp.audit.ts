@@ -24,7 +24,9 @@ export type MobileAuditAction =
   | 'OWNERSHIP_APPLIED'
   | 'USERS_NOTIFIED'
   | 'DECLARATION_RECORDED'
-  | 'ASSETS_SYNCED';
+  | 'ASSETS_SYNCED'
+  | 'AVAILABILITY_CHANGED'
+  | 'AVAILABILITY_APPLIED';
 
 export interface MobileAuditEntry {
   app: AppBuildApp;

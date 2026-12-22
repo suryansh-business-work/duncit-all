@@ -86,6 +86,8 @@ const CONFIRM_FIELDS = new Set([
   'publishStoreListing',
   // Uploads the store images kept in the repository and sends the listing to Google Play or the App Store.
   'syncStoreAssets',
+  // Decides where an app is sold: the next App Store release is set to it.
+  'setMobileAvailability',
   // An order a staff member places for a shopper (it can spend coins), a repeat order that
   // charges again on its own, and a table's food order: each is money the person agreed to.
   'storePlaceOrder',

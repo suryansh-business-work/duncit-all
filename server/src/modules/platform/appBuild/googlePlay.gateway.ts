@@ -390,6 +390,28 @@ export async function changeRollout(cfg: PlayConfig, action: RolloutAction, user
   }
 }
 
+/** Where an app is offered on the production track: two-letter country codes and whether every other country is included. */
+export interface PlayCountries {
+  countries: string[];
+  restOfWorld: boolean;
+}
+
+/**
+ * Read-only: the Play API reads a track's countries but only a staged rollout
+ * can change them, so the check reports where the app is offered and a person
+ * changes it in the Play Console.
+ */
+export async function readPlayCountries(cfg: PlayConfig): Promise<PlayCountries> {
+  const token = await playAccessToken(cfg.account);
+  const editId = await openEdit(token, cfg.packageName);
+  try {
+    const data = await call(`${API}/${cfg.packageName}/edits/${editId}/countryAvailability/production`, { headers: auth(token) });
+    return { countries: Array.isArray(data.countries) ? data.countries.map(String) : [], restOfWorld: data.includeRestOfWorld === true };
+  } finally {
+    await discardEdit(token, cfg.packageName, editId);
+  }
+}
+
 /** Make the edit real. Everything before this was a draft Google had not applied. */
 export async function commitEdit(token: string, packageName: string, editId: string): Promise<void> {
   await call(`${API}/${packageName}/edits/${editId}:commit`, { method: 'POST', headers: auth(token) });

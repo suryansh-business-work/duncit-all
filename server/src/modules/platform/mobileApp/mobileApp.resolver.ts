@@ -17,6 +17,8 @@ import { mobileAppState, pubMobileAppState } from './mobileApp.state';
 import { applyMobileOwnership, mobileOwnershipReport } from './ownership';
 import { studioApps } from './studioApps';
 import { recordStoreDeclaration, type DeclarationInput } from './declarations';
+import { setMobileAvailability } from './availability';
+import type { MobileAvailability } from './mobileApp.model';
 import { latestReleasePreflight, releasePreflight } from './preflight';
 import { storeChecklist } from './storeChecklist';
 import { changePlayRollout, mobileReleaseHistory, type RolloutInput } from './releaseHistory';
@@ -95,6 +97,10 @@ export const mobileAppResolvers = {
     data_safety_at: (d: { data_safety_at: Date | null }) => d.data_safety_at?.toISOString() ?? null,
   },
   Mutation: {
+    setMobileAvailability: async (_p: unknown, args: PlatformArgs & { availability: MobileAvailability }, ctx: GraphQLContext) => {
+      await setMobileAvailability(args.app, args.platform, args.availability, actor(ctx));
+      return mobileApp(args.app);
+    },
     recordStoreDeclaration: async (_p: unknown, args: AppArgs & DeclarationInput, ctx: GraphQLContext) => {
       const by = actor(ctx);
       await recordStoreDeclaration(args.app, { key: args.key, done: args.done, ad_id: args.ad_id }, by);

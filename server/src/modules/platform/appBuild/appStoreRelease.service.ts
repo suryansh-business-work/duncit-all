@@ -25,6 +25,7 @@ import * as uploads from './ascBuildUpload.gateway';
 import * as listings from './ascListing.gateway';
 import { addVersionToSubmission, openReviewSubmission, submitForReview } from './ascReview.gateway';
 import { appleListingOf, writeAppleAppInfo, writeAppleVersionListing } from './appleListing';
+import { applyAppleAvailability } from './appleAvailability';
 import { getStoreListing, requireAppleListing } from './storeListing.service';
 import { announceRelease, badInput, releasableBuild, storedArtifactPath } from './releaseGuards';
 import { pendingSteps, trackedStep } from './appStoreRelease.steps';
@@ -199,6 +200,7 @@ async function stepListing(build: IAppBuild, index: number, entry: IAppBuildAppS
     await writeDraftAppInfo(build, token, entry.asc_app_id, listing);
     await writeAppleVersionListing(token, version, doc, listing);
   });
+  await applyAppleAvailability(build.app, token, entry.asc_app_id);
   return 'SUBMIT';
 }
 

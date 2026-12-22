@@ -1,7 +1,10 @@
 import { PAGE_ALIGN, inspectAab, type AabReport } from '@modules/platform/appBuild/aabInspect';
 import type { IAppBuild } from '@modules/platform/appBuild/appBuild.model';
 import { storedArtifactPath } from '@modules/platform/appBuild/releaseGuards';
-import type { IMobileDeclarations } from './mobileApp.model';
+import { readPlayCountries } from '@modules/platform/appBuild/googlePlay.gateway';
+import { requirePlayConfig } from '@modules/platform/appBuild/playRelease.service';
+import type { AppBuildApp } from '@modules/platform/appBuild/appBuild.model';
+import type { IMobileDeclarations, MobileAvailability } from './mobileApp.model';
 import { block, pass, warn, type ReleaseCheck } from './releaseCheck';
 
 /**
@@ -72,6 +75,29 @@ function alignmentCheck(facts: AabFacts): ReleaseCheck {
   return unread.length > 0
     ? warn('android_16kb', `Could not read the header of: ${unread.join(', ')}.`, 'Check these libraries by hand with a 16 KB alignment tool.')
     : pass('android_16kb', `${facts.report.libs.length} native libraries checked.`);
+}
+
+const INDIA = 'IN';
+
+const PLAY_FIX = 'In Google Play Console open Production → Countries/regions and set them, then run the check again.';
+
+/**
+ * Where Google Play offers the app against the saved Availability. Play's API
+ * can read a track's countries but a release cannot change them, so a
+ * difference is a warning that names where to change it, never something the
+ * release pretends to fix.
+ */
+export async function androidCountriesItem(app: AppBuildApp, target: MobileAvailability): Promise<ReleaseCheck> {
+  try {
+    const { countries, restOfWorld } = await readPlayCountries(await requirePlayConfig(app));
+    const indiaOnly = !restOfWorld && countries.length === 1 && countries[0] === INDIA;
+    const global = restOfWorld || countries.length > 1;
+    if (target === 'INDIA' ? indiaOnly : global) return pass('android_countries', indiaOnly ? 'Offered in India only.' : 'Offered in more than one country.');
+    const where = restOfWorld ? 'every country' : countries.join(', ') || 'no country';
+    return warn('android_countries', `Google Play offers the app in ${where}; Availability is ${target === 'INDIA' ? 'India only' : 'Global'}.`, PLAY_FIX);
+  } catch (err) {
+    return warn('android_countries', `Not checked: ${err instanceof Error ? err.message : String(err)}`, 'Connect Google Play in Environment Variables → Builds & releases, then run the check again.');
+  }
 }
 
 /** Everything about Google Play that is neither listing text nor the release itself. */

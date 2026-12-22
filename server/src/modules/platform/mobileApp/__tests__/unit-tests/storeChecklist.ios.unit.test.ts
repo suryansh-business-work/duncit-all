@@ -1,10 +1,12 @@
 jest.mock('@modules/platform/appBuild/appStoreConnect.gateway', () => ({ ascToken: jest.fn(() => 'asc-token'), findApp: jest.fn() }));
 jest.mock('@modules/platform/appBuild/ascReadiness.gateway', () => ({ readAgeRating: jest.fn(), readAttachedBuild: jest.fn(), readBuildIcon: jest.fn() }));
 jest.mock('@modules/platform/appBuild/iosSigning.service', () => ({ readAscConfig: jest.fn() }));
+jest.mock('@modules/platform/appBuild/ascAvailability.gateway', () => ({ readAppAvailability: jest.fn(), matchesTarget: jest.fn() }));
 
 import { ascToken, findApp } from '@modules/platform/appBuild/appStoreConnect.gateway';
 import { readAgeRating, readAttachedBuild, readBuildIcon } from '@modules/platform/appBuild/ascReadiness.gateway';
 import { readAscConfig } from '@modules/platform/appBuild/iosSigning.service';
+import { matchesTarget, readAppAvailability } from '@modules/platform/appBuild/ascAvailability.gateway';
 import { customAppItem, iosAscItems } from '../../storeChecklist.ios';
 
 const build = { version: '1.88.44' };
@@ -19,32 +21,35 @@ beforeEach(() => {
   (readAttachedBuild as jest.Mock).mockResolvedValue('ATTACHED');
   (readBuildIcon as jest.Mock).mockResolvedValue('YES');
   (readAgeRating as jest.Mock).mockResolvedValue('SET');
+  (readAppAvailability as jest.Mock).mockResolvedValue({ id: 'av1', territories: [{ id: 't1', territory: 'IND', available: true }] });
+  (matchesTarget as jest.Mock).mockReturnValue(true);
 });
 
 describe('what App Store Connect says', () => {
   it('passes a build that is attached, has an icon and an answered age rating', async () => {
-    const items = await iosAscItems('DUNCIT', build as never);
+    const items = await iosAscItems('DUNCIT', build as never, 'INDIA');
     expect(items.map((i) => [i.key, i.status])).toEqual([
       ['ios_build', 'PASS'],
       ['ios_icon', 'PASS'],
       ['ios_age_rating', 'PASS'],
+      ['ios_countries', 'PASS'],
     ]);
     expect(readBuildIcon).toHaveBeenCalledWith('asc-token', 'app-1', '1.88.44');
   });
 
   it('only warns while the version has no build or no open version: releasing makes both', async () => {
     (readAttachedBuild as jest.Mock).mockResolvedValueOnce('NO_BUILD');
-    expect(item(await iosAscItems('DUNCIT', build as never), 'ios_build')).toMatchObject({ status: 'WARN', detail: 'The open version has no build yet.' });
+    expect(item(await iosAscItems('DUNCIT', build as never, 'INDIA'), 'ios_build')).toMatchObject({ status: 'WARN', detail: 'The open version has no build yet.' });
     (readAttachedBuild as jest.Mock).mockResolvedValueOnce('NO_VERSION');
-    expect(item(await iosAscItems('DUNCIT', build as never), 'ios_build')).toMatchObject({ status: 'WARN', detail: 'There is no open App Store version yet.' });
+    expect(item(await iosAscItems('DUNCIT', build as never, 'INDIA'), 'ios_build')).toMatchObject({ status: 'WARN', detail: 'There is no open App Store version yet.' });
   });
 
   it('blocks a build without an icon, and warns when Apple holds no build to read it from', async () => {
     (readBuildIcon as jest.Mock).mockResolvedValueOnce('NO');
-    expect(item(await iosAscItems('DUNCIT', build as never), 'ios_icon')).toMatchObject({ status: 'BLOCK', detail: 'The newest uploaded build has no app icon.' });
+    expect(item(await iosAscItems('DUNCIT', build as never, 'INDIA'), 'ios_icon')).toMatchObject({ status: 'BLOCK', detail: 'The newest uploaded build has no app icon.' });
     (readBuildIcon as jest.Mock).mockResolvedValueOnce('NO_BUILD');
-    expect(item(await iosAscItems('DUNCIT', build as never), 'ios_icon')).toMatchObject({ status: 'WARN' });
-    expect((await iosAscItems('DUNCIT', undefined)).find((i) => i.key === 'ios_icon')).toMatchObject({
+    expect(item(await iosAscItems('DUNCIT', build as never, 'INDIA'), 'ios_icon')).toMatchObject({ status: 'WARN' });
+    expect((await iosAscItems('DUNCIT', undefined, 'INDIA')).find((i) => i.key === 'ios_icon')).toMatchObject({
       status: 'WARN',
       detail: 'Not checked: there is no build to read the icon of.',
     });
@@ -52,34 +57,62 @@ describe('what App Store Connect says', () => {
 
   it('blocks an unanswered age rating and warns when Apple did not say', async () => {
     (readAgeRating as jest.Mock).mockResolvedValueOnce('UNSET');
-    expect(item(await iosAscItems('DUNCIT', build as never), 'ios_age_rating')).toMatchObject({
+    expect(item(await iosAscItems('DUNCIT', build as never, 'INDIA'), 'ios_age_rating')).toMatchObject({
       status: 'BLOCK',
       fix: expect.stringContaining('Age Rating'),
     });
     (readAgeRating as jest.Mock).mockResolvedValueOnce('UNKNOWN');
-    expect(item(await iosAscItems('DUNCIT', build as never), 'ios_age_rating')?.status).toBe('WARN');
+    expect(item(await iosAscItems('DUNCIT', build as never, 'INDIA'), 'ios_age_rating')?.status).toBe('WARN');
   });
 
   it('turns a failed read into a warning that carries Apple’s words, for that one item only', async () => {
     (readAgeRating as jest.Mock).mockRejectedValueOnce(new Error('HTTP 403: forbidden'));
     (readBuildIcon as jest.Mock).mockRejectedValueOnce('boom');
-    const items = await iosAscItems('DUNCIT', build as never);
+    const items = await iosAscItems('DUNCIT', build as never, 'INDIA');
     expect(item(items, 'ios_age_rating')).toMatchObject({ status: 'WARN', detail: 'Could not be read from App Store Connect: HTTP 403: forbidden' });
     expect(item(items, 'ios_icon')?.detail).toBe('Could not be read from App Store Connect: boom');
     expect(item(items, 'ios_build')?.status).toBe('PASS');
   });
 
-  it('warns on all three when the store is not connected, has no app record or cannot be reached', async () => {
+  it('warns on all four when the store is not connected, has no app record or cannot be reached', async () => {
     (readAscConfig as jest.Mock).mockResolvedValueOnce(null);
-    expect((await iosAscItems('CRM', build as never)).map((i) => [i.status, i.detail])).toEqual(
-      Array(3).fill(['WARN', 'Not checked: App Store Connect is not connected for Duncit CRM.'])
+    expect((await iosAscItems('CRM', build as never, 'INDIA')).map((i) => [i.status, i.detail])).toEqual(
+      Array(4).fill(['WARN', 'Not checked: App Store Connect is not connected for Duncit CRM.'])
     );
     (findApp as jest.Mock).mockResolvedValueOnce(null);
-    expect((await iosAscItems('DUNCIT', build as never))[0].detail).toBe('Not checked: App Store Connect has no app record for com.duncit.mobile yet.');
+    expect((await iosAscItems('DUNCIT', build as never, 'INDIA'))[0].detail).toBe('Not checked: App Store Connect has no app record for com.duncit.mobile yet.');
     (findApp as jest.Mock).mockRejectedValueOnce(new Error('HTTP 401'));
-    expect((await iosAscItems('DUNCIT', build as never))[2]).toMatchObject({ status: 'WARN', detail: 'Not checked: HTTP 401' });
+    expect((await iosAscItems('DUNCIT', build as never, 'INDIA'))[2]).toMatchObject({ status: 'WARN', detail: 'Not checked: HTTP 401' });
     (findApp as jest.Mock).mockRejectedValueOnce('down');
-    expect((await iosAscItems('DUNCIT', build as never))[1].detail).toBe('Not checked: down');
+    expect((await iosAscItems('DUNCIT', build as never, 'INDIA'))[1].detail).toBe('Not checked: down');
+  });
+});
+
+describe('where the App Store sells the app', () => {
+  const countries = async (target: 'INDIA' | 'GLOBAL' = 'INDIA') => item(await iosAscItems('DUNCIT', build as never, target), 'ios_countries');
+
+  it('passes when it matches the saved Availability', async () => {
+    expect(await countries()).toMatchObject({ status: 'PASS', detail: 'Sold in India only.' });
+    expect(matchesTarget).toHaveBeenCalledWith(expect.objectContaining({ id: 'av1' }), 'INDIA');
+    expect(await countries('GLOBAL')).toMatchObject({ detail: 'Sold in Global.' });
+  });
+
+  it('warns, with what the release will change, when it differs', async () => {
+    (readAppAvailability as jest.Mock).mockResolvedValue({
+      id: 'av1',
+      territories: [{ id: 't1', territory: 'IND', available: true }, { id: 't2', territory: 'USA', available: true }, { id: 't3', territory: 'FRA', available: false }],
+    });
+    (matchesTarget as jest.Mock).mockReturnValue(false);
+    expect(await countries()).toMatchObject({
+      status: 'WARN',
+      detail: 'Sold in 2 of 3 countries; Availability is India only.',
+      fix: expect.stringContaining('Releasing changes the App Store to India only.'),
+    });
+  });
+
+  it('warns that releasing will set the countries when the app has none yet', async () => {
+    (readAppAvailability as jest.Mock).mockResolvedValue({ id: '', territories: [] });
+    expect(await countries('GLOBAL')).toMatchObject({ status: 'WARN', fix: 'Releasing sets them to Global, the Availability saved for this app.' });
   });
 });
 

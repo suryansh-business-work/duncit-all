@@ -2,7 +2,7 @@ jest.mock('@modules/platform/appBuild/storeListing.service', () => ({ getStoreLi
 jest.mock('@modules/platform/appBuild/storeRelease.service', () => ({ latestReleasableBuild: jest.fn() }));
 jest.mock('../../installs/storePresence', () => ({ storePresence: jest.fn() }));
 jest.mock('../../mobileApp.state', () => ({ mobileAppState: jest.fn() }));
-jest.mock('../../storeChecklist.android', () => ({ androidDeclarationItems: jest.fn(), readAabFacts: jest.fn() }));
+jest.mock('../../storeChecklist.android', () => ({ androidCountriesItem: jest.fn(), androidDeclarationItems: jest.fn(), readAabFacts: jest.fn() }));
 jest.mock('../../storeChecklist.ios', () => ({ customAppItem: jest.fn(), iosAscItems: jest.fn() }));
 jest.mock('../../storeChecklist.listing', () => ({ androidListingItems: jest.fn(), iosListingItems: jest.fn() }));
 
@@ -10,7 +10,7 @@ import { getStoreListing } from '@modules/platform/appBuild/storeListing.service
 import { latestReleasableBuild } from '@modules/platform/appBuild/storeRelease.service';
 import { storePresence } from '../../installs/storePresence';
 import { mobileAppState } from '../../mobileApp.state';
-import { androidDeclarationItems, readAabFacts } from '../../storeChecklist.android';
+import { androidCountriesItem, androidDeclarationItems, readAabFacts } from '../../storeChecklist.android';
 import { customAppItem, iosAscItems } from '../../storeChecklist.ios';
 import { androidListingItems, iosListingItems } from '../../storeChecklist.listing';
 import { checklistPolicyItems, storeChecklist } from '../../storeChecklist';
@@ -24,11 +24,12 @@ beforeEach(() => {
   jest.resetAllMocks();
   (getStoreListing as jest.Mock).mockResolvedValue({ listing: true });
   (latestReleasableBuild as jest.Mock).mockResolvedValue(newest);
-  (mobileAppState as jest.Mock).mockResolvedValue({ declarations: { content_rating_at: NOW, data_safety_at: null, ad_id: 'NONE', recorded_by: 'ops' } });
+  (mobileAppState as jest.Mock).mockResolvedValue({ availability: 'INDIA', declarations: { content_rating_at: NOW, data_safety_at: null, ad_id: 'NONE', recorded_by: 'ops' } });
   (storePresence as jest.Mock).mockResolvedValue({ live: [{}] });
   (readAabFacts as jest.Mock).mockResolvedValue({ report: null, why: 'x' });
   (androidListingItems as jest.Mock).mockReturnValue([pass('android_text')]);
   (androidDeclarationItems as jest.Mock).mockReturnValue([pass('android_16kb')]);
+  (androidCountriesItem as jest.Mock).mockResolvedValue(pass('android_countries'));
   (iosListingItems as jest.Mock).mockReturnValue([pass('ios_text')]);
   (iosAscItems as jest.Mock).mockResolvedValue([pass('ios_build')]);
   (customAppItem as jest.Mock).mockReturnValue([pass('ios_custom_app')]);
@@ -38,6 +39,7 @@ describe('storeChecklist for Android', () => {
   it('checks the newest releasable build’s bundle with what a person recorded and whether the app is live', async () => {
     const result = await storeChecklist('CRM', 'ANDROID');
     expect(readAabFacts).toHaveBeenCalledWith(newest);
+    expect(androidCountriesItem).toHaveBeenCalledWith('CRM', 'INDIA');
     expect(androidDeclarationItems).toHaveBeenCalledWith(
       { content_rating_at: NOW, data_safety_at: null, ad_id: 'NONE' },
       true,
@@ -48,7 +50,7 @@ describe('storeChecklist for Android', () => {
       platform: 'ANDROID',
       build_no: 'DUN-BLD-9',
       version: '2.1.0',
-      items: [pass('android_text'), pass('android_16kb')],
+      items: [pass('android_text'), pass('android_16kb'), pass('android_countries')],
       can_submit: true,
       declarations: { content_rating_at: NOW, data_safety_at: null, ad_id: 'NONE' },
     });
@@ -76,7 +78,7 @@ describe('storeChecklist for iOS', () => {
     const result = await storeChecklist('CRM', 'IOS');
     expect(latestReleasableBuild).toHaveBeenCalledWith('CRM', 'APP_STORE');
     expect(iosListingItems).toHaveBeenCalledWith({ listing: true }, false);
-    expect(iosAscItems).toHaveBeenCalledWith('CRM', expect.objectContaining({ version: '2.1.0' }));
+    expect(iosAscItems).toHaveBeenCalledWith('CRM', expect.objectContaining({ version: '2.1.0' }), 'INDIA');
     expect(result.items.map((item) => item.key)).toEqual(['ios_text', 'ios_build', 'ios_custom_app']);
     expect(result.declarations).toBeNull();
   });
@@ -93,7 +95,7 @@ describe('checklistPolicyItems', () => {
     (iosAscItems as jest.Mock).mockResolvedValue([block('ios_age_rating')]);
     const items = await checklistPolicyItems(build);
     expect(latestReleasableBuild).not.toHaveBeenCalled();
-    expect(iosAscItems).toHaveBeenCalledWith('CRM', build);
+    expect(iosAscItems).toHaveBeenCalledWith('CRM', build, 'INDIA');
     expect(items.map((item) => item.key)).toEqual(['ios_text', 'ios_age_rating']);
   });
 });

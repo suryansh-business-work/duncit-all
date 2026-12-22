@@ -28749,6 +28749,8 @@ export type MobileAppAuditPage = {
 
 export type MobileAppPlatform = {
   __typename?: 'MobileAppPlatform';
+  /** Where this application is sold. The App Store is set to it on every release; Google Play's countries are only compared. */
+  availability: MobileAvailability;
   connection_checked_at?: Maybe<Scalars['String']['output']>;
   connection_checked_by: Scalars['String']['output'];
   connection_message: Scalars['String']['output'];
@@ -28775,6 +28777,11 @@ export type MobileAppPlatform = {
   /** Whether a key and an identifier are set. Not whether the store accepts them: test the connection for that. */
   store_configured: Scalars['Boolean']['output'];
 };
+
+/** Where an application is sold: India only (the default) or everywhere its store allows. */
+export type MobileAvailability =
+  | 'GLOBAL'
+  | 'INDIA';
 
 export type MobileBuildRef = {
   __typename?: 'MobileBuildRef';
@@ -32214,6 +32221,12 @@ export type Mutation = {
   setMailPreferenceByToken: MailPreference;
   /** Move the lead to a stage. LOST needs a note; any note given is kept on the lead. */
   setMarketingLeadStage: MarketingLead;
+  /**
+   * Choose where an application is sold: India only or Global. The App Store is
+   * set to it on the next release; Google Play's API cannot change a live app's
+   * countries, so there it is only checked. Tech/Super admin only.
+   */
+  setMobileAvailability: MobileApp;
   /** Choose how the signed-in member is named in club WhatsApp attendee lists. */
   setMyAttendeeNameDisplay: AttendeeNameDisplay;
   /** Partner: enable or disable an own-brand pickup address. Disabling is refused while products ship from it or while it is the primary one. */
@@ -40805,6 +40818,13 @@ export type MutationSetMarketingLeadStageArgs = {
   id: Scalars['ID']['input'];
   note?: InputMaybe<Scalars['String']['input']>;
   stage: MarketingLeadStage;
+};
+
+
+export type MutationSetMobileAvailabilityArgs = {
+  app: AppBuildApp;
+  availability: MobileAvailability;
+  platform: AppBuildPlatform;
 };
 
 

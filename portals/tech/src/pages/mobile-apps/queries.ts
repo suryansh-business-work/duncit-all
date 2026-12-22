@@ -46,6 +46,7 @@ const PLATFORM_FIELDS = gql`
     connection_message
     connection_checked_at
     connection_checked_by
+    availability
   }
 `;
 
@@ -97,6 +98,18 @@ export const MOBILE_DISTRIBUTION: TypedDocumentNode<{ mobileDistribution: Mobile
     mobileDistribution(app: $app, platform: $platform) { ...MobileDistributionFields }
   }
   ${DISTRIBUTION_FIELDS}
+`;
+
+/** Where one application is sold on one store. Answers the whole application so every view reads the new value. */
+export const SET_MOBILE_AVAILABILITY = gql`
+  mutation SetMobileAvailability($app: AppBuildApp!, $platform: AppBuildPlatform!, $availability: MobileAvailability!) {
+    setMobileAvailability(app: $app, platform: $platform, availability: $availability) {
+      app
+      android { ...MobileAppPlatformFields }
+      ios { ...MobileAppPlatformFields }
+    }
+  }
+  ${PLATFORM_FIELDS}
 `;
 
 export const UPDATE_MOBILE_DISTRIBUTION = gql`

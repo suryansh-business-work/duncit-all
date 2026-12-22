@@ -7,7 +7,7 @@ import { storePresence } from './installs/storePresence';
 import { mobileAppState } from './mobileApp.state';
 import type { IMobileDeclarations } from './mobileApp.model';
 import type { ReleaseCheck } from './releaseCheck';
-import { androidDeclarationItems, readAabFacts } from './storeChecklist.android';
+import { androidCountriesItem, androidDeclarationItems, readAabFacts } from './storeChecklist.android';
 import { customAppItem, iosAscItems } from './storeChecklist.ios';
 import { androidListingItems, iosListingItems } from './storeChecklist.listing';
 
@@ -45,19 +45,21 @@ async function newestBuild(app: AppBuildApp, platform: AppBuildPlatform): Promis
 
 async function iosItems(app: AppBuildApp, build: ChecklistBuild | undefined): Promise<ReleaseCheck[]> {
   const [listing, state] = await Promise.all([getStoreListing(app, 'IOS'), mobileAppState(app, 'IOS')]);
-  return [...iosListingItems(listing, MOBILE_APPS[app].supportsTablet), ...(await iosAscItems(app, build)), ...customAppItem(app, state)];
+  return [...iosListingItems(listing, MOBILE_APPS[app].supportsTablet), ...(await iosAscItems(app, build, state.availability)), ...customAppItem(app, state)];
 }
 
 async function androidItems(app: AppBuildApp, build: ChecklistBuild | undefined): Promise<{ items: ReleaseCheck[]; declared: StoreChecklist['declarations'] }> {
-  const [listing, state, presence, facts] = await Promise.all([
+  const state = await mobileAppState(app, 'ANDROID');
+  const [listing, presence, facts, countries] = await Promise.all([
     getStoreListing(app, 'ANDROID'),
-    mobileAppState(app, 'ANDROID'),
     storePresence(app, 'ANDROID'),
     readAabFacts(build),
+    androidCountriesItem(app, state.availability),
   ]);
   const { content_rating_at, data_safety_at, ad_id } = state.declarations;
   const declared = { content_rating_at, data_safety_at, ad_id };
-  return { items: [...androidListingItems(listing), ...androidDeclarationItems(declared, presence.live.length > 0, facts)], declared };
+  const items = [...androidListingItems(listing), ...androidDeclarationItems(declared, presence.live.length > 0, facts), countries];
+  return { items, declared };
 }
 
 /** The items for one app and platform, checked against one build (the newest releasable one when none is given). */

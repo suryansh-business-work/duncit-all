@@ -17,7 +17,8 @@ import { outboundFetch } from '@utils/outboundFetch';
  * records, the env connection test proves the key, and both call in here.
  */
 
-const API = 'https://api.appstoreconnect.apple.com/v1';
+const ORIGIN = 'https://api.appstoreconnect.apple.com';
+const API = `${ORIGIN}/v1`;
 
 /** Apple gets no longer than this per call. */
 const TIMEOUT_MS = 60_000;
@@ -123,7 +124,9 @@ function reasonOf(body: { errors?: AscApiError[] }): string {
 }
 
 async function call(token: string, path: string, init: RequestInit = {}): Promise<any> {
-  const res = await outboundFetch(STORE, `${API}${path}`, {
+  // App availability lives under /v2; every other path here is /v1.
+  const url = path.startsWith('/v2/') ? `${ORIGIN}${path}` : `${API}${path}`;
+  const res = await outboundFetch(STORE, url, {
     ...init,
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -148,6 +151,8 @@ export const asc = {
   patch: (token: string, path: string, data: unknown) =>
     call(token, path, { method: 'PATCH', body: JSON.stringify({ data }) }),
   delete: (token: string, path: string) => call(token, path, { method: 'DELETE' }),
+  /** A whole JSON:API document, for the calls that carry `included` beside `data`. */
+  document: (token: string, path: string, body: unknown) => call(token, path, { method: 'POST', body: JSON.stringify(body) }),
 };
 
 /** The App Store Connect app record for a bundle id, or null when none exists yet. */

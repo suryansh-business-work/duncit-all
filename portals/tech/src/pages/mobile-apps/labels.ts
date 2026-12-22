@@ -132,6 +132,8 @@ export const CHECK_KEY: Record<string, string> = {
   android_data_safety: 'techMobile.checkAndroidDataSafety',
   android_ad_id: 'techMobile.checkAndroidAdId',
   android_16kb: 'techMobile.checkAndroid16kb',
+  ios_countries: 'techMobile.checkIosCountries',
+  android_countries: 'techMobile.checkAndroidCountries',
 };
 
 export const CONFIG_KIND_KEY: Record<string, string> = {

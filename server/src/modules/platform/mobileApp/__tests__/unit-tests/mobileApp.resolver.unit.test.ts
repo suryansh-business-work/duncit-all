@@ -7,6 +7,7 @@ import { mobileApp, mobileApps, testMobileConnection } from '../../mobileApp.ser
 import { mobileAppState } from '../../mobileApp.state';
 import { applyMobileOwnership, mobileOwnershipReport } from '../../ownership';
 import { recordStoreDeclaration } from '../../declarations';
+import { setMobileAvailability } from '../../availability';
 import { latestReleasePreflight, releasePreflight } from '../../preflight';
 import { storeChecklist } from '../../storeChecklist';
 import { changePlayRollout, mobileReleaseHistory } from '../../releaseHistory';
@@ -22,6 +23,7 @@ jest.mock('../../ownership', () => ({ applyMobileOwnership: jest.fn(), mobileOwn
 jest.mock('../../preflight', () => ({ latestReleasePreflight: jest.fn(), releasePreflight: jest.fn() }));
 jest.mock('../../storeChecklist', () => ({ storeChecklist: jest.fn(async () => ({ items: [] })) }));
 jest.mock('../../declarations', () => ({ recordStoreDeclaration: jest.fn() }));
+jest.mock('../../availability', () => ({ setMobileAvailability: jest.fn() }));
 jest.mock('../../releaseHistory', () => ({ changePlayRollout: jest.fn(), mobileReleaseHistory: jest.fn() }));
 jest.mock('../../testflight', () => ({ addTestFlightBuildToGroup: jest.fn(), disableTestFlightPublicLink: jest.fn(), testFlight: jest.fn() }));
 jest.mock('../../studioApps', () => ({ studioApps: jest.fn(async () => [{ app: 'HOST' }]) }));
@@ -34,7 +36,7 @@ const M = mobileAppResolvers.Mutation;
 /** Every operation, called with the same arguments. */
 const ARGS = {
   app: 'CRM' as const, platform: 'IOS' as const, store: 'APP_STORE' as const, build_id: 'b1', group_id: 'g1', target: 'APP_REVIEW' as const,
-  key: 'AD_ID' as const, done: true, ad_id: 'NONE' as const,
+  key: 'AD_ID' as const, done: true, ad_id: 'NONE' as const, availability: 'INDIA' as const,
   action: 'SET' as const, rollout_pct: 20, input: {} as never, note: 'checked', query: { page: 1 },
 };
 
@@ -107,6 +109,15 @@ describe('what each operation passes on', () => {
     expect(addTestFlightBuildToGroup).toHaveBeenCalledWith('CRM', 'b1', 'g1', 'ops@duncit.com');
     expect(disableTestFlightPublicLink).toHaveBeenCalledWith('CRM', 'g1', 'ops@duncit.com');
     expect(applyMobileOwnership).toHaveBeenCalledWith('ops@duncit.com');
+  });
+});
+
+describe('where an application is sold', () => {
+  it('saves the choice as that person and answers with the application as it now stands', async () => {
+    (mobileApp as jest.Mock).mockResolvedValue({ app: 'CRM', ios: { availability: 'INDIA' } });
+    await expect(M.setMobileAvailability({}, ARGS, tech)).resolves.toEqual({ app: 'CRM', ios: { availability: 'INDIA' } });
+    expect(setMobileAvailability).toHaveBeenCalledWith('CRM', 'IOS', 'INDIA', 'ops@duncit.com');
+    expect(mobileApp).toHaveBeenLastCalledWith('CRM');
   });
 });
 

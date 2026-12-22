@@ -7,7 +7,8 @@
 import { buildASTSchema, concatAST, parse, validate, type DocumentNode, type GraphQLSchema } from 'graphql';
 import { typeDefsByModule } from '@modules/index';
 import { PORTAL_REGISTRY } from '@modules/platform/portalMode/portalMode.registry';
-import { GLOBAL_SEARCH_BUNDLE } from '@duncit/i18n';
+// Read from the package source: the server does not depend on @duncit/i18n, so CI's server install has no copy of it.
+import { GLOBAL_SEARCH_BUNDLE } from '../../../../../../../packages/i18n/src/bundles/global-search';
 import { providerQueryText, documentFor } from '../../globalSearch.document';
 import { SEARCH_PROVIDERS } from '../../globalSearch.registry';
 

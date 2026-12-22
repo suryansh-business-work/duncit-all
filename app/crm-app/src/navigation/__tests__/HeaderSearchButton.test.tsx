@@ -5,7 +5,9 @@ import { HeaderSearchButton } from '../HeaderSearchButton';
 
 jest.mock('crm-telephony', () => ({ CrmTelephony: null }));
 const mockNavigate = jest.fn();
-jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ navigate: mockNavigate }) }));
+jest.mock('@react-navigation/native', () => ({
+  useNavigation: () => ({ navigate: mockNavigate }),
+}));
 
 describe('HeaderSearchButton', () => {
   it('is a labelled button in the app bar that opens the search screen', async () => {

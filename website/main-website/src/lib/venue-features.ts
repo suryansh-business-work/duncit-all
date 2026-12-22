@@ -53,3 +53,31 @@ export const planThumb = (plan: VenuePlanKey): string => `/venue-plans/plan-${pl
 
 /** The cheapest plan a whole group comes with. Every row of a group is sold by one plan (venue-features.test.ts holds it to that). */
 export const planOfGroup = (group: Readonly<VenuePlanGroup>): VenuePlanKey => group.features[0].from;
+
+/**
+ * The picture of each Venue Smart offering on /solutions, until the Website
+ * portal gives it one of its own: a picture for the feature, saved under
+ * public/solutions/<slug>.webp (server: venueSmartSolutions.ts has the slugs).
+ * Six are crops of two Duncit venue illustrations (the AI people detection in a
+ * café, and the Venue insights screen); the kitchen one is the Wikimedia Commons
+ * CC0 photo "Restaurant Kitchen expo station.jpg", which needs no credit.
+ */
+const SOLUTION_PICTURE_SLUGS = [
+  'cafe-pos-billing',
+  'table-qr-ordering',
+  'kitchen-orders-tickets',
+  'ai-footfall-counting',
+  'ai-table-monitoring',
+  'phone-cameras',
+  'ip-cameras-recorders',
+] as const;
+
+export const VENUE_SMART_SOLUTION_PICTURES: Readonly<Record<string, string>> = Object.fromEntries(
+  SOLUTION_PICTURE_SLUGS.map((slug) => [slug, `/solutions/${slug}.webp`])
+);
+
+/** The offering with its own picture when the Website portal has set one, else the photo for its feature (none when it has neither). */
+export const withSolutionPicture = <T extends { slug: string; image_url: string }>(item: T): T => {
+  if (item.image_url || !Object.hasOwn(VENUE_SMART_SOLUTION_PICTURES, item.slug)) return item;
+  return { ...item, image_url: VENUE_SMART_SOLUTION_PICTURES[item.slug] };
+};

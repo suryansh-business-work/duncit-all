@@ -15,6 +15,7 @@ import {
 } from '@duncit/utils';
 import { urlConfigs } from '../config/url-configs';
 import { getTranslator } from './i18n';
+import { withSolutionPicture } from './venue-features';
 
 /** Build-time GraphQL helpers for the static site. Every call degrades to a
  * safe fallback so an unreachable API can never break a deploy; the site
@@ -177,7 +178,7 @@ export async function fetchSolutions(): Promise<SolutionItem[]> {
       }
     }
   `);
-  if (data?.publicWebsiteContent) return data.publicWebsiteContent;
+  if (data?.publicWebsiteContent) return data.publicWebsiteContent.map(withSolutionPicture);
   const { t } = await getTranslator();
   return [
     venueKitFallbackSolution({

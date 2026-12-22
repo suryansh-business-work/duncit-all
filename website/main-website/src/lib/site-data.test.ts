@@ -231,6 +231,16 @@ describe('fetchSolutions', () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).query).toContain('publicWebsiteContent(type: SOLUTIONS)');
   });
 
+  it('gives a Venue Smart offering the screen of its feature when the portal has no picture for it', async () => {
+    const bare = { ...entry, title: 'Café POS & Billing', slug: 'cafe-pos-billing', audience: 'VENUE' };
+    const own = { ...bare, slug: 'table-qr-ordering', image_url: 'https://cdn.example/qr.jpg' };
+    fetchMock.mockResolvedValue(ok({ publicWebsiteContent: [bare, own, entry] }));
+    const [pos, qr, other] = await siteData.fetchSolutions();
+    expect(pos.image_url).toBe('/solutions/cafe-pos-billing.webp');
+    expect(qr.image_url).toBe('https://cdn.example/qr.jpg');
+    expect(other.image_url).toBe('');
+  });
+
   it('respects an empty list from a reachable API (everything unpublished)', async () => {
     fetchMock.mockResolvedValue(ok({ publicWebsiteContent: [] }));
     expect(await siteData.fetchSolutions()).toEqual([]);

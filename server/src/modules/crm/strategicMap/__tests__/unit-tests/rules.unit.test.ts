@@ -178,6 +178,11 @@ describe('what a PDF names', () => {
     expect(found.lines[0]).toBe('Meera');
   });
 
+  it('leaves the dots of the sentence off an account, however many there are', () => {
+    expect(tokensIn('@clay.mumbai... and @plain').handles).toEqual(['clay.mumbai', 'plain']);
+    expect(tokensIn('see instagram.com/claystudio.. now').handles).toEqual(['claystudio']);
+  });
+
   it('never reads a phone out of a reference, or an account out of an email', () => {
     expect(tokensIn('Ref: 981112223398111222339811')).toMatchObject({ ids: ['981112223398111222339811'], phones: [] });
     expect(tokensIn('desk@brewyard.in').handles).toEqual([]);

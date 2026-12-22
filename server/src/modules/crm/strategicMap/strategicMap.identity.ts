@@ -4,13 +4,12 @@ import { UserModel } from '@modules/access/user/user.model';
 import { duplicatePhoneKey } from '@modules/crm/leadDuplicate/leadDuplicate.match';
 import { findLeadDuplicates } from '@modules/crm/leadDuplicate/leadDuplicate.service';
 import { loadLead } from '@modules/crm/leadQuality/leadQuality.lead';
-import { isStrategicType, RECORD_LEAD_TYPE, type StrategicType } from '@modules/crm/strategic/strategic.constants';
+import { isStrategicType, RECORD_LEAD_TYPE, type LocationPrecision, type StrategicType } from '@modules/crm/strategic/strategic.constants';
 import { linkLead, syncPartners } from '@modules/crm/strategic/strategic.entities';
 import { StrategicEntityModel, type StrategicEntityDoc } from '@modules/crm/strategic/strategic.model';
 import type { PartnerRecord } from '@modules/crm/strategic/strategic.partners';
 import { identityOf, loadProfile, loadProfiles, type StrategicProfile } from '@modules/crm/strategic/strategic.profile';
 import { distanceKm, type GeoPoint } from '@modules/platform/location/location.geo';
-import type { LocationPrecision } from '@modules/crm/strategic/strategic.constants';
 
 /**
  * Telling that two records are one business: the same phone, email or Instagram

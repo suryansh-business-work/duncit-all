@@ -1,14 +1,11 @@
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Stack } from '@mui/material';
 import { tableQueryToGql, type TableQuerySnapshot } from '@duncit/table';
-import { ShortlistForm } from '../forms/shortlist';
 import type { NearbyMap } from '../types';
 import FindNearby from './FindNearby';
-import NearbyContactDrawer, { type NearbyContactActions } from './NearbyContactDrawer';
-import NearbyMapPanel from './NearbyMapPanel';
-import NearbyMatchCard from './NearbyMatchCard';
-import NearbyPdfDialog from './NearbyPdfDialog';
-import NearbyShortlistsDrawer from './NearbyShortlistsDrawer';
+import { type NearbyContactActions } from './NearbyContactDrawer';
+import NearbyFocus from './NearbyFocus';
+import NearbyOverlays, { type Panel, type Picked } from './NearbyOverlays';
 import NearbySummary from './NearbySummary';
 import NearbyTable from './NearbyTable';
 import NearbyToolbar from './NearbyToolbar';
@@ -30,12 +27,12 @@ interface Props extends NearbyOptions {
   onMap: (map: NearbyMap) => void;
 }
 
-interface Picked {
-  ids: string[];
-  clear: () => void;
+/** What the table is searching and filtering by, in the shape the map's pins are asked for. */
+function queryOf(snapshot: TableQuerySnapshot | null) {
+  if (!snapshot) return null;
+  const { search, filters } = tableQueryToGql(snapshot.query).query;
+  return { search, filters };
 }
-
-const nothing = () => undefined;
 
 /** One record and everybody Duncit already has around it. The map and the table always show the same matches. */
 export default function NearbyWorkspace({ map, onMap, tableId, contactActions, toolbar, linkHome = false }: Readonly<Props>) {
@@ -45,18 +42,14 @@ export default function NearbyWorkspace({ map, onMap, tableId, contactActions, t
   const [mapShown, setMapShown] = useState(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [contactId, setContactId] = useState<string | null>(null);
-  const [panel, setPanel] = useState<'pdf' | 'shortlists' | null>(null);
+  const [panel, setPanel] = useState<Panel>(null);
   const [picked, setPicked] = useState<Picked | null>(null);
   const [snapshot, setSnapshot] = useState<TableQuerySnapshot | null>(null);
   // Counted up when the rows changed, so an open match is read again.
   const [version, setVersion] = useState(0);
   const reloadTable = useRef<(() => void) | null>(null);
 
-  const query = useMemo(() => {
-    if (!snapshot) return null;
-    const { search, filters } = tableQueryToGql(snapshot.query).query;
-    return { search, filters };
-  }, [snapshot]);
+  const query = useMemo(() => queryOf(snapshot), [snapshot]);
 
   const changed = useCallback(() => {
     reloadTable.current?.();
@@ -73,6 +66,7 @@ export default function NearbyWorkspace({ map, onMap, tableId, contactActions, t
   );
   const actions = useNearbyActions({ map, onMap: take, onChanged: changed, onSelect: setSelectedId, onContact: setContactId });
   const manage = map.can_manage;
+  const cancelFind = made ? () => setFinding(false) : undefined;
 
   return (
     <Stack spacing={2} data-testid="nearby-workspace">
@@ -92,18 +86,8 @@ export default function NearbyWorkspace({ map, onMap, tableId, contactActions, t
           {toolbar}
         </NearbyToolbar>
       </NearbySummary>
-      {finding && manage ? <FindNearby key={anchorId} map={map} onFound={take} onCancel={made ? () => setFinding(false) : undefined} /> : null}
-      {made && mapShown && query ? <NearbyMapPanel key={map.refreshed_at} map={map} query={query} selectedId={selectedId} onSelect={setSelectedId} /> : null}
-      {selectedId ? (
-        <NearbyMatchCard
-          key={`${selectedId}|${version}`}
-          anchorId={anchorId}
-          recordId={selectedId}
-          onContact={manage ? setContactId : undefined}
-          onMeasure={manage ? actions.measure : undefined}
-          onClear={() => setSelectedId(null)}
-        />
-      ) : null}
+      {finding && manage ? <FindNearby key={anchorId} map={map} onFound={take} onCancel={cancelFind} /> : null}
+      <NearbyFocus map={map} query={query} mapShown={mapShown} selectedId={selectedId} version={version} measure={actions.measure} onSelect={setSelectedId} onContact={setContactId} />
       {made ? (
         <NearbyTable
           map={map}
@@ -118,19 +102,18 @@ export default function NearbyWorkspace({ map, onMap, tableId, contactActions, t
           menu={actions.menu}
         />
       ) : null}
-      {contactId ? <NearbyContactDrawer key={contactId} anchorId={anchorId} recordId={contactId} onClose={() => setContactId(null)} actions={contactActions} /> : null}
-      {panel === 'shortlists' ? <NearbyShortlistsDrawer anchorId={anchorId} canManage={manage} onClose={() => setPanel(null)} /> : null}
-      {panel === 'pdf' ? <NearbyPdfDialog anchorId={anchorId} onClose={() => setPanel(null)} onShortlist={(ids) => setPicked({ ids, clear: nothing })} /> : null}
-      {picked ? (
-        <ShortlistForm
-          onClose={() => setPicked(null)}
-          onSubmit={async (values) => {
-            if (!(await actions.shortlist(picked.ids, values))) return;
-            setPicked(null);
-            picked.clear();
-          }}
-        />
-      ) : null}
+      <NearbyOverlays
+        anchorId={anchorId}
+        canManage={manage}
+        contactId={contactId}
+        contactActions={contactActions}
+        panel={panel}
+        picked={picked}
+        shortlist={actions.shortlist}
+        onContact={setContactId}
+        onPanel={setPanel}
+        onPicked={setPicked}
+      />
     </Stack>
   );
 }

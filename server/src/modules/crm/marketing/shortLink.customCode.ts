@@ -23,6 +23,7 @@ export const RESERVED_LINK_PATHS: ReadonlySet<string> = new Set([
   'grievance',
   'guidelines',
   'help',
+  'home',
   'index',
   'media',
   'newsroom',

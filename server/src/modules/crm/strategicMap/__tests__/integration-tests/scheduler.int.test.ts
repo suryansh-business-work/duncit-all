@@ -7,7 +7,7 @@ import { MAP_LIMITS } from '../../strategicMap.constants';
 import { StrategicMapModel, StrategicMapSettingsModel } from '../../strategicMap.model';
 import * as refreshing from '../../strategicMap.refresh';
 import { runDueMaps } from '../../strategicMap.scheduler';
-import { mapSettings } from '../../strategicMap.settings';
+import { mapSettings, runAt } from '../../strategicMap.settings';
 import { strategicMapService } from '../../strategicMap.service';
 
 /** Every few days each list is made again by itself. */
@@ -84,7 +84,9 @@ describe('a run', () => {
     expect(settings?.last_finished_at).toBeInstanceOf(Date);
     const daysOn = (Number(settings?.next_run_at) - Date.now()) / (24 * 60 * 60 * 1000);
     expect(daysOn).toBeGreaterThan(1);
-    expect(daysOn).toBeLessThanOrEqual(2);
+    // Every 2 days at 06:00 in the app's time zone: two calendar days on, so up to 2.25 days when the run starts before 06:00.
+    expect(daysOn).toBeLessThanOrEqual(2.25);
+    expect(settings?.next_run_at).toEqual(runAt(new Date(Number(settings?.last_started_at)), 2, '06:00'));
     expect(outside.ai).not.toHaveBeenCalled();
     await expect(runDueMaps()).resolves.toBe(0);
   });

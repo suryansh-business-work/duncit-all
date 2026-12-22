@@ -314,7 +314,8 @@ describe('Venue Smart pages on mWeb', () => {
 
 describe('smartOption', () => {
   it('reads every Venue Smart option the catalogue lists', () => {
-    const smart = STUDIO_OPTION_LIST.VENUE.filter((option) => option.group === 'smart');
+    // Console-only options (Live Desk) open in the Partner console, never in this frame.
+    const smart = STUDIO_OPTION_LIST.VENUE.filter((option) => option.group === 'smart' && !option.consoleOnly);
     expect(smart).toHaveLength(7);
     for (const option of smart) expect(smartOption(option.key as SmartOptionKey)).toBe(option);
   });

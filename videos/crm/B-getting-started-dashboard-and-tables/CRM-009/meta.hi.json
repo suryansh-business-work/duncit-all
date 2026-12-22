@@ -1,0 +1,168 @@
+{
+  "id": "CRM-009",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "शुरुआत: डैशबोर्ड और टेबल"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "डैशबोर्ड के चार चार्ट (stage, priority, services mix, super category), Customise layout बटन, और वही breakdown देने वाला MCP प्रॉम्प्ट।",
+  "covers": [
+    {
+      "topic": "डैशबोर्ड के चार्ट और layout: क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "चार्ट: Leads by Stage (Venue बनाम Host)",
+      "start": 34.3,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "चार्ट: Leads by Priority (Low, Medium, High)",
+      "start": 46.9,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "चार्ट: Services Mix और Leads by Super Category",
+      "start": 58.3,
+      "time": "0:58",
+      "seg": "s06"
+    },
+    {
+      "topic": "Customise layout: खींचना, छोटा-बड़ा करना, हर यूज़र के लिए सेव",
+      "start": 69.7,
+      "time": "1:09",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: stage और priority के हिसाब से lead breakdown (crm_crm_leads_dashboard)",
+      "start": 85.4,
+      "time": "1:25",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 112.6,
+  "title": "डैशबोर्ड: चार्ट और विजेट सजाना",
+  "description": "CRM Dashboard के निचले हिस्से में चार चार्ट हैं: Leads by Stage, Leads by Priority, Services Mix और Leads by Super Category। आप हर चार्ट पढ़ेंगे, Customise layout बटन देखेंगे, और जानेंगे कि आपका सजाया हुआ layout आपके अपने अकाउंट के लिए सेव होता है। अंत में वह MCP प्रॉम्प्ट है जो यही breakdown देता है।",
+  "labels": [
+    "CRM",
+    "dashboard",
+    "charts",
+    "widgets",
+    "layout",
+    "Leads by Stage",
+    "Leads by Priority",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.94,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.51,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.04,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 85.08,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 104.85,
+      "time": "1:44",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_leads_dashboard",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show me the lead breakdown by stage and priority for venue and host leads.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-009.hi.1080p.mp4",
+    "CRM-009.hi.720p.mp4",
+    "CRM-009.hi.480p.mp4",
+    "CRM-009.hi.360p.mp4",
+    "CRM-009.hi.srt",
+    "CRM-009.hi.vtt",
+    "CRM-009.hi.transcript.txt",
+    "CRM-009.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-009.hi.1080p.mp4",
+      "bytes": 12154970
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-009.hi.720p.mp4",
+      "bytes": 5939637
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-009.hi.480p.mp4",
+      "bytes": 3450650
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-009.hi.360p.mp4",
+      "bytes": 2263855
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. needs_decision: the drag, resize and reload step of the plan is not shown live because saving the arranged layout writes the user's dashboard settings; the video explains it and shows the button only."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T14:33:00.270Z",
+  "playlist_dir": "B-getting-started-dashboard-and-tables"
+}

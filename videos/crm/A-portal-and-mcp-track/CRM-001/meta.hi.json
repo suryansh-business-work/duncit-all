@@ -36,42 +36,42 @@
     },
     {
       "topic": "Dashboard और साइडबार",
-      "start": 69.2,
-      "time": "1:09",
+      "start": 68.8,
+      "time": "1:08",
       "seg": "s05"
     },
     {
       "topic": "साइडबार ग्रुप: Leads",
-      "start": 80.3,
-      "time": "1:20",
+      "start": 79.9,
+      "time": "1:19",
       "seg": "s06"
     },
     {
       "topic": "साइडबार ग्रुप: Tools, Reminders, Data, Email Templates, AI Call Prompts, Settings",
-      "start": 90.9,
+      "start": 90.5,
       "time": "1:30",
       "seg": "s07"
     },
     {
       "topic": "CRM Mobile App डाउनलोड लिंक",
-      "start": 111.9,
+      "start": 111.5,
       "time": "1:51",
       "seg": "s08"
     },
     {
       "topic": "Profile और साइन आउट",
-      "start": 125.7,
+      "start": 125.3,
       "time": "2:05",
       "seg": "s09"
     },
     {
       "topic": "MCP: मैं कौन हूँ और कौन से CRM tools (mcp_whoami, mcp_list_tools)",
-      "start": 134.7,
-      "time": "2:14",
+      "start": 133,
+      "time": "2:12",
       "seg": "s10"
     }
   ],
-  "duration_seconds": 170.6,
+  "duration_seconds": 168.87,
   "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
   "description": "crm.duncit.com का पहला परिचय: Duncit के हर lead, कॉल, WhatsApp मैसेज और pipeline रिपोर्ट का स्टाफ वर्कस्पेस। आप देखेंगे कि कौन साइन इन कर सकता है, CRM रोल के बिना कोई कोशिश करे तो क्या होता है, और साइडबार के सभी नौ ग्रुप व हेडर का टूर। वीडियो के अंत में वह read-only MCP प्रॉम्प्ट है जो बताता है कि आप कौन हैं और कौन से CRM tools इस्तेमाल कर सकते हैं।",
   "labels": [
@@ -90,7 +90,7 @@
       "title": "परिचय"
     },
     {
-      "start": 5.52,
+      "start": 5.51,
       "time": "0:05",
       "title": "यह क्या है"
     },
@@ -105,18 +105,18 @@
       "title": "कौन इस्तेमाल करता है"
     },
     {
-      "start": 54.43,
+      "start": 54.44,
       "time": "0:54",
       "title": "आप क्या कर सकते हैं"
     },
     {
-      "start": 134.43,
-      "time": "2:14",
+      "start": 132.69,
+      "time": "2:12",
       "title": "MCP से कैसे करें"
     },
     {
-      "start": 165.29,
-      "time": "2:45",
+      "start": 163.53,
+      "time": "2:43",
       "title": "समापन"
     }
   ],
@@ -151,25 +151,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "CRM-001.hi.1080p.mp4",
-      "bytes": 38565292
+      "bytes": 21011194
     },
     {
       "label": "720p",
       "height": 720,
       "file": "CRM-001.hi.720p.mp4",
-      "bytes": 17686173
+      "bytes": 10025217
     },
     {
       "label": "480p",
       "height": 480,
       "file": "CRM-001.hi.480p.mp4",
-      "bytes": 9505841
+      "bytes": 5740041
     },
     {
       "label": "360p",
       "height": 360,
       "file": "CRM-001.hi.360p.mp4",
-      "bytes": 5932986
+      "bytes": 3732551
     }
   ],
   "fps": 30,
@@ -187,6 +187,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-22T12:03:11.439Z",
+  "generated_at": "2026-12-22T15:31:11.069Z",
   "playlist_dir": "A-portal-and-mcp-track"
 }

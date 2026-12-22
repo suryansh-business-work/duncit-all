@@ -1,12 +1,12 @@
 {
   "id": "CRM-001",
   "lang": "en",
-  "duration": 165.66,
+  "duration": 163.75,
   "segments": [
     {
       "id": "s01",
       "chapter": "what",
-      "start": 5.81,
+      "start": 5.8,
       "end": 20.13,
       "text": "Welcome to the Duncit CRM Portal. This is the staff workspace at crm.duncit.com, where every venue lead, host lead, call, WhatsApp message and pipeline report lives in one place."
     },
@@ -14,70 +14,70 @@
       "id": "s02",
       "chapter": "why",
       "start": 20.79,
-      "end": 35.94,
+      "end": 35.95,
       "text": "Why does it exist? Before this, sales, onboarding and support kept their own sheets and chat threads. Now everyone works the same leads, sees the same history, and nothing gets lost between teams."
     },
     {
       "id": "s03",
       "chapter": "who",
-      "start": 36.59,
-      "end": 51.01,
+      "start": 36.6,
+      "end": 51.02,
       "text": "Who uses it? Duncit staff with the CRM manager or super admin role. Access is checked on the server, so anyone without that role is turned away at sign in with an access denied message."
     },
     {
       "id": "s04",
       "chapter": "do",
-      "start": 51.67,
-      "end": 63.03,
+      "start": 51.68,
+      "end": 63.05,
       "text": "Now let's sign in as a CRM manager. Type your Duncit email and password, or use a one time code, press the arrow, and you land on the Dashboard."
     },
     {
       "id": "s05",
       "chapter": "do",
-      "start": 64.09,
-      "end": 74.6,
+      "start": 64.1,
+      "end": 74.61,
       "text": "This is the Dashboard: your recent activity, lead counts and the pipeline charts. The sidebar on the left holds everything, in nine groups."
     },
     {
       "id": "s06",
       "chapter": "do",
-      "start": 75.26,
-      "end": 85.36,
+      "start": 75.27,
+      "end": 85.38,
       "text": "Leads holds the Venue, Host, Ecomm, Creator and Community leads, plus Lead Research, Quality Analytics, the Leads Dashboard and the Funnel."
     },
     {
       "id": "s07",
       "chapter": "do",
-      "start": 86.02,
-      "end": 106.93,
+      "start": 86.03,
+      "end": 106.95,
       "text": "Tools has the WhatsApp lead generator, WhatsApp groups, the email verifier and Move leads. Reminders is your follow up calendar. Data manages services and venue options. Then come Email Templates, AI Call Prompts and Settings, where lead quality and stages are set."
     },
     {
       "id": "s08",
       "chapter": "do",
-      "start": 107.58,
-      "end": 121.21,
+      "start": 107.6,
+      "end": 121.23,
       "text": "At the bottom, CRM Mobile App lets you download the Android app, which does the same work on your phone. On top, the header has search, staff chat, the apps drawer and the colour theme."
     },
     {
       "id": "s09",
       "chapter": "do",
-      "start": 121.86,
-      "end": 126.71,
+      "start": 121.88,
+      "end": 126.73,
       "text": "Click your name to open Profile, where you manage your account and sign out."
     },
     {
       "id": "s10",
       "chapter": "mcp",
-      "start": 131.45,
-      "end": 158.83,
+      "start": 129.54,
+      "end": 156.92,
       "text": "Finally, the MCP way. Connect the Duncit connector in Claude or ChatGPT and ask in plain words: who am I on Duncit, and which CRM tools can I use? The assistant runs mcp_whoami and mcp_list_tools. Both only read, so nothing changes, and you see your own roles and allowed tools. Every other tool follows the same rules as this portal."
     },
     {
       "id": "s11",
       "chapter": "outro",
-      "start": 160.5,
-      "end": 164.76,
+      "start": 158.59,
+      "end": 162.85,
       "text": "Next, the shell tools. Thanks for watching."
     }
   ]

@@ -1,0 +1,17 @@
+SOS Alerts list: read, search, filter
+
+The SOS Alerts table lists every emergency alert members raise at a pod. You see the columns, how to search by message or phone, how to filter by status and date, how to sort, and how a new alert appears live.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:30 Who uses it
+0:42 What you can do
+1:28 Do it with MCP
+1:48 Outro
+
+MCP tools: pods_bouncer_sos_alerts (read-only)
+Sample prompt: "List SOS alerts raised today with status Active."
+
+#Duncit #Support #SOS #safety #alerts #table #filters

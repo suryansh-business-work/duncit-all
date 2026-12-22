@@ -1,0 +1,17 @@
+Dashboard: charts and rearranging widgets
+
+The lower half of the CRM Dashboard holds four charts: Leads by Stage, Leads by Priority, Services Mix and Leads by Super Category. You will read each one, see where the Customise layout button is, and learn that the layout you arrange is saved for your own account. The video ends with the MCP prompt that returns the same breakdowns.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:25 Who uses it
+0:32 What you can do
+1:17 Do it with MCP
+1:37 Outro
+
+MCP tools: crm_crm_leads_dashboard (read-only)
+Sample prompt: "Show me the lead breakdown by stage and priority for venue and host leads."
+
+#Duncit #CRM #dashboard #charts #widgets #layout #LeadsbyStage #LeadsbyPriority #MCP #gettingstarted

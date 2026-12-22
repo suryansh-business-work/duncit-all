@@ -1,0 +1,22 @@
+Venue Studio का टूर
+PAR-002 · HI
+
+[0:05] यह क्या है
+यह Venue Studio है, Partners console में venue owner की जगह। इसका Options पेज आपके venue का हर tool सात groups में दिखाता है।
+
+[0:15] यह क्यों है
+यह क्यों है? Venue से जुड़ी हर चीज़, listing से bookings, food orders और payouts तक, एक ही जगह है, इसलिए आपको अलग-अलग apps में ढूँढना नहीं पड़ता।
+
+[0:28] कौन इस्तेमाल करता है
+Venue owners और उनके managers इसे रोज़ इस्तेमाल करते हैं, अक्सर एक से ज़्यादा venue के साथ। ऊपर वाला Venue picker तय करता है कि हर option किस venue के लिए खुलेगा।
+
+[0:41] आप क्या कर सकते हैं
+Insights में Dashboard है। Venues में registration, plans, capacity, amenities, holidays, fees, price rules और आपका public page है। Pods में आपके venue के pods, calendar और venue chat हैं।
+Requests में hosts और members के booking requests हैं, और कुछ बाकी हो तो लाल गिनती दिखती है। Food आपका menu और orders चलाता है। Venue Smart में tables, devices, cameras और counter POS हैं, जो plan से खुलते हैं। Finance में earnings और withdrawal हैं।
+Sidebar में भी यही groups हैं। Expand all दबाकर सारे groups एक साथ खोलिए, या Search menu में लिखकर उन्हें छाँटिए।
+
+[1:27] MCP से कैसे करें
+Partners MCP connector से अपने AI assistant से पूछिए कि आपके कौन से venues approved हैं और कितने booking requests बाकी हैं। वह venues my venues और venues venue slot request count चलाता है। दोनों सिर्फ़ पढ़ते हैं, इसलिए कुछ नहीं बदलता।
+
+[1:48] समापन
+देखने के लिए धन्यवाद।

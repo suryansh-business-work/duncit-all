@@ -1,0 +1,17 @@
+Dashboard: range filter and KPI tiles
+
+The CRM Dashboard is the home page overview of Venue and Host leads for a period you choose. You will switch the range between This week, This year and All time, read the five tiles (Venue leads, Host leads, Total leads, Won percent and Services offered), and see how the stage and priority charts follow the filter. The video ends with the read-only MCP prompt that answers the same question in one sentence.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:27 Who uses it
+0:36 What you can do
+1:35 Do it with MCP
+1:55 Outro
+
+MCP tools: crm_venue_leads (read-only), crm_host_leads (read-only), crm_crm_leads_dashboard (read-only)
+Sample prompt: "How many venue and host leads do we have this month and how many are won?"
+
+#Duncit #CRM #dashboard #KPItiles #rangefilter #conversion #MCP #gettingstarted

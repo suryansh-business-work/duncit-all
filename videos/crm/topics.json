@@ -96,8 +96,8 @@
    "language": "en",
    "video": "CRM-001",
    "title": "CRM Portal tour: sign in, roles and the sidebar",
-   "start": 131.5,
-   "time": "2:11",
+   "start": 129.5,
+   "time": "2:09",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
   },
@@ -146,8 +146,8 @@
    "language": "hi",
    "video": "CRM-001",
    "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
-   "start": 69.2,
-   "time": "1:09",
+   "start": 68.8,
+   "time": "1:08",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
   },
@@ -156,8 +156,8 @@
    "language": "hi",
    "video": "CRM-001",
    "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
-   "start": 80.3,
-   "time": "1:20",
+   "start": 79.9,
+   "time": "1:19",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
   },
@@ -166,7 +166,7 @@
    "language": "hi",
    "video": "CRM-001",
    "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
-   "start": 90.9,
+   "start": 90.5,
    "time": "1:30",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
@@ -176,7 +176,7 @@
    "language": "hi",
    "video": "CRM-001",
    "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
-   "start": 111.9,
+   "start": 111.5,
    "time": "1:51",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
@@ -186,7 +186,7 @@
    "language": "hi",
    "video": "CRM-001",
    "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
-   "start": 125.7,
+   "start": 125.3,
    "time": "2:05",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
@@ -196,8 +196,8 @@
    "language": "hi",
    "video": "CRM-001",
    "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
-   "start": 134.7,
-   "time": "2:14",
+   "start": 133,
+   "time": "2:12",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
   },
@@ -297,6 +297,266 @@
    "video": "CRM-007",
    "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
    "start": 85.3,
+   "time": "1:25",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "CRM Dashboard: what it shows",
+   "language": "en",
+   "video": "CRM-008",
+   "title": "Dashboard: range filter and KPI tiles",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Why the dashboard exists",
+   "language": "en",
+   "video": "CRM-008",
+   "title": "Dashboard: range filter and KPI tiles",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Range filter: Today, This week, This month, This year, All time",
+   "language": "en",
+   "video": "CRM-008",
+   "title": "Dashboard: range filter and KPI tiles",
+   "start": 36.4,
+   "time": "0:36",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "KPI tiles: Venue leads, Host leads, Total leads, Won percent",
+   "language": "en",
+   "video": "CRM-008",
+   "title": "Dashboard: range filter and KPI tiles",
+   "start": 51.5,
+   "time": "0:51",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Charts: Leads by Stage and Leads by Priority",
+   "language": "en",
+   "video": "CRM-008",
+   "title": "Dashboard: range filter and KPI tiles",
+   "start": 69.8,
+   "time": "1:09",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Download and Customise layout buttons",
+   "language": "en",
+   "video": "CRM-008",
+   "title": "Dashboard: range filter and KPI tiles",
+   "start": 86.2,
+   "time": "1:26",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: lead counts and won rate (crm_venue_leads, crm_host_leads, crm_crm_leads_dashboard)",
+   "language": "en",
+   "video": "CRM-008",
+   "title": "Dashboard: range filter and KPI tiles",
+   "start": 95.8,
+   "time": "1:35",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "CRM Dashboard क्या दिखाता है",
+   "language": "hi",
+   "video": "CRM-008",
+   "title": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Dashboard क्यों है",
+   "language": "hi",
+   "video": "CRM-008",
+   "title": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल",
+   "start": 18.2,
+   "time": "0:18",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "रेंज फ़िल्टर: Today, This week, This month, This year, All time",
+   "language": "hi",
+   "video": "CRM-008",
+   "title": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल",
+   "start": 40.7,
+   "time": "0:40",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "KPI tiles: Venue leads, Host leads, Total leads, Won percent",
+   "language": "hi",
+   "video": "CRM-008",
+   "title": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल",
+   "start": 57.3,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "चार्ट: Leads by Stage और Leads by Priority",
+   "language": "hi",
+   "video": "CRM-008",
+   "title": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल",
+   "start": 77,
+   "time": "1:16",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Download और Customise layout बटन",
+   "language": "hi",
+   "video": "CRM-008",
+   "title": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल",
+   "start": 94.2,
+   "time": "1:34",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: lead गिनती और won दर",
+   "language": "hi",
+   "video": "CRM-008",
+   "title": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल",
+   "start": 105,
+   "time": "1:44",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Dashboard charts and layout: what they are",
+   "language": "en",
+   "video": "CRM-009",
+   "title": "Dashboard: charts and rearranging widgets",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Chart: Leads by Stage (Venue vs Host)",
+   "language": "en",
+   "video": "CRM-009",
+   "title": "Dashboard: charts and rearranging widgets",
+   "start": 32.8,
+   "time": "0:32",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Chart: Leads by Priority (Low, Medium, High)",
+   "language": "en",
+   "video": "CRM-009",
+   "title": "Dashboard: charts and rearranging widgets",
+   "start": 44.3,
+   "time": "0:44",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Charts: Services Mix and Leads by Super Category",
+   "language": "en",
+   "video": "CRM-009",
+   "title": "Dashboard: charts and rearranging widgets",
+   "start": 54.5,
+   "time": "0:54",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Customise layout: drag, resize, saved per user",
+   "language": "en",
+   "video": "CRM-009",
+   "title": "Dashboard: charts and rearranging widgets",
+   "start": 66.1,
+   "time": "1:06",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: lead breakdown by stage and priority (crm_crm_leads_dashboard)",
+   "language": "en",
+   "video": "CRM-009",
+   "title": "Dashboard: charts and rearranging widgets",
+   "start": 77.7,
+   "time": "1:17",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "डैशबोर्ड के चार्ट और layout: क्या हैं",
+   "language": "hi",
+   "video": "CRM-009",
+   "title": "डैशबोर्ड: चार्ट और विजेट सजाना",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "चार्ट: Leads by Stage (Venue बनाम Host)",
+   "language": "hi",
+   "video": "CRM-009",
+   "title": "डैशबोर्ड: चार्ट और विजेट सजाना",
+   "start": 34.3,
+   "time": "0:34",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "चार्ट: Leads by Priority (Low, Medium, High)",
+   "language": "hi",
+   "video": "CRM-009",
+   "title": "डैशबोर्ड: चार्ट और विजेट सजाना",
+   "start": 46.9,
+   "time": "0:46",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "चार्ट: Services Mix और Leads by Super Category",
+   "language": "hi",
+   "video": "CRM-009",
+   "title": "डैशबोर्ड: चार्ट और विजेट सजाना",
+   "start": 58.3,
+   "time": "0:58",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Customise layout: खींचना, छोटा-बड़ा करना, हर यूज़र के लिए सेव",
+   "language": "hi",
+   "video": "CRM-009",
+   "title": "डैशबोर्ड: चार्ट और विजेट सजाना",
+   "start": 69.7,
+   "time": "1:09",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: stage और priority के हिसाब से lead breakdown (crm_crm_leads_dashboard)",
+   "language": "hi",
+   "video": "CRM-009",
+   "title": "डैशबोर्ड: चार्ट और विजेट सजाना",
+   "start": 85.4,
    "time": "1:25",
    "playlist": "B",
    "playlist_name": "Getting started: dashboard and tables"

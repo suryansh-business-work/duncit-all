@@ -1,0 +1,180 @@
+{
+  "id": "CRM-008",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "Getting started: dashboard and tables"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "The CRM Dashboard: choose a date range, read the venue and host KPI tiles and the stage and priority charts, and get the same numbers with an MCP prompt.",
+  "covers": [
+    {
+      "topic": "CRM Dashboard: what it shows",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why the dashboard exists",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Range filter: Today, This week, This month, This year, All time",
+      "start": 36.4,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "KPI tiles: Venue leads, Host leads, Total leads, Won percent",
+      "start": 51.5,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "Charts: Leads by Stage and Leads by Priority",
+      "start": 69.8,
+      "time": "1:09",
+      "seg": "s06"
+    },
+    {
+      "topic": "Download and Customise layout buttons",
+      "start": 86.2,
+      "time": "1:26",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: lead counts and won rate (crm_venue_leads, crm_host_leads, crm_crm_leads_dashboard)",
+      "start": 95.8,
+      "time": "1:35",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 121.03,
+  "title": "Dashboard: range filter and KPI tiles",
+  "description": "The CRM Dashboard is the home page overview of Venue and Host leads for a period you choose. You will switch the range between This week, This year and All time, read the five tiles (Venue leads, Host leads, Total leads, Won percent and Services offered), and see how the stage and priority charts follow the filter. The video ends with the read-only MCP prompt that answers the same question in one sentence.",
+  "labels": [
+    "CRM",
+    "dashboard",
+    "KPI tiles",
+    "range filter",
+    "conversion",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.16,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 27.52,
+      "time": "0:27",
+      "title": "Who uses it"
+    },
+    {
+      "start": 36.1,
+      "time": "0:36",
+      "title": "What you can do"
+    },
+    {
+      "start": 95.46,
+      "time": "1:35",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 115.47,
+      "time": "1:55",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_venue_leads",
+      "mode": "R"
+    },
+    {
+      "name": "crm_host_leads",
+      "mode": "R"
+    },
+    {
+      "name": "crm_crm_leads_dashboard",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "How many venue and host leads do we have this month and how many are won?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-008.en.1080p.mp4",
+    "CRM-008.en.720p.mp4",
+    "CRM-008.en.480p.mp4",
+    "CRM-008.en.360p.mp4",
+    "CRM-008.en.srt",
+    "CRM-008.en.vtt",
+    "CRM-008.en.transcript.txt",
+    "CRM-008.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-008.en.1080p.mp4",
+      "bytes": 12820047
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-008.en.720p.mp4",
+      "bytes": 6255438
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-008.en.480p.mp4",
+      "bytes": 3685748
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-008.en.360p.mp4",
+      "bytes": 2423707
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. The Dashboard shows aggregate counts only, so no lead or customer personal data is on screen."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T14:53:10.744Z",
+  "playlist_dir": "B-getting-started-dashboard-and-tables"
+}

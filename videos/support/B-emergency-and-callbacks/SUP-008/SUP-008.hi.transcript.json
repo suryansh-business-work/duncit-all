@@ -1,0 +1,63 @@
+{
+  "id": "SUP-008",
+  "lang": "hi",
+  "duration": 118.26,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 19.27,
+      "text": "यह है SOS Alerts list। जब भी कोई member किसी pod पर emergency बटन दबाता है, यहाँ एक row आती है, जिसमें alert ID, member, pod, phone number और status होता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.93,
+      "end": 30.83,
+      "text": "SOS में समय बहुत कीमती होता है। इसलिए queue हर alert का status और उसकी उम्र एक नज़र में दिखाती है, और सबसे नया alert हमेशा ऊपर रहता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.49,
+      "end": 43.65,
+      "text": "हर agent, manager और super admin इसे खोल सकता है। नया alert आते ही table अपने आप refresh होती है और beep बजती है, इसलिए बार-बार reload नहीं करना पड़ता।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 44.31,
+      "end": 59.82,
+      "text": "Columns पढ़िए: ID, User, Pod, Phone, Status और Raised। Status Active, Acknowledged या Resolved होता है। Members की privacy के लिए इस वीडियो में नाम और फोन नंबर blur किए गए हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 60.47,
+      "end": 76.29,
+      "text": "Search box से किसी alert को उसके message या phone number से खोजिए। Filter icons से ID, phone, status या date के हिसाब से छाँटिए। यहाँ मैं Test शब्द खोजता हूँ, फिर उसे साफ़ करता हूँ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 76.94,
+      "end": 92.41,
+      "text": "किसी column के title पर क्लिक करके sort कीजिए। Table शुरू में नए से पुराने के क्रम में होती है। Row पर क्लिक करने से alert खुलता है, जो अगले वीडियो में है। Column बटन से columns छिपा या दिखा सकते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 93.07,
+      "end": 111.98,
+      "text": "MCP से अपने असिस्टेंट को कहिए: list SOS alerts raised today with status Active। वह pods bouncer sos alerts tool चलाता है, जो सिर्फ़ पढ़ता है, इसलिए कुछ नहीं बदलता। SOS tools pods category में हैं पर Support connector पर मिलते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 113.66,
+      "end": 115.76,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

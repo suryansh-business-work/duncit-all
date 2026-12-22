@@ -1,0 +1,70 @@
+{
+  "id": "CRM-008",
+  "lang": "hi",
+  "duration": 129.96,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 17.56,
+      "text": "यह CRM का Dashboard है। यह आपके चुने हुए समय के लिए Venue और Host leads की तस्वीर दिखाता है: गिनती, pipeline के stages और priority का मिश्रण।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.22,
+      "end": 30.52,
+      "text": "यह क्यों है? एक नज़र में पता चल जाता है कि pipeline बढ़ रही है या नहीं और leads जीत में बदल रही हैं या नहीं। लिस्ट की पंक्तियाँ गिनने की ज़रूरत नहीं पड़ती।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.17,
+      "end": 40.03,
+      "text": "इसे कौन इस्तेमाल करता है? मैनेजर और टीम लीड, कन्वर्जन और वर्कलोड जाँचने के लिए, अक्सर सुबह सबसे पहले।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.68,
+      "end": 55.99,
+      "text": "चार्ट के ठीक ऊपर समय का फ़िल्टर है। This week पर क्लिक कीजिए, तो हर चार्ट और टाइल इसी हफ़्ते के हिसाब से बदल जाता है। फिर This year और All time आज़माइए। अपनी तारीख़ों के लिए Custom है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 57.3,
+      "end": 76.33,
+      "text": "अब टाइल्स। Venue leads और Host leads हर pipeline की गिनती हैं। Total leads दोनों को जोड़ता है। Won percent आपका कन्वर्जन है, यानी कितने प्रतिशत leads Won तक पहुँचे। Services offered बताता है कि leads पर कितनी services टैग हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 76.99,
+      "end": 93.51,
+      "text": "इनके ऊपर Leads by Stage में Venue और Host की तुलना stages के हिसाब से होती है, और Leads by Priority में Low, Medium और High का मिश्रण दिखता है। नीचे Services Mix और Leads by Super Category इन्हीं leads को और बारीकी से बाँटते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 94.17,
+      "end": 104.32,
+      "text": "Download से डैशबोर्ड निकाला जा सकता है, और Customise layout से विजेट खींचकर या छोटा-बड़ा करके सजाए जाते हैं। उसका अलग वीडियो है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 104.98,
+      "end": 122.62,
+      "text": "MCP से पूछिए: इस महीने हमारी कितनी venue और host leads हैं, और कितनी Won हैं? असिस्टेंट crm_venue_leads, crm_host_leads और crm_crm_leads_dashboard पढ़ता है। तीनों सिर्फ़ पढ़ने वाले हैं, इसलिए कुछ नहीं बदलता।"
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 124.29,
+      "end": 129.06,
+      "text": "अगले वीडियो में चार्ट और विजेट सजाना। धन्यवाद।"
+    }
+  ]
+}

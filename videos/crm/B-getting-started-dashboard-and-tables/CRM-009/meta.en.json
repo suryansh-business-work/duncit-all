@@ -1,0 +1,168 @@
+{
+  "id": "CRM-009",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "Getting started: dashboard and tables"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "The four dashboard charts (stage, priority, services mix, super category), the Customise layout button, and the MCP prompt that returns the same breakdowns.",
+  "covers": [
+    {
+      "topic": "Dashboard charts and layout: what they are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Chart: Leads by Stage (Venue vs Host)",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Chart: Leads by Priority (Low, Medium, High)",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "Charts: Services Mix and Leads by Super Category",
+      "start": 54.5,
+      "time": "0:54",
+      "seg": "s06"
+    },
+    {
+      "topic": "Customise layout: drag, resize, saved per user",
+      "start": 66.1,
+      "time": "1:06",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: lead breakdown by stage and priority (crm_crm_leads_dashboard)",
+      "start": 77.7,
+      "time": "1:17",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 104.6,
+  "title": "Dashboard: charts and rearranging widgets",
+  "description": "The lower half of the CRM Dashboard holds four charts: Leads by Stage, Leads by Priority, Services Mix and Leads by Super Category. You will read each one, see where the Customise layout button is, and learn that the layout you arrange is saved for your own account. The video ends with the MCP prompt that returns the same breakdowns.",
+  "labels": [
+    "CRM",
+    "dashboard",
+    "charts",
+    "widgets",
+    "layout",
+    "Leads by Stage",
+    "Leads by Priority",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.05,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.83,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 32.46,
+      "time": "0:32",
+      "title": "What you can do"
+    },
+    {
+      "start": 77.39,
+      "time": "1:17",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 97.01,
+      "time": "1:37",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_leads_dashboard",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show me the lead breakdown by stage and priority for venue and host leads.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-009.en.1080p.mp4",
+    "CRM-009.en.720p.mp4",
+    "CRM-009.en.480p.mp4",
+    "CRM-009.en.360p.mp4",
+    "CRM-009.en.srt",
+    "CRM-009.en.vtt",
+    "CRM-009.en.transcript.txt",
+    "CRM-009.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-009.en.1080p.mp4",
+      "bytes": 11317422
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-009.en.720p.mp4",
+      "bytes": 5501066
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-009.en.480p.mp4",
+      "bytes": 3204971
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-009.en.360p.mp4",
+      "bytes": 2105876
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. needs_decision: the drag, resize and reload step of the plan is not shown live because saving the arranged layout writes the user's dashboard settings; the video explains it and shows the button only."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T14:32:48.300Z",
+  "playlist_dir": "B-getting-started-dashboard-and-tables"
+}

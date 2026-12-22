@@ -19,8 +19,8 @@
     "hi": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार"
    },
    "duration_seconds": {
-    "en": 165.67,
-    "hi": 170.6
+    "en": 163.77,
+    "hi": 168.87
    },
    "summary": {
     "en": "A tour of crm.duncit.com: who can sign in, signing in, the dashboard, every sidebar group, the mobile app link, profile, and the MCP prompt that lists your CRM tools.",
@@ -53,7 +53,7 @@
       "title": "Intro"
      },
      {
-      "start": 5.51,
+      "start": 5.5,
       "time": "0:05",
       "title": "What it is"
      },
@@ -63,23 +63,23 @@
       "title": "Why it exists"
      },
      {
-      "start": 36.29,
+      "start": 36.3,
       "time": "0:36",
       "title": "Who uses it"
      },
      {
-      "start": 51.37,
+      "start": 51.38,
       "time": "0:51",
       "title": "What you can do"
      },
      {
-      "start": 131.15,
-      "time": "2:11",
+      "start": 129.24,
+      "time": "2:09",
       "title": "Do it with MCP"
      },
      {
-      "start": 160.2,
-      "time": "2:40",
+      "start": 158.29,
+      "time": "2:38",
       "title": "Outro"
      }
     ],
@@ -90,7 +90,7 @@
       "title": "परिचय"
      },
      {
-      "start": 5.52,
+      "start": 5.51,
       "time": "0:05",
       "title": "यह क्या है"
      },
@@ -105,18 +105,18 @@
       "title": "कौन इस्तेमाल करता है"
      },
      {
-      "start": 54.43,
+      "start": 54.44,
       "time": "0:54",
       "title": "आप क्या कर सकते हैं"
      },
      {
-      "start": 134.43,
-      "time": "2:14",
+      "start": 132.69,
+      "time": "2:12",
       "title": "MCP से कैसे करें"
      },
      {
-      "start": 165.29,
-      "time": "2:45",
+      "start": 163.53,
+      "time": "2:43",
       "title": "समापन"
      }
     ]
@@ -179,8 +179,8 @@
      },
      {
       "topic": "MCP: who am I and which CRM tools can I use (mcp_whoami, mcp_list_tools)",
-      "start": 131.5,
-      "time": "2:11",
+      "start": 129.5,
+      "time": "2:09",
       "seg": "s10"
      }
     ],
@@ -211,38 +211,38 @@
      },
      {
       "topic": "Dashboard और साइडबार",
-      "start": 69.2,
-      "time": "1:09",
+      "start": 68.8,
+      "time": "1:08",
       "seg": "s05"
      },
      {
       "topic": "साइडबार ग्रुप: Leads",
-      "start": 80.3,
-      "time": "1:20",
+      "start": 79.9,
+      "time": "1:19",
       "seg": "s06"
      },
      {
       "topic": "साइडबार ग्रुप: Tools, Reminders, Data, Email Templates, AI Call Prompts, Settings",
-      "start": 90.9,
+      "start": 90.5,
       "time": "1:30",
       "seg": "s07"
      },
      {
       "topic": "CRM Mobile App डाउनलोड लिंक",
-      "start": 111.9,
+      "start": 111.5,
       "time": "1:51",
       "seg": "s08"
      },
      {
       "topic": "Profile और साइन आउट",
-      "start": 125.7,
+      "start": 125.3,
       "time": "2:05",
       "seg": "s09"
      },
      {
       "topic": "MCP: मैं कौन हूँ और कौन से CRM tools (mcp_whoami, mcp_list_tools)",
-      "start": 134.7,
-      "time": "2:14",
+      "start": 133,
+      "time": "2:12",
       "seg": "s10"
      }
     ]
@@ -359,8 +359,8 @@
    "language": "en",
    "video": "CRM-001",
    "title": "CRM Portal tour: sign in, roles and the sidebar",
-   "start": 131.5,
-   "time": "2:11",
+   "start": 129.5,
+   "time": "2:09",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
   },
@@ -409,8 +409,8 @@
    "language": "hi",
    "video": "CRM-001",
    "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
-   "start": 69.2,
-   "time": "1:09",
+   "start": 68.8,
+   "time": "1:08",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
   },
@@ -419,8 +419,8 @@
    "language": "hi",
    "video": "CRM-001",
    "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
-   "start": 80.3,
-   "time": "1:20",
+   "start": 79.9,
+   "time": "1:19",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
   },
@@ -429,7 +429,7 @@
    "language": "hi",
    "video": "CRM-001",
    "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
-   "start": 90.9,
+   "start": 90.5,
    "time": "1:30",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
@@ -439,7 +439,7 @@
    "language": "hi",
    "video": "CRM-001",
    "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
-   "start": 111.9,
+   "start": 111.5,
    "time": "1:51",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
@@ -449,7 +449,7 @@
    "language": "hi",
    "video": "CRM-001",
    "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
-   "start": 125.7,
+   "start": 125.3,
    "time": "2:05",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
@@ -459,8 +459,8 @@
    "language": "hi",
    "video": "CRM-001",
    "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
-   "start": 134.7,
-   "time": "2:14",
+   "start": 133,
+   "time": "2:12",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
   }

@@ -1,0 +1,951 @@
+{
+ "portal": "marketing",
+ "recorded": 4,
+ "planned": 143,
+ "playlists": [
+  {
+   "letter": "A",
+   "name": "Portal and MCP track",
+   "recorded": 4,
+   "planned": 6
+  },
+  {
+   "letter": "B",
+   "name": "Overview: Dashboard, Tasks, Approvals, Activity",
+   "recorded": 0,
+   "planned": 6
+  },
+  {
+   "letter": "C",
+   "name": "Social accounts and integrations",
+   "recorded": 0,
+   "planned": 15
+  },
+  {
+   "letter": "D",
+   "name": "Publishing and Pod promotions",
+   "recorded": 0,
+   "planned": 11
+  },
+  {
+   "letter": "E",
+   "name": "Direct Messages, Comments, Followers and DM Automation",
+   "recorded": 0,
+   "planned": 18
+  },
+  {
+   "letter": "F",
+   "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive",
+   "recorded": 0,
+   "planned": 22
+  },
+  {
+   "letter": "G",
+   "name": "Outreach and Automation",
+   "recorded": 0,
+   "planned": 4
+  },
+  {
+   "letter": "H",
+   "name": "Campaigns",
+   "recorded": 0,
+   "planned": 23
+  },
+  {
+   "letter": "I",
+   "name": "Website experience: Website Campaigns and Website Occasions",
+   "recorded": 0,
+   "planned": 10
+  },
+  {
+   "letter": "J",
+   "name": "App Occasions",
+   "recorded": 0,
+   "planned": 6
+  },
+  {
+   "letter": "K",
+   "name": "Competitors",
+   "recorded": 0,
+   "planned": 8
+  },
+  {
+   "letter": "L",
+   "name": "Ads and Links",
+   "recorded": 0,
+   "planned": 8
+  },
+  {
+   "letter": "M",
+   "name": "Analytics",
+   "recorded": 0,
+   "planned": 6
+  }
+ ],
+ "videos": [
+  {
+   "id": "MKT-001",
+   "playlist": "A",
+   "order": 1,
+   "path": "A-portal-and-mcp-track/MKT-001",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Marketing Portal tour: sign in, roles and the manager sidebar",
+    "hi": "Marketing Portal टूर: साइन इन, रोल और मैनेजर साइडबार"
+   },
+   "duration_seconds": {
+    "en": 144.23,
+    "hi": 146.2
+   },
+   "summary": {
+    "en": "A first look at the Duncit Marketing Portal, the staff console for social posts, direct messages, campaigns, reels, competitors, ads, links and analytics. You will see who can sign in, how to sign in, the thirteen sidebar groups a marketing manager sees, the badges and the alert bell, and your Profile.",
+    "hi": "Duncit Marketing Portal का पहला परिचय: सोशल पोस्ट, डायरेक्ट मैसेज, कैंपेन, रील, कॉम्पिटिटर, ऐड, लिंक और एनालिटिक्स का स्टाफ कंसोल। आप देखेंगे कि कौन साइन इन कर सकता है, साइन इन कैसे होता है, मार्केटिंग मैनेजर को दिखने वाले साइडबार के तेरह ग्रुप, बैज और अलर्ट बेल, और आपकी Profile।"
+   },
+   "tags": [
+    "Marketing",
+    "portal tour",
+    "sign in",
+    "roles",
+    "sidebar",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 21.51,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 38.69,
+      "time": "0:38",
+      "title": "Who uses it"
+     },
+     {
+      "start": 56.18,
+      "time": "0:56",
+      "title": "What you can do"
+     },
+     {
+      "start": 112.35,
+      "time": "1:52",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 135.47,
+      "time": "2:15",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.85,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 37.27,
+      "time": "0:37",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 56.37,
+      "time": "0:56",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 112.92,
+      "time": "1:52",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 137.33,
+      "time": "2:17",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Marketing Portal is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one console for marketing",
+      "start": 21.8,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who can sign in: super admin, marketing manager, marketing editor",
+      "start": 39,
+      "time": "0:38",
+      "seg": "s03"
+     },
+     {
+      "topic": "Sign in with email and password",
+      "start": 56.5,
+      "time": "0:56",
+      "seg": "s04"
+     },
+     {
+      "topic": "The thirteen sidebar groups (Expand all)",
+      "start": 68.6,
+      "time": "1:08",
+      "seg": "s05"
+     },
+     {
+      "topic": "Badges, the alert bell and search",
+      "start": 85.7,
+      "time": "1:25",
+      "seg": "s06"
+     },
+     {
+      "topic": "Profile: access roles, security and log out",
+      "start": 100.7,
+      "time": "1:40",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: none for sign in; next videos connect the connector",
+      "start": 112.7,
+      "time": "1:52",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Marketing Portal क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "मार्केटिंग के लिए एक कंसोल क्यों",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन साइन इन कर सकता है: super admin, marketing manager, marketing editor",
+      "start": 37.6,
+      "time": "0:37",
+      "seg": "s03"
+     },
+     {
+      "topic": "ईमेल और पासवर्ड से साइन इन",
+      "start": 56.7,
+      "time": "0:56",
+      "seg": "s04"
+     },
+     {
+      "topic": "साइडबार के तेरह ग्रुप (Expand all)",
+      "start": 67,
+      "time": "1:06",
+      "seg": "s05"
+     },
+     {
+      "topic": "बैज, अलर्ट बेल और सर्च",
+      "start": 84.4,
+      "time": "1:24",
+      "seg": "s06"
+     },
+     {
+      "topic": "Profile: एक्सेस रोल, सिक्योरिटी और लॉग आउट",
+      "start": 100.5,
+      "time": "1:40",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: साइन इन के लिए नहीं; अगले वीडियो में connector",
+      "start": 113.2,
+      "time": "1:53",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-002",
+   "playlist": "A",
+   "order": 2,
+   "path": "A-portal-and-mcp-track/MKT-002",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The Editor sidebar: what a Marketing Editor sees and cannot do",
+    "hi": "Editor साइडबार: Marketing Editor क्या देखता है और क्या नहीं कर सकता"
+   },
+   "duration_seconds": {
+    "en": 108.27,
+    "hi": 113.3
+   },
+   "summary": {
+    "en": "What changes for a Marketing Editor: the same portal with a shorter sidebar. No Approvals, no Integrations, Campaigns limited to Socials Campaign and Website Campaigns, manager-only buttons hidden and posts that wait for a manager. The server enforces all of it, for people and for their AI assistants.",
+    "hi": "Marketing Editor के लिए क्या बदलता है: वही पोर्टल, छोटा साइडबार। Approvals नहीं, Integrations नहीं, Campaigns में सिर्फ़ Socials Campaign और Website Campaigns, manager वाले बटन छिपे, और पोस्ट manager का इंतज़ार करती है। यह सब सर्वर लागू करता है, लोगों पर भी और उनके AI असिस्टेंट पर भी।"
+   },
+   "tags": [
+    "Marketing",
+    "roles",
+    "editor",
+    "sidebar",
+    "permissions",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.81,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.21,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 43.66,
+      "time": "0:43",
+      "title": "What you can do"
+     },
+     {
+      "start": 81.58,
+      "time": "1:21",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.75,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.97,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 36.15,
+      "time": "0:36",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 49.6,
+      "time": "0:49",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 85.93,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 104.78,
+      "time": "1:44",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the editor view is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: editors write, managers decide",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Editor workflow: write, answer, wait for a manager",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "What an editor does not see: Approvals and Integrations",
+      "start": 44,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "Campaigns for an editor: only Socials Campaign and Website Campaigns",
+      "start": 61.7,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: your roles apply to your AI too",
+      "start": 81.9,
+      "time": "1:21",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Editor व्यू क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: editor लिखते हैं, manager तय करते हैं",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Editor का काम: लिखना, जवाब देना, manager का इंतज़ार",
+      "start": 36.4,
+      "time": "0:36",
+      "seg": "s03"
+     },
+     {
+      "topic": "Editor को क्या नहीं दिखता: Approvals और Integrations",
+      "start": 49.9,
+      "time": "0:49",
+      "seg": "s04"
+     },
+     {
+      "topic": "Editor के Campaigns: सिर्फ़ Socials Campaign और Website Campaigns",
+      "start": 67.3,
+      "time": "1:07",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: आपके रोल आपके AI पर भी लागू",
+      "start": 86.2,
+      "time": "1:26",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-003",
+   "playlist": "A",
+   "order": 3,
+   "path": "A-portal-and-mcp-track/MKT-003",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Connect the Marketing MCP connector in Claude and ChatGPT",
+    "hi": "Claude और ChatGPT में Marketing MCP connector कैसे जोड़ें"
+   },
+   "duration_seconds": {
+    "en": 119.77,
+    "hi": 129.1
+   },
+   "summary": {
+    "en": "How to connect Claude or ChatGPT to the Duncit Marketing MCP connector at mcp.duncit.com/marketing/mcp, who may use it, the read-only or read-and-write choice on the consent screen, and the first prompt to try. The connector works as you, with your own roles.",
+    "hi": "Claude या ChatGPT को Duncit Marketing MCP connector (mcp.duncit.com/marketing/mcp) से कैसे जोड़ें, कौन इसे इस्तेमाल कर सकता है, consent screen पर read-only या read-and-write का चुनाव, और पहला प्रॉम्प्ट। Connector आपके ही रोल के साथ, आपके रूप में काम करता है।"
+   },
+   "tags": [
+    "Marketing",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "AI assistant"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_search_tools",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_describe_tool",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_list_tools",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.89,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 33.73,
+      "time": "0:33",
+      "title": "Who uses it"
+     },
+     {
+      "start": 46.07,
+      "time": "0:46",
+      "title": "What you can do"
+     },
+     {
+      "start": 88.69,
+      "time": "1:28",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 109.66,
+      "time": "1:49",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 22.38,
+      "time": "0:22",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 35.62,
+      "time": "0:35",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 50.04,
+      "time": "0:50",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 97.03,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 118.79,
+      "time": "1:58",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What an MCP connector is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: ask in words instead of clicking through 55 pages",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who may connect: MCP access plus Marketing portal access",
+      "start": 34,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "Add the URL mcp.duncit.com/marketing/mcp and sign in",
+      "start": 46.4,
+      "time": "0:46",
+      "seg": "s04"
+     },
+     {
+      "topic": "Consent: read only, or read and write",
+      "start": 70.6,
+      "time": "1:10",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_whoami, mcp_search_tools, mcp_describe_tool, mcp_list_tools",
+      "start": 89,
+      "time": "1:28",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "MCP connector क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: 55 पेज खोलने की जगह शब्दों में पूछें",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन जोड़ सकता है: MCP access और Marketing portal access",
+      "start": 35.9,
+      "time": "0:35",
+      "seg": "s03"
+     },
+     {
+      "topic": "URL mcp.duncit.com/marketing/mcp जोड़ें और साइन इन करें",
+      "start": 50.3,
+      "time": "0:50",
+      "seg": "s04"
+     },
+     {
+      "topic": "Consent: सिर्फ़ पढ़ना, या पढ़ना और बदलना",
+      "start": 75.3,
+      "time": "1:15",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_whoami, mcp_search_tools, mcp_describe_tool, mcp_list_tools",
+      "start": 97.3,
+      "time": "1:37",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-004",
+   "playlist": "A",
+   "order": 4,
+   "path": "A-portal-and-mcp-track/MKT-004",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "MCP safety: server-side permissions, reason, confirmation, never invent values",
+    "hi": "MCP safety: server permissions, reason, confirmation और कभी value invent नहीं"
+   },
+   "duration_seconds": {
+    "en": 109.67,
+    "hi": 118.97
+   },
+   "summary": {
+    "en": "The guard rails around every Marketing MCP tool: it runs as you with your roles, every change needs a reason that is saved, risky changes need your confirmation, missing values are asked for and never invented, text inside messages is treated as data, and rate limits apply. Everything lands in the activity record.",
+    "hi": "हर Marketing MCP tool के सेफ़्टी नियम: tool आपके रोल के साथ आपके रूप में चलता है, हर बदलाव के लिए reason चाहिए जो सेव होता है, जोखिम वाले बदलाव के लिए आपकी confirmation, गायब value पूछी जाती है कभी गढ़ी नहीं जाती, मैसेज के अंदर का टेक्स्ट सिर्फ़ data है, और rate limit लागू हैं। सब activity record में दर्ज होता है।"
+   },
+   "tags": [
+    "Marketing",
+    "MCP",
+    "safety",
+    "permissions",
+    "audit",
+    "AI assistant"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_my_usage",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_audit_tools",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_self_test",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_delete_campaign",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.1,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.49,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.62,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 77.17,
+      "time": "1:17",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 101.47,
+      "time": "1:41",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.26,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.53,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.03,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 85.56,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 110.83,
+      "time": "1:50",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the guard rails are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: an AI must never do more than you could, nor guess",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Applies to every Marketing prompt",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Runs as you; writes need mcp_reason; risky ones need mcp_confirm",
+      "start": 37.9,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Missing values are asked for; message text is data; rate limits",
+      "start": 58.5,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_my_usage, mcp_audit_tools, mcp_self_test",
+      "start": 77.5,
+      "time": "1:17",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "सेफ़्टी नियम क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: AI न आपसे ज़्यादा करे, न अंदाज़ा लगाए",
+      "start": 18.6,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "हर Marketing प्रॉम्प्ट पर लागू",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "आपके रूप में चलता है; बदलाव पर mcp_reason; जोखिम पर mcp_confirm",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "गायब value पूछी जाती है; मैसेज का टेक्स्ट data है; rate limit",
+      "start": 63.7,
+      "time": "1:03",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_my_usage, mcp_audit_tools, mcp_self_test",
+      "start": 85.9,
+      "time": "1:25",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ]
+}

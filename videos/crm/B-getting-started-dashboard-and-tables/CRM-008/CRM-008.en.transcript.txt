@@ -1,0 +1,23 @@
+Dashboard: range filter and KPI tiles
+CRM-008 · EN
+
+[0:05] What it is
+This is the CRM Dashboard. It gives you a picture of Venue and Host leads for the period you choose: counts, pipeline stages and the priority mix.
+
+[0:17] Why it exists
+Why does it exist? One glance tells you whether the pipeline is growing and whether leads are being won, so nobody has to count rows in a list.
+
+[0:27] Who uses it
+Who uses it? Managers and team leads, to check conversion and workload, often first thing in the morning.
+
+[0:36] What you can do
+The period filter sits just above the charts. Click This week, and every chart and tile reloads for this week. Then try This year and All time. Custom lets you pick your own dates.
+Now the tiles. Venue leads and Host leads count each pipeline. Total leads adds them together. Won percent is your conversion, the share of leads that reached Won. Services offered counts the services tagged on leads.
+Above them, Leads by Stage compares Venue and Host across the stages, and Leads by Priority shows the Low, Medium and High mix. Below, Services Mix and Leads by Super Category break the same leads down further.
+Download exports the dashboard, and Customise layout lets you drag and resize the widgets. That has its own video.
+
+[1:35] Do it with MCP
+With MCP, ask: how many venue and host leads do we have this month, and how many are won? The assistant reads crm_venue_leads, crm_host_leads and crm_crm_leads_dashboard. All three only read, so nothing changes.
+
+[1:55] Outro
+Next, charts and widgets. Thanks for watching.

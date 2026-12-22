@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:05.844 --> 00:00:09.931
+Open any row of the SOS list and you reach
+the alert card.
+
+2
+00:00:10.619 --> 00:00:14.574
+It shows who raised the alert,
+the alert ID and status,
+
+3
+00:00:14.594 --> 00:00:19.257
+when it was raised, the pod with its venue
+and club, and the member message.
+
+4
+00:00:20.053 --> 00:00:25.321
+The agent has to reach the member and the
+host fast, and leave a clear trail of what
+
+5
+00:00:25.341 --> 00:00:26.241
+was done.
+
+6
+00:00:26.816 --> 00:00:31.466
+Every action on this card changes the
+status for everyone on the team.
+
+7
+00:00:32.260 --> 00:00:36.435
+The agent on shift uses it the moment an
+Active alert arrives.
+
+8
+00:00:37.098 --> 00:00:40.135
+Managers and super admins can open it too.
+
+9
+00:00:40.810 --> 00:00:45.228
+While an alert is Active,
+the card gets a red border so it cannot be
+
+10
+00:00:45.248 --> 00:00:46.148
+missed.
+
+11
+00:00:46.688 --> 00:00:51.418
+The phone number is a tap to call link,
+and the host name and number sit beside
+
+12
+00:00:51.438 --> 00:00:52.338
+it.
+
+13
+00:00:52.613 --> 00:00:56.301
+Open in Maps shows the exact spot the
+alert came from.
+
+14
+00:00:56.963 --> 00:01:00.763
+I will only point at it,
+because it opens a new tab.
+
+15
+00:01:01.566 --> 00:01:04.391
+On an Active alert you will see two
+buttons.
+
+16
+00:01:05.054 --> 00:01:07.554
+Acknowledge means someone is on it.
+
+17
+00:01:08.166 --> 00:01:10.516
+Mark resolved closes the alert.
+
+18
+00:01:11.191 --> 00:01:16.659
+Acknowledge only shows while the alert is
+Active, and Mark resolved disappears once
+
+19
+00:01:16.679 --> 00:01:17.816
+it is resolved.
+
+20
+00:01:18.504 --> 00:01:22.479
+This alert is already resolved,
+so neither button is shown.
+
+21
+00:01:23.271 --> 00:01:28.583
+With MCP, one tool reads the alert,
+pods bouncer sos alert.
+
+22
+00:01:29.259 --> 00:01:35.759
+Two tools change it: pods acknowledge
+bouncer sos and pods resolve bouncer sos.
+
+23
+00:01:36.421 --> 00:01:42.439
+Writes need a reason, and these tools have
+no confirm flag, so say yes in chat before
+
+24
+00:01:42.459 --> 00:01:44.134
+the assistant runs them.
+
+25
+00:01:45.942 --> 00:01:47.380
+Thanks for watching.

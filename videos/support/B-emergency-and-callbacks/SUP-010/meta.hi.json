@@ -1,0 +1,160 @@
+{
+  "id": "SUP-010",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "आपातकाल और callbacks"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Callback Requests table में वे members हैं जिन्होंने Duncit से वापस कॉल करने को कहा। आप देखेंगे कि columns क्या हैं, तीन status Pending, Contacted और Resolved क्या हैं, reason या phone से search, filter और sort कैसे करें, और queue लाइव कैसे refresh होती है।",
+  "covers": [
+    {
+      "topic": "Callback Requests table: what it lists",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one queue for callbacks",
+      "start": 19.8,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it; live refresh",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "Statuses: Pending, Contacted, Resolved (stored as CLOSED)",
+      "start": 39,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "Search, filter and sort",
+      "start": 58.3,
+      "time": "0:58",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: pods_bouncer_callback_requests",
+      "start": 74.5,
+      "time": "1:14",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 94.17,
+  "title": "Callback Requests: queue और status",
+  "description": "Callback Requests table में वे members हैं जिन्होंने Duncit से वापस कॉल करने को कहा। आप देखेंगे कि columns क्या हैं, तीन status Pending, Contacted और Resolved क्या हैं, reason या phone से search, filter और sort कैसे करें, और queue लाइव कैसे refresh होती है।",
+  "labels": [
+    "Support",
+    "callbacks",
+    "queue",
+    "table",
+    "filters"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.51,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.4,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.72,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 74.16,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 89.27,
+      "time": "1:29",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_bouncer_callback_requests",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List pending callback requests older than 1 hour.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-010.hi.1080p.mp4",
+    "SUP-010.hi.720p.mp4",
+    "SUP-010.hi.480p.mp4",
+    "SUP-010.hi.360p.mp4",
+    "SUP-010.hi.srt",
+    "SUP-010.hi.vtt",
+    "SUP-010.hi.transcript.txt",
+    "SUP-010.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-010.hi.1080p.mp4",
+      "bytes": 10415821
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-010.hi.720p.mp4",
+      "bytes": 5060486
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-010.hi.480p.mp4",
+      "bytes": 2963291
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-010.hi.360p.mp4",
+      "bytes": 1933573
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T15:41:46.704Z",
+  "playlist_dir": "B-emergency-and-callbacks"
+}

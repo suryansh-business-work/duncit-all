@@ -8,8 +8,8 @@ crm.duncit.com का पहला परिचय: Duncit के हर lead, �
 0:21 यह क्यों है
 0:37 कौन इस्तेमाल करता है
 0:54 आप क्या कर सकते हैं
-2:14 MCP से कैसे करें
-2:45 समापन
+2:12 MCP से कैसे करें
+2:43 समापन
 
 MCP tools: mcp_whoami (सिर्फ़ पढ़ना), mcp_list_tools (सिर्फ़ पढ़ना)
 सैंपल प्रॉम्प्ट: "Who am I on Duncit and which CRM tools can I use?"

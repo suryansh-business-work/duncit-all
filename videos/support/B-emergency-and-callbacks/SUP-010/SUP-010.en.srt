@@ -1,0 +1,97 @@
+1
+00:00:05,849 --> 00:00:08,374
+This is the Callback Requests queue.
+
+2
+00:00:09,037 --> 00:00:13,979
+Each row is a member who asked Duncit to
+call them back, with the request ID,
+
+3
+00:00:13,999 --> 00:00:18,861
+the member, the phone, the reason,
+the status and when it was requested.
+
+4
+00:00:19,653 --> 00:00:23,808
+It gives the team one queue,
+so no request is forgotten and nobody
+
+5
+00:00:23,828 --> 00:00:25,753
+calls the same member twice.
+
+6
+00:00:26,553 --> 00:00:28,903
+Agents work through it during the day.
+
+7
+00:00:29,578 --> 00:00:32,753
+Managers and super admins see the same
+list.
+
+8
+00:00:33,441 --> 00:00:37,216
+New requests appear on their own,
+without reloading.
+
+9
+00:00:38,020 --> 00:00:40,108
+Status has three values.
+
+10
+00:00:40,770 --> 00:00:43,295
+Pending means nobody has called yet.
+
+11
+00:00:43,970 --> 00:00:46,308
+Contacted means an agent called.
+
+12
+00:00:46,970 --> 00:00:49,658
+Resolved means the request is closed.
+
+13
+00:00:50,320 --> 00:00:55,175
+In the database the closed state is stored
+as CLOSED, and the portal shows it as
+
+14
+00:00:55,195 --> 00:00:56,795
+Resolved or Closed.
+
+15
+00:00:57,601 --> 00:01:03,106
+Search by reason or phone number with the
+search box, and use the filters for ID,
+
+16
+00:01:03,126 --> 00:01:05,164
+phone, status or date.
+
+17
+00:01:05,826 --> 00:01:07,989
+Click a column title to sort.
+
+18
+00:01:08,651 --> 00:01:12,401
+Here I search for the word E2E and clear
+it again.
+
+19
+00:01:13,202 --> 00:01:18,852
+With MCP, ask: list pending callback
+requests older than one hour.
+
+20
+00:01:19,489 --> 00:01:24,395
+The assistant uses pods bouncer callback
+requests, a read-only tool,
+
+21
+00:01:24,414 --> 00:01:25,977
+so nothing changes.
+
+22
+00:01:27,788 --> 00:01:29,226
+Thanks for watching.

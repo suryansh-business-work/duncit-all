@@ -1,0 +1,22 @@
+SOS Alerts list: read, search, filter
+SUP-008 · EN
+
+[0:05] What it is
+This is the SOS Alerts list. Every time a member presses the emergency button at a pod, a row appears here with the alert ID, the member, the pod, the phone number and the status.
+
+[0:19] Why it exists
+An SOS is time critical. So the queue shows the status and the age of every alert at a glance, and the newest alert is always at the top.
+
+[0:30] Who uses it
+Every agent, manager and super admin can open it. When a new alert arrives, the table refreshes by itself and plays a beep, so nobody has to keep reloading.
+
+[0:42] What you can do
+Read the columns: ID, User, Pod, Phone, Status and Raised. Status is Active, Acknowledged or Resolved. Names and phone numbers are blurred in this video to protect members.
+Use the search box to find an alert by its message or phone number. Use the filter icons to narrow by ID, phone, status or date. Here I search for the word Test, then clear it.
+Click a column title to sort. The table starts sorted by newest first. A row click opens the alert, which the next video covers. The column button lets you hide or show columns.
+
+[1:28] Do it with MCP
+With MCP, ask your assistant: list SOS alerts raised today with status Active. It calls pods bouncer sos alerts, a read-only tool, so nothing changes. SOS tools live in the pods category but are served on the Support connector.
+
+[1:48] Outro
+Thanks for watching.

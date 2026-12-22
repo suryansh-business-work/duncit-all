@@ -1,0 +1,23 @@
+Marketing Portal tour: sign in, roles and the manager sidebar
+MKT-001 · EN
+
+[0:05] What it is
+Welcome to the Duncit Marketing Portal. It is one console for the whole marketing team: social posts and their calendar, direct messages and comments, campaigns, reels, competitors, ads, links and analytics.
+
+[0:21] Why it exists
+Why does it exist? Without it, the team would juggle ten tools and ten logins. Here every network, every campaign and every result sits behind one sign in, and every action is checked on the server and kept in a history.
+
+[0:38] Who uses it
+Who can sign in? Super admins, marketing managers and marketing editors. Managers see the full sidebar, including Approvals and Integrations. Editors get a shorter sidebar, and what they post waits for a manager.
+
+[0:56] What you can do
+Now let us sign in. Type your Duncit email and password, press the arrow, and you land on the Dashboard.
+The sidebar holds thirteen groups. Click Expand all to open them: Overview, Direct Messages, Publishing, Create, Outreach, Automation, Campaigns, Competitors, Ads, Tools, Analytics, Settings and Occasions.
+Some items carry a badge, for example unread messages, with a three dot menu for the filtered list. At the top, the bell collects what happened in the last seven days, and the search box finds any page.
+Click your name at the bottom of the sidebar to open Profile. It shows your access roles, security, login activity, notifications, and the log out button.
+
+[1:52] Do it with MCP
+And the MCP way? Signing in is a person's own step, so no MCP tool does it. Once you connect the Marketing connector in Claude or ChatGPT, mcp_whoami shows who you are and which Marketing tools you may use. The next videos show how, and the safety rules every tool follows.
+
+[2:15] Outro
+Next, The Editor sidebar: what a Marketing Editor sees and cannot do. Thanks for watching.

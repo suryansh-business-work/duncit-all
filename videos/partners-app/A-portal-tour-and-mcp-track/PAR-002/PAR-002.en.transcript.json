@@ -1,0 +1,63 @@
+{
+  "id": "PAR-002",
+  "lang": "en",
+  "duration": 110.22,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.99,
+      "text": "This is Venue Studio, the venue owner's workspace in the Partners console. Its Options page lists every tool for your venue in seven groups."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.65,
+      "end": 27.73,
+      "text": "Why does it exist? Everything about a venue, from its listing to bookings, food orders and payouts, sits in one place, so you never hunt across apps."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.38,
+      "end": 39.15,
+      "text": "Venue owners and their managers use it every day, often with more than one venue. The Venue picker at the top decides which venue every option opens for."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.8,
+      "end": 55.99,
+      "text": "Insights holds the Dashboard. Venues holds registration, plans, capacity, amenities, holidays, fees, price rules and your public page. Pods covers the pods at your venue, the calendar and venue chat."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 56.65,
+      "end": 76.44,
+      "text": "Requests holds booking requests from hosts and members, with a red count when something waits for you. Food runs your menu and orders. Venue Smart has tables, devices, cameras and the counter POS, which open by plan. Finance shows earnings and withdrawal."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 77.1,
+      "end": 86.08,
+      "text": "The sidebar shows the same groups. Click Expand all to open every group at once, or type in Search menu to filter it."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 86.74,
+      "end": 103.95,
+      "text": "With the Partners MCP connector, ask your AI assistant which of your venues are approved and how many booking requests wait. It calls venues my venues and venues venue slot request count. Both only read, so nothing changes."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 105.62,
+      "end": 107.2,
+      "text": "Thanks for watching."
+    }
+  ]
+}

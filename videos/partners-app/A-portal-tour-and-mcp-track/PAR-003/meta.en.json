@@ -1,0 +1,169 @@
+{
+  "id": "PAR-003",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal tour and MCP track"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "A tour of Host Studio: the groups Insights, Pods, Requests, Profile and Finance, the Create a Pod shortcut, and where hosts find requests, their public page and payouts.",
+  "covers": [
+    {
+      "topic": "What Host Studio is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: create, answer and get paid in one place",
+      "start": 15.9,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it: approved hosts",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Groups: Pods and Requests",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "Groups: Profile and Finance",
+      "start": 53.9,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "The Create a Pod shortcut",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: hosts_my_host, pods_my_host_pods",
+      "start": 74,
+      "time": "1:13",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 92.83,
+  "title": "Host Studio tour",
+  "description": "A tour of Host Studio: the groups Insights, Pods, Requests, Profile and Finance, the Create a Pod shortcut, and where hosts find requests, their public page and payouts.",
+  "labels": [
+    "Partners App",
+    "Host Studio",
+    "tour",
+    "host"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.64,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.53,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 38.93,
+      "time": "0:38",
+      "title": "What you can do"
+    },
+    {
+      "start": 73.67,
+      "time": "1:13",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 87.94,
+      "time": "1:27",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "hosts_my_host",
+      "mode": "R"
+    },
+    {
+      "name": "pods_my_host_pods",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "What is my host status and which pods are coming up?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-003.en.1080p.mp4",
+    "PAR-003.en.720p.mp4",
+    "PAR-003.en.480p.mp4",
+    "PAR-003.en.360p.mp4",
+    "PAR-003.en.srt",
+    "PAR-003.en.vtt",
+    "PAR-003.en.transcript.txt",
+    "PAR-003.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-003.en.1080p.mp4",
+      "bytes": 11060497
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-003.en.720p.mp4",
+      "bytes": 5073669
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-003.en.480p.mp4",
+      "bytes": 2860831
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-003.en.360p.mp4",
+      "bytes": 1854087
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T15:17:55.747Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track"
+}

@@ -66,12 +66,12 @@
     },
     {
       "topic": "MCP: who am I and which CRM tools can I use (mcp_whoami, mcp_list_tools)",
-      "start": 131.5,
-      "time": "2:11",
+      "start": 129.5,
+      "time": "2:09",
       "seg": "s10"
     }
   ],
-  "duration_seconds": 165.67,
+  "duration_seconds": 163.77,
   "title": "CRM Portal tour: sign in, roles and the sidebar",
   "description": "A first look at crm.duncit.com, the staff workspace for every Duncit lead, call, WhatsApp send and pipeline report. You will see who can sign in, what happens when a person without the CRM role tries, and a walk through all nine sidebar groups and the header. The video ends with the read-only MCP prompt that tells you who you are and which CRM tools you may use.",
   "labels": [
@@ -90,7 +90,7 @@
       "title": "Intro"
     },
     {
-      "start": 5.51,
+      "start": 5.5,
       "time": "0:05",
       "title": "What it is"
     },
@@ -100,23 +100,23 @@
       "title": "Why it exists"
     },
     {
-      "start": 36.29,
+      "start": 36.3,
       "time": "0:36",
       "title": "Who uses it"
     },
     {
-      "start": 51.37,
+      "start": 51.38,
       "time": "0:51",
       "title": "What you can do"
     },
     {
-      "start": 131.15,
-      "time": "2:11",
+      "start": 129.24,
+      "time": "2:09",
       "title": "Do it with MCP"
     },
     {
-      "start": 160.2,
-      "time": "2:40",
+      "start": 158.29,
+      "time": "2:38",
       "title": "Outro"
     }
   ],
@@ -151,25 +151,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "CRM-001.en.1080p.mp4",
-      "bytes": 20435549
+      "bytes": 21040842
     },
     {
       "label": "720p",
       "height": 720,
       "file": "CRM-001.en.720p.mp4",
-      "bytes": 9745974
+      "bytes": 9873651
     },
     {
       "label": "480p",
       "height": 480,
       "file": "CRM-001.en.480p.mp4",
-      "bytes": 5579755
+      "bytes": 5605802
     },
     {
       "label": "360p",
       "height": 360,
       "file": "CRM-001.en.360p.mp4",
-      "bytes": 3640317
+      "bytes": 3650976
     }
   ],
   "fps": 30,
@@ -187,6 +187,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-22T12:02:44.736Z",
+  "generated_at": "2026-12-22T15:33:24.310Z",
   "playlist_dir": "A-portal-and-mcp-track"
 }

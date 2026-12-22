@@ -1,0 +1,63 @@
+{
+  "id": "PAR-003",
+  "lang": "en",
+  "duration": 92.84,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.28,
+      "text": "This is Host Studio, the workspace for people who run pods on Duncit. Its Options page groups every host tool in one list."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.94,
+      "end": 28.17,
+      "text": "Why does it exist? A host creates pods, answers venues and members, and gets paid. Here all of that is a click away, without hunting through the member app."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.83,
+      "end": 38.57,
+      "text": "Approved hosts use it every week. Someone who is not a host yet sees Be a Host in the sidebar instead, which opens the way to apply."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.23,
+      "end": 53.24,
+      "text": "Pods holds Create a Pod, Your Pods, Requested Pods, Draft Pods and Auto Pods. Requests holds pod requests from venues, event requests from members and change requests."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53.9,
+      "end": 65.64,
+      "text": "Profile has your public host page, the banner kit, banners and your categories. Finance has Host Share, your payout from every completed pod, and Withdrawal."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 66.29,
+      "end": 73.32,
+      "text": "The quickest way to start is Create a Pod. It opens your pods page with the new pod form ready."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 73.97,
+      "end": 86.57,
+      "text": "With MCP, ask: what is my host status and which pods are coming up? The assistant calls hosts my host and pods my host pods. Both only read."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 88.24,
+      "end": 89.82,
+      "text": "Thanks for watching."
+    }
+  ]
+}

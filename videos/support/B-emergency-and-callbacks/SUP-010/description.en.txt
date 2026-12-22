@@ -1,0 +1,17 @@
+Callback Requests: the queue and statuses
+
+The Callback Requests table lists members who asked Duncit to call them back. You see the columns, the three statuses Pending, Contacted and Resolved, how to search by reason or phone, how to filter and sort, and how the queue refreshes live.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:26 Who uses it
+0:37 What you can do
+1:12 Do it with MCP
+1:27 Outro
+
+MCP tools: pods_bouncer_callback_requests (read-only)
+Sample prompt: "List pending callback requests older than 1 hour."
+
+#Duncit #Support #callbacks #queue #table #filters

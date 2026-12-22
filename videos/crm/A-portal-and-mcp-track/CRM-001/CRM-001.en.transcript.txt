@@ -18,8 +18,8 @@ Tools has the WhatsApp lead generator, WhatsApp groups, the email verifier and M
 At the bottom, CRM Mobile App lets you download the Android app, which does the same work on your phone. On top, the header has search, staff chat, the apps drawer and the colour theme.
 Click your name to open Profile, where you manage your account and sign out.
 
-[2:11] Do it with MCP
+[2:09] Do it with MCP
 Finally, the MCP way. Connect the Duncit connector in Claude or ChatGPT and ask in plain words: who am I on Duncit, and which CRM tools can I use? The assistant runs mcp_whoami and mcp_list_tools. Both only read, so nothing changes, and you see your own roles and allowed tools. Every other tool follows the same rules as this portal.
 
-[2:40] Outro
+[2:38] Outro
 Next, the shell tools. Thanks for watching.

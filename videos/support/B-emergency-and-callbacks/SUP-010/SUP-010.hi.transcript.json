@@ -1,0 +1,56 @@
+{
+  "id": "SUP-010",
+  "lang": "hi",
+  "duration": 94.17,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.14,
+      "text": "यह है Callback Requests queue। हर row एक member है जिसने Duncit से वापस कॉल करने को कहा, साथ में request ID, member, phone, reason, status और request का समय।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.81,
+      "end": 27.05,
+      "text": "यह टीम को एक ही queue देती है, ताकि कोई request भूली न जाए और एक member को दो बार कॉल न हो।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.7,
+      "end": 38.36,
+      "text": "Agents दिनभर इसमें काम करते हैं। Managers और super admins को वही list दिखती है। नई requests बिना reload किए अपने आप आ जाती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.02,
+      "end": 57.68,
+      "text": "Status के तीन मान हैं। Pending यानी अभी किसी ने कॉल नहीं किया। Contacted यानी agent ने कॉल कर लिया। Resolved यानी request बंद हो गई। Database में बंद स्थिति CLOSED के रूप में रखी जाती है, और portal उसे Resolved या Closed दिखाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 58.33,
+      "end": 73.8,
+      "text": "Search box से reason या phone number खोजिए, और filters से ID, phone, status या date छाँटिए। Column के title पर क्लिक करके sort कीजिए। यहाँ मैं E2E शब्द खोजकर फिर साफ़ करता हूँ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 74.46,
+      "end": 87.91,
+      "text": "MCP से पूछिए: list pending callback requests older than 1 hour। असिस्टेंट pods bouncer callback requests tool इस्तेमाल करता है, जो सिर्फ़ पढ़ता है, इसलिए कुछ नहीं बदलता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 89.57,
+      "end": 91.67,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

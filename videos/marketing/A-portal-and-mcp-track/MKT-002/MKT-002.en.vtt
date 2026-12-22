@@ -1,0 +1,112 @@
+WEBVTT
+
+1
+00:00:05.851 --> 00:00:11.251
+A Marketing Editor uses the same portal as
+a manager, with a shorter sidebar.
+
+2
+00:00:11.914 --> 00:00:16.351
+Everything an editor cannot act on is left
+out, not greyed out.
+
+3
+00:00:17.154 --> 00:00:18.054
+Why?
+
+4
+00:00:18.529 --> 00:00:21.279
+Editors write the posts and answer people.
+
+5
+00:00:21.904 --> 00:00:27.609
+Managers decide what goes out and hold the
+keys to every network, so a mistake or a
+
+6
+00:00:27.629 --> 00:00:30.754
+lost password cannot reach Duncit's
+accounts.
+
+7
+00:00:31.548 --> 00:00:36.128
+An editor's day: write posts on the
+calendar, work through messages and
+
+8
+00:00:36.148 --> 00:00:37.710
+comments, then wait.
+
+9
+00:00:38.386 --> 00:00:43.261
+A post from an editor shows Awaiting
+approval until a manager approves it.
+
+10
+00:00:44.003 --> 00:00:46.653
+Here is what disappears for an editor.
+
+11
+00:00:47.328 --> 00:00:49.565
+Under Overview, Approvals.
+
+12
+00:00:50.228 --> 00:00:55.041
+Under Settings, Integrations,
+where the app keys of each network live.
+
+13
+00:00:55.703 --> 00:01:00.978
+Social accounts stays, so an editor can
+still see which accounts are connected.
+
+14
+00:01:01.773 --> 00:01:03.436
+Campaigns shrinks too.
+
+15
+00:01:04.098 --> 00:01:08.636
+A manager sees the dashboard,
+audiences, email, WhatsApp,
+
+16
+00:01:08.711 --> 00:01:10.698
+app campaigns and settings.
+
+17
+00:01:11.361 --> 00:01:15.648
+An editor sees only Socials Campaign and
+Website Campaigns.
+
+18
+00:01:16.310 --> 00:01:21.123
+Buttons that only a manager may press are
+hidden inside pages as well.
+
+19
+00:01:21.915 --> 00:01:24.753
+There is no separate MCP tool for this.
+
+20
+00:01:25.428 --> 00:01:30.895
+When an editor connects Claude or ChatGPT,
+every tool runs as that editor,
+
+21
+00:01:30.915 --> 00:01:33.603
+with the editor's roles,
+checked on the server.
+
+22
+00:01:34.278 --> 00:01:38.290
+So the assistant is refused exactly where
+the editor is.
+
+23
+00:01:40.091 --> 00:01:45.166
+Next, Connect the Marketing MCP connector
+in Claude and ChatGPT.
+
+24
+00:01:45.829 --> 00:01:47.266
+Thanks for watching.

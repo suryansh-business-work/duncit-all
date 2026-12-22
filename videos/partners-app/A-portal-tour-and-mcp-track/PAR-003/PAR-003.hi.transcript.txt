@@ -1,0 +1,22 @@
+Host Studio का टूर
+PAR-003 · HI
+
+[0:05] यह क्या है
+यह Host Studio है, उन लोगों की जगह जो Duncit पर pods चलाते हैं। इसका Options पेज हर host tool को एक list में रखता है।
+
+[0:15] यह क्यों है
+यह क्यों है? एक host pods बनाता है, venues और members को जवाब देता है, और payment पाता है। यहाँ यह सब एक click दूर है, member app में ढूँढने की ज़रूरत नहीं।
+
+[0:29] कौन इस्तेमाल करता है
+Approved hosts इसे हर हफ़्ते इस्तेमाल करते हैं। जो अभी host नहीं है, उसे sidebar में Be a Host दिखता है, जहाँ से apply करने का रास्ता खुलता है।
+
+[0:40] आप क्या कर सकते हैं
+Pods में Create a Pod, Your Pods, Requested Pods, Draft Pods और Auto Pods हैं। Requests में venues के pod requests, members के event requests और change requests हैं।
+Profile में आपका public host page, banner kit, banners और आपकी categories हैं। Finance में Host Share है, यानी हर पूरे हुए pod से आपका payout, और Withdrawal।
+शुरू करने का सबसे तेज़ तरीका Create a Pod है। यह आपके pods पेज को new pod form के साथ खोलता है।
+
+[1:16] MCP से कैसे करें
+MCP से पूछिए: मेरा host status क्या है और कौन से pods आने वाले हैं? Assistant hosts my host और pods my host pods चलाता है। दोनों सिर्फ़ पढ़ते हैं।
+
+[1:30] समापन
+देखने के लिए धन्यवाद।

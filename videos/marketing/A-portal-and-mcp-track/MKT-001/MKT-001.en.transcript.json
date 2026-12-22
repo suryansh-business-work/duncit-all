@@ -1,0 +1,70 @@
+{
+  "id": "MKT-001",
+  "lang": "en",
+  "duration": 144.22,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 21.15,
+      "text": "Welcome to the Duncit Marketing Portal. It is one console for the whole marketing team: social posts and their calendar, direct messages and comments, campaigns, reels, competitors, ads, links and analytics."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21.81,
+      "end": 38.33,
+      "text": "Why does it exist? Without it, the team would juggle ten tools and ten logins. Here every network, every campaign and every result sits behind one sign in, and every action is checked on the server and kept in a history."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 38.99,
+      "end": 55.83,
+      "text": "Who can sign in? Super admins, marketing managers and marketing editors. Managers see the full sidebar, including Approvals and Integrations. Editors get a shorter sidebar, and what they post waits for a manager."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 56.48,
+      "end": 64.36,
+      "text": "Now let us sign in. Type your Duncit email and password, press the arrow, and you land on the Dashboard."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 68.6,
+      "end": 85.01,
+      "text": "The sidebar holds thirteen groups. Click Expand all to open them: Overview, Direct Messages, Publishing, Create, Outreach, Automation, Campaigns, Competitors, Ads, Tools, Analytics, Settings and Occasions."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 85.67,
+      "end": 100.04,
+      "text": "Some items carry a badge, for example unread messages, with a three dot menu for the filtered list. At the top, the bell collects what happened in the last seven days, and the search box finds any page."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 100.69,
+      "end": 111.99,
+      "text": "Click your name at the bottom of the sidebar to open Profile. It shows your access roles, security, login activity, notifications, and the log out button."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 112.65,
+      "end": 134.09,
+      "text": "And the MCP way? Signing in is a person's own step, so no MCP tool does it. Once you connect the Marketing connector in Claude or ChatGPT, mcp_whoami shows who you are and which Marketing tools you may use. The next videos show how, and the safety rules every tool follows."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 135.77,
+      "end": 143.32,
+      "text": "Next, The Editor sidebar: what a Marketing Editor sees and cannot do. Thanks for watching."
+    }
+  ]
+}

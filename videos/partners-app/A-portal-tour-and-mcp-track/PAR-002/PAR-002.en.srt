@@ -1,0 +1,114 @@
+1
+00:00:05,844 --> 00:00:10,869
+This is Venue Studio, the venue owner's
+workspace in the Partners console.
+
+2
+00:00:11,532 --> 00:00:15,894
+Its Options page lists every tool for your
+venue in seven groups.
+
+3
+00:00:16,687 --> 00:00:18,275
+Why does it exist?
+
+4
+00:00:18,937 --> 00:00:22,255
+Everything about a venue,
+from its listing to bookings,
+
+5
+00:00:22,275 --> 00:00:26,442
+food orders and payouts,
+sits in one place, so you never hunt
+
+6
+00:00:26,462 --> 00:00:27,625
+across apps.
+
+7
+00:00:28,424 --> 00:00:33,737
+Venue owners and their managers use it
+every day, often with more than one venue.
+
+8
+00:00:34,412 --> 00:00:39,074
+The Venue picker at the top decides which
+venue every option opens for.
+
+9
+00:00:39,842 --> 00:00:41,942
+Insights holds the Dashboard.
+
+10
+00:00:42,617 --> 00:00:47,072
+Venues holds registration,
+plans, capacity, amenities,
+
+11
+00:00:47,092 --> 00:00:50,880
+holidays, fees, price rules and your
+public page.
+
+12
+00:00:51,542 --> 00:00:55,892
+Pods covers the pods at your venue,
+the calendar and venue chat.
+
+13
+00:00:56,693 --> 00:01:01,710
+Requests holds booking requests from hosts
+and members, with a red count when
+
+14
+00:01:01,731 --> 00:01:03,306
+something waits for you.
+
+15
+00:01:03,943 --> 00:01:06,243
+Food runs your menu and orders.
+
+16
+00:01:06,906 --> 00:01:11,423
+Venue Smart has tables,
+devices, cameras and the counter POS,
+
+17
+00:01:11,443 --> 00:01:12,956
+which open by plan.
+
+18
+00:01:13,618 --> 00:01:16,343
+Finance shows earnings and withdrawal.
+
+19
+00:01:17,139 --> 00:01:19,627
+The sidebar shows the same groups.
+
+20
+00:01:20,289 --> 00:01:26,052
+Click Expand all to open every group at
+once, or type in Search menu to filter it.
+
+21
+00:01:26,780 --> 00:01:32,035
+With the Partners MCP connector,
+ask your AI assistant which of your venues
+
+22
+00:01:32,055 --> 00:01:35,193
+are approved and how many booking requests
+wait.
+
+23
+00:01:35,867 --> 00:01:40,318
+It calls venues my venues and venues venue
+slot request count.
+
+24
+00:01:40,992 --> 00:01:43,855
+Both only read, so nothing changes.
+
+25
+00:01:45,660 --> 00:01:47,098
+Thanks for watching.

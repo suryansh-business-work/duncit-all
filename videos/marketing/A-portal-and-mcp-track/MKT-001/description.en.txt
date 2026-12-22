@@ -1,0 +1,17 @@
+Marketing Portal tour: sign in, roles and the manager sidebar
+
+A first look at the Duncit Marketing Portal, the staff console for social posts, direct messages, campaigns, reels, competitors, ads, links and analytics. You will see who can sign in, how to sign in, the thirteen sidebar groups a marketing manager sees, the badges and the alert bell, and your Profile.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:21 Why it exists
+0:38 Who uses it
+0:56 What you can do
+1:52 Do it with MCP
+2:15 Outro
+
+MCP tools: mcp_whoami (read-only)
+Sample prompt: "Who am I in Duncit and which Marketing tools can I use?"
+
+#Duncit #Marketing #portaltour #signin #roles #sidebar #gettingstarted

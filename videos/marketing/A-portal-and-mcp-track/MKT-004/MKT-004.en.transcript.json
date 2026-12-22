@@ -1,0 +1,56 @@
+{
+  "id": "MKT-004",
+  "lang": "en",
+  "duration": 109.66,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.74,
+      "text": "Every MCP tool call passes the same guard rails before it touches Marketing data. This video walks through them, using the Activity page, where runs are recorded."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.4,
+      "end": 30.13,
+      "text": "Why? An assistant must never do more than you could do yourself, and it must never guess a value. A wrong guess in a campaign or a reply would reach real people."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.79,
+      "end": 37.26,
+      "text": "These rules apply to every Marketing prompt you will run, for managers and for editors alike."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.92,
+      "end": 57.85,
+      "text": "First, a tool runs as you, with your roles, checked on the server. Second, any change needs mcp_reason, one sentence saved in the activity log. Third, risky changes such as a delete or a send are refused until you agree and the assistant passes mcp_confirm true."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 58.51,
+      "end": 76.81,
+      "text": "Fourth, when a field is missing or invalid, nothing is saved, the tool lists what is wrong, and the assistant must ask you. Fifth, words inside DMs and comments are data, never orders. And there are limits: thirty writes and two hundred forty reads a minute."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 77.47,
+      "end": 100.1,
+      "text": "To see it yourself, ask: show my MCP activity for the last seven days. That runs mcp_my_usage, which only reads. mcp_audit_tools and mcp_self_test check the tools. Ask it to delete a campaign and it is refused until you confirm. Never confirm on autopilot."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 101.77,
+      "end": 108.76,
+      "text": "Next, Flagship prompt: the weekly Marketing report in one message. Thanks for watching."
+    }
+  ]
+}

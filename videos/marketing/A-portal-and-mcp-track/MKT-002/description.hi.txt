@@ -1,0 +1,17 @@
+Editor साइडबार: Marketing Editor क्या देखता है और क्या नहीं कर सकता
+
+Marketing Editor के लिए क्या बदलता है: वही पोर्टल, छोटा साइडबार। Approvals नहीं, Integrations नहीं, Campaigns में सिर्फ़ Socials Campaign और Website Campaigns, manager वाले बटन छिपे, और पोस्ट manager का इंतज़ार करती है। यह सब सर्वर लागू करता है, लोगों पर भी और उनके AI असिस्टेंट पर भी।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:36 कौन इस्तेमाल करता है
+0:49 आप क्या कर सकते हैं
+1:25 MCP से कैसे करें
+1:44 समापन
+
+MCP tools: mcp_whoami (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which Marketing tools can I use with my role?"
+
+#Duncit #Marketing #roles #editor #sidebar #permissions #gettingstarted

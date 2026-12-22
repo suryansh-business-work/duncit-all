@@ -1,4 +1,4 @@
-# SUPPORT playlist A: undefined
+# SUPPORT playlist A: Getting started
 
 2 of 2 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
@@ -15,9 +15,9 @@
 | Why one desk for every member request | SUP-001 | 0:19 |
 | Who can sign in: access denied without a Support role | SUP-001 | 0:33 |
 | Sign in with email and password | SUP-001 | 0:49 |
-| Sidebar: pages and groups (FAQs, Learnings, Reported Problems) | SUP-001 | 1:00 |
+| Sidebar: pages and groups (FAQs, Learnings, Reported Problems) | SUP-001 | 0:59 |
 | Light and dark switch; Profile and sign out | SUP-001 | 1:16 |
-| MCP: no tool for this feature | SUP-001 | 1:29 |
+| MCP: no tool for this feature | SUP-001 | 1:28 |
 | Dashboard: the six live count cards | SUP-002 | 0:05 |
 | Why the dashboard exists: what needs attention first | SUP-002 | 0:19 |
 | Who uses it and live refresh | SUP-002 | 0:34 |
@@ -58,9 +58,9 @@ Shown where (EN):
 - 0:19 Why one desk for every member request
 - 0:33 Who can sign in: access denied without a Support role
 - 0:49 Sign in with email and password
-- 1:00 Sidebar: pages and groups (FAQs, Learnings, Reported Problems)
+- 0:59 Sidebar: pages and groups (FAQs, Learnings, Reported Problems)
 - 1:16 Light and dark switch; Profile and sign out
-- 1:29 MCP: no tool for this feature
+- 1:28 MCP: no tool for this feature
 
 ### SUP-002: The Dashboard: six queue cards
 

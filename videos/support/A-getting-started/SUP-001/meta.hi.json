@@ -3,7 +3,8 @@
   "portal": "Support",
   "portal_label": "Support Portal",
   "playlist": {
-    "letter": "A"
+    "letter": "A",
+    "name": "शुरुआत"
   },
   "order": 1,
   "language": "hi",
@@ -23,7 +24,7 @@
     },
     {
       "topic": "Who can sign in: access denied without a Support role",
-      "start": 35.2,
+      "start": 35.3,
       "time": "0:35",
       "seg": "s03"
     },
@@ -41,7 +42,7 @@
     },
     {
       "topic": "Light and dark switch; Profile and sign out",
-      "start": 81.3,
+      "start": 81.4,
       "time": "1:21",
       "seg": "s06"
     },
@@ -70,32 +71,32 @@
       "title": "परिचय"
     },
     {
-      "start": 5.51,
+      "start": 5.52,
       "time": "0:05",
       "title": "यह क्या है"
     },
     {
-      "start": 21.01,
+      "start": 21.02,
       "time": "0:21",
       "title": "यह क्यों है"
     },
     {
-      "start": 34.94,
+      "start": 34.95,
       "time": "0:34",
       "title": "कौन इस्तेमाल करता है"
     },
     {
-      "start": 53.4,
+      "start": 53.42,
       "time": "0:53",
       "title": "आप क्या कर सकते हैं"
     },
     {
-      "start": 95.22,
+      "start": 95.23,
       "time": "1:35",
       "title": "MCP से कैसे करें"
     },
     {
-      "start": 106.38,
+      "start": 106.4,
       "time": "1:46",
       "title": "समापन"
     }
@@ -122,25 +123,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "SUP-001.hi.1080p.mp4",
-      "bytes": 12231155
+      "bytes": 11919926
     },
     {
       "label": "720p",
       "height": 720,
       "file": "SUP-001.hi.720p.mp4",
-      "bytes": 5922890
+      "bytes": 5803781
     },
     {
       "label": "480p",
       "height": 480,
       "file": "SUP-001.hi.480p.mp4",
-      "bytes": 3405120
+      "bytes": 3363672
     },
     {
       "label": "360p",
       "height": 360,
       "file": "SUP-001.hi.360p.mp4",
-      "bytes": 2243133
+      "bytes": 2213305
     }
   ],
   "fps": 30,
@@ -156,6 +157,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-22T11:51:41.763Z",
+  "generated_at": "2026-12-22T15:11:04.568Z",
   "playlist_dir": "A-getting-started"
 }

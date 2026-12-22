@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:05.857 --> 00:00:08.195
+This is the CRM Dashboard.
+
+2
+00:00:08.857 --> 00:00:13.307
+It gives you a picture of Venue and Host
+leads for the period you choose:
+
+3
+00:00:13.332 --> 00:00:16.707
+counts, pipeline stages and the priority
+mix.
+
+4
+00:00:17.498 --> 00:00:19.086
+Why does it exist?
+
+5
+00:00:19.748 --> 00:00:23.853
+One glance tells you whether the pipeline
+is growing and whether leads are being
+
+6
+00:00:23.873 --> 00:00:27.061
+won, so nobody has to count rows in a
+list.
+
+7
+00:00:27.858 --> 00:00:29.158
+Who uses it?
+
+8
+00:00:29.746 --> 00:00:33.663
+Managers and team leads,
+to check conversion and workload,
+
+9
+00:00:33.683 --> 00:00:35.646
+often first thing in the morning.
+
+10
+00:00:36.444 --> 00:00:39.569
+The period filter sits just above the
+charts.
+
+11
+00:00:40.232 --> 00:00:44.569
+Click This week, and every chart and tile
+reloads for this week.
+
+12
+00:00:45.244 --> 00:00:47.569
+Then try This year and All time.
+
+13
+00:00:48.244 --> 00:00:50.494
+Custom lets you pick your own dates.
+
+14
+00:00:51.582 --> 00:00:52.907
+Now the tiles.
+
+15
+00:00:53.569 --> 00:00:56.820
+Venue leads and Host leads count each
+pipeline.
+
+16
+00:00:57.482 --> 00:00:59.720
+Total leads adds them together.
+
+17
+00:01:00.382 --> 00:01:04.670
+Won percent is your conversion,
+the share of leads that reached Won.
+
+18
+00:01:05.345 --> 00:01:09.020
+Services offered counts the services
+tagged on leads.
+
+19
+00:01:09.810 --> 00:01:14.853
+Above them, Leads by Stage compares Venue
+and Host across the stages,
+
+20
+00:01:14.873 --> 00:01:19.160
+and Leads by Priority shows the Low,
+Medium and High mix.
+
+21
+00:01:19.822 --> 00:01:24.778
+Below, Services Mix and Leads by Super
+Category break the same leads down
+
+22
+00:01:24.798 --> 00:01:25.698
+further.
+
+23
+00:01:26.275 --> 00:01:31.068
+Download exports the dashboard,
+and Customise layout lets you drag and
+
+24
+00:01:31.088 --> 00:01:32.600
+resize the widgets.
+
+25
+00:01:33.263 --> 00:01:35.000
+That has its own video.
+
+26
+00:01:35.796 --> 00:01:41.121
+With MCP, ask: how many venue and host
+leads do we have this month,
+
+27
+00:01:41.159 --> 00:01:42.771
+and how many are won?
+
+28
+00:01:43.434 --> 00:01:47.789
+The assistant reads crm_venue_leads,
+crm_host_leads and
+
+29
+00:01:47.809 --> 00:01:48.709
+crm_crm_leads_dashboard.
+
+30
+00:01:50.921 --> 00:01:53.996
+All three only read, so nothing changes.
+
+31
+00:01:55.809 --> 00:01:57.947
+Next, charts and widgets.
+
+32
+00:01:58.609 --> 00:02:00.047
+Thanks for watching.

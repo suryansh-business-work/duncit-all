@@ -202,10 +202,452 @@
    },
    "renditions": {
     "en": [
-     "1080p"
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
     ],
     "hi": [
-     "1080p"
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-002",
+   "playlist": "A",
+   "order": 2,
+   "path": "A-portal-tour-and-mcp-track/PAR-002",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Venue Studio tour",
+    "hi": "Venue Studio का टूर"
+   },
+   "duration_seconds": {
+    "en": 110.23,
+    "hi": 112.97
+   },
+   "summary": {
+    "en": "A tour of Venue Studio in the Partners console: the venue picker, the seven groups Insights, Venues, Pods, Requests, Food, Venue Smart and Finance, the red request badges and options that open by plan or flag.",
+    "hi": "Partners console के Venue Studio का टूर: venue picker, सात groups Insights, Venues, Pods, Requests, Food, Venue Smart और Finance, लाल request badges और वे options जो plan या flag से खुलते हैं।"
+   },
+   "tags": [
+    "Partners App",
+    "Venue Studio",
+    "tour",
+    "venue owner"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_my_venues",
+     "mode": "R"
+    },
+    {
+     "name": "venues_venue_slot_request_count",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.35,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.08,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 39.5,
+      "time": "0:39",
+      "title": "What you can do"
+     },
+     {
+      "start": 86.44,
+      "time": "1:26",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 105.32,
+      "time": "1:45",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.71,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.5,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.14,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 87.86,
+      "time": "1:27",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 108.07,
+      "time": "1:48",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Venue Studio is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one place for the whole venue",
+      "start": 16.6,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: owners and managers, the venue picker",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Groups: Insights, Venues and Pods",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Groups: Requests, Food, Venue Smart, Finance",
+      "start": 56.7,
+      "time": "0:56",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sidebar: Expand all and Search menu",
+      "start": 77.1,
+      "time": "1:17",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: venues_my_venues, venues_venue_slot_request_count",
+      "start": 86.7,
+      "time": "1:26",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What Venue Studio is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one place for the whole venue",
+      "start": 16,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: owners and managers, the venue picker",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Groups: Insights, Venues and Pods",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Groups: Requests, Food, Venue Smart, Finance",
+      "start": 58.2,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sidebar: Expand all and Search menu",
+      "start": 78.6,
+      "time": "1:18",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: venues_my_venues, venues_venue_slot_request_count",
+      "start": 88.2,
+      "time": "1:28",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-003",
+   "playlist": "A",
+   "order": 3,
+   "path": "A-portal-tour-and-mcp-track/PAR-003",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Host Studio tour",
+    "hi": "Host Studio का टूर"
+   },
+   "duration_seconds": {
+    "en": 92.83,
+    "hi": 95.27
+   },
+   "summary": {
+    "en": "A tour of Host Studio: the groups Insights, Pods, Requests, Profile and Finance, the Create a Pod shortcut, and where hosts find requests, their public page and payouts.",
+    "hi": "Host Studio का टूर: Insights, Pods, Requests, Profile और Finance groups, Create a Pod shortcut, और hosts को requests, public page और payouts कहाँ मिलते हैं।"
+   },
+   "tags": [
+    "Partners App",
+    "Host Studio",
+    "tour",
+    "host"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_my_host",
+     "mode": "R"
+    },
+    {
+     "name": "pods_my_host_pods",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.64,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.53,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.93,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 73.67,
+      "time": "1:13",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.94,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.42,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.03,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.44,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 76.11,
+      "time": "1:16",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 90.38,
+      "time": "1:30",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Host Studio is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: create, answer and get paid in one place",
+      "start": 15.9,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: approved hosts",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Groups: Pods and Requests",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Groups: Profile and Finance",
+      "start": 53.9,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "The Create a Pod shortcut",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: hosts_my_host, pods_my_host_pods",
+      "start": 74,
+      "time": "1:13",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What Host Studio is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: create, answer and get paid in one place",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: approved hosts",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Groups: Pods and Requests",
+      "start": 40.7,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Groups: Profile and Finance",
+      "start": 54.4,
+      "time": "0:54",
+      "seg": "s05"
+     },
+     {
+      "topic": "The Create a Pod shortcut",
+      "start": 67.8,
+      "time": "1:07",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: hosts_my_host, pods_my_host_pods",
+      "start": 76.4,
+      "time": "1:16",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
     ]
    }
   }
@@ -348,6 +790,286 @@
    "title": "Partners console: साइन इन और रास्ता ढूँढना",
    "start": 102.3,
    "time": "1:42",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What Venue Studio is",
+   "language": "en",
+   "video": "PAR-002",
+   "title": "Venue Studio tour",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why one place for the whole venue",
+   "language": "en",
+   "video": "PAR-002",
+   "title": "Venue Studio tour",
+   "start": 16.6,
+   "time": "0:16",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who uses it: owners and managers, the venue picker",
+   "language": "en",
+   "video": "PAR-002",
+   "title": "Venue Studio tour",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Groups: Insights, Venues and Pods",
+   "language": "en",
+   "video": "PAR-002",
+   "title": "Venue Studio tour",
+   "start": 39.8,
+   "time": "0:39",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Groups: Requests, Food, Venue Smart, Finance",
+   "language": "en",
+   "video": "PAR-002",
+   "title": "Venue Studio tour",
+   "start": 56.7,
+   "time": "0:56",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Sidebar: Expand all and Search menu",
+   "language": "en",
+   "video": "PAR-002",
+   "title": "Venue Studio tour",
+   "start": 77.1,
+   "time": "1:17",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: venues_my_venues, venues_venue_slot_request_count",
+   "language": "en",
+   "video": "PAR-002",
+   "title": "Venue Studio tour",
+   "start": 86.7,
+   "time": "1:26",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What Venue Studio is",
+   "language": "hi",
+   "video": "PAR-002",
+   "title": "Venue Studio का टूर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why one place for the whole venue",
+   "language": "hi",
+   "video": "PAR-002",
+   "title": "Venue Studio का टूर",
+   "start": 16,
+   "time": "0:16",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who uses it: owners and managers, the venue picker",
+   "language": "hi",
+   "video": "PAR-002",
+   "title": "Venue Studio का टूर",
+   "start": 28.8,
+   "time": "0:28",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Groups: Insights, Venues and Pods",
+   "language": "hi",
+   "video": "PAR-002",
+   "title": "Venue Studio का टूर",
+   "start": 41.4,
+   "time": "0:41",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Groups: Requests, Food, Venue Smart, Finance",
+   "language": "hi",
+   "video": "PAR-002",
+   "title": "Venue Studio का टूर",
+   "start": 58.2,
+   "time": "0:58",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Sidebar: Expand all and Search menu",
+   "language": "hi",
+   "video": "PAR-002",
+   "title": "Venue Studio का टूर",
+   "start": 78.6,
+   "time": "1:18",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: venues_my_venues, venues_venue_slot_request_count",
+   "language": "hi",
+   "video": "PAR-002",
+   "title": "Venue Studio का टूर",
+   "start": 88.2,
+   "time": "1:28",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What Host Studio is",
+   "language": "en",
+   "video": "PAR-003",
+   "title": "Host Studio tour",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: create, answer and get paid in one place",
+   "language": "en",
+   "video": "PAR-003",
+   "title": "Host Studio tour",
+   "start": 15.9,
+   "time": "0:15",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who uses it: approved hosts",
+   "language": "en",
+   "video": "PAR-003",
+   "title": "Host Studio tour",
+   "start": 28.8,
+   "time": "0:28",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Groups: Pods and Requests",
+   "language": "en",
+   "video": "PAR-003",
+   "title": "Host Studio tour",
+   "start": 39.2,
+   "time": "0:39",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Groups: Profile and Finance",
+   "language": "en",
+   "video": "PAR-003",
+   "title": "Host Studio tour",
+   "start": 53.9,
+   "time": "0:53",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "The Create a Pod shortcut",
+   "language": "en",
+   "video": "PAR-003",
+   "title": "Host Studio tour",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: hosts_my_host, pods_my_host_pods",
+   "language": "en",
+   "video": "PAR-003",
+   "title": "Host Studio tour",
+   "start": 74,
+   "time": "1:13",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What Host Studio is",
+   "language": "hi",
+   "video": "PAR-003",
+   "title": "Host Studio का टूर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: create, answer and get paid in one place",
+   "language": "hi",
+   "video": "PAR-003",
+   "title": "Host Studio का टूर",
+   "start": 15.7,
+   "time": "0:15",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who uses it: approved hosts",
+   "language": "hi",
+   "video": "PAR-003",
+   "title": "Host Studio का टूर",
+   "start": 29.3,
+   "time": "0:29",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Groups: Pods and Requests",
+   "language": "hi",
+   "video": "PAR-003",
+   "title": "Host Studio का टूर",
+   "start": 40.7,
+   "time": "0:40",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Groups: Profile and Finance",
+   "language": "hi",
+   "video": "PAR-003",
+   "title": "Host Studio का टूर",
+   "start": 54.4,
+   "time": "0:54",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "The Create a Pod shortcut",
+   "language": "hi",
+   "video": "PAR-003",
+   "title": "Host Studio का टूर",
+   "start": 67.8,
+   "time": "1:07",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: hosts_my_host, pods_my_host_pods",
+   "language": "hi",
+   "video": "PAR-003",
+   "title": "Host Studio का टूर",
+   "start": 76.4,
+   "time": "1:16",
    "playlist": "A",
    "playlist_name": "Portal tour and MCP track"
   }

@@ -18,8 +18,8 @@ Tools में WhatsApp lead generator, WhatsApp groups, email verifier और 
 सबसे नीचे CRM Mobile App से आप Android ऐप डाउनलोड कर सकते हैं, जो फोन पर यही सारा काम करता है। ऊपर हेडर में सर्च, स्टाफ चैट, apps drawer और colour theme हैं।
 अपने नाम पर क्लिक करके Profile खोलिए, जहाँ आप अपना अकाउंट मैनेज करते हैं और साइन आउट करते हैं।
 
-[2:14] MCP से कैसे करें
+[2:12] MCP से कैसे करें
 आखिर में MCP से करने का तरीका। Duncit connector को Claude या ChatGPT में जोड़िए और सीधे पूछिए: Who am I on Duncit, and which CRM tools can I use? असिस्टेंट mcp_whoami और mcp_list_tools चलाता है। दोनों सिर्फ़ पढ़ते हैं, कुछ बदलते नहीं, और आपको आपके अपने रोल और अनुमत tools दिखते हैं। बाकी हर tool पर वही नियम लागू होते हैं जो इस पोर्टल पर हैं।
 
-[2:45] समापन
+[2:43] समापन
 अगले वीडियो में शेल टूल्स। धन्यवाद।

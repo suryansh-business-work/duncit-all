@@ -1,0 +1,17 @@
+Host Studio tour
+
+A tour of Host Studio: the groups Insights, Pods, Requests, Profile and Finance, the Create a Pod shortcut, and where hosts find requests, their public page and payouts.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:28 Who uses it
+0:38 What you can do
+1:13 Do it with MCP
+1:27 Outro
+
+MCP tools: hosts_my_host (read-only), pods_my_host_pods (read-only)
+Sample prompt: "What is my host status and which pods are coming up?"
+
+#Duncit #PartnersApp #HostStudio #tour #host

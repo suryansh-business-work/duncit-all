@@ -105,6 +105,9 @@
   "mcp_confirm_shown": false,
   "files": [
     "PAR-001.en.1080p.mp4",
+    "PAR-001.en.720p.mp4",
+    "PAR-001.en.480p.mp4",
+    "PAR-001.en.360p.mp4",
     "PAR-001.en.srt",
     "PAR-001.en.vtt",
     "PAR-001.en.transcript.txt",
@@ -120,6 +123,24 @@
       "height": 1080,
       "file": "PAR-001.en.1080p.mp4",
       "bytes": 15322714
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-001.en.720p.mp4",
+      "bytes": 7050704
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-001.en.480p.mp4",
+      "bytes": 3929817
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-001.en.360p.mp4",
+      "bytes": 2516950
     }
   ],
   "fps": 30,

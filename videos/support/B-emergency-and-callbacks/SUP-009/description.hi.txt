@@ -1,0 +1,17 @@
+SOS handle करना: call, map, acknowledge, resolve
+
+SOS detail card में member, pod, host और message होता है, साथ में call और map के लिंक। आप देखेंगे कि agent Active alert को acknowledge कैसे करता है और resolved कैसे मार्क करता है, और लाल border व status chip क्या बताते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:32 कौन इस्तेमाल करता है
+0:47 आप क्या कर सकते हैं
+1:24 MCP से कैसे करें
+1:47 समापन
+
+MCP tools: pods_bouncer_sos_alert (सिर्फ़ पढ़ना), pods_acknowledge_bouncer_sos (बदलाव), pods_resolve_bouncer_sos (बदलाव)
+सैंपल प्रॉम्प्ट: "Open SOS <id> and acknowledge it. Reason: calling the member now."
+
+#Duncit #Support #SOS #acknowledge #resolve #safety

@@ -3,7 +3,8 @@
   "portal": "Support",
   "portal_label": "Support Portal",
   "playlist": {
-    "letter": "A"
+    "letter": "A",
+    "name": "Getting started"
   },
   "order": 1,
   "language": "en",
@@ -29,30 +30,30 @@
     },
     {
       "topic": "Sign in with email and password",
-      "start": 49.9,
+      "start": 49.8,
       "time": "0:49",
       "seg": "s04"
     },
     {
       "topic": "Sidebar: pages and groups (FAQs, Learnings, Reported Problems)",
-      "start": 60,
-      "time": "1:00",
+      "start": 59.7,
+      "time": "0:59",
       "seg": "s05"
     },
     {
       "topic": "Light and dark switch; Profile and sign out",
-      "start": 76.4,
+      "start": 76.1,
       "time": "1:16",
       "seg": "s06"
     },
     {
       "topic": "MCP: no tool for this feature",
-      "start": 89.2,
-      "time": "1:29",
+      "start": 88.9,
+      "time": "1:28",
       "seg": "s07"
     }
   ],
-  "duration_seconds": 104.53,
+  "duration_seconds": 104.2,
   "title": "Support Portal tour: sign in, roles and the sidebar",
   "description": "A first look at support.duncit.com, the one desk for SOS alerts, callbacks, tickets, live chats, FAQs and Learnings. You see who may sign in, the access-denied message for an account without a Support role, the sidebar groups, the colour switch and the Profile page.",
   "labels": [
@@ -85,17 +86,17 @@
       "title": "Who uses it"
     },
     {
-      "start": 49.56,
+      "start": 49.55,
       "time": "0:49",
       "title": "What you can do"
     },
     {
-      "start": 88.88,
+      "start": 88.56,
       "time": "1:28",
       "title": "Do it with MCP"
     },
     {
-      "start": 99.63,
+      "start": 99.31,
       "time": "1:39",
       "title": "Outro"
     }
@@ -122,25 +123,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "SUP-001.en.1080p.mp4",
-      "bytes": 11739849
+      "bytes": 11395903
     },
     {
       "label": "720p",
       "height": 720,
       "file": "SUP-001.en.720p.mp4",
-      "bytes": 5629684
+      "bytes": 5498271
     },
     {
       "label": "480p",
       "height": 480,
       "file": "SUP-001.en.480p.mp4",
-      "bytes": 3239178
+      "bytes": 3183226
     },
     {
       "label": "360p",
       "height": 360,
       "file": "SUP-001.en.360p.mp4",
-      "bytes": 2130913
+      "bytes": 2094063
     }
   ],
   "fps": 30,
@@ -156,6 +157,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-22T11:49:25.155Z",
+  "generated_at": "2026-12-22T14:29:15.990Z",
   "playlist_dir": "A-getting-started"
 }

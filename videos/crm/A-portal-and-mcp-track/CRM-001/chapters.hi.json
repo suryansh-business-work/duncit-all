@@ -6,7 +6,7 @@
     "key": "intro"
   },
   {
-    "start": 5.52,
+    "start": 5.51,
     "time": "0:05",
     "title": "यह क्या है",
     "key": "what"
@@ -24,20 +24,20 @@
     "key": "who"
   },
   {
-    "start": 54.43,
+    "start": 54.44,
     "time": "0:54",
     "title": "आप क्या कर सकते हैं",
     "key": "do"
   },
   {
-    "start": 134.43,
-    "time": "2:14",
+    "start": 132.69,
+    "time": "2:12",
     "title": "MCP से कैसे करें",
     "key": "mcp"
   },
   {
-    "start": 165.29,
-    "time": "2:45",
+    "start": 163.53,
+    "time": "2:43",
     "title": "समापन",
     "key": "outro"
   }

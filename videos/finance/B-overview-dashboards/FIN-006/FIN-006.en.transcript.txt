@@ -1,0 +1,21 @@
+Finance Dashboard: KPIs and layout
+FIN-006 · EN
+
+[0:06] What it is
+This is the Finance Dashboard, the home screen of the portal. It shows six money cards for the current month, and a welcome area you can arrange the way you like.
+
+[0:17] Why it exists
+Why does it exist? One glance tells you how healthy the money side is, before you open any queue and start working through payouts or refunds.
+
+[0:28] Who uses it
+Who uses it? Finance managers, usually first thing in the morning, and founders when they review the business with the team.
+
+[0:37] What you can do
+Now the cards. Total collected is the gross amount customers paid. Duncit revenue is what Duncit keeps. GST collected is tax that goes to the government. Pending payouts are approved but not yet paid, and completed payouts are already paid. Pod expenses are costs booked against pods. Under each number, a line compares it with last month. For expenses, a rise counts as bad news.
+At the top right, Download saves the page, and Customise layout lets you drag and resize the widgets. Below the cards you also see your own account details.
+
+[1:22] Do it with MCP
+The MCP way: ask Claude or ChatGPT to show this month's Finance KPIs against last month and flag anything that got worse. The assistant runs finance_finance_dashboard_stats. It only reads, and the answer carries the same numbers as these six cards.
+
+[1:43] Outro
+Next, Startup Dashboard: founder KPIs and date range. Thanks for watching.

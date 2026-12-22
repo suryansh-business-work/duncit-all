@@ -1,0 +1,163 @@
+{
+  "id": "FIN-006",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "Overview dashboards"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "The Finance Dashboard is the home screen of the Finance Portal. This video explains the six money cards (total collected, Duncit revenue, GST collected, pending payouts, completed payouts and pod expenses), how to read the comparison with last month, and how to download the page or customise the layout. It ends with the MCP prompt that returns the same KPIs.",
+  "covers": [
+    {
+      "topic": "What the Finance Dashboard is",
+      "start": 6.4,
+      "time": "0:06",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one glance at money health matters",
+      "start": 18,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who checks the Dashboard",
+      "start": 28.9,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "The six KPI cards and the month-over-month line",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Download and Customise layout",
+      "start": 70.7,
+      "time": "1:10",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: finance_finance_dashboard_stats",
+      "start": 82.8,
+      "time": "1:22",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 111.87,
+  "title": "Finance Dashboard: KPIs and layout",
+  "description": "The Finance Dashboard is the home screen of the Finance Portal. This video explains the six money cards (total collected, Duncit revenue, GST collected, pending payouts, completed payouts and pod expenses), how to read the comparison with last month, and how to download the page or customise the layout. It ends with the MCP prompt that returns the same KPIs.",
+  "labels": [
+    "Finance",
+    "dashboard",
+    "KPI",
+    "GMV",
+    "GST",
+    "payouts",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 6.1,
+      "time": "0:06",
+      "title": "What it is"
+    },
+    {
+      "start": 17.7,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.6,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.77,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 82.5,
+      "time": "1:22",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 103.69,
+      "time": "1:43",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_finance_dashboard_stats",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show this month's Finance KPIs against last month and flag anything that got worse.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-006.en.1080p.mp4",
+    "FIN-006.en.720p.mp4",
+    "FIN-006.en.480p.mp4",
+    "FIN-006.en.360p.mp4",
+    "FIN-006.en.srt",
+    "FIN-006.en.vtt",
+    "FIN-006.en.transcript.txt",
+    "FIN-006.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-006.en.1080p.mp4",
+      "bytes": 11124997
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-006.en.720p.mp4",
+      "bytes": 5481127
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-006.en.480p.mp4",
+      "bytes": 3253753
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-006.en.360p.mp4",
+      "bytes": 2133880
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T14:58:06.438Z",
+  "playlist_dir": "B-overview-dashboards"
+}

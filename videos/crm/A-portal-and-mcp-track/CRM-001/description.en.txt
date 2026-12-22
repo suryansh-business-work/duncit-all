@@ -8,8 +8,8 @@ Chapters
 0:20 Why it exists
 0:36 Who uses it
 0:51 What you can do
-2:11 Do it with MCP
-2:40 Outro
+2:09 Do it with MCP
+2:38 Outro
 
 MCP tools: mcp_whoami (read-only), mcp_list_tools (read-only)
 Sample prompt: "Who am I on Duncit and which CRM tools can I use?"

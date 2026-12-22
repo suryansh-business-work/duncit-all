@@ -1,11 +1,11 @@
 # FINANCE portal: master video index
 
-1 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+3 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal level: Tour and MCP track | 1 | 5 |
-| B | Overview dashboards | 0 | 3 |
+| B | Overview dashboards | 2 | 3 |
 | C | Pod settlements and payout cycles | 0 | 9 |
 | D | Payments | 0 | 8 |
 | E | Failed payments | 0 | 4 |
@@ -23,6 +23,8 @@
 | ID | Playlist | Title (EN) | Title (HI) | EN | HI |
 |---|---|---|---|---|---|
 | FIN-001 | A | Finance Portal tour: sign in, roles and the sidebar | फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार | 2:23 | 2:32 |
+| FIN-006 | B | Finance Dashboard: KPIs and layout | फाइनेंस डैशबोर्ड: KPI और लेआउट | 1:51 | 1:57 |
+| FIN-007 | B | Startup Dashboard: founder KPIs and date range | Startup Dashboard: फाउंडर KPI और डेट रेंज | 1:57 | 2:02 |
 
 ## What is covered where (all playlists)
 
@@ -35,3 +37,16 @@
 | Dashboard cards and the twelve sidebar groups | FIN-001 | 1:08 |
 | Profile and access roles | FIN-001 | 1:37 |
 | MCP: who am I and what can I do in Finance (mcp_whoami) | FIN-001 | 1:47 |
+| What the Finance Dashboard is | FIN-006 | 0:06 |
+| Why one glance at money health matters | FIN-006 | 0:17 |
+| Who checks the Dashboard | FIN-006 | 0:28 |
+| The six KPI cards and the month-over-month line | FIN-006 | 0:38 |
+| Download and Customise layout | FIN-006 | 1:10 |
+| MCP: finance_finance_dashboard_stats | FIN-006 | 1:22 |
+| What the Startup Dashboard is | FIN-007 | 0:05 |
+| Why founders get one place for company numbers | FIN-007 | 0:18 |
+| Who uses the Startup Dashboard | FIN-007 | 0:32 |
+| From and To date range | FIN-007 | 0:41 |
+| Founder Overview tiles and trend lines | FIN-007 | 0:55 |
+| Category sections, Download and Customise layout | FIN-007 | 1:18 |
+| MCP: finance_founder_dashboard | FIN-007 | 1:33 |

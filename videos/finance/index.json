@@ -1,6 +1,6 @@
 {
  "portal": "finance",
- "recorded": 1,
+ "recorded": 3,
  "planned": 64,
  "playlists": [
   {
@@ -12,7 +12,7 @@
   {
    "letter": "B",
    "name": "Overview dashboards",
-   "recorded": 0,
+   "recorded": 2,
    "planned": 3
   },
   {
@@ -281,6 +281,427 @@
       "topic": "MCP: मैं कौन हूँ और Finance में क्या कर सकता हूँ (mcp_whoami)",
       "start": 114.6,
       "time": "1:54",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-006",
+   "playlist": "B",
+   "order": 1,
+   "path": "B-overview-dashboards/FIN-006",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Finance Dashboard: KPIs and layout",
+    "hi": "फाइनेंस डैशबोर्ड: KPI और लेआउट"
+   },
+   "duration_seconds": {
+    "en": 111.87,
+    "hi": 117.93
+   },
+   "summary": {
+    "en": "The Finance Dashboard is the home screen of the Finance Portal. This video explains the six money cards (total collected, Duncit revenue, GST collected, pending payouts, completed payouts and pod expenses), how to read the comparison with last month, and how to download the page or customise the layout. It ends with the MCP prompt that returns the same KPIs.",
+    "hi": "Finance Dashboard, Finance Portal की होम स्क्रीन है। इस वीडियो में छह मनी कार्ड (कुल कलेक्शन, Duncit रेवेन्यू, GST, पेंडिंग पेआउट, पूरे हुए पेआउट और pod खर्चे), पिछले महीने से तुलना पढ़ने का तरीका, और पेज डाउनलोड या लेआउट बदलना समझाया गया है। अंत में वह MCP प्रॉम्प्ट है जो यही KPI लौटाता है।"
+   },
+   "tags": [
+    "Finance",
+    "dashboard",
+    "KPI",
+    "GMV",
+    "GST",
+    "payouts",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_finance_dashboard_stats",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 6.1,
+      "time": "0:06",
+      "title": "What it is"
+     },
+     {
+      "start": 17.7,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.6,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.77,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 82.5,
+      "time": "1:22",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 103.69,
+      "time": "1:43",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.24,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.51,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.3,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 87.86,
+      "time": "1:27",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 110.1,
+      "time": "1:50",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Finance Dashboard is",
+      "start": 6.4,
+      "time": "0:06",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one glance at money health matters",
+      "start": 18,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who checks the Dashboard",
+      "start": 28.9,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "The six KPI cards and the month-over-month line",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Download and Customise layout",
+      "start": 70.7,
+      "time": "1:10",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: finance_finance_dashboard_stats",
+      "start": 82.8,
+      "time": "1:22",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Finance Dashboard क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पैसे की सेहत एक नज़र में क्यों",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Dashboard कौन देखता है",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "छह KPI कार्ड और पिछले महीने से तुलना",
+      "start": 41.6,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Download और Customise layout",
+      "start": 74.5,
+      "time": "1:14",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: finance_finance_dashboard_stats",
+      "start": 88.2,
+      "time": "1:28",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-007",
+   "playlist": "B",
+   "order": 2,
+   "path": "B-overview-dashboards/FIN-007",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Startup Dashboard: founder KPIs and date range",
+    "hi": "Startup Dashboard: फाउंडर KPI और डेट रेंज"
+   },
+   "duration_seconds": {
+    "en": 117.97,
+    "hi": 122.9
+   },
+   "summary": {
+    "en": "The Startup Dashboard shows the founder metrics of Duncit in sections: revenue, customers, orders, payments, pods and more, each tile with a trend line. This video shows the From and To date range, the Founder Overview section, the other sections below it and how Download and Customise layout work. Sensitive company money tiles are blurred in this recording.",
+    "hi": "Startup Dashboard में Duncit के फाउंडर मेट्रिक सेक्शन में दिखते हैं: रेवेन्यू, कस्टमर, ऑर्डर, पेमेंट, pods और बहुत कुछ, हर टाइल पर ट्रेंड लाइन के साथ। इस वीडियो में From और To डेट रेंज, Founder Overview सेक्शन, नीचे के बाकी सेक्शन और Download व Customise layout का इस्तेमाल दिखाया गया है। रिकॉर्डिंग में कंपनी के संवेदनशील पैसे वाले टाइल धुंधले किए गए हैं।"
+   },
+   "tags": [
+    "Finance",
+    "startup dashboard",
+    "founder KPI",
+    "date range",
+    "MRR",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_founder_dashboard",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.27,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 32.64,
+      "time": "0:32",
+      "title": "Who uses it"
+     },
+     {
+      "start": 40.88,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 93.28,
+      "time": "1:33",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 109.82,
+      "time": "1:49",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.26,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.58,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.35,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 98.35,
+      "time": "1:38",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 115.2,
+      "time": "1:55",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Startup Dashboard is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why founders get one place for company numbers",
+      "start": 18.6,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses the Startup Dashboard",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "From and To date range",
+      "start": 41.2,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Founder Overview tiles and trend lines",
+      "start": 55.4,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "Category sections, Download and Customise layout",
+      "start": 78.7,
+      "time": "1:18",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: finance_founder_dashboard",
+      "start": 93.6,
+      "time": "1:33",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Startup Dashboard क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कंपनी के आँकड़े एक जगह क्यों",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Startup Dashboard कौन इस्तेमाल करता है",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "From और To डेट रेंज",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Founder Overview टाइल और ट्रेंड लाइन",
+      "start": 59.1,
+      "time": "0:59",
+      "seg": "s05"
+     },
+     {
+      "topic": "कैटेगरी सेक्शन, Download और Customise layout",
+      "start": 83.1,
+      "time": "1:23",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: finance_founder_dashboard",
+      "start": 98.7,
+      "time": "1:38",
       "seg": "s07"
      }
     ]

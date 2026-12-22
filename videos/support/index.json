@@ -1,6 +1,6 @@
 {
  "portal": "support",
- "recorded": 2,
+ "recorded": 5,
  "planned": 44,
  "playlists": [
   {
@@ -18,7 +18,7 @@
   {
    "letter": "B",
    "name": "Emergency and callbacks",
-   "recorded": 0,
+   "recorded": 3,
    "planned": 4
   },
   {
@@ -67,7 +67,7 @@
     "hi": "Support पोर्टल टूर: साइन इन, रोल और साइडबार"
    },
    "duration_seconds": {
-    "en": 104.53,
+    "en": 104.2,
     "hi": 111.3
    },
    "summary": {
@@ -106,17 +106,17 @@
       "title": "Who uses it"
      },
      {
-      "start": 49.56,
+      "start": 49.55,
       "time": "0:49",
       "title": "What you can do"
      },
      {
-      "start": 88.88,
+      "start": 88.56,
       "time": "1:28",
       "title": "Do it with MCP"
      },
      {
-      "start": 99.63,
+      "start": 99.31,
       "time": "1:39",
       "title": "Outro"
      }
@@ -128,32 +128,32 @@
       "title": "परिचय"
      },
      {
-      "start": 5.51,
+      "start": 5.52,
       "time": "0:05",
       "title": "यह क्या है"
      },
      {
-      "start": 21.01,
+      "start": 21.02,
       "time": "0:21",
       "title": "यह क्यों है"
      },
      {
-      "start": 34.94,
+      "start": 34.95,
       "time": "0:34",
       "title": "कौन इस्तेमाल करता है"
      },
      {
-      "start": 53.4,
+      "start": 53.42,
       "time": "0:53",
       "title": "आप क्या कर सकते हैं"
      },
      {
-      "start": 95.22,
+      "start": 95.23,
       "time": "1:35",
       "title": "MCP से कैसे करें"
      },
      {
-      "start": 106.38,
+      "start": 106.4,
       "time": "1:46",
       "title": "समापन"
      }
@@ -181,26 +181,26 @@
      },
      {
       "topic": "Sign in with email and password",
-      "start": 49.9,
+      "start": 49.8,
       "time": "0:49",
       "seg": "s04"
      },
      {
       "topic": "Sidebar: pages and groups (FAQs, Learnings, Reported Problems)",
-      "start": 60,
-      "time": "1:00",
+      "start": 59.7,
+      "time": "0:59",
       "seg": "s05"
      },
      {
       "topic": "Light and dark switch; Profile and sign out",
-      "start": 76.4,
+      "start": 76.1,
       "time": "1:16",
       "seg": "s06"
      },
      {
       "topic": "MCP: no tool for this feature",
-      "start": 89.2,
-      "time": "1:29",
+      "start": 88.9,
+      "time": "1:28",
       "seg": "s07"
      }
     ],
@@ -219,7 +219,7 @@
      },
      {
       "topic": "Who can sign in: access denied without a Support role",
-      "start": 35.2,
+      "start": 35.3,
       "time": "0:35",
       "seg": "s03"
      },
@@ -237,7 +237,7 @@
      },
      {
       "topic": "Light and dark switch; Profile and sign out",
-      "start": 81.3,
+      "start": 81.4,
       "time": "1:21",
       "seg": "s06"
      },
@@ -445,6 +445,636 @@
       "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
       "start": 75.8,
       "time": "1:15",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-008",
+   "playlist": "B",
+   "order": 1,
+   "path": "B-emergency-and-callbacks/SUP-008",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "SOS Alerts list: read, search, filter",
+    "hi": "SOS Alerts list: पढ़ना, search, filter"
+   },
+   "duration_seconds": {
+    "en": 113.83,
+    "hi": 118.27
+   },
+   "summary": {
+    "en": "The SOS Alerts table lists every emergency alert members raise at a pod. You see the columns, how to search by message or phone, how to filter by status and date, how to sort, and how a new alert appears live.",
+    "hi": "SOS Alerts table में वे सभी emergency alerts हैं जो members किसी pod पर भेजते हैं। आप देखेंगे कि columns क्या हैं, message या phone से search और status व date से filter कैसे करें, sort कैसे करें, और नया alert लाइव कैसे दिखता है।"
+   },
+   "tags": [
+    "Support",
+    "SOS",
+    "safety",
+    "alerts",
+    "table",
+    "filters"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_bouncer_sos_alerts",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.78,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.5,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 42.98,
+      "time": "0:42",
+      "title": "What you can do"
+     },
+     {
+      "start": 88.27,
+      "time": "1:28",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 108.92,
+      "time": "1:48",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.63,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.19,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 44.01,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 92.77,
+      "time": "1:32",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 113.36,
+      "time": "1:53",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "SOS Alerts table: what it lists",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: status and age at a glance, newest first",
+      "start": 20.1,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; live refresh and beep",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns and statuses (Active, Acknowledged, Resolved)",
+      "start": 43.3,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search by message or phone; column filters",
+      "start": 58.5,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sort by column; column chooser",
+      "start": 73.7,
+      "time": "1:13",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: pods_bouncer_sos_alerts",
+      "start": 88.6,
+      "time": "1:28",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "SOS Alerts table: what it lists",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: status and age at a glance, newest first",
+      "start": 19.9,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; live refresh and beep",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns and statuses (Active, Acknowledged, Resolved)",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search by message or phone; column filters",
+      "start": 60.5,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sort by column; column chooser",
+      "start": 76.9,
+      "time": "1:16",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: pods_bouncer_sos_alerts",
+      "start": 93.1,
+      "time": "1:33",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-009",
+   "playlist": "B",
+   "order": 2,
+   "path": "B-emergency-and-callbacks/SUP-009",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Handling an SOS: call, map, acknowledge, resolve",
+    "hi": "SOS handle करना: call, map, acknowledge, resolve"
+   },
+   "duration_seconds": {
+    "en": 110.5,
+    "hi": 112.3
+   },
+   "summary": {
+    "en": "The SOS detail card holds the member, the pod, the host and the message, with links to call and open the map. You see how an agent acknowledges an Active alert and marks it resolved, and how the red border and status chip tell the story.",
+    "hi": "SOS detail card में member, pod, host और message होता है, साथ में call और map के लिंक। आप देखेंगे कि agent Active alert को acknowledge कैसे करता है और resolved कैसे मार्क करता है, और लाल border व status chip क्या बताते हैं।"
+   },
+   "tags": [
+    "Support",
+    "SOS",
+    "acknowledge",
+    "resolve",
+    "safety"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_bouncer_sos_alert",
+     "mode": "R"
+    },
+    {
+     "name": "pods_acknowledge_bouncer_sos",
+     "mode": "W"
+    },
+    {
+     "name": "pods_resolve_bouncer_sos",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.71,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.92,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 46.35,
+      "time": "0:46",
+      "title": "What you can do"
+     },
+     {
+      "start": 82.93,
+      "time": "1:22",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 105.6,
+      "time": "1:45",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.44,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.28,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 47.55,
+      "time": "0:47",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.6,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 107.41,
+      "time": "1:47",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "SOS detail card: member, pod, status, message",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: reach the member fast and keep a status trail",
+      "start": 20,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; red border while Active",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tap-to-call, host and Open in Maps",
+      "start": 46.6,
+      "time": "0:46",
+      "seg": "s04"
+     },
+     {
+      "topic": "Acknowledge and Mark resolved (Active alerts only)",
+      "start": 61.5,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_sos_alert, pods_acknowledge_bouncer_sos, pods_resolve_bouncer_sos",
+      "start": 83.2,
+      "time": "1:23",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "SOS detail card: member, pod, status, message",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: reach the member fast and keep a status trail",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; red border while Active",
+      "start": 32.6,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tap-to-call, host and Open in Maps",
+      "start": 47.9,
+      "time": "0:47",
+      "seg": "s04"
+     },
+     {
+      "topic": "Acknowledge and Mark resolved (Active alerts only)",
+      "start": 62.2,
+      "time": "1:02",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_sos_alert, pods_acknowledge_bouncer_sos, pods_resolve_bouncer_sos",
+      "start": 84.9,
+      "time": "1:24",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-010",
+   "playlist": "B",
+   "order": 3,
+   "path": "B-emergency-and-callbacks/SUP-010",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Callback Requests: the queue and statuses",
+    "hi": "Callback Requests: queue और status"
+   },
+   "duration_seconds": {
+    "en": 92.33,
+    "hi": 94.17
+   },
+   "summary": {
+    "en": "The Callback Requests table lists members who asked Duncit to call them back. You see the columns, the three statuses Pending, Contacted and Resolved, how to search by reason or phone, how to filter and sort, and how the queue refreshes live.",
+    "hi": "Callback Requests table में वे members हैं जिन्होंने Duncit से वापस कॉल करने को कहा। आप देखेंगे कि columns क्या हैं, तीन status Pending, Contacted और Resolved क्या हैं, reason या phone से search, filter और sort कैसे करें, और queue लाइव कैसे refresh होती है।"
+   },
+   "tags": [
+    "Support",
+    "callbacks",
+    "queue",
+    "table",
+    "filters"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_bouncer_callback_requests",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.31,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.21,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.68,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.86,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.45,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.51,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.4,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.72,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.16,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 89.27,
+      "time": "1:29",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Callback Requests table: what it lists",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one queue for callbacks",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; live refresh",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Statuses: Pending, Contacted, Resolved (stored as CLOSED)",
+      "start": 38,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search, filter and sort",
+      "start": 57.6,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_callback_requests",
+      "start": 73.2,
+      "time": "1:13",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Callback Requests table: what it lists",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one queue for callbacks",
+      "start": 19.8,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; live refresh",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Statuses: Pending, Contacted, Resolved (stored as CLOSED)",
+      "start": 39,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search, filter and sort",
+      "start": 58.3,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_callback_requests",
+      "start": 74.5,
+      "time": "1:14",
       "seg": "s06"
      }
     ]

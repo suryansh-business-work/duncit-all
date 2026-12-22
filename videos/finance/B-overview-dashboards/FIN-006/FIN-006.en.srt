@@ -1,0 +1,122 @@
+1
+00:00:06,440 --> 00:00:10,452
+This is the Finance Dashboard,
+the home screen of the portal.
+
+2
+00:00:11,103 --> 00:00:16,045
+It shows six money cards for the current
+month, and a welcome area you can arrange
+
+3
+00:00:16,065 --> 00:00:17,240
+the way you like.
+
+4
+00:00:18,037 --> 00:00:19,624
+Why does it exist?
+
+5
+00:00:20,287 --> 00:00:25,442
+One glance tells you how healthy the money
+side is, before you open any queue and
+
+6
+00:00:25,462 --> 00:00:28,149
+start working through payouts or refunds.
+
+7
+00:00:28,942 --> 00:00:30,242
+Who uses it?
+
+8
+00:00:30,830 --> 00:00:35,772
+Finance managers, usually first thing in
+the morning, and founders when they review
+
+9
+00:00:35,792 --> 00:00:37,305
+the business with the team.
+
+10
+00:00:38,107 --> 00:00:39,345
+Now the cards.
+
+11
+00:00:40,007 --> 00:00:43,320
+Total collected is the gross amount
+customers paid.
+
+12
+00:00:43,995 --> 00:00:46,782
+Duncit revenue is what Duncit keeps.
+
+13
+00:00:47,445 --> 00:00:50,782
+GST collected is tax that goes to the
+government.
+
+14
+00:00:51,457 --> 00:00:56,725
+Pending payouts are approved but not yet
+paid, and completed payouts are already
+
+15
+00:00:56,745 --> 00:00:57,645
+paid.
+
+16
+00:00:57,970 --> 00:01:01,282
+Pod expenses are costs booked against
+pods.
+
+17
+00:01:01,945 --> 00:01:05,757
+Under each number, a line compares it with
+last month.
+
+18
+00:01:06,420 --> 00:01:09,957
+For expenses, a rise counts as bad news.
+
+19
+00:01:10,753 --> 00:01:16,308
+At the top right, Download saves the page,
+and Customise layout lets you drag and
+
+20
+00:01:16,328 --> 00:01:17,791
+resize the widgets.
+
+21
+00:01:18,453 --> 00:01:22,041
+Below the cards you also see your own
+account details.
+
+22
+00:01:22,842 --> 00:01:29,342
+The MCP way: ask Claude or ChatGPT to show
+this month's Finance KPIs against last
+
+23
+00:01:29,392 --> 00:01:32,167
+month and flag anything that got worse.
+
+24
+00:01:32,830 --> 00:01:34,742
+The assistant runs
+finance_finance_dashboard_stats.
+
+25
+00:01:37,242 --> 00:01:42,230
+It only reads, and the answer carries the
+same numbers as these six cards.
+
+26
+00:01:44,033 --> 00:01:48,783
+Next, Startup Dashboard:
+founder KPIs and date range.
+
+27
+00:01:49,446 --> 00:01:50,883
+Thanks for watching.

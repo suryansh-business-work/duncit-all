@@ -1,0 +1,17 @@
+Venue Studio का टूर
+
+Partners console के Venue Studio का टूर: venue picker, सात groups Insights, Venues, Pods, Requests, Food, Venue Smart और Finance, लाल request badges और वे options जो plan या flag से खुलते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:41 आप क्या कर सकते हैं
+1:27 MCP से कैसे करें
+1:48 समापन
+
+MCP tools: venues_my_venues (सिर्फ़ पढ़ना), venues_venue_slot_request_count (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which of my venues are approved, and how many booking requests are waiting?"
+
+#Duncit #PartnersApp #VenueStudio #tour #venueowner

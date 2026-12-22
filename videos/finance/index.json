@@ -1,6 +1,6 @@
 {
  "portal": "finance",
- "recorded": 3,
+ "recorded": 4,
  "planned": 64,
  "playlists": [
   {
@@ -12,7 +12,7 @@
   {
    "letter": "B",
    "name": "Overview dashboards",
-   "recorded": 2,
+   "recorded": 3,
    "planned": 3
   },
   {
@@ -703,6 +703,214 @@
       "start": 98.7,
       "time": "1:38",
       "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-008",
+   "playlist": "B",
+   "order": 3,
+   "path": "B-overview-dashboards/FIN-008",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Startup Dashboard: metric Info and Settings drawers",
+    "hi": "Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर"
+   },
+   "duration_seconds": {
+    "en": 108.67,
+    "hi": 112.03
+   },
+   "summary": {
+    "en": "Every Startup Dashboard tile has an Info drawer that explains the metric, with its definition and formula and whether it is computed or typed in by hand, and a Settings drawer where a manual value can be edited. This video opens both drawers. It stops before Save, because the recording is on the live portal and must not change any value.",
+    "hi": "Startup Dashboard की हर टाइल में एक Info ड्रॉअर है जो मेट्रिक की परिभाषा और फ़ॉर्मूला बताता है और यह भी कि वह डेटा से निकली है या हाथ से डाली गई है, और एक Settings ड्रॉअर है जहाँ मैन्युअल वैल्यू बदली जा सकती है। इस वीडियो में दोनों ड्रॉअर खोले गए हैं। Save से पहले रुका गया है, क्योंकि रिकॉर्डिंग लाइव पोर्टल पर है और किसी वैल्यू को नहीं बदलना है।"
+   },
+   "tags": [
+    "Finance",
+    "startup dashboard",
+    "info drawer",
+    "settings drawer",
+    "manual value",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_founder_dashboard",
+     "mode": "R"
+    },
+    {
+     "name": "finance_save_founder_setting",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.64,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.54,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.44,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 76.75,
+      "time": "1:16",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 100.85,
+      "time": "1:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.66,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.04,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.31,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 78.07,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 104.77,
+      "time": "1:44",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Info and Settings drawers on a metric tile",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why every metric is explained and auditable",
+      "start": 17.9,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who edits manual values",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Info drawer: definition, formula, computed or manual",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Settings drawer: manual value, Save is not clicked",
+      "start": 57.5,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: finance_founder_dashboard, finance_save_founder_setting",
+      "start": 77,
+      "time": "1:17",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "मेट्रिक टाइल के Info और Settings ड्रॉअर",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "हर मेट्रिक की व्याख्या और ऑडिट क्यों",
+      "start": 18,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "मैन्युअल वैल्यू कौन बदलता है",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Info ड्रॉअर: परिभाषा, फ़ॉर्मूला, computed या manual",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Settings ड्रॉअर: मैन्युअल वैल्यू, Save नहीं दबाया गया",
+      "start": 57.6,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: finance_founder_dashboard, finance_save_founder_setting",
+      "start": 78.4,
+      "time": "1:18",
+      "seg": "s06"
      }
     ]
    },

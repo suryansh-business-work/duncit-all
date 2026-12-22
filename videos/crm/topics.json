@@ -560,6 +560,126 @@
    "time": "1:25",
    "playlist": "B",
    "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Table toolbar icons: what they are",
+   "language": "en",
+   "video": "CRM-011",
+   "title": "Tables: column picker, density, download, refresh and pager",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Column picker: show or hide columns",
+   "language": "en",
+   "video": "CRM-011",
+   "title": "Tables: column picker, density, download, refresh and pager",
+   "start": 39.3,
+   "time": "0:39",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Density: compact and standard rows",
+   "language": "en",
+   "video": "CRM-011",
+   "title": "Tables: column picker, density, download, refresh and pager",
+   "start": 50.7,
+   "time": "0:50",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Download, change log and refresh icons",
+   "language": "en",
+   "video": "CRM-011",
+   "title": "Tables: column picker, density, download, refresh and pager",
+   "start": 62.1,
+   "time": "1:02",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Pager and rows per page",
+   "language": "en",
+   "video": "CRM-011",
+   "title": "Tables: column picker, density, download, refresh and pager",
+   "start": 78.4,
+   "time": "1:18",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: closest tool is the Excel export (crm_crm_excel_export)",
+   "language": "en",
+   "video": "CRM-011",
+   "title": "Tables: column picker, density, download, refresh and pager",
+   "start": 102.3,
+   "time": "1:42",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "टेबल टूलबार के आइकन: क्या हैं",
+   "language": "hi",
+   "video": "CRM-011",
+   "title": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "कॉलम पिकर: कॉलम दिखाना या छिपाना",
+   "language": "hi",
+   "video": "CRM-011",
+   "title": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर",
+   "start": 44.8,
+   "time": "0:44",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "डेंसिटी: compact और standard rows",
+   "language": "hi",
+   "video": "CRM-011",
+   "title": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर",
+   "start": 58.2,
+   "time": "0:58",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Download, चेंज लॉग और रिफ्रेश आइकन",
+   "language": "hi",
+   "video": "CRM-011",
+   "title": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर",
+   "start": 71.3,
+   "time": "1:11",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "पेजर और rows per page",
+   "language": "hi",
+   "video": "CRM-011",
+   "title": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर",
+   "start": 90,
+   "time": "1:30",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: सबसे नज़दीकी tool Excel export (crm_crm_excel_export)",
+   "language": "hi",
+   "video": "CRM-011",
+   "title": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर",
+   "start": 110.1,
+   "time": "1:50",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
   }
  ]
 }

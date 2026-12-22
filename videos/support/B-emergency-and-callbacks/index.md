@@ -1,12 +1,13 @@
 # SUPPORT playlist B: Emergency and callbacks
 
-3 of 4 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+4 of 4 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
 | SUP-008 | SOS Alerts list: read, search, filter | SOS Alerts list: पढ़ना, search, filter | 1:53 | 1:58 | The SOS Alerts table lists every emergency alert members raise at a pod. You see the columns, how to search by message or phone, how to filter by status and date, how to sort, and how a new alert appears live. |
 | SUP-009 | Handling an SOS: call, map, acknowledge, resolve | SOS handle करना: call, map, acknowledge, resolve | 1:50 | 1:52 | The SOS detail card holds the member, the pod, the host and the message, with links to call and open the map. You see how an agent acknowledges an Active alert and marks it resolved, and how the red border and status chip tell the story. |
 | SUP-010 | Callback Requests: the queue and statuses | Callback Requests: queue और status | 1:32 | 1:34 | The Callback Requests table lists members who asked Duncit to call them back. You see the columns, the three statuses Pending, Contacted and Resolved, how to search by reason or phone, how to filter and sort, and how the queue refreshes live. |
+| SUP-011 | Closing a callback: duration and conclusion | Callback बंद करना: duration और conclusion | 1:35 | 1:38 | The callback detail shows the member, the reason and the recorded outcome. You see how an agent enters the call length in minutes and a short conclusion, uses Mark contacted on a Pending request, and Closes it so the outcome is saved. |
 
 ## What is covered where
 
@@ -31,6 +32,12 @@
 | Statuses: Pending, Contacted, Resolved (stored as CLOSED) | SUP-010 | 0:37 |
 | Search, filter and sort | SUP-010 | 0:57 |
 | MCP: pods_bouncer_callback_requests | SUP-010 | 1:13 |
+| Callback detail: member, status, pod, reason | SUP-011 | 0:05 |
+| Why: record how long and what was decided | SUP-011 | 0:16 |
+| Who uses it | SUP-011 | 0:28 |
+| Enter minutes and conclusion; Mark contacted and Close | SUP-011 | 0:41 |
+| Read the recorded Outcome; back to the queue | SUP-011 | 0:57 |
+| MCP: pods_bouncer_callback_request, pods_mark_bouncer_callback_contacted, pods_close_bouncer_callback | SUP-011 | 1:11 |
 
 ## Videos
 
@@ -142,4 +149,40 @@ Shown where (EN):
 - 0:37 Statuses: Pending, Contacted, Resolved (stored as CLOSED)
 - 0:57 Search, filter and sort
 - 1:13 MCP: pods_bouncer_callback_requests
+
+### SUP-011: Closing a callback: duration and conclusion
+
+Hindi title: Callback बंद करना: duration और conclusion
+
+Length: EN 1:35, HI 1:38. Tags: Support, callbacks, outcome, close, duration.
+
+The callback detail shows the member, the reason and the recorded outcome. You see how an agent enters the call length in minutes and a short conclusion, uses Mark contacted on a Pending request, and Closes it so the outcome is saved.
+
+MCP tools: pods_bouncer_callback_request (R), pods_mark_bouncer_callback_contacted (W), pods_close_bouncer_callback (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:16 Why it exists
+- 0:28 Who uses it
+- 0:41 What you can do
+- 1:10 Do it with MCP
+- 1:30 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:16 यह क्यों है
+- 0:28 कौन इस्तेमाल करता है
+- 0:42 आप क्या कर सकते हैं
+- 1:13 MCP से कैसे करें
+- 1:34 समापन
+
+Shown where (EN):
+- 0:05 Callback detail: member, status, pod, reason
+- 0:16 Why: record how long and what was decided
+- 0:28 Who uses it
+- 0:41 Enter minutes and conclusion; Mark contacted and Close
+- 0:57 Read the recorded Outcome; back to the queue
+- 1:11 MCP: pods_bouncer_callback_request, pods_mark_bouncer_callback_contacted, pods_close_bouncer_callback
 

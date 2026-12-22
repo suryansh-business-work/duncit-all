@@ -1,0 +1,21 @@
+Club Admin Studio का टूर
+PAR-004 · HI
+
+[0:05] यह क्या है
+यह Club Admin Studio है, उन लोगों की जगह जो Duncit clubs चलाते हैं। इसके options चार groups में हैं: Insights, Clubs, Requests और Finance।
+
+[0:17] यह क्यों है
+यह क्यों है? एक club के कई pods और hosts होते हैं। एक studio club के numbers, pods, hosts और AI checks को साथ रखता है।
+
+[0:28] कौन इस्तेमाल करता है
+Club admins इसे इस्तेमाल करते हैं, अक्सर एक साथ कई clubs के लिए। हर पेज सिर्फ़ वही clubs दिखाता है जिनके आप admin हैं।
+
+[0:39] आप क्या कर सकते हैं
+Your Clubs हर club को followers और pods के साथ दिखाता है। किसी club को खोलिए, वहाँ उसके pods, hosts, WhatsApp panel और club editor मिलते हैं। ये detail पेज Your Clubs से खुलते हैं, sidebar से नहीं।
+Options पर वापस, Pod Monitoring दिखाता है कि AI ने pod edits में क्या देखा। Auto Pods में ready-made pods हैं जिन्हें आपके clubs claim कर सकते हैं, और Change Requests में date, time या venue के बदलाव हैं जो आपका इंतज़ार कर रहे हैं। Withdrawal, Finance में है।
+
+[1:16] MCP से कैसे करें
+MCP से पूछिए: मेरे clubs उनके followers और pods के साथ दिखाओ। Assistant clubs my admin clubs table चलाता है, जो सिर्फ़ पढ़ता है, और Your Clubs जैसी ही rows लौटाता है।
+
+[1:31] समापन
+देखने के लिए धन्यवाद।

@@ -640,6 +640,126 @@
    "time": "1:14",
    "playlist": "B",
    "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Callback detail: member, status, pod, reason",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Why: record how long and what was decided",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 16.8,
+   "time": "0:16",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Enter minutes and conclusion; Mark contacted and Close",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 41.8,
+   "time": "0:41",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Read the recorded Outcome; back to the queue",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 57.9,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "MCP: pods_bouncer_callback_request, pods_mark_bouncer_callback_contacted, pods_close_bouncer_callback",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 71.2,
+   "time": "1:11",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Callback detail: member, status, pod, reason",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Why: record how long and what was decided",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 16.9,
+   "time": "0:16",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 29.1,
+   "time": "0:29",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Enter minutes and conclusion; Mark contacted and Close",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 42.7,
+   "time": "0:42",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Read the recorded Outcome; back to the queue",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 60.3,
+   "time": "1:00",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "MCP: pods_bouncer_callback_request, pods_mark_bouncer_callback_contacted, pods_close_bouncer_callback",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 74.2,
+   "time": "1:14",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
   }
  ]
 }

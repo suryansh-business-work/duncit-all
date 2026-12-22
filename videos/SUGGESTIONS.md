@@ -34,3 +34,13 @@
 | S-012 | CRM login | The log-in card is about 380 px wide on a full-bleed photo at 1920x1080, with small type and dim grey placeholders ("E-mail address", "password") on dark glass. A larger card and higher placeholder contrast would help | Readability and contrast (WCAG 1.4.3). Confirmed on screen. Evidence: `evidence/S-012/login-card-small-low-contrast-placeholders.jpg` |
 | S-013 | CRM | The dashboard has two period pickers with different words: the activity card uses Today / Date / Month / Last 3 months / Year / Custom, the lead charts use Today / This week / This month / This year / All time / Custom. "Date" and "Month" are also unclear. Use one vocabulary, or label what each picker controls | Users will not know which picker changes which numbers. Confirmed on screen. Evidence: `evidence/S-013/dashboard-two-period-selectors.jpg` |
 | S-014 | CRM | The Services Mix card takes a full-width block of the dashboard but shows only "No services tagged on any lead yet." (and the tile above says Services Offered 0, Won % 0%). Either collapse the empty card to a short hint with a link to where services are tagged, or hide it until data exists, so the page is shorter and the empty state tells the user what to do | A first-time viewer sees a large dark empty area and cannot tell whether it is broken or just unused. Confirmed on screen (production, 2026-12-22, video CRM-008). Evidence: `evidence/S-014/services-mix-empty.jpg` |
+
+## Tickets filed 22 Dec (agents' findings, Tests board)
+
+| Finding | Ticket |
+|---|---|
+| FIN-S01 | QA-31 |
+| SUP-S01 | QA-35 |
+| SUP-S02 | QA-36 |
+| SUP-S03 | QA-37 |
+| PAR-S02 | QA-39 |

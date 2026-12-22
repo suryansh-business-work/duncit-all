@@ -1,12 +1,13 @@
 # PARTNERS-APP playlist A: Portal tour and MCP track
 
-3 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+4 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
 | PAR-001 | Partners console: sign in and find your way | Partners console: साइन इन और रास्ता ढूँढना | 1:50 | 2:01 | A first look at partners-app.duncit.com, one console for venue owners, hosts, club admins and brand partners. Sign in, switch studio, open the sidebar groups, search for a page, and see Earn with Duncit. |
 | PAR-002 | Venue Studio tour | Venue Studio का टूर | 1:50 | 1:52 | A tour of Venue Studio in the Partners console: the venue picker, the seven groups Insights, Venues, Pods, Requests, Food, Venue Smart and Finance, the red request badges and options that open by plan or flag. |
 | PAR-003 | Host Studio tour | Host Studio का टूर | 1:32 | 1:35 | A tour of Host Studio: the groups Insights, Pods, Requests, Profile and Finance, the Create a Pod shortcut, and where hosts find requests, their public page and payouts. |
+| PAR-004 | Club Admin Studio tour | Club Admin Studio का टूर | 1:32 | 1:36 | A tour of Club Admin Studio: Insights, Clubs, Requests and Finance, Your Clubs with its pods and hosts pages, Pod Monitoring (AI) and Auto Pods. |
 
 ## What is covered where
 
@@ -33,6 +34,12 @@
 | Groups: Profile and Finance | PAR-003 | 0:53 |
 | The Create a Pod shortcut | PAR-003 | 1:06 |
 | MCP: hosts_my_host, pods_my_host_pods | PAR-003 | 1:13 |
+| What Club Admin Studio is | PAR-004 | 0:05 |
+| Why: club, pods and hosts together | PAR-004 | 0:17 |
+| Who uses it: club admins | PAR-004 | 0:30 |
+| Your Clubs and the club pages | PAR-004 | 0:39 |
+| Monitoring, Auto Pods, Change Requests, Withdrawal | PAR-004 | 0:55 |
+| MCP: clubs_my_admin_clubs_table | PAR-004 | 1:13 |
 
 ## Videos
 
@@ -144,4 +151,40 @@ Shown where (EN):
 - 0:53 Groups: Profile and Finance
 - 1:06 The Create a Pod shortcut
 - 1:13 MCP: hosts_my_host, pods_my_host_pods
+
+### PAR-004: Club Admin Studio tour
+
+Hindi title: Club Admin Studio का टूर
+
+Length: EN 1:32, HI 1:36. Tags: Partners App, Club Admin Studio, tour, club admin.
+
+A tour of Club Admin Studio: Insights, Clubs, Requests and Finance, Your Clubs with its pods and hosts pages, Pod Monitoring (AI) and Auto Pods.
+
+MCP tools: clubs_my_admin_clubs_table (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:17 Why it exists
+- 0:30 Who uses it
+- 0:38 What you can do
+- 1:12 Do it with MCP
+- 1:27 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:17 यह क्यों है
+- 0:28 कौन इस्तेमाल करता है
+- 0:39 आप क्या कर सकते हैं
+- 1:16 MCP से कैसे करें
+- 1:31 समापन
+
+Shown where (EN):
+- 0:05 What Club Admin Studio is
+- 0:17 Why: club, pods and hosts together
+- 0:30 Who uses it: club admins
+- 0:39 Your Clubs and the club pages
+- 0:55 Monitoring, Auto Pods, Change Requests, Withdrawal
+- 1:13 MCP: clubs_my_admin_clubs_table
 

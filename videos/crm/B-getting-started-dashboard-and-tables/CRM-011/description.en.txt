@@ -1,0 +1,17 @@
+Tables: column picker, density, download, refresh and pager
+
+The icon row above every CRM table: the column picker, the density switch, the change log, download, refresh, and the pager at the bottom with rows per page. Shown on Venue Leads with phone, email and owner blurred. The video ends with the closest MCP tool, an Excel export of the same data.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:31 Who uses it
+0:39 What you can do
+1:41 Do it with MCP
+1:58 Outro
+
+MCP tools: crm_crm_excel_export (read-only)
+Sample prompt: "Export my venue leads as an Excel file."
+
+#Duncit #CRM #tables #columns #density #download #refresh #pager #VenueLeads #MCP #gettingstarted

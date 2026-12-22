@@ -634,6 +634,217 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "SUP-011",
+   "playlist": "B",
+   "order": 4,
+   "path": "B-emergency-and-callbacks/SUP-011",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Closing a callback: duration and conclusion",
+    "hi": "Callback बंद करना: duration और conclusion"
+   },
+   "duration_seconds": {
+    "en": 95.4,
+    "hi": 98.97
+   },
+   "summary": {
+    "en": "The callback detail shows the member, the reason and the recorded outcome. You see how an agent enters the call length in minutes and a short conclusion, uses Mark contacted on a Pending request, and Closes it so the outcome is saved.",
+    "hi": "Callback detail में member, reason और दर्ज किया गया outcome दिखता है। आप देखेंगे कि agent कॉल की लंबाई मिनटों में और छोटा conclusion कैसे भरता है, Pending request पर Mark contacted कैसे करता है, और Close करके outcome कैसे सेव करता है।"
+   },
+   "tags": [
+    "Support",
+    "callbacks",
+    "outcome",
+    "close",
+    "duration"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_bouncer_callback_request",
+     "mode": "R"
+    },
+    {
+     "name": "pods_mark_bouncer_callback_contacted",
+     "mode": "W"
+    },
+    {
+     "name": "pods_close_bouncer_callback",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.52,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.22,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 41.52,
+      "time": "0:41",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.95,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 90.5,
+      "time": "1:30",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.59,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.78,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.36,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 73.92,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 94.07,
+      "time": "1:34",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Callback detail: member, status, pod, reason",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: record how long and what was decided",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Enter minutes and conclusion; Mark contacted and Close",
+      "start": 41.8,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Read the recorded Outcome; back to the queue",
+      "start": 57.9,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_callback_request, pods_mark_bouncer_callback_contacted, pods_close_bouncer_callback",
+      "start": 71.2,
+      "time": "1:11",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Callback detail: member, status, pod, reason",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: record how long and what was decided",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Enter minutes and conclusion; Mark contacted and Close",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Read the recorded Outcome; back to the queue",
+      "start": 60.3,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_callback_request, pods_mark_bouncer_callback_contacted, pods_close_bouncer_callback",
+      "start": 74.2,
+      "time": "1:14",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -1013,6 +1224,126 @@
    "video": "SUP-010",
    "title": "Callback Requests: queue और status",
    "start": 74.5,
+   "time": "1:14",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Callback detail: member, status, pod, reason",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Why: record how long and what was decided",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 16.8,
+   "time": "0:16",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Enter minutes and conclusion; Mark contacted and Close",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 41.8,
+   "time": "0:41",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Read the recorded Outcome; back to the queue",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 57.9,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "MCP: pods_bouncer_callback_request, pods_mark_bouncer_callback_contacted, pods_close_bouncer_callback",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 71.2,
+   "time": "1:11",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Callback detail: member, status, pod, reason",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Why: record how long and what was decided",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 16.9,
+   "time": "0:16",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 29.1,
+   "time": "0:29",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Enter minutes and conclusion; Mark contacted and Close",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 42.7,
+   "time": "0:42",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Read the recorded Outcome; back to the queue",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 60.3,
+   "time": "1:00",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "MCP: pods_bouncer_callback_request, pods_mark_bouncer_callback_contacted, pods_close_bouncer_callback",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 74.2,
    "time": "1:14",
    "playlist": "B",
    "playlist_name": "Emergency and callbacks"

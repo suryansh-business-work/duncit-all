@@ -1,6 +1,6 @@
 {
  "portal": "crm",
- "recorded": 4,
+ "recorded": 5,
  "planned": 119,
  "playlists": [
   {
@@ -12,7 +12,7 @@
   {
    "letter": "B",
    "name": "Getting started: dashboard and tables",
-   "recorded": 3,
+   "recorded": 4,
    "planned": 6
   },
   {
@@ -959,6 +959,214 @@
       "topic": "MCP: stage और priority के हिसाब से lead breakdown (crm_crm_leads_dashboard)",
       "start": 85.4,
       "time": "1:25",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-011",
+   "playlist": "B",
+   "order": 8,
+   "path": "B-getting-started-dashboard-and-tables/CRM-011",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Tables: column picker, density, download, refresh and pager",
+    "hi": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर"
+   },
+   "duration_seconds": {
+    "en": 127.67,
+    "hi": 136.83
+   },
+   "summary": {
+    "en": "Column picker, compact and standard density, the other toolbar icons, refresh, and the pager with rows per page; plus the MCP Excel export that is closest to Download.",
+    "hi": "कॉलम पिकर, compact और standard डेंसिटी, बाक़ी टूलबार आइकन, रिफ्रेश, और rows per page वाला पेजर; साथ में Download के सबसे नज़दीकी MCP Excel export।"
+   },
+   "tags": [
+    "CRM",
+    "tables",
+    "columns",
+    "density",
+    "download",
+    "refresh",
+    "pager",
+    "Venue Leads",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_excel_export",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.36,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.14,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 39.04,
+      "time": "0:39",
+      "title": "What you can do"
+     },
+     {
+      "start": 101.95,
+      "time": "1:41",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 118.17,
+      "time": "1:58",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 22.86,
+      "time": "0:22",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 35.21,
+      "time": "0:35",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 44.47,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 109.82,
+      "time": "1:49",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 126.11,
+      "time": "2:06",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Table toolbar icons: what they are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Column picker: show or hide columns",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Density: compact and standard rows",
+      "start": 50.7,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "Download, change log and refresh icons",
+      "start": 62.1,
+      "time": "1:02",
+      "seg": "s06"
+     },
+     {
+      "topic": "Pager and rows per page",
+      "start": 78.4,
+      "time": "1:18",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: closest tool is the Excel export (crm_crm_excel_export)",
+      "start": 102.3,
+      "time": "1:42",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "टेबल टूलबार के आइकन: क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कॉलम पिकर: कॉलम दिखाना या छिपाना",
+      "start": 44.8,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "डेंसिटी: compact और standard rows",
+      "start": 58.2,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "Download, चेंज लॉग और रिफ्रेश आइकन",
+      "start": 71.3,
+      "time": "1:11",
+      "seg": "s06"
+     },
+     {
+      "topic": "पेजर और rows per page",
+      "start": 90,
+      "time": "1:30",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: सबसे नज़दीकी tool Excel export (crm_crm_excel_export)",
+      "start": 110.1,
+      "time": "1:50",
       "seg": "s08"
      }
     ]

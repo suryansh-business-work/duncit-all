@@ -420,6 +420,126 @@
    "time": "1:16",
    "playlist": "A",
    "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What Club Admin Studio is",
+   "language": "en",
+   "video": "PAR-004",
+   "title": "Club Admin Studio tour",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: club, pods and hosts together",
+   "language": "en",
+   "video": "PAR-004",
+   "title": "Club Admin Studio tour",
+   "start": 17.9,
+   "time": "0:17",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who uses it: club admins",
+   "language": "en",
+   "video": "PAR-004",
+   "title": "Club Admin Studio tour",
+   "start": 30.3,
+   "time": "0:30",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Your Clubs and the club pages",
+   "language": "en",
+   "video": "PAR-004",
+   "title": "Club Admin Studio tour",
+   "start": 39.1,
+   "time": "0:39",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Monitoring, Auto Pods, Change Requests, Withdrawal",
+   "language": "en",
+   "video": "PAR-004",
+   "title": "Club Admin Studio tour",
+   "start": 55,
+   "time": "0:55",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: clubs_my_admin_clubs_table",
+   "language": "en",
+   "video": "PAR-004",
+   "title": "Club Admin Studio tour",
+   "start": 73,
+   "time": "1:13",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What Club Admin Studio is",
+   "language": "hi",
+   "video": "PAR-004",
+   "title": "Club Admin Studio का टूर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: club, pods and hosts together",
+   "language": "hi",
+   "video": "PAR-004",
+   "title": "Club Admin Studio का टूर",
+   "start": 17.9,
+   "time": "0:17",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who uses it: club admins",
+   "language": "hi",
+   "video": "PAR-004",
+   "title": "Club Admin Studio का टूर",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Your Clubs and the club pages",
+   "language": "hi",
+   "video": "PAR-004",
+   "title": "Club Admin Studio का टूर",
+   "start": 39.5,
+   "time": "0:39",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Monitoring, Auto Pods, Change Requests, Withdrawal",
+   "language": "hi",
+   "video": "PAR-004",
+   "title": "Club Admin Studio का टूर",
+   "start": 56.3,
+   "time": "0:56",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: clubs_my_admin_clubs_table",
+   "language": "hi",
+   "video": "PAR-004",
+   "title": "Club Admin Studio का टूर",
+   "start": 76.7,
+   "time": "1:16",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
   }
  ]
 }

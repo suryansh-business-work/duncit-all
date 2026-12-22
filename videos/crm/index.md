@@ -1,11 +1,11 @@
 # CRM portal: master video index
 
-4 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+5 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal and MCP track | 1 | 6 |
-| B | Getting started: dashboard and tables | 3 | 6 |
+| B | Getting started: dashboard and tables | 4 | 6 |
 | C | Lead lists and records | 0 | 15 |
 | D | Inside a lead (detail page) | 0 | 18 |
 | E | Calling and communication | 0 | 9 |
@@ -28,6 +28,7 @@
 | CRM-007 | B | Dashboard: Your recent activity card | डैशबोर्ड: आपकी हाल की गतिविधि | 1:41 | 1:46 |
 | CRM-008 | B | Dashboard: range filter and KPI tiles | डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल | 2:01 | 2:09 |
 | CRM-009 | B | Dashboard: charts and rearranging widgets | डैशबोर्ड: चार्ट और विजेट सजाना | 1:44 | 1:52 |
+| CRM-011 | B | Tables: column picker, density, download, refresh and pager | टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर | 2:07 | 2:16 |
 
 ## What is covered where (all playlists)
 
@@ -61,3 +62,9 @@
 | Charts: Services Mix and Leads by Super Category | CRM-009 | 0:54 |
 | Customise layout: drag, resize, saved per user | CRM-009 | 1:06 |
 | MCP: lead breakdown by stage and priority (crm_crm_leads_dashboard) | CRM-009 | 1:17 |
+| Table toolbar icons: what they are | CRM-011 | 0:05 |
+| Column picker: show or hide columns | CRM-011 | 0:39 |
+| Density: compact and standard rows | CRM-011 | 0:50 |
+| Download, change log and refresh icons | CRM-011 | 1:02 |
+| Pager and rows per page | CRM-011 | 1:18 |
+| MCP: closest tool is the Excel export (crm_crm_excel_export) | CRM-011 | 1:42 |

@@ -1,0 +1,56 @@
+{
+  "id": "FIN-008",
+  "lang": "en",
+  "duration": 108.67,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.28,
+      "text": "Every tile on the Startup Dashboard has two small buttons at its top right: an Info button, and a Settings gear. Each opens a drawer on the right side of the screen."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.94,
+      "end": 28.19,
+      "text": "Why do they exist? So that everyone reads a number the same way, and so that the values a person types in by hand are kept in one clear place."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.84,
+      "end": 38.08,
+      "text": "Who uses them? Everyone can read the Info drawer. Finance managers own the manual values in the Settings drawer."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.74,
+      "end": 56.83,
+      "text": "Click Info on Total Revenue. The drawer says Computed from data, explains what the metric is, here the gross value of all successful payments in the period, and shows the formula: the sum of amount where status is success. Close it with the cross."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 57.48,
+      "end": 76.39,
+      "text": "Now Settings on Conversion Rate. It is a manual value, so the drawer shows an input with a Save button. You would type the new value and press Save, and the tile changes. In this recording we stop before Save, because this is the live portal and nothing may change."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 77.05,
+      "end": 99.49,
+      "text": "The MCP way: ask for how a metric is defined with finance_founder_dashboard, which only reads. To change a manual value, the assistant calls finance_save_founder_setting. That is a write, so it needs mcp_reason, and it only runs with the exact value you confirmed. It never guesses a number."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 101.15,
+      "end": 107.77,
+      "text": "Next, Pod Finance: pods with payment-release activity. Thanks for watching."
+    }
+  ]
+}

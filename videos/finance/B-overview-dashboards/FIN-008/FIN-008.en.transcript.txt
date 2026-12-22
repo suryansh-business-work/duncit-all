@@ -1,0 +1,21 @@
+Startup Dashboard: metric Info and Settings drawers
+FIN-008 · EN
+
+[0:05] What it is
+Every tile on the Startup Dashboard has two small buttons at its top right: an Info button, and a Settings gear. Each opens a drawer on the right side of the screen.
+
+[0:17] Why it exists
+Why do they exist? So that everyone reads a number the same way, and so that the values a person types in by hand are kept in one clear place.
+
+[0:28] Who uses it
+Who uses them? Everyone can read the Info drawer. Finance managers own the manual values in the Settings drawer.
+
+[0:38] What you can do
+Click Info on Total Revenue. The drawer says Computed from data, explains what the metric is, here the gross value of all successful payments in the period, and shows the formula: the sum of amount where status is success. Close it with the cross.
+Now Settings on Conversion Rate. It is a manual value, so the drawer shows an input with a Save button. You would type the new value and press Save, and the tile changes. In this recording we stop before Save, because this is the live portal and nothing may change.
+
+[1:16] Do it with MCP
+The MCP way: ask for how a metric is defined with finance_founder_dashboard, which only reads. To change a manual value, the assistant calls finance_save_founder_setting. That is a write, so it needs mcp_reason, and it only runs with the exact value you confirmed. It never guesses a number.
+
+[1:40] Outro
+Next, Pod Finance: pods with payment-release activity. Thanks for watching.

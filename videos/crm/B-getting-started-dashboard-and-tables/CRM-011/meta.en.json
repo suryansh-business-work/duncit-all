@@ -1,0 +1,170 @@
+{
+  "id": "CRM-011",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "Getting started: dashboard and tables"
+  },
+  "order": 8,
+  "language": "en",
+  "summary": "Column picker, compact and standard density, the other toolbar icons, refresh, and the pager with rows per page; plus the MCP Excel export that is closest to Download.",
+  "covers": [
+    {
+      "topic": "Table toolbar icons: what they are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Column picker: show or hide columns",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "Density: compact and standard rows",
+      "start": 50.7,
+      "time": "0:50",
+      "seg": "s05"
+    },
+    {
+      "topic": "Download, change log and refresh icons",
+      "start": 62.1,
+      "time": "1:02",
+      "seg": "s06"
+    },
+    {
+      "topic": "Pager and rows per page",
+      "start": 78.4,
+      "time": "1:18",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: closest tool is the Excel export (crm_crm_excel_export)",
+      "start": 102.3,
+      "time": "1:42",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 127.67,
+  "title": "Tables: column picker, density, download, refresh and pager",
+  "description": "The icon row above every CRM table: the column picker, the density switch, the change log, download, refresh, and the pager at the bottom with rows per page. Shown on Venue Leads with phone, email and owner blurred. The video ends with the closest MCP tool, an Excel export of the same data.",
+  "labels": [
+    "CRM",
+    "tables",
+    "columns",
+    "density",
+    "download",
+    "refresh",
+    "pager",
+    "Venue Leads",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.36,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 31.14,
+      "time": "0:31",
+      "title": "Who uses it"
+    },
+    {
+      "start": 39.04,
+      "time": "0:39",
+      "title": "What you can do"
+    },
+    {
+      "start": 101.95,
+      "time": "1:41",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 118.17,
+      "time": "1:58",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_excel_export",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Export my venue leads as an Excel file.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-011.en.1080p.mp4",
+    "CRM-011.en.720p.mp4",
+    "CRM-011.en.480p.mp4",
+    "CRM-011.en.360p.mp4",
+    "CRM-011.en.srt",
+    "CRM-011.en.vtt",
+    "CRM-011.en.transcript.txt",
+    "CRM-011.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-011.en.1080p.mp4",
+      "bytes": 18194679
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-011.en.720p.mp4",
+      "bytes": 8555336
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-011.en.480p.mp4",
+      "bytes": 4812736
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-011.en.360p.mp4",
+      "bytes": 3108009
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only; phone, email and owner columns are blurred at page level. needs_decision: Download is only hovered, not clicked, so no file is produced and no export job can start; the bin icon (delete all matching rows) is never clicked.",
+    "There is no MCP tool for table toolbar settings. The closest, crm_crm_excel_export, is shown as the way to take the same data out through the assistant."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T16:05:57.995Z",
+  "playlist_dir": "B-getting-started-dashboard-and-tables"
+}

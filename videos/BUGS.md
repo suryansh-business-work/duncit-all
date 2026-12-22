@@ -38,3 +38,17 @@ Each row above has a case in the Backlog column, label `tutorial-videos`. Confir
 | B-011 | CRM | CRM-010 | medium | When a filter on Venue Leads matches nothing (for example Status: Follow-up), the table says "No venue leads yet. Click \"New Venue Lead\" to create the first one." That is wrong: the list holds about 1,100 venue leads, the filter just has no match. The same text is shown for a filtered-empty list and a truly empty list, so a user may think the data is gone or start creating duplicates. Show a "No leads match these filters" message with a Clear all link when any filter or search is active | Open Venue Leads, click the funnel icon in the Status column, choose Follow-up, press Apply. Confirmed on screen (production, 2026-12-22). Evidence: `evidence/B-011/filtered-empty-state-says-no-leads-yet.jpg` (the email address is masked) | open, confirmed on screen |
 
 Rule: every new row in this file and in `SUGGESTIONS.md` also gets a case on the board (Backlog, label `tutorial-videos`) when the playlist group report is made. Add the QA key to the tables.
+
+## Tickets filed 22 Dec (agents' findings, Tests board)
+
+| Finding | Ticket |
+|---|---|
+| FIN-B06 (Dummy payment mode ON on production, to confirm) | QA-26 |
+| FIN-B03 | QA-27 |
+| FIN-B04 | QA-28 |
+| FIN-B05 | QA-29 |
+| FIN-B07 | QA-30 |
+| SUP-B01 | QA-32 |
+| SUP-B02 | QA-33 |
+| SUP-B03 | QA-34 |
+| MKT-B02 | QA-38 |

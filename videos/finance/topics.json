@@ -400,6 +400,126 @@
    "time": "1:38",
    "playlist": "B",
    "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Info and Settings drawers on a metric tile",
+   "language": "en",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: metric Info and Settings drawers",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Why every metric is explained and auditable",
+   "language": "en",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: metric Info and Settings drawers",
+   "start": 17.9,
+   "time": "0:17",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Who edits manual values",
+   "language": "en",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: metric Info and Settings drawers",
+   "start": 28.8,
+   "time": "0:28",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Info drawer: definition, formula, computed or manual",
+   "language": "en",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: metric Info and Settings drawers",
+   "start": 38.7,
+   "time": "0:38",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Settings drawer: manual value, Save is not clicked",
+   "language": "en",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: metric Info and Settings drawers",
+   "start": 57.5,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "MCP: finance_founder_dashboard, finance_save_founder_setting",
+   "language": "en",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: metric Info and Settings drawers",
+   "start": 77,
+   "time": "1:17",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "मेट्रिक टाइल के Info और Settings ड्रॉअर",
+   "language": "hi",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "हर मेट्रिक की व्याख्या और ऑडिट क्यों",
+   "language": "hi",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर",
+   "start": 18,
+   "time": "0:17",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "मैन्युअल वैल्यू कौन बदलता है",
+   "language": "hi",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Info ड्रॉअर: परिभाषा, फ़ॉर्मूला, computed या manual",
+   "language": "hi",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर",
+   "start": 38.6,
+   "time": "0:38",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Settings ड्रॉअर: मैन्युअल वैल्यू, Save नहीं दबाया गया",
+   "language": "hi",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर",
+   "start": 57.6,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "MCP: finance_founder_dashboard, finance_save_founder_setting",
+   "language": "hi",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर",
+   "start": 78.4,
+   "time": "1:18",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
   }
  ]
 }

@@ -1,0 +1,56 @@
+{
+  "id": "PAR-004",
+  "lang": "en",
+  "duration": 92.39,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.26,
+      "text": "This is Club Admin Studio, the workspace for people who run Duncit clubs. Its options sit in four groups: Insights, Clubs, Requests and Finance."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.93,
+      "end": 29.64,
+      "text": "Why does it exist? A club has many pods and hosts. One studio keeps the club numbers, its pods, its hosts and the AI checks together."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.31,
+      "end": 38.41,
+      "text": "Club admins use it, often for several clubs at once. Every page shows only the clubs you administer."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.07,
+      "end": 54.36,
+      "text": "Your Clubs lists every club with followers and pods. Open a club to reach its pods, its hosts, its WhatsApp panel and the club editor. These detail pages are reached from Your Clubs, not from the sidebar."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 55.02,
+      "end": 72.38,
+      "text": "Back on the options, Pod Monitoring shows what the AI noticed in pod edits. Auto Pods lists ready-made pods your clubs can claim, and Change Requests holds date, time or venue changes waiting for you. Withdrawal is under Finance."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 73.03,
+      "end": 86.13,
+      "text": "With MCP, ask: show my clubs with their followers and pods. The assistant calls clubs my admin clubs table, which only reads, and returns the same rows as Your Clubs."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 87.79,
+      "end": 89.37,
+      "text": "Thanks for watching."
+    }
+  ]
+}

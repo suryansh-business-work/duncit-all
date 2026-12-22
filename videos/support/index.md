@@ -1,12 +1,12 @@
 # SUPPORT portal: master video index
 
-5 of 44 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+6 of 44 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Getting started | 2 | 2 |
 | M | MCP track (Support connector) | 0 | 5 |
-| B | Emergency and callbacks | 3 | 4 |
+| B | Emergency and callbacks | 4 | 4 |
 | C | Tickets | 0 | 6 |
 | D | Chat with Us | 0 | 5 |
 | E | FAQs | 0 | 4 |
@@ -22,6 +22,7 @@
 | SUP-008 | B | SOS Alerts list: read, search, filter | SOS Alerts list: पढ़ना, search, filter | 1:53 | 1:58 |
 | SUP-009 | B | Handling an SOS: call, map, acknowledge, resolve | SOS handle करना: call, map, acknowledge, resolve | 1:50 | 1:52 |
 | SUP-010 | B | Callback Requests: the queue and statuses | Callback Requests: queue और status | 1:32 | 1:34 |
+| SUP-011 | B | Closing a callback: duration and conclusion | Callback बंद करना: duration और conclusion | 1:35 | 1:38 |
 
 ## What is covered where (all playlists)
 
@@ -59,3 +60,9 @@
 | Statuses: Pending, Contacted, Resolved (stored as CLOSED) | SUP-010 | 0:37 |
 | Search, filter and sort | SUP-010 | 0:57 |
 | MCP: pods_bouncer_callback_requests | SUP-010 | 1:13 |
+| Callback detail: member, status, pod, reason | SUP-011 | 0:05 |
+| Why: record how long and what was decided | SUP-011 | 0:16 |
+| Who uses it | SUP-011 | 0:28 |
+| Enter minutes and conclusion; Mark contacted and Close | SUP-011 | 0:41 |
+| Read the recorded Outcome; back to the queue | SUP-011 | 0:57 |
+| MCP: pods_bouncer_callback_request, pods_mark_bouncer_callback_contacted, pods_close_bouncer_callback | SUP-011 | 1:11 |

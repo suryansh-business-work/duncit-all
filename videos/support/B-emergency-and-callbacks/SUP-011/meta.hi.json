@@ -1,0 +1,169 @@
+{
+  "id": "SUP-011",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "आपातकाल और callbacks"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Callback detail में member, reason और दर्ज किया गया outcome दिखता है। आप देखेंगे कि agent कॉल की लंबाई मिनटों में और छोटा conclusion कैसे भरता है, Pending request पर Mark contacted कैसे करता है, और Close करके outcome कैसे सेव करता है।",
+  "covers": [
+    {
+      "topic": "Callback detail: member, status, pod, reason",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: record how long and what was decided",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Enter minutes and conclusion; Mark contacted and Close",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s04"
+    },
+    {
+      "topic": "Read the recorded Outcome; back to the queue",
+      "start": 60.3,
+      "time": "1:00",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: pods_bouncer_callback_request, pods_mark_bouncer_callback_contacted, pods_close_bouncer_callback",
+      "start": 74.2,
+      "time": "1:14",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 98.97,
+  "title": "Callback बंद करना: duration और conclusion",
+  "description": "Callback detail में member, reason और दर्ज किया गया outcome दिखता है। आप देखेंगे कि agent कॉल की लंबाई मिनटों में और छोटा conclusion कैसे भरता है, Pending request पर Mark contacted कैसे करता है, और Close करके outcome कैसे सेव करता है।",
+  "labels": [
+    "Support",
+    "callbacks",
+    "outcome",
+    "close",
+    "duration"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.59,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.78,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 42.36,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 73.92,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 94.07,
+      "time": "1:34",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_bouncer_callback_request",
+      "mode": "R"
+    },
+    {
+      "name": "pods_mark_bouncer_callback_contacted",
+      "mode": "W"
+    },
+    {
+      "name": "pods_close_bouncer_callback",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Mark callback <id> contacted: 4 minutes, conclusion \"sent venue address\". Ask me anything missing.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-011.hi.1080p.mp4",
+    "SUP-011.hi.720p.mp4",
+    "SUP-011.hi.480p.mp4",
+    "SUP-011.hi.360p.mp4",
+    "SUP-011.hi.srt",
+    "SUP-011.hi.vtt",
+    "SUP-011.hi.transcript.txt",
+    "SUP-011.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-011.hi.1080p.mp4",
+      "bytes": 9467206
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-011.hi.720p.mp4",
+      "bytes": 4693664
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-011.hi.480p.mp4",
+      "bytes": 2816572
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-011.hi.360p.mp4",
+      "bytes": 1856859
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T16:07:59.257Z",
+  "playlist_dir": "B-emergency-and-callbacks",
+  "needs_decision": "Mark contacted and Close were not clicked: production has no Pending callback and saving one would write to a real request. The record shown is a closed internal E2E test callback with its recorded Outcome; the entry fields are described in the narration only."
+}

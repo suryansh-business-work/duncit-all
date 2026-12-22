@@ -1,0 +1,17 @@
+टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर
+
+हर CRM टेबल के ऊपर का आइकन वाला टूलबार: कॉलम पिकर, डेंसिटी स्विच, चेंज लॉग, डाउनलोड, रिफ्रेश, और नीचे का पेजर जिसमें rows per page है। Venue Leads पर दिखाया गया है, फ़ोन, ईमेल और ओनर धुंधले हैं। अंत में सबसे नज़दीकी MCP tool है, यानी वही डेटा Excel में निकालना।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:22 यह क्यों है
+0:35 कौन इस्तेमाल करता है
+0:44 आप क्या कर सकते हैं
+1:49 MCP से कैसे करें
+2:06 समापन
+
+MCP tools: crm_crm_excel_export (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Export my venue leads as an Excel file."
+
+#Duncit #CRM #tables #columns #density #download #refresh #pager #VenueLeads #MCP #gettingstarted

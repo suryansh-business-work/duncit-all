@@ -1,12 +1,13 @@
 # CRM playlist B: Getting started: dashboard and tables
 
-3 of 6 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+4 of 6 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
 | CRM-007 | Dashboard: Your recent activity card | डैशबोर्ड: आपकी हाल की गतिविधि | 1:41 | 1:46 | Your own calls, stage moves and manual logs for Today, a day, a month, three months, a year or custom dates, plus the MCP prompt for the same numbers. |
 | CRM-008 | Dashboard: range filter and KPI tiles | डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल | 2:01 | 2:09 | The CRM Dashboard: choose a date range, read the venue and host KPI tiles and the stage and priority charts, and get the same numbers with an MCP prompt. |
 | CRM-009 | Dashboard: charts and rearranging widgets | डैशबोर्ड: चार्ट और विजेट सजाना | 1:44 | 1:52 | The four dashboard charts (stage, priority, services mix, super category), the Customise layout button, and the MCP prompt that returns the same breakdowns. |
+| CRM-011 | Tables: column picker, density, download, refresh and pager | टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर | 2:07 | 2:16 | Column picker, compact and standard density, the other toolbar icons, refresh, and the pager with rows per page; plus the MCP Excel export that is closest to Download. |
 
 ## What is covered where
 
@@ -30,6 +31,12 @@
 | Charts: Services Mix and Leads by Super Category | CRM-009 | 0:54 |
 | Customise layout: drag, resize, saved per user | CRM-009 | 1:06 |
 | MCP: lead breakdown by stage and priority (crm_crm_leads_dashboard) | CRM-009 | 1:17 |
+| Table toolbar icons: what they are | CRM-011 | 0:05 |
+| Column picker: show or hide columns | CRM-011 | 0:39 |
+| Density: compact and standard rows | CRM-011 | 0:50 |
+| Download, change log and refresh icons | CRM-011 | 1:02 |
+| Pager and rows per page | CRM-011 | 1:18 |
+| MCP: closest tool is the Excel export (crm_crm_excel_export) | CRM-011 | 1:42 |
 
 ## Videos
 
@@ -140,4 +147,40 @@ Shown where (EN):
 - 0:54 Charts: Services Mix and Leads by Super Category
 - 1:06 Customise layout: drag, resize, saved per user
 - 1:17 MCP: lead breakdown by stage and priority (crm_crm_leads_dashboard)
+
+### CRM-011: Tables: column picker, density, download, refresh and pager
+
+Hindi title: टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर
+
+Length: EN 2:07, HI 2:16. Tags: CRM, tables, columns, density, download, refresh, pager, Venue Leads, MCP, getting started.
+
+Column picker, compact and standard density, the other toolbar icons, refresh, and the pager with rows per page; plus the MCP Excel export that is closest to Download.
+
+MCP tools: crm_crm_excel_export (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:18 Why it exists
+- 0:31 Who uses it
+- 0:39 What you can do
+- 1:41 Do it with MCP
+- 1:58 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:22 यह क्यों है
+- 0:35 कौन इस्तेमाल करता है
+- 0:44 आप क्या कर सकते हैं
+- 1:49 MCP से कैसे करें
+- 2:06 समापन
+
+Shown where (EN):
+- 0:05 Table toolbar icons: what they are
+- 0:39 Column picker: show or hide columns
+- 0:50 Density: compact and standard rows
+- 1:02 Download, change log and refresh icons
+- 1:18 Pager and rows per page
+- 1:42 MCP: closest tool is the Excel export (crm_crm_excel_export)
 

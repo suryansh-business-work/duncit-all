@@ -1,11 +1,12 @@
 # FINANCE playlist B: Overview dashboards
 
-2 of 3 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+3 of 3 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
 | FIN-006 | Finance Dashboard: KPIs and layout | फाइनेंस डैशबोर्ड: KPI और लेआउट | 1:51 | 1:57 | The Finance Dashboard is the home screen of the Finance Portal. This video explains the six money cards (total collected, Duncit revenue, GST collected, pending payouts, completed payouts and pod expenses), how to read the comparison with last month, and how to download the page or customise the layout. It ends with the MCP prompt that returns the same KPIs. |
 | FIN-007 | Startup Dashboard: founder KPIs and date range | Startup Dashboard: फाउंडर KPI और डेट रेंज | 1:57 | 2:02 | The Startup Dashboard shows the founder metrics of Duncit in sections: revenue, customers, orders, payments, pods and more, each tile with a trend line. This video shows the From and To date range, the Founder Overview section, the other sections below it and how Download and Customise layout work. Sensitive company money tiles are blurred in this recording. |
+| FIN-008 | Startup Dashboard: metric Info and Settings drawers | Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर | 1:48 | 1:52 | Every Startup Dashboard tile has an Info drawer that explains the metric, with its definition and formula and whether it is computed or typed in by hand, and a Settings drawer where a manual value can be edited. This video opens both drawers. It stops before Save, because the recording is on the live portal and must not change any value. |
 
 ## What is covered where
 
@@ -24,6 +25,12 @@
 | Founder Overview tiles and trend lines | FIN-007 | 0:55 |
 | Category sections, Download and Customise layout | FIN-007 | 1:18 |
 | MCP: finance_founder_dashboard | FIN-007 | 1:33 |
+| Info and Settings drawers on a metric tile | FIN-008 | 0:05 |
+| Why every metric is explained and auditable | FIN-008 | 0:17 |
+| Who edits manual values | FIN-008 | 0:28 |
+| Info drawer: definition, formula, computed or manual | FIN-008 | 0:38 |
+| Settings drawer: manual value, Save is not clicked | FIN-008 | 0:57 |
+| MCP: finance_founder_dashboard, finance_save_founder_setting | FIN-008 | 1:17 |
 
 ## Videos
 
@@ -99,4 +106,40 @@ Shown where (EN):
 - 0:55 Founder Overview tiles and trend lines
 - 1:18 Category sections, Download and Customise layout
 - 1:33 MCP: finance_founder_dashboard
+
+### FIN-008: Startup Dashboard: metric Info and Settings drawers
+
+Hindi title: Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर
+
+Length: EN 1:48, HI 1:52. Tags: Finance, startup dashboard, info drawer, settings drawer, manual value, MCP.
+
+Every Startup Dashboard tile has an Info drawer that explains the metric, with its definition and formula and whether it is computed or typed in by hand, and a Settings drawer where a manual value can be edited. This video opens both drawers. It stops before Save, because the recording is on the live portal and must not change any value.
+
+MCP tools: finance_founder_dashboard (R), finance_save_founder_setting (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:17 Why it exists
+- 0:28 Who uses it
+- 0:38 What you can do
+- 1:16 Do it with MCP
+- 1:40 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:17 यह क्यों है
+- 0:28 कौन इस्तेमाल करता है
+- 0:38 आप क्या कर सकते हैं
+- 1:18 MCP से कैसे करें
+- 1:44 समापन
+
+Shown where (EN):
+- 0:05 Info and Settings drawers on a metric tile
+- 0:17 Why every metric is explained and auditable
+- 0:28 Who edits manual values
+- 0:38 Info drawer: definition, formula, computed or manual
+- 0:57 Settings drawer: manual value, Save is not clicked
+- 1:17 MCP: finance_founder_dashboard, finance_save_founder_setting
 

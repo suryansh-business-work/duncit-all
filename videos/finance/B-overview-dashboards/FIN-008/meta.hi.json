@@ -1,0 +1,168 @@
+{
+  "id": "FIN-008",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "ओवरव्यू डैशबोर्ड"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Startup Dashboard की हर टाइल में एक Info ड्रॉअर है जो मेट्रिक की परिभाषा और फ़ॉर्मूला बताता है और यह भी कि वह डेटा से निकली है या हाथ से डाली गई है, और एक Settings ड्रॉअर है जहाँ मैन्युअल वैल्यू बदली जा सकती है। इस वीडियो में दोनों ड्रॉअर खोले गए हैं। Save से पहले रुका गया है, क्योंकि रिकॉर्डिंग लाइव पोर्टल पर है और किसी वैल्यू को नहीं बदलना है।",
+  "covers": [
+    {
+      "topic": "मेट्रिक टाइल के Info और Settings ड्रॉअर",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "हर मेट्रिक की व्याख्या और ऑडिट क्यों",
+      "start": 18,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "मैन्युअल वैल्यू कौन बदलता है",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Info ड्रॉअर: परिभाषा, फ़ॉर्मूला, computed या manual",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Settings ड्रॉअर: मैन्युअल वैल्यू, Save नहीं दबाया गया",
+      "start": 57.6,
+      "time": "0:57",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: finance_founder_dashboard, finance_save_founder_setting",
+      "start": 78.4,
+      "time": "1:18",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 112.03,
+  "title": "Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर",
+  "description": "Startup Dashboard की हर टाइल में एक Info ड्रॉअर है जो मेट्रिक की परिभाषा और फ़ॉर्मूला बताता है और यह भी कि वह डेटा से निकली है या हाथ से डाली गई है, और एक Settings ड्रॉअर है जहाँ मैन्युअल वैल्यू बदली जा सकती है। इस वीडियो में दोनों ड्रॉअर खोले गए हैं। Save से पहले रुका गया है, क्योंकि रिकॉर्डिंग लाइव पोर्टल पर है और किसी वैल्यू को नहीं बदलना है।",
+  "labels": [
+    "Finance",
+    "startup dashboard",
+    "info drawer",
+    "settings drawer",
+    "manual value",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.66,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.04,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.31,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 78.07,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 104.77,
+      "time": "1:44",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_founder_dashboard",
+      "mode": "R"
+    },
+    {
+      "name": "finance_save_founder_setting",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show how the \"Conversion Rate\" metric is defined. Then, only after I confirm the value 120, save it as the manual value.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-008.hi.1080p.mp4",
+    "FIN-008.hi.720p.mp4",
+    "FIN-008.hi.480p.mp4",
+    "FIN-008.hi.360p.mp4",
+    "FIN-008.hi.srt",
+    "FIN-008.hi.vtt",
+    "FIN-008.hi.transcript.txt",
+    "FIN-008.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-008.hi.1080p.mp4",
+      "bytes": 13361943
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-008.hi.720p.mp4",
+      "bytes": 6435940
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-008.hi.480p.mp4",
+      "bytes": 3742230
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-008.hi.360p.mp4",
+      "bytes": 2435608
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on production: the Settings drawer is opened and closed without saving. The saving step is explained in the voice only."
+  ],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T16:03:32.598Z",
+  "playlist_dir": "B-overview-dashboards"
+}

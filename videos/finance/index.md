@@ -1,11 +1,11 @@
 # FINANCE portal: master video index
 
-3 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+4 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal level: Tour and MCP track | 1 | 5 |
-| B | Overview dashboards | 2 | 3 |
+| B | Overview dashboards | 3 | 3 |
 | C | Pod settlements and payout cycles | 0 | 9 |
 | D | Payments | 0 | 8 |
 | E | Failed payments | 0 | 4 |
@@ -25,6 +25,7 @@
 | FIN-001 | A | Finance Portal tour: sign in, roles and the sidebar | फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार | 2:23 | 2:32 |
 | FIN-006 | B | Finance Dashboard: KPIs and layout | फाइनेंस डैशबोर्ड: KPI और लेआउट | 1:51 | 1:57 |
 | FIN-007 | B | Startup Dashboard: founder KPIs and date range | Startup Dashboard: फाउंडर KPI और डेट रेंज | 1:57 | 2:02 |
+| FIN-008 | B | Startup Dashboard: metric Info and Settings drawers | Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर | 1:48 | 1:52 |
 
 ## What is covered where (all playlists)
 
@@ -50,3 +51,9 @@
 | Founder Overview tiles and trend lines | FIN-007 | 0:55 |
 | Category sections, Download and Customise layout | FIN-007 | 1:18 |
 | MCP: finance_founder_dashboard | FIN-007 | 1:33 |
+| Info and Settings drawers on a metric tile | FIN-008 | 0:05 |
+| Why every metric is explained and auditable | FIN-008 | 0:17 |
+| Who edits manual values | FIN-008 | 0:28 |
+| Info drawer: definition, formula, computed or manual | FIN-008 | 0:38 |
+| Settings drawer: manual value, Save is not clicked | FIN-008 | 0:57 |
+| MCP: finance_founder_dashboard, finance_save_founder_setting | FIN-008 | 1:17 |

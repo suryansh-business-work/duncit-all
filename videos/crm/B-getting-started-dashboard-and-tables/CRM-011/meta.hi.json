@@ -1,0 +1,170 @@
+{
+  "id": "CRM-011",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "शुरुआत: डैशबोर्ड और टेबल"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "कॉलम पिकर, compact और standard डेंसिटी, बाक़ी टूलबार आइकन, रिफ्रेश, और rows per page वाला पेजर; साथ में Download के सबसे नज़दीकी MCP Excel export।",
+  "covers": [
+    {
+      "topic": "टेबल टूलबार के आइकन: क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "कॉलम पिकर: कॉलम दिखाना या छिपाना",
+      "start": 44.8,
+      "time": "0:44",
+      "seg": "s04"
+    },
+    {
+      "topic": "डेंसिटी: compact और standard rows",
+      "start": 58.2,
+      "time": "0:58",
+      "seg": "s05"
+    },
+    {
+      "topic": "Download, चेंज लॉग और रिफ्रेश आइकन",
+      "start": 71.3,
+      "time": "1:11",
+      "seg": "s06"
+    },
+    {
+      "topic": "पेजर और rows per page",
+      "start": 90,
+      "time": "1:30",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: सबसे नज़दीकी tool Excel export (crm_crm_excel_export)",
+      "start": 110.1,
+      "time": "1:50",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 136.83,
+  "title": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर",
+  "description": "हर CRM टेबल के ऊपर का आइकन वाला टूलबार: कॉलम पिकर, डेंसिटी स्विच, चेंज लॉग, डाउनलोड, रिफ्रेश, और नीचे का पेजर जिसमें rows per page है। Venue Leads पर दिखाया गया है, फ़ोन, ईमेल और ओनर धुंधले हैं। अंत में सबसे नज़दीकी MCP tool है, यानी वही डेटा Excel में निकालना।",
+  "labels": [
+    "CRM",
+    "tables",
+    "columns",
+    "density",
+    "download",
+    "refresh",
+    "pager",
+    "Venue Leads",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 22.86,
+      "time": "0:22",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 35.21,
+      "time": "0:35",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 44.47,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 109.82,
+      "time": "1:49",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 126.11,
+      "time": "2:06",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_excel_export",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Export my venue leads as an Excel file.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-011.hi.1080p.mp4",
+    "CRM-011.hi.720p.mp4",
+    "CRM-011.hi.480p.mp4",
+    "CRM-011.hi.360p.mp4",
+    "CRM-011.hi.srt",
+    "CRM-011.hi.vtt",
+    "CRM-011.hi.transcript.txt",
+    "CRM-011.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-011.hi.1080p.mp4",
+      "bytes": 19009848
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-011.hi.720p.mp4",
+      "bytes": 9057768
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-011.hi.480p.mp4",
+      "bytes": 5055480
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-011.hi.360p.mp4",
+      "bytes": 3287430
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only; phone, email and owner columns are blurred at page level. needs_decision: Download is only hovered, not clicked, so no file is produced and no export job can start; the bin icon (delete all matching rows) is never clicked.",
+    "There is no MCP tool for table toolbar settings. The closest, crm_crm_excel_export, is shown as the way to take the same data out through the assistant."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T15:53:10.496Z",
+  "playlist_dir": "B-getting-started-dashboard-and-tables"
+}

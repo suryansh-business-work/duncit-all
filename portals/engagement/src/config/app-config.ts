@@ -10,11 +10,12 @@ export const appConfig = {
   key: 'engagement',
   name: 'Engagement',
   fullName: 'Duncit Engagement',
-  tagline: 'Duncit engagement, in one place.',
+  tagline: 'Every onboarded partner, and how engaged they are.',
   taglineKey: 'shell.portal.engagement.tagline',
   promoTitle: 'All engagement, one console',
   promoTitleKey: 'shell.portal.engagement.promoTitle',
-  promoText: 'The home of Duncit engagement. Its first screens are on the way.',
+  promoText:
+    'Hosts, venues, club admins and Partner Brands with their pods, sales, clickstream and issues. Call the quiet ones and send lists to Marketing.',
   promoTextKey: 'shell.portal.engagement.promoText',
   portalLabel: 'Engagement Portal',
   loginImage:
@@ -24,6 +25,10 @@ export const appConfig = {
   tokenKey: 'engagement_token',
   colorModeKey: 'engagement_color_mode',
   accent: { light: '#f9a8d4', main: '#db2777', hover: '#be185d', active: '#9d174d' },
-  nav: [{ label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/', icon: 'dashboard' }],
+  nav: [
+    { label: 'Dashboard', labelKey: 'shell.nav.dashboard', to: '/', icon: 'dashboard' },
+    { label: 'Partners', labelKey: 'shell.nav.partners', to: '/partners', icon: 'handshake' },
+    { label: 'Settings', labelKey: 'shell.nav.settings', to: '/settings', icon: 'settings' },
+  ],
   modules: [],
 } satisfies AppConfig;

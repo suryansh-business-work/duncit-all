@@ -174,6 +174,64 @@ export async function attachBuild(token: string, versionId: string, buildId: str
   await asc.patch(token, `/appStoreVersions/${versionId}/relationships/build`, { type: 'builds', id: buildId });
 }
 
+/** Apple holds a build of this version but has not finished processing it: not a failure, try again later. */
+export class BuildNotReadyError extends Error {
+  constructor(versionString: string) {
+    super(`Apple is still processing the build of version ${versionString} — checking again shortly.`);
+    this.name = 'BuildNotReadyError';
+  }
+}
+
+/** The build the version carries now, or null. */
+async function attachedBuildId(token: string, versionId: string): Promise<string | null> {
+  const res = await asc.get(token, `/appStoreVersions/${versionId}/build`);
+  return res.data?.id ? String(res.data.id) : null;
+}
+
+/** The newest processed build of a version string, and whether any is still processing. */
+async function latestBuildOf(token: string, appId: string, versionString: string): Promise<{ ready: string | null; processing: boolean }> {
+  const query = new URLSearchParams({
+    'filter[app]': appId,
+    'filter[preReleaseVersion.version]': versionString,
+    'fields[builds]': 'processingState,version',
+    sort: '-uploadedDate',
+    limit: '10',
+  });
+  const builds = recordsOf((await asc.get(token, `/builds?${query}`)).data);
+  const ready = builds.find((b) => b.attributes?.processingState === 'VALID');
+  return { ready: ready ? String(ready.id) : null, processing: builds.some((b) => b.attributes?.processingState === 'PROCESSING') };
+}
+
+/**
+ * Make sure the version carries a build. The build a push just processed
+ * (`preferredBuildId`) is attached when the version has another or none; with
+ * no preferred build the version keeps the one it has, else takes the newest
+ * processed build of its version string. A build Apple is still processing
+ * throws BuildNotReadyError, so the push waits instead of failing; none at all
+ * is an error that says so.
+ */
+export async function ensureBuildAttached(
+  token: string,
+  appId: string,
+  versionId: string,
+  versionString: string,
+  preferredBuildId = ''
+): Promise<void> {
+  const attached = await attachedBuildId(token, versionId);
+  if (attached && (!preferredBuildId || attached === preferredBuildId)) return;
+  if (preferredBuildId) {
+    await attachBuild(token, versionId, preferredBuildId);
+    return;
+  }
+  const latest = await latestBuildOf(token, appId, versionString);
+  if (latest.ready) {
+    await attachBuild(token, versionId, latest.ready);
+    return;
+  }
+  if (latest.processing) throw new BuildNotReadyError(versionString);
+  throw new Error(`App Store Connect holds no build of version ${versionString} yet — upload one first.`);
+}
+
 /** Description, keywords, what's new and URLs for the listing's locale. Returns the localization id. */
 export async function upsertVersionLocalization(
   token: string,

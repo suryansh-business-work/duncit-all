@@ -1,6 +1,8 @@
 import {
   attachBuild,
+  BuildNotReadyError,
   draftAppInfo,
+  ensureBuildAttached,
   ensureAppStoreVersion,
   listCategories,
   openAppStoreVersion,
@@ -149,6 +151,51 @@ describe('attachBuild', () => {
   it('points the version at the processed build', async () => {
     await attachBuild('t', 'v1', 'b1');
     expect(patch).toHaveBeenCalledWith('t', '/appStoreVersions/v1/relationships/build', { type: 'builds', id: 'b1' });
+  });
+});
+
+describe('ensureBuildAttached', () => {
+  /** The version's build, then Apple's builds of that version string. */
+  const apple = (attached: unknown, builds: unknown[] = []) =>
+    get.mockImplementation(async (_t: string, path: string) => (path.startsWith('/builds?') ? { data: builds } : { data: attached }));
+
+  it('leaves a version alone that already carries the build it is for', async () => {
+    apple({ id: 'b1' });
+    await ensureBuildAttached('t', 'app1', 'v1', '1.3.0', 'b1');
+    await ensureBuildAttached('t', 'app1', 'v1', '1.3.0');
+    expect(patch).not.toHaveBeenCalled();
+  });
+
+  it('attaches the build that was just processed when the version has another or none', async () => {
+    apple({ id: 'old' });
+    await ensureBuildAttached('t', 'app1', 'v1', '1.3.0', 'b1');
+    apple(null);
+    await ensureBuildAttached('t', 'app1', 'v1', '1.3.0', 'b1');
+    expect(patch).toHaveBeenCalledTimes(2);
+    expect(patch).toHaveBeenLastCalledWith('t', '/appStoreVersions/v1/relationships/build', { type: 'builds', id: 'b1' });
+    expect(get.mock.calls.every(([, path]) => !path.startsWith('/builds?'))).toBe(true);
+  });
+
+  it('takes the newest processed build of the version string when none is named', async () => {
+    apple(null, [{ id: 'b3', attributes: { processingState: 'PROCESSING' } }, { id: 'b2', attributes: { processingState: 'VALID' } }, { id: 'b1', attributes: { processingState: 'VALID' } }]);
+    await ensureBuildAttached('t', 'app1', 'v1', '1.3.0');
+    expect(patch).toHaveBeenCalledWith('t', '/appStoreVersions/v1/relationships/build', { type: 'builds', id: 'b2' });
+    const query = new URLSearchParams(String(get.mock.calls.find(([, path]) => path.startsWith('/builds?'))?.[1]).split('?')[1]);
+    expect(Object.fromEntries(query)).toMatchObject({ 'filter[app]': 'app1', 'filter[preReleaseVersion.version]': '1.3.0', sort: '-uploadedDate' });
+  });
+
+  it('asks to be tried again while Apple is still processing the only build', async () => {
+    apple({}, [{ id: 'b3', attributes: { processingState: 'PROCESSING' } }]);
+    await expect(ensureBuildAttached('t', 'app1', 'v1', '1.3.0')).rejects.toThrow(BuildNotReadyError);
+    await expect(ensureBuildAttached('t', 'app1', 'v1', '1.3.0')).rejects.toThrow('still processing the build of version 1.3.0');
+    expect(patch).not.toHaveBeenCalled();
+  });
+
+  it('says so when Apple holds no usable build of the version, or answers with no list', async () => {
+    apple(null, [{ id: 'b1', attributes: { processingState: 'FAILED' } }, { id: 'b0' }]);
+    await expect(ensureBuildAttached('t', 'app1', 'v1', '1.3.0')).rejects.toThrow('holds no build of version 1.3.0 yet');
+    get.mockResolvedValue({});
+    await expect(ensureBuildAttached('t', 'app1', 'v1', '1.3.0')).rejects.toThrow('holds no build of version 1.3.0 yet');
   });
 });
 

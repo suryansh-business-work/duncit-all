@@ -34,7 +34,7 @@ jest.mock('@modules/platform/appBuild/ascListing.gateway', () => ({
   ensureAppStoreVersion: jest.fn(),
   upsertVersionLocalization: jest.fn(),
   upsertReviewDetail: jest.fn(),
-  attachBuild: jest.fn(),
+  ensureBuildAttached: jest.fn(),
 }));
 jest.mock('@modules/platform/appBuild/ascScreenshots.gateway', () => ({
   ...jest.requireActual('@modules/platform/appBuild/ascScreenshots.gateway'),
@@ -128,7 +128,7 @@ const GATEWAYS = [
   listings.ensureAppStoreVersion,
   listings.upsertVersionLocalization,
   listings.upsertReviewDetail,
-  listings.attachBuild,
+  listings.ensureBuildAttached,
   syncScreenshotSet,
   openReviewSubmission,
   addVersionToSubmission,
@@ -546,7 +546,7 @@ describe('resumeAppStoreReleases — each step', () => {
     expect(syncScreenshotSet).toHaveBeenCalledWith('asc-token', 'loc-1', 'APP_IPHONE_67', [{ url: 'https://cdn/iphone-1.png' }]);
     expect(syncScreenshotSet).toHaveBeenCalledWith('asc-token', 'loc-1', 'APP_IPAD_PRO_3GEN_129', [{ url: 'https://cdn/ipad-1.png' }]);
     expect(listings.upsertReviewDetail).toHaveBeenCalledWith('asc-token', 'version-1', appleListing.review);
-    expect(listings.attachBuild).toHaveBeenCalledWith('asc-token', 'version-1', 'asc-build-1');
+    expect(listings.ensureBuildAttached).toHaveBeenCalledWith('asc-token', 'app-1', 'version-1', '1.5.0', 'asc-build-1');
     expect(openReviewSubmission).toHaveBeenCalledWith('asc-token', 'app-1');
     expect(addVersionToSubmission).toHaveBeenCalledWith('asc-token', 'submission-1', 'version-1');
     expect(submitForReview).toHaveBeenCalledWith('asc-token', 'submission-1');

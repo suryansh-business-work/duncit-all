@@ -37,7 +37,8 @@ jest.mock('@modules/platform/mobileApp/releasePolicy', () => ({
 
 import { logs } from '@observability/log';
 import { AppBuildModel } from '../../appBuild.model';
-import { pushBuildToAppStore } from '../../appStoreRelease.service';
+import { pushBuildToAppStore, resumeAppStoreReleases } from '../../appStoreRelease.service';
+import { pendingSteps } from '../../appStoreRelease.steps';
 import { asc, AscError } from '../../appStoreConnect.gateway';
 import { StoreReleaseIssueModel } from '../../storeRelease.model';
 import { requireAscConfig } from '../../iosSigning.service';
@@ -219,5 +220,58 @@ describe('what an App Review push reports', () => {
     }
     await new Promise((resolve) => setTimeout(resolve, 100));
     expect(entry).toMatchObject({ status: 'RELEASED', steps: [] });
+  });
+});
+
+describe('a push that finds no build id on its row', () => {
+  /** Resumed at the listing step with nothing recorded about the build, as a row from an older server would be. */
+  async function resumed() {
+    const stale = new Date(Date.now() - 10 * 60_000);
+    const build = await AppBuildModel.create({
+      build_no: 'IOS-88',
+      platform: 'IOS',
+      status: 'SUCCESS',
+      app_env: 'PRODUCTION',
+      version: '1.88.44',
+      build_number: '44',
+      artifacts: [{ kind: 'IPA', name: 'duncit.ipa', file_id: 'duncit.ipa' }],
+      app_store_releases: [
+        { track: 'APP_STORE', status: 'PUSHING', step: 'LISTING', stage: 'Applying the store listing', asc_app_id: 'app-1', steps: pendingSteps('APP_STORE'), by: 'ops@duncit.com', started_at: stale, heartbeat_at: stale },
+      ],
+    });
+    await resumeAppStoreReleases();
+    return build.id as string;
+  }
+  const entryOf = async (id: string) => (await AppBuildModel.findById(id).lean())!.app_store_releases[0];
+  const until = async (done: (e: Awaited<ReturnType<typeof entryOf>>) => boolean, id: string) => {
+    let entry = await entryOf(id);
+    for (let i = 0; i < 500 && !done(entry); i += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      entry = await entryOf(id);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    return entryOf(id);
+  };
+
+  it('attaches the newest processed build of the version and submits it', async () => {
+    use(fakeAsc({ builds: [{ id: 'b-ready', version: '1.88.44', buildNumber: '44', processingState: 'VALID' }] }));
+    const entry = await until((e) => e.status !== 'PUSHING', await resumed());
+    expect(entry).toMatchObject({ status: 'RELEASED', error: '' });
+    expect(store.versions.at(-1)).toMatchObject({ versionString: '1.88.44', buildId: 'b-ready' });
+  });
+
+  it('says Apple is still processing it and waits, instead of failing', async () => {
+    use(fakeAsc({ builds: [{ id: 'b-busy', version: '1.88.44', buildNumber: '44', processingState: 'PROCESSING' }] }));
+    const entry = await until((e) => e.stage.includes('still processing'), await resumed());
+    expect(entry).toMatchObject({ status: 'PUSHING', error: '', stage: expect.stringContaining('Apple is still processing the build of version 1.88.44') });
+    expect(statuses(entry)).toEqual(['VERSION:DONE', 'BUILD:PENDING', 'LISTING:PENDING', 'REVIEW:PENDING']);
+    expect(store.submitted).toEqual([]);
+  });
+
+  it('fails the build step with a plain reason when Apple holds no build of the version', async () => {
+    use(fakeAsc({ builds: [{ id: 'b-old', version: '1.80.0', buildNumber: '1', processingState: 'FAILED' }] }));
+    const entry = await until((e) => e.status !== 'PUSHING', await resumed());
+    expect(entry).toMatchObject({ status: 'FAILED', error: 'App Store Connect holds no build of version 1.88.44 yet — upload one first.' });
+    expect(statuses(entry)).toEqual(['VERSION:DONE', 'BUILD:FAILED', 'LISTING:PENDING', 'REVIEW:PENDING']);
   });
 });

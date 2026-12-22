@@ -1,5 +1,6 @@
 import { APP_STORE_SUBMIT_STEPS, AppBuildModel, type AppStoreStepKey, type IAppBuild, type IAppBuildAppStoreRelease, type IAppStoreStepState } from './appBuild.model';
 import { isTransientAscError } from './appStoreConnect.gateway';
+import { BuildNotReadyError } from './ascListing.gateway';
 
 /**
  * What an App Review push has really done, step by step. A row says "submitted"
@@ -19,7 +20,7 @@ const withStep = (steps: IAppStoreStepState[], next: IAppStoreStepState): IAppSt
     return { key, status: known?.status ?? 'PENDING', detail: known?.detail ?? '' };
   });
 
-/** Run one step and record how it ended. A busy Apple is retried, so that is not a failed step. */
+/** Run one step and record how it ended. A busy Apple, or a build still processing, is retried, so that is not a failed step. */
 export async function trackedStep<T>(
   build: IAppBuild,
   index: number,
@@ -38,7 +39,7 @@ export async function trackedStep<T>(
   try {
     result = await run();
   } catch (err) {
-    if (!isTransientAscError(err)) await record('FAILED', err instanceof Error ? err.message : String(err));
+    if (!isTransientAscError(err) && !(err instanceof BuildNotReadyError)) await record('FAILED', err instanceof Error ? err.message : String(err));
     throw err;
   }
   await record('DONE', '');

@@ -185,7 +185,16 @@ async function stepListing(build: IAppBuild, index: number, entry: IAppBuildAppS
     listings.ensureAppStoreVersion(token, entry.asc_app_id, build.version, listing.copyright, releaseType)
   );
   await patch(build.id, index, { version_id: version.id });
-  await trackedStep(build, index, entry, 'BUILD', () => listings.attachBuild(token, version.id, entry.asc_build_id));
+  try {
+    await trackedStep(build, index, entry, 'BUILD', () =>
+      listings.ensureBuildAttached(token, entry.asc_app_id, version.id, build.version, entry.asc_build_id)
+    );
+  } catch (err) {
+    // Not a failure: Apple has the build and is still processing it. Say so and come back.
+    if (!(err instanceof listings.BuildNotReadyError)) throw err;
+    await patch(build.id, index, { stage: err.message });
+    return 'WAIT';
+  }
   await trackedStep(build, index, entry, 'LISTING', async () => {
     await writeDraftAppInfo(build, token, entry.asc_app_id, listing);
     await writeAppleVersionListing(token, version, doc, listing);

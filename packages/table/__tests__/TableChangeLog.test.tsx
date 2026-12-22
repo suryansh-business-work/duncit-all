@@ -102,6 +102,14 @@ describe('DuncitTable change log', () => {
     // The detailed view (Finance) names the account and where the change came from.
     expect(within(drawer).getByText('meera@duncit.com')).toBeInTheDocument();
     expect(within(drawer).getByText('203.0.113.7')).toBeInTheDocument();
+    // The grid is auto-height and clips, so the pager only stays reachable when the table sits in a
+    // scrolling box of its own rather than being squeezed into the drawer's fixed height.
+    const scroll = within(drawer).getByTestId('change-log-scroll');
+    expect(getComputedStyle(scroll).overflowY).toBe('auto');
+    expect(getComputedStyle(scroll).minHeight).toBe('0px');
+    expect(within(scroll).getByTestId('table-pagination')).toBeInTheDocument();
+    expect(within(scroll).getByTestId('table-page-next')).toBeInTheDocument();
+    expect(within(scroll).getByTestId('table-page-previous')).toBeInTheDocument();
     // The log's own grid offers no log of itself.
     expect(within(drawer).queryByTestId('table-change-logs')).toBeNull();
 

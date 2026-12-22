@@ -127,6 +127,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   // The Duncit CRM app is the same console on a phone, so its operations count too.
   { connector: 'crm', sources: ['portals/crm/src', 'app/crm-app/src', STRATEGIC_NEARBY], atLeast: 150, chrome: APP_CHROME },
   { connector: 'ecomm-portal', sources: ['portals/ecomm-portal/src'], atLeast: 45 },
+  { connector: 'engagement', sources: ['portals/engagement/src'], atLeast: 13 },
   { connector: 'employee', sources: ['portals/employee/src'], atLeast: 12 },
   // Settings › Slack alerts mounts the card from @duncit/slack/mui.
   { connector: 'finance', sources: ['portals/finance/src', SLACK_ALERTS], atLeast: 50 },
@@ -440,7 +441,6 @@ describe('a console-shared operation', () => {
  */
 const UNREAD_FRONTENDS: Readonly<Record<string, string>> = {
   'portals/developers': 'manages a person’s own API keys; apiKeyTypeDefs is kept out of MCP whole',
-  'portals/engagement': 'has no screens yet, so it sends no GraphQL operation',
   'portals/learning': 'has no screens yet, so it sends no GraphQL operation',
 };
 
@@ -476,10 +476,6 @@ describe('every front end in the repository', () => {
     const operations = operationsOf('portals/developers/src');
     expect(operations.length).toBeGreaterThan(0);
     expect(operations.filter((operation) => !skipped.has(operation))).toEqual([]);
-  });
-
-  it('the Engagement portal sends no GraphQL document', () => {
-    expect(operationsOf('portals/engagement/src')).toEqual([]);
   });
 
   it('the Learning portal sends no GraphQL document', () => {

@@ -34,6 +34,12 @@ export const MCP_CATEGORIES = [
   { key: 'partner-brand', label: 'Partner brands', description: 'Partner Brand products, inventory, reviews, pod-shop carts, orders and returns (partners-app.duncit.com/ecomm-brand).' },
   { key: 'ecomm-store', label: 'E-commerce store', description: 'The pet store at ecomm.duncit.com — its catalogue, orders and shipping. Separate from partner brands.' },
   { key: 'engagement', label: 'Engagement', description: 'Member referral codes, leaderboard, membership, badges and posts.' },
+  {
+    key: 'partner-engagement',
+    label: 'Partner engagement',
+    description:
+      'The Engagement console: every onboarded host, venue, club admin and Partner Brand with their pods, units sold, last activity, clickstream, app errors, tickets and calls; the dashboard, logging and placing calls, sending partners to a Marketing audience, and when a partner counts as inactive.',
+  },
   { key: 'challenges', label: 'Challenges', description: 'Challenges, challenge tools and pod challenges.' },
   { key: 'gig-jobs', label: 'Gig jobs', description: 'Gigs, freelancers and their interests.' },
   { key: 'ai', label: 'AI', description: 'The AI portal dashboard, AI features, the prompt library, usage, monitoring, automations and the Agent.' },
@@ -265,6 +271,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   membershipTypeDefs: 'engagement',
   badgeTypeDefs: 'engagement',
   postTypeDefs: 'engagement',
+  partnerEngagementTypeDefs: 'partner-engagement',
 
   challengeTypeDefs: 'challenges',
   challengeToolTypeDefs: 'challenges',

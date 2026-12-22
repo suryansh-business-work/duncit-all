@@ -19011,6 +19011,274 @@ export type EmployeeTargetTablePage = {
   total: Scalars['Int']['output'];
 };
 
+export type EngagementAudienceInput = {
+  /** At most 500 characters. */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** At most 120 characters. */
+  name: Scalars['String']['input'];
+  /** 1 to 1000 Engagement rows; partners with no linked account are skipped. */
+  partner_ids: Array<Scalars['ID']['input']>;
+};
+
+export type EngagementAudienceResult = {
+  __typename?: 'EngagementAudienceResult';
+  /** People added. */
+  added: Scalars['Int']['output'];
+  /** The Marketing audience list. */
+  list_id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  /** Partners left out: no linked account, or the account was closed. */
+  skipped: Scalars['Int']['output'];
+};
+
+/** A call or email logged with a partner. */
+export type EngagementCall = {
+  __typename?: 'EngagementCall';
+  /** Who logged it. */
+  by: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  duration_seconds: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  notes: Scalars['String']['output'];
+  recording_url: Scalars['String']['output'];
+  /** How it went (CONNECTED, NO_ANSWER, ...) or where a recorded call stands. */
+  status: Scalars['String']['output'];
+  target: Scalars['String']['output'];
+  type: Scalars['String']['output'];
+};
+
+export type EngagementDashboard = {
+  __typename?: 'EngagementDashboard';
+  inactive_after_days: Scalars['Int']['output'];
+  kinds: Array<EngagementKindStats>;
+  /** When the numbers were last refreshed. */
+  refreshed_at?: Maybe<Scalars['String']['output']>;
+  total: EngagementKindStats;
+};
+
+export type EngagementDay = {
+  __typename?: 'EngagementDay';
+  /** YYYY-MM-DD */
+  date: Scalars['String']['output'];
+  events: Scalars['Int']['output'];
+};
+
+export type EngagementEvent = {
+  __typename?: 'EngagementEvent';
+  at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  platform: Scalars['String']['output'];
+  screen: Scalars['String']['output'];
+  type: Scalars['String']['output'];
+};
+
+/** One kind's totals on the dashboard (kind ALL for every partner). */
+export type EngagementKindStats = {
+  __typename?: 'EngagementKindStats';
+  inactive: Scalars['Int']['output'];
+  kind: Scalars['String']['output'];
+  never_contacted: Scalars['Int']['output'];
+  open_tickets: Scalars['Int']['output'];
+  partners: Scalars['Int']['output'];
+  pods_conducted: Scalars['Int']['output'];
+  pods_last_30d: Scalars['Int']['output'];
+  pods_total: Scalars['Int']['output'];
+  revenue: Scalars['Float']['output'];
+  units_sold: Scalars['Int']['output'];
+};
+
+export type EngagementLog = {
+  __typename?: 'EngagementLog';
+  at?: Maybe<Scalars['String']['output']>;
+  component: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  level: Scalars['String']['output'];
+  /** The error message, with emails, phones and secrets masked. */
+  message: Scalars['String']['output'];
+  page: Scalars['String']['output'];
+  platform: Scalars['String']['output'];
+};
+
+/** One onboarded partner and their engagement numbers, refreshed every 30 minutes. */
+export type EngagementPartner = {
+  __typename?: 'EngagementPartner';
+  calls_count: Scalars['Int']['output'];
+  city: Scalars['String']['output'];
+  /** Club admin: how many clubs they run. */
+  clubs_count: Scalars['Int']['output'];
+  email: Scalars['String']['output'];
+  /** App errors logged for them in the last 30 days. */
+  errors_30d: Scalars['Int']['output'];
+  /** Clickstream events in the last 30 days. */
+  events_30d: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  /** No activity within the Settings window (Engagement > Settings). */
+  inactive: Scalars['Boolean']['output'];
+  is_active: Scalars['Boolean']['output'];
+  kind: EngagementPartnerKind;
+  /** The latest of account activity, a clickstream event, a pod held and a sale. */
+  last_activity_at?: Maybe<Scalars['String']['output']>;
+  last_contacted_at?: Maybe<Scalars['String']['output']>;
+  last_event_at?: Maybe<Scalars['String']['output']>;
+  /** When their last pod took place. */
+  last_pod_at?: Maybe<Scalars['String']['output']>;
+  last_sale_at?: Maybe<Scalars['String']['output']>;
+  /** When their account was last used (any app or portal). */
+  last_seen_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  next_pod_at?: Maybe<Scalars['String']['output']>;
+  onboarded_at?: Maybe<Scalars['String']['output']>;
+  open_tickets: Scalars['Int']['output'];
+  orders_count: Scalars['Int']['output'];
+  phone: Scalars['String']['output'];
+  /** Where they have used Duncit: ANDROID, IOS, WEB. */
+  platforms: Array<Scalars['String']['output']>;
+  /** Pods settled after they happened (completed). */
+  pods_conducted: Scalars['Int']['output'];
+  pods_last_30d: Scalars['Int']['output'];
+  /** Pods hosted (host), held at the venue (venue) or run in their clubs (club admin); cancelled and test pods left out. */
+  pods_total: Scalars['Int']['output'];
+  pods_upcoming: Scalars['Int']['output'];
+  /** The Host, Venue, Club Admin or Partner Brand record. */
+  ref_id: Scalars['ID']['output'];
+  ref_no: Scalars['String']['output'];
+  refreshed_at?: Maybe<Scalars['String']['output']>;
+  /** Problem reports they sent from the status page. */
+  reports_total: Scalars['Int']['output'];
+  revenue: Scalars['Float']['output'];
+  sessions_30d: Scalars['Int']['output'];
+  tickets_total: Scalars['Int']['output'];
+  /** Partner Brand: units sold, cancelled, failed and returned-to-origin orders left out. */
+  units_sold: Scalars['Int']['output'];
+  /** The partner's own Duncit account, when one is linked. */
+  user_id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type EngagementPartnerActivity = {
+  __typename?: 'EngagementPartnerActivity';
+  /** Events per day over the last 30 days. */
+  days: Array<EngagementDay>;
+  /** The latest 50 clickstream events. */
+  events: Array<EngagementEvent>;
+  /** The latest 20 sessions. */
+  sessions: Array<EngagementSession>;
+  /** The 10 screens they used most in the last 30 days. */
+  top_screens: Array<EngagementScreen>;
+};
+
+export type EngagementPartnerIssues = {
+  __typename?: 'EngagementPartnerIssues';
+  /** The latest 50 app errors and warnings. */
+  logs: Array<EngagementLog>;
+  reports: Array<EngagementReport>;
+  tickets: Array<EngagementTicket>;
+};
+
+/** Which kind of onboarded partner an Engagement row is about. */
+export type EngagementPartnerKind =
+  /** A Partner Brand (partners-app ecomm-brand). */
+  | 'BRAND'
+  | 'CLUB_ADMIN'
+  | 'HOST'
+  | 'VENUE';
+
+export type EngagementPartnerPods = {
+  __typename?: 'EngagementPartnerPods';
+  /** The last 12 months, oldest first. */
+  months: Array<EngagementPodMonth>;
+  /** The latest 50 pods. */
+  pods: Array<EngagementPod>;
+  /** Partner Brand: its 10 best-selling products. */
+  products: Array<EngagementProduct>;
+};
+
+export type EngagementPartnersPage = {
+  __typename?: 'EngagementPartnersPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<EngagementPartner>;
+  total: Scalars['Int']['output'];
+};
+
+export type EngagementPod = {
+  __typename?: 'EngagementPod';
+  attendees: Scalars['Int']['output'];
+  completed_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  starts_at?: Maybe<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+};
+
+export type EngagementPodMonth = {
+  __typename?: 'EngagementPodMonth';
+  conducted: Scalars['Int']['output'];
+  /** YYYY-MM */
+  month: Scalars['String']['output'];
+  total: Scalars['Int']['output'];
+};
+
+export type EngagementProduct = {
+  __typename?: 'EngagementProduct';
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  revenue: Scalars['Float']['output'];
+  units: Scalars['Int']['output'];
+};
+
+export type EngagementReport = {
+  __typename?: 'EngagementReport';
+  created_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  impact: Scalars['String']['output'];
+  message: Scalars['String']['output'];
+  page_url: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+};
+
+export type EngagementScreen = {
+  __typename?: 'EngagementScreen';
+  screen: Scalars['String']['output'];
+  views: Scalars['Int']['output'];
+};
+
+export type EngagementSession = {
+  __typename?: 'EngagementSession';
+  clicks: Scalars['Int']['output'];
+  ended_at?: Maybe<Scalars['String']['output']>;
+  errors: Scalars['Int']['output'];
+  events: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  platform: Scalars['String']['output'];
+  started_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type EngagementSettings = {
+  __typename?: 'EngagementSettings';
+  /** Whether an inactive partner's row is shown in red. */
+  highlight_inactive: Scalars['Boolean']['output'];
+  /** A partner with no activity for this many days is inactive. */
+  inactive_after_days: Scalars['Int']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type EngagementSettingsInput = {
+  highlight_inactive?: InputMaybe<Scalars['Boolean']['input']>;
+  /** 1 to 365. */
+  inactive_after_days?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type EngagementTicket = {
+  __typename?: 'EngagementTicket';
+  category: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  last_message_at?: Maybe<Scalars['String']['output']>;
+  priority: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+  subject: Scalars['String']['output'];
+};
+
 export type EntityAnalytics = {
   __typename?: 'EntityAnalytics';
   breakdowns: Array<AnalyticsBreakdown>;
@@ -26238,6 +26506,16 @@ export type LocationZoneInput = {
   zone_name: Scalars['String']['input'];
 };
 
+export type LogEngagementCallInput = {
+  /** 0 to 600. */
+  minutes?: InputMaybe<Scalars['Int']['input']>;
+  /** At most 1000 characters. */
+  notes?: InputMaybe<Scalars['String']['input']>;
+  /** CONNECTED, NO_ANSWER, BUSY, CALL_BACK, NOT_INTERESTED or WRONG_NUMBER. */
+  outcome: Scalars['String']['input'];
+  partner_id: Scalars['ID']['input'];
+};
+
 export type LogStoreRejectionInput = {
   /** Which app was rejected. Left out, the member app. */
   app?: InputMaybe<AppBuildApp>;
@@ -29823,6 +30101,8 @@ export type Mutation = {
   createEmailTemplate: EmailTemplate;
   /** File a new claim. It starts PENDING and is worth nothing until Finance decides. */
   createEmployeeExpense: EmployeeExpense;
+  /** Engagement console: make a fixed Marketing audience of the selected partners' accounts. */
+  createEngagementAudience: EngagementAudienceResult;
   createEnvEntry: EnvEntry;
   createExpense: Expense;
   createExpenseOption: ExpenseOption;
@@ -30742,6 +31022,8 @@ export type Mutation = {
   lockEnvAccess: EnvAccessStatus;
   /** Record a call made or taken on the phone's own SIM against a lead, once per client_call_id. CRM staff only. */
   logCrmDeviceCall: CommunicationLog;
+  /** Engagement console: log a call made to a partner, with how it went. */
+  logEngagementCall: UserContactAction;
   /**
    * Record a rejection the store's API could not report, with the reviewer's
    * words. The advice is written at once and the notices go out. Tech/Super
@@ -31132,6 +31414,8 @@ export type Mutation = {
   refreshBankVerification: Verification;
   /** Read a Vobiz call's cost again from its call record (it is read automatically after each call). Returns the updated log. */
   refreshCrmCallCost?: Maybe<CommunicationLog>;
+  /** Engagement console: re-read every partner's numbers now. Returns how many rows were written. */
+  refreshEngagementPartners: Scalars['Int']['output'];
   /** Pull the latest courier tracking for an order now. */
   refreshGiftCardOrderTracking: GiftCardAdminOrder;
   /** Ops: pull the latest tracking from ShipRocket. */
@@ -32451,6 +32735,8 @@ export type Mutation = {
    * password does not belong there.
    */
   startE2eRun: E2eRunStart;
+  /** Engagement console: a recorded call through Duncit's line to the partner's own number. */
+  startEngagementCall: UserContactAction;
   /** Public (duncit.com): begin a response; returns its secret token. */
   startExternalSurvey: ExternalSurveySession;
   /** Google's consent screen for connecting (or reconnecting) a Google account. Open the returned link in a browser and sign in; the browser comes back to Marketing › Google Drive. */
@@ -33022,6 +33308,8 @@ export type Mutation = {
   updateEmployeeTarget: EmployeeTarget;
   /** Change the month-end reminder window. Values outside the allowed range are clamped. */
   updateEmployeeTargetSettings: EmployeeTargetSettings;
+  /** Engagement console: change when a partner counts as inactive. */
+  updateEngagementSettings: EngagementSettings;
   /** Set how many times an entry of each category may be tested per window. */
   updateEnvAttemptSettings: EnvAttemptSettings;
   updateEnvEntry: EnvEntry;
@@ -35125,6 +35413,11 @@ export type MutationCreateEmailTemplateArgs = {
 
 export type MutationCreateEmployeeExpenseArgs = {
   input: EmployeeExpenseInput;
+};
+
+
+export type MutationCreateEngagementAudienceArgs = {
+  input: EngagementAudienceInput;
 };
 
 
@@ -37573,6 +37866,11 @@ export type MutationLinkGoogleAccountArgs = {
 
 export type MutationLogCrmDeviceCallArgs = {
   input: CrmDeviceCallInput;
+};
+
+
+export type MutationLogEngagementCallArgs = {
+  input: LogEngagementCallInput;
 };
 
 
@@ -41446,6 +41744,12 @@ export type MutationStartE2eRunArgs = {
 };
 
 
+export type MutationStartEngagementCallArgs = {
+  notes?: InputMaybe<Scalars['String']['input']>;
+  partner_id: Scalars['ID']['input'];
+};
+
+
 export type MutationStartExternalSurveyArgs = {
   input: StartExternalSurveyInput;
 };
@@ -43051,6 +43355,11 @@ export type MutationUpdateEmployeeTargetArgs = {
 
 export type MutationUpdateEmployeeTargetSettingsArgs = {
   input: EmployeeTargetSettingsInput;
+};
+
+
+export type MutationUpdateEngagementSettingsArgs = {
+  input: EngagementSettingsInput;
 };
 
 
@@ -54397,6 +54706,22 @@ export type Query = {
   employeeTargetSettings: EmployeeTargetSettings;
   /** Targets console: every live monthly employee target (DUNCIT TABLE CONTRACT v1), newest month first. */
   employeeTargetsTable: EmployeeTargetTablePage;
+  /** Engagement console: totals per partner kind. */
+  engagementDashboard: EngagementDashboard;
+  /** Engagement console: one partner's row. */
+  engagementPartner: EngagementPartner;
+  /** Engagement console: one partner's clickstream. */
+  engagementPartnerActivity: EngagementPartnerActivity;
+  /** Engagement console: calls and emails logged with one partner. */
+  engagementPartnerCalls: Array<EngagementCall>;
+  /** Engagement console: one partner's app errors, support tickets and problem reports. */
+  engagementPartnerIssues: EngagementPartnerIssues;
+  /** Engagement console: one partner's pods (or a brand's products). */
+  engagementPartnerPods: EngagementPartnerPods;
+  /** Engagement console: every onboarded partner (DUNCIT TABLE CONTRACT v1). inactive_only keeps the ones with no activity in the Settings window. */
+  engagementPartnersTable: EngagementPartnersPage;
+  /** Engagement console: when a partner counts as inactive. */
+  engagementSettings: EngagementSettings;
   /**
    * One Analytics console page: tiles, trends, breakdowns and a ranking. Either a preset days
    * (clamped to 7-365) or a calendar range from-to (yyyy-MM-dd in the admin zone, inclusive,
@@ -59203,6 +59528,37 @@ export type QueryEmployeeTargetArgs = {
 
 
 export type QueryEmployeeTargetsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryEngagementPartnerArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryEngagementPartnerActivityArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryEngagementPartnerCallsArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryEngagementPartnerIssuesArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryEngagementPartnerPodsArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryEngagementPartnersTableArgs = {
+  inactive_only?: InputMaybe<Scalars['Boolean']['input']>;
   query?: InputMaybe<TableQueryInput>;
 };
 

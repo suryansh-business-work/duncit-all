@@ -62,6 +62,7 @@ import { startCheckoutNudgeScheduler } from '@modules/finance/payment/payment.ch
 import { startCoinExpiryReminderScheduler } from '@modules/finance/coin/coin.expiryReminder';
 import { startCommissionOfferScheduler } from '@modules/engagement/commissionOffer/commissionOffer.notify';
 import { startEmployeeTargetReminderScheduler } from '@modules/targets/employeeTarget/employeeTarget.reminder';
+import { startEngagementRefreshScheduler } from '@modules/engagement/partnerEngagement/partnerEngagement.refresh';
 import { startPayrollScheduler } from '@modules/hr/payroll/payroll.scheduler';
 import { startHrExitSweepScheduler } from '@modules/hr/employee/employee.exitSweep';
 import { startDbBackupScheduler } from '@modules/platform/dbBackup/dbBackup.scheduler';
@@ -987,6 +988,7 @@ async function bootstrap() {
   // Month-end reminders to employees who have not reported on their monthly
   // target yet (Targets > Settings sets the window).
   startEmployeeTargetReminderScheduler();
+  startEngagementRefreshScheduler();
   // HR payroll: drafts runs when HR switched the scheduler on, pays released runs on their pay day.
   startPayrollScheduler();
   // HR: exits whose notice period has ended become EXITED and lose the

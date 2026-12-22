@@ -1,6 +1,6 @@
 ---
-// The shell every inner page wears: the top bar floating over a photo hero,
-// the article panel, the footer.
+// The shell every inner page wears: the top bar floating over a cream hero
+// (giant type, the photo in an arch), the article panel, the footer.
 import Layout from './Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import TopBar from '../components/TopBar.astro';
@@ -37,21 +37,26 @@ const {
   compact = false,
 } = Astro.props;
 
-// The accent word sits on the photo's fixed-dark scrim, so the bright tones
-// read in both themes.
+// The accent word sits on cream. Plain coral and yellow are under 3:1 there,
+// so coral is written in the deep `primary-ink` and yellow becomes a
+// highlighter behind dark text.
 const accentClass = {
-  primary: 'text-primary',
+  primary: 'text-primary-ink',
   secondary: 'text-secondary',
-  tertiary: 'text-tertiary',
+  tertiary: 'rounded-2xl bg-tertiary px-3 text-on-accent',
 }[accent];
 
 // The eyebrow badge: white only on tones dark enough to carry small white
-// text; yellow never inverts, so it takes the fixed dark `on-accent`.
+// text; coral and yellow take the fixed dark `on-accent`.
 const badgeClass = {
-  primary: 'bg-primary-dark text-white',
+  primary: 'bg-primary text-on-accent',
   secondary: 'bg-secondary text-white',
   tertiary: 'bg-tertiary text-on-accent',
 }[accent];
+
+// The photo's frame and the scribble beside it take the same accent.
+const ringClass = { primary: 'ring-primary', secondary: 'ring-secondary', tertiary: 'ring-tertiary' }[accent];
+const scribbleClass = { primary: 'text-primary', secondary: 'text-secondary', tertiary: 'text-tertiary' }[accent];
 
 const words = heading.split(' ');
 const lead = words.slice(0, -1).join(' ');
@@ -67,33 +72,39 @@ const last = words[words.length - 1];
       compact ? (
         <div class="h-20 sm:h-24" aria-hidden="true" />
       ) : (
-      <section class="relative isolate flex min-h-[26rem] items-end overflow-hidden rounded-panel bg-frame px-5 pt-32 pb-14 sm:min-h-[30rem] sm:px-10 sm:pb-16">
-        <div class="absolute inset-0 -z-10" aria-hidden="true">
-          <img src={heroImage} alt="" class="h-full w-full object-cover" />
-          <!-- The heading over this scrim is always white, so the scrim must stay
-               dark in both themes: `frame` never inverts, `ink` does. -->
-          <div class="absolute inset-0 bg-linear-to-r from-frame/85 via-frame/55 to-frame/25"></div>
-          <div class="absolute inset-0 bg-linear-to-t from-frame/80 to-transparent to-60%"></div>
-        </div>
+      <section class="relative isolate overflow-hidden rounded-panel bg-cream px-5 pt-28 pb-12 text-ink sm:px-10 sm:pt-32 sm:pb-16">
+        <svg class={`absolute top-24 right-[38%] -z-10 hidden h-24 w-36 lg:block ${scribbleClass}`} viewBox="0 0 160 110" fill="none" aria-hidden="true">
+          <path class="motion-safe:animate-draw" d="M8 70 C 30 10, 60 100, 80 50 S 130 10, 150 60" stroke="currentColor" stroke-width="7" stroke-linecap="round" />
+        </svg>
 
-        <div data-reveal-group class="mx-auto w-full max-w-6xl">
-          {
-            eyebrow && (
-              <span data-reveal class={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-head text-xs font-extrabold tracking-[0.12em] uppercase ${badgeClass}`}>
-                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> {eyebrow}
-              </span>
-            )
-          }
-          <h1 data-reveal data-page-heading class="headline mt-5 max-w-4xl text-[2.75rem] text-white sm:text-6xl lg:text-[5.25rem]">
-            {lead && <Fragment>{lead}{' '}</Fragment>}<span class={accentClass}>{last}</span>
-          </h1>
-          {intro && <p data-reveal class="mt-5 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">{intro}</p>}
+        <div class="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
+          <div data-reveal-group>
+            {
+              eyebrow && (
+                <span data-reveal class={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-head text-xs font-extrabold tracking-[0.12em] uppercase ${badgeClass}`}>
+                  <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> {eyebrow}
+                </span>
+              )
+            }
+            <h1 data-reveal data-page-heading class="headline mt-5 max-w-4xl text-[2.75rem] leading-[0.95] tracking-[-0.03em] sm:text-6xl lg:text-[5.25rem]">
+              {lead && <Fragment>{lead}{' '}</Fragment>}<span class={accentClass}>{last}</span>
+            </h1>
+            {intro && <p data-reveal class="mt-5 max-w-2xl text-lg leading-relaxed font-medium text-ink-soft sm:text-xl">{intro}</p>}
+          </div>
+
+          <!-- The photo in an arch, tilted like a pinned print. Decorative: the
+               heading says what the page is. -->
+          <div data-reveal class="mx-auto w-full max-w-[15rem] sm:max-w-xs lg:mr-0 lg:max-w-sm">
+            <div class={`aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2rem] shadow-lift ring-8 lg:rotate-2 ${ringClass}`}>
+              <img src={heroImage} alt="" loading="eager" decoding="async" class="h-full w-full object-cover" />
+            </div>
+          </div>
         </div>
       </section>
       )
     }
 
-    <main class:list={['mt-3 rounded-panel bg-cream px-5 sm:px-10', compact ? 'py-8 lg:py-12' : 'py-14 lg:py-24']}>
+    <main id="main" tabindex="-1" class:list={['mt-3 rounded-panel bg-cream px-5 sm:px-10', compact ? 'py-8 lg:py-12' : 'py-14 lg:py-24']}>
       <article class:list={['prose-page mx-auto text-[1.05rem] leading-relaxed text-ink-soft', wide ? 'max-w-6xl' : 'max-w-3xl']}>
         <slot />
       </article>

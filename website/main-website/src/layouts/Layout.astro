@@ -75,6 +75,13 @@ const favicon = branding.website_favicon_url || '/duncit-logo.svg';
     />
   </head>
   <body>
+  <!-- Keyboard users' first stop: straight past the header to the page. -->
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:font-head focus:font-bold focus:text-cream"
+  >
+    {t('website.nav.skipToContent')}
+  </a>
   <!-- Marketing > Website Campaigns / Website Occasions, above everything else on the page. -->
   <SiteExperience site="MAIN" graphqlUrl={urlConfigs.graphqlUrl} serverUrl={urlConfigs.serverUrl} app="main-website" t={t} />
   <ExperienceSlot name="TOP_BAR" />

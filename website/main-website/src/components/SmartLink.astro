@@ -16,9 +16,11 @@ interface Props {
    * brand icon). The new tab and the spoken warning stay; only the arrow
    * beside an icon, which reads as clutter, is dropped. */
   glyph?: boolean;
+  /** Marks the link as the page being shown, for screen readers and styling. */
+  current?: boolean;
 }
 
-const { href, class: className = '', label, glyph = true } = Astro.props;
+const { href, class: className = '', label, glyph = true, current = false } = Astro.props;
 
 // An absolute http(s) URL is off this site; '#anchor' and '/path' are not.
 const isExternal = /^https?:\/\//i.test(href);
@@ -34,7 +36,7 @@ const isExternal = /^https?:\/\//i.test(href);
       <span class="sr-only">{label ? `${label} — opens in a new tab` : '(opens in a new tab)'}</span>
     </a>
   ) : (
-    <a href={href} class={className}>
+    <a href={href} class={className} aria-current={current ? 'page' : undefined}>
       <slot />
     </a>
   )

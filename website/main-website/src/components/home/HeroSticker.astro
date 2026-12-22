@@ -1,0 +1,38 @@
+---
+// A round sticker with its words running around the edge and an arrow in the
+// middle, turning slowly (stopped for reduced motion). The words are drawn on a
+// path, so the link carries its own label for screen readers.
+import SmartLink from '../SmartLink.astro';
+
+interface Props {
+  href: string;
+  /** The words around the rim, written to fill it once. */
+  text: string;
+  /** What the link does, read aloud instead of the rim. */
+  label: string;
+  class?: string;
+}
+
+const { href, text, label, class: className = '' } = Astro.props;
+---
+
+<div class={className}>
+  <SmartLink
+    href={href}
+    label={label}
+    glyph={false}
+    class="group relative grid h-28 w-28 place-items-center rounded-full bg-tertiary text-on-accent shadow-lift transition duration-300 ease-soft hover:scale-110 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-36 sm:w-36"
+  >
+    <svg class="absolute inset-0 h-full w-full motion-safe:animate-spin motion-safe:[animation-duration:16s]" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <path id="hero-sticker-rim" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
+      </defs>
+      <text class="fill-current font-head text-[9.5px] font-extrabold tracking-[0.18em] uppercase">
+        <textPath href="#hero-sticker-rim">{text}</textPath>
+      </text>
+    </svg>
+    <span class="grid h-11 w-11 place-items-center rounded-full bg-on-accent text-tertiary transition duration-300 group-hover:rotate-[-45deg] sm:h-14 sm:w-14" aria-hidden="true">
+      <i class="fa-solid fa-arrow-right"></i>
+    </span>
+  </SmartLink>
+</div>

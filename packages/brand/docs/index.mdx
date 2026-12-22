@@ -540,7 +540,8 @@ page renders it. Any failure keeps the built section. Pure helpers: `fetchEarnSe
 
 **`EarnPill.astro`** (rendered inside the section): the floating "Earn with Duncit" pill,
 bottom-right. It slides in once the visitor is past the hero, steps aside while the section is
-on screen, jumps to the section, and stays closed for the visit once dismissed
+on screen, jumps to the section (its arrow points down while the section is ahead and up once the
+visitor has scrolled past it, via `data-direction`), and stays closed for the visit once dismissed
 (`sessionStorage`). Copy: `website.brand.earnShowcase.floating` / `floatingClose`, or the
 portal's `floating_label`. Don't put a transform on the section itself — it would trap the
 fixed pill.

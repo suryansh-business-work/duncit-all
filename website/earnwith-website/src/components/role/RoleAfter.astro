@@ -16,15 +16,15 @@ const { heading, text, steps } = Astro.props;
     <ol class="mt-12 grid gap-8 md:grid-cols-4 md:gap-6" data-reveal-group>
       {
         steps.map((step, index) => (
-          <li class="after-step relative" data-reveal>
-            <span class="relative z-10 grid h-14 w-14 place-items-center rounded-2xl border-2 border-ink bg-surface text-xl text-ink shadow-soft">
+          <li class="after-step relative grid grid-cols-[3.5rem_1fr] gap-x-4 md:block" data-reveal>
+            <span class="relative z-10 row-span-2 grid h-14 w-14 place-items-center rounded-2xl border-2 border-ink bg-surface text-xl text-ink shadow-soft">
               <i class:list={['fa-solid', step.icon]} aria-hidden="true" />
               <span class="absolute -top-2 -right-2 grid h-6 w-6 place-items-center rounded-full bg-primary-fill font-head text-xs font-extrabold text-on-primary" aria-hidden="true">
                 {index + 1}
               </span>
             </span>
-            <h3 class="mt-5 font-head text-xl font-extrabold tracking-tight text-ink">{step.title}</h3>
-            <p class="mt-2 text-base leading-relaxed text-ink-soft">{step.text}</p>
+            <h3 class="col-start-2 self-center font-head md:mt-5 text-xl font-extrabold tracking-tight text-ink">{step.title}</h3>
+            <p class="col-start-2 mt-2 text-base leading-relaxed text-ink-soft">{step.text}</p>
           </li>
         ))
       }
@@ -33,7 +33,9 @@ const { heading, text, steps } = Astro.props;
 </section>
 
 <style>
-  /* The dashed line that joins the steps: down the side on a phone, across on a desktop. */
+  /* The dashed line that joins the steps: down the icon column on a phone (the
+     words sit beside the icons, so the line never crosses them), across on a
+     desktop. */
   .after-step:not(:last-child)::after {
     content: '';
     position: absolute;

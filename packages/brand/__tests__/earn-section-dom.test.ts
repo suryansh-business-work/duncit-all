@@ -5,7 +5,7 @@ import { EARN_SECTION_DEFAULTS, type EarnSection } from '../src/earn-section';
 
 const config = (over: Partial<EarnSection> = {}): EarnSection => ({ ...EARN_SECTION_DEFAULTS, ...over });
 
-let observed: (entries: Array<{ isIntersecting: boolean }>) => void;
+let observed: (entries: Array<{ isIntersecting: boolean; boundingClientRect: { top: number } }>) => void;
 
 beforeEach(() => {
   document.body.innerHTML = `
@@ -110,10 +110,23 @@ describe('mountEarnPill', () => {
     expect(pill().classList.contains('is-visible')).toBe(false);
     scrollTo(900);
     expect(pill().classList.contains('is-visible')).toBe(true);
-    observed([{ isIntersecting: true }]);
+    observed([{ isIntersecting: true, boundingClientRect: { top: 100 } }]);
     expect(pill().classList.contains('is-visible')).toBe(false);
-    observed([{ isIntersecting: false }]);
+    observed([{ isIntersecting: false, boundingClientRect: { top: 1200 } }]);
     expect(pill().classList.contains('is-visible')).toBe(true);
+  });
+
+  it('points its arrow down while the section is ahead and up once the visitor has scrolled past it', () => {
+    mountEarnPill(pill(), section(), config());
+    observed([{ isIntersecting: false, boundingClientRect: { top: 1200 } }]);
+    expect(pill().dataset.direction).toBe('down');
+    observed([{ isIntersecting: true, boundingClientRect: { top: 200 } }]);
+    // On screen the pill steps aside, so the arrow keeps its last direction.
+    expect(pill().dataset.direction).toBe('down');
+    observed([{ isIntersecting: false, boundingClientRect: { top: -600 } }]);
+    expect(pill().dataset.direction).toBe('up');
+    observed([{ isIntersecting: false, boundingClientRect: { top: 1500 } }]);
+    expect(pill().dataset.direction).toBe('down');
   });
 
   it('shows a pill built without a label or a close button', () => {

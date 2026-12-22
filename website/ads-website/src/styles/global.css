@@ -170,12 +170,12 @@
   }
 }
 
-/* Soft drifting colour behind a section, and a card that gently bobs.
-   Decorative; both stop for anyone who asked for less motion. */
+/* A flat colour disc drifting behind a section (no blur: the design keeps
+   gradients to a minimum), and a card that gently bobs. Decorative; both stop
+   for anyone who asked for less motion. */
 @utility blob {
   position: absolute;
   border-radius: 999px;
-  filter: blur(70px);
   pointer-events: none;
   animation: blob-drift 18s ease-in-out infinite alternate;
 }

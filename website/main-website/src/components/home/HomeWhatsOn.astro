@@ -1,0 +1,64 @@
+---
+// Three tall coloured tiles, one per kind of plan: Workshops on coral, Events
+// on blue, Cafés on yellow. Each is a photo on its own colour with a big label,
+// and the whole tile opens the app. Text on each colour uses the token that
+// keeps it readable there (`on-accent` ink, or white on the blue).
+import { urlConfigs } from '../../config/url-configs';
+import { getTranslator } from '../../lib/i18n';
+import SmartLink from '../SmartLink.astro';
+
+const { t } = await getTranslator();
+const w = (key: string) => t(`website.main.home.whatsOn.${key}`);
+
+const tiles = [
+  { key: 'workshops', src: '/home/workshop-pottery.webp', icon: 'fa-hands', colour: 'bg-primary text-on-accent', arrow: 'bg-on-accent text-white' },
+  { key: 'events', src: '/home/event-music.webp', icon: 'fa-music', colour: 'bg-secondary text-white', arrow: 'bg-white text-secondary' },
+  { key: 'cafes', src: '/home/cafe-friends.webp', icon: 'fa-mug-hot', colour: 'bg-tertiary text-on-accent', arrow: 'bg-on-accent text-tertiary' },
+];
+---
+
+<section class="mt-3 rounded-panel bg-cream px-5 py-16 text-ink sm:px-10 sm:py-20">
+  <div class="mx-auto max-w-6xl">
+    <div data-reveal-group class="grid items-end gap-6 md:grid-cols-[1.2fr_1fr]">
+      <div>
+        <p data-reveal class="font-head text-sm font-extrabold tracking-[0.14em] text-primary-ink uppercase">{w('eyebrow')}</p>
+        <h2 data-reveal class="headline mt-3 text-5xl leading-[0.9] uppercase sm:text-7xl">{w('heading')}</h2>
+      </div>
+      <p data-reveal class="max-w-md text-lg leading-relaxed text-ink-soft md:justify-self-end">{w('text')}</p>
+    </div>
+
+    <ul data-reveal-group class="mt-12 grid gap-5 md:grid-cols-3">
+      {
+        tiles.map((tile, i) => (
+          <li data-reveal class:list={[i === 1 && 'md:translate-y-10']}>
+            <SmartLink href={urlConfigs.mwebUrl} glyph={false} label={w(`${tile.key}Title`)} class={`group block h-full rounded-card p-3 shadow-soft transition duration-500 ease-soft hover:-translate-y-2 hover:shadow-lift ${tile.colour}`}>
+              <div class="relative overflow-hidden rounded-[1.4rem]">
+                <img
+                  src={tile.src}
+                  alt={w(`${tile.key}Alt`)}
+                  width="900"
+                  height="1350"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[4/5] w-full object-cover transition duration-700 ease-soft group-hover:scale-105"
+                />
+                <span class={`absolute top-3 left-3 grid h-11 w-11 place-items-center rounded-full ${tile.colour}`} aria-hidden="true">
+                  <i class:list={['fa-solid', tile.icon]} />
+                </span>
+              </div>
+              <div class="flex items-end justify-between gap-4 px-2 pt-5 pb-3">
+                <div>
+                  <h3 class="headline text-4xl uppercase">{w(`${tile.key}Title`)}</h3>
+                  <p class="mt-2 font-semibold leading-snug opacity-90">{w(`${tile.key}Text`)}</p>
+                </div>
+                <span class={`grid h-12 w-12 shrink-0 place-items-center rounded-full transition duration-300 group-hover:-rotate-45 ${tile.arrow}`} aria-hidden="true">
+                  <i class="fa-solid fa-arrow-right" />
+                </span>
+              </div>
+            </SmartLink>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

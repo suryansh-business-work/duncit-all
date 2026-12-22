@@ -10,21 +10,23 @@
    theme switch recolours every utility built from them (bg-surface, text-ink,
    border-line ...) instead of asking each component to know about themes. */
 @theme {
-  --color-primary: #ff4f73;
-  --color-primary-dark: #e23a5e;
-  --color-primary-light: #ffe1e8;
-  /* Pink TEXT on the page background. Primary itself is a 3:1 colour on
+  /* Duncit coral, the same as duncit.com, so every Duncit site reads as one brand. */
+  --color-primary: #ff5757;
+  --color-primary-dark: #c4262a;
+  --color-primary-light: #ffe5e5;
+  /* Coral TEXT on the page background. Primary itself is a 3:1 colour on
      cream: fine for a big headline, too faint for a kicker or a link. */
-  --color-primary-strong: #c81e4a;
-  /* A filled pink that white text reads on at AA (the buttons, the ribbon).
+  --color-primary-strong: #c4262a;
+  /* A filled coral that white text reads on at AA (the buttons, the ribbon).
      Does not invert: what sits on it is always on-primary. */
-  --color-primary-fill: #d42a59;
-  --color-accent: #ff7a59;
-  /* Ink on the coral accent. The accent does not invert, so neither does this. */
+  --color-primary-fill: #c4262a;
+  /* Duncit yellow, the same as duncit.com's tertiary. */
+  --color-accent: #ffd166;
+  /* Ink on the yellow accent. The accent does not invert, so neither does this. */
   --color-on-accent: #16131a;
   --color-ink: #16131a;
   --color-ink-soft: #4b4651;
-  --color-cream: #fff7f4;
+  --color-cream: #faf6f0;
   /* Cards and panels: white on the light theme, a lifted slate on the dark. */
   --color-surface: #ffffff;
   /* Hairlines. A token instead of black/5, which cannot invert. */
@@ -56,8 +58,8 @@
    without knowing where they sit. */
 :root[data-theme='dark'],
 .frame-scope {
-  --color-primary-light: rgba(255, 79, 115, 0.18);
-  --color-primary-strong: #ff7a95;
+  --color-primary-light: rgba(255, 87, 87, 0.18);
+  --color-primary-strong: #ff7a7a;
   --color-ink: #f5f2f7;
   --color-ink-soft: #a9a2b3;
   --color-cream: #0f0d14;
@@ -180,11 +182,11 @@
   }
 }
 
-/* Soft colour blobs that drift behind a panel. Decorative only. */
+/* Flat colour discs that drift behind a panel (no blur: the design keeps
+   gradients to a minimum). Decorative only. */
 @utility blob {
   position: absolute;
   border-radius: 999px;
-  filter: blur(70px);
   pointer-events: none;
   animation: blob-drift 18s ease-in-out infinite alternate;
 }

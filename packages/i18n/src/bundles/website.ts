@@ -21,6 +21,9 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
       // The social column's heading. The link labels beneath it are brand
       // names (Instagram, Facebook…) and stay untranslated by design.
       followUs: 'Follow Duncit',
+      // The sign-off card at the top of every page's footer.
+      signOffHeading: 'See you out there',
+      signOffText: 'Workshops, events and cafés near you, every week. Pick one and bring a friend.',
     },
     nav: {
       closeMenu: 'Close menu',
@@ -28,6 +31,8 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
       menu: 'Menu',
       /** Every site's header link to duncit.com/apps. */
       apps: 'Apps',
+      /** The first Tab stop on every page: jumps past the header to the content. */
+      skipToContent: 'Skip to content',
     },
 
     /**
@@ -989,17 +994,57 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
           'Duncit — the friendship platform that matches people by energy, not algorithms.',
       },
       home: {
-        title: 'Duncit — Friends who match your energy',
-        badge: 'Friendship, not algorithms',
-        headingLine1: 'Find your people.',
-        headingLine2Lead: 'Match your',
-        headingLine2Accent: 'energy',
-        intro:
-          'Duncit is the friendship platform for real-life connections — built around what you actually love doing.',
+        title: 'Duncit — Workshops, events and cafés near you',
         join: 'Join Duncit',
         signIn: 'Sign in',
-        scroll: 'Scroll to explore',
         getApp: 'Get the app',
+        // The opening banner: big type on Duncit coral over a workshop photo.
+        hero: {
+          tagWorkshops: 'Workshops you actually finish',
+          tagEvents: 'Events with your kind of people',
+          tagCafes: 'Cafés that host the fun',
+          headingLead: 'Go',
+          headingAccent: 'out.',
+          intro:
+            'Pottery nights, live music, game evenings and café meetups with verified people near you. Pick a plan, show up, make friends.',
+          findPlan: 'Find a plan',
+          sticker: 'Join Duncit • Make new friends • ',
+          imageAlt: 'Friends painting, shaping clay and laughing together at a creative workshop',
+          cardPottery: 'Pottery night',
+          cardMusic: 'Live music',
+          cardFestive: 'Festive meetups',
+          cardGames: 'Game evenings',
+        },
+        // The three coloured tiles under the upcoming pods.
+        whatsOn: {
+          eyebrow: "What's on",
+          heading: 'Pick your kind of fun',
+          text: 'Every plan is small, hosted and at a real place, so meeting new people never feels awkward.',
+          explore: 'Explore',
+          workshopsTitle: 'Workshops',
+          workshopsText: 'Pottery, painting, cooking and crafts, led by local hosts.',
+          workshopsAlt: 'Two women shaping clay on a pottery wheel',
+          eventsTitle: 'Events',
+          eventsText: 'Live music, festive nights, game evenings and screenings.',
+          eventsAlt: 'Friends enjoying a live concert at night',
+          cafesTitle: 'Cafés',
+          cafesText: 'Easy meetups at cafés near you, with people who share your vibe.',
+          cafesAlt: 'Three friends laughing over coffee in a café',
+        },
+        // The band for café and venue owners.
+        cafes: {
+          eyebrow: 'For cafés & venues',
+          heading: 'Fill your tables, even on a Tuesday',
+          text: 'List your café on Duncit and hosts bring workshops and events to your space. Venue Smart runs the rest on the phones you already have.',
+          point1: 'Hosts bring groups of guests to your space',
+          point2: 'POS and table orders on any phone',
+          point3: 'Camera AI that runs on the device',
+          cta: 'See Venue Smart',
+          plans: 'Compare plans',
+          sticker: 'Venue Smart',
+          counterAlt: 'A café counter ready for orders',
+          tablesAlt: 'Café tables set for guests',
+        },
         // Rides the border of the hero banner on a loop.
         marquee:
           'Real people. Real energy.  Sports, live music, nightlife, the outdoors — see what happens when the right people match your energy.',
@@ -1019,11 +1064,6 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         flowHeadingLine2: 'moment',
         flowText:
           'Discover new friends without the pressure—see what you have in common, start fun or meaningful conversations, and connect naturally.',
-        // Hero social-proof line and the floating cards beside the headline.
-        proof: 'Verified people doing real plans in real places, near you.',
-        floatVerifiedText: 'Real people, checked',
-        floatMatchedText: 'Same frequency, not the same feed',
-        floatGatheringsText: 'Small groups, real places',
         // The tilted band of activities under the hero.
         activitySports: 'Sports',
         activityMusic: 'Live music',

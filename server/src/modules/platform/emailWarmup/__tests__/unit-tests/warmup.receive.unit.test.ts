@@ -15,6 +15,7 @@ jest.mock('node:crypto', () => ({ ...jest.requireActual('node:crypto'), randomIn
 jest.mock('@observability/log', () => ({ logs: { server: { warn: jest.fn() } } }));
 jest.mock('@modules/platform/mailAutomation/gmail.api', () => ({ getMessage: jest.fn(), sendReply: jest.fn() }));
 jest.mock('@services/openai/openai.client', () => ({ openaiChat: jest.fn() }));
+jest.mock('@modules/ai/prompt/prompt.service', () => ({ resolvePrompt: jest.fn() }));
 jest.mock('@services/email/email.service', () => ({ sendHtmlEmail: jest.fn() }));
 jest.mock('../../warmup.compose', () => ({ ...jest.requireActual('../../warmup.compose'), composeReply: jest.fn() }));
 jest.mock('../../warmup.gmail', () => ({

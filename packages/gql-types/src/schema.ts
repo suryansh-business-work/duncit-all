@@ -30811,6 +30811,7 @@ export type Mutation = {
   /** Email the ticket transcript to an address (defaults to a .docx attachment). */
   emailTicketTranscript: Scalars['Boolean']['output'];
   emailVenueLeadContact: LeadContactActionResult;
+  /** Add a Tech portal SMTP sender to the warm-up; it starts paused. Refused when its address is already a pool mailbox or the pool has 100 mailboxes. */
   emailWarmupAddSmtpSender: WarmupMailbox;
   /** Check a sending domain's DNS and blocklists now. */
   emailWarmupCheckDomain: WarmupDomainHealth;
@@ -30822,8 +30823,11 @@ export type Mutation = {
   emailWarmupRemoveMailbox: Scalars['Boolean']['output'];
   /** Run the warm-up engine once now (send what is due, check the inboxes, refresh health). */
   emailWarmupRunNow: Scalars['Int']['output'];
+  /** Start or pause warm-up for one mailbox. A mailbox whose Google grant failed must be reconnected before it can start. */
   emailWarmupSetEnabled: WarmupMailbox;
+  /** Set one mailbox's own daily cap and reply rate; null for either uses the settings' value. */
   emailWarmupUpdateCaps: WarmupMailbox;
+  /** Save the warm-up schedule and limits for every mailbox; each value is checked against its allowed range. */
   emailWarmupUpdateSettings: WarmupSettings;
   /** Stops all collection and capture on every app at once. */
   emergencyDisableClickstream: ClickstreamConfig;
@@ -54884,11 +54888,17 @@ export type Query = {
   emailTemplates: Array<EmailTemplate>;
   /** Admin › Email Validations › Logs: every validation every console ran. */
   emailValidationsTable: EmailValidationTablePage;
+  /** Email warm-up dashboard: pool counts, the last 7 days of placement and outcomes, mail per day for the chart (days, default 14, at most 90) and each sending domain's health. */
   emailWarmupDashboard: WarmupDashboard;
+  /** The warm-up mailboxes (Gmail pool and SMTP senders) as a table page: status, health, day, today's quota and the last 7 days' counts. */
   emailWarmupMailboxesTable: WarmupMailboxTablePage;
+  /** The warm-up logs as a table page: every mail and reply sent, where it landed, and why any did not go. */
   emailWarmupMessagesTable: WarmupMessageTablePage;
+  /** Whether the Google OAuth client warm-up connects with is set up, and the redirect URI it must list. */
   emailWarmupOAuthSetup: WarmupOAuthSetup;
+  /** The warm-up schedule and limits: daily start, ramp and cap, reply rate, sending window and timezone, languages, Gmail label and auto-pause rate. */
   emailWarmupSettings: WarmupSettings;
+  /** The Tech portal SMTP senders that can be added to the warm-up, with whether each is already in it. */
   emailWarmupSmtpSenders: Array<WarmupSmtpSender>;
   /** Finance: tiles across every employee's claims. */
   employeeExpenseSummary: EmployeeExpenseSummary;

@@ -176,22 +176,32 @@ export const emailWarmupTypeDefs = /* GraphQL */ `
   }
 
   extend type Query {
+    "Email warm-up dashboard: pool counts, the last 7 days of placement and outcomes, mail per day for the chart (days, default 14, at most 90) and each sending domain's health."
     emailWarmupDashboard(days: Int): WarmupDashboard!
+    "The warm-up mailboxes (Gmail pool and SMTP senders) as a table page: status, health, day, today's quota and the last 7 days' counts."
     emailWarmupMailboxesTable(query: TableQueryInput): WarmupMailboxTablePage!
+    "The warm-up logs as a table page: every mail and reply sent, where it landed, and why any did not go."
     emailWarmupMessagesTable(query: TableQueryInput): WarmupMessageTablePage!
+    "The warm-up schedule and limits: daily start, ramp and cap, reply rate, sending window and timezone, languages, Gmail label and auto-pause rate."
     emailWarmupSettings: WarmupSettings!
+    "The Tech portal SMTP senders that can be added to the warm-up, with whether each is already in it."
     emailWarmupSmtpSenders: [WarmupSmtpSender!]!
+    "Whether the Google OAuth client warm-up connects with is set up, and the redirect URI it must list."
     emailWarmupOAuthSetup: WarmupOAuthSetup!
   }
 
   extend type Mutation {
     "Google's consent screen for a pool mailbox; open it in the browser."
     emailWarmupConnectUrl(login_hint: String): String!
+    "Add a Tech portal SMTP sender to the warm-up; it starts paused. Refused when its address is already a pool mailbox or the pool has 100 mailboxes."
     emailWarmupAddSmtpSender(provider_id: ID!): WarmupMailbox!
+    "Start or pause warm-up for one mailbox. A mailbox whose Google grant failed must be reconnected before it can start."
     emailWarmupSetEnabled(id: ID!, enabled: Boolean!): WarmupMailbox!
+    "Set one mailbox's own daily cap and reply rate; null for either uses the settings' value."
     emailWarmupUpdateCaps(id: ID!, input: WarmupMailboxCapsInput!): WarmupMailbox!
     "Remove a mailbox and its warm-up history; a Gmail mailbox's Google grant is withdrawn."
     emailWarmupRemoveMailbox(id: ID!): Boolean!
+    "Save the warm-up schedule and limits for every mailbox; each value is checked against its allowed range."
     emailWarmupUpdateSettings(input: WarmupSettingsInput!): WarmupSettings!
     "A new tag for new mail; mail already sent keeps its own."
     emailWarmupRegenerateTag: WarmupSettings!

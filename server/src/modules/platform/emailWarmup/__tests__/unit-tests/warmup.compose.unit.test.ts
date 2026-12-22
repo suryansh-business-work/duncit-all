@@ -6,6 +6,14 @@ import { openaiChat } from '@services/openai/openai.client';
 import { composeNewMail, composeReply, parseComposed } from '../../warmup.compose';
 
 jest.mock('@services/openai/openai.client', () => ({ openaiChat: jest.fn() }));
+// The AI Library row is read by resolvePrompt; here it answers with the catalogue default, filled in.
+jest.mock('@modules/ai/prompt/prompt.service', () => {
+  const { CODE_PROMPT_BY_KEY } = jest.requireActual('@modules/ai/prompt/catalog');
+  const { renderPrompt } = jest.requireActual('@modules/ai/prompt/prompt.render');
+  return {
+    resolvePrompt: jest.fn(async (key: string, vars: Record<string, string> = {}) => ({ content: renderPrompt(CODE_PROMPT_BY_KEY.get(key).content, vars), model: 'gpt-library' })),
+  };
+});
 
 const chat = openaiChat as jest.Mock;
 
@@ -43,7 +51,7 @@ describe('composeNewMail', () => {
     chat.mockResolvedValue({ ok: true, content: JSON.stringify({ subject: 'Hello', body: 'Quick hello.' }) });
     await expect(composeNewMail('ravi.k@duncit.test', 'asha@duncit.test', 'hinglish')).resolves.toEqual({ ok: true, subject: 'Hello', body: 'Quick hello.' });
     const req = chat.mock.calls[0][0];
-    expect(req).toMatchObject({ task: 'communications.warmup_compose', json: true, detail: 'ravi.k@duncit.test -> asha@duncit.test' });
+    expect(req).toMatchObject({ task: 'communications.warmup_compose', json: true, model: 'gpt-library', detail: 'ravi.k@duncit.test -> asha@duncit.test' });
     expect(req.messages[0].content).toContain('Never include links');
     expect(req.messages[1].content).toContain('Hinglish');
     expect(req.messages[1].content).toContain('from Ravi to Asha');
@@ -69,7 +77,8 @@ describe('composeReply', () => {
     chat.mockResolvedValue({ ok: true, content: JSON.stringify({ subject: 'Re: Plan', body: 'Sounds good.' }) });
     await expect(composeReply('asha@duncit.test', { subject: 'Plan', body: 'Shall we meet?' }, 'hi')).resolves.toMatchObject({ ok: true, body: 'Sounds good.' });
     const req = chat.mock.calls[0][0];
-    expect(req).toMatchObject({ task: 'communications.warmup_reply', detail: 'reply by asha@duncit.test' });
+    expect(req).toMatchObject({ task: 'communications.warmup_reply', model: 'gpt-library', detail: 'reply by asha@duncit.test' });
+    expect(req.messages[0].content).toContain('Never include links');
     expect(req.messages[1].content).toContain('Devanagari');
     expect(req.messages[1].content).toContain('You are Asha');
     expect(req.messages[1].content).toContain('Subject: Plan');

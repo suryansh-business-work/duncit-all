@@ -100,7 +100,6 @@ describe('a new learning', () => {
       status: 'DRAFT',
       sort_order: 0,
       apps: [],
-      audio_versions: [],
     });
     await waitFor(() => expect(screen.queryByTestId('tutorial-form')).toBeNull());
   });

@@ -163,7 +163,7 @@ describe('store push history on a row', () => {
       ],
       app_store_releases: [
         { track: 'TESTFLIGHT', status: 'RELEASED', step: 'DONE', stage: 'Done', asc_build_id: 'b1', version_id: 'v1', by: 'ops', started_at: started, heartbeat_at: finished, finished_at: finished },
-        { track: 'APP_STORE', status: 'PUSHING', started_at: started, heartbeat_at: started },
+        { track: 'APP_STORE', status: 'PUSHING', started_at: started, heartbeat_at: started, steps: [{ key: 'VERSION', status: 'FAILED', detail: 'Refused.' }] },
       ],
     });
     const { rows } = await appBuildService.table('ANDROID');
@@ -172,7 +172,7 @@ describe('store push history on a row', () => {
       { track: 'PRODUCTION', status: 'PUSHING', version_code: '', rollout_pct: null, draft: false, distribution: '', organizations: [], release_notes: '', release_state: 'UPLOADING', error: '', by: '', log: [], started_at: started.toISOString(), finished_at: null },
     ]);
     expect(rows[0].app_store_releases[0]).toMatchObject({ track: 'TESTFLIGHT', step: 'DONE', stage: 'Done', asc_build_id: 'b1', version_id: 'v1', by: 'ops', finished_at: finished.toISOString() });
-    expect(rows[0].app_store_releases[1]).toMatchObject({ track: 'APP_STORE', step: 'UPLOAD', stage: '', asc_build_id: '', finished_at: null });
+    expect(rows[0].app_store_releases[1]).toMatchObject({ track: 'APP_STORE', step: 'UPLOAD', stage: '', asc_build_id: '', finished_at: null, steps: [{ key: 'VERSION', status: 'FAILED', detail: 'Refused.' }] });
   });
 });
 

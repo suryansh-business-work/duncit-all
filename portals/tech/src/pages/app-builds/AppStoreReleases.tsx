@@ -1,5 +1,6 @@
 import { Stack, Typography } from '@mui/material';
 import { useTranslation } from '@duncit/shell';
+import AppStoreSteps from './AppStoreSteps';
 import StoreReleases, { ReleaseStatusChip, releaseWhen } from './StoreReleases';
 import type { AppBuildAppStoreRelease, AppBuildRow, AppStoreTrack } from './queries';
 
@@ -45,6 +46,7 @@ const ReleaseRow = ({ release }: Readonly<{ release: AppBuildAppStoreRelease }>)
           {release.stage}
         </Typography>
       )}
+      <AppStoreSteps steps={release.steps} />
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
         {t('tech.appBuilds.appStoreReleaseBy', { vars: { by: release.by, when: releaseWhen(release) } })}
       </Typography>

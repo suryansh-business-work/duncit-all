@@ -10,6 +10,7 @@ import { acquireReleaseLock, freeReleaseLock } from '@modules/platform/mobileApp
 import { getRuntimeEnvValue } from '@config/runtimeEnv';
 import { parseServiceAccount } from '@utils/googleServiceAccount';
 import { logs } from '@observability/log';
+import { markResubmitted } from '../../storeRelease.resubmitted';
 
 jest.mock('@modules/platform/mobileApp/mobileApp.audit', () => ({ recordMobileAudit: jest.fn() }));
 jest.mock('@modules/platform/mobileApp/releasePolicy', () => ({
@@ -31,6 +32,7 @@ jest.mock('../../releaseGuards', () => ({
 jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn() }));
 jest.mock('@utils/googleServiceAccount', () => ({ parseServiceAccount: jest.fn() }));
 jest.mock('@observability/log', () => ({ logs: { server: { warn: jest.fn(), error: jest.fn() } } }));
+jest.mock('../../storeRelease.resubmitted', () => ({ markResubmitted: jest.fn() }));
 
 const env = (json: string, pkg: string) =>
   (getRuntimeEnvValue as jest.Mock).mockImplementation(async (key: string) => (key === 'GOOGLE_PLAY_SERVICE_ACCOUNT_JSON' ? json : pkg));
@@ -132,6 +134,7 @@ describe('pushBuildToPlayStore', () => {
       'B-45'
     );
     expect(logs.server.warn).toHaveBeenCalledWith('appBuild', 'playRelease', expect.objectContaining({ version_code: '77', error: '' }));
+    expect(markResubmitted).toHaveBeenCalledWith('DUNCIT', 'GOOGLE_PLAY', 'B-45', 'ops@duncit.com');
   });
 
   it('pushes internal testing without the store listing and without release notes', async () => {
@@ -147,6 +150,8 @@ describe('pushBuildToPlayStore', () => {
     expect(extras.draftWhenFirst).toBe(false);
     expect(acquireReleaseLock).not.toHaveBeenCalled();
     expect((announceRelease as jest.Mock).mock.calls[0][1]).toContain('Google Play internal testing');
+    // A testing track resubmits nothing to review.
+    expect(markResubmitted).not.toHaveBeenCalled();
   });
 
   it('sends no release note when the listing has none', async () => {
@@ -174,11 +179,12 @@ describe('pushBuildToPlayStore', () => {
     expect((announceRelease as jest.Mock).mock.calls[0][1]).toMatch(/^:x: Android v1\.2\.0 \(B-45\) could not be pushed to Google Play internal testing — /);
   });
 
-  it('writes a non-Error failure as text', async () => {
+  it('writes a non-Error failure as text, and resubmits nothing', async () => {
     arrange(buildDoc());
     (releaseBundle as jest.Mock).mockRejectedValue('plain failure');
-    await pushBuildToPlayStore('b1', 'INTERNAL', 'u');
+    await pushBuildToPlayStore('b1', 'PRODUCTION', 'u');
     await settle();
+    expect(markResubmitted).not.toHaveBeenCalled();
     expect((AppBuildModel.updateOne as jest.Mock).mock.calls[0][1].$set['play_releases.0.error']).toBe('plain failure');
   });
 

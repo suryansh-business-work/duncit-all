@@ -3737,6 +3737,13 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       appStoreStatusFailed: 'Failed',
       appStoreDoneTestflight: 'On TestFlight',
       appStoreDoneReview: 'Submitted for review',
+      appStoreStepVersion: 'App Store version created',
+      appStoreStepBuild: 'Build attached',
+      appStoreStepListing: 'Store listing saved',
+      appStoreStepReview: 'Submitted for review',
+      appStoreStepDone: 'Done',
+      appStoreStepPending: 'Not done yet',
+      appStoreStepFailed: 'Failed',
       appStoreReleaseBy: 'by {by} · {when}',
       appStoreBuildId: 'Apple build {id}',
       // --- Releases: what the stores say about every version ---------------

@@ -38,7 +38,8 @@ jest.mock('@modules/platform/mobileApp/releasePolicy', () => ({
 import { logs } from '@observability/log';
 import { AppBuildModel } from '../../appBuild.model';
 import { pushBuildToAppStore } from '../../appStoreRelease.service';
-import { asc } from '../../appStoreConnect.gateway';
+import { asc, AscError } from '../../appStoreConnect.gateway';
+import { StoreReleaseIssueModel } from '../../storeRelease.model';
 import { requireAscConfig } from '../../iosSigning.service';
 import * as uploads from '../../ascBuildUpload.gateway';
 import { getStoreListing } from '../../storeListing.service';
@@ -143,5 +144,80 @@ describe('submitting a new version of a live app', () => {
     const entry = await submit();
     expect(entry).toMatchObject({ status: 'RELEASED', version_id: 'v-left' });
     expect(store.writes).not.toContain('POST /appStoreVersions');
+  });
+});
+
+const openIssue = () =>
+  StoreReleaseIssueModel.create({
+    dedupe_key: 'asc:1.4.0:rejected',
+    app: 'DUNCIT',
+    store: 'APP_STORE',
+    platform: 'IOS',
+    kind: 'REJECTION',
+    source: 'MANUAL',
+    state: 'REJECTED',
+    version: '1.4.0',
+    detected_at: new Date(),
+  });
+
+const marked = async (id: unknown) => (await StoreReleaseIssueModel.findById(id).lean())?.resubmitted_build_no;
+
+const statuses = (entry: { steps: { key: string; status: string }[] }) => entry.steps.map((s) => `${s.key}:${s.status}`);
+
+describe('what an App Review push reports', () => {
+  it('marks every step done, and the open rejection resubmitted, once Apple accepted the submission', async () => {
+    use(fakeAsc());
+    const issue = await openIssue();
+    const entry = await submit();
+    expect(statuses(entry)).toEqual(['VERSION:DONE', 'BUILD:DONE', 'LISTING:DONE', 'REVIEW:DONE']);
+    expect(await marked(issue._id)).toBe('IOS-88');
+  });
+
+  it.each([
+    ['POST /appStoreVersions', ['VERSION:FAILED', 'BUILD:PENDING', 'LISTING:PENDING', 'REVIEW:PENDING']],
+    ['/relationships/build', ['VERSION:DONE', 'BUILD:FAILED', 'LISTING:PENDING', 'REVIEW:PENDING']],
+    ['PATCH /appInfoLocalizations', ['VERSION:DONE', 'BUILD:DONE', 'LISTING:FAILED', 'REVIEW:PENDING']],
+    ['PATCH /reviewSubmissions/', ['VERSION:DONE', 'BUILD:DONE', 'LISTING:DONE', 'REVIEW:FAILED']],
+  ])('stops at %s with Apple’s words on that step and claims nothing', async (call, expected) => {
+    const store = fakeAsc();
+    store.refuse.set(call, new AscError(409, 'Screenshots are missing.'));
+    use(store);
+    const issue = await openIssue();
+    const entry = await submit();
+    const words = 'App Store Connect refused the request (HTTP 409): Screenshots are missing.';
+    expect(entry).toMatchObject({ status: 'FAILED', error: words });
+    expect(statuses(entry)).toEqual(expected);
+    expect(entry.steps.find((s) => s.status === 'FAILED')?.detail).toBe(words);
+    expect(store.submitted).toEqual([]);
+    expect(await marked(issue._id)).toBe('');
+  });
+
+  it('keeps pushing, with no step called failed, while Apple is only busy', async () => {
+    const store = fakeAsc();
+    store.refuse.set('PATCH /reviewSubmissions/', new AscError(503, 'busy'));
+    use(store);
+    const build = await makeBuild();
+    await pushBuildToAppStore(build.id, 'APP_STORE', 'ops@duncit.com');
+    let entry = (await AppBuildModel.findById(build.id).lean())?.app_store_releases[0];
+    for (let i = 0; i < 500 && !entry?.stage.includes('retrying'); i += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      entry = (await AppBuildModel.findById(build.id).lean())?.app_store_releases[0];
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(entry).toMatchObject({ status: 'PUSHING', error: '' });
+    expect(statuses(entry!)).toEqual(['VERSION:DONE', 'BUILD:DONE', 'LISTING:DONE', 'REVIEW:PENDING']);
+  });
+
+  it('keeps no steps on a TestFlight push, which submits nothing', async () => {
+    use(fakeAsc());
+    const build = await makeBuild();
+    await pushBuildToAppStore(build.id, 'TESTFLIGHT', 'ops@duncit.com');
+    let entry = (await AppBuildModel.findById(build.id).lean())?.app_store_releases[0];
+    for (let i = 0; i < 500 && entry?.status === 'PUSHING'; i += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      entry = (await AppBuildModel.findById(build.id).lean())?.app_store_releases[0];
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(entry).toMatchObject({ status: 'RELEASED', steps: [] });
   });
 });

@@ -27,6 +27,8 @@ import { addVersionToSubmission, openReviewSubmission, submitForReview } from '.
 import { appleListingOf, writeAppleAppInfo, writeAppleVersionListing } from './appleListing';
 import { getStoreListing, requireAppleListing } from './storeListing.service';
 import { announceRelease, badInput, releasableBuild, storedArtifactPath } from './releaseGuards';
+import { pendingSteps, trackedStep } from './appStoreRelease.steps';
+import { markResubmitted } from './storeRelease.resubmitted';
 
 /**
  * Pushing a build's stored IPA to App Store Connect from the Tech portal — the
@@ -100,6 +102,7 @@ async function finish(build: IAppBuild, index: number, entry: IAppBuildAppStoreR
     error,
   });
   if (isProductionTarget(appleTarget(entry.track))) await freeReleaseLock(app, 'IOS', lockOwner(build, index));
+  if (!error && entry.track === 'APP_STORE') await markResubmitted(app, 'APP_STORE', build.build_no, entry.by);
   const outcome = error ? `: ${clip(error, 200)}` : '';
   await recordMobileAudit({
     app,
@@ -178,21 +181,29 @@ async function stepListing(build: IAppBuild, index: number, entry: IAppBuildAppS
   // Connect who it reaches, then release it. The member app goes out by itself.
   const releaseType = app === 'CRM' ? 'MANUAL' : 'AFTER_APPROVAL';
   // The version comes first: a live app has a writable app record only once its next version exists.
-  const version = await listings.ensureAppStoreVersion(token, entry.asc_app_id, build.version, listing.copyright, releaseType);
+  const version = await trackedStep(build, index, entry, 'VERSION', () =>
+    listings.ensureAppStoreVersion(token, entry.asc_app_id, build.version, listing.copyright, releaseType)
+  );
   await patch(build.id, index, { version_id: version.id });
-  await listings.attachBuild(token, version.id, entry.asc_build_id);
-  await writeDraftAppInfo(build, token, entry.asc_app_id, listing);
-  await writeAppleVersionListing(token, version, doc, listing);
+  await trackedStep(build, index, entry, 'BUILD', () => listings.attachBuild(token, version.id, entry.asc_build_id));
+  await trackedStep(build, index, entry, 'LISTING', async () => {
+    await writeDraftAppInfo(build, token, entry.asc_app_id, listing);
+    await writeAppleVersionListing(token, version, doc, listing);
+  });
   return 'SUBMIT';
 }
 
-async function stepSubmit(build: IAppBuild, index: number, entry: IAppBuildAppStoreRelease, token: string): Promise<Next> {
+async function submitVersion(build: IAppBuild, index: number, entry: IAppBuildAppStoreRelease, token: string): Promise<void> {
   // Half an hour may have passed since the press; the rules are read again before review.
   await assertReleasePolicy(build, 'APP_REVIEW');
   const submissionId = entry.submission_id || (await openReviewSubmission(token, entry.asc_app_id));
   await patch(build.id, index, { submission_id: submissionId });
   await addVersionToSubmission(token, submissionId, entry.version_id);
   await submitForReview(token, submissionId);
+}
+
+async function stepSubmit(build: IAppBuild, index: number, entry: IAppBuildAppStoreRelease, token: string): Promise<Next> {
+  await trackedStep(build, index, entry, 'REVIEW', () => submitVersion(build, index, entry, token));
   return 'DONE';
 }
 
@@ -221,7 +232,8 @@ async function runStep(build: IAppBuild, index: number, entry: IAppBuildAppStore
  * rather than starting over. Only a refusal ends the push.
  */
 async function settleFailure(build: IAppBuild, index: number, entry: IAppBuildAppStoreRelease, err: unknown): Promise<void> {
-  const reason = clip(err instanceof Error ? err.message : String(err), 500);
+  // Long enough for every item Apple lists when it refuses a submission.
+  const reason = clip(err instanceof Error ? err.message : String(err), 1500);
   if (!isTransientAscError(err)) {
     await finish(build, index, entry, reason);
     return;
@@ -324,6 +336,7 @@ export async function pushBuildToAppStore(
     version_id: '',
     submission_id: '',
     error: '',
+    steps: pendingSteps(track),
     by,
     started_at: now,
     heartbeat_at: now,

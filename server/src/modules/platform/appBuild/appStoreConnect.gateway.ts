@@ -103,6 +103,25 @@ export function isTransientAscError(err: unknown): boolean {
   return err instanceof GraphQLError && err.extensions?.code === 'BAD_GATEWAY';
 }
 
+/** One error object in Apple's answer, as far as it is read. */
+interface AscApiError {
+  detail?: string;
+  title?: string;
+  meta?: { associatedErrors?: Record<string, AscApiError[]> };
+}
+
+/**
+ * Everything Apple said was wrong. A refused review submission names the real
+ * problems (no screenshots, no age rating) in `meta.associatedErrors`, not in
+ * the headline error, so those are read too.
+ */
+function reasonOf(body: { errors?: AscApiError[] }): string {
+  const errors = Array.isArray(body.errors) ? body.errors : [];
+  const associated = errors.flatMap((e) => Object.values(e.meta?.associatedErrors ?? {}).flat());
+  const texts = [...errors, ...associated].map((e) => String(e.detail ?? e.title ?? '')).filter(Boolean);
+  return [...new Set(texts)].join(' · ') || 'no reason given';
+}
+
 async function call(token: string, path: string, init: RequestInit = {}): Promise<any> {
   const res = await outboundFetch(STORE, `${API}${path}`, {
     ...init,
@@ -111,10 +130,7 @@ async function call(token: string, path: string, init: RequestInit = {}): Promis
   });
   if (res.status === 204) return {};
   const data: any = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const first = Array.isArray(data?.errors) ? data.errors[0] : null;
-    throw new AscError(res.status, String(first?.detail ?? first?.title ?? 'no reason given'));
-  }
+  if (!res.ok) throw new AscError(res.status, reasonOf(data));
   return data;
 }
 

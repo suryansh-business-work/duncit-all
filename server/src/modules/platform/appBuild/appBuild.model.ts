@@ -106,6 +106,18 @@ export type AppStoreReleaseStatus = 'PUSHING' | 'RELEASED' | 'FAILED';
  */
 export type AppStoreReleaseStep = 'UPLOAD' | 'PROCESSING' | 'LISTING' | 'SUBMIT' | 'DONE';
 
+/** The parts of an App Review push that are reported one by one, in the order they run. */
+export const APP_STORE_SUBMIT_STEPS = ['VERSION', 'BUILD', 'LISTING', 'REVIEW'] as const;
+export type AppStoreStepKey = (typeof APP_STORE_SUBMIT_STEPS)[number];
+export type AppStoreStepStatus = 'PENDING' | 'DONE' | 'FAILED';
+
+export interface IAppStoreStepState {
+  key: AppStoreStepKey;
+  status: AppStoreStepStatus;
+  /** App Store Connect's own words when the step FAILED. Empty otherwise. */
+  detail: string;
+}
+
 /**
  * One press of "Push to TestFlight / App Store" on this build. Appended, never
  * replaced, like the Play releases above. The Apple ids it collects on the way
@@ -125,6 +137,8 @@ export interface IAppBuildAppStoreRelease extends IReleaseRecord {
   submission_id: string;
   /** Why it FAILED. Empty otherwise. */
   error: string;
+  /** What the App Review push has done so far. Empty on a TestFlight push. */
+  steps: IAppStoreStepState[];
   by: string;
   started_at: Date;
   /** Last time the state machine touched this entry — how a dead push is told from a slow one. */
@@ -310,6 +324,15 @@ const appBuildPlayReleaseSchema = new Schema<IAppBuildPlayRelease>(
   { _id: false }
 );
 
+const appStoreStepSchema = new Schema<IAppStoreStepState>(
+  {
+    key: { type: String, enum: APP_STORE_SUBMIT_STEPS, required: true },
+    status: { type: String, enum: ['PENDING', 'DONE', 'FAILED'], default: 'PENDING' },
+    detail: { type: String, default: '' },
+  },
+  { _id: false }
+);
+
 const appBuildAppStoreReleaseSchema = new Schema<IAppBuildAppStoreRelease>(
   {
     ...releaseRecordFields,
@@ -323,6 +346,7 @@ const appBuildAppStoreReleaseSchema = new Schema<IAppBuildAppStoreRelease>(
     version_id: { type: String, default: '' },
     submission_id: { type: String, default: '' },
     error: { type: String, default: '' },
+    steps: { type: [appStoreStepSchema], default: [] },
     by: { type: String, default: '' },
     started_at: { type: Date, required: true },
     heartbeat_at: { type: Date, required: true },

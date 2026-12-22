@@ -53,6 +53,13 @@ describe('the release check', () => {
     await waitFor(() => expect(onReleased).toHaveBeenCalled());
     expect(mutation('PushAppBuildToPlayStore').mock.calls[0][0].variables).toMatchObject({ id: 'b1', track: 'CLOSED', rollout_pct: null });
     expect(onClose).toHaveBeenCalled();
+    // The push is only queued at this point, so nothing may be called started or successful.
+    expect(ops.notify).toHaveBeenCalledWith(
+      'Sending DUN-BLD-1 (v1.2.0). Nothing is released until the store accepts it. Follow each step in Builds.',
+      'info',
+      8000,
+    );
+    expect(ops.notifySuccess).not.toHaveBeenCalled();
   });
 
   it('needs a production release acknowledged, and starts it at the share chosen', async () => {

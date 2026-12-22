@@ -91,7 +91,7 @@ export const TECH_MOBILE_BUNDLE: NestedCatalogue = {
     releaseAction: 'Release',
     releaseTitle: 'Check this release',
     releaseBlocked: 'This release is blocked. Fix the checks marked Blocked first.',
-    releaseStarted: 'Release started for {build} (v{version}). Follow it in Builds.',
+    releaseQueued: 'Sending {build} (v{version}). Nothing is released until the store accepts it. Follow each step in Builds.',
     acknowledgePublic: 'I have checked this. Release {app} {version} to everyone on this store.',
     acknowledgePrivate: 'I have checked this. Release {app} {version} to the organizations above only.',
     factApplication: 'Application',

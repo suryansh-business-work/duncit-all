@@ -2665,6 +2665,8 @@ export type AppBuildAppStoreRelease = {
   started_at: Scalars['String']['output'];
   status: AppStoreReleaseStatus;
   step: AppStoreReleaseStep;
+  /** What the App Review push has done so far. Empty on a TestFlight push and on one from before steps were kept. */
+  steps: Array<AppStoreSubmitStep>;
   track: AppStoreTrack;
   /** Apple's id for the App Store version this build was attached to. APP_STORE track only. */
   version_id: Scalars['String']['output'];
@@ -3516,6 +3518,26 @@ export type AppStoreReleaseStep =
   | 'PROCESSING'
   | 'SUBMIT'
   | 'UPLOAD';
+
+export type AppStoreSubmitStep = {
+  __typename?: 'AppStoreSubmitStep';
+  /** App Store Connect's own words when the step FAILED. Empty otherwise. */
+  detail: Scalars['String']['output'];
+  key: AppStoreSubmitStepKey;
+  status: AppStoreSubmitStepStatus;
+};
+
+/** The parts of an App Review push that are reported one by one, in the order they run. */
+export type AppStoreSubmitStepKey =
+  | 'BUILD'
+  | 'LISTING'
+  | 'REVIEW'
+  | 'VERSION';
+
+export type AppStoreSubmitStepStatus =
+  | 'DONE'
+  | 'FAILED'
+  | 'PENDING';
 
 /** TESTFLIGHT uploads the IPA and waits for Apple to process it. APP_STORE also applies the store listing and submits the version to App Review. */
 export type AppStoreTrack =

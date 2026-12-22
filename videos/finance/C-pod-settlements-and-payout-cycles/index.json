@@ -1,0 +1,2654 @@
+{
+ "portal": "finance",
+ "playlist": {
+  "letter": "C",
+  "name": "Pod settlements and payout cycles"
+ },
+ "videos": [
+  {
+   "id": "FIN-009",
+   "playlist": "C",
+   "order": 1,
+   "path": "C-pod-settlements-and-payout-cycles/FIN-009",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Pod Finance: pods with payment-release activity",
+    "hi": "Pod Finance: पेमेंट-रिलीज़ वाले pods"
+   },
+   "duration_seconds": {
+    "en": 99.27,
+    "hi": 106.87
+   },
+   "summary": {
+    "en": "Pod Finance lists every pod that has money moving through the payment-release queue. This video explains the Pod, Releases, Requested and Release statuses columns, how to search a pod by title, and how a click opens the full financial waterfall of that pod. It ends with the MCP prompt that returns the same list.",
+    "hi": "Pod Finance उन सभी pods की लिस्ट है जिनका पैसा payment-release क्यू से गुज़र रहा है। इस वीडियो में Pod, Releases, Requested और Release statuses कॉलम, pod को टाइटल से खोजना और क्लिक करके उसका पूरा financial waterfall खोलना समझाया गया है। अंत में वही लिस्ट देने वाला MCP प्रॉम्प्ट है।"
+   },
+   "tags": [
+    "Finance",
+    "pod finance",
+    "settlement",
+    "payment release",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payment_release_requests",
+     "mode": "R"
+    },
+    {
+     "name": "finance_payment_release_requests_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.54,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.31,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 40.22,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.85,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 92.13,
+      "time": "1:32",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.4,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.26,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.83,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 78.36,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 99.5,
+      "time": "1:39",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Pod Finance is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why finance starts from the pod",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses Pod Finance",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read the columns, search and open a pod",
+      "start": 40.5,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_release_requests",
+      "start": 73.1,
+      "time": "1:13",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Pod Finance क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "फाइनेंस pod से क्यों शुरू होता है",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Pod Finance कौन इस्तेमाल करता है",
+      "start": 33.6,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "कॉलम पढ़ें, सर्च करें और pod खोलें",
+      "start": 43.1,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_release_requests",
+      "start": 78.7,
+      "time": "1:18",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-010",
+   "playlist": "C",
+   "order": 2,
+   "path": "C-pod-settlements-and-payout-cycles/FIN-010",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Pod Settlement Detail and the five-row split",
+    "hi": "Pod Settlement Detail और पाँच-पंक्ति स्प्लिट"
+   },
+   "duration_seconds": {
+    "en": 107.37,
+    "hi": 117.2
+   },
+   "summary": {
+    "en": "One pod's settlement page proves where every rupee of the pod went. This video shows the settled status chip, the Frozen snapshot badge, the bookings and Customer paid line, and the five rows: Host Earning, Venue Take, Club Admin Take, Duncit Commission and Fees, and Govt Charges (GST). It also explains that GST is tax and never Duncit's money.",
+    "hi": "एक pod की settlement पेज साबित करता है कि pod का हर रुपया कहाँ गया। इस वीडियो में Settled चिप, Frozen snapshot बैज, bookings और Customer paid लाइन, और पाँच पंक्तियाँ दिखाई गई हैं: Host Earning, Venue Take, Club Admin Take, Duncit Commission and Fees और Govt Charges (GST)। यह भी बताया गया है कि GST टैक्स है और Duncit का पैसा नहीं।"
+   },
+   "tags": [
+    "Finance",
+    "pod settlement",
+    "earnings split",
+    "GST",
+    "frozen snapshot",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_money_split",
+     "mode": "R"
+    },
+    {
+     "name": "finance_pod_finance_breakdown",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.83,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 34.29,
+      "time": "0:34",
+      "title": "Who uses it"
+     },
+     {
+      "start": 44.51,
+      "time": "0:44",
+      "title": "What you can do"
+     },
+     {
+      "start": 84.03,
+      "time": "1:24",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 100.65,
+      "time": "1:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.86,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 36.24,
+      "time": "0:36",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 48.05,
+      "time": "0:48",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 91.74,
+      "time": "1:31",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 110.75,
+      "time": "1:50",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the settlement page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why it proves every rupee",
+      "start": 20.1,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who answers money questions",
+      "start": 34.6,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "Open each of the five rows",
+      "start": 44.8,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: pods_money_split",
+      "start": 84.3,
+      "time": "1:24",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Settlement पेज क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "यह हर रुपये का हिसाब क्यों देता है",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "पैसों के सवाल कौन सुलझाता है",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s03"
+     },
+     {
+      "topic": "पाँचों पंक्तियाँ खोलिए",
+      "start": 48.3,
+      "time": "0:48",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: pods_money_split",
+      "start": 92,
+      "time": "1:32",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-011",
+   "playlist": "C",
+   "order": 3,
+   "path": "C-pod-settlements-and-payout-cycles/FIN-011",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payment Release: the approval queue",
+    "hi": "Payment Release: अप्रूवल क्यू"
+   },
+   "duration_seconds": {
+    "en": 98.97,
+    "hi": 104.83
+   },
+   "summary": {
+    "en": "Payment Release is the queue where payouts of completed pods wait for a person to approve them. This video explains the Pod, Payouts, Total requested, Proof, Status and Actions columns, the payout kinds, and who can approve (finance managers) and who can only look (analysts).",
+    "hi": "Payment Release वह क्यू है जिसमें पूरे हो चुके pods के पेआउट किसी व्यक्ति के अप्रूव करने का इंतज़ार करते हैं। इस वीडियो में Pod, Payouts, Total requested, Proof, Status और Actions कॉलम, पेआउट के प्रकार, और कौन अप्रूव कर सकता है (finance manager) व कौन सिर्फ़ देख सकता है (analyst) समझाया गया है।"
+   },
+   "tags": [
+    "Finance",
+    "payment release",
+    "approval queue",
+    "payouts",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_pod_payment_releases_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_payment_release_requests",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.18,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.02,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 40.86,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.2,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 90.87,
+      "time": "1:30",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.03,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.23,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.77,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 77.55,
+      "time": "1:17",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 96.45,
+      "time": "1:36",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the approval queue is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why nothing is paid without a person",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who approves and who only looks",
+      "start": 30.3,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read the queue",
+      "start": 41.2,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_payment_releases_table",
+      "start": 74.5,
+      "time": "1:14",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "अप्रूवल क्यू क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "बिना व्यक्ति के कुछ नहीं चुकता",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन अप्रूव करता है, कौन सिर्फ़ देखता है",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "क्यू पढ़ें",
+      "start": 43.1,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_payment_releases_table",
+      "start": 77.8,
+      "time": "1:17",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-012",
+   "playlist": "C",
+   "order": 4,
+   "path": "C-pod-settlements-and-payout-cycles/FIN-012",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payment Release Detail: bill, terms and funding shortfall",
+    "hi": "Payment Release Detail: बिल, शर्तें और फंडिंग शॉर्टफॉल"
+   },
+   "duration_seconds": {
+    "en": 111.73,
+    "hi": 116.2
+   },
+   "summary": {
+    "en": "The Payment Release detail page is where a pod is checked before approval. This video shows the total header, the venue bill summary with agreed terms and the bill link, the payout list with kind and status chips, release IDs and approved amounts, the settlement split and the pod media area. Names and emails are blurred.",
+    "hi": "Payment Release डिटेल पेज वह जगह है जहाँ अप्रूवल से पहले pod की जाँच होती है। इस वीडियो में टोटल हेडर, agreed terms और बिल लिंक के साथ venue bill सारांश, kind व status चिप, release ID और approved amount वाली पेआउट लिस्ट, settlement स्प्लिट और pod media एरिया दिखाया गया है। नाम और ईमेल ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "payment release",
+    "venue bill",
+    "agreed terms",
+    "payouts",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_pod_payment_release",
+     "mode": "R"
+    },
+    {
+     "name": "finance_pod_finance_breakdown",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.61,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 37.42,
+      "time": "0:37",
+      "title": "Who uses it"
+     },
+     {
+      "start": 46.92,
+      "time": "0:46",
+      "title": "What you can do"
+     },
+     {
+      "start": 86.2,
+      "time": "1:26",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 103.71,
+      "time": "1:43",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.86,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 37.31,
+      "time": "0:37",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 48.46,
+      "time": "0:48",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 88.77,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 108.02,
+      "time": "1:48",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the detail page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why compare asked against collected",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who works on this page",
+      "start": 37.7,
+      "time": "0:37",
+      "seg": "s03"
+     },
+     {
+      "topic": "Venue bill, payouts and split",
+      "start": 47.2,
+      "time": "0:47",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_payment_release",
+      "start": 86.5,
+      "time": "1:26",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "डिटेल पेज क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "माँगा हुआ बनाम इकट्ठा हुआ",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "इस पेज पर कौन काम करता है",
+      "start": 37.6,
+      "time": "0:37",
+      "seg": "s03"
+     },
+     {
+      "topic": "Venue bill, पेआउट और स्प्लिट",
+      "start": 48.8,
+      "time": "0:48",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_payment_release",
+      "start": 89.1,
+      "time": "1:29",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-013",
+   "playlist": "C",
+   "order": 5,
+   "path": "C-pod-settlements-and-payout-cycles/FIN-013",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Review one payout: approve, partial or reject",
+    "hi": "एक पेआउट रिव्यू करें: अप्रूव, पार्शियल या रिजेक्ट"
+   },
+   "duration_seconds": {
+    "en": 103.77,
+    "hi": 109.83
+   },
+   "summary": {
+    "en": "The Review dialog decides one payout line: Decision, Release type, Approved amount and a Reason. This video opens the dialog on a pending payout and explains every field and rule, then closes it without submitting. Nothing was approved while recording.",
+    "hi": "Review डायलॉग एक पेआउट लाइन का फ़ैसला करता है: Decision, Release type, Approved amount और Reason। इस वीडियो में pending पेआउट पर डायलॉग खोलकर हर फ़ील्ड और नियम समझाया गया है, और बिना सबमिट किए उसे बंद किया गया है। रिकॉर्डिंग में कुछ भी अप्रूव नहीं हुआ।"
+   },
+   "tags": [
+    "Finance",
+    "payment release",
+    "review payout",
+    "partial release",
+    "reject",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_review_payment_release_request",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.24,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.05,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.7,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 77.21,
+      "time": "1:17",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 97.4,
+      "time": "1:37",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.89,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.96,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.29,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 79.02,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 103.35,
+      "time": "1:43",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Review dialog is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why every cut has a reason",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Only finance managers decide",
+      "start": 30.4,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Open the dialog and read each field",
+      "start": 39,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_review_payment_release_request",
+      "start": 77.5,
+      "time": "1:17",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Review डायलॉग क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "हर कटौती की वजह क्यों",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "सिर्फ़ finance manager फ़ैसला लेते हैं",
+      "start": 30.3,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "डायलॉग खोलें और हर फ़ील्ड पढ़ें",
+      "start": 39.6,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_review_payment_release_request",
+      "start": 79.3,
+      "time": "1:19",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-014",
+   "playlist": "C",
+   "order": 6,
+   "path": "C-pod-settlements-and-payout-cycles/FIN-014",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Approve all with a funding note",
+    "hi": "फंडिंग नोट के साथ Approve All"
+   },
+   "duration_seconds": {
+    "en": 108.17,
+    "hi": 117.1
+   },
+   "summary": {
+    "en": "Approve all payouts approves every pending payout of a pod in one action. This video shows where the button is, explains the funding note that is required when payouts exceed what the pod collected, and the confirmation step. The button was never pressed while recording.",
+    "hi": "Approve all payouts एक ही क्रिया में pod के सभी pending पेआउट अप्रूव करता है। इस वीडियो में बटन की जगह दिखाई गई है, और समझाया गया है कि जब पेआउट pod की कलेक्शन से ज़्यादा हों तब funding note क्यों ज़रूरी है और कन्फर्मेशन कैसे होता है। रिकॉर्डिंग में बटन कभी दबाया नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "approve all",
+    "funding note",
+    "payment release",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_approve_pod_payment_release",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.52,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.57,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 40.87,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 79.85,
+      "time": "1:19",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 100.1,
+      "time": "1:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.86,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.84,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 43.21,
+      "time": "0:43",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 85.27,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 109.12,
+      "time": "1:49",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Approve all does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why it exists",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who should use it",
+      "start": 27.9,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "The button, the funding note and the confirmation",
+      "start": 41.2,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_approve_pod_payment_release",
+      "start": 80.1,
+      "time": "1:20",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Approve all क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "यह क्यों है",
+      "start": 17.2,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "इसे कौन इस्तेमाल करे",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "बटन, funding note और कन्फर्मेशन",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_approve_pod_payment_release",
+      "start": 85.6,
+      "time": "1:25",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-015",
+   "playlist": "C",
+   "order": 7,
+   "path": "C-pod-settlements-and-payout-cycles/FIN-015",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payout Cycles: immediate, weekly and month end",
+    "hi": "Payout Cycles: इमीडिएट, वीकली और मंथ एंड"
+   },
+   "duration_seconds": {
+    "en": 99.53,
+    "hi": 100.57
+   },
+   "summary": {
+    "en": "Payout Cycles is the global schedule that decides when approved venue and host payouts are sent. This video shows the Venue payout and Host payout modes (Immediate, Weekly, Month end), what each mode means, and the Save cycle button, which was never pressed on the live portal.",
+    "hi": "Payout Cycles वह ग्लोबल शेड्यूल है जो तय करता है कि अप्रूव हो चुके venue और host पेआउट कब भेजे जाएँ। इस वीडियो में Venue payout और Host payout मोड (Immediate, Weekly, Month end), हर मोड का मतलब और Save cycle बटन दिखाया गया है, जिसे लाइव पोर्टल पर कभी दबाया नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "payout cycles",
+    "schedule",
+    "venue payout",
+    "host payout",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_finance_settings",
+     "mode": "R"
+    },
+    {
+     "name": "finance_update_finance_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.43,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.99,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.34,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 71.63,
+      "time": "1:11",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 91.67,
+      "time": "1:31",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.11,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.34,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.91,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 71.61,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 93.12,
+      "time": "1:33",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Payout Cycles page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one setting",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who can change it",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Modes and Save cycle",
+      "start": 35.6,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_finance_settings",
+      "start": 71.9,
+      "time": "1:11",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Payout Cycles पेज क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "एक ही सेटिंग क्यों",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "इसे कौन बदल सकता है",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "मोड और Save cycle",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_finance_settings",
+      "start": 71.9,
+      "time": "1:11",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-016",
+   "playlist": "C",
+   "order": 8,
+   "path": "C-pod-settlements-and-payout-cycles/FIN-016",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "User Payout Cycles: who can withdraw and when",
+    "hi": "User Payout Cycles: कौन कब निकाल सकता है"
+   },
+   "duration_seconds": {
+    "en": 107.67,
+    "hi": 112.73
+   },
+   "summary": {
+    "en": "User Payout Cycles is a table of everyone who can withdraw money: their role, payout cycle, next due date, balance, the Rs 1 bank check status and the masked account. This video explains each column and the payout-setup alert. All names, contacts and account details are blurred.",
+    "hi": "User Payout Cycles उन सभी लोगों की टेबल है जो पैसे निकाल सकते हैं: उनका रोल, पेआउट साइकल, अगली due तारीख, बैलेंस, ₹1 bank check की स्थिति और मास्क किया हुआ अकाउंट। इस वीडियो में हर कॉलम और payout-setup अलर्ट समझाया गया है। सभी नाम, संपर्क और अकाउंट जानकारी ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "user payout cycles",
+    "withdrawals",
+    "bank check",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_user_payout_cycles_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.5,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 33.06,
+      "time": "0:33",
+      "title": "Who uses it"
+     },
+     {
+      "start": 41.56,
+      "time": "0:41",
+      "title": "What you can do"
+     },
+     {
+      "start": 82.56,
+      "time": "1:22",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 101.03,
+      "time": "1:41",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.51,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 34.19,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 43.06,
+      "time": "0:43",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 85.15,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 105.7,
+      "time": "1:45",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the table shows",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why finance needs this view",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who looks at it",
+      "start": 33.4,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read the columns and the alert",
+      "start": 41.9,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_user_payout_cycles_table",
+      "start": 82.9,
+      "time": "1:22",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "टेबल क्या दिखाती है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Finance को यह व्यू क्यों चाहिए",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "इसे कौन देखता है",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "कॉलम और अलर्ट पढ़ें",
+      "start": 43.4,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_user_payout_cycles_table",
+      "start": 85.4,
+      "time": "1:25",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-017",
+   "playlist": "C",
+   "order": 9,
+   "path": "C-pod-settlements-and-payout-cycles/FIN-017",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Change one person's payout cycle",
+    "hi": "किसी एक व्यक्ति का पेआउट साइकल बदलें"
+   },
+   "duration_seconds": {
+    "en": 98.93,
+    "hi": 103.23
+   },
+   "summary": {
+    "en": "A finance manager can override the default payout cycle for one person and must record a reason. This video shows how a row opens the Change Cycle form, what the choices and the mandatory reason are, and how the change is logged. The form was only opened to look at, and never saved.",
+    "hi": "Finance manager किसी एक व्यक्ति के लिए डिफ़ॉल्ट पेआउट साइकल बदल सकता है और उसे कारण लिखना होता है। इस वीडियो में दिखाया गया है कि पंक्ति Change Cycle फ़ॉर्म कैसे खोलती है, विकल्प और ज़रूरी कारण क्या हैं, और बदलाव कैसे लॉग होता है। फ़ॉर्म सिर्फ़ देखने के लिए खोला गया, सेव कभी नहीं किया।"
+   },
+   "tags": [
+    "Finance",
+    "payout cycle",
+    "override",
+    "reason",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_set_user_payout_cycle",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.72,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 32.43,
+      "time": "0:32",
+      "title": "Who uses it"
+     },
+     {
+      "start": 41.74,
+      "time": "0:41",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.81,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 92.33,
+      "time": "1:32",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.78,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.06,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.84,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.9,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 96.95,
+      "time": "1:36",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What an override is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a recorded reason",
+      "start": 19,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who may change a cycle",
+      "start": 32.7,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "The form, the choices and the reason",
+      "start": 42,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_set_user_payout_cycle",
+      "start": 73.1,
+      "time": "1:13",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Override क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कारण दर्ज क्यों",
+      "start": 20.1,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "साइकल कौन बदल सकता है",
+      "start": 33.4,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "फ़ॉर्म, विकल्प और कारण",
+      "start": 42.1,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_set_user_payout_cycle",
+      "start": 76.2,
+      "time": "1:16",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "What Pod Finance is",
+   "language": "en",
+   "video": "FIN-009",
+   "title": "Pod Finance: pods with payment-release activity",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why finance starts from the pod",
+   "language": "en",
+   "video": "FIN-009",
+   "title": "Pod Finance: pods with payment-release activity",
+   "start": 18.8,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who uses Pod Finance",
+   "language": "en",
+   "video": "FIN-009",
+   "title": "Pod Finance: pods with payment-release activity",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Read the columns, search and open a pod",
+   "language": "en",
+   "video": "FIN-009",
+   "title": "Pod Finance: pods with payment-release activity",
+   "start": 40.5,
+   "time": "0:40",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_payment_release_requests",
+   "language": "en",
+   "video": "FIN-009",
+   "title": "Pod Finance: pods with payment-release activity",
+   "start": 73.1,
+   "time": "1:13",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Pod Finance क्या है",
+   "language": "hi",
+   "video": "FIN-009",
+   "title": "Pod Finance: पेमेंट-रिलीज़ वाले pods",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "फाइनेंस pod से क्यों शुरू होता है",
+   "language": "hi",
+   "video": "FIN-009",
+   "title": "Pod Finance: पेमेंट-रिलीज़ वाले pods",
+   "start": 19.7,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Pod Finance कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "FIN-009",
+   "title": "Pod Finance: पेमेंट-रिलीज़ वाले pods",
+   "start": 33.6,
+   "time": "0:33",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "कॉलम पढ़ें, सर्च करें और pod खोलें",
+   "language": "hi",
+   "video": "FIN-009",
+   "title": "Pod Finance: पेमेंट-रिलीज़ वाले pods",
+   "start": 43.1,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_payment_release_requests",
+   "language": "hi",
+   "video": "FIN-009",
+   "title": "Pod Finance: पेमेंट-रिलीज़ वाले pods",
+   "start": 78.7,
+   "time": "1:18",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What the settlement page is",
+   "language": "en",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail and the five-row split",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why it proves every rupee",
+   "language": "en",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail and the five-row split",
+   "start": 20.1,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who answers money questions",
+   "language": "en",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail and the five-row split",
+   "start": 34.6,
+   "time": "0:34",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Open each of the five rows",
+   "language": "en",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail and the five-row split",
+   "start": 44.8,
+   "time": "0:44",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: pods_money_split",
+   "language": "en",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail and the five-row split",
+   "start": 84.3,
+   "time": "1:24",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Settlement पेज क्या है",
+   "language": "hi",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail और पाँच-पंक्ति स्प्लिट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "यह हर रुपये का हिसाब क्यों देता है",
+   "language": "hi",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail और पाँच-पंक्ति स्प्लिट",
+   "start": 21.2,
+   "time": "0:21",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "पैसों के सवाल कौन सुलझाता है",
+   "language": "hi",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail और पाँच-पंक्ति स्प्लिट",
+   "start": 36.5,
+   "time": "0:36",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "पाँचों पंक्तियाँ खोलिए",
+   "language": "hi",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail और पाँच-पंक्ति स्प्लिट",
+   "start": 48.3,
+   "time": "0:48",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: pods_money_split",
+   "language": "hi",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail और पाँच-पंक्ति स्प्लिट",
+   "start": 92,
+   "time": "1:32",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What the approval queue is",
+   "language": "en",
+   "video": "FIN-011",
+   "title": "Payment Release: the approval queue",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why nothing is paid without a person",
+   "language": "en",
+   "video": "FIN-011",
+   "title": "Payment Release: the approval queue",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who approves and who only looks",
+   "language": "en",
+   "video": "FIN-011",
+   "title": "Payment Release: the approval queue",
+   "start": 30.3,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Read the queue",
+   "language": "en",
+   "video": "FIN-011",
+   "title": "Payment Release: the approval queue",
+   "start": 41.2,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_pod_payment_releases_table",
+   "language": "en",
+   "video": "FIN-011",
+   "title": "Payment Release: the approval queue",
+   "start": 74.5,
+   "time": "1:14",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "अप्रूवल क्यू क्या है",
+   "language": "hi",
+   "video": "FIN-011",
+   "title": "Payment Release: अप्रूवल क्यू",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "बिना व्यक्ति के कुछ नहीं चुकता",
+   "language": "hi",
+   "video": "FIN-011",
+   "title": "Payment Release: अप्रूवल क्यू",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "कौन अप्रूव करता है, कौन सिर्फ़ देखता है",
+   "language": "hi",
+   "video": "FIN-011",
+   "title": "Payment Release: अप्रूवल क्यू",
+   "start": 31.5,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "क्यू पढ़ें",
+   "language": "hi",
+   "video": "FIN-011",
+   "title": "Payment Release: अप्रूवल क्यू",
+   "start": 43.1,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_pod_payment_releases_table",
+   "language": "hi",
+   "video": "FIN-011",
+   "title": "Payment Release: अप्रूवल क्यू",
+   "start": 77.8,
+   "time": "1:17",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What the detail page is",
+   "language": "en",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: bill, terms and funding shortfall",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why compare asked against collected",
+   "language": "en",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: bill, terms and funding shortfall",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who works on this page",
+   "language": "en",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: bill, terms and funding shortfall",
+   "start": 37.7,
+   "time": "0:37",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Venue bill, payouts and split",
+   "language": "en",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: bill, terms and funding shortfall",
+   "start": 47.2,
+   "time": "0:47",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_pod_payment_release",
+   "language": "en",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: bill, terms and funding shortfall",
+   "start": 86.5,
+   "time": "1:26",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "डिटेल पेज क्या है",
+   "language": "hi",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: बिल, शर्तें और फंडिंग शॉर्टफॉल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "माँगा हुआ बनाम इकट्ठा हुआ",
+   "language": "hi",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: बिल, शर्तें और फंडिंग शॉर्टफॉल",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "इस पेज पर कौन काम करता है",
+   "language": "hi",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: बिल, शर्तें और फंडिंग शॉर्टफॉल",
+   "start": 37.6,
+   "time": "0:37",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Venue bill, पेआउट और स्प्लिट",
+   "language": "hi",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: बिल, शर्तें और फंडिंग शॉर्टफॉल",
+   "start": 48.8,
+   "time": "0:48",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_pod_payment_release",
+   "language": "hi",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: बिल, शर्तें और फंडिंग शॉर्टफॉल",
+   "start": 89.1,
+   "time": "1:29",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What the Review dialog is",
+   "language": "en",
+   "video": "FIN-013",
+   "title": "Review one payout: approve, partial or reject",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why every cut has a reason",
+   "language": "en",
+   "video": "FIN-013",
+   "title": "Review one payout: approve, partial or reject",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Only finance managers decide",
+   "language": "en",
+   "video": "FIN-013",
+   "title": "Review one payout: approve, partial or reject",
+   "start": 30.4,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Open the dialog and read each field",
+   "language": "en",
+   "video": "FIN-013",
+   "title": "Review one payout: approve, partial or reject",
+   "start": 39,
+   "time": "0:39",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_review_payment_release_request",
+   "language": "en",
+   "video": "FIN-013",
+   "title": "Review one payout: approve, partial or reject",
+   "start": 77.5,
+   "time": "1:17",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Review डायलॉग क्या है",
+   "language": "hi",
+   "video": "FIN-013",
+   "title": "एक पेआउट रिव्यू करें: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "हर कटौती की वजह क्यों",
+   "language": "hi",
+   "video": "FIN-013",
+   "title": "एक पेआउट रिव्यू करें: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 18.2,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "सिर्फ़ finance manager फ़ैसला लेते हैं",
+   "language": "hi",
+   "video": "FIN-013",
+   "title": "एक पेआउट रिव्यू करें: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 30.3,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "डायलॉग खोलें और हर फ़ील्ड पढ़ें",
+   "language": "hi",
+   "video": "FIN-013",
+   "title": "एक पेआउट रिव्यू करें: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 39.6,
+   "time": "0:39",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_review_payment_release_request",
+   "language": "hi",
+   "video": "FIN-013",
+   "title": "एक पेआउट रिव्यू करें: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 79.3,
+   "time": "1:19",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What Approve all does",
+   "language": "en",
+   "video": "FIN-014",
+   "title": "Approve all with a funding note",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why it exists",
+   "language": "en",
+   "video": "FIN-014",
+   "title": "Approve all with a funding note",
+   "start": 16.8,
+   "time": "0:16",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who should use it",
+   "language": "en",
+   "video": "FIN-014",
+   "title": "Approve all with a funding note",
+   "start": 27.9,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "The button, the funding note and the confirmation",
+   "language": "en",
+   "video": "FIN-014",
+   "title": "Approve all with a funding note",
+   "start": 41.2,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_approve_pod_payment_release",
+   "language": "en",
+   "video": "FIN-014",
+   "title": "Approve all with a funding note",
+   "start": 80.1,
+   "time": "1:20",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Approve all क्या करता है",
+   "language": "hi",
+   "video": "FIN-014",
+   "title": "फंडिंग नोट के साथ Approve All",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "यह क्यों है",
+   "language": "hi",
+   "video": "FIN-014",
+   "title": "फंडिंग नोट के साथ Approve All",
+   "start": 17.2,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "इसे कौन इस्तेमाल करे",
+   "language": "hi",
+   "video": "FIN-014",
+   "title": "फंडिंग नोट के साथ Approve All",
+   "start": 28.1,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "बटन, funding note और कन्फर्मेशन",
+   "language": "hi",
+   "video": "FIN-014",
+   "title": "फंडिंग नोट के साथ Approve All",
+   "start": 43.5,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_approve_pod_payment_release",
+   "language": "hi",
+   "video": "FIN-014",
+   "title": "फंडिंग नोट के साथ Approve All",
+   "start": 85.6,
+   "time": "1:25",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What the Payout Cycles page is",
+   "language": "en",
+   "video": "FIN-015",
+   "title": "Payout Cycles: immediate, weekly and month end",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why one setting",
+   "language": "en",
+   "video": "FIN-015",
+   "title": "Payout Cycles: immediate, weekly and month end",
+   "start": 15.7,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who can change it",
+   "language": "en",
+   "video": "FIN-015",
+   "title": "Payout Cycles: immediate, weekly and month end",
+   "start": 27.3,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Modes and Save cycle",
+   "language": "en",
+   "video": "FIN-015",
+   "title": "Payout Cycles: immediate, weekly and month end",
+   "start": 35.6,
+   "time": "0:35",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "en",
+   "video": "FIN-015",
+   "title": "Payout Cycles: immediate, weekly and month end",
+   "start": 71.9,
+   "time": "1:11",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Payout Cycles पेज क्या है",
+   "language": "hi",
+   "video": "FIN-015",
+   "title": "Payout Cycles: इमीडिएट, वीकली और मंथ एंड",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "एक ही सेटिंग क्यों",
+   "language": "hi",
+   "video": "FIN-015",
+   "title": "Payout Cycles: इमीडिएट, वीकली और मंथ एंड",
+   "start": 15.4,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "इसे कौन बदल सकता है",
+   "language": "hi",
+   "video": "FIN-015",
+   "title": "Payout Cycles: इमीडिएट, वीकली और मंथ एंड",
+   "start": 25.6,
+   "time": "0:25",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "मोड और Save cycle",
+   "language": "hi",
+   "video": "FIN-015",
+   "title": "Payout Cycles: इमीडिएट, वीकली और मंथ एंड",
+   "start": 35.2,
+   "time": "0:35",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "hi",
+   "video": "FIN-015",
+   "title": "Payout Cycles: इमीडिएट, वीकली और मंथ एंड",
+   "start": 71.9,
+   "time": "1:11",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What the table shows",
+   "language": "en",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: who can withdraw and when",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why finance needs this view",
+   "language": "en",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: who can withdraw and when",
+   "start": 20.8,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who looks at it",
+   "language": "en",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: who can withdraw and when",
+   "start": 33.4,
+   "time": "0:33",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Read the columns and the alert",
+   "language": "en",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: who can withdraw and when",
+   "start": 41.9,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_user_payout_cycles_table",
+   "language": "en",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: who can withdraw and when",
+   "start": 82.9,
+   "time": "1:22",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "टेबल क्या दिखाती है",
+   "language": "hi",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: कौन कब निकाल सकता है",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Finance को यह व्यू क्यों चाहिए",
+   "language": "hi",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: कौन कब निकाल सकता है",
+   "start": 20.8,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "इसे कौन देखता है",
+   "language": "hi",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: कौन कब निकाल सकता है",
+   "start": 34.5,
+   "time": "0:34",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "कॉलम और अलर्ट पढ़ें",
+   "language": "hi",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: कौन कब निकाल सकता है",
+   "start": 43.4,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_user_payout_cycles_table",
+   "language": "hi",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: कौन कब निकाल सकता है",
+   "start": 85.4,
+   "time": "1:25",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What an override is",
+   "language": "en",
+   "video": "FIN-017",
+   "title": "Change one person's payout cycle",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why a recorded reason",
+   "language": "en",
+   "video": "FIN-017",
+   "title": "Change one person's payout cycle",
+   "start": 19,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who may change a cycle",
+   "language": "en",
+   "video": "FIN-017",
+   "title": "Change one person's payout cycle",
+   "start": 32.7,
+   "time": "0:32",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "The form, the choices and the reason",
+   "language": "en",
+   "video": "FIN-017",
+   "title": "Change one person's payout cycle",
+   "start": 42,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_set_user_payout_cycle",
+   "language": "en",
+   "video": "FIN-017",
+   "title": "Change one person's payout cycle",
+   "start": 73.1,
+   "time": "1:13",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Override क्या है",
+   "language": "hi",
+   "video": "FIN-017",
+   "title": "किसी एक व्यक्ति का पेआउट साइकल बदलें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "कारण दर्ज क्यों",
+   "language": "hi",
+   "video": "FIN-017",
+   "title": "किसी एक व्यक्ति का पेआउट साइकल बदलें",
+   "start": 20.1,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "साइकल कौन बदल सकता है",
+   "language": "hi",
+   "video": "FIN-017",
+   "title": "किसी एक व्यक्ति का पेआउट साइकल बदलें",
+   "start": 33.4,
+   "time": "0:33",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "फ़ॉर्म, विकल्प और कारण",
+   "language": "hi",
+   "video": "FIN-017",
+   "title": "किसी एक व्यक्ति का पेआउट साइकल बदलें",
+   "start": 42.1,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_set_user_payout_cycle",
+   "language": "hi",
+   "video": "FIN-017",
+   "title": "किसी एक व्यक्ति का पेआउट साइकल बदलें",
+   "start": 76.2,
+   "time": "1:16",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  }
+ ]
+}

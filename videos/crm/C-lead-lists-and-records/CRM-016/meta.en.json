@@ -1,0 +1,170 @@
+{
+  "id": "CRM-016",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Lead lists and records"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "Sections 1 to 4 of the New Venue Lead form and the required fields, plus the MCP create tool.",
+  "covers": [
+    {
+      "topic": "New Venue Lead form: what it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "1. Venue Details and required fields",
+      "start": 31.4,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "2. Location",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "3. Contacts and 4. Event Suitability",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: create a venue lead",
+      "start": 73.5,
+      "time": "1:13",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 101.9,
+  "title": "Add a venue lead (1/2): Details, Location, Contacts, Suitability",
+  "description": "The first half of the New Venue Lead form: 1. Venue Details, 2. Location, 3. Contacts and 4. Event Suitability. Every section opens and closes, and fields marked with a star are required. The form is shown empty; nothing is typed and nothing is created.",
+  "labels": [
+    "CRM",
+    "Venue Leads",
+    "form",
+    "details",
+    "location",
+    "contacts",
+    "suitability",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.98,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.68,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 31.07,
+      "time": "0:31",
+      "title": "What you can do"
+    },
+    {
+      "start": 73.23,
+      "time": "1:13",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 95.9,
+      "time": "1:35",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_create_venue_lead",
+      "mode": "W"
+    },
+    {
+      "name": "crm_crm_lead_config",
+      "mode": "R"
+    },
+    {
+      "name": "crm_crm_dynamic_fields",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Add a venue lead: Cafe Aroma, a cafe in Gomti Nagar, Lucknow, capacity 40 to 80.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-016.en.1080p.mp4",
+    "CRM-016.en.720p.mp4",
+    "CRM-016.en.480p.mp4",
+    "CRM-016.en.360p.mp4",
+    "CRM-016.en.srt",
+    "CRM-016.en.vtt",
+    "CRM-016.en.transcript.txt",
+    "CRM-016.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-016.en.1080p.mp4",
+      "bytes": 12049116
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-016.en.720p.mp4",
+      "bytes": 5778045
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-016.en.480p.mp4",
+      "bytes": 3354908
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-016.en.360p.mp4",
+      "bytes": 2168428
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. The form is opened empty. Nothing is typed, so no draft, field error or record is created; field-level errors are described, not shown.",
+    "needs_decision: the plan shows a map pin and field errors. Showing them needs typing or Create on production, so they are described only."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:10:39.668Z",
+  "playlist_dir": "C-lead-lists-and-records"
+}

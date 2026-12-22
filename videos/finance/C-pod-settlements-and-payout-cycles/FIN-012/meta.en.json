@@ -1,0 +1,160 @@
+{
+  "id": "FIN-012",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Pod settlements and payout cycles"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "The Payment Release detail page is where a pod is checked before approval. This video shows the total header, the venue bill summary with agreed terms and the bill link, the payout list with kind and status chips, release IDs and approved amounts, the settlement split and the pod media area. Names and emails are blurred.",
+  "covers": [
+    {
+      "topic": "What the detail page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why compare asked against collected",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who works on this page",
+      "start": 37.7,
+      "time": "0:37",
+      "seg": "s03"
+    },
+    {
+      "topic": "Venue bill, payouts and split",
+      "start": 47.2,
+      "time": "0:47",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_pod_payment_release",
+      "start": 86.5,
+      "time": "1:26",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 111.73,
+  "title": "Payment Release Detail: bill, terms and funding shortfall",
+  "description": "The Payment Release detail page is where a pod is checked before approval. This video shows the total header, the venue bill summary with agreed terms and the bill link, the payout list with kind and status chips, release IDs and approved amounts, the settlement split and the pod media area. Names and emails are blurred.",
+  "labels": [
+    "Finance",
+    "payment release",
+    "venue bill",
+    "agreed terms",
+    "payouts",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 20.61,
+      "time": "0:20",
+      "title": "Why it exists"
+    },
+    {
+      "start": 37.42,
+      "time": "0:37",
+      "title": "Who uses it"
+    },
+    {
+      "start": 46.92,
+      "time": "0:46",
+      "title": "What you can do"
+    },
+    {
+      "start": 86.2,
+      "time": "1:26",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 103.71,
+      "time": "1:43",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_pod_payment_release",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_finance_breakdown",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Open payment release <id> and tell me whether payouts exceed what the pod collected.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-012.en.1080p.mp4",
+    "FIN-012.en.720p.mp4",
+    "FIN-012.en.480p.mp4",
+    "FIN-012.en.360p.mp4",
+    "FIN-012.en.srt",
+    "FIN-012.en.vtt",
+    "FIN-012.en.transcript.txt",
+    "FIN-012.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-012.en.1080p.mp4",
+      "bytes": 11856356
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-012.en.720p.mp4",
+      "bytes": 5796035
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-012.en.480p.mp4",
+      "bytes": 3384981
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-012.en.360p.mp4",
+      "bytes": 2199140
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The funding-shortfall alert (payouts higher than the pod collected) could not be shown: no pod on production has a shortfall right now, so the video explains it by voice only. Record the alert on a pod that has one if a visual is wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:34:13.041Z",
+  "playlist_dir": "C-pod-settlements-and-payout-cycles"
+}

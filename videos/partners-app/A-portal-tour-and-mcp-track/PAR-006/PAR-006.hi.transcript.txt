@@ -1,0 +1,21 @@
+Partners MCP को Claude या ChatGPT से connect करें
+PAR-006 · HI
+
+[0:05] यह क्या है
+Partners MCP connector किसी AI assistant, जैसे Claude या ChatGPT, को वही tools इस्तेमाल करने देता है जो आपके Partners screens पर हैं। इसका address है mcp dot duncit dot com slash partners slash mcp।
+
+[0:22] यह क्यों है
+इसे क्यों इस्तेमाल करें? आप सीधे शब्दों में पूछ सकते हैं, जैसे कौन से booking requests बाकी हैं, पाँच पेज click करने की बजाय।
+
+[0:32] कौन इस्तेमाल करता है
+Venue owners, hosts, club admins और brand managers जो पहले से कोई AI app इस्तेमाल करते हैं। Assistant आपकी तरह काम करता है, इसलिए वही देखता है जो आपके roles allow करते हैं। आपके roles यहाँ Access roles में दिखते हैं।
+
+[0:50] आप क्या कर सकते हैं
+Claude या ChatGPT में उस address के साथ एक custom connector जोड़िए। Duncit का sign-in पेज खुलता है: अपना normal login इस्तेमाल कीजिए। फिर read-only चुनिए, या read and write, अगर आप चाहते हैं कि assistant आपकी हाँ के बाद चीज़ें बदल सके।
+AI usage tab दिखाता है कि assistants ने आपके लिए कितना इस्तेमाल किया। तीन tools से शुरू कीजिए: mcp whoami बताता है आप कौन हैं, mcp list tools हर tool category के हिसाब से दिखाता है, और mcp search tools एक शब्द से tool ढूँढता है।
+
+[1:28] MCP से कैसे करें
+आज़माइए: पूछिए मैं यहाँ कौन हूँ और क्या कर सकता हूँ। Assistant mcp whoami चलाता है, फिर mcp list tools। दोनों सिर्फ़ पढ़ते हैं। Venue tools venues से, host tools hosts से, और brand tools partner brand से शुरू होते हैं।
+
+[1:48] समापन
+देखने के लिए धन्यवाद।

@@ -18,7 +18,7 @@
     },
     {
       "topic": "Why: reach the member fast and keep a status trail",
-      "start": 20.7,
+      "start": 20.8,
       "time": "0:20",
       "seg": "s02"
     },
@@ -69,17 +69,17 @@
       "title": "यह क्या है"
     },
     {
-      "start": 20.44,
+      "start": 20.45,
       "time": "0:20",
       "title": "यह क्यों है"
     },
     {
-      "start": 32.28,
+      "start": 32.29,
       "time": "0:32",
       "title": "कौन इस्तेमाल करता है"
     },
     {
-      "start": 47.55,
+      "start": 47.57,
       "time": "0:47",
       "title": "आप क्या कर सकते हैं"
     },
@@ -129,25 +129,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "SUP-009.hi.1080p.mp4",
-      "bytes": 10006050
+      "bytes": 10164018
     },
     {
       "label": "720p",
       "height": 720,
       "file": "SUP-009.hi.720p.mp4",
-      "bytes": 5003923
+      "bytes": 5089308
     },
     {
       "label": "480p",
       "height": 480,
       "file": "SUP-009.hi.480p.mp4",
-      "bytes": 3032581
+      "bytes": 3070999
     },
     {
       "label": "360p",
       "height": 360,
       "file": "SUP-009.hi.360p.mp4",
-      "bytes": 2013204
+      "bytes": 2042640
     }
   ],
   "fps": 30,
@@ -156,16 +156,14 @@
     "target": "prod",
     "read_only": true,
     "mutations_blocked": {},
-    "step_warnings": [
-      "s04#0 hover: not found: {\"text\":\"Open in Maps\",\"nth\":0,\"exact\":false}"
-    ]
+    "step_warnings": []
   },
   "notes": [],
   "validation": {
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-22T15:24:10.719Z",
+  "generated_at": "2026-12-22T17:18:14.426Z",
   "playlist_dir": "B-emergency-and-callbacks",
   "needs_decision": "Acknowledge and Mark resolved were not clicked and are not on screen: production has no Active SOS, and acting on one would notify a real member. The card shown is a resolved internal test alert; the buttons are described in the narration only."
 }

@@ -520,6 +520,526 @@
    "time": "1:25",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "What the weekly report prompt does",
+   "language": "en",
+   "video": "MKT-005",
+   "title": "Flagship prompt: the weekly Marketing report in one message",
+   "start": 6.2,
+   "time": "0:06",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Why: the Monday report in thirty seconds",
+   "language": "en",
+   "video": "MKT-005",
+   "title": "Flagship prompt: the weekly Marketing report in one message",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Who uses it: managers and team leads",
+   "language": "en",
+   "video": "MKT-005",
+   "title": "Flagship prompt: the weekly Marketing report in one message",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "What it reads: analytics overview tiles",
+   "language": "en",
+   "video": "MKT-005",
+   "title": "Flagship prompt: the weekly Marketing report in one message",
+   "start": 34.7,
+   "time": "0:34",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "What it reads: the campaigns dashboard funnel",
+   "language": "en",
+   "video": "MKT-005",
+   "title": "Flagship prompt: the weekly Marketing report in one message",
+   "start": 48.9,
+   "time": "0:48",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: dashboard, analytics overview and social, campaign dashboard",
+   "language": "en",
+   "video": "MKT-005",
+   "title": "Flagship prompt: the weekly Marketing report in one message",
+   "start": 63.5,
+   "time": "1:03",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Weekly report प्रॉम्प्ट क्या करता है",
+   "language": "hi",
+   "video": "MKT-005",
+   "title": "Flagship prompt: एक मैसेज में Weekly Marketing report",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "क्यों: सोमवार की रिपोर्ट तीस सेकंड में",
+   "language": "hi",
+   "video": "MKT-005",
+   "title": "Flagship prompt: एक मैसेज में Weekly Marketing report",
+   "start": 16.1,
+   "time": "0:16",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "कौन इस्तेमाल करता है: managers और team leads",
+   "language": "hi",
+   "video": "MKT-005",
+   "title": "Flagship prompt: एक मैसेज में Weekly Marketing report",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "यह क्या पढ़ता है: analytics overview tiles",
+   "language": "hi",
+   "video": "MKT-005",
+   "title": "Flagship prompt: एक मैसेज में Weekly Marketing report",
+   "start": 34.2,
+   "time": "0:34",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "यह क्या पढ़ता है: campaigns dashboard funnel",
+   "language": "hi",
+   "video": "MKT-005",
+   "title": "Flagship prompt: एक मैसेज में Weekly Marketing report",
+   "start": 48.7,
+   "time": "0:48",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: dashboard, analytics overview और social, campaign dashboard",
+   "language": "hi",
+   "video": "MKT-005",
+   "title": "Flagship prompt: एक मैसेज में Weekly Marketing report",
+   "start": 62.8,
+   "time": "1:02",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "What the creative review does",
+   "language": "en",
+   "video": "MKT-006",
+   "title": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Why: a visual review with no extra AI bill",
+   "language": "en",
+   "video": "MKT-006",
+   "title": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+   "start": 17.6,
+   "time": "0:17",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Who uses it: content leads",
+   "language": "en",
+   "video": "MKT-006",
+   "title": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Pick the posts on the Calendar",
+   "language": "en",
+   "video": "MKT-006",
+   "title": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+   "start": 34.8,
+   "time": "0:34",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Carousel slides, reel frames, batches of 20",
+   "language": "en",
+   "video": "MKT-006",
+   "title": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+   "start": 46,
+   "time": "0:46",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: social posts table, post media, media batch, video frames",
+   "language": "en",
+   "video": "MKT-006",
+   "title": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+   "start": 59.5,
+   "time": "0:59",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Creative review क्या करता है",
+   "language": "hi",
+   "video": "MKT-006",
+   "title": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "क्यों: अलग AI बिल के बिना visual review",
+   "language": "hi",
+   "video": "MKT-006",
+   "title": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ",
+   "start": 17.9,
+   "time": "0:17",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "कौन इस्तेमाल करता है: content leads",
+   "language": "hi",
+   "video": "MKT-006",
+   "title": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ",
+   "start": 31,
+   "time": "0:30",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Calendar पर posts चुनें",
+   "language": "hi",
+   "video": "MKT-006",
+   "title": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ",
+   "start": 37.4,
+   "time": "0:37",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Carousel slides, reel frames, 20 का batch",
+   "language": "hi",
+   "video": "MKT-006",
+   "title": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ",
+   "start": 49.4,
+   "time": "0:49",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: social posts table, post media, media batch, video frames",
+   "language": "hi",
+   "video": "MKT-006",
+   "title": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ",
+   "start": 62.7,
+   "time": "1:02",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "What the Dashboard is: a 30-day board",
+   "language": "en",
+   "video": "MKT-007",
+   "title": "The Marketing Dashboard: KPI cards and insights",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Why: see what needs attention first",
+   "language": "en",
+   "video": "MKT-007",
+   "title": "The Marketing Dashboard: KPI cards and insights",
+   "start": 14.5,
+   "time": "0:14",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Who uses it: everyone, at the start of the day",
+   "language": "en",
+   "video": "MKT-007",
+   "title": "The Marketing Dashboard: KPI cards and insights",
+   "start": 25.1,
+   "time": "0:25",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "The seven KPI cards",
+   "language": "en",
+   "video": "MKT-007",
+   "title": "The Marketing Dashboard: KPI cards and insights",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Insights ranked by severity",
+   "language": "en",
+   "video": "MKT-007",
+   "title": "The Marketing Dashboard: KPI cards and insights",
+   "start": 50.5,
+   "time": "0:50",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Inbox and Publishing pipeline cards",
+   "language": "en",
+   "video": "MKT-007",
+   "title": "The Marketing Dashboard: KPI cards and insights",
+   "start": 66,
+   "time": "1:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_dashboard",
+   "language": "en",
+   "video": "MKT-007",
+   "title": "The Marketing Dashboard: KPI cards and insights",
+   "start": 82.2,
+   "time": "1:22",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Dashboard क्या है: 30 दिन का बोर्ड",
+   "language": "hi",
+   "video": "MKT-007",
+   "title": "Marketing Dashboard: KPI cards और insights",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "क्यों: पहले वह देखें जिस पर ध्यान चाहिए",
+   "language": "hi",
+   "video": "MKT-007",
+   "title": "Marketing Dashboard: KPI cards और insights",
+   "start": 14.2,
+   "time": "0:14",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "कौन इस्तेमाल करता है: सभी, दिन की शुरुआत में",
+   "language": "hi",
+   "video": "MKT-007",
+   "title": "Marketing Dashboard: KPI cards और insights",
+   "start": 25.6,
+   "time": "0:25",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "सात KPI cards",
+   "language": "hi",
+   "video": "MKT-007",
+   "title": "Marketing Dashboard: KPI cards और insights",
+   "start": 31.5,
+   "time": "0:31",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Severity के हिसाब से Insights",
+   "language": "hi",
+   "video": "MKT-007",
+   "title": "Marketing Dashboard: KPI cards और insights",
+   "start": 51.7,
+   "time": "0:51",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Inbox और Publishing pipeline cards",
+   "language": "hi",
+   "video": "MKT-007",
+   "title": "Marketing Dashboard: KPI cards और insights",
+   "start": 69.9,
+   "time": "1:09",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_dashboard",
+   "language": "hi",
+   "video": "MKT-007",
+   "title": "Marketing Dashboard: KPI cards और insights",
+   "start": 87,
+   "time": "1:27",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "What the lower half shows",
+   "language": "en",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns and your own layout",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Why: find trends and sources",
+   "language": "en",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns and your own layout",
+   "start": 14.9,
+   "time": "0:14",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Who uses it: the weekly review",
+   "language": "en",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns and your own layout",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Daily chart and clicks over time",
+   "language": "en",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns and your own layout",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Busiest links, recent campaigns, sources and countries",
+   "language": "en",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns and your own layout",
+   "start": 43.5,
+   "time": "0:43",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Engagement by network, automation, Customise layout and Download",
+   "language": "en",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns and your own layout",
+   "start": 62,
+   "time": "1:02",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_dashboard with days 7, 30 or 90",
+   "language": "en",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns and your own layout",
+   "start": 78.2,
+   "time": "1:18",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "निचला हिस्सा क्या दिखाता है",
+   "language": "hi",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns और अपना layout",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "क्यों: trend और source पहचानना",
+   "language": "hi",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns और अपना layout",
+   "start": 15.2,
+   "time": "0:15",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "कौन इस्तेमाल करता है: हफ़्ते का review",
+   "language": "hi",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns और अपना layout",
+   "start": 28.8,
+   "time": "0:28",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "रोज़ का chart और clicks over time",
+   "language": "hi",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns और अपना layout",
+   "start": 34.1,
+   "time": "0:34",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Busiest links, recent campaigns, sources और देश",
+   "language": "hi",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns और अपना layout",
+   "start": 46.3,
+   "time": "0:46",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Network engagement, automation, Customise layout और Download",
+   "language": "hi",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns और अपना layout",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_dashboard, days 7, 30 या 90",
+   "language": "hi",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns और अपना layout",
+   "start": 84.8,
+   "time": "1:24",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
   }
  ]
 }

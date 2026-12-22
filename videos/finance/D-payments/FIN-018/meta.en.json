@@ -1,0 +1,160 @@
+{
+  "id": "FIN-018",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Payments"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Payment Logs lists every payment on Duncit, newest first, with totals calculated on the server. This video explains the totals cards (successful payments, gross, platform fees, GST collected, Smart Incentive discounts), the table columns and how a click opens one payment. Customer details and gateway IDs are blurred.",
+  "covers": [
+    {
+      "topic": "What Payment Logs is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why finance and support open it first",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Totals cards and table columns",
+      "start": 33,
+      "time": "0:33",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_payments_table, finance_payment_totals",
+      "start": 81.8,
+      "time": "1:21",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 108.97,
+  "title": "Payment Logs: totals, columns and filters",
+  "description": "Payment Logs lists every payment on Duncit, newest first, with totals calculated on the server. This video explains the totals cards (successful payments, gross, platform fees, GST collected, Smart Incentive discounts), the table columns and how a click opens one payment. Customer details and gateway IDs are blurred.",
+  "labels": [
+    "Finance",
+    "payment logs",
+    "totals",
+    "GMV",
+    "GST",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.79,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.23,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 32.72,
+      "time": "0:32",
+      "title": "What you can do"
+    },
+    {
+      "start": 81.54,
+      "time": "1:21",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 100.5,
+      "time": "1:40",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payments_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_payment_totals",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show successful payments of the last 7 days with total gross, fees and GST.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-018.en.1080p.mp4",
+    "FIN-018.en.720p.mp4",
+    "FIN-018.en.480p.mp4",
+    "FIN-018.en.360p.mp4",
+    "FIN-018.en.srt",
+    "FIN-018.en.vtt",
+    "FIN-018.en.transcript.txt",
+    "FIN-018.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-018.en.1080p.mp4",
+      "bytes": 14404909
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-018.en.720p.mp4",
+      "bytes": 6872021
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-018.en.480p.mp4",
+      "bytes": 3807602
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-018.en.360p.mp4",
+      "bytes": 2486788
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:52:44.011Z",
+  "playlist_dir": "D-payments"
+}

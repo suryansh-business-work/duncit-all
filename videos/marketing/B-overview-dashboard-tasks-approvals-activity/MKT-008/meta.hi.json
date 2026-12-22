@@ -1,0 +1,170 @@
+{
+  "id": "MKT-008",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "ओवरव्यू: डैशबोर्ड, टास्क, अप्रूवल, एक्टिविटी"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Marketing Dashboard का निचला हिस्सा: रोज़ का engagement, leads और clicks chart, clicks over time, busiest links, recent campaigns, clicks कहाँ से आए, देश, क्या सेट है, नेटवर्क के हिसाब से engagement और automation। साथ में Customise layout और Download।",
+  "covers": [
+    {
+      "topic": "निचला हिस्सा क्या दिखाता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: trend और source पहचानना",
+      "start": 15.2,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन इस्तेमाल करता है: हफ़्ते का review",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "रोज़ का chart और clicks over time",
+      "start": 34.1,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Busiest links, recent campaigns, sources और देश",
+      "start": 46.3,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "Network engagement, automation, Customise layout और Download",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_marketing_dashboard, days 7, 30 या 90",
+      "start": 84.8,
+      "time": "1:24",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 112.9,
+  "title": "Dashboard charts, breakdowns और अपना layout",
+  "description": "Marketing Dashboard का निचला हिस्सा: रोज़ का engagement, leads और clicks chart, clicks over time, busiest links, recent campaigns, clicks कहाँ से आए, देश, क्या सेट है, नेटवर्क के हिसाब से engagement और automation। साथ में Customise layout और Download।",
+  "labels": [
+    "Marketing",
+    "dashboard",
+    "charts",
+    "breakdowns",
+    "layout"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.94,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.54,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 33.81,
+      "time": "0:33",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 84.54,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 105.25,
+      "time": "1:45",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_marketing_dashboard",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Compare dashboard clicks for 7 and 30 days.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-008.hi.1080p.mp4",
+    "MKT-008.hi.720p.mp4",
+    "MKT-008.hi.480p.mp4",
+    "MKT-008.hi.360p.mp4",
+    "MKT-008.hi.srt",
+    "MKT-008.hi.vtt",
+    "MKT-008.hi.transcript.txt",
+    "MKT-008.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-008.hi.1080p.mp4",
+      "bytes": 17537110
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-008.hi.720p.mp4",
+      "bytes": 8118812
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-008.hi.480p.mp4",
+      "bytes": 4432572
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-008.hi.360p.mp4",
+      "bytes": 2890094
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "Busiest links and Recent campaigns labels are blurred: some link and campaign titles carry people's names.",
+    "Customise layout and Download were pointed at, not pressed."
+  ],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:23:50.927Z",
+  "playlist_dir": "B-overview-dashboard-tasks-approvals-activity"
+}

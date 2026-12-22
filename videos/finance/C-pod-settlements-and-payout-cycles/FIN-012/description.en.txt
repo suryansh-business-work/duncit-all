@@ -1,0 +1,17 @@
+Payment Release Detail: bill, terms and funding shortfall
+
+The Payment Release detail page is where a pod is checked before approval. This video shows the total header, the venue bill summary with agreed terms and the bill link, the payout list with kind and status chips, release IDs and approved amounts, the settlement split and the pod media area. Names and emails are blurred.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:20 Why it exists
+0:37 Who uses it
+0:46 What you can do
+1:26 Do it with MCP
+1:43 Outro
+
+MCP tools: finance_pod_payment_release (read-only), finance_pod_finance_breakdown (read-only)
+Sample prompt: "Open payment release <id> and tell me whether payouts exceed what the pod collected."
+
+#Duncit #Finance #paymentrelease #venuebill #agreedterms #payouts #MCP

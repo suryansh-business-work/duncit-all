@@ -1,0 +1,56 @@
+{
+  "id": "SUP-023",
+  "lang": "hi",
+  "duration": 88.6,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.86,
+      "text": "App FAQs में वे सवाल-जवाब हैं जो members को app और mobile web के help centre में दिखते हैं। वे super category के हिसाब से बँटे होते हैं, और General का मतलब है कोई group नहीं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.52,
+      "end": 28.16,
+      "text": "एक अच्छा जवाब एक ticket बचाता है। जवाब एक बार सही जगह लिखने से हर member उसे बिना किसी से पूछे पा लेता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.81,
+      "end": 38.1,
+      "text": "Support manager यह list सँभालता है। इसे पढ़ना पूरी टीम के लिए खुला है, और लिखने के लिए server पर FAQ permission चाहिए।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.76,
+      "end": 50.63,
+      "text": "Search box सवाल या जवाब खोजता है। New FAQ बटन dialog खोलता है: super category चुनिए या General के लिए खाली छोड़िए, फिर सवाल और जवाब लिखिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.3,
+      "end": 68.98,
+      "text": "Sort order जगह तय करता है, और Active switch तय करता है कि members इसे देखें या नहीं। खाली fields पर error दिखता है, और सेव हुआ FAQ तुरंत message के साथ दिख जाता है। मैं Cancel से dialog बंद करता हूँ और कुछ नहीं जोड़ता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 69.64,
+      "end": 82.35,
+      "text": "MCP में support faqs table FAQs की list देता है और support create faq एक नया जोड़ता है। Server पर वही लंबाई की सीमाएँ लागू होती हैं, और write के लिए reason ज़रूरी है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84,
+      "end": 86.1,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

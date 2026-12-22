@@ -1,0 +1,17 @@
+Tables: search, column filters and sort
+
+Every list in the CRM Portal uses the same table. This video shows it on Venue Leads: the search box, the funnel icon in each column header, the filter chip and Clear all, and sorting by clicking a column title. Phone numbers, emails and owners are blurred on screen. It ends with the MCP prompt that asks for the same filtered list.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:29 Who uses it
+0:37 What you can do
+1:30 Do it with MCP
+1:47 Outro
+
+MCP tools: crm_venue_leads (read-only), search_crm_leads (read-only)
+Sample prompt: "Show high-priority venue leads in Lucknow with score above 60, next follow-up first."
+
+#Duncit #CRM #tables #search #filters #sort #VenueLeads #MCP #gettingstarted

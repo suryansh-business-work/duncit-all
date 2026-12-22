@@ -1,0 +1,56 @@
+{
+  "id": "SUP-023",
+  "lang": "en",
+  "duration": 84.81,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 17.61,
+      "text": "App FAQs holds the questions and answers that members see in the help centre of the app and the mobile web. They are grouped by super category, and General means no group."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.27,
+      "end": 27.24,
+      "text": "A good answer saves a ticket. Writing the answer once, in the right place, lets every member find it without asking a person."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.9,
+      "end": 36.19,
+      "text": "The Support manager keeps the list. Reading it is open to the team, and writing needs the FAQ permission on the server."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.85,
+      "end": 49.62,
+      "text": "The search box finds a question or an answer. The New FAQ button opens the dialog: choose a super category or leave it empty for General, then write the question and the answer."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.28,
+      "end": 65.69,
+      "text": "Sort order decides the position, and the Active switch decides whether members see it. Empty fields show an error, and a saved FAQ appears at once with a message. I close the dialog with Cancel and add nothing."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.34,
+      "end": 78.54,
+      "text": "With MCP, support faqs table lists the FAQs and support create faq adds one. The same length limits apply on the server, and a reason is required for the write."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.21,
+      "end": 81.79,
+      "text": "Thanks for watching."
+    }
+  ]
+}

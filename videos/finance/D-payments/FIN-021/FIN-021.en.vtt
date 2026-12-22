@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:05.851 --> 00:00:08.564
+This is the detail page of one payment.
+
+2
+00:00:09.239 --> 00:00:14.494
+At the top is the payment ID with a status
+chip, here Refunded, then the invoice
+
+3
+00:00:14.513 --> 00:00:19.514
+number, the gateway, the time,
+and the Razorpay and Duncit references.
+
+4
+00:00:20.176 --> 00:00:22.514
+All IDs are blurred in this video.
+
+5
+00:00:23.310 --> 00:00:24.897
+Why does it exist?
+
+6
+00:00:25.560 --> 00:00:30.397
+Money, coins, coupons and the buyer used
+to live in different places.
+
+7
+00:00:31.060 --> 00:00:35.560
+Here they sit together,
+so one page answers most questions.
+
+8
+00:00:36.364 --> 00:00:41.152
+Finance and support staff open it when a
+customer asks about a charge.
+
+9
+00:00:41.947 --> 00:00:44.297
+Read Amount Breakup from the top.
+
+10
+00:00:44.947 --> 00:00:47.935
+Original total is the price before
+anything.
+
+11
+00:00:48.610 --> 00:00:50.847
+Subtotal excludes GST.
+
+12
+00:00:51.522 --> 00:00:55.697
+Coins redeemed takes off the value of the
+coins the buyer spent.
+
+13
+00:00:56.409 --> 00:01:01.777
+Taxable value is what is left,
+GST is added on it, and a round off may
+
+14
+00:01:01.797 --> 00:01:02.697
+follow.
+
+15
+00:01:03.185 --> 00:01:06.335
+Total charged is what the customer
+actually paid.
+
+16
+00:01:06.997 --> 00:01:12.490
+Below it, Of which Duncit share shows the
+platform fee, and notes that it is already
+
+17
+00:01:12.510 --> 00:01:15.485
+inside the total, not added on top.
+
+18
+00:01:16.135 --> 00:01:20.265
+On the right, the Duncit Coins card lists
+what was spent and earned,
+
+19
+00:01:20.285 --> 00:01:23.772
+with each debit and credit and the balance
+after it.
+
+20
+00:01:24.397 --> 00:01:28.315
+At the bottom of the page,
+Customer and billing holds the buyer and
+
+21
+00:01:28.334 --> 00:01:29.797
+the invoice details.
+
+22
+00:01:30.599 --> 00:01:35.562
+The MCP way: ask Claude to show a payment
+with its amount breakup,
+
+23
+00:01:35.624 --> 00:01:38.287
+coins used and any problem flags.
+
+24
+00:01:38.937 --> 00:01:43.754
+It runs finance_payment_detail,
+read only, and returns the same breakup
+
+25
+00:01:43.774 --> 00:01:44.849
+and the flags.
+
+26
+00:01:46.644 --> 00:01:51.207
+Next, Payment Detail: steps,
+artifacts and retry.
+
+27
+00:01:51.869 --> 00:01:53.307
+Thanks for watching.

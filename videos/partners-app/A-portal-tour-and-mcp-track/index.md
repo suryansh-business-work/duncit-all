@@ -1,6 +1,6 @@
 # PARTNERS-APP playlist A: Portal tour and MCP track
 
-4 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+8 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -8,6 +8,10 @@
 | PAR-002 | Venue Studio tour | Venue Studio का टूर | 1:50 | 1:52 | A tour of Venue Studio in the Partners console: the venue picker, the seven groups Insights, Venues, Pods, Requests, Food, Venue Smart and Finance, the red request badges and options that open by plan or flag. |
 | PAR-003 | Host Studio tour | Host Studio का टूर | 1:32 | 1:35 | A tour of Host Studio: the groups Insights, Pods, Requests, Profile and Finance, the Create a Pod shortcut, and where hosts find requests, their public page and payouts. |
 | PAR-004 | Club Admin Studio tour | Club Admin Studio का टूर | 1:32 | 1:36 | A tour of Club Admin Studio: Insights, Clubs, Requests and Finance, Your Clubs with its pods and hosts pages, Pod Monitoring (AI) and Auto Pods. |
+| PAR-005 | Partner Brand Studio tour | Partner Brand Studio का टूर | 1:34 | 1:35 | A tour of Brand Studio at partners-app.duncit.com/ecomm-brand, where brand partners list, ship and settle their own products sold through Duncit pods. This is the Partner Brand side, not the ecomm.duncit.com store. |
+| PAR-006 | Connect the Partners MCP to Claude or ChatGPT | Partners MCP को Claude या ChatGPT से connect करें | 1:44 | 1:53 | What the Partners MCP connector is, the address to add in Claude or ChatGPT, signing in with your normal Duncit login, read-only or read and write, and the first three tools to try: mcp whoami, mcp list tools and mcp search tools. |
+| PAR-007 | MCP safety: permissions, reason and confirmation | MCP safety: permission, reason और confirmation | 1:50 | 1:59 | The three guard rails on every Partners MCP call: server-side permissions, a reason on every change, and a yes before anything destructive or about money. Plus the tools that do not exist on purpose. |
+| PAR-008 | Flagship prompt: venue owner morning brief | Flagship prompt: venue owner का सुबह का brief | 1:23 | 1:23 | One prompt that reads four tools and gives a venue owner the morning picture: requests waiting, upcoming bookings, pods and earnings. The same facts live on four Venue Studio pages. |
 
 ## What is covered where
 
@@ -40,6 +44,30 @@
 | Your Clubs and the club pages | PAR-004 | 0:39 |
 | Monitoring, Auto Pods, Change Requests, Withdrawal | PAR-004 | 0:55 |
 | MCP: clubs_my_admin_clubs_table | PAR-004 | 1:13 |
+| What Brand Studio is, and what it is not | PAR-005 | 0:05 |
+| Why: list, ship and settle your products | PAR-005 | 0:23 |
+| Who uses it: brand managers | PAR-005 | 0:38 |
+| Groups: Insights and Brands | PAR-005 | 0:48 |
+| Groups: Orders and Finance; Your Brands | PAR-005 | 0:58 |
+| MCP: partner_brand_my_ecomm_brands | PAR-005 | 1:12 |
+| What the Partners MCP connector is | PAR-006 | 0:05 |
+| Why: ask in words instead of clicking | PAR-006 | 0:21 |
+| Who: any partner, acting with their own roles | PAR-006 | 0:30 |
+| Add the connector and sign in | PAR-006 | 0:46 |
+| AI usage and the first three tools | PAR-006 | 1:04 |
+| MCP: mcp_whoami, mcp_list_tools, mcp_search_tools | PAR-006 | 1:20 |
+| What the three guard rails are | PAR-007 | 0:05 |
+| Why: real pods, real members, real money | PAR-007 | 0:18 |
+| Who: everyone who connects an AI | PAR-007 | 0:34 |
+| Permissions and the reason on every write | PAR-007 | 0:42 |
+| Confirmation, validation and tools that do not exist | PAR-007 | 1:03 |
+| MCP: mcp_describe_tool, venues_venue_cancel_pod | PAR-007 | 1:28 |
+| What the morning brief is | PAR-008 | 0:05 |
+| Why: skip five pages every morning | PAR-008 | 0:16 |
+| Who: owners and managers | PAR-008 | 0:28 |
+| Source pages: dashboard and requests | PAR-008 | 0:32 |
+| Source pages: pods and earnings | PAR-008 | 0:43 |
+| MCP: venues_venue_slot_request_count, venues_my_venue_upcoming_bookings, venues_venue_pods_summary, finance_my_venue_earnings_summary | PAR-008 | 1:00 |
 
 ## Videos
 
@@ -187,4 +215,148 @@ Shown where (EN):
 - 0:39 Your Clubs and the club pages
 - 0:55 Monitoring, Auto Pods, Change Requests, Withdrawal
 - 1:13 MCP: clubs_my_admin_clubs_table
+
+### PAR-005: Partner Brand Studio tour
+
+Hindi title: Partner Brand Studio का टूर
+
+Length: EN 1:34, HI 1:35. Tags: Partners App, Partner Brand, Brand Studio, tour.
+
+A tour of Brand Studio at partners-app.duncit.com/ecomm-brand, where brand partners list, ship and settle their own products sold through Duncit pods. This is the Partner Brand side, not the ecomm.duncit.com store.
+
+MCP tools: partner_brand_my_ecomm_brands (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:23 Why it exists
+- 0:37 Who uses it
+- 0:47 What you can do
+- 1:12 Do it with MCP
+- 1:29 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:22 यह क्यों है
+- 0:37 कौन इस्तेमाल करता है
+- 0:47 आप क्या कर सकते हैं
+- 1:13 MCP से कैसे करें
+- 1:31 समापन
+
+Shown where (EN):
+- 0:05 What Brand Studio is, and what it is not
+- 0:23 Why: list, ship and settle your products
+- 0:38 Who uses it: brand managers
+- 0:48 Groups: Insights and Brands
+- 0:58 Groups: Orders and Finance; Your Brands
+- 1:12 MCP: partner_brand_my_ecomm_brands
+
+### PAR-006: Connect the Partners MCP to Claude or ChatGPT
+
+Hindi title: Partners MCP को Claude या ChatGPT से connect करें
+
+Length: EN 1:44, HI 1:53. Tags: Partners App, MCP, Claude, ChatGPT, connector, AI.
+
+What the Partners MCP connector is, the address to add in Claude or ChatGPT, signing in with your normal Duncit login, read-only or read and write, and the first three tools to try: mcp whoami, mcp list tools and mcp search tools.
+
+MCP tools: mcp_whoami (R), mcp_list_tools (R), mcp_search_tools (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:20 Why it exists
+- 0:30 Who uses it
+- 0:46 What you can do
+- 1:20 Do it with MCP
+- 1:39 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:22 यह क्यों है
+- 0:32 कौन इस्तेमाल करता है
+- 0:50 आप क्या कर सकते हैं
+- 1:28 MCP से कैसे करें
+- 1:48 समापन
+
+Shown where (EN):
+- 0:05 What the Partners MCP connector is
+- 0:21 Why: ask in words instead of clicking
+- 0:30 Who: any partner, acting with their own roles
+- 0:46 Add the connector and sign in
+- 1:04 AI usage and the first three tools
+- 1:20 MCP: mcp_whoami, mcp_list_tools, mcp_search_tools
+
+### PAR-007: MCP safety: permissions, reason and confirmation
+
+Hindi title: MCP safety: permission, reason और confirmation
+
+Length: EN 1:50, HI 1:59. Tags: Partners App, MCP, safety, permissions, confirmation.
+
+The three guard rails on every Partners MCP call: server-side permissions, a reason on every change, and a yes before anything destructive or about money. Plus the tools that do not exist on purpose.
+
+MCP tools: mcp_describe_tool (R), venues_venue_cancel_pod (W+C)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:17 Why it exists
+- 0:33 Who uses it
+- 0:42 What you can do
+- 1:27 Do it with MCP
+- 1:45 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:18 यह क्यों है
+- 0:35 कौन इस्तेमाल करता है
+- 0:45 आप क्या कर सकते हैं
+- 1:36 MCP से कैसे करें
+- 1:54 समापन
+
+Shown where (EN):
+- 0:05 What the three guard rails are
+- 0:18 Why: real pods, real members, real money
+- 0:34 Who: everyone who connects an AI
+- 0:42 Permissions and the reason on every write
+- 1:03 Confirmation, validation and tools that do not exist
+- 1:28 MCP: mcp_describe_tool, venues_venue_cancel_pod
+
+### PAR-008: Flagship prompt: venue owner morning brief
+
+Hindi title: Flagship prompt: venue owner का सुबह का brief
+
+Length: EN 1:23, HI 1:23. Tags: Partners App, MCP, venue owner, morning brief, prompt.
+
+One prompt that reads four tools and gives a venue owner the morning picture: requests waiting, upcoming bookings, pods and earnings. The same facts live on four Venue Studio pages.
+
+MCP tools: venues_venue_slot_request_count (R), venues_my_venue_upcoming_bookings (R), venues_venue_pods_summary (R), finance_my_venue_earnings_summary (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:16 Why it exists
+- 0:27 Who uses it
+- 0:32 What you can do
+- 1:00 Do it with MCP
+- 1:18 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:16 यह क्यों है
+- 0:26 कौन इस्तेमाल करता है
+- 0:31 आप क्या कर सकते हैं
+- 1:01 MCP से कैसे करें
+- 1:18 समापन
+
+Shown where (EN):
+- 0:05 What the morning brief is
+- 0:16 Why: skip five pages every morning
+- 0:28 Who: owners and managers
+- 0:32 Source pages: dashboard and requests
+- 0:43 Source pages: pods and earnings
+- 1:00 MCP: venues_venue_slot_request_count, venues_my_venue_upcoming_bookings, venues_venue_pods_summary, finance_my_venue_earnings_summary
 

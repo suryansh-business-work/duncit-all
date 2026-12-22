@@ -1,0 +1,20 @@
+Pod Settlement Detail and the five-row split
+FIN-010 · EN
+
+[0:05] What it is
+This is one pod, opened from Pod Finance. At the top you see its title, a Settled status, a Frozen snapshot badge, the bookings count, what customers paid, and when it completed.
+
+[0:19] Why it exists
+Why does it exist? When a host or a venue asks why they got a certain amount, this page is the proof. It splits the money the customers paid into five rows that always add up to the collection.
+
+[0:34] Who uses it
+Finance staff use it when they answer host and venue questions. Analysts can read it too, and nothing on this page changes any money.
+
+[0:44] What you can do
+Now the five rows. Host Earning is what the host takes home. Venue Take is the venue share. Club Admin Take is the club admin share. Duncit Commission and Fees is what Duncit keeps. And Govt Charges, GST, is tax inside the ticket price, which goes to the government. Never count it as Duncit revenue. Each row shows its percent of the collection, and you can open any row to see how it was worked out. This is a test pod, so its numbers look odd, and that is why it is useful as an example.
+
+[1:24] Do it with MCP
+The MCP way: ask Claude to explain where the money of a pod goes in the five rows and say if it is reconciled. It runs pods_money_split, read only, and answers in exactly these five rows.
+
+[1:40] Outro
+Next, Payment Release: the approval queue. Thanks for watching.

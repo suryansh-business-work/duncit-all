@@ -1,0 +1,21 @@
+Learnings Videos: table और reach card
+SUP-027 · HI
+
+[0:05] यह क्या है
+Learnings उन छोटे how-to videos का admin हिस्सा है जो members app menu से देखते हैं। ऊपर का card पहुँच दिखाता है: कितने members ने देखा, कुल views, likes, comments, और published की गिनती।
+
+[0:20] यह क्यों है
+एक page बताता है कि कौन से videos हैं, किस भाषा में हैं, और कैसा प्रदर्शन कर रहे हैं, ताकि पता रहे कि आगे क्या record करना है।
+
+[0:30] कौन इस्तेमाल करता है
+Tutorial admin permission वाला Support manager यहाँ काम करता है। टीम numbers पढ़ सकती है।
+
+[0:38] आप क्या कर सकते हैं
+Table में हर video की एक row है, जिसमें title, topic, language, status Draft या Published, length, और फिर views, likes, comments, shares, saves, helpful votes और downloads हैं।
+Search किसी title या description को खोजता है। ऊपर दाईं तरफ़ के Insights और Settings बटन analytics और upload rules खोलते हैं, जिनके अपने videos हैं।
+
+[1:04] MCP से कैसे करें
+MCP में support tutorials table वही rows देता है, और support tutorial stats पहुँच के numbers देता है। दोनों सिर्फ़ पढ़ते हैं।
+
+[1:16] समापन
+देखने के लिए धन्यवाद।

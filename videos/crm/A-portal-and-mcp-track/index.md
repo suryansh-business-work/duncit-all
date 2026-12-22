@@ -1,10 +1,13 @@
 # CRM playlist A: Portal and MCP track
 
-1 of 6 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+4 of 6 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
 | CRM-001 | CRM Portal tour: sign in, roles and the sidebar | CRM पोर्टल टूर: साइन इन, रोल और साइडबार | 2:43 | 2:48 | A tour of crm.duncit.com: who can sign in, signing in, the dashboard, every sidebar group, the mobile app link, profile, and the MCP prompt that lists your CRM tools. |
+| CRM-002 | CRM shell tools: search, apps drawer, theme, staff chat and account menu | CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू | 1:53 | 2:02 | Header search, Apps drawer, Appearance (light, dark, colours), staff chat, account menu, and mcp_whoami for the signed-in identity. |
+| CRM-005 | Flagship prompt 1: find new leads with AI, review, then add | फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें | 1:53 | 2:00 | Lead Research review queue and Discoveries, and the find, review, then add flow with six MCP tools; add_qualified_leads needs your yes. |
+| CRM-006 | Flagship prompt 2: a morning CRM briefing in one question | फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग | 1:56 | 1:58 | A one-question morning briefing: Leads Dashboard, Funnel bottleneck, Reminders and your own activity, with four read-only MCP tools. |
 
 ## What is covered where
 
@@ -20,6 +23,22 @@
 | CRM Mobile App download link | CRM-001 | 1:47 |
 | Profile and sign out | CRM-001 | 2:01 |
 | MCP: who am I and which CRM tools can I use (mcp_whoami, mcp_list_tools) | CRM-001 | 2:09 |
+| Header bar: what is in it | CRM-002 | 0:05 |
+| Header search: jump to any page | CRM-002 | 0:38 |
+| Apps drawer: File Manager, Chat, Jump to Portal, Ask Bot | CRM-002 | 0:49 |
+| Appearance: light, dark and colour themes | CRM-002 | 1:02 |
+| Staff chat icon and account menu (Profile, Logout) | CRM-002 | 1:19 |
+| MCP: who am I signed in as (mcp_whoami) | CRM-002 | 1:32 |
+| Flagship prompt 1: what it does | CRM-005 | 0:05 |
+| Lead Research review queue: score, qualification, origin, status | CRM-005 | 0:40 |
+| Discoveries: what each search found | CRM-005 | 1:01 |
+| MCP: find, review, then add (six tools, one yes) | CRM-005 | 1:21 |
+| Morning briefing: what it is | CRM-006 | 0:05 |
+| Leads Dashboard totals | CRM-006 | 0:37 |
+| Funnel: the bottleneck stage | CRM-006 | 0:53 |
+| Reminders: overdue and due today | CRM-006 | 1:06 |
+| Your own activity | CRM-006 | 1:18 |
+| MCP: the four read-only briefing tools | CRM-006 | 1:31 |
 
 ## Videos
 
@@ -62,4 +81,110 @@ Shown where (EN):
 - 1:47 CRM Mobile App download link
 - 2:01 Profile and sign out
 - 2:09 MCP: who am I and which CRM tools can I use (mcp_whoami, mcp_list_tools)
+
+### CRM-002: CRM shell tools: search, apps drawer, theme, staff chat and account menu
+
+Hindi title: CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू
+
+Length: EN 1:53, HI 2:02. Tags: CRM, shell, header, search, apps drawer, theme, appearance, staff chat, MCP, getting started.
+
+Header search, Apps drawer, Appearance (light, dark, colours), staff chat, account menu, and mcp_whoami for the signed-in identity.
+
+MCP tools: mcp_whoami (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:18 Why it exists
+- 0:29 Who uses it
+- 0:37 What you can do
+- 1:32 Do it with MCP
+- 1:45 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:17 यह क्यों है
+- 0:28 कौन इस्तेमाल करता है
+- 0:37 आप क्या कर सकते हैं
+- 1:37 MCP से कैसे करें
+- 1:53 समापन
+
+Shown where (EN):
+- 0:05 Header bar: what is in it
+- 0:38 Header search: jump to any page
+- 0:49 Apps drawer: File Manager, Chat, Jump to Portal, Ask Bot
+- 1:02 Appearance: light, dark and colour themes
+- 1:19 Staff chat icon and account menu (Profile, Logout)
+- 1:32 MCP: who am I signed in as (mcp_whoami)
+
+### CRM-005: Flagship prompt 1: find new leads with AI, review, then add
+
+Hindi title: फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें
+
+Length: EN 1:53, HI 2:00. Tags: CRM, MCP, Lead Research, discovery, review queue, quality score, flagship prompt, add_qualified_leads.
+
+Lead Research review queue and Discoveries, and the find, review, then add flow with six MCP tools; add_qualified_leads needs your yes.
+
+MCP tools: search_crm_leads (R), discover_external_leads (W), get_lead_search_job_status (R), save_lead_candidates (W), verify_lead_evidence (W), add_qualified_leads (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:21 Why it exists
+- 0:31 Who uses it
+- 0:40 What you can do
+- 1:21 Do it with MCP
+- 1:44 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:22 यह क्यों है
+- 0:33 कौन इस्तेमाल करता है
+- 0:44 आप क्या कर सकते हैं
+- 1:28 MCP से कैसे करें
+- 1:51 समापन
+
+Shown where (EN):
+- 0:05 Flagship prompt 1: what it does
+- 0:40 Lead Research review queue: score, qualification, origin, status
+- 1:01 Discoveries: what each search found
+- 1:21 MCP: find, review, then add (six tools, one yes)
+
+### CRM-006: Flagship prompt 2: a morning CRM briefing in one question
+
+Hindi title: फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग
+
+Length: EN 1:56, HI 1:58. Tags: CRM, MCP, briefing, Leads Dashboard, funnel, reminders, flagship prompt, read-only.
+
+A one-question morning briefing: Leads Dashboard, Funnel bottleneck, Reminders and your own activity, with four read-only MCP tools.
+
+MCP tools: crm_crm_my_activity (R), crm_crm_leads_dashboard (R), crm_crm_lead_funnel (R), crm_crm_reminders (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:23 Why it exists
+- 0:31 Who uses it
+- 0:37 What you can do
+- 1:30 Do it with MCP
+- 1:50 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:24 यह क्यों है
+- 0:32 कौन इस्तेमाल करता है
+- 0:39 आप क्या कर सकते हैं
+- 1:33 MCP से कैसे करें
+- 1:52 समापन
+
+Shown where (EN):
+- 0:05 Morning briefing: what it is
+- 0:37 Leads Dashboard totals
+- 0:53 Funnel: the bottleneck stage
+- 1:06 Reminders: overdue and due today
+- 1:18 Your own activity
+- 1:31 MCP: the four read-only briefing tools
 

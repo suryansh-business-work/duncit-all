@@ -1,0 +1,56 @@
+{
+  "id": "PAR-007",
+  "lang": "hi",
+  "duration": 119.82,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 18.46,
+      "text": "Partners MCP की हर call तीन guard rails से गुज़रती है: server पर आपकी अपनी permissions, हर बदलाव का reason, और किसी भी destructive या पैसे वाले काम से पहले आपकी हाँ।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.11,
+      "end": 35.56,
+      "text": "क्यों? Assistant कभी भी गलती से असली members वाला pod cancel न करे या पैसा न हिलाए। यहाँ एक venue के असली pods हैं। Cancel करने पर हर attendee को refund जाता है, इसलिए उसके लिए साफ़ हाँ चाहिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 36.22,
+      "end": 45.35,
+      "text": "यह हर उस व्यक्ति के लिए ज़रूरी है जो AI को partner काम से जोड़ता है: venue owners, hosts, club admins और brand managers।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 46.01,
+      "end": 67.93,
+      "text": "पहला, permissions। Assistant आपकी तरह काम करता है, उससे ज़्यादा कभी नहीं। अगर आपका अकाउंट कोई venue नहीं देख सकता, तो AI भी नहीं। Pods की list जैसे reads बिना रोक चलते हैं। हर write के साथ mcp reason चाहिए, एक वाक्य जो activity log में सेव होता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 68.59,
+      "end": 95.7,
+      "text": "दूसरा, confirmation। Cancel, delete, refund या withdraw करने वाले tools तब तक मना करते हैं जब तक आप हाँ न कहें और assistant mcp confirm न भेजे। तीसरा, खाली values field error के साथ मना होती हैं; AI को आपसे पूछना होता है, अंदाज़ा नहीं लगाना। Passwords, OTP, bank details और counter payments का कोई tool ही नहीं है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 96.35,
+      "end": 113.55,
+      "text": "आज़माइए: venue cancel pod tool को describe करो। Assistant mcp describe tool चलाता है, जो सिर्फ़ पढ़ता है, और दिखाता है कि venues venue cancel pod को reason और आपका confirmation चाहिए। Describe करने से कुछ नहीं चलता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 115.22,
+      "end": 117.32,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

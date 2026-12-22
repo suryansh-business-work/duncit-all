@@ -1,0 +1,56 @@
+{
+  "id": "CRM-014",
+  "lang": "en",
+  "duration": 80.83,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.71,
+      "text": "Nearby leads finds the leads around a spot and puts the nearest first. It is a button on the venue, host and ecomm lists."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.36,
+      "end": 21.98,
+      "text": "Field staff plan a visit around one area, and the nearest prospects save the most travel time."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.63,
+      "end": 26.11,
+      "text": "Sales and onboarding people planning a day of visits."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.76,
+      "end": 40.15,
+      "text": "Click Nearby leads. The panel asks where to search around: My location, which asks your browser for permission and uses it for this search only, or A city or area, which you type."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.61,
+      "end": 57.07,
+      "text": "Then pick the radius with the slider, from one to fifty kilometres. Find leads runs the search. The list then gets a Distance column and sorts nearest first. Clear the chip to go back to the full list."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 57.73,
+      "end": 72.67,
+      "text": "With MCP, ask for venue leads within three kilometres of a place, nearest first. The assistant reads the list with crm_venue_leads and can narrow it with search_crm_leads. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 74.32,
+      "end": 79.93,
+      "text": "Next, recalculating scores from the toolbar. Thanks for watching."
+    }
+  ]
+}

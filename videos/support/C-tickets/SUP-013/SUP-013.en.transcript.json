@@ -1,0 +1,56 @@
+{
+  "id": "SUP-013",
+  "lang": "en",
+  "duration": 87.46,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.58,
+      "text": "At the top of the Tickets page there is a New Ticket button. It opens a dialog with a subject, a category, a description and attachments."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.23,
+      "end": 27.27,
+      "text": "A member who phones in, or walks up to a desk, still deserves a tracked request. Creating the ticket gives that request an ID, a status and a history."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.93,
+      "end": 35.9,
+      "text": "An agent who logs a phone call or a walk-in request uses it, and the ticket then follows the same queue as any other."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.55,
+      "end": 50.33,
+      "text": "Fill the Subject, then pick a Category. The Description is a rich text box with a formatting bar, and Improve with AI can polish the wording. Attach files allows up to five files."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.99,
+      "end": 64.2,
+      "text": "The Create button stays disabled until the subject and the description are filled in, so an empty ticket cannot be sent. I close the dialog with Cancel, because Create would add a real ticket."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 64.86,
+      "end": 81.2,
+      "text": "With MCP, support create ticket makes the same ticket. It needs a subject, a category and a description, and it needs a reason. If something is missing, the assistant asks you. It never makes values up."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 82.86,
+      "end": 84.44,
+      "text": "Thanks for watching."
+    }
+  ]
+}

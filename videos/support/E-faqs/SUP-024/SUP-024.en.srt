@@ -1,0 +1,88 @@
+1
+00:00:05,847 --> 00:00:10,677
+On the right of every FAQ row there are
+two icons: a pencil to edit,
+
+2
+00:00:10,697 --> 00:00:12,372
+and a red bin to delete.
+
+3
+00:00:13,172 --> 00:00:14,760
+Answers go stale.
+
+4
+00:00:15,422 --> 00:00:18,122
+A price changes, a rule changes.
+
+5
+00:00:18,785 --> 00:00:23,002
+Editing keeps the answer true,
+and hiding keeps a draft without showing
+
+6
+00:00:23,022 --> 00:00:24,135
+it to members.
+
+7
+00:00:24,934 --> 00:00:28,134
+Only the Support manager changes FAQs.
+
+8
+00:00:28,797 --> 00:00:31,409
+It is the same permission as adding one.
+
+9
+00:00:32,200 --> 00:00:35,762
+Edit opens the same dialog,
+with the saved text.
+
+10
+00:00:36,425 --> 00:00:40,780
+You can change the question,
+the answer, the sort order and the Active
+
+11
+00:00:40,800 --> 00:00:41,700
+switch.
+
+12
+00:00:42,188 --> 00:00:46,663
+Turning Active off hides the FAQ from
+members but keeps it here.
+
+13
+00:00:47,450 --> 00:00:52,800
+Delete asks for a confirmation first,
+because it removes the FAQ for good.
+
+14
+00:00:53,463 --> 00:00:56,938
+If you only want it off the screen,
+hide it instead.
+
+15
+00:00:57,600 --> 00:01:00,012
+I do not press either icon here.
+
+16
+00:01:00,812 --> 00:01:05,662
+With MCP, support update faq changes or
+hides a FAQ.
+
+17
+00:01:06,312 --> 00:01:10,980
+Support delete faq removes one,
+and because it is destructive it also
+
+18
+00:01:11,000 --> 00:01:12,550
+needs your confirmation.
+
+19
+00:01:13,224 --> 00:01:16,000
+The assistant asks you before it runs.
+
+20
+00:01:17,798 --> 00:01:19,236
+Thanks for watching.

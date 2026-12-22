@@ -1,0 +1,17 @@
+Flagship prompt: the weekly Marketing report in one message
+
+One prompt that reads the Marketing dashboard, the analytics overview and the campaigns dashboard and writes the Monday report: KPIs, the top insights, the best network and how each campaign did. Shown beside the three portal pages it reads.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:29 Who uses it
+0:34 What you can do
+1:03 Do it with MCP
+1:26 Outro
+
+MCP tools: marketing_marketing_dashboard (read-only), marketing_marketing_analytics_overview (read-only), marketing_marketing_analytics_social (read-only), marketing_campaign_dashboard (read-only)
+Sample prompt: "Give me last week's Marketing report: KPIs, top 3 insights, best network, and how each campaign did."
+
+#Duncit #Marketing #MCP #report #dashboard #analytics #campaigns

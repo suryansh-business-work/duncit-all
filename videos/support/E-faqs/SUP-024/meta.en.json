@@ -1,0 +1,165 @@
+{
+  "id": "SUP-024",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "FAQs"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Each FAQ row has an Edit pencil and a Delete bin. You see where they are, why hiding is safer than deleting, and what the confirm step looks like, without changing any real FAQ.",
+  "covers": [
+    {
+      "topic": "Edit pencil and Delete bin on a FAQ row",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why edit and hide: answers go stale",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: the Support manager",
+      "start": 24.9,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Edit dialog; Active off hides a FAQ",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Delete asks to confirm; hide instead of delete",
+      "start": 47.4,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_update_faq, support_delete_faq",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 82.37,
+  "title": "Edit, hide and delete a FAQ",
+  "description": "Each FAQ row has an Edit pencil and a Delete bin. You see where they are, why hiding is safer than deleting, and what the confirm step looks like, without changing any real FAQ.",
+  "labels": [
+    "Support",
+    "FAQs",
+    "edit FAQ",
+    "hide FAQ",
+    "delete FAQ"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.83,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 24.59,
+      "time": "0:24",
+      "title": "Who uses it"
+    },
+    {
+      "start": 31.86,
+      "time": "0:31",
+      "title": "What you can do"
+    },
+    {
+      "start": 60.47,
+      "time": "1:00",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 77.46,
+      "time": "1:17",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_update_faq",
+      "mode": "W"
+    },
+    {
+      "name": "support_delete_faq",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Hide FAQ <id>. Then delete FAQ <id2> (ask me first).",
+  "mcp_confirm_shown": true,
+  "files": [
+    "SUP-024.en.1080p.mp4",
+    "SUP-024.en.720p.mp4",
+    "SUP-024.en.480p.mp4",
+    "SUP-024.en.360p.mp4",
+    "SUP-024.en.srt",
+    "SUP-024.en.vtt",
+    "SUP-024.en.transcript.txt",
+    "SUP-024.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-024.en.1080p.mp4",
+      "bytes": 9072444
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-024.en.720p.mp4",
+      "bytes": 4392533
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-024.en.480p.mp4",
+      "bytes": 2550145
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-024.en.360p.mp4",
+      "bytes": 1672140
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:46:05.438Z",
+  "playlist_dir": "E-faqs",
+  "needs_decision": "No FAQ was edited, hidden or deleted: they are live member answers. The row actions are only pointed at."
+}

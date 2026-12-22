@@ -1,0 +1,49 @@
+{
+  "id": "FIN-013",
+  "lang": "en",
+  "duration": 103.75,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.88,
+      "text": "On a pending payout, the Review button opens a dialog. This is where one payout line is decided: approve it in full, approve a smaller amount, or reject it."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.54,
+      "end": 29.69,
+      "text": "Why does it exist? Every approval, and every cut, leaves a visible reason. Later, anyone can see who decided what, and why."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.36,
+      "end": 38.34,
+      "text": "Only finance managers can decide. The server rejects everyone else, no matter what the screen shows them."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39,
+      "end": 76.85,
+      "text": "Click Review on the payout line. The dialog has a Decision, Approve or Reject. A Release type, Full or Partial. An Approved amount, which can never be higher than what was requested. And a Reason. The reason is required for a partial release or a rejection, and when payouts exceed the collection, a funding note is needed as well. Then there are two buttons, Cancel and Submit Review. In this recording we close the dialog and never submit, because this is the live portal and a submission would really decide money."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 77.51,
+      "end": 96.03,
+      "text": "The MCP way: ask Claude to approve a payment release for the full amount, and to show you the details first. The tool is finance_review_payment_release_request. It is a write, so the assistant must show you the details and wait for your clear yes before it submits."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 97.7,
+      "end": 102.85,
+      "text": "Next, Approve all with a funding note. Thanks for watching."
+    }
+  ]
+}

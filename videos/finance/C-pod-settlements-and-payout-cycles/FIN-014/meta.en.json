@@ -1,0 +1,155 @@
+{
+  "id": "FIN-014",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Pod settlements and payout cycles"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "Approve all payouts approves every pending payout of a pod in one action. This video shows where the button is, explains the funding note that is required when payouts exceed what the pod collected, and the confirmation step. The button was never pressed while recording.",
+  "covers": [
+    {
+      "topic": "What Approve all does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why it exists",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who should use it",
+      "start": 27.9,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "The button, the funding note and the confirmation",
+      "start": 41.2,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_approve_pod_payment_release",
+      "start": 80.1,
+      "time": "1:20",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 108.17,
+  "title": "Approve all with a funding note",
+  "description": "Approve all payouts approves every pending payout of a pod in one action. This video shows where the button is, explains the funding note that is required when payouts exceed what the pod collected, and the confirmation step. The button was never pressed while recording.",
+  "labels": [
+    "Finance",
+    "approve all",
+    "funding note",
+    "payment release",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.52,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 27.57,
+      "time": "0:27",
+      "title": "Who uses it"
+    },
+    {
+      "start": 40.87,
+      "time": "0:40",
+      "title": "What you can do"
+    },
+    {
+      "start": 79.85,
+      "time": "1:19",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 100.1,
+      "time": "1:40",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_approve_pod_payment_release",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Approve all payouts of release <id> with the funding note \"Duncit funds the shortfall\". Ask me first.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-014.en.1080p.mp4",
+    "FIN-014.en.720p.mp4",
+    "FIN-014.en.480p.mp4",
+    "FIN-014.en.360p.mp4",
+    "FIN-014.en.srt",
+    "FIN-014.en.vtt",
+    "FIN-014.en.transcript.txt",
+    "FIN-014.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-014.en.1080p.mp4",
+      "bytes": 10266283
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-014.en.720p.mp4",
+      "bytes": 5192061
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-014.en.480p.mp4",
+      "bytes": 3085151
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-014.en.360p.mp4",
+      "bytes": 2043496
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Approve all payouts was not pressed on production because it really approves money. The funding-note box and the confirmation dialog are explained by voice, not shown. Record them on staging if they must appear on screen.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:56:52.346Z",
+  "playlist_dir": "C-pod-settlements-and-payout-cycles"
+}

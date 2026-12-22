@@ -1,0 +1,56 @@
+{
+  "id": "SUP-013",
+  "lang": "hi",
+  "duration": 92.6,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.75,
+      "text": "Tickets page के ऊपर एक New Ticket बटन है। यह एक dialog खोलता है जिसमें subject, category, description और attachments होते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.4,
+      "end": 30.29,
+      "text": "जो member फ़ोन करता है या डेस्क पर आता है, उसकी request भी ट्रैक होनी चाहिए। Ticket बनाने से उस request को ID, status और history मिलती है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.95,
+      "end": 39.87,
+      "text": "फ़ोन call या walk-in request दर्ज करने वाला agent इसे इस्तेमाल करता है, और फिर वह ticket बाकी सभी की तरह उसी queue में चलता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.52,
+      "end": 55.24,
+      "text": "पहले Subject भरिए, फिर Category चुनिए। Description एक rich text box है जिसमें formatting bar है, और Improve with AI शब्दों को सँवार सकता है। Attach files से पाँच तक फ़ाइलें जुड़ सकती हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 55.9,
+      "end": 69.91,
+      "text": "जब तक subject और description नहीं भरे जाते, Create बटन disabled रहता है, इसलिए खाली ticket नहीं बन सकता। मैं Cancel से dialog बंद करता हूँ, क्योंकि Create असली ticket जोड़ देगा।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 70.57,
+      "end": 86.33,
+      "text": "MCP में support create ticket वही ticket बनाता है। इसे subject, category और description चाहिए, और एक reason भी। कुछ कम हो तो असिस्टेंट आपसे पूछता है। वह कभी खुद से values नहीं बनाता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 88,
+      "end": 90.1,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

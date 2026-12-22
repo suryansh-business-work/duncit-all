@@ -1,0 +1,21 @@
+Connect the Partners MCP to Claude or ChatGPT
+PAR-006 · EN
+
+[0:05] What it is
+The Partners MCP connector lets an AI assistant like Claude or ChatGPT use the same tools as your Partners screens. Its address is mcp dot duncit dot com slash partners slash mcp.
+
+[0:20] Why it exists
+Why use it? You can ask in plain words, like which booking requests are waiting, instead of clicking through five pages.
+
+[0:30] Who uses it
+Venue owners, hosts, club admins and brand managers who already use an AI app. The assistant acts as you, so it sees exactly what your roles allow. Your roles are listed here under Access roles.
+
+[0:46] What you can do
+In Claude or ChatGPT, add a custom connector with that address. A Duncit sign-in page opens: use your normal login. Then choose read-only, or read and write if you want the assistant to change things after you say yes.
+Your AI usage tab shows how much the assistants used for you. Start with three tools: mcp whoami says who you are, mcp list tools lists every tool by category, and mcp search tools finds one by a word.
+
+[1:20] Do it with MCP
+Try it: ask who am I here and what can I do. The assistant calls mcp whoami, then mcp list tools. Both only read. Venue tools start with venues, host tools with hosts, and brand tools with partner brand.
+
+[1:39] Outro
+Thanks for watching.

@@ -1,0 +1,160 @@
+{
+  "id": "FIN-012",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "पॉड सेटलमेंट और पेआउट साइकल"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Payment Release डिटेल पेज वह जगह है जहाँ अप्रूवल से पहले pod की जाँच होती है। इस वीडियो में टोटल हेडर, agreed terms और बिल लिंक के साथ venue bill सारांश, kind व status चिप, release ID और approved amount वाली पेआउट लिस्ट, settlement स्प्लिट और pod media एरिया दिखाया गया है। नाम और ईमेल ब्लर हैं।",
+  "covers": [
+    {
+      "topic": "डिटेल पेज क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "माँगा हुआ बनाम इकट्ठा हुआ",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "इस पेज पर कौन काम करता है",
+      "start": 37.6,
+      "time": "0:37",
+      "seg": "s03"
+    },
+    {
+      "topic": "Venue bill, पेआउट और स्प्लिट",
+      "start": 48.8,
+      "time": "0:48",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_pod_payment_release",
+      "start": 89.1,
+      "time": "1:29",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 116.2,
+  "title": "Payment Release Detail: बिल, शर्तें और फंडिंग शॉर्टफॉल",
+  "description": "Payment Release डिटेल पेज वह जगह है जहाँ अप्रूवल से पहले pod की जाँच होती है। इस वीडियो में टोटल हेडर, agreed terms और बिल लिंक के साथ venue bill सारांश, kind व status चिप, release ID और approved amount वाली पेआउट लिस्ट, settlement स्प्लिट और pod media एरिया दिखाया गया है। नाम और ईमेल ब्लर हैं।",
+  "labels": [
+    "Finance",
+    "payment release",
+    "venue bill",
+    "agreed terms",
+    "payouts",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.86,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 37.31,
+      "time": "0:37",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 48.46,
+      "time": "0:48",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 88.77,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 108.02,
+      "time": "1:48",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_pod_payment_release",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_finance_breakdown",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Open payment release <id> and tell me whether payouts exceed what the pod collected.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-012.hi.1080p.mp4",
+    "FIN-012.hi.720p.mp4",
+    "FIN-012.hi.480p.mp4",
+    "FIN-012.hi.360p.mp4",
+    "FIN-012.hi.srt",
+    "FIN-012.hi.vtt",
+    "FIN-012.hi.transcript.txt",
+    "FIN-012.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-012.hi.1080p.mp4",
+      "bytes": 12326499
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-012.hi.720p.mp4",
+      "bytes": 6033213
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-012.hi.480p.mp4",
+      "bytes": 3514498
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-012.hi.360p.mp4",
+      "bytes": 2294948
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The funding-shortfall alert (payouts higher than the pod collected) could not be shown: no pod on production has a shortfall right now, so the video explains it by voice only. Record the alert on a pod that has one if a visual is wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:34:23.583Z",
+  "playlist_dir": "C-pod-settlements-and-payout-cycles"
+}

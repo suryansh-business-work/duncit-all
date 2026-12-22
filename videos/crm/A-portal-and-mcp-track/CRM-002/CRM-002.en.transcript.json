@@ -1,0 +1,70 @@
+{
+  "id": "CRM-002",
+  "lang": "en",
+  "duration": 113.86,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.98,
+      "text": "Along the top of every CRM page there is one bar. It holds a search box, an Apps drawer, an appearance button, a staff chat icon, and your account menu."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.64,
+      "end": 29.13,
+      "text": "Why does it exist? Every Duncit portal shares this bar, so staff can move between portals and keep their own look without leaving the CRM."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.79,
+      "end": 37.59,
+      "text": "Who uses it? Every CRM user, every day. Your colour choice belongs to you."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.25,
+      "end": 48.98,
+      "text": "Start with search. Type part of a page name, such as remind, and the matching page appears with its address. Pick it to jump straight there."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.64,
+      "end": 61.49,
+      "text": "The Apps drawer lists the File Manager, a staff chat, Jump to Portal for every Duncit console you can open, and Ask Bot, which tells you where anything lives and gives you a link."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 62.14,
+      "end": 74.76,
+      "text": "The palette button opens Appearance. Choose Light, Dark or System, then one of eight colours. Here we try Light, then Ocean, and come back to Dark and Violet."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 79.1,
+      "end": 91.85,
+      "text": "The chat icon opens staff chat, so you can message a coworker without leaving the page. Your account menu has Profile and Logout. We only point at Logout here."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 92.51,
+      "end": 104.09,
+      "text": "There is no MCP tool for the shell. The closest is mcp_whoami, which tells the assistant who you are signed in as and what you may do. It only reads."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 105.75,
+      "end": 112.96,
+      "text": "Next, how to connect the CRM connector in your AI assistant. Thanks for watching."
+    }
+  ]
+}

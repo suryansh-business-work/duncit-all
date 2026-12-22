@@ -1,0 +1,21 @@
+MCP safety: permissions, reason and confirmation
+PAR-007 · EN
+
+[0:05] What it is
+Every Partners MCP call passes three guard rails: your own permissions on the server, a reason for every change, and your yes before anything destructive or about money.
+
+[0:17] Why it exists
+Why? An assistant must never cancel a pod with real members or move money by mistake. Here are real pods at a venue. A cancel would refund every attendee, so it needs a clear yes.
+
+[0:33] Who uses it
+This matters for anyone who connects an AI to partner work: venue owners, hosts, club admins and brand managers.
+
+[0:42] What you can do
+First, permissions. The assistant acts as you and never more. If your account cannot see a venue, neither can the AI. Reads like listing pods run freely. Every write must carry an mcp reason, one sentence saved in the activity log.
+Second, confirmation. Tools that cancel, delete, refund or withdraw refuse until you say yes and the assistant passes mcp confirm. Third, missing values are refused with a field error; the AI must ask you, never guess. Passwords, OTPs, bank details and counter payments have no tool at all.
+
+[1:27] Do it with MCP
+Try: describe the venue cancel pod tool. The assistant calls mcp describe tool, which only reads, and shows that venues venue cancel pod needs a reason and your confirmation. Describing it runs nothing.
+
+[1:45] Outro
+Thanks for watching.

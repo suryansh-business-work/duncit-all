@@ -1,0 +1,156 @@
+{
+  "id": "FIN-013",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "पॉड सेटलमेंट और पेआउट साइकल"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Review डायलॉग एक पेआउट लाइन का फ़ैसला करता है: Decision, Release type, Approved amount और Reason। इस वीडियो में pending पेआउट पर डायलॉग खोलकर हर फ़ील्ड और नियम समझाया गया है, और बिना सबमिट किए उसे बंद किया गया है। रिकॉर्डिंग में कुछ भी अप्रूव नहीं हुआ।",
+  "covers": [
+    {
+      "topic": "Review डायलॉग क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "हर कटौती की वजह क्यों",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "सिर्फ़ finance manager फ़ैसला लेते हैं",
+      "start": 30.3,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "डायलॉग खोलें और हर फ़ील्ड पढ़ें",
+      "start": 39.6,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_review_payment_release_request",
+      "start": 79.3,
+      "time": "1:19",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 109.83,
+  "title": "एक पेआउट रिव्यू करें: अप्रूव, पार्शियल या रिजेक्ट",
+  "description": "Review डायलॉग एक पेआउट लाइन का फ़ैसला करता है: Decision, Release type, Approved amount और Reason। इस वीडियो में pending पेआउट पर डायलॉग खोलकर हर फ़ील्ड और नियम समझाया गया है, और बिना सबमिट किए उसे बंद किया गया है। रिकॉर्डिंग में कुछ भी अप्रूव नहीं हुआ।",
+  "labels": [
+    "Finance",
+    "payment release",
+    "review payout",
+    "partial release",
+    "reject",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.89,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29.96,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 39.29,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 79.02,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 103.35,
+      "time": "1:43",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_review_payment_release_request",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Approve payment release <id> for the full amount. Show me the details first and wait for my yes.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-013.hi.1080p.mp4",
+    "FIN-013.hi.720p.mp4",
+    "FIN-013.hi.480p.mp4",
+    "FIN-013.hi.360p.mp4",
+    "FIN-013.hi.srt",
+    "FIN-013.hi.vtt",
+    "FIN-013.hi.transcript.txt",
+    "FIN-013.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-013.hi.1080p.mp4",
+      "bytes": 10373244
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-013.hi.720p.mp4",
+      "bytes": 5223574
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-013.hi.480p.mp4",
+      "bytes": 3108630
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-013.hi.360p.mp4",
+      "bytes": 2062751
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The dialog was opened and closed on production, and Submit Review was never clicked, because a real submission approves or rejects money. The Partial release and Reject states and the validation messages are explained by voice only. Record them on staging if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:45:41.687Z",
+  "playlist_dir": "C-pod-settlements-and-payout-cycles"
+}

@@ -1,0 +1,17 @@
+User Payout Cycles: who can withdraw and when
+
+User Payout Cycles is a table of everyone who can withdraw money: their role, payout cycle, next due date, balance, the Rs 1 bank check status and the masked account. This video explains each column and the payout-setup alert. All names, contacts and account details are blurred.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:20 Why it exists
+0:33 Who uses it
+0:41 What you can do
+1:22 Do it with MCP
+1:41 Outro
+
+MCP tools: finance_user_payout_cycles_table (read-only)
+Sample prompt: "List users whose payout cycle differs from the default and show their next payout date."
+
+#Duncit #Finance #userpayoutcycles #withdrawals #bankcheck #MCP

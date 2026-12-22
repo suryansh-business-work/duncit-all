@@ -1,0 +1,22 @@
+Dashboard charts, breakdowns और अपना layout
+MKT-008 · HI
+
+[0:05] यह क्या है
+KPI cards के नीचे Dashboard charts और breakdowns में बदल जाता है: चीज़ें दिन-ब-दिन कैसे बदलीं, और कहाँ से आईं।
+
+[0:14] यह क्यों है
+क्यों? एक अकेला आँकड़ा पूरी तस्वीर छिपा देता है। Charts उछाल या गिरावट दिखाते हैं, और breakdowns बताते हैं कि किस link, देश या नेटवर्क की वजह से।
+
+[0:28] कौन इस्तेमाल करता है
+यह हफ़्ते के review का पेज है, managers और team leads के लिए।
+
+[0:33] आप क्या कर सकते हैं
+पहला chart हर दिन का engagement, नई leads और link clicks दिखाता है, और पूरे पेज के लिए Open analytics है। Clicks over time तीस दिनों को bars में दिखाता है।
+Busiest links आपके short links को clicks के हिसाब से रखता है, और Recent campaigns opens और clicks दिखाता है, View all के साथ। नीचे, clicks कहाँ से आए, देश, और क्या सेट है: active short links, saved audience lists, scheduled और failed campaigns।
+सबसे नीचे नेटवर्क के हिसाब से engagement और automation runs, पूरे हुए या failed। ऊपर वापस, Customise layout से आप cards को खींचकर छोटा बड़ा कर सकते हैं, और layout आपके लिए याद रहता है। Download बोर्ड को सेव करता है।
+
+[1:24] MCP से कैसे करें
+MCP से पूछिए: सात और तीस दिन के dashboard clicks की तुलना करो। असिस्टेंट marketing_marketing_dashboard दो बार चलाता है, days सात और तीस के साथ। यह सिर्फ़ पढ़ता है। Layout स्क्रीन की पसंद है, इसलिए कोई tool उसे नहीं बदलता।
+
+[1:45] समापन
+अगले वीडियो में My Tasks और alert bell: मेरे लिए क्या pending है। धन्यवाद।

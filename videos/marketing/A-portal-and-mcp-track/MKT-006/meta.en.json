@@ -1,0 +1,174 @@
+{
+  "id": "MKT-006",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal and MCP track"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "The MCP image tools return the real pictures of published posts, carousel slides and reel frames, so Claude or ChatGPT can score each creative on a rubric with no extra AI bill from Duncit. Shown beside the Calendar the posts come from.",
+  "covers": [
+    {
+      "topic": "What the creative review does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: a visual review with no extra AI bill",
+      "start": 17.6,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it: content leads",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Pick the posts on the Calendar",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Carousel slides, reel frames, batches of 20",
+      "start": 46,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: social posts table, post media, media batch, video frames",
+      "start": 59.5,
+      "time": "0:59",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 88.4,
+  "title": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+  "description": "The MCP image tools return the real pictures of published posts, carousel slides and reel frames, so Claude or ChatGPT can score each creative on a rubric with no extra AI bill from Duncit. Shown beside the Calendar the posts come from.",
+  "labels": [
+    "Marketing",
+    "MCP",
+    "creatives",
+    "Instagram",
+    "Facebook",
+    "review"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.27,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 29.25,
+      "time": "0:29",
+      "title": "Who uses it"
+    },
+    {
+      "start": 34.54,
+      "time": "0:34",
+      "title": "What you can do"
+    },
+    {
+      "start": 59.16,
+      "time": "0:59",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 80.41,
+      "time": "1:20",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_posts_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_get_social_post_media",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_get_social_posts_media_batch",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_get_social_video_frames",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Review the last 10 Instagram posts and score each creative on the rubric.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-006.en.1080p.mp4",
+    "MKT-006.en.720p.mp4",
+    "MKT-006.en.480p.mp4",
+    "MKT-006.en.360p.mp4",
+    "MKT-006.en.srt",
+    "MKT-006.en.vtt",
+    "MKT-006.en.transcript.txt",
+    "MKT-006.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-006.en.1080p.mp4",
+      "bytes": 13944065
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-006.en.720p.mp4",
+      "bytes": 6093746
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-006.en.480p.mp4",
+      "bytes": 3458648
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-006.en.360p.mp4",
+      "bytes": 2176194
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The Claude / ChatGPT side (adding the connector, the OAuth consent screen, the chat itself) is outside the portal and was not recorded; the video shows the portal screens the tools read, and the MCP card shows a sample result. Record the chat side separately if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T16:49:30.844Z",
+  "playlist_dir": "A-portal-and-mcp-track"
+}

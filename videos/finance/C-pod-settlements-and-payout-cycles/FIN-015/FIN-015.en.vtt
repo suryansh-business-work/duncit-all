@@ -1,0 +1,115 @@
+WEBVTT
+
+1
+00:00:05.855 --> 00:00:07.755
+This is Payout Cycles.
+
+2
+00:00:08.418 --> 00:00:12.885
+It holds one global schedule:
+when approved venue payouts and approved
+
+3
+00:00:12.905 --> 00:00:14.968
+host payouts are disbursed.
+
+4
+00:00:15.767 --> 00:00:17.354
+Why does it exist?
+
+5
+00:00:18.017 --> 00:00:22.917
+Without it, someone would have to release
+money by hand after every approval.
+
+6
+00:00:23.580 --> 00:00:26.530
+One setting decides the rhythm for
+everyone.
+
+7
+00:00:27.331 --> 00:00:32.106
+Finance managers can change it,
+and it affects every future payout.
+
+8
+00:00:32.781 --> 00:00:34.956
+Analysts can only read it.
+
+9
+00:00:35.683 --> 00:00:39.383
+There are two choices, Venue payout and
+Host payout.
+
+10
+00:00:40.058 --> 00:00:45.000
+Right now both say Immediately,
+on approval, so a payout is released as
+
+11
+00:00:45.021 --> 00:00:47.171
+soon as finance approves it.
+
+12
+00:00:47.746 --> 00:00:51.201
+The other modes are Weekly,
+which runs on a chosen day,
+
+13
+00:00:51.221 --> 00:00:54.871
+and Month end, which runs on the last day
+of the month.
+
+14
+00:00:55.521 --> 00:00:57.571
+Both run at the chosen time.
+
+15
+00:00:58.246 --> 00:01:01.283
+The help text below the choices says the
+same.
+
+16
+00:01:01.946 --> 00:01:04.233
+Save cycle stores your choice.
+
+17
+00:01:04.896 --> 00:01:08.776
+We do not press it here,
+because this is the live portal and it
+
+18
+00:01:08.796 --> 00:01:11.170
+would change every future payout.
+
+19
+00:01:11.969 --> 00:01:17.412
+The MCP way: ask Claude what the current
+venue and host payout modes are,
+
+20
+00:01:17.432 --> 00:01:19.757
+and tell it not to change anything.
+
+21
+00:01:20.432 --> 00:01:24.119
+It runs finance_finance_settings,
+which only reads.
+
+22
+00:01:24.769 --> 00:01:27.194
+Changing the cycle uses
+finance_update_finance_settings,
+
+23
+00:01:28.732 --> 00:01:30.194
+which needs your yes.
+
+24
+00:01:32.006 --> 00:01:36.394
+Next, User Payout Cycles:
+who can withdraw and when.
+
+25
+00:01:37.081 --> 00:01:38.519
+Thanks for watching.

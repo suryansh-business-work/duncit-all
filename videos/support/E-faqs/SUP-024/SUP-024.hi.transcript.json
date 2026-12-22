@@ -1,0 +1,56 @@
+{
+  "id": "SUP-024",
+  "lang": "hi",
+  "duration": 86.31,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.85,
+      "text": "हर FAQ row के दाईं तरफ़ दो icons हैं: edit के लिए pencil, और delete के लिए लाल bin।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.5,
+      "end": 25.56,
+      "text": "जवाब पुराने हो जाते हैं। कीमत बदलती है, नियम बदलता है। Edit जवाब को सही रखता है, और hide करने से draft बचा रहता है पर members को नहीं दिखता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.21,
+      "end": 33.66,
+      "text": "FAQs सिर्फ़ Support manager बदलता है। यह वही permission है जो नया FAQ जोड़ने के लिए चाहिए।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.31,
+      "end": 49.31,
+      "text": "Edit वही dialog खोलता है, सेव किए हुए text के साथ। आप सवाल, जवाब, sort order और Active switch बदल सकते हैं। Active बंद करने से FAQ members से छिप जाता है पर यहाँ रहता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.96,
+      "end": 63.17,
+      "text": "Delete पहले confirmation माँगता है, क्योंकि यह FAQ को हमेशा के लिए हटा देता है। अगर सिर्फ़ स्क्रीन से हटाना है तो उसे hide कीजिए। मैं यहाँ कोई icon नहीं दबाता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 63.83,
+      "end": 80.05,
+      "text": "MCP में support update faq किसी FAQ को बदलता या hide करता है। Support delete faq उसे हटाता है, और destructive होने से उसे आपकी confirmation भी चाहिए। चलाने से पहले असिस्टेंट आपसे पूछता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.71,
+      "end": 83.81,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

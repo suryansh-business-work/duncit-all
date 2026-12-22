@@ -1,0 +1,21 @@
+Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ
+MKT-006 · HI
+
+[0:05] यह क्या है
+दूसरा flagship प्रॉम्प्ट। MCP image tools असिस्टेंट को आपकी posts की असली तस्वीरें देते हैं, ताकि वह सिर्फ़ caption नहीं, तस्वीर भी देखे।
+
+[0:17] यह क्यों है
+क्यों? Content lead को हर creative का तेज़ visual review मिलता है, और Duncit को अलग AI बिल नहीं देना पड़ता, क्योंकि तस्वीरें आपके अपने असिस्टेंट के पास जाती हैं।
+
+[0:30] कौन इस्तेमाल करता है
+Content lead इसे अगली posts प्लान करने से पहले quality जाँचने के लिए इस्तेमाल करते हैं।
+
+[0:37] आप क्या कर सकते हैं
+Calendar से शुरू कीजिए, जहाँ हर publish हुई post अपने दिन पर है। जो posts चाहिए उनका नाम लीजिए, या सीधे कहिए पिछली दस Instagram posts।
+Carousel की हर slide आती है, reel के एक से दस still frames, और एक batch में बीस posts तक पढ़ी जा सकती हैं। हर creative का score और हर एक के लिए एक सुधार माँगिए।
+
+[1:02] MCP से कैसे करें
+पूछिए: पिछली दस Instagram posts review करो और हर creative को rubric पर score दो। असिस्टेंट marketing_social_posts_table, फिर marketing_get_social_posts_media_batch, और reels के लिए marketing_get_social_video_frames चलाता है। सब सिर्फ़ पढ़ते हैं, confirmation नहीं।
+
+[1:24] समापन
+अगले वीडियो में Marketing Dashboard: KPI cards और insights। धन्यवाद।

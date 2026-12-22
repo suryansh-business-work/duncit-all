@@ -1,0 +1,22 @@
+Marketing Dashboard: KPI cards और insights
+MKT-007 · HI
+
+[0:05] यह क्या है
+Dashboard, Marketing Portal का पहला पेज है: एक बोर्ड जो पिछले तीस दिनों की मार्केटिंग एक नज़र में दिखाता है।
+
+[0:13] यह क्यों है
+क्यों? किसी और पेज को खोलने से पहले यह बताता है कि पहले किस पर ध्यान देना है, ताकि ज़रूरी बातें रोज़ के काम के नीचे दब न जाएँ।
+
+[0:25] कौन इस्तेमाल करता है
+Manager और editor दिन की शुरुआत में इसे रोज़ की जाँच की तरह खोलते हैं।
+
+[0:31] आप क्या कर सकते हैं
+ऊपर सात KPI cards हैं। Link clicks और unique visitors, links से revenue, delivered emails, live ads और कितने approval का इंतज़ार कर रहे हैं, connected accounts और क्या किसी पर ध्यान चाहिए, engagement के साथ posts और views, और published, scheduled और failed posts।
+Insights में वह है जिस पर कदम उठाना चाहिए, सबसे ज़रूरी पहले। पीला warning मतलब देखना ज़रूरी, नीला i मतलब जानने लायक, और हरा मतलब सब ठीक। हर लाइन में एक तीर है जो उस पेज पर ले जाता है जहाँ इसे निपटाना है।
+दाईं ओर Inbox card खुले, flagged, unassigned और आपके अपने मैसेज गिनता है, और Publishing pipeline approval के इंतज़ार वाले runs, scheduled, published और failed posts गिनता है। हर लाइन अपनी फ़िल्टर की हुई लिस्ट खोलती है।
+
+[1:26] MCP से कैसे करें
+MCP से पूछिए: तीस दिन का मेरा Marketing dashboard दिखाओ और urgent insights बताओ। असिस्टेंट marketing_marketing_dashboard चलाता है, और ज़्यादा जानकारी के लिए marketing_marketing_analytics_overview। दोनों सिर्फ़ पढ़ते हैं।
+
+[1:45] समापन
+अगले वीडियो में Dashboard charts, breakdowns और अपना layout। धन्यवाद।

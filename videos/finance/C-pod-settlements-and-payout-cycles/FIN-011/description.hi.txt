@@ -1,0 +1,17 @@
+Payment Release: अप्रूवल क्यू
+
+Payment Release वह क्यू है जिसमें पूरे हो चुके pods के पेआउट किसी व्यक्ति के अप्रूव करने का इंतज़ार करते हैं। इस वीडियो में Pod, Payouts, Total requested, Proof, Status और Actions कॉलम, पेआउट के प्रकार, और कौन अप्रूव कर सकता है (finance manager) व कौन सिर्फ़ देख सकता है (analyst) समझाया गया है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:31 कौन इस्तेमाल करता है
+0:42 आप क्या कर सकते हैं
+1:17 MCP से कैसे करें
+1:36 समापन
+
+MCP tools: finance_pod_payment_releases_table (सिर्फ़ पढ़ना), finance_payment_release_requests (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show payment-release requests that are still pending, grouped by payout kind."
+
+#Duncit #Finance #paymentrelease #approvalqueue #payouts #MCP

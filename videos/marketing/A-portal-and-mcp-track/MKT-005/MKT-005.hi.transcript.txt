@@ -1,0 +1,21 @@
+Flagship prompt: एक मैसेज में Weekly Marketing report
+MKT-005 · HI
+
+[0:05] यह क्या है
+यह पहला flagship प्रॉम्प्ट है: एक मैसेज जो Marketing dashboard, analytics overview और campaigns dashboard पढ़कर हफ़्ते की रिपोर्ट लिखता है।
+
+[0:15] यह क्यों है
+क्यों? हर सोमवार ये आँकड़े हाथ से जमा करने में आधा घंटा लगता है। प्रॉम्प्ट तीस सेकंड लेता है और वही आँकड़े बताता है जो पोर्टल दिखाता है।
+
+[0:28] कौन इस्तेमाल करता है
+Marketing manager और team lead इसे हफ़्ते के review से पहले इस्तेमाल करते हैं।
+
+[0:33] आप क्या कर सकते हैं
+यह ये पढ़ता है। चुनी हुई अवधि का analytics overview: followers, follower growth, engagement और उसकी rate, Duncit से publish हुई posts, नई leads, runs और उनकी success rate।
+फिर campaigns dashboard: campaigns, sent, delivered, opened, clicked, failed और conversions। Follow up पूछिए, जैसे clicks क्यों गिरे, और जवाब को इन पेजों से मिलाइए।
+
+[1:02] MCP से कैसे करें
+सैंपल प्रॉम्प्ट: पिछले हफ़्ते की Marketing report दो, KPIs, तीन मुख्य insights, सबसे अच्छा नेटवर्क, और हर campaign का हाल। असिस्टेंट marketing_marketing_dashboard, analytics overview और social tools और marketing_campaign_dashboard चलाता है। सब सिर्फ़ पढ़ते हैं, इसलिए confirmation की ज़रूरत नहीं।
+
+[1:27] समापन
+अगले वीडियो में Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ। धन्यवाद।

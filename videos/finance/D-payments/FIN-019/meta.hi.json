@@ -1,0 +1,157 @@
+{
+  "id": "FIN-019",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पेमेंट्स"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Payment Logs आपको फ़िल्टर की हुई लिस्ट का PDF और एक पेमेंट का इनवॉइस दे सकता है। इस वीडियो में दिखाया गया है कि Export PDF बटन और इनवॉइस नंबर कहाँ हैं, इनवॉइस के लिए क्या चाहिए, और वही फ़ाइलें MCP से प्राइवेट लिंक के रूप में कैसे मिलती हैं। लाइव पोर्टल पर कुछ भी डाउनलोड नहीं किया गया।",
+  "covers": [
+    {
+      "topic": "लिस्ट का PDF और हर पेमेंट का इनवॉइस",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "ऑडिटर या ग्राहक को फ़ाइल देना",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance और support स्टाफ़",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "फ़िल्टर, एक्सपोर्ट और इनवॉइस",
+      "start": 39.4,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: uploads_download_file",
+      "start": 69.2,
+      "time": "1:09",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 93.1,
+  "title": "Payment Logs: PDF एक्सपोर्ट और इनवॉइस डाउनलोड",
+  "description": "Payment Logs आपको फ़िल्टर की हुई लिस्ट का PDF और एक पेमेंट का इनवॉइस दे सकता है। इस वीडियो में दिखाया गया है कि Export PDF बटन और इनवॉइस नंबर कहाँ हैं, इनवॉइस के लिए क्या चाहिए, और वही फ़ाइलें MCP से प्राइवेट लिंक के रूप में कैसे मिलती हैं। लाइव पोर्टल पर कुछ भी डाउनलोड नहीं किया गया।",
+  "labels": [
+    "Finance",
+    "payment logs",
+    "export PDF",
+    "invoice",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.09,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.42,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 39.13,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 68.87,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 86.32,
+      "time": "1:26",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "uploads_download_file",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Give me a download link for the invoice of payment <id>.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-019.hi.1080p.mp4",
+    "FIN-019.hi.720p.mp4",
+    "FIN-019.hi.480p.mp4",
+    "FIN-019.hi.360p.mp4",
+    "FIN-019.hi.srt",
+    "FIN-019.hi.vtt",
+    "FIN-019.hi.transcript.txt",
+    "FIN-019.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-019.hi.1080p.mp4",
+      "bytes": 12056383
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-019.hi.720p.mp4",
+      "bytes": 5806470
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-019.hi.480p.mp4",
+      "bytes": 3296718
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-019.hi.360p.mp4",
+      "bytes": 2158560
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s01#0: anchor \"लिस्ट का PDF\" not found in the hi narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "Export PDF and the invoice download were only pointed at, not pressed, on production: both create a file that contains customer details and GSTIN. The PDF and invoice contents are described by voice. Record on staging if the file itself must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:16:29.156Z",
+  "playlist_dir": "D-payments"
+}

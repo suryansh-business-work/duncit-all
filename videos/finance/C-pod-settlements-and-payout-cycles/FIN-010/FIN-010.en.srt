@@ -1,0 +1,123 @@
+1
+00:00:05,854 --> 00:00:09,154
+This is one pod, opened from Pod Finance.
+
+2
+00:00:09,817 --> 00:00:15,147
+At the top you see its title,
+a Settled status, a Frozen snapshot badge,
+
+3
+00:00:15,167 --> 00:00:19,367
+the bookings count, what customers paid,
+and when it completed.
+
+4
+00:00:20,168 --> 00:00:21,755
+Why does it exist?
+
+5
+00:00:22,418 --> 00:00:27,706
+When a host or a venue asks why they got a
+certain amount, this page is the proof.
+
+6
+00:00:28,368 --> 00:00:32,960
+It splits the money the customers paid
+into five rows that always add up to the
+
+7
+00:00:32,981 --> 00:00:33,881
+collection.
+
+8
+00:00:34,633 --> 00:00:38,621
+Finance staff use it when they answer host
+and venue questions.
+
+9
+00:00:39,296 --> 00:00:43,363
+Analysts can read it too,
+and nothing on this page changes any
+
+10
+00:00:43,383 --> 00:00:44,283
+money.
+
+11
+00:00:44,848 --> 00:00:46,461
+Now the five rows.
+
+12
+00:00:47,123 --> 00:00:49,798
+Host Earning is what the host takes home.
+
+13
+00:00:50,461 --> 00:00:52,461
+Venue Take is the venue share.
+
+14
+00:00:53,148 --> 00:00:55,986
+Club Admin Take is the club admin share.
+
+15
+00:00:56,661 --> 00:00:59,948
+Duncit Commission and Fees is what Duncit
+keeps.
+
+16
+00:01:00,598 --> 00:01:06,116
+And Govt Charges, GST, is tax inside the
+ticket price, which goes to the
+
+17
+00:01:06,136 --> 00:01:07,036
+government.
+
+18
+00:01:07,611 --> 00:01:09,986
+Never count it as Duncit revenue.
+
+19
+00:01:10,648 --> 00:01:14,703
+Each row shows its percent of the
+collection, and you can open any row to
+
+20
+00:01:14,723 --> 00:01:16,536
+see how it was worked out.
+
+21
+00:01:17,223 --> 00:01:22,653
+This is a test pod, so its numbers look
+odd, and that is why it is useful as an
+
+22
+00:01:22,673 --> 00:01:23,573
+example.
+
+23
+00:01:24,365 --> 00:01:30,170
+The MCP way: ask Claude to explain where
+the money of a pod goes in the five rows
+
+24
+00:01:30,190 --> 00:01:32,340
+and say if it is reconciled.
+
+25
+00:01:33,040 --> 00:01:38,108
+It runs pods_money_split,
+read only, and answers in exactly these
+
+26
+00:01:38,128 --> 00:01:39,165
+five rows.
+
+27
+00:01:40,985 --> 00:01:44,260
+Next, Payment Release: the approval queue.
+
+28
+00:01:44,923 --> 00:01:46,360
+Thanks for watching.

@@ -1,0 +1,17 @@
+लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग
+
+Venue Leads टेबल कमज़ोर या दोहराई गई leads के बारे में कैसे चेतावनी देती है: जिस row का quality score 50 से कम है उसमें लाल किनारा और हल्का लाल रंग होता है, Duplicate चिप दोहराई गई lead बताती है, और रिंग score दिखाती है। नाम, फ़ोन, ईमेल और ओनर स्क्रीन पर धुंधले हैं। अंत में वह MCP प्रॉम्प्ट है जो कम score वाली leads की लिस्ट देता है और duplicates जाँचता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:32 कौन इस्तेमाल करता है
+0:42 आप क्या कर सकते हैं
+1:26 MCP से कैसे करें
+1:41 समापन
+
+MCP tools: search_crm_leads (सिर्फ़ पढ़ना), check_lead_duplicates (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List venue leads with score under 50 and tell me which are duplicates."
+
+#Duncit #CRM #tables #qualityscore #redrows #duplicates #VenueLeads #MCP #gettingstarted

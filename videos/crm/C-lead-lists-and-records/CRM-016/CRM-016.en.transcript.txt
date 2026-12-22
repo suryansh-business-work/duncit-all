@@ -1,0 +1,22 @@
+Add a venue lead (1/2): Details, Location, Contacts, Suitability
+CRM-016 · EN
+
+[0:05] What it is
+This is the New Venue Lead form. It has fifteen sections. In this video we cover the first four: Details, Location, Contacts and Suitability.
+
+[0:17] Why it exists
+A clean record starts here: the right category, a place on the map, and a contact someone can reach.
+
+[0:25] Who uses it
+Sales or onboarding staff who found a venue on a visit or a call.
+
+[0:31] What you can do
+Section one, Venue Details. Super Category, Venue Name and Venue Type are required, marked with a star. Then indoor or outdoor, a description and the minimum and maximum capacity.
+Section two, Location. City and Full Address are required. Add the area, a landmark, and a Google Maps link or coordinates so the venue lands on the map and shows up in Nearby search.
+Section three, Contacts: a name, a role, a mobile number, a WhatsApp number and an email. Section four, Event Suitability, says what kinds of events the venue suits.
+
+[1:13] Do it with MCP
+With MCP, ask the assistant to add a venue lead. It reads the allowed values with crm_crm_lead_config and crm_crm_dynamic_fields, then crm_create_venue_lead creates it. That one writes, so it asks for a reason, and it follows the same required fields as this form.
+
+[1:35] Outro
+Next, the second half of the form. Thanks for watching.

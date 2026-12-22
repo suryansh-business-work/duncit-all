@@ -1,0 +1,21 @@
+Partner Brand Studio tour
+PAR-005 · EN
+
+[0:05] What it is
+This is Brand Studio, the workspace for Partner Brands in the Partners console. Its pages live under partners-app dot duncit dot com slash ecomm-brand. It is not the Duncit store at ecomm dot duncit dot com, which is a separate product.
+
+[0:23] Why it exists
+Why does it exist? A brand sells its own products in Duncit pods. Here it lists them, ships the orders, handles returns and gets paid, with its own payment and shipping accounts.
+
+[0:37] Who uses it
+Approved brand managers use it. Someone without the brand role sees Become an E-Commerce Brand Partner in the sidebar instead.
+
+[0:47] What you can do
+Insights holds the Dashboard. Brands holds Your Brands, Integrations for Razorpay and ShipRocket, and ShipRocket Pickup Addresses.
+Orders holds Brand Orders, Product Returns and Deletion Refunds, the buyers refunded when a brand or product is deleted. Finance holds Withdrawal. Open Your Brands to see the brand table.
+
+[1:12] Do it with MCP
+With MCP, ask: show my brands and their go-live status. The assistant calls partner brand my ecomm brands, which only reads. Partner Brand tools start with partner brand, never with ecomm store.
+
+[1:29] Outro
+Thanks for watching.

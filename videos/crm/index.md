@@ -1,12 +1,12 @@
 # CRM portal: master video index
 
-5 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+14 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
-| A | Portal and MCP track | 1 | 6 |
-| B | Getting started: dashboard and tables | 4 | 6 |
-| C | Lead lists and records | 0 | 15 |
+| A | Portal and MCP track | 4 | 6 |
+| B | Getting started: dashboard and tables | 6 | 6 |
+| C | Lead lists and records | 4 | 15 |
 | D | Inside a lead (detail page) | 0 | 18 |
 | E | Calling and communication | 0 | 9 |
 | F | Lead quality | 0 | 9 |
@@ -25,10 +25,19 @@
 | ID | Playlist | Title (EN) | Title (HI) | EN | HI |
 |---|---|---|---|---|---|
 | CRM-001 | A | CRM Portal tour: sign in, roles and the sidebar | CRM पोर्टल टूर: साइन इन, रोल और साइडबार | 2:43 | 2:48 |
+| CRM-002 | A | CRM shell tools: search, apps drawer, theme, staff chat and account menu | CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू | 1:53 | 2:02 |
+| CRM-005 | A | Flagship prompt 1: find new leads with AI, review, then add | फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें | 1:53 | 2:00 |
+| CRM-006 | A | Flagship prompt 2: a morning CRM briefing in one question | फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग | 1:56 | 1:58 |
 | CRM-007 | B | Dashboard: Your recent activity card | डैशबोर्ड: आपकी हाल की गतिविधि | 1:41 | 1:46 |
 | CRM-008 | B | Dashboard: range filter and KPI tiles | डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल | 2:01 | 2:09 |
 | CRM-009 | B | Dashboard: charts and rearranging widgets | डैशबोर्ड: चार्ट और विजेट सजाना | 1:44 | 1:52 |
+| CRM-010 | B | Tables: search, column filters and sort | टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट | 1:55 | 2:05 |
 | CRM-011 | B | Tables: column picker, density, download, refresh and pager | टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर | 2:07 | 2:16 |
+| CRM-012 | B | Red rows, duplicate chips and the quality ring | लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग | 1:36 | 1:48 |
+| CRM-013 | C | Venue Leads list: columns, filters and row actions | वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन | 1:35 | 1:40 |
+| CRM-014 | C | Nearby search: find leads near me or near a place | नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड | 1:20 | 1:29 |
+| CRM-016 | C | Add a venue lead (1/2): Details, Location, Contacts, Suitability | वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी | 1:41 | 1:40 |
+| CRM-023 | C | Add a host lead | होस्ट लीड जोड़ें | 1:46 | 1:47 |
 
 ## What is covered where (all playlists)
 
@@ -44,6 +53,22 @@
 | CRM Mobile App download link | CRM-001 | 1:47 |
 | Profile and sign out | CRM-001 | 2:01 |
 | MCP: who am I and which CRM tools can I use (mcp_whoami, mcp_list_tools) | CRM-001 | 2:09 |
+| Header bar: what is in it | CRM-002 | 0:05 |
+| Header search: jump to any page | CRM-002 | 0:38 |
+| Apps drawer: File Manager, Chat, Jump to Portal, Ask Bot | CRM-002 | 0:49 |
+| Appearance: light, dark and colour themes | CRM-002 | 1:02 |
+| Staff chat icon and account menu (Profile, Logout) | CRM-002 | 1:19 |
+| MCP: who am I signed in as (mcp_whoami) | CRM-002 | 1:32 |
+| Flagship prompt 1: what it does | CRM-005 | 0:05 |
+| Lead Research review queue: score, qualification, origin, status | CRM-005 | 0:40 |
+| Discoveries: what each search found | CRM-005 | 1:01 |
+| MCP: find, review, then add (six tools, one yes) | CRM-005 | 1:21 |
+| Morning briefing: what it is | CRM-006 | 0:05 |
+| Leads Dashboard totals | CRM-006 | 0:37 |
+| Funnel: the bottleneck stage | CRM-006 | 0:53 |
+| Reminders: overdue and due today | CRM-006 | 1:06 |
+| Your own activity | CRM-006 | 1:18 |
+| MCP: the four read-only briefing tools | CRM-006 | 1:31 |
 | Your recent activity card: what it counts | CRM-007 | 0:05 |
 | Why the card exists: see your own work without asking a manager | CRM-007 | 0:19 |
 | Calls made, Lead status changes, Manual logs and Day by day | CRM-007 | 0:37 |
@@ -62,9 +87,39 @@
 | Charts: Services Mix and Leads by Super Category | CRM-009 | 0:54 |
 | Customise layout: drag, resize, saved per user | CRM-009 | 1:06 |
 | MCP: lead breakdown by stage and priority (crm_crm_leads_dashboard) | CRM-009 | 1:17 |
+| Shared table: what it is | CRM-010 | 0:05 |
+| Table search box | CRM-010 | 0:37 |
+| Column filter (condition and value) and the filter chip | CRM-010 | 0:52 |
+| Clear all filters | CRM-010 | 1:05 |
+| Sort by clicking a column title | CRM-010 | 1:17 |
+| MCP: filtered venue list (crm_venue_leads, search_crm_leads) | CRM-010 | 1:30 |
 | Table toolbar icons: what they are | CRM-011 | 0:05 |
 | Column picker: show or hide columns | CRM-011 | 0:39 |
 | Density: compact and standard rows | CRM-011 | 0:50 |
 | Download, change log and refresh icons | CRM-011 | 1:02 |
 | Pager and rows per page | CRM-011 | 1:18 |
 | MCP: closest tool is the Excel export (crm_crm_excel_export) | CRM-011 | 1:42 |
+| Row colour and chips: what they flag | CRM-012 | 0:05 |
+| Red rows: quality score under 50 | CRM-012 | 0:37 |
+| Duplicate chip | CRM-012 | 0:50 |
+| Quality ring and what it shows | CRM-012 | 1:02 |
+| MCP: low-score leads and duplicates (search_crm_leads, check_lead_duplicates) | CRM-012 | 1:14 |
+| Venue Leads list: what it shows | CRM-013 | 0:05 |
+| Columns: venue, score, Devices, Last activity | CRM-013 | 0:28 |
+| Status, priority and follow-up columns and filters | CRM-013 | 0:46 |
+| Row actions: edit and delete | CRM-013 | 0:57 |
+| MCP: follow-ups due this week | CRM-013 | 1:10 |
+| Nearby leads: what it does | CRM-014 | 0:05 |
+| Panel: My location or a city or area | CRM-014 | 0:26 |
+| Radius 1 to 50 km and Find leads | CRM-014 | 0:41 |
+| MCP: leads near a place | CRM-014 | 0:57 |
+| New Venue Lead form: what it is | CRM-016 | 0:05 |
+| 1. Venue Details and required fields | CRM-016 | 0:31 |
+| 2. Location | CRM-016 | 0:45 |
+| 3. Contacts and 4. Event Suitability | CRM-016 | 1:00 |
+| MCP: create a venue lead | CRM-016 | 1:13 |
+| New Host Lead form: what it is | CRM-023 | 0:05 |
+| 1. Basic Details and 2. Contact Details | CRM-023 | 0:27 |
+| 3 to 5: preferences, budget, timeline | CRM-023 | 0:42 |
+| 6 to 12: social, reach, services, tracking | CRM-023 | 0:57 |
+| MCP: create or update a host lead | CRM-023 | 1:17 |

@@ -1,0 +1,17 @@
+Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ
+
+MCP image tools publish हुई posts की असली तस्वीरें, carousel slides और reel frames लौटाते हैं, ताकि Claude या ChatGPT हर creative को rubric पर score कर सके, Duncit का अलग AI बिल नहीं। Calendar के साथ दिखाया गया है जहाँ से posts आती हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:37 आप क्या कर सकते हैं
+1:02 MCP से कैसे करें
+1:24 समापन
+
+MCP tools: marketing_social_posts_table (सिर्फ़ पढ़ना), marketing_get_social_post_media (सिर्फ़ पढ़ना), marketing_get_social_posts_media_batch (सिर्फ़ पढ़ना), marketing_get_social_video_frames (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Review the last 10 Instagram posts and score each creative on the rubric."
+
+#Duncit #Marketing #MCP #creatives #Instagram #Facebook #review

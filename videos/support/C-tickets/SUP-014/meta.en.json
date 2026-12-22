@@ -1,0 +1,173 @@
+{
+  "id": "SUP-014",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Tickets"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "A tour of the ticket page: the header with priority and status, the chips and info panel, the Ticket raised by card with Verified chips and View in Admin, the conversation thread with day separators and system notes, and the member feedback panel.",
+  "covers": [
+    {
+      "topic": "Ticket page: header, priority and status boxes",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: full context before answering",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it; opening marks the ticket read",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Chips and the Ticket raised by card (Verified chips)",
+      "start": 37.8,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "View in Admin; thread, day separators, system notes",
+      "start": 58,
+      "time": "0:57",
+      "seg": "s05"
+    },
+    {
+      "topic": "Member feedback panel; read-only notice",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: support_ticket, support_mark_ticket_read",
+      "start": 88.5,
+      "time": "1:28",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 109.73,
+  "title": "Ticket detail tour: info panel and user details",
+  "description": "A tour of the ticket page: the header with priority and status, the chips and info panel, the Ticket raised by card with Verified chips and View in Admin, the conversation thread with day separators and system notes, and the member feedback panel.",
+  "labels": [
+    "Support",
+    "tickets",
+    "ticket detail",
+    "user details",
+    "feedback"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.07,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.94,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.5,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 88.2,
+      "time": "1:28",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 104.83,
+      "time": "1:44",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_ticket",
+      "mode": "R"
+    },
+    {
+      "name": "support_mark_ticket_read",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Summarise ticket <id>: who raised it, status, last message, any payment id. Read only.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-014.en.1080p.mp4",
+    "SUP-014.en.720p.mp4",
+    "SUP-014.en.480p.mp4",
+    "SUP-014.en.360p.mp4",
+    "SUP-014.en.srt",
+    "SUP-014.en.vtt",
+    "SUP-014.en.transcript.txt",
+    "SUP-014.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-014.en.1080p.mp4",
+      "bytes": 13193919
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-014.en.720p.mp4",
+      "bytes": 6241069
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-014.en.480p.mp4",
+      "bytes": 3567594
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-014.en.360p.mp4",
+      "bytes": 2325193
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "MarkTicketRead": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:36:28.815Z",
+  "playlist_dir": "C-tickets",
+  "needs_decision": "Opening a ticket marks it read: the portal sends a MarkTicketRead mutation, which the read-only guard blocked on every ticket opened. The ticket shown is an internal E2E test ticket (closed, with a rating); the video does not show a payment id or a guest ticket because none exists in production."
+}

@@ -1,0 +1,155 @@
+{
+  "id": "FIN-017",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "पॉड सेटलमेंट और पेआउट साइकल"
+  },
+  "order": 9,
+  "language": "hi",
+  "summary": "Finance manager किसी एक व्यक्ति के लिए डिफ़ॉल्ट पेआउट साइकल बदल सकता है और उसे कारण लिखना होता है। इस वीडियो में दिखाया गया है कि पंक्ति Change Cycle फ़ॉर्म कैसे खोलती है, विकल्प और ज़रूरी कारण क्या हैं, और बदलाव कैसे लॉग होता है। फ़ॉर्म सिर्फ़ देखने के लिए खोला गया, सेव कभी नहीं किया।",
+  "covers": [
+    {
+      "topic": "Override क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "कारण दर्ज क्यों",
+      "start": 20.1,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "साइकल कौन बदल सकता है",
+      "start": 33.4,
+      "time": "0:33",
+      "seg": "s03"
+    },
+    {
+      "topic": "फ़ॉर्म, विकल्प और कारण",
+      "start": 42.1,
+      "time": "0:42",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_set_user_payout_cycle",
+      "start": 76.2,
+      "time": "1:16",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 103.23,
+  "title": "किसी एक व्यक्ति का पेआउट साइकल बदलें",
+  "description": "Finance manager किसी एक व्यक्ति के लिए डिफ़ॉल्ट पेआउट साइकल बदल सकता है और उसे कारण लिखना होता है। इस वीडियो में दिखाया गया है कि पंक्ति Change Cycle फ़ॉर्म कैसे खोलती है, विकल्प और ज़रूरी कारण क्या हैं, और बदलाव कैसे लॉग होता है। फ़ॉर्म सिर्फ़ देखने के लिए खोला गया, सेव कभी नहीं किया।",
+  "labels": [
+    "Finance",
+    "payout cycle",
+    "override",
+    "reason",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.78,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 33.06,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 41.84,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.9,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 96.95,
+      "time": "1:36",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_set_user_payout_cycle",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Set user <name> to the weekly payout cycle because of a contract change. Confirm with me first.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-017.hi.1080p.mp4",
+    "FIN-017.hi.720p.mp4",
+    "FIN-017.hi.480p.mp4",
+    "FIN-017.hi.360p.mp4",
+    "FIN-017.hi.srt",
+    "FIN-017.hi.vtt",
+    "FIN-017.hi.transcript.txt",
+    "FIN-017.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-017.hi.1080p.mp4",
+      "bytes": 13391351
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-017.hi.720p.mp4",
+      "bytes": 6501272
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-017.hi.480p.mp4",
+      "bytes": 3621528
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-017.hi.360p.mp4",
+      "bytes": 2334822
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The Change Cycle form was not opened on production: the safe way to open it is a click on a real person row, which shows that person on screen. The form fields and the logged reason are explained by voice; the table and the row click target are shown blurred. Record on staging with a test user if the form must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:39:55.364Z",
+  "playlist_dir": "C-pod-settlements-and-payout-cycles"
+}

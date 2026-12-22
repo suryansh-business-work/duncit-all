@@ -1,0 +1,17 @@
+एक पेआउट रिव्यू करें: अप्रूव, पार्शियल या रिजेक्ट
+
+Review डायलॉग एक पेआउट लाइन का फ़ैसला करता है: Decision, Release type, Approved amount और Reason। इस वीडियो में pending पेआउट पर डायलॉग खोलकर हर फ़ील्ड और नियम समझाया गया है, और बिना सबमिट किए उसे बंद किया गया है। रिकॉर्डिंग में कुछ भी अप्रूव नहीं हुआ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:39 आप क्या कर सकते हैं
+1:19 MCP से कैसे करें
+1:43 समापन
+
+MCP tools: finance_review_payment_release_request (बदलाव)
+सैंपल प्रॉम्प्ट: "Approve payment release <id> for the full amount. Show me the details first and wait for my yes."
+
+#Duncit #Finance #paymentrelease #reviewpayout #partialrelease #reject #MCP

@@ -1,0 +1,49 @@
+{
+  "id": "FIN-017",
+  "lang": "en",
+  "duration": 98.95,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.35,
+      "text": "Every person follows the default payout cycle unless finance gives them their own. A row in this table is how you do that: you open the row, and a Change Cycle form appears."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.02,
+      "end": 32.07,
+      "text": "Why does it exist? Sometimes a person needs a special rhythm, for example after a contract change. The override is allowed, but it must carry a reason that stays in the log."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 32.73,
+      "end": 41.39,
+      "text": "Only a finance manager can do this. The server checks the role, and the city of the person, before it saves anything."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 42.04,
+      "end": 72.46,
+      "text": "In the form you choose Default, or a specific cycle such as Weekly or Month end. Then you type the reason. It is mandatory, and the save button stays off until you have written one. After saving, the table shows the new cycle, and the reason appears in the Finance note column, so the next person sees why. We do not open a real person here, because that would put their details on screen, and we never save on the live portal."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 73.11,
+      "end": 90.98,
+      "text": "The MCP way: ask Claude to set a person to the weekly cycle because of a contract change, and to confirm with you first. The tool is finance_set_user_payout_cycle. It is a write, so it needs your yes, and the reason is mandatory here too."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 92.63,
+      "end": 98.05,
+      "text": "Next, Payments: the full payment list. Thanks for watching."
+    }
+  ]
+}

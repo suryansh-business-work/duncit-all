@@ -1,0 +1,110 @@
+WEBVTT
+
+1
+00:00:05.855 --> 00:00:11.468
+Every person follows the default payout
+cycle unless finance gives them their own.
+
+2
+00:00:12.143 --> 00:00:17.385
+A row in this table is how you do that:
+you open the row, and a Change Cycle form
+
+3
+00:00:17.405 --> 00:00:18.305
+appears.
+
+4
+00:00:19.058 --> 00:00:20.646
+Why does it exist?
+
+5
+00:00:21.308 --> 00:00:26.671
+Sometimes a person needs a special rhythm,
+for example after a contract change.
+
+6
+00:00:27.308 --> 00:00:31.263
+The override is allowed,
+but it must carry a reason that stays in
+
+7
+00:00:31.283 --> 00:00:32.183
+the log.
+
+8
+00:00:32.769 --> 00:00:35.469
+Only a finance manager can do this.
+
+9
+00:00:36.144 --> 00:00:39.399
+The server checks the role,
+and the city of the person,
+
+10
+00:00:39.419 --> 00:00:41.294
+before it saves anything.
+
+11
+00:00:42.083 --> 00:00:46.701
+In the form you choose Default,
+or a specific cycle such as Weekly or
+
+12
+00:00:46.721 --> 00:00:47.708
+Month end.
+
+13
+00:00:48.371 --> 00:00:50.046
+Then you type the reason.
+
+14
+00:00:50.708 --> 00:00:55.183
+It is mandatory, and the save button stays
+off until you have written one.
+
+15
+00:00:55.846 --> 00:01:00.500
+After saving, the table shows the new
+cycle, and the reason appears in the
+
+16
+00:01:00.521 --> 00:01:04.195
+Finance note column, so the next person
+sees why.
+
+17
+00:01:04.870 --> 00:01:09.351
+We do not open a real person here,
+because that would put their details on
+
+18
+00:01:09.371 --> 00:01:12.358
+screen, and we never save on the live
+portal.
+
+19
+00:01:13.151 --> 00:01:18.881
+The MCP way: ask Claude to set a person to
+the weekly cycle because of a contract
+
+20
+00:01:18.901 --> 00:01:21.551
+change, and to confirm with you first.
+
+21
+00:01:22.214 --> 00:01:23.701
+The tool is finance_set_user_payout_cycle.
+
+22
+00:01:26.051 --> 00:01:30.876
+It is a write, so it needs your yes,
+and the reason is mandatory here too.
+
+23
+00:01:32.672 --> 00:01:35.847
+Next, Payments: the full payment list.
+
+24
+00:01:36.510 --> 00:01:37.947
+Thanks for watching.

@@ -1,0 +1,117 @@
+1
+00:00:05,854 --> 00:00:09,967
+Approve all payouts is one button on the
+payment release page.
+
+2
+00:00:10,629 --> 00:00:16,054
+It approves every pending payout of the
+pod at once, at the full requested amount.
+
+3
+00:00:16,858 --> 00:00:18,446
+Why does it exist?
+
+4
+00:00:19,108 --> 00:00:22,633
+On a clean pod, deciding line by line is
+slow.
+
+5
+00:00:23,296 --> 00:00:27,121
+This is the quick way, and it still keeps
+an audit trail.
+
+6
+00:00:27,914 --> 00:00:33,707
+Finance managers use it on pods that are
+clean, or on pods where Duncit has chosen
+
+7
+00:00:33,727 --> 00:00:35,264
+to fund a difference.
+
+8
+00:00:35,927 --> 00:00:40,414
+Because it moves several payouts at once,
+use it carefully.
+
+9
+00:00:41,211 --> 00:00:44,361
+Here is the button, at the top of the
+payouts.
+
+10
+00:00:45,024 --> 00:00:49,653
+When you press it on a pod whose payouts
+are higher than what the pod collected,
+
+11
+00:00:49,674 --> 00:00:51,886
+a funding note box appears.
+
+12
+00:00:52,549 --> 00:00:57,454
+You must write why Duncit is funding the
+shortfall, within a minimum and a maximum
+
+13
+00:00:57,474 --> 00:00:58,374
+length.
+
+14
+00:00:58,749 --> 00:01:02,974
+After that, a confirmation dialog asks you
+once more.
+
+15
+00:01:03,636 --> 00:01:08,279
+Only after your yes are the payouts
+approved, and the money then moves later
+
+16
+00:01:08,299 --> 00:01:11,474
+through RazorpayX, which is the payout
+partner.
+
+17
+00:01:12,149 --> 00:01:15,049
+In this recording we only point at the
+button.
+
+18
+00:01:15,711 --> 00:01:19,386
+We never press it, because that would
+approve real money.
+
+19
+00:01:20,190 --> 00:01:25,883
+The MCP way: ask Claude to approve all
+payouts of a release with a funding note,
+
+20
+00:01:25,902 --> 00:01:27,602
+and to ask you first.
+
+21
+00:01:28,265 --> 00:01:29,727
+The tool is
+finance_approve_pod_payment_release.
+
+22
+00:01:32,165 --> 00:01:36,870
+It is a write, so it waits for your yes,
+and the funding note must meet the same
+
+23
+00:01:36,890 --> 00:01:38,640
+length rule as the screen.
+
+24
+00:01:40,439 --> 00:01:45,052
+Next, Payout Cycles: immediate,
+weekly and month end.
+
+25
+00:01:45,739 --> 00:01:47,177
+Thanks for watching.

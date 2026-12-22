@@ -1,0 +1,56 @@
+{
+  "id": "SUP-026",
+  "lang": "en",
+  "duration": 86.57,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 19.39,
+      "text": "This table lists the questions visitors typed in the FAQ box on the website, when the FAQs did not answer them. Each one has the question, the email, the super category and a status."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.06,
+      "end": 30.62,
+      "text": "These are real words from real visitors. They show exactly which FAQ is missing, so the next answer you write is one people already ask for."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.28,
+      "end": 39.13,
+      "text": "A Support manager reads it once a week. The Dashboard shows how many are new, so nothing is forgotten."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.79,
+      "end": 54.16,
+      "text": "A submission is New, Converted or Ignored. Mark converted means a FAQ now answers it, and Ignore means it needs no answer. Here the table is empty, because nobody has asked yet."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 54.82,
+      "end": 65.2,
+      "text": "Creating the FAQ itself is done by hand on the FAQ pages. The submission only tells you what to write. I change nothing here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 65.87,
+      "end": 80.31,
+      "text": "With MCP, support faq submissions table lists the questions, and the assistant can group them by theme. Support update faq submission status marks one converted or ignored, and needs a reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.97,
+      "end": 83.55,
+      "text": "Thanks for watching."
+    }
+  ]
+}

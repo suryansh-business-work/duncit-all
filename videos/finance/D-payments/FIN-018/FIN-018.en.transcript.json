@@ -1,0 +1,49 @@
+{
+  "id": "FIN-018",
+  "lang": "en",
+  "duration": 108.98,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.43,
+      "text": "This is Payment Logs. It lists every payment on Duncit, newest first, and at the top it adds up the money for you."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.09,
+      "end": 24.87,
+      "text": "Why does it exist? It answers two questions fast: how much did we collect, and which payment is this one a customer is asking about."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.53,
+      "end": 32.37,
+      "text": "The finance team and the support team use it every day. Reading is open to analysts too."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.02,
+      "end": 81.17,
+      "text": "Start with the cards. Successful Payments is the count. Gross is everything customers paid. Platform Fees is what Duncit charged as fees. GST Collected is tax, not revenue. And Smart Incentive discounts is the value of discounts given. These numbers are worked out on the server, so they cover all payments, not only the rows on this page. Now the table. When is the time. Customer and Description say who bought what. Total is the amount, Status says Pending, Paid, Failed or Refunded, and the IDs column gives the Razorpay and Duncit references. Click a row, and the payment opens in full."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 81.84,
+      "end": 99.13,
+      "text": "The MCP way: ask Claude to show the successful payments of the last seven days with total gross, fees and GST. It uses finance_payments_table and finance_payment_totals, both read only, and the totals match the cards on this page."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 100.8,
+      "end": 108.08,
+      "text": "Next, Payment Logs: export a PDF and download an invoice. Thanks for watching."
+    }
+  ]
+}

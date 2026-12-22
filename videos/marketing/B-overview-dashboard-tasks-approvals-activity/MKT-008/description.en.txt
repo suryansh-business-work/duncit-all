@@ -1,0 +1,17 @@
+Dashboard charts, breakdowns and your own layout
+
+The lower half of the Marketing Dashboard: the daily engagement, leads and clicks chart, clicks over time, busiest links, recent campaigns, where clicks came from, countries, what is set up, engagement by network and automation. Plus Customise layout and Download.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:26 Who uses it
+0:31 What you can do
+1:17 Do it with MCP
+1:38 Outro
+
+MCP tools: marketing_marketing_dashboard (read-only)
+Sample prompt: "Compare dashboard clicks for 7 and 30 days."
+
+#Duncit #Marketing #dashboard #charts #breakdowns #layout

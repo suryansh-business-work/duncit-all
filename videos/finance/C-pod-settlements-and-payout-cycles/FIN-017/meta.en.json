@@ -1,0 +1,155 @@
+{
+  "id": "FIN-017",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Pod settlements and payout cycles"
+  },
+  "order": 9,
+  "language": "en",
+  "summary": "A finance manager can override the default payout cycle for one person and must record a reason. This video shows how a row opens the Change Cycle form, what the choices and the mandatory reason are, and how the change is logged. The form was only opened to look at, and never saved.",
+  "covers": [
+    {
+      "topic": "What an override is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why a recorded reason",
+      "start": 19,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who may change a cycle",
+      "start": 32.7,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "The form, the choices and the reason",
+      "start": 42,
+      "time": "0:42",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_set_user_payout_cycle",
+      "start": 73.1,
+      "time": "1:13",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 98.93,
+  "title": "Change one person's payout cycle",
+  "description": "A finance manager can override the default payout cycle for one person and must record a reason. This video shows how a row opens the Change Cycle form, what the choices and the mandatory reason are, and how the change is logged. The form was only opened to look at, and never saved.",
+  "labels": [
+    "Finance",
+    "payout cycle",
+    "override",
+    "reason",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.72,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 32.43,
+      "time": "0:32",
+      "title": "Who uses it"
+    },
+    {
+      "start": 41.74,
+      "time": "0:41",
+      "title": "What you can do"
+    },
+    {
+      "start": 72.81,
+      "time": "1:12",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 92.33,
+      "time": "1:32",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_set_user_payout_cycle",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Set user <name> to the weekly payout cycle because of a contract change. Confirm with me first.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-017.en.1080p.mp4",
+    "FIN-017.en.720p.mp4",
+    "FIN-017.en.480p.mp4",
+    "FIN-017.en.360p.mp4",
+    "FIN-017.en.srt",
+    "FIN-017.en.vtt",
+    "FIN-017.en.transcript.txt",
+    "FIN-017.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-017.en.1080p.mp4",
+      "bytes": 13017570
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-017.en.720p.mp4",
+      "bytes": 6259555
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-017.en.480p.mp4",
+      "bytes": 3477376
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-017.en.360p.mp4",
+      "bytes": 2250877
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The Change Cycle form was not opened on production: the safe way to open it is a click on a real person row, which shows that person on screen. The form fields and the logged reason are explained by voice; the table and the row click target are shown blurred. Record on staging with a test user if the form must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:39:43.513Z",
+  "playlist_dir": "C-pod-settlements-and-payout-cycles"
+}

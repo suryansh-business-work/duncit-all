@@ -1,0 +1,56 @@
+{
+  "id": "SUP-026",
+  "lang": "hi",
+  "duration": 89.67,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.63,
+      "text": "यह table वे सवाल दिखाती है जो visitors ने website के FAQ box में लिखे, जब FAQs में जवाब नहीं मिला। हर सवाल के साथ email, super category और status होता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.3,
+      "end": 31.25,
+      "text": "ये असली visitors के असली शब्द हैं। ये बिलकुल साफ़ बताते हैं कि कौन सा FAQ गायब है, इसलिए अगला जवाब वही होता है जो लोग पहले से पूछ रहे हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.91,
+      "end": 40.46,
+      "text": "Support manager इसे हफ़्ते में एक बार पढ़ता है। Dashboard बताता है कि कितने नए हैं, ताकि कुछ छूटे नहीं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.11,
+      "end": 57.65,
+      "text": "Submission New, Converted या Ignored होता है। Mark converted का मतलब है कि अब किसी FAQ में जवाब है, और Ignore का मतलब है कि जवाब की ज़रूरत नहीं। यहाँ table खाली है, क्योंकि अभी किसी ने पूछा नहीं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 58.32,
+      "end": 67.95,
+      "text": "FAQ बनाना FAQ pages पर हाथ से होता है। Submission सिर्फ़ बताता है कि क्या लिखना है। मैं यहाँ कुछ नहीं बदलता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 68.6,
+      "end": 83.42,
+      "text": "MCP में support faq submissions table सवाल list करता है, और असिस्टेंट उन्हें theme के हिसाब से group कर सकता है। Support update faq submission status किसी को converted या ignored करता है, और reason माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 85.07,
+      "end": 87.17,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

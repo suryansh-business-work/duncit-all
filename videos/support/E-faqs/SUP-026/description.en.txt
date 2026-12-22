@@ -1,0 +1,17 @@
+FAQ Submissions: unanswered questions
+
+FAQ Submissions collects the questions visitors type on the website when the FAQs do not answer them. You see the columns, the three statuses and how a manager turns real wording into a new FAQ.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:30 Who uses it
+0:39 What you can do
+1:05 Do it with MCP
+1:21 Outro
+
+MCP tools: support_faq_submissions_table (read-only), support_update_faq_submission_status (writes)
+Sample prompt: "List NEW FAQ submissions and group them by theme. Read only."
+
+#Duncit #Support #FAQs #FAQsubmissions #websitequestions

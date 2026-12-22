@@ -1,0 +1,49 @@
+{
+  "id": "FIN-014",
+  "lang": "en",
+  "duration": 108.18,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.15,
+      "text": "Approve all payouts is one button on the payment release page. It approves every pending payout of the pod at once, at the full requested amount."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.82,
+      "end": 27.22,
+      "text": "Why does it exist? On a clean pod, deciding line by line is slow. This is the quick way, and it still keeps an audit trail."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.87,
+      "end": 40.51,
+      "text": "Finance managers use it on pods that are clean, or on pods where Duncit has chosen to fund a difference. Because it moves several payouts at once, use it carefully."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.17,
+      "end": 79.49,
+      "text": "Here is the button, at the top of the payouts. When you press it on a pod whose payouts are higher than what the pod collected, a funding note box appears. You must write why Duncit is funding the shortfall, within a minimum and a maximum length. After that, a confirmation dialog asks you once more. Only after your yes are the payouts approved, and the money then moves later through RazorpayX, which is the payout partner. In this recording we only point at the button. We never press it, because that would approve real money."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 80.15,
+      "end": 98.74,
+      "text": "The MCP way: ask Claude to approve all payouts of a release with a funding note, and to ask you first. The tool is finance_approve_pod_payment_release. It is a write, so it waits for your yes, and the funding note must meet the same length rule as the screen."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 100.4,
+      "end": 107.28,
+      "text": "Next, Payout Cycles: immediate, weekly and month end. Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+Add a host lead
+CRM-023 · EN
+
+[0:05] What it is
+This is the host form. It captures what a host can run, who they reach and what they can spend. There are twelve sections.
+
+[0:15] Why it exists
+Knowing the budget and the timeline up front lets onboarding plan the first event with the host.
+
+[0:22] Who uses it
+Onboarding adding a new host with a budget and a date in mind.
+
+[0:26] What you can do
+Basic Details has the super category, host name, host type, the organisation and the city; the star marks what is required. Contact Details holds a name, role, mobile, WhatsApp and email.
+Event Preferences says what the host wants to run and for how many people. Budget and Revenue holds the budget range and revenue model. Timeline holds the preferred date, day and time slot.
+Social, Reach, Website and Services Offered show where the host is found and what they do. Photo and Tags, and Custom Fields, are extras. Internal Tracking holds status, priority, source and owner. Create and Continue saves and keeps you on the lead.
+
+[1:17] Do it with MCP
+With MCP, ask for a host lead for a yoga instructor in Pune with a budget of five thousand. The assistant reads the allowed values with crm_crm_lead_config, then crm_create_host_lead creates it, and crm_update_host_lead changes it later. Both write, so they ask for a reason.
+
+[1:40] Outro
+Next, the Ecomm Leads list. Thanks for watching.

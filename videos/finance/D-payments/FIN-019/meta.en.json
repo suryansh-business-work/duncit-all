@@ -1,0 +1,155 @@
+{
+  "id": "FIN-019",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Payments"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Payment Logs can hand you a PDF of the filtered list and an invoice for a single payment. This video shows where the Export PDF button and the invoice number live, what the invoice needs, and how the same files are fetched through MCP as a private link. Nothing was downloaded on the live portal.",
+  "covers": [
+    {
+      "topic": "A PDF of the list and an invoice per payment",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Hand a file to auditors or customers",
+      "start": 14.2,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance and support staff",
+      "start": 27.5,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "Filter, export and invoice",
+      "start": 37.2,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: uploads_download_file",
+      "start": 64.9,
+      "time": "1:04",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 87.2,
+  "title": "Payment Logs: export a PDF and download an invoice",
+  "description": "Payment Logs can hand you a PDF of the filtered list and an invoice for a single payment. This video shows where the Export PDF button and the invoice number live, what the invoice needs, and how the same files are fetched through MCP as a private link. Nothing was downloaded on the live portal.",
+  "labels": [
+    "Finance",
+    "payment logs",
+    "export PDF",
+    "invoice",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.89,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 27.2,
+      "time": "0:27",
+      "title": "Who uses it"
+    },
+    {
+      "start": 36.86,
+      "time": "0:36",
+      "title": "What you can do"
+    },
+    {
+      "start": 64.65,
+      "time": "1:04",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 80.41,
+      "time": "1:20",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "uploads_download_file",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Give me a download link for the invoice of payment <id>.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-019.en.1080p.mp4",
+    "FIN-019.en.720p.mp4",
+    "FIN-019.en.480p.mp4",
+    "FIN-019.en.360p.mp4",
+    "FIN-019.en.srt",
+    "FIN-019.en.vtt",
+    "FIN-019.en.transcript.txt",
+    "FIN-019.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-019.en.1080p.mp4",
+      "bytes": 11913631
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-019.en.720p.mp4",
+      "bytes": 5628049
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-019.en.480p.mp4",
+      "bytes": 3100009
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-019.en.360p.mp4",
+      "bytes": 2024346
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Export PDF and the invoice download were only pointed at, not pressed, on production: both create a file that contains customer details and GSTIN. The PDF and invoice contents are described by voice. Record on staging if the file itself must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:16:18.335Z",
+  "playlist_dir": "D-payments"
+}

@@ -1,0 +1,70 @@
+{
+  "id": "CRM-010",
+  "lang": "en",
+  "duration": 115.88,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.49,
+      "text": "This is the Venue Leads list. Every list in the CRM Portal, Venue, Host, Ecomm and more, is the same table, so what you learn here works everywhere."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.14,
+      "end": 28.86,
+      "text": "Why does it exist? The lists hold thousands of leads, so the table asks the server for only the rows you need, and every page filters the same way."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.51,
+      "end": 36.98,
+      "text": "Who uses it? Sales finds today's calls with it, and managers use it to check who owns which lead."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.64,
+      "end": 49.23,
+      "text": "First, search. Type part of a name, city, phone or email into the box on the left, and the list narrows as you type. Here we type cafe."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 52.05,
+      "end": 64.96,
+      "text": "Next, a column filter. Click the funnel icon in a column title, pick a condition such as Contains, type a value, and press Apply. A chip appears above the table."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 65.99,
+      "end": 76.81,
+      "text": "You can stack filters, and the chips stay visible, so you always know why the list looks short. Clear all removes the search and every filter at once."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 77.82,
+      "end": 90.11,
+      "text": "To sort, click a column title. Click Quality Score once to sort one way, and click again to reverse it. Sorting happens on the server, across all pages."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 90.77,
+      "end": 105.79,
+      "text": "With MCP, ask for high-priority venue leads in Lucknow, with a score above 60, next follow-up first. The assistant runs crm_venue_leads or search_crm_leads. Both only read."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 107.45,
+      "end": 114.98,
+      "text": "Next, the table toolbar: columns, density, download and the pager. Thanks for watching."
+    }
+  ]
+}

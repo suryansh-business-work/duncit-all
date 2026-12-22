@@ -1,0 +1,23 @@
+Flagship prompt 2: a morning CRM briefing in one question
+CRM-006 · EN
+
+[0:05] What it is
+The second flagship prompt is a morning briefing. You ask one question, and your assistant reads four places: the pipeline totals, the funnel, your reminders and your own activity. It reads only. Nothing changes.
+
+[0:23] Why it exists
+Why? A manager starts the day with numbers and next actions, without opening four pages one by one.
+
+[0:31] Who uses it
+Who uses it? CRM managers and team leads, every morning.
+
+[0:37] What you can do
+First, the Leads Dashboard. Total leads, how many are open, won and lost, the average quality score, and the overdue follow-ups tile. Those are the numbers the assistant reads out first.
+Second, the funnel. It shows how far leads get through each stage. The amber Bottleneck label marks the stage where leads wait too long, and that is what the briefing points at.
+Third, Reminders. Overdue ones are red, due soon is amber, later is green. The briefing lists what is due today and what you missed.
+And last, your own activity on the Dashboard: calls made, lead stage changes and manual logs for the period you choose.
+
+[1:30] Do it with MCP
+With MCP, ask for your briefing for this week. The assistant runs four tools, crm_crm_my_activity, crm_crm_leads_dashboard, crm_crm_lead_funnel and crm_crm_reminders. All four only read.
+
+[1:50] Outro
+Next playlist: the dashboard and tables. Thanks for watching.

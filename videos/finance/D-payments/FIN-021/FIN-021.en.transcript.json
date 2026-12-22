@@ -1,0 +1,49 @@
+{
+  "id": "FIN-021",
+  "lang": "en",
+  "duration": 114.31,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 22.61,
+      "text": "This is the detail page of one payment. At the top is the payment ID with a status chip, here Refunded, then the invoice number, the gateway, the time, and the Razorpay and Duncit references. All IDs are blurred in this video."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 23.27,
+      "end": 35.66,
+      "text": "Why does it exist? Money, coins, coupons and the buyer used to live in different places. Here they sit together, so one page answers most questions."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 36.32,
+      "end": 41.25,
+      "text": "Finance and support staff open it when a customer asks about a charge."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.91,
+      "end": 89.9,
+      "text": "Read Amount Breakup from the top. Original total is the price before anything. Subtotal excludes GST. Coins redeemed takes off the value of the coins the buyer spent. Taxable value is what is left, GST is added on it, and a round off may follow. Total charged is what the customer actually paid. Below it, Of which Duncit share shows the platform fee, and notes that it is already inside the total, not added on top. On the right, the Duncit Coins card lists what was spent and earned, with each debit and credit and the balance after it. At the bottom of the page, Customer and billing holds the buyer and the invoice details."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 90.56,
+      "end": 104.95,
+      "text": "The MCP way: ask Claude to show a payment with its amount breakup, coins used and any problem flags. It runs finance_payment_detail, read only, and returns the same breakup and the flags."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 106.6,
+      "end": 113.41,
+      "text": "Next, Payment Detail: steps, artifacts and retry. Thanks for watching."
+    }
+  ]
+}

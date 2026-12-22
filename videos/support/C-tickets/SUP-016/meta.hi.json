@@ -1,0 +1,176 @@
+{
+  "id": "SUP-016",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Tickets"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Ticket header के status और priority box तय करते हैं कि ticket कहाँ खड़ा है और queue में कहाँ बैठेगा। आप देखेंगे कि चार status, तीन priorities, confirm dialog वाला Resolve icon, resolved notice से Close, और Re-open icon कैसे काम करते हैं।",
+  "covers": [
+    {
+      "topic": "Priority and Status boxes, Resolve and Re-open icons",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: status for everyone, priority for the queue order",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who changes status; re-open window",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "Priority list (High, Medium, Low) and Status list (Open, Pending, Resolved, Closed)",
+      "start": 42.3,
+      "time": "0:42",
+      "seg": "s04"
+    },
+    {
+      "topic": "Resolve with confirm; Close from the notice; Re-open",
+      "start": 60,
+      "time": "1:00",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_update_ticket_priority, support_update_ticket_status, support_resolve_ticket, support_reopen_ticket",
+      "start": 79.5,
+      "time": "1:19",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 103.57,
+  "title": "Ticket status और priority: resolve, close, re-open",
+  "description": "Ticket header के status और priority box तय करते हैं कि ticket कहाँ खड़ा है और queue में कहाँ बैठेगा। आप देखेंगे कि चार status, तीन priorities, confirm dialog वाला Resolve icon, resolved notice से Close, और Re-open icon कैसे काम करते हैं।",
+  "labels": [
+    "Support",
+    "tickets",
+    "status",
+    "priority",
+    "resolve",
+    "reopen"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.83,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.49,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 41.98,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 79.24,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 98.66,
+      "time": "1:38",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_update_ticket_priority",
+      "mode": "W"
+    },
+    {
+      "name": "support_update_ticket_status",
+      "mode": "W"
+    },
+    {
+      "name": "support_resolve_ticket",
+      "mode": "W"
+    },
+    {
+      "name": "support_reopen_ticket",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Set ticket <id> to High priority, then resolve it. Reason: refund confirmed.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-016.hi.1080p.mp4",
+    "SUP-016.hi.720p.mp4",
+    "SUP-016.hi.480p.mp4",
+    "SUP-016.hi.360p.mp4",
+    "SUP-016.hi.srt",
+    "SUP-016.hi.vtt",
+    "SUP-016.hi.transcript.txt",
+    "SUP-016.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-016.hi.1080p.mp4",
+      "bytes": 10751668
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-016.hi.720p.mp4",
+      "bytes": 5312028
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-016.hi.480p.mp4",
+      "bytes": 3088766
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-016.hi.360p.mp4",
+      "bytes": 2034719
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "MarkTicketRead": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:49:28.536Z",
+  "playlist_dir": "C-tickets",
+  "needs_decision": "No status, priority, Resolve, Close or Re-open action was used: each one changes a real ticket and tells the member. The video opens the Priority and Status lists and the Re-open icon on a closed internal E2E test ticket and closes them without choosing anything."
+}

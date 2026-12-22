@@ -1,0 +1,155 @@
+{
+  "id": "FIN-016",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "पॉड सेटलमेंट और पेआउट साइकल"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "User Payout Cycles उन सभी लोगों की टेबल है जो पैसे निकाल सकते हैं: उनका रोल, पेआउट साइकल, अगली due तारीख, बैलेंस, ₹1 bank check की स्थिति और मास्क किया हुआ अकाउंट। इस वीडियो में हर कॉलम और payout-setup अलर्ट समझाया गया है। सभी नाम, संपर्क और अकाउंट जानकारी ब्लर हैं।",
+  "covers": [
+    {
+      "topic": "टेबल क्या दिखाती है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Finance को यह व्यू क्यों चाहिए",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "इसे कौन देखता है",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s03"
+    },
+    {
+      "topic": "कॉलम और अलर्ट पढ़ें",
+      "start": 43.4,
+      "time": "0:43",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_user_payout_cycles_table",
+      "start": 85.4,
+      "time": "1:25",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 112.73,
+  "title": "User Payout Cycles: कौन कब निकाल सकता है",
+  "description": "User Payout Cycles उन सभी लोगों की टेबल है जो पैसे निकाल सकते हैं: उनका रोल, पेआउट साइकल, अगली due तारीख, बैलेंस, ₹1 bank check की स्थिति और मास्क किया हुआ अकाउंट। इस वीडियो में हर कॉलम और payout-setup अलर्ट समझाया गया है। सभी नाम, संपर्क और अकाउंट जानकारी ब्लर हैं।",
+  "labels": [
+    "Finance",
+    "user payout cycles",
+    "withdrawals",
+    "bank check",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.51,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 34.19,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 43.06,
+      "time": "0:43",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 85.15,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 105.7,
+      "time": "1:45",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_user_payout_cycles_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List users whose payout cycle differs from the default and show their next payout date.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-016.hi.1080p.mp4",
+    "FIN-016.hi.720p.mp4",
+    "FIN-016.hi.480p.mp4",
+    "FIN-016.hi.360p.mp4",
+    "FIN-016.hi.srt",
+    "FIN-016.hi.vtt",
+    "FIN-016.hi.transcript.txt",
+    "FIN-016.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-016.hi.1080p.mp4",
+      "bytes": 14372371
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-016.hi.720p.mp4",
+      "bytes": 6926230
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-016.hi.480p.mp4",
+      "bytes": 3897182
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-016.hi.360p.mp4",
+      "bytes": 2509080
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:29:05.646Z",
+  "playlist_dir": "C-pod-settlements-and-payout-cycles"
+}

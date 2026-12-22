@@ -1,0 +1,21 @@
+App FAQs: पढ़ना और FAQ जोड़ना
+SUP-023 · HI
+
+[0:05] यह क्या है
+App FAQs में वे सवाल-जवाब हैं जो members को app और mobile web के help centre में दिखते हैं। वे super category के हिसाब से बँटे होते हैं, और General का मतलब है कोई group नहीं।
+
+[0:19] यह क्यों है
+एक अच्छा जवाब एक ticket बचाता है। जवाब एक बार सही जगह लिखने से हर member उसे बिना किसी से पूछे पा लेता है।
+
+[0:28] कौन इस्तेमाल करता है
+Support manager यह list सँभालता है। इसे पढ़ना पूरी टीम के लिए खुला है, और लिखने के लिए server पर FAQ permission चाहिए।
+
+[0:38] आप क्या कर सकते हैं
+Search box सवाल या जवाब खोजता है। New FAQ बटन dialog खोलता है: super category चुनिए या General के लिए खाली छोड़िए, फिर सवाल और जवाब लिखिए।
+Sort order जगह तय करता है, और Active switch तय करता है कि members इसे देखें या नहीं। खाली fields पर error दिखता है, और सेव हुआ FAQ तुरंत message के साथ दिख जाता है। मैं Cancel से dialog बंद करता हूँ और कुछ नहीं जोड़ता।
+
+[1:09] MCP से कैसे करें
+MCP में support faqs table FAQs की list देता है और support create faq एक नया जोड़ता है। Server पर वही लंबाई की सीमाएँ लागू होती हैं, और write के लिए reason ज़रूरी है।
+
+[1:23] समापन
+देखने के लिए धन्यवाद।

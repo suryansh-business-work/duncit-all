@@ -30,7 +30,7 @@
     },
     {
       "topic": "Tap-to-call, host and Open in Maps",
-      "start": 46.6,
+      "start": 46.7,
       "time": "0:46",
       "seg": "s04"
     },
@@ -47,7 +47,7 @@
       "seg": "s06"
     }
   ],
-  "duration_seconds": 110.5,
+  "duration_seconds": 110.53,
   "title": "Handling an SOS: call, map, acknowledge, resolve",
   "description": "The SOS detail card holds the member, the pod, the host and the message, with links to call and open the map. You see how an agent acknowledges an Active alert and marks it resolved, and how the red border and status chip tell the story.",
   "labels": [
@@ -64,32 +64,32 @@
       "title": "Intro"
     },
     {
-      "start": 5.5,
+      "start": 5.51,
       "time": "0:05",
       "title": "What it is"
     },
     {
-      "start": 19.71,
+      "start": 19.72,
       "time": "0:19",
       "title": "Why it exists"
     },
     {
-      "start": 31.92,
+      "start": 31.93,
       "time": "0:31",
       "title": "Who uses it"
     },
     {
-      "start": 46.35,
+      "start": 46.36,
       "time": "0:46",
       "title": "What you can do"
     },
     {
-      "start": 82.93,
+      "start": 82.94,
       "time": "1:22",
       "title": "Do it with MCP"
     },
     {
-      "start": 105.6,
+      "start": 105.62,
       "time": "1:45",
       "title": "Outro"
     }
@@ -129,25 +129,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "SUP-009.en.1080p.mp4",
-      "bytes": 9843803
+      "bytes": 10028176
     },
     {
       "label": "720p",
       "height": 720,
       "file": "SUP-009.en.720p.mp4",
-      "bytes": 4964539
+      "bytes": 5043449
     },
     {
       "label": "480p",
       "height": 480,
       "file": "SUP-009.en.480p.mp4",
-      "bytes": 3000131
+      "bytes": 3035439
     },
     {
       "label": "360p",
       "height": 360,
       "file": "SUP-009.en.360p.mp4",
-      "bytes": 1992733
+      "bytes": 2015661
     }
   ],
   "fps": 30,
@@ -156,16 +156,14 @@
     "target": "prod",
     "read_only": true,
     "mutations_blocked": {},
-    "step_warnings": [
-      "s04#0 hover: not found: {\"text\":\"Open in Maps\",\"nth\":0,\"exact\":false}"
-    ]
+    "step_warnings": []
   },
   "notes": [],
   "validation": {
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-22T15:22:00.419Z",
+  "generated_at": "2026-12-22T17:16:20.924Z",
   "playlist_dir": "B-emergency-and-callbacks",
   "needs_decision": "Acknowledge and Mark resolved were not clicked and are not on screen: production has no Active SOS, and acting on one would notify a real member. The card shown is a resolved internal test alert; the buttons are described in the narration only."
 }

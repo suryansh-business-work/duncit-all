@@ -1,0 +1,56 @@
+{
+  "id": "SUP-024",
+  "lang": "en",
+  "duration": 82.36,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.47,
+      "text": "On the right of every FAQ row there are two icons: a pencil to edit, and a red bin to delete."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.13,
+      "end": 24.23,
+      "text": "Answers go stale. A price changes, a rule changes. Editing keeps the answer true, and hiding keeps a draft without showing it to members."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.89,
+      "end": 31.51,
+      "text": "Only the Support manager changes FAQs. It is the same permission as adding one."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.16,
+      "end": 46.75,
+      "text": "Edit opens the same dialog, with the saved text. You can change the question, the answer, the sort order and the Active switch. Turning Active off hides the FAQ from members but keeps it here."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.41,
+      "end": 60.11,
+      "text": "Delete asks for a confirmation first, because it removes the FAQ for good. If you only want it off the screen, hide it instead. I do not press either icon here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.77,
+      "end": 76.1,
+      "text": "With MCP, support update faq changes or hides a FAQ. Support delete faq removes one, and because it is destructive it also needs your confirmation. The assistant asks you before it runs."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 77.76,
+      "end": 79.34,
+      "text": "Thanks for watching."
+    }
+  ]
+}

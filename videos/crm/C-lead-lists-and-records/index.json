@@ -1,0 +1,1182 @@
+{
+ "portal": "crm",
+ "playlist": {
+  "letter": "C",
+  "name": "Lead lists and records"
+ },
+ "videos": [
+  {
+   "id": "CRM-013",
+   "playlist": "C",
+   "order": 1,
+   "path": "C-lead-lists-and-records/CRM-013",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Venue Leads list: columns, filters and row actions",
+    "hi": "वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन"
+   },
+   "duration_seconds": {
+    "en": 95.07,
+    "hi": 100.27
+   },
+   "summary": {
+    "en": "Columns, column filters and row actions of the Venue Leads list, and the MCP prompt for follow-ups due this week.",
+    "hi": "Venue Leads सूची के कॉलम, कॉलम फ़िल्टर और रो एक्शन, और इस हफ़्ते के follow-up के लिए MCP प्रॉम्प्ट।"
+   },
+   "tags": [
+    "CRM",
+    "Venue Leads",
+    "columns",
+    "filters",
+    "row actions",
+    "devices",
+    "last activity",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_venue_leads",
+     "mode": "R"
+    },
+    {
+     "name": "crm_venue_lead",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_lead_config",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.42,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.79,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 28.26,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.96,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 89.43,
+      "time": "1:29",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.3,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.16,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.78,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.53,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 95.08,
+      "time": "1:35",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Venue Leads list: what it shows",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Columns: venue, score, Devices, Last activity",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Status, priority and follow-up columns and filters",
+      "start": 46.1,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "Row actions: edit and delete",
+      "start": 57.7,
+      "time": "0:57",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: follow-ups due this week",
+      "start": 70.3,
+      "time": "1:10",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Venue Leads सूची: क्या दिखाती है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कॉलम: venue, score, Devices, Last activity",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Status, priority और follow-up कॉलम और फ़िल्टर",
+      "start": 49.5,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "रो एक्शन: edit और delete",
+      "start": 63.1,
+      "time": "1:03",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: इस हफ़्ते के follow-up",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-014",
+   "playlist": "C",
+   "order": 2,
+   "path": "C-lead-lists-and-records/CRM-014",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Nearby search: find leads near me or near a place",
+    "hi": "नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड"
+   },
+   "duration_seconds": {
+    "en": 80.83,
+    "hi": 89.77
+   },
+   "summary": {
+    "en": "Nearby leads panel: My location or A city or area, radius 1 to 50 km, nearest first.",
+    "hi": "Nearby leads पैनल: My location या A city or area, 1 से 50 km की रेंज, सबसे नज़दीकी पहले।"
+   },
+   "tags": [
+    "CRM",
+    "Venue Leads",
+    "nearby",
+    "radius",
+    "location",
+    "distance",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_venue_leads",
+     "mode": "R"
+    },
+    {
+     "name": "search_crm_leads",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.06,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.33,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.46,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 57.43,
+      "time": "0:57",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 74.02,
+      "time": "1:14",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.12,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.07,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.27,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.78,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.23,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Nearby leads: what it does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Panel: My location or a city or area",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Radius 1 to 50 km and Find leads",
+      "start": 41.6,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: leads near a place",
+      "start": 57.7,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Nearby leads: यह क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पैनल: My location या a city or area",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "रेंज 1 से 50 km और Find leads",
+      "start": 48.6,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: किसी जगह के पास की leads",
+      "start": 66.1,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-016",
+   "playlist": "C",
+   "order": 4,
+   "path": "C-lead-lists-and-records/CRM-016",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Add a venue lead (1/2): Details, Location, Contacts, Suitability",
+    "hi": "वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी"
+   },
+   "duration_seconds": {
+    "en": 101.9,
+    "hi": 100.97
+   },
+   "summary": {
+    "en": "Sections 1 to 4 of the New Venue Lead form and the required fields, plus the MCP create tool.",
+    "hi": "New Venue Lead फ़ॉर्म के सेक्शन 1 से 4 और ज़रूरी फ़ील्ड, और MCP create tool।"
+   },
+   "tags": [
+    "CRM",
+    "Venue Leads",
+    "form",
+    "details",
+    "location",
+    "contacts",
+    "suitability",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_create_venue_lead",
+     "mode": "W"
+    },
+    {
+     "name": "crm_crm_lead_config",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_dynamic_fields",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.98,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.68,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.07,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 73.23,
+      "time": "1:13",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 95.9,
+      "time": "1:35",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.53,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.35,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.92,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 73.98,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 95.19,
+      "time": "1:35",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "New Venue Lead form: what it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "1. Venue Details and required fields",
+      "start": 31.4,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "2. Location",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "3. Contacts and 4. Event Suitability",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: create a venue lead",
+      "start": 73.5,
+      "time": "1:13",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "New Venue Lead फ़ॉर्म: यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "1. Venue Details और ज़रूरी फ़ील्ड",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "2. Location",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "3. Contacts और 4. Event Suitability",
+      "start": 60,
+      "time": "0:59",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: venue lead बनाना",
+      "start": 74.3,
+      "time": "1:14",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-023",
+   "playlist": "C",
+   "order": 11,
+   "path": "C-lead-lists-and-records/CRM-023",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Add a host lead",
+    "hi": "होस्ट लीड जोड़ें"
+   },
+   "duration_seconds": {
+    "en": 106.33,
+    "hi": 107.97
+   },
+   "summary": {
+    "en": "All twelve sections of the New Host Lead form and the MCP create and update tools.",
+    "hi": "New Host Lead फ़ॉर्म के सभी बारह सेक्शन और MCP create व update tool।"
+   },
+   "tags": [
+    "CRM",
+    "Host Leads",
+    "form",
+    "budget",
+    "timeline",
+    "reach",
+    "tracking",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_create_host_lead",
+     "mode": "W"
+    },
+    {
+     "name": "crm_update_host_lead",
+     "mode": "W"
+    },
+    {
+     "name": "crm_crm_lead_config",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.57,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.09,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.79,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 77.48,
+      "time": "1:17",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 100.34,
+      "time": "1:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.89,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.84,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.08,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 79.98,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 102.28,
+      "time": "1:42",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "New Host Lead form: what it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "1. Basic Details and 2. Contact Details",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "3 to 5: preferences, budget, timeline",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "6 to 12: social, reach, services, tracking",
+      "start": 57.1,
+      "time": "0:57",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: create or update a host lead",
+      "start": 77.8,
+      "time": "1:17",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "New Host Lead फ़ॉर्म: यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "1. Basic Details और 2. Contact Details",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "3 से 5: preferences, budget, timeline",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "6 से 12: social, reach, services, tracking",
+      "start": 59.3,
+      "time": "0:59",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: host lead बनाना या बदलना",
+      "start": 80.3,
+      "time": "1:20",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Venue Leads list: what it shows",
+   "language": "en",
+   "video": "CRM-013",
+   "title": "Venue Leads list: columns, filters and row actions",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Columns: venue, score, Devices, Last activity",
+   "language": "en",
+   "video": "CRM-013",
+   "title": "Venue Leads list: columns, filters and row actions",
+   "start": 28.6,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Status, priority and follow-up columns and filters",
+   "language": "en",
+   "video": "CRM-013",
+   "title": "Venue Leads list: columns, filters and row actions",
+   "start": 46.1,
+   "time": "0:46",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Row actions: edit and delete",
+   "language": "en",
+   "video": "CRM-013",
+   "title": "Venue Leads list: columns, filters and row actions",
+   "start": 57.7,
+   "time": "0:57",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: follow-ups due this week",
+   "language": "en",
+   "video": "CRM-013",
+   "title": "Venue Leads list: columns, filters and row actions",
+   "start": 70.3,
+   "time": "1:10",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Venue Leads सूची: क्या दिखाती है",
+   "language": "hi",
+   "video": "CRM-013",
+   "title": "वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "कॉलम: venue, score, Devices, Last activity",
+   "language": "hi",
+   "video": "CRM-013",
+   "title": "वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Status, priority और follow-up कॉलम और फ़िल्टर",
+   "language": "hi",
+   "video": "CRM-013",
+   "title": "वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन",
+   "start": 49.5,
+   "time": "0:49",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "रो एक्शन: edit और delete",
+   "language": "hi",
+   "video": "CRM-013",
+   "title": "वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन",
+   "start": 63.1,
+   "time": "1:03",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: इस हफ़्ते के follow-up",
+   "language": "hi",
+   "video": "CRM-013",
+   "title": "वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन",
+   "start": 75.8,
+   "time": "1:15",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Nearby leads: what it does",
+   "language": "en",
+   "video": "CRM-014",
+   "title": "Nearby search: find leads near me or near a place",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Panel: My location or a city or area",
+   "language": "en",
+   "video": "CRM-014",
+   "title": "Nearby search: find leads near me or near a place",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Radius 1 to 50 km and Find leads",
+   "language": "en",
+   "video": "CRM-014",
+   "title": "Nearby search: find leads near me or near a place",
+   "start": 41.6,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: leads near a place",
+   "language": "en",
+   "video": "CRM-014",
+   "title": "Nearby search: find leads near me or near a place",
+   "start": 57.7,
+   "time": "0:57",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Nearby leads: यह क्या करता है",
+   "language": "hi",
+   "video": "CRM-014",
+   "title": "नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "पैनल: My location या a city or area",
+   "language": "hi",
+   "video": "CRM-014",
+   "title": "नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "रेंज 1 से 50 km और Find leads",
+   "language": "hi",
+   "video": "CRM-014",
+   "title": "नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड",
+   "start": 48.6,
+   "time": "0:48",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: किसी जगह के पास की leads",
+   "language": "hi",
+   "video": "CRM-014",
+   "title": "नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड",
+   "start": 66.1,
+   "time": "1:06",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "New Venue Lead form: what it is",
+   "language": "en",
+   "video": "CRM-016",
+   "title": "Add a venue lead (1/2): Details, Location, Contacts, Suitability",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "1. Venue Details and required fields",
+   "language": "en",
+   "video": "CRM-016",
+   "title": "Add a venue lead (1/2): Details, Location, Contacts, Suitability",
+   "start": 31.4,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "2. Location",
+   "language": "en",
+   "video": "CRM-016",
+   "title": "Add a venue lead (1/2): Details, Location, Contacts, Suitability",
+   "start": 45.9,
+   "time": "0:45",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "3. Contacts and 4. Event Suitability",
+   "language": "en",
+   "video": "CRM-016",
+   "title": "Add a venue lead (1/2): Details, Location, Contacts, Suitability",
+   "start": 60.8,
+   "time": "1:00",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: create a venue lead",
+   "language": "en",
+   "video": "CRM-016",
+   "title": "Add a venue lead (1/2): Details, Location, Contacts, Suitability",
+   "start": 73.5,
+   "time": "1:13",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "New Venue Lead फ़ॉर्म: यह क्या है",
+   "language": "hi",
+   "video": "CRM-016",
+   "title": "वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "1. Venue Details और ज़रूरी फ़ील्ड",
+   "language": "hi",
+   "video": "CRM-016",
+   "title": "वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "2. Location",
+   "language": "hi",
+   "video": "CRM-016",
+   "title": "वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी",
+   "start": 45.9,
+   "time": "0:45",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "3. Contacts और 4. Event Suitability",
+   "language": "hi",
+   "video": "CRM-016",
+   "title": "वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी",
+   "start": 60,
+   "time": "0:59",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: venue lead बनाना",
+   "language": "hi",
+   "video": "CRM-016",
+   "title": "वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी",
+   "start": 74.3,
+   "time": "1:14",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "New Host Lead form: what it is",
+   "language": "en",
+   "video": "CRM-023",
+   "title": "Add a host lead",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "1. Basic Details and 2. Contact Details",
+   "language": "en",
+   "video": "CRM-023",
+   "title": "Add a host lead",
+   "start": 27.1,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "3 to 5: preferences, budget, timeline",
+   "language": "en",
+   "video": "CRM-023",
+   "title": "Add a host lead",
+   "start": 42.6,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "6 to 12: social, reach, services, tracking",
+   "language": "en",
+   "video": "CRM-023",
+   "title": "Add a host lead",
+   "start": 57.1,
+   "time": "0:57",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: create or update a host lead",
+   "language": "en",
+   "video": "CRM-023",
+   "title": "Add a host lead",
+   "start": 77.8,
+   "time": "1:17",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "New Host Lead फ़ॉर्म: यह क्या है",
+   "language": "hi",
+   "video": "CRM-023",
+   "title": "होस्ट लीड जोड़ें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "1. Basic Details और 2. Contact Details",
+   "language": "hi",
+   "video": "CRM-023",
+   "title": "होस्ट लीड जोड़ें",
+   "start": 29.4,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "3 से 5: preferences, budget, timeline",
+   "language": "hi",
+   "video": "CRM-023",
+   "title": "होस्ट लीड जोड़ें",
+   "start": 44.3,
+   "time": "0:44",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "6 से 12: social, reach, services, tracking",
+   "language": "hi",
+   "video": "CRM-023",
+   "title": "होस्ट लीड जोड़ें",
+   "start": 59.3,
+   "time": "0:59",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: host lead बनाना या बदलना",
+   "language": "hi",
+   "video": "CRM-023",
+   "title": "होस्ट लीड जोड़ें",
+   "start": 80.3,
+   "time": "1:20",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  }
+ ]
+}

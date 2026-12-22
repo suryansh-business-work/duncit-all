@@ -1,0 +1,167 @@
+{
+  "id": "SUP-017",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Tickets"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Export transcript menu पूरी ticket बातचीत को text file, Word file या email में बदलता है। आप देखेंगे कि menu कहाँ है, हर विकल्प क्या करता है, और email वाले विकल्प में सावधानी क्यों चाहिए।",
+  "covers": [
+    {
+      "topic": "Export transcript menu on a ticket",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: compliance, handover, a copy for the member",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it; email leaves Duncit",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Download .txt, Download .docx, Email transcript",
+      "start": 40.6,
+      "time": "0:40",
+      "seg": "s04"
+    },
+    {
+      "topic": "Confirmation message; check the recipient",
+      "start": 61.4,
+      "time": "1:01",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_ticket_transcript, support_email_ticket_transcript",
+      "start": 73.5,
+      "time": "1:13",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 95.43,
+  "title": "Ticket transcript: download या email",
+  "description": "Export transcript menu पूरी ticket बातचीत को text file, Word file या email में बदलता है। आप देखेंगे कि menu कहाँ है, हर विकल्प क्या करता है, और email वाले विकल्प में सावधानी क्यों चाहिए।",
+  "labels": [
+    "Support",
+    "tickets",
+    "transcript",
+    "export",
+    "email"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.52,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.49,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 40.25,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 73.15,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 90.52,
+      "time": "1:30",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_ticket_transcript",
+      "mode": "R"
+    },
+    {
+      "name": "support_email_ticket_transcript",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Get the transcript of ticket <id> as text.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-017.hi.1080p.mp4",
+    "SUP-017.hi.720p.mp4",
+    "SUP-017.hi.480p.mp4",
+    "SUP-017.hi.360p.mp4",
+    "SUP-017.hi.srt",
+    "SUP-017.hi.vtt",
+    "SUP-017.hi.transcript.txt",
+    "SUP-017.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-017.hi.1080p.mp4",
+      "bytes": 10005927
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-017.hi.720p.mp4",
+      "bytes": 4877400
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-017.hi.480p.mp4",
+      "bytes": 2822005
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-017.hi.360p.mp4",
+      "bytes": 1862979
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "MarkTicketRead": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:01:13.824Z",
+  "playlist_dir": "C-tickets",
+  "needs_decision": "No transcript was downloaded or emailed: the email goes outside Duncit and the files hold the whole conversation. The menu is opened and closed on an internal E2E test ticket; each choice is described in the narration only."
+}

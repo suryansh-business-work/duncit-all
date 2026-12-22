@@ -1,0 +1,63 @@
+{
+  "id": "CRM-012",
+  "lang": "en",
+  "duration": 96.7,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.51,
+      "text": "Some rows in a lead list look different. A red edge and a red tint, a Duplicate chip, and a ring with a number are all quick warnings about the quality of a lead."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.18,
+      "end": 28.71,
+      "text": "Why does it exist? Calling a weak lead wastes a call, and a repeated lead gets two people chasing the same venue. The colours help you skip and merge early."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.36,
+      "end": 36.35,
+      "text": "Who uses it? Sales skipping leads under fifty, and data owners who merge duplicates."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37,
+      "end": 47.37,
+      "text": "To see them together, filter Quality Score to at most forty-nine. Every row now has a red edge and a red tint, because its score is under fifty."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.08,
+      "end": 61.88,
+      "text": "A Duplicate chip next to a name means the CRM found another lead that looks like this one. Hover over it, then merge or clear the repeat before anyone calls."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 62.54,
+      "end": 74.28,
+      "text": "The ring shows the quality score from zero to one hundred, with a word like Low or Good beside it. Click Clear all, and a score of sixty or more reads as Qualified."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 74.94,
+      "end": 88.14,
+      "text": "With MCP, ask for venue leads with a score under fifty and which ones are duplicates. The assistant runs search_crm_leads and check_lead_duplicates. Both only read."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 89.81,
+      "end": 95.8,
+      "text": "Next playlist: working with lead lists and records. Thanks for watching."
+    }
+  ]
+}

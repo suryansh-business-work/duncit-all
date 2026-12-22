@@ -1,0 +1,56 @@
+{
+  "id": "MKT-006",
+  "lang": "en",
+  "duration": 88.41,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.92,
+      "text": "The second flagship prompt. The MCP image tools hand the assistant the real pictures of your posts, so it can look at them, not just read their captions."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.57,
+      "end": 28.89,
+      "text": "Why? A content lead gets a quick visual review of every creative, and Duncit pays no extra AI bill, because the pictures go to your own assistant."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.55,
+      "end": 34.18,
+      "text": "Content leads use it to check quality before planning the next posts."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.84,
+      "end": 45.34,
+      "text": "Start from the Calendar, where every published post sits on its day. Name the posts you want, or simply say the last ten Instagram posts."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46,
+      "end": 58.8,
+      "text": "A carousel comes back as every slide, a reel as one to ten still frames, and up to twenty posts can be read in one batch. Ask for a score per creative and one fix for each."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.46,
+      "end": 79.05,
+      "text": "Ask: review the last ten Instagram posts and score each creative on the rubric. The assistant runs marketing_social_posts_table, then marketing_get_social_posts_media_batch, and marketing_get_social_video_frames for reels. All read only, no confirmation."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.71,
+      "end": 87.51,
+      "text": "Next, The Marketing Dashboard: KPI cards and insights. Thanks for watching."
+    }
+  ]
+}

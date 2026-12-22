@@ -202,6 +202,326 @@
    "playlist_name": "Portal and MCP track"
   },
   {
+   "topic": "Header bar: what is in it",
+   "language": "en",
+   "video": "CRM-002",
+   "title": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Header search: jump to any page",
+   "language": "en",
+   "video": "CRM-002",
+   "title": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+   "start": 38.3,
+   "time": "0:38",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Apps drawer: File Manager, Chat, Jump to Portal, Ask Bot",
+   "language": "en",
+   "video": "CRM-002",
+   "title": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+   "start": 49.6,
+   "time": "0:49",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Appearance: light, dark and colour themes",
+   "language": "en",
+   "video": "CRM-002",
+   "title": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+   "start": 62.1,
+   "time": "1:02",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Staff chat icon and account menu (Profile, Logout)",
+   "language": "en",
+   "video": "CRM-002",
+   "title": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+   "start": 79.1,
+   "time": "1:19",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: who am I signed in as (mcp_whoami)",
+   "language": "en",
+   "video": "CRM-002",
+   "title": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+   "start": 92.5,
+   "time": "1:32",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "हेडर पट्टी: इसमें क्या है",
+   "language": "hi",
+   "video": "CRM-002",
+   "title": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "हेडर सर्च: किसी भी पेज पर जाना",
+   "language": "hi",
+   "video": "CRM-002",
+   "title": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Apps ड्रॉअर: File Manager, Chat, Jump to Portal, Ask Bot",
+   "language": "hi",
+   "video": "CRM-002",
+   "title": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू",
+   "start": 51.8,
+   "time": "0:51",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Appearance: लाइट, डार्क और रंग थीम",
+   "language": "hi",
+   "video": "CRM-002",
+   "title": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू",
+   "start": 66,
+   "time": "1:06",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "स्टाफ चैट आइकन और अकाउंट मेन्यू (Profile, Logout)",
+   "language": "hi",
+   "video": "CRM-002",
+   "title": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू",
+   "start": 83.1,
+   "time": "1:23",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: मैं किस अकाउंट से साइन इन हूँ (mcp_whoami)",
+   "language": "hi",
+   "video": "CRM-002",
+   "title": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू",
+   "start": 98.1,
+   "time": "1:38",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Flagship prompt 1: what it does",
+   "language": "en",
+   "video": "CRM-005",
+   "title": "Flagship prompt 1: find new leads with AI, review, then add",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Lead Research review queue: score, qualification, origin, status",
+   "language": "en",
+   "video": "CRM-005",
+   "title": "Flagship prompt 1: find new leads with AI, review, then add",
+   "start": 40.6,
+   "time": "0:40",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Discoveries: what each search found",
+   "language": "en",
+   "video": "CRM-005",
+   "title": "Flagship prompt 1: find new leads with AI, review, then add",
+   "start": 61,
+   "time": "1:01",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: find, review, then add (six tools, one yes)",
+   "language": "en",
+   "video": "CRM-005",
+   "title": "Flagship prompt 1: find new leads with AI, review, then add",
+   "start": 81.7,
+   "time": "1:21",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "फ्लैगशिप प्रॉम्प्ट 1: यह क्या करता है",
+   "language": "hi",
+   "video": "CRM-005",
+   "title": "फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Lead Research review queue: score, qualification, origin, status",
+   "language": "hi",
+   "video": "CRM-005",
+   "title": "फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें",
+   "start": 44.5,
+   "time": "0:44",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Discoveries: हर सर्च में क्या मिला",
+   "language": "hi",
+   "video": "CRM-005",
+   "title": "फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें",
+   "start": 65.7,
+   "time": "1:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: खोजें, रिव्यू करें, फिर जोड़ें (छह tool, एक हाँ)",
+   "language": "hi",
+   "video": "CRM-005",
+   "title": "फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें",
+   "start": 88.8,
+   "time": "1:28",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Morning briefing: what it is",
+   "language": "en",
+   "video": "CRM-006",
+   "title": "Flagship prompt 2: a morning CRM briefing in one question",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Leads Dashboard totals",
+   "language": "en",
+   "video": "CRM-006",
+   "title": "Flagship prompt 2: a morning CRM briefing in one question",
+   "start": 37.9,
+   "time": "0:37",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Funnel: the bottleneck stage",
+   "language": "en",
+   "video": "CRM-006",
+   "title": "Flagship prompt 2: a morning CRM briefing in one question",
+   "start": 53.3,
+   "time": "0:53",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Reminders: overdue and due today",
+   "language": "en",
+   "video": "CRM-006",
+   "title": "Flagship prompt 2: a morning CRM briefing in one question",
+   "start": 66.8,
+   "time": "1:06",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Your own activity",
+   "language": "en",
+   "video": "CRM-006",
+   "title": "Flagship prompt 2: a morning CRM briefing in one question",
+   "start": 78.1,
+   "time": "1:18",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: the four read-only briefing tools",
+   "language": "en",
+   "video": "CRM-006",
+   "title": "Flagship prompt 2: a morning CRM briefing in one question",
+   "start": 91.1,
+   "time": "1:31",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "सुबह की ब्रीफिंग: यह क्या है",
+   "language": "hi",
+   "video": "CRM-006",
+   "title": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Leads Dashboard के कुल आँकड़े",
+   "language": "hi",
+   "video": "CRM-006",
+   "title": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग",
+   "start": 39.4,
+   "time": "0:39",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Funnel: bottleneck stage",
+   "language": "hi",
+   "video": "CRM-006",
+   "title": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग",
+   "start": 54,
+   "time": "0:53",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Reminders: बकाया और आज के",
+   "language": "hi",
+   "video": "CRM-006",
+   "title": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग",
+   "start": 69.4,
+   "time": "1:09",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "आपकी अपनी गतिविधि",
+   "language": "hi",
+   "video": "CRM-006",
+   "title": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग",
+   "start": 82.5,
+   "time": "1:22",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: ब्रीफिंग के चार सिर्फ़-पढ़ने वाले tool",
+   "language": "hi",
+   "video": "CRM-006",
+   "title": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग",
+   "start": 93.5,
+   "time": "1:33",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
    "topic": "Your recent activity card: what it counts",
    "language": "en",
    "video": "CRM-007",
@@ -562,6 +882,126 @@
    "playlist_name": "Getting started: dashboard and tables"
   },
   {
+   "topic": "Shared table: what it is",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Table search box",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 37.6,
+   "time": "0:37",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Column filter (condition and value) and the filter chip",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 52,
+   "time": "0:52",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Clear all filters",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 66,
+   "time": "1:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Sort by clicking a column title",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 77.8,
+   "time": "1:17",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: filtered venue list (crm_venue_leads, search_crm_leads)",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 90.8,
+   "time": "1:30",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "शेयर्ड टेबल: क्या है",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "टेबल का सर्च बॉक्स",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 41.4,
+   "time": "0:41",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "कॉलम फ़िल्टर (condition और value) और फ़िल्टर चिप",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 56.9,
+   "time": "0:56",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "सारे फ़िल्टर हटाना (Clear all)",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 71.4,
+   "time": "1:11",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "कॉलम टाइटल पर क्लिक करके सॉर्ट",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 85.3,
+   "time": "1:25",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: फ़िल्टर की हुई venue लिस्ट (crm_venue_leads, search_crm_leads)",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 100.3,
+   "time": "1:40",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
    "topic": "Table toolbar icons: what they are",
    "language": "en",
    "video": "CRM-011",
@@ -680,6 +1120,486 @@
    "time": "1:50",
    "playlist": "B",
    "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Row colour and chips: what they flag",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Red rows: quality score under 50",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 37,
+   "time": "0:37",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Duplicate chip",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 50.1,
+   "time": "0:50",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Quality ring and what it shows",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 62.5,
+   "time": "1:02",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: low-score leads and duplicates (search_crm_leads, check_lead_duplicates)",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 74.9,
+   "time": "1:14",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Row का रंग और चिप: क्या बताते हैं",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "लाल rows: quality score 50 से कम",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 43.1,
+   "time": "0:43",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Duplicate चिप",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 58.9,
+   "time": "0:58",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "क्वालिटी रिंग और वह क्या दिखाती है",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 73.2,
+   "time": "1:13",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: कम score की leads और duplicates (search_crm_leads, check_lead_duplicates)",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 86.4,
+   "time": "1:26",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Venue Leads list: what it shows",
+   "language": "en",
+   "video": "CRM-013",
+   "title": "Venue Leads list: columns, filters and row actions",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Columns: venue, score, Devices, Last activity",
+   "language": "en",
+   "video": "CRM-013",
+   "title": "Venue Leads list: columns, filters and row actions",
+   "start": 28.6,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Status, priority and follow-up columns and filters",
+   "language": "en",
+   "video": "CRM-013",
+   "title": "Venue Leads list: columns, filters and row actions",
+   "start": 46.1,
+   "time": "0:46",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Row actions: edit and delete",
+   "language": "en",
+   "video": "CRM-013",
+   "title": "Venue Leads list: columns, filters and row actions",
+   "start": 57.7,
+   "time": "0:57",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: follow-ups due this week",
+   "language": "en",
+   "video": "CRM-013",
+   "title": "Venue Leads list: columns, filters and row actions",
+   "start": 70.3,
+   "time": "1:10",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Venue Leads सूची: क्या दिखाती है",
+   "language": "hi",
+   "video": "CRM-013",
+   "title": "वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "कॉलम: venue, score, Devices, Last activity",
+   "language": "hi",
+   "video": "CRM-013",
+   "title": "वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Status, priority और follow-up कॉलम और फ़िल्टर",
+   "language": "hi",
+   "video": "CRM-013",
+   "title": "वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन",
+   "start": 49.5,
+   "time": "0:49",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "रो एक्शन: edit और delete",
+   "language": "hi",
+   "video": "CRM-013",
+   "title": "वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन",
+   "start": 63.1,
+   "time": "1:03",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: इस हफ़्ते के follow-up",
+   "language": "hi",
+   "video": "CRM-013",
+   "title": "वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन",
+   "start": 75.8,
+   "time": "1:15",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Nearby leads: what it does",
+   "language": "en",
+   "video": "CRM-014",
+   "title": "Nearby search: find leads near me or near a place",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Panel: My location or a city or area",
+   "language": "en",
+   "video": "CRM-014",
+   "title": "Nearby search: find leads near me or near a place",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Radius 1 to 50 km and Find leads",
+   "language": "en",
+   "video": "CRM-014",
+   "title": "Nearby search: find leads near me or near a place",
+   "start": 41.6,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: leads near a place",
+   "language": "en",
+   "video": "CRM-014",
+   "title": "Nearby search: find leads near me or near a place",
+   "start": 57.7,
+   "time": "0:57",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "Nearby leads: यह क्या करता है",
+   "language": "hi",
+   "video": "CRM-014",
+   "title": "नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "पैनल: My location या a city or area",
+   "language": "hi",
+   "video": "CRM-014",
+   "title": "नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "रेंज 1 से 50 km और Find leads",
+   "language": "hi",
+   "video": "CRM-014",
+   "title": "नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड",
+   "start": 48.6,
+   "time": "0:48",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: किसी जगह के पास की leads",
+   "language": "hi",
+   "video": "CRM-014",
+   "title": "नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड",
+   "start": 66.1,
+   "time": "1:06",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "New Venue Lead form: what it is",
+   "language": "en",
+   "video": "CRM-016",
+   "title": "Add a venue lead (1/2): Details, Location, Contacts, Suitability",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "1. Venue Details and required fields",
+   "language": "en",
+   "video": "CRM-016",
+   "title": "Add a venue lead (1/2): Details, Location, Contacts, Suitability",
+   "start": 31.4,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "2. Location",
+   "language": "en",
+   "video": "CRM-016",
+   "title": "Add a venue lead (1/2): Details, Location, Contacts, Suitability",
+   "start": 45.9,
+   "time": "0:45",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "3. Contacts and 4. Event Suitability",
+   "language": "en",
+   "video": "CRM-016",
+   "title": "Add a venue lead (1/2): Details, Location, Contacts, Suitability",
+   "start": 60.8,
+   "time": "1:00",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: create a venue lead",
+   "language": "en",
+   "video": "CRM-016",
+   "title": "Add a venue lead (1/2): Details, Location, Contacts, Suitability",
+   "start": 73.5,
+   "time": "1:13",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "New Venue Lead फ़ॉर्म: यह क्या है",
+   "language": "hi",
+   "video": "CRM-016",
+   "title": "वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "1. Venue Details और ज़रूरी फ़ील्ड",
+   "language": "hi",
+   "video": "CRM-016",
+   "title": "वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "2. Location",
+   "language": "hi",
+   "video": "CRM-016",
+   "title": "वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी",
+   "start": 45.9,
+   "time": "0:45",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "3. Contacts और 4. Event Suitability",
+   "language": "hi",
+   "video": "CRM-016",
+   "title": "वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी",
+   "start": 60,
+   "time": "0:59",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: venue lead बनाना",
+   "language": "hi",
+   "video": "CRM-016",
+   "title": "वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी",
+   "start": 74.3,
+   "time": "1:14",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "New Host Lead form: what it is",
+   "language": "en",
+   "video": "CRM-023",
+   "title": "Add a host lead",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "1. Basic Details and 2. Contact Details",
+   "language": "en",
+   "video": "CRM-023",
+   "title": "Add a host lead",
+   "start": 27.1,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "3 to 5: preferences, budget, timeline",
+   "language": "en",
+   "video": "CRM-023",
+   "title": "Add a host lead",
+   "start": 42.6,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "6 to 12: social, reach, services, tracking",
+   "language": "en",
+   "video": "CRM-023",
+   "title": "Add a host lead",
+   "start": 57.1,
+   "time": "0:57",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: create or update a host lead",
+   "language": "en",
+   "video": "CRM-023",
+   "title": "Add a host lead",
+   "start": 77.8,
+   "time": "1:17",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "New Host Lead फ़ॉर्म: यह क्या है",
+   "language": "hi",
+   "video": "CRM-023",
+   "title": "होस्ट लीड जोड़ें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "1. Basic Details और 2. Contact Details",
+   "language": "hi",
+   "video": "CRM-023",
+   "title": "होस्ट लीड जोड़ें",
+   "start": 29.4,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "3 से 5: preferences, budget, timeline",
+   "language": "hi",
+   "video": "CRM-023",
+   "title": "होस्ट लीड जोड़ें",
+   "start": 44.3,
+   "time": "0:44",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "6 से 12: social, reach, services, tracking",
+   "language": "hi",
+   "video": "CRM-023",
+   "title": "होस्ट लीड जोड़ें",
+   "start": 59.3,
+   "time": "0:59",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
+  },
+  {
+   "topic": "MCP: host lead बनाना या बदलना",
+   "language": "hi",
+   "video": "CRM-023",
+   "title": "होस्ट लीड जोड़ें",
+   "start": 80.3,
+   "time": "1:20",
+   "playlist": "C",
+   "playlist_name": "Lead lists and records"
   }
  ]
 }

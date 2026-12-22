@@ -1,0 +1,162 @@
+{
+  "id": "FIN-021",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Payments"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "The Payment Detail page shows one payment in full. This video walks through the header with its status chip and IDs, the Amount Breakup from the original total to the total charged, the Duncit share, the Duncit Coins card and the customer and billing block. IDs, names and contact details are blurred.",
+  "covers": [
+    {
+      "topic": "What the detail page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Money, coins and buyer in one place",
+      "start": 23.3,
+      "time": "0:23",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who opens it",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s03"
+    },
+    {
+      "topic": "Read the amounts top to bottom",
+      "start": 41.9,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_payment_detail",
+      "start": 90.6,
+      "time": "1:30",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 114.3,
+  "title": "Payment Detail: header, amounts and customer",
+  "description": "The Payment Detail page shows one payment in full. This video walks through the header with its status chip and IDs, the Amount Breakup from the original total to the total charged, the Duncit share, the Duncit Coins card and the customer and billing block. IDs, names and contact details are blurred.",
+  "labels": [
+    "Finance",
+    "payment detail",
+    "amount breakup",
+    "coins",
+    "GST",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 22.97,
+      "time": "0:22",
+      "title": "Why it exists"
+    },
+    {
+      "start": 36.02,
+      "time": "0:36",
+      "title": "Who uses it"
+    },
+    {
+      "start": 41.61,
+      "time": "0:41",
+      "title": "What you can do"
+    },
+    {
+      "start": 90.26,
+      "time": "1:30",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 106.3,
+      "time": "1:46",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payment_detail",
+      "mode": "R"
+    },
+    {
+      "name": "finance_payment",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show payment <id> with its amount breakup, coins used and any problem flags.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-021.en.1080p.mp4",
+    "FIN-021.en.720p.mp4",
+    "FIN-021.en.480p.mp4",
+    "FIN-021.en.360p.mp4",
+    "FIN-021.en.srt",
+    "FIN-021.en.vtt",
+    "FIN-021.en.transcript.txt",
+    "FIN-021.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-021.en.1080p.mp4",
+      "bytes": 12845635
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-021.en.720p.mp4",
+      "bytes": 6335106
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-021.en.480p.mp4",
+      "bytes": 3614831
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-021.en.360p.mp4",
+      "bytes": 2339894
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "Payment detail shows \"No coins were used on this payment\" on a pending payment that also lists 113 coins redeemed (seen on another payment); see findings."
+  ],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:40:41.036Z",
+  "playlist_dir": "D-payments"
+}

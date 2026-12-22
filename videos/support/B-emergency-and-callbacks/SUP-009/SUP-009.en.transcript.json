@@ -1,55 +1,55 @@
 {
   "id": "SUP-009",
   "lang": "en",
-  "duration": 110.5,
+  "duration": 110.52,
   "segments": [
     {
       "id": "s01",
       "chapter": "what",
-      "start": 5.8,
+      "start": 5.81,
       "end": 19.36,
       "text": "Open any row of the SOS list and you reach the alert card. It shows who raised the alert, the alert ID and status, when it was raised, the pod with its venue and club, and the member message."
     },
     {
       "id": "s02",
       "chapter": "why",
-      "start": 20.01,
-      "end": 31.57,
+      "start": 20.02,
+      "end": 31.58,
       "text": "The agent has to reach the member and the host fast, and leave a clear trail of what was done. Every action on this card changes the status for everyone on the team."
     },
     {
       "id": "s03",
       "chapter": "who",
-      "start": 32.22,
-      "end": 45.98,
+      "start": 32.23,
+      "end": 46,
       "text": "The agent on shift uses it the moment an Active alert arrives. Managers and super admins can open it too. While an alert is Active, the card gets a red border so it cannot be missed."
     },
     {
       "id": "s04",
       "chapter": "do",
-      "start": 46.65,
-      "end": 60.86,
+      "start": 46.66,
+      "end": 60.87,
       "text": "The phone number is a tap to call link, and the host name and number sit beside it. Open in Maps shows the exact spot the alert came from. I will only point at it, because it opens a new tab."
     },
     {
       "id": "s05",
       "chapter": "do",
-      "start": 61.53,
+      "start": 61.52,
       "end": 82.58,
       "text": "On an Active alert you will see two buttons. Acknowledge means someone is on it. Mark resolved closes the alert. Acknowledge only shows while the alert is Active, and Mark resolved disappears once it is resolved. This alert is already resolved, so neither button is shown."
     },
     {
       "id": "s06",
       "chapter": "mcp",
-      "start": 83.23,
-      "end": 104.23,
+      "start": 83.24,
+      "end": 104.24,
       "text": "With MCP, one tool reads the alert, pods bouncer sos alert. Two tools change it: pods acknowledge bouncer sos and pods resolve bouncer sos. Writes need a reason, and these tools have no confirm flag, so say yes in chat before the assistant runs them."
     },
     {
       "id": "s07",
       "chapter": "outro",
-      "start": 105.9,
-      "end": 107.48,
+      "start": 105.92,
+      "end": 107.5,
       "text": "Thanks for watching."
     }
   ]

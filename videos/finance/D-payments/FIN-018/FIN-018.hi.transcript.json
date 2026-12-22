@@ -1,0 +1,49 @@
+{
+  "id": "FIN-018",
+  "lang": "hi",
+  "duration": 114.59,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.59,
+      "text": "यह है Payment Logs। यह Duncit के हर पेमेंट की लिस्ट है, सबसे नया ऊपर, और सबसे ऊपर यह पैसे का जोड़ भी आपके लिए निकाल देता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.25,
+      "end": 27.85,
+      "text": "यह क्यों है? यह दो सवालों के जवाब तुरंत देता है: हमने कितना इकट्ठा किया, और जिस पेमेंट के बारे में ग्राहक पूछ रहा है वह कौन-सा है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.5,
+      "end": 35.11,
+      "text": "Finance टीम और support टीम इसे रोज़ इस्तेमाल करती हैं। Analyst भी इसे पढ़ सकते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.77,
+      "end": 85.63,
+      "text": "पहले कार्ड। Successful Payments गिनती है। Gross वह सब है जो ग्राहकों ने दिया। Platform Fees वह है जो Duncit ने फ़ीस के रूप में ली। GST Collected टैक्स है, रेवेन्यू नहीं। और Smart Incentive discounts दिए गए डिस्काउंट की कीमत है। ये संख्याएँ सर्वर पर निकाली जाती हैं, इसलिए इनमें सारे पेमेंट शामिल हैं, सिर्फ़ इस पेज की पंक्तियाँ नहीं। अब टेबल। When समय है। Customer और Description बताते हैं किसने क्या ख़रीदा। Total रकम है, Status में Pending, Paid, Failed या Refunded होता है, और IDs कॉलम में Razorpay और Duncit के रेफ़रेंस हैं। किसी पंक्ति पर क्लिक कीजिए, और पेमेंट पूरा खुल जाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 86.3,
+      "end": 105.22,
+      "text": "MCP से करने का तरीका: Claude से कहिए कि पिछले सात दिनों के successful payments दिखाए, कुल gross, fees और GST के साथ। यह finance_payments_table और finance_payment_totals इस्तेमाल करता है, दोनों सिर्फ़ पढ़ने वाले, और टोटल इस पेज के कार्ड से मिलते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 106.9,
+      "end": 113.69,
+      "text": "अगले वीडियो में Payment Logs: PDF एक्सपोर्ट और इनवॉइस डाउनलोड। धन्यवाद।"
+    }
+  ]
+}

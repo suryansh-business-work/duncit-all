@@ -1,0 +1,56 @@
+{
+  "id": "PAR-007",
+  "lang": "en",
+  "duration": 110.4,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.54,
+      "text": "Every Partners MCP call passes three guard rails: your own permissions on the server, a reason for every change, and your yes before anything destructive or about money."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.2,
+      "end": 33.38,
+      "text": "Why? An assistant must never cancel a pod with real members or move money by mistake. Here are real pods at a venue. A cancel would refund every attendee, so it needs a clear yes."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 34.04,
+      "end": 42.28,
+      "text": "This matters for anyone who connects an AI to partner work: venue owners, hosts, club admins and brand managers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 42.94,
+      "end": 62.9,
+      "text": "First, permissions. The assistant acts as you and never more. If your account cannot see a venue, neither can the AI. Reads like listing pods run freely. Every write must carry an mcp reason, one sentence saved in the activity log."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 63.55,
+      "end": 87.58,
+      "text": "Second, confirmation. Tools that cancel, delete, refund or withdraw refuse until you say yes and the assistant passes mcp confirm. Third, missing values are refused with a field error; the AI must ask you, never guess. Passwords, OTPs, bank details and counter payments have no tool at all."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 88.23,
+      "end": 104.14,
+      "text": "Try: describe the venue cancel pod tool. The assistant calls mcp describe tool, which only reads, and shows that venues venue cancel pod needs a reason and your confirmation. Describing it runs nothing."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 105.8,
+      "end": 107.38,
+      "text": "Thanks for watching."
+    }
+  ]
+}

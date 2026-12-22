@@ -1,0 +1,164 @@
+{
+  "id": "SUP-026",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "FAQs"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "FAQ Submissions वे सवाल इकट्ठा करता है जो visitors website पर तब लिखते हैं जब FAQs में जवाब नहीं मिलता। आप देखेंगे कि columns, तीन status और manager असली शब्दों से नया FAQ कैसे बनाता है।",
+  "covers": [
+    {
+      "topic": "FAQ Submissions table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: real wording shows the missing FAQ",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it; the Dashboard count",
+      "start": 31.9,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "Statuses New, Converted, Ignored",
+      "start": 41.1,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "Creating the FAQ is done on the FAQ pages",
+      "start": 58.3,
+      "time": "0:58",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_faq_submissions_table, support_update_faq_submission_status",
+      "start": 68.6,
+      "time": "1:08",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 89.67,
+  "title": "FAQ Submissions: बिना जवाब के सवाल",
+  "description": "FAQ Submissions वे सवाल इकट्ठा करता है जो visitors website पर तब लिखते हैं जब FAQs में जवाब नहीं मिलता। आप देखेंगे कि columns, तीन status और manager असली शब्दों से नया FAQ कैसे बनाता है।",
+  "labels": [
+    "Support",
+    "FAQs",
+    "FAQ submissions",
+    "website questions"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 31.61,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 40.81,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 68.3,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 84.77,
+      "time": "1:24",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_faq_submissions_table",
+      "mode": "R"
+    },
+    {
+      "name": "support_update_faq_submission_status",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List NEW FAQ submissions and group them by theme. Read only.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-026.hi.1080p.mp4",
+    "SUP-026.hi.720p.mp4",
+    "SUP-026.hi.480p.mp4",
+    "SUP-026.hi.360p.mp4",
+    "SUP-026.hi.srt",
+    "SUP-026.hi.vtt",
+    "SUP-026.hi.transcript.txt",
+    "SUP-026.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-026.hi.1080p.mp4",
+      "bytes": 9204884
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-026.hi.720p.mp4",
+      "bytes": 4477381
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-026.hi.480p.mp4",
+      "bytes": 2630712
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-026.hi.360p.mp4",
+      "bytes": 1723179
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:20:11.339Z",
+  "playlist_dir": "E-faqs",
+  "needs_decision": "Production has no FAQ submissions yet, and no status was changed: Mark converted and Ignore write to a submission. The columns and the buttons are explained over the empty table."
+}

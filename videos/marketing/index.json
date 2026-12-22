@@ -1,18 +1,18 @@
 {
  "portal": "marketing",
- "recorded": 4,
+ "recorded": 8,
  "planned": 143,
  "playlists": [
   {
    "letter": "A",
    "name": "Portal and MCP track",
-   "recorded": 4,
+   "recorded": 6,
    "planned": 6
   },
   {
    "letter": "B",
    "name": "Overview: Dashboard, Tasks, Approvals, Activity",
-   "recorded": 0,
+   "recorded": 2,
    "planned": 6
   },
   {
@@ -929,6 +929,872 @@
       "start": 85.9,
       "time": "1:25",
       "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-005",
+   "playlist": "A",
+   "order": 5,
+   "path": "A-portal-and-mcp-track/MKT-005",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Flagship prompt: the weekly Marketing report in one message",
+    "hi": "Flagship prompt: एक मैसेज में Weekly Marketing report"
+   },
+   "duration_seconds": {
+    "en": 96.13,
+    "hi": 96.33
+   },
+   "summary": {
+    "en": "One prompt that reads the Marketing dashboard, the analytics overview and the campaigns dashboard and writes the Monday report: KPIs, the top insights, the best network and how each campaign did. Shown beside the three portal pages it reads.",
+    "hi": "एक प्रॉम्प्ट जो Marketing dashboard, analytics overview और campaigns dashboard पढ़कर सोमवार की रिपोर्ट लिखता है: KPIs, मुख्य insights, सबसे अच्छा नेटवर्क और हर campaign का हाल। उन तीन पोर्टल पेजों के साथ दिखाया गया है जिन्हें यह पढ़ता है।"
+   },
+   "tags": [
+    "Marketing",
+    "MCP",
+    "report",
+    "dashboard",
+    "analytics",
+    "campaigns"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_marketing_dashboard",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_marketing_analytics_overview",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_marketing_analytics_social",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_campaign_dashboard",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.95,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.51,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.28,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.38,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.17,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.99,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.75,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.01,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 33.86,
+      "time": "0:33",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.45,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 87.02,
+      "time": "1:27",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the weekly report prompt does",
+      "start": 6.2,
+      "time": "0:06",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the Monday report in thirty seconds",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: managers and team leads",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "What it reads: analytics overview tiles",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "What it reads: the campaigns dashboard funnel",
+      "start": 48.9,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: dashboard, analytics overview and social, campaign dashboard",
+      "start": 63.5,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Weekly report प्रॉम्प्ट क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: सोमवार की रिपोर्ट तीस सेकंड में",
+      "start": 16.1,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है: managers और team leads",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "यह क्या पढ़ता है: analytics overview tiles",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "यह क्या पढ़ता है: campaigns dashboard funnel",
+      "start": 48.7,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: dashboard, analytics overview और social, campaign dashboard",
+      "start": 62.8,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-006",
+   "playlist": "A",
+   "order": 6,
+   "path": "A-portal-and-mcp-track/MKT-006",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+    "hi": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ"
+   },
+   "duration_seconds": {
+    "en": 88.4,
+    "hi": 92.13
+   },
+   "summary": {
+    "en": "The MCP image tools return the real pictures of published posts, carousel slides and reel frames, so Claude or ChatGPT can score each creative on a rubric with no extra AI bill from Duncit. Shown beside the Calendar the posts come from.",
+    "hi": "MCP image tools publish हुई posts की असली तस्वीरें, carousel slides और reel frames लौटाते हैं, ताकि Claude या ChatGPT हर creative को rubric पर score कर सके, Duncit का अलग AI बिल नहीं। Calendar के साथ दिखाया गया है जहाँ से posts आती हैं।"
+   },
+   "tags": [
+    "Marketing",
+    "MCP",
+    "creatives",
+    "Instagram",
+    "Facebook",
+    "review"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_posts_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_get_social_post_media",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_get_social_posts_media_batch",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_get_social_video_frames",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.27,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.25,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.54,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.16,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 80.41,
+      "time": "1:20",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.64,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.69,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 37.12,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.42,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 84.54,
+      "time": "1:24",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the creative review does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a visual review with no extra AI bill",
+      "start": 17.6,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: content leads",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pick the posts on the Calendar",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Carousel slides, reel frames, batches of 20",
+      "start": 46,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: social posts table, post media, media batch, video frames",
+      "start": 59.5,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Creative review क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: अलग AI बिल के बिना visual review",
+      "start": 17.9,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है: content leads",
+      "start": 31,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Calendar पर posts चुनें",
+      "start": 37.4,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Carousel slides, reel frames, 20 का batch",
+      "start": 49.4,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: social posts table, post media, media batch, video frames",
+      "start": 62.7,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-007",
+   "playlist": "B",
+   "order": 1,
+   "path": "B-overview-dashboard-tasks-approvals-activity/MKT-007",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The Marketing Dashboard: KPI cards and insights",
+    "hi": "Marketing Dashboard: KPI cards और insights"
+   },
+   "duration_seconds": {
+    "en": 108.07,
+    "hi": 112.97
+   },
+   "summary": {
+    "en": "The top half of the Marketing Dashboard: seven KPI cards for the last 30 days, the ranked Insights list with its severity icons, and the Inbox and Publishing pipeline cards that jump to the right list.",
+    "hi": "Marketing Dashboard का ऊपरी हिस्सा: पिछले 30 दिनों के सात KPI cards, severity icons वाली Insights की लिस्ट, और Inbox व Publishing pipeline cards जो सही लिस्ट पर ले जाते हैं।"
+   },
+   "tags": [
+    "Marketing",
+    "dashboard",
+    "KPI",
+    "insights",
+    "overview"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_marketing_dashboard",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_marketing_analytics_overview",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.24,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.77,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.26,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 81.95,
+      "time": "1:21",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 100.25,
+      "time": "1:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.88,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.26,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.17,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 86.72,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 105.34,
+      "time": "1:45",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Dashboard is: a 30-day board",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: see what needs attention first",
+      "start": 14.5,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: everyone, at the start of the day",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "The seven KPI cards",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Insights ranked by severity",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "Inbox and Publishing pipeline cards",
+      "start": 66,
+      "time": "1:05",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_marketing_dashboard",
+      "start": 82.2,
+      "time": "1:22",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Dashboard क्या है: 30 दिन का बोर्ड",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: पहले वह देखें जिस पर ध्यान चाहिए",
+      "start": 14.2,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है: सभी, दिन की शुरुआत में",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "सात KPI cards",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Severity के हिसाब से Insights",
+      "start": 51.7,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "Inbox और Publishing pipeline cards",
+      "start": 69.9,
+      "time": "1:09",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_marketing_dashboard",
+      "start": 87,
+      "time": "1:27",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-008",
+   "playlist": "B",
+   "order": 2,
+   "path": "B-overview-dashboard-tasks-approvals-activity/MKT-008",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Dashboard charts, breakdowns and your own layout",
+    "hi": "Dashboard charts, breakdowns और अपना layout"
+   },
+   "duration_seconds": {
+    "en": 105.87,
+    "hi": 112.9
+   },
+   "summary": {
+    "en": "The lower half of the Marketing Dashboard: the daily engagement, leads and clicks chart, clicks over time, busiest links, recent campaigns, where clicks came from, countries, what is set up, engagement by network and automation. Plus Customise layout and Download.",
+    "hi": "Marketing Dashboard का निचला हिस्सा: रोज़ का engagement, leads और clicks chart, clicks over time, busiest links, recent campaigns, clicks कहाँ से आए, देश, क्या सेट है, नेटवर्क के हिसाब से engagement और automation। साथ में Customise layout और Download।"
+   },
+   "tags": [
+    "Marketing",
+    "dashboard",
+    "charts",
+    "breakdowns",
+    "layout"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_marketing_dashboard",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.63,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.22,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.28,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 77.93,
+      "time": "1:17",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 98.09,
+      "time": "1:38",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.94,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.54,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 33.81,
+      "time": "0:33",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.54,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 105.25,
+      "time": "1:45",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the lower half shows",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: find trends and sources",
+      "start": 14.9,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: the weekly review",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Daily chart and clicks over time",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Busiest links, recent campaigns, sources and countries",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "Engagement by network, automation, Customise layout and Download",
+      "start": 62,
+      "time": "1:02",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_marketing_dashboard with days 7, 30 or 90",
+      "start": 78.2,
+      "time": "1:18",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "निचला हिस्सा क्या दिखाता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: trend और source पहचानना",
+      "start": 15.2,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है: हफ़्ते का review",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "रोज़ का chart और clicks over time",
+      "start": 34.1,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Busiest links, recent campaigns, sources और देश",
+      "start": 46.3,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "Network engagement, automation, Customise layout और Download",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_marketing_dashboard, days 7, 30 या 90",
+      "start": 84.8,
+      "time": "1:24",
+      "seg": "s07"
      }
     ]
    },

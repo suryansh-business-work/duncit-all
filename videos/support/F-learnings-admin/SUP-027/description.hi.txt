@@ -1,0 +1,17 @@
+Learnings Videos: table और reach card
+
+Learnings page उन how-to videos की admin list है जो members app में देखते हैं। आप देखेंगे कि views, likes और comments वाला reach card, सबसे ज़्यादा देखे गए videos, और topic, language, status, length और activity columns वाली table कैसे काम करते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:38 आप क्या कर सकते हैं
+1:04 MCP से कैसे करें
+1:16 समापन
+
+MCP tools: support_tutorials_table (सिर्फ़ पढ़ना), support_tutorial_stats (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show the Learnings table sorted by views with status and language."
+
+#Duncit #Support #Learnings #videos #reach #table

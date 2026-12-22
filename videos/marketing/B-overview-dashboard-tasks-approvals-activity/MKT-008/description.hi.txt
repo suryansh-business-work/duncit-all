@@ -1,0 +1,17 @@
+Dashboard charts, breakdowns और अपना layout
+
+Marketing Dashboard का निचला हिस्सा: रोज़ का engagement, leads और clicks chart, clicks over time, busiest links, recent campaigns, clicks कहाँ से आए, देश, क्या सेट है, नेटवर्क के हिसाब से engagement और automation। साथ में Customise layout और Download।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:33 आप क्या कर सकते हैं
+1:24 MCP से कैसे करें
+1:45 समापन
+
+MCP tools: marketing_marketing_dashboard (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Compare dashboard clicks for 7 and 30 days."
+
+#Duncit #Marketing #dashboard #charts #breakdowns #layout

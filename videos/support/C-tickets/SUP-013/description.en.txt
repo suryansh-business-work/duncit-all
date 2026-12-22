@@ -1,0 +1,17 @@
+Creating a ticket for a member
+
+The New Ticket dialog lets an agent log a request that arrived by phone or in person. You see the subject, the category, the rich text description, the attachments and the AI helpers, and why the Create button stays disabled until the form is complete.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:27 Who uses it
+0:36 What you can do
+1:04 Do it with MCP
+1:22 Outro
+
+MCP tools: support_create_ticket (writes)
+Sample prompt: "Create a ticket "Refund not received" in category Payments with this description: ... Ask me for anything missing."
+
+#Duncit #Support #tickets #createticket #description #attachments

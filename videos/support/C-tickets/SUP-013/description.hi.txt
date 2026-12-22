@@ -1,0 +1,17 @@
+Member के लिए ticket बनाना
+
+New Ticket dialog से agent फ़ोन या आमने-सामने आई request को दर्ज कर सकता है। आप देखेंगे कि subject, category, rich text description, attachments और AI helpers क्या हैं, और form पूरा होने तक Create बटन disabled क्यों रहता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:40 आप क्या कर सकते हैं
+1:10 MCP से कैसे करें
+1:27 समापन
+
+MCP tools: support_create_ticket (बदलाव)
+सैंपल प्रॉम्प्ट: "Create a ticket "Refund not received" in category Payments with this description: ... Ask me for anything missing."
+
+#Duncit #Support #tickets #createticket #description #attachments

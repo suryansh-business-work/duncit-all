@@ -1,0 +1,63 @@
+{
+  "id": "CRM-023",
+  "lang": "en",
+  "duration": 106.33,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.22,
+      "text": "This is the host form. It captures what a host can run, who they reach and what they can spend. There are twelve sections."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.88,
+      "end": 21.74,
+      "text": "Knowing the budget and the timeline up front lets onboarding plan the first event with the host."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.39,
+      "end": 26.42,
+      "text": "Onboarding adding a new host with a budget and a date in mind."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.09,
+      "end": 41.92,
+      "text": "Basic Details has the super category, host name, host type, the organisation and the city; the star marks what is required. Contact Details holds a name, role, mobile, WhatsApp and email."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.58,
+      "end": 56.44,
+      "text": "Event Preferences says what the host wants to run and for how many people. Budget and Revenue holds the budget range and revenue model. Timeline holds the preferred date, day and time slot."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 57.09,
+      "end": 77.13,
+      "text": "Social, Reach, Website and Services Offered show where the host is found and what they do. Photo and Tags, and Custom Fields, are extras. Internal Tracking holds status, priority, source and owner. Create and Continue saves and keeps you on the lead."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 77.78,
+      "end": 98.97,
+      "text": "With MCP, ask for a host lead for a yoga instructor in Pune with a budget of five thousand. The assistant reads the allowed values with crm_crm_lead_config, then crm_create_host_lead creates it, and crm_update_host_lead changes it later. Both write, so they ask for a reason."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 100.64,
+      "end": 105.43,
+      "text": "Next, the Ecomm Leads list. Thanks for watching."
+    }
+  ]
+}

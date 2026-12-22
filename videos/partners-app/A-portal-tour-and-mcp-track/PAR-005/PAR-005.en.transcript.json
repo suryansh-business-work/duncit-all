@@ -1,0 +1,56 @@
+{
+  "id": "PAR-005",
+  "lang": "en",
+  "duration": 94.57,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 23.2,
+      "text": "This is Brand Studio, the workspace for Partner Brands in the Partners console. Its pages live under partners-app dot duncit dot com slash ecomm-brand. It is not the Duncit store at ecomm dot duncit dot com, which is a separate product."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 23.86,
+      "end": 37.58,
+      "text": "Why does it exist? A brand sells its own products in Duncit pods. Here it lists them, ships the orders, handles returns and gets paid, with its own payment and shipping accounts."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 38.23,
+      "end": 47.37,
+      "text": "Approved brand managers use it. Someone without the brand role sees Become an E-Commerce Brand Partner in the sidebar instead."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 48.03,
+      "end": 57.55,
+      "text": "Insights holds the Dashboard. Brands holds Your Brands, Integrations for Razorpay and ShipRocket, and ShipRocket Pickup Addresses."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 58.21,
+      "end": 72,
+      "text": "Orders holds Brand Orders, Product Returns and Deletion Refunds, the buyers refunded when a brand or product is deleted. Finance holds Withdrawal. Open Your Brands to see the brand table."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 72.66,
+      "end": 88.3,
+      "text": "With MCP, ask: show my brands and their go-live status. The assistant calls partner brand my ecomm brands, which only reads. Partner Brand tools start with partner brand, never with ecomm store."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 89.97,
+      "end": 91.55,
+      "text": "Thanks for watching."
+    }
+  ]
+}

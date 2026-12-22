@@ -1,0 +1,56 @@
+{
+  "id": "SUP-017",
+  "lang": "hi",
+  "duration": 95.42,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.16,
+      "text": "हर ticket पर header के तीन dots Export transcript menu खोलते हैं। यह पूरी बातचीत को फ़ाइल में बदलता है, या किसी email address पर भेजता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.82,
+      "end": 26.14,
+      "text": "टीमों को compliance के लिए, किसी दूसरी टीम को handover देने के लिए, या member को तय बातों का रिकॉर्ड भेजने के लिए एक कॉपी चाहिए होती है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.79,
+      "end": 39.89,
+      "text": "जब कोई माँगे तब agent या manager इसे इस्तेमाल करता है। यह ticket पर read action है, पर email वाला विकल्प बातचीत Duncit के बाहर भेजता है, इसलिए दबाने से पहले सोचिए।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.55,
+      "end": 60.7,
+      "text": "Menu में तीन विकल्प हैं। Download dot txt सादा text file देता है। Download dot docx formatting के साथ Word file देता है। Email transcript एक address माँगता है और बातचीत को Word file के रूप में भेजता है। मैं सिर्फ़ menu देखकर उसे बंद करता हूँ।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 61.36,
+      "end": 72.8,
+      "text": "Email भेजने के बाद नीचे एक message बताता है कि वह किसे गया। अगर address गलत हो तो कुछ वापस नहीं लिया जा सकता, इसलिए पहले recipient जाँच लीजिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 73.45,
+      "end": 89.17,
+      "text": "MCP में support ticket transcript बातचीत को text के रूप में पढ़ता है। Support email ticket transcript उसे किसी address पर भेजता है, Duncit के बाहर। इसमें confirm flag नहीं है, इसलिए पहले चैट में हाँ कहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 90.82,
+      "end": 92.92,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Payment Release Detail: बिल, शर्तें और फंडिंग शॉर्टफॉल
+
+Payment Release डिटेल पेज वह जगह है जहाँ अप्रूवल से पहले pod की जाँच होती है। इस वीडियो में टोटल हेडर, agreed terms और बिल लिंक के साथ venue bill सारांश, kind व status चिप, release ID और approved amount वाली पेआउट लिस्ट, settlement स्प्लिट और pod media एरिया दिखाया गया है। नाम और ईमेल ब्लर हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:37 कौन इस्तेमाल करता है
+0:48 आप क्या कर सकते हैं
+1:28 MCP से कैसे करें
+1:48 समापन
+
+MCP tools: finance_pod_payment_release (सिर्फ़ पढ़ना), finance_pod_finance_breakdown (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Open payment release <id> and tell me whether payouts exceed what the pod collected."
+
+#Duncit #Finance #paymentrelease #venuebill #agreedterms #payouts #MCP

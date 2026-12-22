@@ -1,0 +1,56 @@
+{
+  "id": "PAR-006",
+  "lang": "hi",
+  "duration": 113.82,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 21.86,
+      "text": "Partners MCP connector किसी AI assistant, जैसे Claude या ChatGPT, को वही tools इस्तेमाल करने देता है जो आपके Partners screens पर हैं। इसका address है mcp dot duncit dot com slash partners slash mcp।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 22.52,
+      "end": 32.48,
+      "text": "इसे क्यों इस्तेमाल करें? आप सीधे शब्दों में पूछ सकते हैं, जैसे कौन से booking requests बाकी हैं, पाँच पेज click करने की बजाय।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 33.14,
+      "end": 50.21,
+      "text": "Venue owners, hosts, club admins और brand managers जो पहले से कोई AI app इस्तेमाल करते हैं। Assistant आपकी तरह काम करता है, इसलिए वही देखता है जो आपके roles allow करते हैं। आपके roles यहाँ Access roles में दिखते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 50.87,
+      "end": 69.47,
+      "text": "Claude या ChatGPT में उस address के साथ एक custom connector जोड़िए। Duncit का sign-in पेज खुलता है: अपना normal login इस्तेमाल कीजिए। फिर read-only चुनिए, या read and write, अगर आप चाहते हैं कि assistant आपकी हाँ के बाद चीज़ें बदल सके।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 70.12,
+      "end": 88.12,
+      "text": "AI usage tab दिखाता है कि assistants ने आपके लिए कितना इस्तेमाल किया। तीन tools से शुरू कीजिए: mcp whoami बताता है आप कौन हैं, mcp list tools हर tool category के हिसाब से दिखाता है, और mcp search tools एक शब्द से tool ढूँढता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 88.77,
+      "end": 107.54,
+      "text": "आज़माइए: पूछिए मैं यहाँ कौन हूँ और क्या कर सकता हूँ। Assistant mcp whoami चलाता है, फिर mcp list tools। दोनों सिर्फ़ पढ़ते हैं। Venue tools venues से, host tools hosts से, और brand tools partner brand से शुरू होते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 109.22,
+      "end": 111.32,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

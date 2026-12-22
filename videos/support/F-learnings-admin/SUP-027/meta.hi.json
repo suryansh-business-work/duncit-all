@@ -1,0 +1,164 @@
+{
+  "id": "SUP-027",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Learnings page उन how-to videos की admin list है जो members app में देखते हैं। आप देखेंगे कि views, likes और comments वाला reach card, सबसे ज़्यादा देखे गए videos, और topic, language, status, length और activity columns वाली table कैसे काम करते हैं।",
+  "covers": [
+    {
+      "topic": "Reach card: members, views, likes, comments, published, most watched",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: what exists, in which language, how it performs",
+      "start": 21,
+      "time": "0:21",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "Table columns: topic, language, status, length, activity",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Search; Insights and Settings buttons",
+      "start": 53.4,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_tutorials_table, support_tutorial_stats",
+      "start": 65.2,
+      "time": "1:05",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 81.13,
+  "title": "Learnings Videos: table और reach card",
+  "description": "Learnings page उन how-to videos की admin list है जो members app में देखते हैं। आप देखेंगे कि views, likes और comments वाला reach card, सबसे ज़्यादा देखे गए videos, और topic, language, status, length और activity columns वाली table कैसे काम करते हैं।",
+  "labels": [
+    "Support",
+    "Learnings",
+    "videos",
+    "reach",
+    "table"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.7,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.8,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.27,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 64.94,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 76.25,
+      "time": "1:16",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_tutorials_table",
+      "mode": "R"
+    },
+    {
+      "name": "support_tutorial_stats",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the Learnings table sorted by views with status and language.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-027.hi.1080p.mp4",
+    "SUP-027.hi.720p.mp4",
+    "SUP-027.hi.480p.mp4",
+    "SUP-027.hi.360p.mp4",
+    "SUP-027.hi.srt",
+    "SUP-027.hi.vtt",
+    "SUP-027.hi.transcript.txt",
+    "SUP-027.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-027.hi.1080p.mp4",
+      "bytes": 13516639
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-027.hi.720p.mp4",
+      "bytes": 6098606
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-027.hi.480p.mp4",
+      "bytes": 3370640
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-027.hi.360p.mp4",
+      "bytes": 2153174
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:45:42.370Z",
+  "playlist_dir": "F-learnings-admin"
+}

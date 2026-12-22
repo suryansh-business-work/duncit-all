@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:05.853 --> 00:00:11.878
+Every Partners MCP call passes three guard
+rails: your own permissions on the server,
+
+2
+00:00:11.903 --> 00:00:16.171
+a reason for every change,
+and your yes before anything destructive
+
+3
+00:00:16.191 --> 00:00:17.441
+or about money.
+
+4
+00:00:18.240 --> 00:00:19.140
+Why?
+
+5
+00:00:19.615 --> 00:00:25.053
+An assistant must never cancel a pod with
+real members or move money by mistake.
+
+6
+00:00:25.728 --> 00:00:28.102
+Here are real pods at a venue.
+
+7
+00:00:28.765 --> 00:00:33.277
+A cancel would refund every attendee,
+so it needs a clear yes.
+
+8
+00:00:34.078 --> 00:00:39.158
+This matters for anyone who connects an AI
+to partner work: venue owners,
+
+9
+00:00:39.178 --> 00:00:42.178
+hosts, club admins and brand managers.
+
+10
+00:00:42.976 --> 00:00:44.676
+First, permissions.
+
+11
+00:00:45.326 --> 00:00:48.151
+The assistant acts as you and never more.
+
+12
+00:00:48.839 --> 00:00:52.976
+If your account cannot see a venue,
+neither can the AI.
+
+13
+00:00:53.664 --> 00:00:56.451
+Reads like listing pods run freely.
+
+14
+00:00:57.139 --> 00:01:02.801
+Every write must carry an mcp reason,
+one sentence saved in the activity log.
+
+15
+00:01:03.593 --> 00:01:05.418
+Second, confirmation.
+
+16
+00:01:06.081 --> 00:01:10.898
+Tools that cancel, delete,
+refund or withdraw refuse until you say
+
+17
+00:01:10.918 --> 00:01:14.331
+yes and the assistant passes mcp confirm.
+
+18
+00:01:14.993 --> 00:01:20.373
+Third, missing values are refused with a
+field error; the AI must ask you,
+
+19
+00:01:20.393 --> 00:01:21.418
+never guess.
+
+20
+00:01:22.081 --> 00:01:27.481
+Passwords, OTPs, bank details and counter
+payments have no tool at all.
+
+21
+00:01:28.273 --> 00:01:31.498
+Try: describe the venue cancel pod tool.
+
+22
+00:01:32.161 --> 00:01:37.828
+The assistant calls mcp describe tool,
+which only reads, and shows that venues
+
+23
+00:01:37.848 --> 00:01:41.373
+venue cancel pod needs a reason and your
+confirmation.
+
+24
+00:01:42.048 --> 00:01:44.036
+Describing it runs nothing.
+
+25
+00:01:45.844 --> 00:01:47.282
+Thanks for watching.

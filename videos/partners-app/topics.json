@@ -540,6 +540,486 @@
    "time": "1:16",
    "playlist": "A",
    "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What Brand Studio is, and what it is not",
+   "language": "en",
+   "video": "PAR-005",
+   "title": "Partner Brand Studio tour",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: list, ship and settle your products",
+   "language": "en",
+   "video": "PAR-005",
+   "title": "Partner Brand Studio tour",
+   "start": 23.9,
+   "time": "0:23",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who uses it: brand managers",
+   "language": "en",
+   "video": "PAR-005",
+   "title": "Partner Brand Studio tour",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Groups: Insights and Brands",
+   "language": "en",
+   "video": "PAR-005",
+   "title": "Partner Brand Studio tour",
+   "start": 48,
+   "time": "0:48",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Groups: Orders and Finance; Your Brands",
+   "language": "en",
+   "video": "PAR-005",
+   "title": "Partner Brand Studio tour",
+   "start": 58.2,
+   "time": "0:58",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: partner_brand_my_ecomm_brands",
+   "language": "en",
+   "video": "PAR-005",
+   "title": "Partner Brand Studio tour",
+   "start": 72.7,
+   "time": "1:12",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What Brand Studio is, and what it is not",
+   "language": "hi",
+   "video": "PAR-005",
+   "title": "Partner Brand Studio का टूर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: list, ship and settle your products",
+   "language": "hi",
+   "video": "PAR-005",
+   "title": "Partner Brand Studio का टूर",
+   "start": 22.6,
+   "time": "0:22",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who uses it: brand managers",
+   "language": "hi",
+   "video": "PAR-005",
+   "title": "Partner Brand Studio का टूर",
+   "start": 37.5,
+   "time": "0:37",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Groups: Insights and Brands",
+   "language": "hi",
+   "video": "PAR-005",
+   "title": "Partner Brand Studio का टूर",
+   "start": 48.2,
+   "time": "0:48",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Groups: Orders and Finance; Your Brands",
+   "language": "hi",
+   "video": "PAR-005",
+   "title": "Partner Brand Studio का टूर",
+   "start": 58,
+   "time": "0:58",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: partner_brand_my_ecomm_brands",
+   "language": "hi",
+   "video": "PAR-005",
+   "title": "Partner Brand Studio का टूर",
+   "start": 73.3,
+   "time": "1:13",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What the Partners MCP connector is",
+   "language": "en",
+   "video": "PAR-006",
+   "title": "Connect the Partners MCP to Claude or ChatGPT",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: ask in words instead of clicking",
+   "language": "en",
+   "video": "PAR-006",
+   "title": "Connect the Partners MCP to Claude or ChatGPT",
+   "start": 21.1,
+   "time": "0:21",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who: any partner, acting with their own roles",
+   "language": "en",
+   "video": "PAR-006",
+   "title": "Connect the Partners MCP to Claude or ChatGPT",
+   "start": 30.7,
+   "time": "0:30",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Add the connector and sign in",
+   "language": "en",
+   "video": "PAR-006",
+   "title": "Connect the Partners MCP to Claude or ChatGPT",
+   "start": 46.8,
+   "time": "0:46",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "AI usage and the first three tools",
+   "language": "en",
+   "video": "PAR-006",
+   "title": "Connect the Partners MCP to Claude or ChatGPT",
+   "start": 64.1,
+   "time": "1:04",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools",
+   "language": "en",
+   "video": "PAR-006",
+   "title": "Connect the Partners MCP to Claude or ChatGPT",
+   "start": 80.6,
+   "time": "1:20",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What the Partners MCP connector is",
+   "language": "hi",
+   "video": "PAR-006",
+   "title": "Partners MCP को Claude या ChatGPT से connect करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: ask in words instead of clicking",
+   "language": "hi",
+   "video": "PAR-006",
+   "title": "Partners MCP को Claude या ChatGPT से connect करें",
+   "start": 22.5,
+   "time": "0:22",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who: any partner, acting with their own roles",
+   "language": "hi",
+   "video": "PAR-006",
+   "title": "Partners MCP को Claude या ChatGPT से connect करें",
+   "start": 33.1,
+   "time": "0:33",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Add the connector and sign in",
+   "language": "hi",
+   "video": "PAR-006",
+   "title": "Partners MCP को Claude या ChatGPT से connect करें",
+   "start": 50.9,
+   "time": "0:50",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "AI usage and the first three tools",
+   "language": "hi",
+   "video": "PAR-006",
+   "title": "Partners MCP को Claude या ChatGPT से connect करें",
+   "start": 70.1,
+   "time": "1:10",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools",
+   "language": "hi",
+   "video": "PAR-006",
+   "title": "Partners MCP को Claude या ChatGPT से connect करें",
+   "start": 88.8,
+   "time": "1:28",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What the three guard rails are",
+   "language": "en",
+   "video": "PAR-007",
+   "title": "MCP safety: permissions, reason and confirmation",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: real pods, real members, real money",
+   "language": "en",
+   "video": "PAR-007",
+   "title": "MCP safety: permissions, reason and confirmation",
+   "start": 18.2,
+   "time": "0:18",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who: everyone who connects an AI",
+   "language": "en",
+   "video": "PAR-007",
+   "title": "MCP safety: permissions, reason and confirmation",
+   "start": 34,
+   "time": "0:34",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Permissions and the reason on every write",
+   "language": "en",
+   "video": "PAR-007",
+   "title": "MCP safety: permissions, reason and confirmation",
+   "start": 42.9,
+   "time": "0:42",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Confirmation, validation and tools that do not exist",
+   "language": "en",
+   "video": "PAR-007",
+   "title": "MCP safety: permissions, reason and confirmation",
+   "start": 63.6,
+   "time": "1:03",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_describe_tool, venues_venue_cancel_pod",
+   "language": "en",
+   "video": "PAR-007",
+   "title": "MCP safety: permissions, reason and confirmation",
+   "start": 88.2,
+   "time": "1:28",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What the three guard rails are",
+   "language": "hi",
+   "video": "PAR-007",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: real pods, real members, real money",
+   "language": "hi",
+   "video": "PAR-007",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 19.1,
+   "time": "0:19",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who: everyone who connects an AI",
+   "language": "hi",
+   "video": "PAR-007",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 36.2,
+   "time": "0:36",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Permissions and the reason on every write",
+   "language": "hi",
+   "video": "PAR-007",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 46,
+   "time": "0:46",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Confirmation, validation and tools that do not exist",
+   "language": "hi",
+   "video": "PAR-007",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 68.6,
+   "time": "1:08",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_describe_tool, venues_venue_cancel_pod",
+   "language": "hi",
+   "video": "PAR-007",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 96.4,
+   "time": "1:36",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What the morning brief is",
+   "language": "en",
+   "video": "PAR-008",
+   "title": "Flagship prompt: venue owner morning brief",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: skip five pages every morning",
+   "language": "en",
+   "video": "PAR-008",
+   "title": "Flagship prompt: venue owner morning brief",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who: owners and managers",
+   "language": "en",
+   "video": "PAR-008",
+   "title": "Flagship prompt: venue owner morning brief",
+   "start": 28,
+   "time": "0:28",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Source pages: dashboard and requests",
+   "language": "en",
+   "video": "PAR-008",
+   "title": "Flagship prompt: venue owner morning brief",
+   "start": 32.9,
+   "time": "0:32",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Source pages: pods and earnings",
+   "language": "en",
+   "video": "PAR-008",
+   "title": "Flagship prompt: venue owner morning brief",
+   "start": 43.6,
+   "time": "0:43",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: venues_venue_slot_request_count, venues_my_venue_upcoming_bookings, venues_venue_pods_summary, finance_my_venue_earnings_summary",
+   "language": "en",
+   "video": "PAR-008",
+   "title": "Flagship prompt: venue owner morning brief",
+   "start": 60.6,
+   "time": "1:00",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What the morning brief is",
+   "language": "hi",
+   "video": "PAR-008",
+   "title": "Flagship prompt: venue owner का सुबह का brief",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: skip five pages every morning",
+   "language": "hi",
+   "video": "PAR-008",
+   "title": "Flagship prompt: venue owner का सुबह का brief",
+   "start": 17,
+   "time": "0:16",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who: owners and managers",
+   "language": "hi",
+   "video": "PAR-008",
+   "title": "Flagship prompt: venue owner का सुबह का brief",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Source pages: dashboard and requests",
+   "language": "hi",
+   "video": "PAR-008",
+   "title": "Flagship prompt: venue owner का सुबह का brief",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Source pages: pods and earnings",
+   "language": "hi",
+   "video": "PAR-008",
+   "title": "Flagship prompt: venue owner का सुबह का brief",
+   "start": 43,
+   "time": "0:42",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: venues_venue_slot_request_count, venues_my_venue_upcoming_bookings, venues_venue_pods_summary, finance_my_venue_earnings_summary",
+   "language": "hi",
+   "video": "PAR-008",
+   "title": "Flagship prompt: venue owner का सुबह का brief",
+   "start": 61.4,
+   "time": "1:01",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
   }
  ]
 }

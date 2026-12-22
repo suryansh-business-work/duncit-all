@@ -1,0 +1,165 @@
+{
+  "id": "PAR-007",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल टूर और MCP ट्रैक"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "Partners MCP की हर call पर तीन guard rails: server पर permissions, हर बदलाव पर reason, और किसी भी destructive या पैसे वाले काम से पहले हाँ। साथ में वे tools जो जानबूझकर नहीं बनाए गए।",
+  "covers": [
+    {
+      "topic": "What the three guard rails are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: real pods, real members, real money",
+      "start": 19.1,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: everyone who connects an AI",
+      "start": 36.2,
+      "time": "0:36",
+      "seg": "s03"
+    },
+    {
+      "topic": "Permissions and the reason on every write",
+      "start": 46,
+      "time": "0:46",
+      "seg": "s04"
+    },
+    {
+      "topic": "Confirmation, validation and tools that do not exist",
+      "start": 68.6,
+      "time": "1:08",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: mcp_describe_tool, venues_venue_cancel_pod",
+      "start": 96.4,
+      "time": "1:36",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 119.83,
+  "title": "MCP safety: permission, reason और confirmation",
+  "description": "Partners MCP की हर call पर तीन guard rails: server पर permissions, हर बदलाव पर reason, और किसी भी destructive या पैसे वाले काम से पहले हाँ। साथ में वे tools जो जानबूझकर नहीं बनाए गए।",
+  "labels": [
+    "Partners App",
+    "MCP",
+    "safety",
+    "permissions",
+    "confirmation"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.81,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 35.92,
+      "time": "0:35",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 45.71,
+      "time": "0:45",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 96.05,
+      "time": "1:36",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 114.92,
+      "time": "1:54",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_describe_tool",
+      "mode": "R"
+    },
+    {
+      "name": "venues_venue_cancel_pod",
+      "mode": "W+C"
+    }
+  ],
+  "mcp_sample_prompt": "Describe the venue cancel pod tool and what it needs.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "PAR-007.hi.1080p.mp4",
+    "PAR-007.hi.720p.mp4",
+    "PAR-007.hi.480p.mp4",
+    "PAR-007.hi.360p.mp4",
+    "PAR-007.hi.srt",
+    "PAR-007.hi.vtt",
+    "PAR-007.hi.transcript.txt",
+    "PAR-007.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-007.hi.1080p.mp4",
+      "bytes": 16676970
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-007.hi.720p.mp4",
+      "bytes": 7791841
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-007.hi.480p.mp4",
+      "bytes": 4312622
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-007.hi.360p.mp4",
+      "bytes": 2773512
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:44:17.166Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track",
+  "needs_decision": "Live AI-client calls (a write asking for a reason, a cancel waiting for yes) were not run on production; the video shows the venue pods screen and the MCP overlay with mcp_describe_tool only."
+}

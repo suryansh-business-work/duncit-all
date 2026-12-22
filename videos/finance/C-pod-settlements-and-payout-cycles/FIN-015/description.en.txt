@@ -1,0 +1,17 @@
+Payout Cycles: immediate, weekly and month end
+
+Payout Cycles is the global schedule that decides when approved venue and host payouts are sent. This video shows the Venue payout and Host payout modes (Immediate, Weekly, Month end), what each mode means, and the Save cycle button, which was never pressed on the live portal.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:26 Who uses it
+0:35 What you can do
+1:11 Do it with MCP
+1:31 Outro
+
+MCP tools: finance_finance_settings (read-only), finance_update_finance_settings (writes)
+Sample prompt: "What are the current venue and host payout modes? Do not change anything."
+
+#Duncit #Finance #payoutcycles #schedule #venuepayout #hostpayout #MCP

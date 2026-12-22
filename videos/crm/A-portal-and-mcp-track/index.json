@@ -261,6 +261,634 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "CRM-002",
+   "playlist": "A",
+   "order": 2,
+   "path": "A-portal-and-mcp-track/CRM-002",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+    "hi": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू"
+   },
+   "duration_seconds": {
+    "en": 113.87,
+    "hi": 122.17
+   },
+   "summary": {
+    "en": "Header search, Apps drawer, Appearance (light, dark, colours), staff chat, account menu, and mcp_whoami for the signed-in identity.",
+    "hi": "हेडर सर्च, Apps ड्रॉअर, Appearance (लाइट, डार्क, रंग), स्टाफ चैट, अकाउंट मेन्यू, और साइन-इन पहचान के लिए mcp_whoami।"
+   },
+   "tags": [
+    "CRM",
+    "shell",
+    "header",
+    "search",
+    "apps drawer",
+    "theme",
+    "appearance",
+    "staff chat",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.34,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.49,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.95,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 92.21,
+      "time": "1:32",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 105.45,
+      "time": "1:45",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.87,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 37.89,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 97.76,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 113.47,
+      "time": "1:53",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Header bar: what is in it",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Header search: jump to any page",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Apps drawer: File Manager, Chat, Jump to Portal, Ask Bot",
+      "start": 49.6,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "Appearance: light, dark and colour themes",
+      "start": 62.1,
+      "time": "1:02",
+      "seg": "s06"
+     },
+     {
+      "topic": "Staff chat icon and account menu (Profile, Logout)",
+      "start": 79.1,
+      "time": "1:19",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: who am I signed in as (mcp_whoami)",
+      "start": 92.5,
+      "time": "1:32",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हेडर पट्टी: इसमें क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "हेडर सर्च: किसी भी पेज पर जाना",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Apps ड्रॉअर: File Manager, Chat, Jump to Portal, Ask Bot",
+      "start": 51.8,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "Appearance: लाइट, डार्क और रंग थीम",
+      "start": 66,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "स्टाफ चैट आइकन और अकाउंट मेन्यू (Profile, Logout)",
+      "start": 83.1,
+      "time": "1:23",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: मैं किस अकाउंट से साइन इन हूँ (mcp_whoami)",
+      "start": 98.1,
+      "time": "1:38",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-005",
+   "playlist": "A",
+   "order": 5,
+   "path": "A-portal-and-mcp-track/CRM-005",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Flagship prompt 1: find new leads with AI, review, then add",
+    "hi": "फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें"
+   },
+   "duration_seconds": {
+    "en": 113.37,
+    "hi": 120.7
+   },
+   "summary": {
+    "en": "Lead Research review queue and Discoveries, and the find, review, then add flow with six MCP tools; add_qualified_leads needs your yes.",
+    "hi": "Lead Research की review queue और Discoveries, और छह MCP tool के साथ खोजें, रिव्यू करें, फिर जोड़ें का फ़्लो; add_qualified_leads के लिए आपकी हाँ ज़रूरी है।"
+   },
+   "tags": [
+    "CRM",
+    "MCP",
+    "Lead Research",
+    "discovery",
+    "review queue",
+    "quality score",
+    "flagship prompt",
+    "add_qualified_leads"
+   ],
+   "mcp_tools": [
+    {
+     "name": "search_crm_leads",
+     "mode": "R"
+    },
+    {
+     "name": "discover_external_leads",
+     "mode": "W"
+    },
+    {
+     "name": "get_lead_search_job_status",
+     "mode": "R"
+    },
+    {
+     "name": "save_lead_candidates",
+     "mode": "W"
+    },
+    {
+     "name": "verify_lead_evidence",
+     "mode": "W"
+    },
+    {
+     "name": "add_qualified_leads",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 21.35,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.64,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 40.26,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 81.42,
+      "time": "1:21",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 104.27,
+      "time": "1:44",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 22.07,
+      "time": "0:22",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.64,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 44.16,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 88.51,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 111.72,
+      "time": "1:51",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Flagship prompt 1: what it does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Lead Research review queue: score, qualification, origin, status",
+      "start": 40.6,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Discoveries: what each search found",
+      "start": 61,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: find, review, then add (six tools, one yes)",
+      "start": 81.7,
+      "time": "1:21",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "फ्लैगशिप प्रॉम्प्ट 1: यह क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Lead Research review queue: score, qualification, origin, status",
+      "start": 44.5,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "Discoveries: हर सर्च में क्या मिला",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: खोजें, रिव्यू करें, फिर जोड़ें (छह tool, एक हाँ)",
+      "start": 88.8,
+      "time": "1:28",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-006",
+   "playlist": "A",
+   "order": 6,
+   "path": "A-portal-and-mcp-track/CRM-006",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Flagship prompt 2: a morning CRM briefing in one question",
+    "hi": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग"
+   },
+   "duration_seconds": {
+    "en": 116.83,
+    "hi": 118.3
+   },
+   "summary": {
+    "en": "A one-question morning briefing: Leads Dashboard, Funnel bottleneck, Reminders and your own activity, with four read-only MCP tools.",
+    "hi": "एक सवाल में सुबह की ब्रीफिंग: Leads Dashboard, Funnel bottleneck, Reminders और आपकी अपनी गतिविधि, चार सिर्फ़-पढ़ने वाले MCP tool के साथ।"
+   },
+   "tags": [
+    "CRM",
+    "MCP",
+    "briefing",
+    "Leads Dashboard",
+    "funnel",
+    "reminders",
+    "flagship prompt",
+    "read-only"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_my_activity",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_leads_dashboard",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_lead_funnel",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_reminders",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 23.08,
+      "time": "0:23",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.45,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.65,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 90.8,
+      "time": "1:30",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 110.28,
+      "time": "1:50",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 24.19,
+      "time": "0:24",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.52,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.1,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 93.22,
+      "time": "1:33",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 112.4,
+      "time": "1:52",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Morning briefing: what it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Leads Dashboard totals",
+      "start": 37.9,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Funnel: the bottleneck stage",
+      "start": 53.3,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "Reminders: overdue and due today",
+      "start": 66.8,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "Your own activity",
+      "start": 78.1,
+      "time": "1:18",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: the four read-only briefing tools",
+      "start": 91.1,
+      "time": "1:31",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "सुबह की ब्रीफिंग: यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Leads Dashboard के कुल आँकड़े",
+      "start": 39.4,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Funnel: bottleneck stage",
+      "start": 54,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "Reminders: बकाया और आज के",
+      "start": 69.4,
+      "time": "1:09",
+      "seg": "s06"
+     },
+     {
+      "topic": "आपकी अपनी गतिविधि",
+      "start": 82.5,
+      "time": "1:22",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: ब्रीफिंग के चार सिर्फ़-पढ़ने वाले tool",
+      "start": 93.5,
+      "time": "1:33",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -461,6 +1089,326 @@
    "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
    "start": 133,
    "time": "2:12",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Header bar: what is in it",
+   "language": "en",
+   "video": "CRM-002",
+   "title": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Header search: jump to any page",
+   "language": "en",
+   "video": "CRM-002",
+   "title": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+   "start": 38.3,
+   "time": "0:38",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Apps drawer: File Manager, Chat, Jump to Portal, Ask Bot",
+   "language": "en",
+   "video": "CRM-002",
+   "title": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+   "start": 49.6,
+   "time": "0:49",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Appearance: light, dark and colour themes",
+   "language": "en",
+   "video": "CRM-002",
+   "title": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+   "start": 62.1,
+   "time": "1:02",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Staff chat icon and account menu (Profile, Logout)",
+   "language": "en",
+   "video": "CRM-002",
+   "title": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+   "start": 79.1,
+   "time": "1:19",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: who am I signed in as (mcp_whoami)",
+   "language": "en",
+   "video": "CRM-002",
+   "title": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+   "start": 92.5,
+   "time": "1:32",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "हेडर पट्टी: इसमें क्या है",
+   "language": "hi",
+   "video": "CRM-002",
+   "title": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "हेडर सर्च: किसी भी पेज पर जाना",
+   "language": "hi",
+   "video": "CRM-002",
+   "title": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Apps ड्रॉअर: File Manager, Chat, Jump to Portal, Ask Bot",
+   "language": "hi",
+   "video": "CRM-002",
+   "title": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू",
+   "start": 51.8,
+   "time": "0:51",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Appearance: लाइट, डार्क और रंग थीम",
+   "language": "hi",
+   "video": "CRM-002",
+   "title": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू",
+   "start": 66,
+   "time": "1:06",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "स्टाफ चैट आइकन और अकाउंट मेन्यू (Profile, Logout)",
+   "language": "hi",
+   "video": "CRM-002",
+   "title": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू",
+   "start": 83.1,
+   "time": "1:23",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: मैं किस अकाउंट से साइन इन हूँ (mcp_whoami)",
+   "language": "hi",
+   "video": "CRM-002",
+   "title": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू",
+   "start": 98.1,
+   "time": "1:38",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Flagship prompt 1: what it does",
+   "language": "en",
+   "video": "CRM-005",
+   "title": "Flagship prompt 1: find new leads with AI, review, then add",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Lead Research review queue: score, qualification, origin, status",
+   "language": "en",
+   "video": "CRM-005",
+   "title": "Flagship prompt 1: find new leads with AI, review, then add",
+   "start": 40.6,
+   "time": "0:40",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Discoveries: what each search found",
+   "language": "en",
+   "video": "CRM-005",
+   "title": "Flagship prompt 1: find new leads with AI, review, then add",
+   "start": 61,
+   "time": "1:01",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: find, review, then add (six tools, one yes)",
+   "language": "en",
+   "video": "CRM-005",
+   "title": "Flagship prompt 1: find new leads with AI, review, then add",
+   "start": 81.7,
+   "time": "1:21",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "फ्लैगशिप प्रॉम्प्ट 1: यह क्या करता है",
+   "language": "hi",
+   "video": "CRM-005",
+   "title": "फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Lead Research review queue: score, qualification, origin, status",
+   "language": "hi",
+   "video": "CRM-005",
+   "title": "फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें",
+   "start": 44.5,
+   "time": "0:44",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Discoveries: हर सर्च में क्या मिला",
+   "language": "hi",
+   "video": "CRM-005",
+   "title": "फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें",
+   "start": 65.7,
+   "time": "1:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: खोजें, रिव्यू करें, फिर जोड़ें (छह tool, एक हाँ)",
+   "language": "hi",
+   "video": "CRM-005",
+   "title": "फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें",
+   "start": 88.8,
+   "time": "1:28",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Morning briefing: what it is",
+   "language": "en",
+   "video": "CRM-006",
+   "title": "Flagship prompt 2: a morning CRM briefing in one question",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Leads Dashboard totals",
+   "language": "en",
+   "video": "CRM-006",
+   "title": "Flagship prompt 2: a morning CRM briefing in one question",
+   "start": 37.9,
+   "time": "0:37",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Funnel: the bottleneck stage",
+   "language": "en",
+   "video": "CRM-006",
+   "title": "Flagship prompt 2: a morning CRM briefing in one question",
+   "start": 53.3,
+   "time": "0:53",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Reminders: overdue and due today",
+   "language": "en",
+   "video": "CRM-006",
+   "title": "Flagship prompt 2: a morning CRM briefing in one question",
+   "start": 66.8,
+   "time": "1:06",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Your own activity",
+   "language": "en",
+   "video": "CRM-006",
+   "title": "Flagship prompt 2: a morning CRM briefing in one question",
+   "start": 78.1,
+   "time": "1:18",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: the four read-only briefing tools",
+   "language": "en",
+   "video": "CRM-006",
+   "title": "Flagship prompt 2: a morning CRM briefing in one question",
+   "start": 91.1,
+   "time": "1:31",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "सुबह की ब्रीफिंग: यह क्या है",
+   "language": "hi",
+   "video": "CRM-006",
+   "title": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Leads Dashboard के कुल आँकड़े",
+   "language": "hi",
+   "video": "CRM-006",
+   "title": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग",
+   "start": 39.4,
+   "time": "0:39",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Funnel: bottleneck stage",
+   "language": "hi",
+   "video": "CRM-006",
+   "title": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग",
+   "start": 54,
+   "time": "0:53",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Reminders: बकाया और आज के",
+   "language": "hi",
+   "video": "CRM-006",
+   "title": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग",
+   "start": 69.4,
+   "time": "1:09",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "आपकी अपनी गतिविधि",
+   "language": "hi",
+   "video": "CRM-006",
+   "title": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग",
+   "start": 82.5,
+   "time": "1:22",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: ब्रीफिंग के चार सिर्फ़-पढ़ने वाले tool",
+   "language": "hi",
+   "video": "CRM-006",
+   "title": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग",
+   "start": 93.5,
+   "time": "1:33",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
   }

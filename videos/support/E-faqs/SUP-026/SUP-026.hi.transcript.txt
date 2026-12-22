@@ -1,0 +1,21 @@
+FAQ Submissions: बिना जवाब के सवाल
+SUP-026 · HI
+
+[0:05] यह क्या है
+यह table वे सवाल दिखाती है जो visitors ने website के FAQ box में लिखे, जब FAQs में जवाब नहीं मिला। हर सवाल के साथ email, super category और status होता है।
+
+[0:18] यह क्यों है
+ये असली visitors के असली शब्द हैं। ये बिलकुल साफ़ बताते हैं कि कौन सा FAQ गायब है, इसलिए अगला जवाब वही होता है जो लोग पहले से पूछ रहे हैं।
+
+[0:31] कौन इस्तेमाल करता है
+Support manager इसे हफ़्ते में एक बार पढ़ता है। Dashboard बताता है कि कितने नए हैं, ताकि कुछ छूटे नहीं।
+
+[0:40] आप क्या कर सकते हैं
+Submission New, Converted या Ignored होता है। Mark converted का मतलब है कि अब किसी FAQ में जवाब है, और Ignore का मतलब है कि जवाब की ज़रूरत नहीं। यहाँ table खाली है, क्योंकि अभी किसी ने पूछा नहीं।
+FAQ बनाना FAQ pages पर हाथ से होता है। Submission सिर्फ़ बताता है कि क्या लिखना है। मैं यहाँ कुछ नहीं बदलता।
+
+[1:08] MCP से कैसे करें
+MCP में support faq submissions table सवाल list करता है, और असिस्टेंट उन्हें theme के हिसाब से group कर सकता है। Support update faq submission status किसी को converted या ignored करता है, और reason माँगता है।
+
+[1:24] समापन
+देखने के लिए धन्यवाद।

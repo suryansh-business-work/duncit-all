@@ -1,0 +1,174 @@
+{
+  "id": "MKT-006",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल और MCP ट्रैक"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "MCP image tools publish हुई posts की असली तस्वीरें, carousel slides और reel frames लौटाते हैं, ताकि Claude या ChatGPT हर creative को rubric पर score कर सके, Duncit का अलग AI बिल नहीं। Calendar के साथ दिखाया गया है जहाँ से posts आती हैं।",
+  "covers": [
+    {
+      "topic": "Creative review क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: अलग AI बिल के बिना visual review",
+      "start": 17.9,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन इस्तेमाल करता है: content leads",
+      "start": 31,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Calendar पर posts चुनें",
+      "start": 37.4,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "Carousel slides, reel frames, 20 का batch",
+      "start": 49.4,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: social posts table, post media, media batch, video frames",
+      "start": 62.7,
+      "time": "1:02",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 92.13,
+  "title": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ",
+  "description": "MCP image tools publish हुई posts की असली तस्वीरें, carousel slides और reel frames लौटाते हैं, ताकि Claude या ChatGPT हर creative को rubric पर score कर सके, Duncit का अलग AI बिल नहीं। Calendar के साथ दिखाया गया है जहाँ से posts आती हैं।",
+  "labels": [
+    "Marketing",
+    "MCP",
+    "creatives",
+    "Instagram",
+    "Facebook",
+    "review"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.64,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.69,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 37.12,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 62.42,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 84.54,
+      "time": "1:24",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_posts_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_get_social_post_media",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_get_social_posts_media_batch",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_get_social_video_frames",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Review the last 10 Instagram posts and score each creative on the rubric.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-006.hi.1080p.mp4",
+    "MKT-006.hi.720p.mp4",
+    "MKT-006.hi.480p.mp4",
+    "MKT-006.hi.360p.mp4",
+    "MKT-006.hi.srt",
+    "MKT-006.hi.vtt",
+    "MKT-006.hi.transcript.txt",
+    "MKT-006.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-006.hi.1080p.mp4",
+      "bytes": 14014052
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-006.hi.720p.mp4",
+      "bytes": 6247996
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-006.hi.480p.mp4",
+      "bytes": 3530732
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-006.hi.360p.mp4",
+      "bytes": 2243343
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The Claude / ChatGPT side (adding the connector, the OAuth consent screen, the chat itself) is outside the portal and was not recorded; the video shows the portal screens the tools read, and the MCP card shows a sample result. Record the chat side separately if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T16:51:12.582Z",
+  "playlist_dir": "A-portal-and-mcp-track"
+}

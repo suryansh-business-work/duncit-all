@@ -1,0 +1,56 @@
+{
+  "id": "SUP-027",
+  "lang": "hi",
+  "duration": 81.15,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 20.34,
+      "text": "Learnings उन छोटे how-to videos का admin हिस्सा है जो members app menu से देखते हैं। ऊपर का card पहुँच दिखाता है: कितने members ने देखा, कुल views, likes, comments, और published की गिनती।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21,
+      "end": 30.44,
+      "text": "एक page बताता है कि कौन से videos हैं, किस भाषा में हैं, और कैसा प्रदर्शन कर रहे हैं, ताकि पता रहे कि आगे क्या record करना है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.1,
+      "end": 37.9,
+      "text": "Tutorial admin permission वाला Support manager यहाँ काम करता है। टीम numbers पढ़ सकती है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.57,
+      "end": 52.7,
+      "text": "Table में हर video की एक row है, जिसमें title, topic, language, status Draft या Published, length, और फिर views, likes, comments, shares, saves, helpful votes और downloads हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53.36,
+      "end": 64.57,
+      "text": "Search किसी title या description को खोजता है। ऊपर दाईं तरफ़ के Insights और Settings बटन analytics और upload rules खोलते हैं, जिनके अपने videos हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 65.24,
+      "end": 74.87,
+      "text": "MCP में support tutorials table वही rows देता है, और support tutorial stats पहुँच के numbers देता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.55,
+      "end": 78.65,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "SUP-026",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "FAQs"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "FAQ Submissions collects the questions visitors type on the website when the FAQs do not answer them. You see the columns, the three statuses and how a manager turns real wording into a new FAQ.",
+  "covers": [
+    {
+      "topic": "FAQ Submissions table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: real wording shows the missing FAQ",
+      "start": 20.1,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it; the Dashboard count",
+      "start": 31.3,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "Statuses New, Converted, Ignored",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "Creating the FAQ is done on the FAQ pages",
+      "start": 54.8,
+      "time": "0:54",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_faq_submissions_table, support_update_faq_submission_status",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 86.57,
+  "title": "FAQ Submissions: unanswered questions",
+  "description": "FAQ Submissions collects the questions visitors type on the website when the FAQs do not answer them. You see the columns, the three statuses and how a manager turns real wording into a new FAQ.",
+  "labels": [
+    "Support",
+    "FAQs",
+    "FAQ submissions",
+    "website questions"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.76,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 30.98,
+      "time": "0:30",
+      "title": "Who uses it"
+    },
+    {
+      "start": 39.49,
+      "time": "0:39",
+      "title": "What you can do"
+    },
+    {
+      "start": 65.57,
+      "time": "1:05",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 81.67,
+      "time": "1:21",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_faq_submissions_table",
+      "mode": "R"
+    },
+    {
+      "name": "support_update_faq_submission_status",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List NEW FAQ submissions and group them by theme. Read only.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-026.en.1080p.mp4",
+    "SUP-026.en.720p.mp4",
+    "SUP-026.en.480p.mp4",
+    "SUP-026.en.360p.mp4",
+    "SUP-026.en.srt",
+    "SUP-026.en.vtt",
+    "SUP-026.en.transcript.txt",
+    "SUP-026.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-026.en.1080p.mp4",
+      "bytes": 8970424
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-026.en.720p.mp4",
+      "bytes": 4377759
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-026.en.480p.mp4",
+      "bytes": 2572895
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-026.en.360p.mp4",
+      "bytes": 1678330
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:18:22.583Z",
+  "playlist_dir": "E-faqs",
+  "needs_decision": "Production has no FAQ submissions yet, and no status was changed: Mark converted and Ignore write to a submission. The columns and the buttons are explained over the empty table."
+}

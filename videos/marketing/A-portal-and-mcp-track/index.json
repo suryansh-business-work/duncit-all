@@ -868,6 +868,438 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "MKT-005",
+   "playlist": "A",
+   "order": 5,
+   "path": "A-portal-and-mcp-track/MKT-005",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Flagship prompt: the weekly Marketing report in one message",
+    "hi": "Flagship prompt: एक मैसेज में Weekly Marketing report"
+   },
+   "duration_seconds": {
+    "en": 96.13,
+    "hi": 96.33
+   },
+   "summary": {
+    "en": "One prompt that reads the Marketing dashboard, the analytics overview and the campaigns dashboard and writes the Monday report: KPIs, the top insights, the best network and how each campaign did. Shown beside the three portal pages it reads.",
+    "hi": "एक प्रॉम्प्ट जो Marketing dashboard, analytics overview और campaigns dashboard पढ़कर सोमवार की रिपोर्ट लिखता है: KPIs, मुख्य insights, सबसे अच्छा नेटवर्क और हर campaign का हाल। उन तीन पोर्टल पेजों के साथ दिखाया गया है जिन्हें यह पढ़ता है।"
+   },
+   "tags": [
+    "Marketing",
+    "MCP",
+    "report",
+    "dashboard",
+    "analytics",
+    "campaigns"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_marketing_dashboard",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_marketing_analytics_overview",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_marketing_analytics_social",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_campaign_dashboard",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.95,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.51,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.28,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.38,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.17,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.99,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.75,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.01,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 33.86,
+      "time": "0:33",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.45,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 87.02,
+      "time": "1:27",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the weekly report prompt does",
+      "start": 6.2,
+      "time": "0:06",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the Monday report in thirty seconds",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: managers and team leads",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "What it reads: analytics overview tiles",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "What it reads: the campaigns dashboard funnel",
+      "start": 48.9,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: dashboard, analytics overview and social, campaign dashboard",
+      "start": 63.5,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Weekly report प्रॉम्प्ट क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: सोमवार की रिपोर्ट तीस सेकंड में",
+      "start": 16.1,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है: managers और team leads",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "यह क्या पढ़ता है: analytics overview tiles",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "यह क्या पढ़ता है: campaigns dashboard funnel",
+      "start": 48.7,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: dashboard, analytics overview और social, campaign dashboard",
+      "start": 62.8,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-006",
+   "playlist": "A",
+   "order": 6,
+   "path": "A-portal-and-mcp-track/MKT-006",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+    "hi": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ"
+   },
+   "duration_seconds": {
+    "en": 88.4,
+    "hi": 92.13
+   },
+   "summary": {
+    "en": "The MCP image tools return the real pictures of published posts, carousel slides and reel frames, so Claude or ChatGPT can score each creative on a rubric with no extra AI bill from Duncit. Shown beside the Calendar the posts come from.",
+    "hi": "MCP image tools publish हुई posts की असली तस्वीरें, carousel slides और reel frames लौटाते हैं, ताकि Claude या ChatGPT हर creative को rubric पर score कर सके, Duncit का अलग AI बिल नहीं। Calendar के साथ दिखाया गया है जहाँ से posts आती हैं।"
+   },
+   "tags": [
+    "Marketing",
+    "MCP",
+    "creatives",
+    "Instagram",
+    "Facebook",
+    "review"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_posts_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_get_social_post_media",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_get_social_posts_media_batch",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_get_social_video_frames",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.27,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.25,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.54,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.16,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 80.41,
+      "time": "1:20",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.64,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.69,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 37.12,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.42,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 84.54,
+      "time": "1:24",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the creative review does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a visual review with no extra AI bill",
+      "start": 17.6,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: content leads",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pick the posts on the Calendar",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Carousel slides, reel frames, batches of 20",
+      "start": 46,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: social posts table, post media, media batch, video frames",
+      "start": 59.5,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Creative review क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: अलग AI बिल के बिना visual review",
+      "start": 17.9,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है: content leads",
+      "start": 31,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Calendar पर posts चुनें",
+      "start": 37.4,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Carousel slides, reel frames, 20 का batch",
+      "start": 49.4,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: social posts table, post media, media batch, video frames",
+      "start": 62.7,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -1388,6 +1820,246 @@
    "title": "MCP safety: server permissions, reason, confirmation और कभी value invent नहीं",
    "start": 85.9,
    "time": "1:25",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "What the weekly report prompt does",
+   "language": "en",
+   "video": "MKT-005",
+   "title": "Flagship prompt: the weekly Marketing report in one message",
+   "start": 6.2,
+   "time": "0:06",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Why: the Monday report in thirty seconds",
+   "language": "en",
+   "video": "MKT-005",
+   "title": "Flagship prompt: the weekly Marketing report in one message",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Who uses it: managers and team leads",
+   "language": "en",
+   "video": "MKT-005",
+   "title": "Flagship prompt: the weekly Marketing report in one message",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "What it reads: analytics overview tiles",
+   "language": "en",
+   "video": "MKT-005",
+   "title": "Flagship prompt: the weekly Marketing report in one message",
+   "start": 34.7,
+   "time": "0:34",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "What it reads: the campaigns dashboard funnel",
+   "language": "en",
+   "video": "MKT-005",
+   "title": "Flagship prompt: the weekly Marketing report in one message",
+   "start": 48.9,
+   "time": "0:48",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: dashboard, analytics overview and social, campaign dashboard",
+   "language": "en",
+   "video": "MKT-005",
+   "title": "Flagship prompt: the weekly Marketing report in one message",
+   "start": 63.5,
+   "time": "1:03",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Weekly report प्रॉम्प्ट क्या करता है",
+   "language": "hi",
+   "video": "MKT-005",
+   "title": "Flagship prompt: एक मैसेज में Weekly Marketing report",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "क्यों: सोमवार की रिपोर्ट तीस सेकंड में",
+   "language": "hi",
+   "video": "MKT-005",
+   "title": "Flagship prompt: एक मैसेज में Weekly Marketing report",
+   "start": 16.1,
+   "time": "0:16",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "कौन इस्तेमाल करता है: managers और team leads",
+   "language": "hi",
+   "video": "MKT-005",
+   "title": "Flagship prompt: एक मैसेज में Weekly Marketing report",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "यह क्या पढ़ता है: analytics overview tiles",
+   "language": "hi",
+   "video": "MKT-005",
+   "title": "Flagship prompt: एक मैसेज में Weekly Marketing report",
+   "start": 34.2,
+   "time": "0:34",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "यह क्या पढ़ता है: campaigns dashboard funnel",
+   "language": "hi",
+   "video": "MKT-005",
+   "title": "Flagship prompt: एक मैसेज में Weekly Marketing report",
+   "start": 48.7,
+   "time": "0:48",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: dashboard, analytics overview और social, campaign dashboard",
+   "language": "hi",
+   "video": "MKT-005",
+   "title": "Flagship prompt: एक मैसेज में Weekly Marketing report",
+   "start": 62.8,
+   "time": "1:02",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "What the creative review does",
+   "language": "en",
+   "video": "MKT-006",
+   "title": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Why: a visual review with no extra AI bill",
+   "language": "en",
+   "video": "MKT-006",
+   "title": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+   "start": 17.6,
+   "time": "0:17",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Who uses it: content leads",
+   "language": "en",
+   "video": "MKT-006",
+   "title": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Pick the posts on the Calendar",
+   "language": "en",
+   "video": "MKT-006",
+   "title": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+   "start": 34.8,
+   "time": "0:34",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Carousel slides, reel frames, batches of 20",
+   "language": "en",
+   "video": "MKT-006",
+   "title": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+   "start": 46,
+   "time": "0:46",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: social posts table, post media, media batch, video frames",
+   "language": "en",
+   "video": "MKT-006",
+   "title": "Flagship prompt: let Claude look at our Facebook and Instagram creatives",
+   "start": 59.5,
+   "time": "0:59",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Creative review क्या करता है",
+   "language": "hi",
+   "video": "MKT-006",
+   "title": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "क्यों: अलग AI बिल के बिना visual review",
+   "language": "hi",
+   "video": "MKT-006",
+   "title": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ",
+   "start": 17.9,
+   "time": "0:17",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "कौन इस्तेमाल करता है: content leads",
+   "language": "hi",
+   "video": "MKT-006",
+   "title": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ",
+   "start": 31,
+   "time": "0:30",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Calendar पर posts चुनें",
+   "language": "hi",
+   "video": "MKT-006",
+   "title": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ",
+   "start": 37.4,
+   "time": "0:37",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "Carousel slides, reel frames, 20 का batch",
+   "language": "hi",
+   "video": "MKT-006",
+   "title": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ",
+   "start": 49.4,
+   "time": "0:49",
+   "playlist": "A",
+   "playlist_name": "Portal and MCP track"
+  },
+  {
+   "topic": "MCP: social posts table, post media, media batch, video frames",
+   "language": "hi",
+   "video": "MKT-006",
+   "title": "Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ",
+   "start": 62.7,
+   "time": "1:02",
    "playlist": "A",
    "playlist_name": "Portal and MCP track"
   }

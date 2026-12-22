@@ -1,0 +1,165 @@
+{
+  "id": "SUP-024",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "FAQs"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "हर FAQ row पर Edit pencil और Delete bin होता है। आप देखेंगे कि वे कहाँ हैं, delete से hide करना सुरक्षित क्यों है, और confirm step कैसा दिखता है, बिना किसी असली FAQ को बदले।",
+  "covers": [
+    {
+      "topic": "Edit pencil and Delete bin on a FAQ row",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why edit and hide: answers go stale",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: the Support manager",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Edit dialog; Active off hides a FAQ",
+      "start": 34.3,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Delete asks to confirm; hide instead of delete",
+      "start": 50,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_update_faq, support_delete_faq",
+      "start": 63.8,
+      "time": "1:03",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 86.3,
+  "title": "FAQ edit, hide और delete",
+  "description": "हर FAQ row पर Edit pencil और Delete bin होता है। आप देखेंगे कि वे कहाँ हैं, delete से hide करना सुरक्षित क्यों है, और confirm step कैसा दिखता है, बिना किसी असली FAQ को बदले।",
+  "labels": [
+    "Support",
+    "FAQs",
+    "edit FAQ",
+    "hide FAQ",
+    "delete FAQ"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.2,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.91,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.01,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 63.53,
+      "time": "1:03",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 81.41,
+      "time": "1:21",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_update_faq",
+      "mode": "W"
+    },
+    {
+      "name": "support_delete_faq",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Hide FAQ <id>. Then delete FAQ <id2> (ask me first).",
+  "mcp_confirm_shown": true,
+  "files": [
+    "SUP-024.hi.1080p.mp4",
+    "SUP-024.hi.720p.mp4",
+    "SUP-024.hi.480p.mp4",
+    "SUP-024.hi.360p.mp4",
+    "SUP-024.hi.srt",
+    "SUP-024.hi.vtt",
+    "SUP-024.hi.transcript.txt",
+    "SUP-024.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-024.hi.1080p.mp4",
+      "bytes": 9442284
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-024.hi.720p.mp4",
+      "bytes": 4581960
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-024.hi.480p.mp4",
+      "bytes": 2670385
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-024.hi.360p.mp4",
+      "bytes": 1748021
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:47:48.610Z",
+  "playlist_dir": "E-faqs",
+  "needs_decision": "No FAQ was edited, hidden or deleted: they are live member answers. The row actions are only pointed at."
+}

@@ -1,0 +1,17 @@
+Payment Logs: export a PDF and download an invoice
+
+Payment Logs can hand you a PDF of the filtered list and an invoice for a single payment. This video shows where the Export PDF button and the invoice number live, what the invoice needs, and how the same files are fetched through MCP as a private link. Nothing was downloaded on the live portal.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:27 Who uses it
+0:36 What you can do
+1:04 Do it with MCP
+1:20 Outro
+
+MCP tools: uploads_download_file (read-only)
+Sample prompt: "Give me a download link for the invoice of payment <id>."
+
+#Duncit #Finance #paymentlogs #exportPDF #invoice #MCP

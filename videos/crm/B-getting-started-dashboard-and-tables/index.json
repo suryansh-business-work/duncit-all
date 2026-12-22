@@ -632,6 +632,216 @@
    }
   },
   {
+   "id": "CRM-010",
+   "playlist": "B",
+   "order": 7,
+   "path": "B-getting-started-dashboard-and-tables/CRM-010",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Tables: search, column filters and sort",
+    "hi": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट"
+   },
+   "duration_seconds": {
+    "en": 115.87,
+    "hi": 125.27
+   },
+   "summary": {
+    "en": "Search, per-column filters, the filter chip with Clear all, sorting by a column title, and the MCP prompt for a filtered venue list.",
+    "hi": "सर्च, कॉलम के हिसाब से फ़िल्टर, फ़िल्टर चिप और Clear all, कॉलम टाइटल से सॉर्ट, और फ़िल्टर की हुई venue लिस्ट के लिए MCP प्रॉम्प्ट।"
+   },
+   "tags": [
+    "CRM",
+    "tables",
+    "search",
+    "filters",
+    "sort",
+    "Venue Leads",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_venue_leads",
+     "mode": "R"
+    },
+    {
+     "name": "search_crm_leads",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.84,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.21,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.34,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 90.47,
+      "time": "1:30",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 107.15,
+      "time": "1:47",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.21,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.14,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.09,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 100.02,
+      "time": "1:40",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 116.81,
+      "time": "1:56",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Shared table: what it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Table search box",
+      "start": 37.6,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Column filter (condition and value) and the filter chip",
+      "start": 52,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "Clear all filters",
+      "start": 66,
+      "time": "1:05",
+      "seg": "s06"
+     },
+     {
+      "topic": "Sort by clicking a column title",
+      "start": 77.8,
+      "time": "1:17",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: filtered venue list (crm_venue_leads, search_crm_leads)",
+      "start": 90.8,
+      "time": "1:30",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "शेयर्ड टेबल: क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "टेबल का सर्च बॉक्स",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "कॉलम फ़िल्टर (condition और value) और फ़िल्टर चिप",
+      "start": 56.9,
+      "time": "0:56",
+      "seg": "s05"
+     },
+     {
+      "topic": "सारे फ़िल्टर हटाना (Clear all)",
+      "start": 71.4,
+      "time": "1:11",
+      "seg": "s06"
+     },
+     {
+      "topic": "कॉलम टाइटल पर क्लिक करके सॉर्ट",
+      "start": 85.3,
+      "time": "1:25",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: फ़िल्टर की हुई venue लिस्ट (crm_venue_leads, search_crm_leads)",
+      "start": 100.3,
+      "time": "1:40",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "CRM-011",
    "playlist": "B",
    "order": 8,
@@ -821,6 +1031,204 @@
       "start": 110.1,
       "time": "1:50",
       "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-012",
+   "playlist": "B",
+   "order": 9,
+   "path": "B-getting-started-dashboard-and-tables/CRM-012",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Red rows, duplicate chips and the quality ring",
+    "hi": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग"
+   },
+   "duration_seconds": {
+    "en": 96.7,
+    "hi": 108.1
+   },
+   "summary": {
+    "en": "Red rows for scores under 50, the Duplicate chip, the quality ring, and the MCP prompt for low-score and duplicate leads.",
+    "hi": "50 से कम score के लिए लाल rows, Duplicate चिप, क्वालिटी रिंग, और कम score व duplicate leads के लिए MCP प्रॉम्प्ट।"
+   },
+   "tags": [
+    "CRM",
+    "tables",
+    "quality score",
+    "red rows",
+    "duplicates",
+    "Venue Leads",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "search_crm_leads",
+     "mode": "R"
+    },
+    {
+     "name": "check_lead_duplicates",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.88,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.06,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.7,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.64,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 89.51,
+      "time": "1:29",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.27,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.32,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.82,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 86.13,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 101.37,
+      "time": "1:41",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Row colour and chips: what they flag",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Red rows: quality score under 50",
+      "start": 37,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Duplicate chip",
+      "start": 50.1,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "Quality ring and what it shows",
+      "start": 62.5,
+      "time": "1:02",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: low-score leads and duplicates (search_crm_leads, check_lead_duplicates)",
+      "start": 74.9,
+      "time": "1:14",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Row का रंग और चिप: क्या बताते हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "लाल rows: quality score 50 से कम",
+      "start": 43.1,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "Duplicate चिप",
+      "start": 58.9,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "क्वालिटी रिंग और वह क्या दिखाती है",
+      "start": 73.2,
+      "time": "1:13",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: कम score की leads और duplicates (search_crm_leads, check_lead_duplicates)",
+      "start": 86.4,
+      "time": "1:26",
+      "seg": "s07"
      }
     ]
    },
@@ -1202,6 +1610,126 @@
    "playlist_name": "Getting started: dashboard and tables"
   },
   {
+   "topic": "Shared table: what it is",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Table search box",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 37.6,
+   "time": "0:37",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Column filter (condition and value) and the filter chip",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 52,
+   "time": "0:52",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Clear all filters",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 66,
+   "time": "1:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Sort by clicking a column title",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 77.8,
+   "time": "1:17",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: filtered venue list (crm_venue_leads, search_crm_leads)",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 90.8,
+   "time": "1:30",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "शेयर्ड टेबल: क्या है",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "टेबल का सर्च बॉक्स",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 41.4,
+   "time": "0:41",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "कॉलम फ़िल्टर (condition और value) और फ़िल्टर चिप",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 56.9,
+   "time": "0:56",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "सारे फ़िल्टर हटाना (Clear all)",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 71.4,
+   "time": "1:11",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "कॉलम टाइटल पर क्लिक करके सॉर्ट",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 85.3,
+   "time": "1:25",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: फ़िल्टर की हुई venue लिस्ट (crm_venue_leads, search_crm_leads)",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 100.3,
+   "time": "1:40",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
    "topic": "Table toolbar icons: what they are",
    "language": "en",
    "video": "CRM-011",
@@ -1318,6 +1846,106 @@
    "title": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर",
    "start": 110.1,
    "time": "1:50",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Row colour and chips: what they flag",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Red rows: quality score under 50",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 37,
+   "time": "0:37",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Duplicate chip",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 50.1,
+   "time": "0:50",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Quality ring and what it shows",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 62.5,
+   "time": "1:02",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: low-score leads and duplicates (search_crm_leads, check_lead_duplicates)",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 74.9,
+   "time": "1:14",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Row का रंग और चिप: क्या बताते हैं",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "लाल rows: quality score 50 से कम",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 43.1,
+   "time": "0:43",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Duplicate चिप",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 58.9,
+   "time": "0:58",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "क्वालिटी रिंग और वह क्या दिखाती है",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 73.2,
+   "time": "1:13",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: कम score की leads और duplicates (search_crm_leads, check_lead_duplicates)",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 86.4,
+   "time": "1:26",
    "playlist": "B",
    "playlist_name": "Getting started: dashboard and tables"
   }

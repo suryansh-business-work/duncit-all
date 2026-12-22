@@ -1,0 +1,17 @@
+वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन
+
+Venue Leads सूची का टूर: Venue, Quality Score, Devices, Last activity, Email, City, Status, Priority और follow-up कॉलम, हर कॉलम का फ़िल्टर आइकन, और हर row पर Edit और Delete आइकन। नाम, फ़ोन, ईमेल और ओनर धुंधले हैं। कुछ भी एडिट या डिलीट नहीं किया गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:35 समापन
+
+MCP tools: crm_venue_leads (सिर्फ़ पढ़ना), crm_venue_lead (सिर्फ़ पढ़ना), crm_crm_lead_config (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which venue leads have a follow-up due this week?"
+
+#Duncit #CRM #VenueLeads #columns #filters #rowactions #devices #lastactivity #MCP

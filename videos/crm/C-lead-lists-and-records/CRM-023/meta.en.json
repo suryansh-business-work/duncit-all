@@ -1,0 +1,169 @@
+{
+  "id": "CRM-023",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Lead lists and records"
+  },
+  "order": 11,
+  "language": "en",
+  "summary": "All twelve sections of the New Host Lead form and the MCP create and update tools.",
+  "covers": [
+    {
+      "topic": "New Host Lead form: what it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "1. Basic Details and 2. Contact Details",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "3 to 5: preferences, budget, timeline",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "6 to 12: social, reach, services, tracking",
+      "start": 57.1,
+      "time": "0:57",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: create or update a host lead",
+      "start": 77.8,
+      "time": "1:17",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 106.33,
+  "title": "Add a host lead",
+  "description": "The New Host Lead form, section by section: 1. Basic Details, 2. Contact Details, 3. Event Preferences, 4. Budget & Revenue, 5. Timeline, 6. Social, 7. Reach, 8. Website, 9. Services Offered, 10. Photo & Tags, 11. Custom Fields and 12. Internal Tracking. The form is shown empty; nothing is typed or created.",
+  "labels": [
+    "CRM",
+    "Host Leads",
+    "form",
+    "budget",
+    "timeline",
+    "reach",
+    "tracking",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.57,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.09,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.79,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 77.48,
+      "time": "1:17",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 100.34,
+      "time": "1:40",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_create_host_lead",
+      "mode": "W"
+    },
+    {
+      "name": "crm_update_host_lead",
+      "mode": "W"
+    },
+    {
+      "name": "crm_crm_lead_config",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Create a host lead for a yoga instructor in Pune with budget 5000.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-023.en.1080p.mp4",
+    "CRM-023.en.720p.mp4",
+    "CRM-023.en.480p.mp4",
+    "CRM-023.en.360p.mp4",
+    "CRM-023.en.srt",
+    "CRM-023.en.vtt",
+    "CRM-023.en.transcript.txt",
+    "CRM-023.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-023.en.1080p.mp4",
+      "bytes": 16471226
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-023.en.720p.mp4",
+      "bytes": 7395573
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-023.en.480p.mp4",
+      "bytes": 4125617
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-023.en.360p.mp4",
+      "bytes": 2619656
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. The form is opened empty and Create is only pointed at."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:43:47.850Z",
+  "playlist_dir": "C-lead-lists-and-records"
+}

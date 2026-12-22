@@ -1,0 +1,49 @@
+{
+  "id": "FIN-015",
+  "lang": "en",
+  "duration": 99.52,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.07,
+      "text": "This is Payout Cycles. It holds one global schedule: when approved venue payouts and approved host payouts are disbursed."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.73,
+      "end": 26.63,
+      "text": "Why does it exist? Without it, someone would have to release money by hand after every approval. One setting decides the rhythm for everyone."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.29,
+      "end": 34.99,
+      "text": "Finance managers can change it, and it affects every future payout. Analysts can only read it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.64,
+      "end": 71.27,
+      "text": "There are two choices, Venue payout and Host payout. Right now both say Immediately, on approval, so a payout is released as soon as finance approves it. The other modes are Weekly, which runs on a chosen day, and Month end, which runs on the last day of the month. Both run at the chosen time. The help text below the choices says the same. Save cycle stores your choice. We do not press it here, because this is the live portal and it would change every future payout."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 71.93,
+      "end": 90.29,
+      "text": "The MCP way: ask Claude what the current venue and host payout modes are, and tell it not to change anything. It runs finance_finance_settings, which only reads. Changing the cycle uses finance_update_finance_settings, which needs your yes."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 91.97,
+      "end": 98.62,
+      "text": "Next, User Payout Cycles: who can withdraw and when. Thanks for watching."
+    }
+  ]
+}

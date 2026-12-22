@@ -1,0 +1,894 @@
+{
+ "portal": "finance",
+ "playlist": {
+  "letter": "D",
+  "name": "Payments"
+ },
+ "videos": [
+  {
+   "id": "FIN-018",
+   "playlist": "D",
+   "order": 1,
+   "path": "D-payments/FIN-018",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payment Logs: totals, columns and filters",
+    "hi": "Payment Logs: टोटल, कॉलम और फ़िल्टर"
+   },
+   "duration_seconds": {
+    "en": 108.97,
+    "hi": 114.6
+   },
+   "summary": {
+    "en": "Payment Logs lists every payment on Duncit, newest first, with totals calculated on the server. This video explains the totals cards (successful payments, gross, platform fees, GST collected, Smart Incentive discounts), the table columns and how a click opens one payment. Customer details and gateway IDs are blurred.",
+    "hi": "Payment Logs Duncit के हर पेमेंट की लिस्ट है, सबसे नया ऊपर, और टोटल सर्वर पर निकाले जाते हैं। इस वीडियो में टोटल कार्ड (successful payments, gross, platform fees, GST collected, Smart Incentive discounts), टेबल के कॉलम और क्लिक करके एक पेमेंट खोलना समझाया गया है। कस्टमर की जानकारी और gateway ID ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "payment logs",
+    "totals",
+    "GMV",
+    "GST",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payments_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_payment_totals",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.79,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.23,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.72,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 81.54,
+      "time": "1:21",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 100.5,
+      "time": "1:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.95,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.2,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.47,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 86,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 106.6,
+      "time": "1:46",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Payment Logs is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why finance and support open it first",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Totals cards and table columns",
+      "start": 33,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payments_table, finance_payment_totals",
+      "start": 81.8,
+      "time": "1:21",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Payment Logs क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Finance और support इसे सबसे पहले क्यों खोलते हैं",
+      "start": 17.3,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "इसे कौन इस्तेमाल करता है",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "टोटल कार्ड और टेबल के कॉलम",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payments_table, finance_payment_totals",
+      "start": 86.3,
+      "time": "1:26",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-019",
+   "playlist": "D",
+   "order": 2,
+   "path": "D-payments/FIN-019",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payment Logs: export a PDF and download an invoice",
+    "hi": "Payment Logs: PDF एक्सपोर्ट और इनवॉइस डाउनलोड"
+   },
+   "duration_seconds": {
+    "en": 87.2,
+    "hi": 93.1
+   },
+   "summary": {
+    "en": "Payment Logs can hand you a PDF of the filtered list and an invoice for a single payment. This video shows where the Export PDF button and the invoice number live, what the invoice needs, and how the same files are fetched through MCP as a private link. Nothing was downloaded on the live portal.",
+    "hi": "Payment Logs आपको फ़िल्टर की हुई लिस्ट का PDF और एक पेमेंट का इनवॉइस दे सकता है। इस वीडियो में दिखाया गया है कि Export PDF बटन और इनवॉइस नंबर कहाँ हैं, इनवॉइस के लिए क्या चाहिए, और वही फ़ाइलें MCP से प्राइवेट लिंक के रूप में कैसे मिलती हैं। लाइव पोर्टल पर कुछ भी डाउनलोड नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "payment logs",
+    "export PDF",
+    "invoice",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "uploads_download_file",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.89,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.2,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.86,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 64.65,
+      "time": "1:04",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 80.41,
+      "time": "1:20",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.09,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.42,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.13,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68.87,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.32,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "A PDF of the list and an invoice per payment",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Hand a file to auditors or customers",
+      "start": 14.2,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance and support staff",
+      "start": 27.5,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Filter, export and invoice",
+      "start": 37.2,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: uploads_download_file",
+      "start": 64.9,
+      "time": "1:04",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "लिस्ट का PDF और हर पेमेंट का इनवॉइस",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "ऑडिटर या ग्राहक को फ़ाइल देना",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance और support स्टाफ़",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "फ़िल्टर, एक्सपोर्ट और इनवॉइस",
+      "start": 39.4,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: uploads_download_file",
+      "start": 69.2,
+      "time": "1:09",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-021",
+   "playlist": "D",
+   "order": 4,
+   "path": "D-payments/FIN-021",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payment Detail: header, amounts and customer",
+    "hi": "Payment Detail: हेडर, अमाउंट और कस्टमर"
+   },
+   "duration_seconds": {
+    "en": 114.3,
+    "hi": 118.1
+   },
+   "summary": {
+    "en": "The Payment Detail page shows one payment in full. This video walks through the header with its status chip and IDs, the Amount Breakup from the original total to the total charged, the Duncit share, the Duncit Coins card and the customer and billing block. IDs, names and contact details are blurred.",
+    "hi": "Payment Detail पेज एक पेमेंट को पूरा दिखाता है। इस वीडियो में status चिप और IDs वाला हेडर, original total से total charged तक Amount Breakup, Duncit का हिस्सा, Duncit Coins कार्ड और कस्टमर व बिलिंग ब्लॉक दिखाया गया है। ID, नाम और संपर्क ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "payment detail",
+    "amount breakup",
+    "coins",
+    "GST",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payment_detail",
+     "mode": "R"
+    },
+    {
+     "name": "finance_payment",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 22.97,
+      "time": "0:22",
+      "title": "Why it exists"
+     },
+     {
+      "start": 36.02,
+      "time": "0:36",
+      "title": "Who uses it"
+     },
+     {
+      "start": 41.61,
+      "time": "0:41",
+      "title": "What you can do"
+     },
+     {
+      "start": 90.26,
+      "time": "1:30",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 106.3,
+      "time": "1:46",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.87,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 34.64,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.53,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 91.55,
+      "time": "1:31",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 110.39,
+      "time": "1:50",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the detail page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Money, coins and buyer in one place",
+      "start": 23.3,
+      "time": "0:23",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who opens it",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read the amounts top to bottom",
+      "start": 41.9,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_detail",
+      "start": 90.6,
+      "time": "1:30",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "डिटेल पेज क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पैसा, कॉइन और ख़रीदार एक जगह",
+      "start": 22.2,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "इसे कौन खोलता है",
+      "start": 34.9,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "रकम ऊपर से नीचे पढ़ें",
+      "start": 41.8,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_detail",
+      "start": 91.8,
+      "time": "1:31",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "What Payment Logs is",
+   "language": "en",
+   "video": "FIN-018",
+   "title": "Payment Logs: totals, columns and filters",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Why finance and support open it first",
+   "language": "en",
+   "video": "FIN-018",
+   "title": "Payment Logs: totals, columns and filters",
+   "start": 15.1,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "FIN-018",
+   "title": "Payment Logs: totals, columns and filters",
+   "start": 25.5,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Totals cards and table columns",
+   "language": "en",
+   "video": "FIN-018",
+   "title": "Payment Logs: totals, columns and filters",
+   "start": 33,
+   "time": "0:33",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payments_table, finance_payment_totals",
+   "language": "en",
+   "video": "FIN-018",
+   "title": "Payment Logs: totals, columns and filters",
+   "start": 81.8,
+   "time": "1:21",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Payment Logs क्या है",
+   "language": "hi",
+   "video": "FIN-018",
+   "title": "Payment Logs: टोटल, कॉलम और फ़िल्टर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Finance और support इसे सबसे पहले क्यों खोलते हैं",
+   "language": "hi",
+   "video": "FIN-018",
+   "title": "Payment Logs: टोटल, कॉलम और फ़िल्टर",
+   "start": 17.3,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "इसे कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "FIN-018",
+   "title": "Payment Logs: टोटल, कॉलम और फ़िल्टर",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "टोटल कार्ड और टेबल के कॉलम",
+   "language": "hi",
+   "video": "FIN-018",
+   "title": "Payment Logs: टोटल, कॉलम और फ़िल्टर",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payments_table, finance_payment_totals",
+   "language": "hi",
+   "video": "FIN-018",
+   "title": "Payment Logs: टोटल, कॉलम और फ़िल्टर",
+   "start": 86.3,
+   "time": "1:26",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "A PDF of the list and an invoice per payment",
+   "language": "en",
+   "video": "FIN-019",
+   "title": "Payment Logs: export a PDF and download an invoice",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Hand a file to auditors or customers",
+   "language": "en",
+   "video": "FIN-019",
+   "title": "Payment Logs: export a PDF and download an invoice",
+   "start": 14.2,
+   "time": "0:14",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Finance and support staff",
+   "language": "en",
+   "video": "FIN-019",
+   "title": "Payment Logs: export a PDF and download an invoice",
+   "start": 27.5,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Filter, export and invoice",
+   "language": "en",
+   "video": "FIN-019",
+   "title": "Payment Logs: export a PDF and download an invoice",
+   "start": 37.2,
+   "time": "0:37",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: uploads_download_file",
+   "language": "en",
+   "video": "FIN-019",
+   "title": "Payment Logs: export a PDF and download an invoice",
+   "start": 64.9,
+   "time": "1:04",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "लिस्ट का PDF और हर पेमेंट का इनवॉइस",
+   "language": "hi",
+   "video": "FIN-019",
+   "title": "Payment Logs: PDF एक्सपोर्ट और इनवॉइस डाउनलोड",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "ऑडिटर या ग्राहक को फ़ाइल देना",
+   "language": "hi",
+   "video": "FIN-019",
+   "title": "Payment Logs: PDF एक्सपोर्ट और इनवॉइस डाउनलोड",
+   "start": 15.4,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Finance और support स्टाफ़",
+   "language": "hi",
+   "video": "FIN-019",
+   "title": "Payment Logs: PDF एक्सपोर्ट और इनवॉइस डाउनलोड",
+   "start": 27.7,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "फ़िल्टर, एक्सपोर्ट और इनवॉइस",
+   "language": "hi",
+   "video": "FIN-019",
+   "title": "Payment Logs: PDF एक्सपोर्ट और इनवॉइस डाउनलोड",
+   "start": 39.4,
+   "time": "0:39",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: uploads_download_file",
+   "language": "hi",
+   "video": "FIN-019",
+   "title": "Payment Logs: PDF एक्सपोर्ट और इनवॉइस डाउनलोड",
+   "start": 69.2,
+   "time": "1:09",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "What the detail page is",
+   "language": "en",
+   "video": "FIN-021",
+   "title": "Payment Detail: header, amounts and customer",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Money, coins and buyer in one place",
+   "language": "en",
+   "video": "FIN-021",
+   "title": "Payment Detail: header, amounts and customer",
+   "start": 23.3,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Who opens it",
+   "language": "en",
+   "video": "FIN-021",
+   "title": "Payment Detail: header, amounts and customer",
+   "start": 36.3,
+   "time": "0:36",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Read the amounts top to bottom",
+   "language": "en",
+   "video": "FIN-021",
+   "title": "Payment Detail: header, amounts and customer",
+   "start": 41.9,
+   "time": "0:41",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_detail",
+   "language": "en",
+   "video": "FIN-021",
+   "title": "Payment Detail: header, amounts and customer",
+   "start": 90.6,
+   "time": "1:30",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "डिटेल पेज क्या है",
+   "language": "hi",
+   "video": "FIN-021",
+   "title": "Payment Detail: हेडर, अमाउंट और कस्टमर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "पैसा, कॉइन और ख़रीदार एक जगह",
+   "language": "hi",
+   "video": "FIN-021",
+   "title": "Payment Detail: हेडर, अमाउंट और कस्टमर",
+   "start": 22.2,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "इसे कौन खोलता है",
+   "language": "hi",
+   "video": "FIN-021",
+   "title": "Payment Detail: हेडर, अमाउंट और कस्टमर",
+   "start": 34.9,
+   "time": "0:34",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "रकम ऊपर से नीचे पढ़ें",
+   "language": "hi",
+   "video": "FIN-021",
+   "title": "Payment Detail: हेडर, अमाउंट और कस्टमर",
+   "start": 41.8,
+   "time": "0:41",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_detail",
+   "language": "hi",
+   "video": "FIN-021",
+   "title": "Payment Detail: हेडर, अमाउंट और कस्टमर",
+   "start": 91.8,
+   "time": "1:31",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "CRM-013",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "लीड लिस्ट और रिकॉर्ड"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Venue Leads सूची के कॉलम, कॉलम फ़िल्टर और रो एक्शन, और इस हफ़्ते के follow-up के लिए MCP प्रॉम्प्ट।",
+  "covers": [
+    {
+      "topic": "Venue Leads सूची: क्या दिखाती है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "कॉलम: venue, score, Devices, Last activity",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "Status, priority और follow-up कॉलम और फ़िल्टर",
+      "start": 49.5,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "रो एक्शन: edit और delete",
+      "start": 63.1,
+      "time": "1:03",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: इस हफ़्ते के follow-up",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 100.27,
+  "title": "वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन",
+  "description": "Venue Leads सूची का टूर: Venue, Quality Score, Devices, Last activity, Email, City, Status, Priority और follow-up कॉलम, हर कॉलम का फ़िल्टर आइकन, और हर row पर Edit और Delete आइकन। नाम, फ़ोन, ईमेल और ओनर धुंधले हैं। कुछ भी एडिट या डिलीट नहीं किया गया।",
+  "labels": [
+    "CRM",
+    "Venue Leads",
+    "columns",
+    "filters",
+    "row actions",
+    "devices",
+    "last activity",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.3,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.16,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 30.78,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.53,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 95.08,
+      "time": "1:35",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_venue_leads",
+      "mode": "R"
+    },
+    {
+      "name": "crm_venue_lead",
+      "mode": "R"
+    },
+    {
+      "name": "crm_crm_lead_config",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which venue leads have a follow-up due this week?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-013.hi.1080p.mp4",
+    "CRM-013.hi.720p.mp4",
+    "CRM-013.hi.480p.mp4",
+    "CRM-013.hi.360p.mp4",
+    "CRM-013.hi.srt",
+    "CRM-013.hi.vtt",
+    "CRM-013.hi.transcript.txt",
+    "CRM-013.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-013.hi.1080p.mp4",
+      "bytes": 12842940
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-013.hi.720p.mp4",
+      "bytes": 6158485
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-013.hi.480p.mp4",
+      "bytes": 3502467
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-013.hi.360p.mp4",
+      "bytes": 2312523
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. Edit and Delete icons are only pointed at, never clicked. The MCP tool names are the ones in the live catalog (the plan listed crm_venue_leads_table, which does not exist)."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:35:32.695Z",
+  "playlist_dir": "C-lead-lists-and-records"
+}

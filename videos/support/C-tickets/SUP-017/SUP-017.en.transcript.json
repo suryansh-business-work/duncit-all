@@ -1,0 +1,56 @@
+{
+  "id": "SUP-017",
+  "lang": "en",
+  "duration": 92.17,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.69,
+      "text": "On every ticket, the three dots in the header open the Export transcript menu. It turns the whole conversation into a file, or sends it to an email address."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.35,
+      "end": 24.73,
+      "text": "Teams need a copy for compliance, for a handover to another team, or to send the member a record of what was agreed."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.38,
+      "end": 37.53,
+      "text": "An agent or a manager uses it when someone asks for it. It is a read action on the ticket, but the email choice sends the text outside Duncit, so think before you press it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.19,
+      "end": 58.04,
+      "text": "The menu has three choices. Download dot txt gives a plain text file. Download dot docx gives a Word file with the formatting. Email transcript asks for an address and sends the conversation as a Word file. I only look at the menu and close it."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 58.69,
+      "end": 69.55,
+      "text": "After an email is sent, a message at the bottom confirms who it went to. If the address is wrong, nothing can be taken back, so check the recipient first."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 70.2,
+      "end": 85.91,
+      "text": "With MCP, support ticket transcript reads the conversation as text. Support email ticket transcript sends it to an address, outside Duncit. It has no confirm flag, so say yes in chat first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 87.57,
+      "end": 89.14,
+      "text": "Thanks for watching."
+    }
+  ]
+}

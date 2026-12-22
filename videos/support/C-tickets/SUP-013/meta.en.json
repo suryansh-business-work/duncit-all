@@ -1,0 +1,161 @@
+{
+  "id": "SUP-013",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Tickets"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "The New Ticket dialog lets an agent log a request that arrived by phone or in person. You see the subject, the category, the rich text description, the attachments and the AI helpers, and why the Create button stays disabled until the form is complete.",
+  "covers": [
+    {
+      "topic": "New Ticket dialog opens from the Tickets page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: phone and walk-in requests also get a tracked ticket",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it: agents logging phone or walk-in requests",
+      "start": 27.9,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "Subject, Category, rich text Description, Improve with AI, attachments",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "Create stays disabled until the form is complete; Cancel closes it",
+      "start": 51,
+      "time": "0:50",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_create_ticket",
+      "start": 64.9,
+      "time": "1:04",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 87.47,
+  "title": "Creating a ticket for a member",
+  "description": "The New Ticket dialog lets an agent log a request that arrived by phone or in person. You see the subject, the category, the rich text description, the attachments and the AI helpers, and why the Create button stays disabled until the form is complete.",
+  "labels": [
+    "Support",
+    "tickets",
+    "create ticket",
+    "description",
+    "attachments"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.94,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 27.63,
+      "time": "0:27",
+      "title": "Who uses it"
+    },
+    {
+      "start": 36.25,
+      "time": "0:36",
+      "title": "What you can do"
+    },
+    {
+      "start": 64.56,
+      "time": "1:04",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 82.56,
+      "time": "1:22",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_create_ticket",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Create a ticket \"Refund not received\" in category Payments with this description: ... Ask me for anything missing.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-013.en.1080p.mp4",
+    "SUP-013.en.720p.mp4",
+    "SUP-013.en.480p.mp4",
+    "SUP-013.en.360p.mp4",
+    "SUP-013.en.srt",
+    "SUP-013.en.vtt",
+    "SUP-013.en.transcript.txt",
+    "SUP-013.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-013.en.1080p.mp4",
+      "bytes": 11343795
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-013.en.720p.mp4",
+      "bytes": 5283186
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-013.en.480p.mp4",
+      "bytes": 2982154
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-013.en.360p.mp4",
+      "bytes": 1960848
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:19:33.926Z",
+  "playlist_dir": "C-tickets",
+  "needs_decision": "No ticket was created: Create writes a real ticket. The dialog is opened, every field is shown and the dialog is closed with Cancel."
+}

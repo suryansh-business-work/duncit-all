@@ -1,0 +1,17 @@
+Nearby search: find leads near me or near a place
+
+The Nearby leads button opens a small panel: search around your own location or a city or area, pick a radius from 1 to 50 km, and the list shows the nearest leads first. This video opens the panel and explains each choice; no search is run, so no location is shared.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:22 Who uses it
+0:26 What you can do
+0:57 Do it with MCP
+1:14 Outro
+
+MCP tools: crm_venue_leads (read-only), search_crm_leads (read-only)
+Sample prompt: "Show venue leads within 3 km of Gomti Nagar, nearest first."
+
+#Duncit #CRM #VenueLeads #nearby #radius #location #distance #MCP

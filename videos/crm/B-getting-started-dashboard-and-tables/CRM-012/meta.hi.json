@@ -1,0 +1,166 @@
+{
+  "id": "CRM-012",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "शुरुआत: डैशबोर्ड और टेबल"
+  },
+  "order": 9,
+  "language": "hi",
+  "summary": "50 से कम score के लिए लाल rows, Duplicate चिप, क्वालिटी रिंग, और कम score व duplicate leads के लिए MCP प्रॉम्प्ट।",
+  "covers": [
+    {
+      "topic": "Row का रंग और चिप: क्या बताते हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "लाल rows: quality score 50 से कम",
+      "start": 43.1,
+      "time": "0:43",
+      "seg": "s04"
+    },
+    {
+      "topic": "Duplicate चिप",
+      "start": 58.9,
+      "time": "0:58",
+      "seg": "s05"
+    },
+    {
+      "topic": "क्वालिटी रिंग और वह क्या दिखाती है",
+      "start": 73.2,
+      "time": "1:13",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: कम score की leads और duplicates (search_crm_leads, check_lead_duplicates)",
+      "start": 86.4,
+      "time": "1:26",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 108.1,
+  "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+  "description": "Venue Leads टेबल कमज़ोर या दोहराई गई leads के बारे में कैसे चेतावनी देती है: जिस row का quality score 50 से कम है उसमें लाल किनारा और हल्का लाल रंग होता है, Duplicate चिप दोहराई गई lead बताती है, और रिंग score दिखाती है। नाम, फ़ोन, ईमेल और ओनर स्क्रीन पर धुंधले हैं। अंत में वह MCP प्रॉम्प्ट है जो कम score वाली leads की लिस्ट देता है और duplicates जाँचता है।",
+  "labels": [
+    "CRM",
+    "tables",
+    "quality score",
+    "red rows",
+    "duplicates",
+    "Venue Leads",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.27,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 32.32,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 42.82,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 86.13,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 101.37,
+      "time": "1:41",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "search_crm_leads",
+      "mode": "R"
+    },
+    {
+      "name": "check_lead_duplicates",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List venue leads with score under 50 and tell me which are duplicates.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-012.hi.1080p.mp4",
+    "CRM-012.hi.720p.mp4",
+    "CRM-012.hi.480p.mp4",
+    "CRM-012.hi.360p.mp4",
+    "CRM-012.hi.srt",
+    "CRM-012.hi.vtt",
+    "CRM-012.hi.transcript.txt",
+    "CRM-012.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-012.hi.1080p.mp4",
+      "bytes": 15994628
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-012.hi.720p.mp4",
+      "bytes": 7432666
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-012.hi.480p.mp4",
+      "bytes": 4154880
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-012.hi.360p.mp4",
+      "bytes": 2722185
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only; names, phone, email and owner columns are blurred at page level. Only a filter was applied.",
+    "needs_decision: the plan says the ring opens a quick view. On production it opens the lead's own Quality Score tab, which carries Recalculate, Reverify and Deep verification buttons, so the video only points at the ring and does not click it. See S-016."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T16:29:53.246Z",
+  "playlist_dir": "B-getting-started-dashboard-and-tables"
+}

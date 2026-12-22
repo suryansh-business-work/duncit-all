@@ -1,0 +1,167 @@
+{
+  "id": "SUP-017",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Tickets"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "The Export transcript menu turns a whole ticket conversation into a text file, a Word file or an email. You see where the menu is, what each choice does, and why the email choice needs care.",
+  "covers": [
+    {
+      "topic": "Export transcript menu on a ticket",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: compliance, handover, a copy for the member",
+      "start": 17.3,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it; email leaves Duncit",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Download .txt, Download .docx, Email transcript",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Confirmation message; check the recipient",
+      "start": 58.7,
+      "time": "0:58",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_ticket_transcript, support_email_ticket_transcript",
+      "start": 70.2,
+      "time": "1:10",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 92.17,
+  "title": "Ticket transcript: download or email",
+  "description": "The Export transcript menu turns a whole ticket conversation into a text file, a Word file or an email. You see where the menu is, what each choice does, and why the email choice needs care.",
+  "labels": [
+    "Support",
+    "tickets",
+    "transcript",
+    "export",
+    "email"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.05,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.08,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.89,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 69.9,
+      "time": "1:09",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 87.27,
+      "time": "1:27",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_ticket_transcript",
+      "mode": "R"
+    },
+    {
+      "name": "support_email_ticket_transcript",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Get the transcript of ticket <id> as text.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-017.en.1080p.mp4",
+    "SUP-017.en.720p.mp4",
+    "SUP-017.en.480p.mp4",
+    "SUP-017.en.360p.mp4",
+    "SUP-017.en.srt",
+    "SUP-017.en.vtt",
+    "SUP-017.en.transcript.txt",
+    "SUP-017.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-017.en.1080p.mp4",
+      "bytes": 9475317
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-017.en.720p.mp4",
+      "bytes": 4637957
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-017.en.480p.mp4",
+      "bytes": 2693116
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-017.en.360p.mp4",
+      "bytes": 1774337
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "MarkTicketRead": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:59:26.411Z",
+  "playlist_dir": "C-tickets",
+  "needs_decision": "No transcript was downloaded or emailed: the email goes outside Duncit and the files hold the whole conversation. The menu is opened and closed on an internal E2E test ticket; each choice is described in the narration only."
+}

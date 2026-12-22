@@ -1,0 +1,108 @@
+WEBVTT
+
+1
+00:00:05.857 --> 00:00:10.132
+In the ticket header there are two boxes:
+Priority and Status.
+
+2
+00:00:10.795 --> 00:00:14.850
+Next to them is an icon:
+Resolve while a ticket is open,
+
+3
+00:00:14.870 --> 00:00:17.657
+Re-open once it is resolved or closed.
+
+4
+00:00:18.446 --> 00:00:22.259
+Status tells the member and the team where
+the ticket stands.
+
+5
+00:00:22.946 --> 00:00:27.846
+Priority only orders the queue,
+so the urgent tickets are worked first.
+
+6
+00:00:28.638 --> 00:00:31.450
+The agent finishing a ticket resolves it.
+
+7
+00:00:32.075 --> 00:00:36.126
+A manager can close it or re-open it if
+the member writes back.
+
+8
+00:00:36.788 --> 00:00:40.426
+Re-opening is only possible in the window
+the settings allow.
+
+9
+00:00:41.218 --> 00:00:45.356
+Open the Priority box and you see High,
+Medium and Low.
+
+10
+00:00:45.968 --> 00:00:50.981
+Open the Status box and you see Open,
+Pending, Resolved and Closed.
+
+11
+00:00:51.631 --> 00:00:56.573
+I open both lists and close them again
+without choosing, because a choice here
+
+12
+00:00:56.593 --> 00:00:58.243
+changes a real ticket.
+
+13
+00:00:59.039 --> 00:01:02.027
+Resolve asks for a confirmation first.
+
+14
+00:01:02.689 --> 00:01:06.794
+When a ticket is Resolved,
+the composer is replaced by a notice with
+
+15
+00:01:06.814 --> 00:01:10.476
+a Close button, and Close also asks to
+confirm.
+
+16
+00:01:11.139 --> 00:01:13.502
+The round arrow icon is Re-open.
+
+17
+00:01:14.164 --> 00:01:17.914
+It is there on this closed ticket,
+and I only point at it.
+
+18
+00:01:18.617 --> 00:01:23.485
+With MCP there are four write tools:
+support update ticket priority,
+
+19
+00:01:23.505 --> 00:01:28.235
+support update ticket status,
+support resolve ticket and support reopen
+
+20
+00:01:28.255 --> 00:01:29.155
+ticket.
+
+21
+00:01:29.567 --> 00:01:34.760
+Each needs a reason, saved in the activity
+log, and each changes what the member
+
+22
+00:01:34.780 --> 00:01:35.680
+sees.
+
+23
+00:01:37.270 --> 00:01:38.708
+Thanks for watching.

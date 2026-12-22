@@ -1,0 +1,56 @@
+{
+  "id": "SUP-027",
+  "lang": "en",
+  "duration": 79.5,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 20.35,
+      "text": "Learnings is the admin side of the short how-to videos that members watch from the app menu. The card at the top shows the reach: how many members watched, the total views, likes, comments, and the published count."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21.01,
+      "end": 28.78,
+      "text": "One page shows which videos exist, in which language, and how they perform, so you know what to record next."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.43,
+      "end": 36.49,
+      "text": "The Support manager with the tutorial admin permission works here. The team can read the numbers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.16,
+      "end": 50.65,
+      "text": "The table has one row per video, with its title, topic, language, status Draft or Published, length, then views, likes, comments, shares, saves, helpful votes and downloads."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.3,
+      "end": 62.19,
+      "text": "Search finds a title or a description. The Insights and Settings buttons at the top right open the analytics and the upload rules, which have their own videos."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 62.85,
+      "end": 73.24,
+      "text": "With MCP, support tutorials table returns the same rows, and support tutorial stats returns the reach numbers. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 74.9,
+      "end": 76.48,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू
+
+हर CRM पेज के ऊपर की पट्टी: किसी भी पेज पर ले जाने वाला ग्लोबल सर्च, File Manager, स्टाफ चैट, Jump to Portal और Ask Bot वाला Apps ड्रॉअर, लाइट, डार्क और आठ रंगों वाला Appearance पैनल, स्टाफ चैट आइकन, और Profile व Logout वाला अकाउंट मेन्यू। आपका ईमेल धुंधला है। अंत में वह MCP tool है जो बताता है कि आप किस अकाउंट से साइन इन हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:37 आप क्या कर सकते हैं
+1:37 MCP से कैसे करें
+1:53 समापन
+
+MCP tools: mcp_whoami (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Who am I signed in as, and what can I do?"
+
+#Duncit #CRM #shell #header #search #appsdrawer #theme #appearance #staffchat #MCP #gettingstarted

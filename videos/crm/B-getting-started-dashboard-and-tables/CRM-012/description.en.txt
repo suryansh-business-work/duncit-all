@@ -1,0 +1,17 @@
+Red rows, duplicate chips and the quality ring
+
+How the Venue Leads table warns you about weak or repeated leads: rows with a quality score under 50 get a red edge and tint, the Duplicate chip marks a repeated lead, and the ring shows the score. Names, phones, emails and owners are blurred on screen. The video ends with the MCP prompt that lists low-score leads and checks duplicates.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:29 Who uses it
+0:36 What you can do
+1:14 Do it with MCP
+1:29 Outro
+
+MCP tools: search_crm_leads (read-only), check_lead_duplicates (read-only)
+Sample prompt: "List venue leads with score under 50 and tell me which are duplicates."
+
+#Duncit #CRM #tables #qualityscore #redrows #duplicates #VenueLeads #MCP #gettingstarted

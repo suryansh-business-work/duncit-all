@@ -1,0 +1,17 @@
+Partner Brand Studio tour
+
+A tour of Brand Studio at partners-app.duncit.com/ecomm-brand, where brand partners list, ship and settle their own products sold through Duncit pods. This is the Partner Brand side, not the ecomm.duncit.com store.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:23 Why it exists
+0:37 Who uses it
+0:47 What you can do
+1:12 Do it with MCP
+1:29 Outro
+
+MCP tools: partner_brand_my_ecomm_brands (read-only)
+Sample prompt: "Show my brands and their go-live status."
+
+#Duncit #PartnersApp #PartnerBrand #BrandStudio #tour

@@ -1,0 +1,131 @@
+WEBVTT
+
+1
+00:00:05.849 --> 00:00:07.874
+This is the Venue Leads list.
+
+2
+00:00:08.537 --> 00:00:13.487
+Every list in the CRM Portal,
+Venue, Host, Ecomm and more,
+
+3
+00:00:13.512 --> 00:00:17.386
+is the same table, so what you learn here
+works everywhere.
+
+4
+00:00:18.185 --> 00:00:19.772
+Why does it exist?
+
+5
+00:00:20.435 --> 00:00:25.028
+The lists hold thousands of leads,
+so the table asks the server for only the
+
+6
+00:00:25.048 --> 00:00:28.760
+rows you need, and every page filters the
+same way.
+
+7
+00:00:29.554 --> 00:00:30.854
+Who uses it?
+
+8
+00:00:31.441 --> 00:00:36.046
+Sales finds today's calls with it,
+and managers use it to check who owns
+
+9
+00:00:36.067 --> 00:00:36.967
+which lead.
+
+10
+00:00:37.682 --> 00:00:39.207
+First, search.
+
+11
+00:00:39.882 --> 00:00:44.562
+Type part of a name, city,
+phone or email into the box on the left,
+
+12
+00:00:44.582 --> 00:00:46.769
+and the list narrows as you type.
+
+13
+00:00:47.445 --> 00:00:49.132
+Here we type cafe.
+
+14
+00:00:52.086 --> 00:00:54.149
+Next, a column filter.
+
+15
+00:00:54.811 --> 00:00:59.528
+Click the funnel icon in a column title,
+pick a condition such as Contains,
+
+16
+00:00:59.549 --> 00:01:01.974
+type a value, and press Apply.
+
+17
+00:01:02.649 --> 00:01:04.861
+A chip appears above the table.
+
+18
+00:01:06.034 --> 00:01:11.164
+You can stack filters, and the chips stay
+visible, so you always know why the list
+
+19
+00:01:11.184 --> 00:01:12.172
+looks short.
+
+20
+00:01:12.834 --> 00:01:16.709
+Clear all removes the search and every
+filter at once.
+
+21
+00:01:17.859 --> 00:01:20.222
+To sort, click a column title.
+
+22
+00:01:20.884 --> 00:01:25.734
+Click Quality Score once to sort one way,
+and click again to reverse it.
+
+23
+00:01:26.322 --> 00:01:30.009
+Sorting happens on the server,
+across all pages.
+
+24
+00:01:30.812 --> 00:01:36.842
+With MCP, ask for high-priority venue
+leads in Lucknow, with a score above 60,
+
+25
+00:01:36.862 --> 00:01:38.500
+next follow-up first.
+
+26
+00:01:39.162 --> 00:01:42.487
+The assistant runs crm_venue_leads or
+search_crm_leads.
+
+27
+00:01:44.237 --> 00:01:45.687
+Both only read.
+
+28
+00:01:47.493 --> 00:01:52.768
+Next, the table toolbar:
+columns, density, download and the pager.
+
+29
+00:01:53.443 --> 00:01:54.881
+Thanks for watching.

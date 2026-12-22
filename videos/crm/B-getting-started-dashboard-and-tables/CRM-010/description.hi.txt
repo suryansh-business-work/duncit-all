@@ -1,0 +1,17 @@
+टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट
+
+CRM Portal की हर लिस्ट एक ही टेबल इस्तेमाल करती है। इस वीडियो में इसे Venue Leads पर दिखाया गया है: सर्च बॉक्स, हर कॉलम हेडर का फ़नल आइकन, फ़िल्टर चिप और Clear all, और कॉलम टाइटल पर क्लिक करके सॉर्ट। फ़ोन नंबर, ईमेल और ओनर स्क्रीन पर धुंधले हैं। अंत में वह MCP प्रॉम्प्ट है जो वही फ़िल्टर की हुई लिस्ट माँगता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:31 कौन इस्तेमाल करता है
+0:41 आप क्या कर सकते हैं
+1:40 MCP से कैसे करें
+1:56 समापन
+
+MCP tools: crm_venue_leads (सिर्फ़ पढ़ना), search_crm_leads (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show high-priority venue leads in Lucknow with score above 60, next follow-up first."
+
+#Duncit #CRM #tables #search #filters #sort #VenueLeads #MCP #gettingstarted

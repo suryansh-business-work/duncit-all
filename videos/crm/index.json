@@ -1,24 +1,24 @@
 {
  "portal": "crm",
- "recorded": 5,
+ "recorded": 14,
  "planned": 119,
  "playlists": [
   {
    "letter": "A",
    "name": "Portal and MCP track",
-   "recorded": 1,
+   "recorded": 4,
    "planned": 6
   },
   {
    "letter": "B",
    "name": "Getting started: dashboard and tables",
-   "recorded": 4,
+   "recorded": 6,
    "planned": 6
   },
   {
    "letter": "C",
    "name": "Lead lists and records",
-   "recorded": 0,
+   "recorded": 4,
    "planned": 15
   },
   {
@@ -334,6 +334,634 @@
       "start": 133,
       "time": "2:12",
       "seg": "s10"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-002",
+   "playlist": "A",
+   "order": 2,
+   "path": "A-portal-and-mcp-track/CRM-002",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+    "hi": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू"
+   },
+   "duration_seconds": {
+    "en": 113.87,
+    "hi": 122.17
+   },
+   "summary": {
+    "en": "Header search, Apps drawer, Appearance (light, dark, colours), staff chat, account menu, and mcp_whoami for the signed-in identity.",
+    "hi": "हेडर सर्च, Apps ड्रॉअर, Appearance (लाइट, डार्क, रंग), स्टाफ चैट, अकाउंट मेन्यू, और साइन-इन पहचान के लिए mcp_whoami।"
+   },
+   "tags": [
+    "CRM",
+    "shell",
+    "header",
+    "search",
+    "apps drawer",
+    "theme",
+    "appearance",
+    "staff chat",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.34,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.49,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.95,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 92.21,
+      "time": "1:32",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 105.45,
+      "time": "1:45",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.87,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 37.89,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 97.76,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 113.47,
+      "time": "1:53",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Header bar: what is in it",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Header search: jump to any page",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Apps drawer: File Manager, Chat, Jump to Portal, Ask Bot",
+      "start": 49.6,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "Appearance: light, dark and colour themes",
+      "start": 62.1,
+      "time": "1:02",
+      "seg": "s06"
+     },
+     {
+      "topic": "Staff chat icon and account menu (Profile, Logout)",
+      "start": 79.1,
+      "time": "1:19",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: who am I signed in as (mcp_whoami)",
+      "start": 92.5,
+      "time": "1:32",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हेडर पट्टी: इसमें क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "हेडर सर्च: किसी भी पेज पर जाना",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Apps ड्रॉअर: File Manager, Chat, Jump to Portal, Ask Bot",
+      "start": 51.8,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "Appearance: लाइट, डार्क और रंग थीम",
+      "start": 66,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "स्टाफ चैट आइकन और अकाउंट मेन्यू (Profile, Logout)",
+      "start": 83.1,
+      "time": "1:23",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: मैं किस अकाउंट से साइन इन हूँ (mcp_whoami)",
+      "start": 98.1,
+      "time": "1:38",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-005",
+   "playlist": "A",
+   "order": 5,
+   "path": "A-portal-and-mcp-track/CRM-005",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Flagship prompt 1: find new leads with AI, review, then add",
+    "hi": "फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें"
+   },
+   "duration_seconds": {
+    "en": 113.37,
+    "hi": 120.7
+   },
+   "summary": {
+    "en": "Lead Research review queue and Discoveries, and the find, review, then add flow with six MCP tools; add_qualified_leads needs your yes.",
+    "hi": "Lead Research की review queue और Discoveries, और छह MCP tool के साथ खोजें, रिव्यू करें, फिर जोड़ें का फ़्लो; add_qualified_leads के लिए आपकी हाँ ज़रूरी है।"
+   },
+   "tags": [
+    "CRM",
+    "MCP",
+    "Lead Research",
+    "discovery",
+    "review queue",
+    "quality score",
+    "flagship prompt",
+    "add_qualified_leads"
+   ],
+   "mcp_tools": [
+    {
+     "name": "search_crm_leads",
+     "mode": "R"
+    },
+    {
+     "name": "discover_external_leads",
+     "mode": "W"
+    },
+    {
+     "name": "get_lead_search_job_status",
+     "mode": "R"
+    },
+    {
+     "name": "save_lead_candidates",
+     "mode": "W"
+    },
+    {
+     "name": "verify_lead_evidence",
+     "mode": "W"
+    },
+    {
+     "name": "add_qualified_leads",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 21.35,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.64,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 40.26,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 81.42,
+      "time": "1:21",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 104.27,
+      "time": "1:44",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 22.07,
+      "time": "0:22",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.64,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 44.16,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 88.51,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 111.72,
+      "time": "1:51",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Flagship prompt 1: what it does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Lead Research review queue: score, qualification, origin, status",
+      "start": 40.6,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Discoveries: what each search found",
+      "start": 61,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: find, review, then add (six tools, one yes)",
+      "start": 81.7,
+      "time": "1:21",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "फ्लैगशिप प्रॉम्प्ट 1: यह क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Lead Research review queue: score, qualification, origin, status",
+      "start": 44.5,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "Discoveries: हर सर्च में क्या मिला",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: खोजें, रिव्यू करें, फिर जोड़ें (छह tool, एक हाँ)",
+      "start": 88.8,
+      "time": "1:28",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-006",
+   "playlist": "A",
+   "order": 6,
+   "path": "A-portal-and-mcp-track/CRM-006",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Flagship prompt 2: a morning CRM briefing in one question",
+    "hi": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग"
+   },
+   "duration_seconds": {
+    "en": 116.83,
+    "hi": 118.3
+   },
+   "summary": {
+    "en": "A one-question morning briefing: Leads Dashboard, Funnel bottleneck, Reminders and your own activity, with four read-only MCP tools.",
+    "hi": "एक सवाल में सुबह की ब्रीफिंग: Leads Dashboard, Funnel bottleneck, Reminders और आपकी अपनी गतिविधि, चार सिर्फ़-पढ़ने वाले MCP tool के साथ।"
+   },
+   "tags": [
+    "CRM",
+    "MCP",
+    "briefing",
+    "Leads Dashboard",
+    "funnel",
+    "reminders",
+    "flagship prompt",
+    "read-only"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_my_activity",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_leads_dashboard",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_lead_funnel",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_reminders",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 23.08,
+      "time": "0:23",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.45,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.65,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 90.8,
+      "time": "1:30",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 110.28,
+      "time": "1:50",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 24.19,
+      "time": "0:24",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.52,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.1,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 93.22,
+      "time": "1:33",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 112.4,
+      "time": "1:52",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Morning briefing: what it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Leads Dashboard totals",
+      "start": 37.9,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Funnel: the bottleneck stage",
+      "start": 53.3,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "Reminders: overdue and due today",
+      "start": 66.8,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "Your own activity",
+      "start": 78.1,
+      "time": "1:18",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: the four read-only briefing tools",
+      "start": 91.1,
+      "time": "1:31",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "सुबह की ब्रीफिंग: यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Leads Dashboard के कुल आँकड़े",
+      "start": 39.4,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Funnel: bottleneck stage",
+      "start": 54,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "Reminders: बकाया और आज के",
+      "start": 69.4,
+      "time": "1:09",
+      "seg": "s06"
+     },
+     {
+      "topic": "आपकी अपनी गतिविधि",
+      "start": 82.5,
+      "time": "1:22",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: ब्रीफिंग के चार सिर्फ़-पढ़ने वाले tool",
+      "start": 93.5,
+      "time": "1:33",
+      "seg": "s08"
      }
     ]
    },
@@ -979,6 +1607,216 @@
    }
   },
   {
+   "id": "CRM-010",
+   "playlist": "B",
+   "order": 7,
+   "path": "B-getting-started-dashboard-and-tables/CRM-010",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Tables: search, column filters and sort",
+    "hi": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट"
+   },
+   "duration_seconds": {
+    "en": 115.87,
+    "hi": 125.27
+   },
+   "summary": {
+    "en": "Search, per-column filters, the filter chip with Clear all, sorting by a column title, and the MCP prompt for a filtered venue list.",
+    "hi": "सर्च, कॉलम के हिसाब से फ़िल्टर, फ़िल्टर चिप और Clear all, कॉलम टाइटल से सॉर्ट, और फ़िल्टर की हुई venue लिस्ट के लिए MCP प्रॉम्प्ट।"
+   },
+   "tags": [
+    "CRM",
+    "tables",
+    "search",
+    "filters",
+    "sort",
+    "Venue Leads",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_venue_leads",
+     "mode": "R"
+    },
+    {
+     "name": "search_crm_leads",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.84,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.21,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.34,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 90.47,
+      "time": "1:30",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 107.15,
+      "time": "1:47",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.21,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.14,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.09,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 100.02,
+      "time": "1:40",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 116.81,
+      "time": "1:56",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Shared table: what it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Table search box",
+      "start": 37.6,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Column filter (condition and value) and the filter chip",
+      "start": 52,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "Clear all filters",
+      "start": 66,
+      "time": "1:05",
+      "seg": "s06"
+     },
+     {
+      "topic": "Sort by clicking a column title",
+      "start": 77.8,
+      "time": "1:17",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: filtered venue list (crm_venue_leads, search_crm_leads)",
+      "start": 90.8,
+      "time": "1:30",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "शेयर्ड टेबल: क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "टेबल का सर्च बॉक्स",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "कॉलम फ़िल्टर (condition और value) और फ़िल्टर चिप",
+      "start": 56.9,
+      "time": "0:56",
+      "seg": "s05"
+     },
+     {
+      "topic": "सारे फ़िल्टर हटाना (Clear all)",
+      "start": 71.4,
+      "time": "1:11",
+      "seg": "s06"
+     },
+     {
+      "topic": "कॉलम टाइटल पर क्लिक करके सॉर्ट",
+      "start": 85.3,
+      "time": "1:25",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: फ़िल्टर की हुई venue लिस्ट (crm_venue_leads, search_crm_leads)",
+      "start": 100.3,
+      "time": "1:40",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "CRM-011",
    "playlist": "B",
    "order": 8,
@@ -1168,6 +2006,995 @@
       "start": 110.1,
       "time": "1:50",
       "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-012",
+   "playlist": "B",
+   "order": 9,
+   "path": "B-getting-started-dashboard-and-tables/CRM-012",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Red rows, duplicate chips and the quality ring",
+    "hi": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग"
+   },
+   "duration_seconds": {
+    "en": 96.7,
+    "hi": 108.1
+   },
+   "summary": {
+    "en": "Red rows for scores under 50, the Duplicate chip, the quality ring, and the MCP prompt for low-score and duplicate leads.",
+    "hi": "50 से कम score के लिए लाल rows, Duplicate चिप, क्वालिटी रिंग, और कम score व duplicate leads के लिए MCP प्रॉम्प्ट।"
+   },
+   "tags": [
+    "CRM",
+    "tables",
+    "quality score",
+    "red rows",
+    "duplicates",
+    "Venue Leads",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "search_crm_leads",
+     "mode": "R"
+    },
+    {
+     "name": "check_lead_duplicates",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.88,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.06,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.7,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.64,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 89.51,
+      "time": "1:29",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.27,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.32,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.82,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 86.13,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 101.37,
+      "time": "1:41",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Row colour and chips: what they flag",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Red rows: quality score under 50",
+      "start": 37,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Duplicate chip",
+      "start": 50.1,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "Quality ring and what it shows",
+      "start": 62.5,
+      "time": "1:02",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: low-score leads and duplicates (search_crm_leads, check_lead_duplicates)",
+      "start": 74.9,
+      "time": "1:14",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Row का रंग और चिप: क्या बताते हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "लाल rows: quality score 50 से कम",
+      "start": 43.1,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "Duplicate चिप",
+      "start": 58.9,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "क्वालिटी रिंग और वह क्या दिखाती है",
+      "start": 73.2,
+      "time": "1:13",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: कम score की leads और duplicates (search_crm_leads, check_lead_duplicates)",
+      "start": 86.4,
+      "time": "1:26",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-013",
+   "playlist": "C",
+   "order": 1,
+   "path": "C-lead-lists-and-records/CRM-013",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Venue Leads list: columns, filters and row actions",
+    "hi": "वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन"
+   },
+   "duration_seconds": {
+    "en": 95.07,
+    "hi": 100.27
+   },
+   "summary": {
+    "en": "Columns, column filters and row actions of the Venue Leads list, and the MCP prompt for follow-ups due this week.",
+    "hi": "Venue Leads सूची के कॉलम, कॉलम फ़िल्टर और रो एक्शन, और इस हफ़्ते के follow-up के लिए MCP प्रॉम्प्ट।"
+   },
+   "tags": [
+    "CRM",
+    "Venue Leads",
+    "columns",
+    "filters",
+    "row actions",
+    "devices",
+    "last activity",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_venue_leads",
+     "mode": "R"
+    },
+    {
+     "name": "crm_venue_lead",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_lead_config",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.42,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.79,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 28.26,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.96,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 89.43,
+      "time": "1:29",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.3,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.16,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.78,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.53,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 95.08,
+      "time": "1:35",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Venue Leads list: what it shows",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Columns: venue, score, Devices, Last activity",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Status, priority and follow-up columns and filters",
+      "start": 46.1,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "Row actions: edit and delete",
+      "start": 57.7,
+      "time": "0:57",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: follow-ups due this week",
+      "start": 70.3,
+      "time": "1:10",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Venue Leads सूची: क्या दिखाती है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कॉलम: venue, score, Devices, Last activity",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Status, priority और follow-up कॉलम और फ़िल्टर",
+      "start": 49.5,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "रो एक्शन: edit और delete",
+      "start": 63.1,
+      "time": "1:03",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: इस हफ़्ते के follow-up",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-014",
+   "playlist": "C",
+   "order": 2,
+   "path": "C-lead-lists-and-records/CRM-014",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Nearby search: find leads near me or near a place",
+    "hi": "नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड"
+   },
+   "duration_seconds": {
+    "en": 80.83,
+    "hi": 89.77
+   },
+   "summary": {
+    "en": "Nearby leads panel: My location or A city or area, radius 1 to 50 km, nearest first.",
+    "hi": "Nearby leads पैनल: My location या A city or area, 1 से 50 km की रेंज, सबसे नज़दीकी पहले।"
+   },
+   "tags": [
+    "CRM",
+    "Venue Leads",
+    "nearby",
+    "radius",
+    "location",
+    "distance",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_venue_leads",
+     "mode": "R"
+    },
+    {
+     "name": "search_crm_leads",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.06,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.33,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.46,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 57.43,
+      "time": "0:57",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 74.02,
+      "time": "1:14",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.12,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.07,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.27,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.78,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.23,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Nearby leads: what it does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Panel: My location or a city or area",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Radius 1 to 50 km and Find leads",
+      "start": 41.6,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: leads near a place",
+      "start": 57.7,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Nearby leads: यह क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पैनल: My location या a city or area",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "रेंज 1 से 50 km और Find leads",
+      "start": 48.6,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: किसी जगह के पास की leads",
+      "start": 66.1,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-016",
+   "playlist": "C",
+   "order": 4,
+   "path": "C-lead-lists-and-records/CRM-016",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Add a venue lead (1/2): Details, Location, Contacts, Suitability",
+    "hi": "वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी"
+   },
+   "duration_seconds": {
+    "en": 101.9,
+    "hi": 100.97
+   },
+   "summary": {
+    "en": "Sections 1 to 4 of the New Venue Lead form and the required fields, plus the MCP create tool.",
+    "hi": "New Venue Lead फ़ॉर्म के सेक्शन 1 से 4 और ज़रूरी फ़ील्ड, और MCP create tool।"
+   },
+   "tags": [
+    "CRM",
+    "Venue Leads",
+    "form",
+    "details",
+    "location",
+    "contacts",
+    "suitability",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_create_venue_lead",
+     "mode": "W"
+    },
+    {
+     "name": "crm_crm_lead_config",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_dynamic_fields",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.98,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.68,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.07,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 73.23,
+      "time": "1:13",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 95.9,
+      "time": "1:35",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.53,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.35,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.92,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 73.98,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 95.19,
+      "time": "1:35",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "New Venue Lead form: what it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "1. Venue Details and required fields",
+      "start": 31.4,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "2. Location",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "3. Contacts and 4. Event Suitability",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: create a venue lead",
+      "start": 73.5,
+      "time": "1:13",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "New Venue Lead फ़ॉर्म: यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "1. Venue Details और ज़रूरी फ़ील्ड",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "2. Location",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "3. Contacts और 4. Event Suitability",
+      "start": 60,
+      "time": "0:59",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: venue lead बनाना",
+      "start": 74.3,
+      "time": "1:14",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-023",
+   "playlist": "C",
+   "order": 11,
+   "path": "C-lead-lists-and-records/CRM-023",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Add a host lead",
+    "hi": "होस्ट लीड जोड़ें"
+   },
+   "duration_seconds": {
+    "en": 106.33,
+    "hi": 107.97
+   },
+   "summary": {
+    "en": "All twelve sections of the New Host Lead form and the MCP create and update tools.",
+    "hi": "New Host Lead फ़ॉर्म के सभी बारह सेक्शन और MCP create व update tool।"
+   },
+   "tags": [
+    "CRM",
+    "Host Leads",
+    "form",
+    "budget",
+    "timeline",
+    "reach",
+    "tracking",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_create_host_lead",
+     "mode": "W"
+    },
+    {
+     "name": "crm_update_host_lead",
+     "mode": "W"
+    },
+    {
+     "name": "crm_crm_lead_config",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.57,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.09,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.79,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 77.48,
+      "time": "1:17",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 100.34,
+      "time": "1:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.89,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.84,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.08,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 79.98,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 102.28,
+      "time": "1:42",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "New Host Lead form: what it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "1. Basic Details and 2. Contact Details",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "3 to 5: preferences, budget, timeline",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "6 to 12: social, reach, services, tracking",
+      "start": 57.1,
+      "time": "0:57",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: create or update a host lead",
+      "start": 77.8,
+      "time": "1:17",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "New Host Lead फ़ॉर्म: यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "1. Basic Details और 2. Contact Details",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "3 से 5: preferences, budget, timeline",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "6 से 12: social, reach, services, tracking",
+      "start": 59.3,
+      "time": "0:59",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: host lead बनाना या बदलना",
+      "start": 80.3,
+      "time": "1:20",
+      "seg": "s07"
      }
     ]
    },

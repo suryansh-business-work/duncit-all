@@ -1,0 +1,17 @@
+Partners MCP को Claude या ChatGPT से connect करें
+
+Partners MCP connector क्या है, Claude या ChatGPT में कौन सा address जोड़ना है, अपने normal Duncit login से साइन इन, read-only या read and write, और पहले तीन tools: mcp whoami, mcp list tools और mcp search tools।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:22 यह क्यों है
+0:32 कौन इस्तेमाल करता है
+0:50 आप क्या कर सकते हैं
+1:28 MCP से कैसे करें
+1:48 समापन
+
+MCP tools: mcp_whoami (सिर्फ़ पढ़ना), mcp_list_tools (सिर्फ़ पढ़ना), mcp_search_tools (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Who am I here, and what can I do?"
+
+#Duncit #PartnersApp #MCP #Claude #ChatGPT #connector #AI

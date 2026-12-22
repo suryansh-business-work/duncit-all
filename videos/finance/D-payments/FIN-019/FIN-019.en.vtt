@@ -1,0 +1,92 @@
+WEBVTT
+
+1
+00:00:05.843 --> 00:00:08.330
+Payment Logs can give you two files.
+
+2
+00:00:08.993 --> 00:00:13.431
+A PDF of the list you are looking at,
+and an invoice for one payment.
+
+3
+00:00:14.235 --> 00:00:15.823
+Why does it exist?
+
+4
+00:00:16.485 --> 00:00:20.260
+Auditors want a file, and customers want
+an invoice.
+
+5
+00:00:20.923 --> 00:00:25.778
+This gives either one in a single click,
+so nobody has to copy numbers into a
+
+6
+00:00:25.798 --> 00:00:26.748
+spreadsheet.
+
+7
+00:00:27.542 --> 00:00:30.092
+Finance and support staff use it.
+
+8
+00:00:30.705 --> 00:00:35.435
+Because the files hold customer details,
+treat them like any other private
+
+9
+00:00:35.455 --> 00:00:36.392
+document.
+
+10
+00:00:37.195 --> 00:00:41.133
+First set the list the way you want it,
+the filter and the date.
+
+11
+00:00:41.820 --> 00:00:45.770
+Then Export PDF saves exactly that list as
+a file.
+
+12
+00:00:46.433 --> 00:00:51.670
+For one payment, the invoice is available
+once the payment has an invoice number.
+
+13
+00:00:52.345 --> 00:00:56.883
+A payment that is still pending has none,
+and the detail page says so.
+
+14
+00:00:57.508 --> 00:01:01.575
+We do not press the button here,
+because the file would contain real
+
+15
+00:01:01.595 --> 00:01:04.183
+customer details and tax numbers.
+
+16
+00:01:04.988 --> 00:01:10.401
+The MCP way: ask Claude for a download
+link for the invoice of a payment.
+
+17
+00:01:11.088 --> 00:01:15.956
+It uses uploads_download_file,
+which only reads, and returns a private
+
+18
+00:01:15.976 --> 00:01:18.951
+link that stops working after ten minutes.
+
+19
+00:01:20.754 --> 00:01:24.104
+Next, Refund a payment from Payment Logs.
+
+20
+00:01:24.767 --> 00:01:26.204
+Thanks for watching.

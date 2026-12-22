@@ -1,0 +1,17 @@
+Payment Logs: टोटल, कॉलम और फ़िल्टर
+
+Payment Logs Duncit के हर पेमेंट की लिस्ट है, सबसे नया ऊपर, और टोटल सर्वर पर निकाले जाते हैं। इस वीडियो में टोटल कार्ड (successful payments, gross, platform fees, GST collected, Smart Incentive discounts), टेबल के कॉलम और क्लिक करके एक पेमेंट खोलना समझाया गया है। कस्टमर की जानकारी और gateway ID ब्लर हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:35 आप क्या कर सकते हैं
+1:25 MCP से कैसे करें
+1:46 समापन
+
+MCP tools: finance_payments_table (सिर्फ़ पढ़ना), finance_payment_totals (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show successful payments of the last 7 days with total gross, fees and GST."
+
+#Duncit #Finance #paymentlogs #totals #GMV #GST #MCP

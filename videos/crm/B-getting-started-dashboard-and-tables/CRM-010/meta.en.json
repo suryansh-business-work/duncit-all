@@ -1,0 +1,172 @@
+{
+  "id": "CRM-010",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "Getting started: dashboard and tables"
+  },
+  "order": 7,
+  "language": "en",
+  "summary": "Search, per-column filters, the filter chip with Clear all, sorting by a column title, and the MCP prompt for a filtered venue list.",
+  "covers": [
+    {
+      "topic": "Shared table: what it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Table search box",
+      "start": 37.6,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "Column filter (condition and value) and the filter chip",
+      "start": 52,
+      "time": "0:52",
+      "seg": "s05"
+    },
+    {
+      "topic": "Clear all filters",
+      "start": 66,
+      "time": "1:05",
+      "seg": "s06"
+    },
+    {
+      "topic": "Sort by clicking a column title",
+      "start": 77.8,
+      "time": "1:17",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: filtered venue list (crm_venue_leads, search_crm_leads)",
+      "start": 90.8,
+      "time": "1:30",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 115.87,
+  "title": "Tables: search, column filters and sort",
+  "description": "Every list in the CRM Portal uses the same table. This video shows it on Venue Leads: the search box, the funnel icon in each column header, the filter chip and Clear all, and sorting by clicking a column title. Phone numbers, emails and owners are blurred on screen. It ends with the MCP prompt that asks for the same filtered list.",
+  "labels": [
+    "CRM",
+    "tables",
+    "search",
+    "filters",
+    "sort",
+    "Venue Leads",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.84,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 29.21,
+      "time": "0:29",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.34,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 90.47,
+      "time": "1:30",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 107.15,
+      "time": "1:47",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_venue_leads",
+      "mode": "R"
+    },
+    {
+      "name": "search_crm_leads",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show high-priority venue leads in Lucknow with score above 60, next follow-up first.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-010.en.1080p.mp4",
+    "CRM-010.en.720p.mp4",
+    "CRM-010.en.480p.mp4",
+    "CRM-010.en.360p.mp4",
+    "CRM-010.en.srt",
+    "CRM-010.en.vtt",
+    "CRM-010.en.transcript.txt",
+    "CRM-010.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-010.en.1080p.mp4",
+      "bytes": 18554191
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-010.en.720p.mp4",
+      "bytes": 8442292
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-010.en.480p.mp4",
+      "bytes": 4655855
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-010.en.360p.mp4",
+      "bytes": 3000037
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 12
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only; phone, email and owner columns are blurred at page level. Only filter, search and sort were used; no row was opened, edited or deleted.",
+    "The plan names the MCP tool crm_venue_leads_table; the connector exposes the venue list as crm_venue_leads, which this video uses."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:14:03.517Z",
+  "playlist_dir": "B-getting-started-dashboard-and-tables"
+}

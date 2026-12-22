@@ -1,0 +1,17 @@
+होस्ट लीड जोड़ें
+
+New Host Lead फ़ॉर्म, सेक्शन-दर-सेक्शन: 1. Basic Details, 2. Contact Details, 3. Event Preferences, 4. Budget & Revenue, 5. Timeline, 6. Social, 7. Reach, 8. Website, 9. Services Offered, 10. Photo & Tags, 11. Custom Fields और 12. Internal Tracking। फ़ॉर्म ख़ाली दिखाया गया है; कुछ टाइप या बनाया नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:19 MCP से कैसे करें
+1:42 समापन
+
+MCP tools: crm_create_host_lead (बदलाव), crm_update_host_lead (बदलाव), crm_crm_lead_config (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Create a host lead for a yoga instructor in Pune with budget 5000."
+
+#Duncit #CRM #HostLeads #form #budget #timeline #reach #tracking #MCP

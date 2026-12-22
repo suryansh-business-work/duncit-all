@@ -1,0 +1,114 @@
+1
+00:00:05,854 --> 00:00:09,716
+On a pending payout, the Review button
+opens a dialog.
+
+2
+00:00:10,367 --> 00:00:15,872
+This is where one payout line is decided:
+approve it in full, approve a smaller
+
+3
+00:00:15,891 --> 00:00:17,817
+amount, or reject it.
+
+4
+00:00:18,581 --> 00:00:20,168
+Why does it exist?
+
+5
+00:00:20,831 --> 00:00:24,994
+Every approval, and every cut,
+leaves a visible reason.
+
+6
+00:00:25,656 --> 00:00:29,594
+Later, anyone can see who decided what,
+and why.
+
+7
+00:00:30,395 --> 00:00:32,983
+Only finance managers can decide.
+
+8
+00:00:33,620 --> 00:00:38,245
+The server rejects everyone else,
+no matter what the screen shows them.
+
+9
+00:00:39,040 --> 00:00:41,203
+Click Review on the payout line.
+
+10
+00:00:41,865 --> 00:00:45,365
+The dialog has a Decision,
+Approve or Reject.
+
+11
+00:00:46,040 --> 00:00:48,540
+A Release type, Full or Partial.
+
+12
+00:00:49,203 --> 00:00:53,553
+An Approved amount, which can never be
+higher than what was requested.
+
+13
+00:00:54,203 --> 00:00:55,240
+And a Reason.
+
+14
+00:00:55,903 --> 00:00:59,520
+The reason is required for a partial
+release or a rejection,
+
+15
+00:00:59,540 --> 00:01:04,215
+and when payouts exceed the collection,
+a funding note is needed as well.
+
+16
+00:01:04,878 --> 00:01:08,315
+Then there are two buttons,
+Cancel and Submit Review.
+
+17
+00:01:08,978 --> 00:01:13,658
+In this recording we close the dialog and
+never submit, because this is the live
+
+18
+00:01:13,678 --> 00:01:16,753
+portal and a submission would really
+decide money.
+
+19
+00:01:17,548 --> 00:01:22,678
+The MCP way: ask Claude to approve a
+payment release for the full amount,
+
+20
+00:01:22,698 --> 00:01:24,861
+and to show you the details first.
+
+21
+00:01:25,523 --> 00:01:27,048
+The tool is
+finance_review_payment_release_request.
+
+22
+00:01:29,648 --> 00:01:34,178
+It is a write, so the assistant must show
+you the details and wait for your clear
+
+23
+00:01:34,198 --> 00:01:35,936
+yes before it submits.
+
+24
+00:01:37,738 --> 00:01:40,638
+Next, Approve all with a funding note.
+
+25
+00:01:41,313 --> 00:01:42,751
+Thanks for watching.

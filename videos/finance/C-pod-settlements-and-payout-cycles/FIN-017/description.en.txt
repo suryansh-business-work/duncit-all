@@ -1,0 +1,17 @@
+Change one person's payout cycle
+
+A finance manager can override the default payout cycle for one person and must record a reason. This video shows how a row opens the Change Cycle form, what the choices and the mandatory reason are, and how the change is logged. The form was only opened to look at, and never saved.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:32 Who uses it
+0:41 What you can do
+1:12 Do it with MCP
+1:32 Outro
+
+MCP tools: finance_set_user_payout_cycle (writes)
+Sample prompt: "Set user <name> to the weekly payout cycle because of a contract change. Confirm with me first."
+
+#Duncit #Finance #payoutcycle #override #reason #MCP

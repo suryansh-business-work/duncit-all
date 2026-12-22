@@ -1,0 +1,168 @@
+{
+  "id": "SUP-025",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "FAQs"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Partner FAQs वे जवाब हैं जो venues, hosts और product partners को दिखते हैं। आप देखेंगे कि topic switch क्या है, partners की अलग list क्यों है, और वह member FAQs से कैसे अलग है।",
+  "covers": [
+    {
+      "topic": "Partner FAQs page and the topic switch",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why partners get their own list",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Topic switch Venue, Host, Products",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Separate texts from App FAQs",
+      "start": 48.6,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_faqs_table, support_public_partner_faqs, support_create_faq",
+      "start": 59.3,
+      "time": "0:59",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 81.03,
+  "title": "Partner FAQs topic के हिसाब से",
+  "description": "Partner FAQs वे जवाब हैं जो venues, hosts और product partners को दिखते हैं। आप देखेंगे कि topic switch क्या है, partners की अलग list क्यों है, और वह member FAQs से कैसे अलग है।",
+  "labels": [
+    "Support",
+    "FAQs",
+    "partner FAQs",
+    "topics"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.22,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.19,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 33.93,
+      "time": "0:33",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 58.95,
+      "time": "0:58",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 76.13,
+      "time": "1:16",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_faqs_table",
+      "mode": "R"
+    },
+    {
+      "name": "support_public_partner_faqs",
+      "mode": "R"
+    },
+    {
+      "name": "support_create_faq",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show partner FAQs for topic Venue.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-025.hi.1080p.mp4",
+    "SUP-025.hi.720p.mp4",
+    "SUP-025.hi.480p.mp4",
+    "SUP-025.hi.360p.mp4",
+    "SUP-025.hi.srt",
+    "SUP-025.hi.vtt",
+    "SUP-025.hi.transcript.txt",
+    "SUP-025.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-025.hi.1080p.mp4",
+      "bytes": 8728603
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-025.hi.720p.mp4",
+      "bytes": 4204856
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-025.hi.480p.mp4",
+      "bytes": 2460245
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-025.hi.360p.mp4",
+      "bytes": 1597414
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:06:34.983Z",
+  "playlist_dir": "E-faqs",
+  "needs_decision": "No partner FAQ was added, edited or deleted: partners read them live."
+}

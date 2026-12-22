@@ -1,0 +1,1716 @@
+{
+ "portal": "support",
+ "playlist": {
+  "letter": "C",
+  "name": "Tickets"
+ },
+ "videos": [
+  {
+   "id": "SUP-012",
+   "playlist": "C",
+   "order": 1,
+   "path": "C-tickets/SUP-012",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The Tickets list: filters, sort, search",
+    "hi": "Tickets list: filter, sort, search"
+   },
+   "duration_seconds": {
+    "en": 107,
+    "hi": 109.27
+   },
+   "summary": {
+    "en": "The Tickets list is the queue of every written support request, whether it came from the app, the website, a mailbox or the store. You see the columns, the source chips, the four statuses, the priority order, search, filters and the column chooser.",
+    "hi": "Tickets list हर लिखित support request की queue है, चाहे वह app, website, mailbox या store से आई हो। आप देखेंगे कि columns, source chips, चार status, priority का क्रम, search, filters और column chooser कैसे काम करते हैं।"
+   },
+   "tags": [
+    "Support",
+    "tickets",
+    "queue",
+    "filters",
+    "priority",
+    "search"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tickets",
+     "mode": "R"
+    },
+    {
+     "name": "support_ticket",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.53,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.46,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.99,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 86.27,
+      "time": "1:26",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 102.11,
+      "time": "1:42",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.96,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.29,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.07,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 88.84,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 104.38,
+      "time": "1:44",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Tickets queue and the source chips (App, Website, Mailbox, Store)",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one queue for every channel",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; live refresh",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns, statuses and priorities",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Priority sort order, subject search and filters",
+      "start": 60.1,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "Column chooser (hidden Created column)",
+      "start": 76,
+      "time": "1:16",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: support_tickets, support_ticket",
+      "start": 86.6,
+      "time": "1:26",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Tickets queue and the source chips (App, Website, Mailbox, Store)",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one queue for every channel",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; live refresh",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns, statuses and priorities",
+      "start": 40.4,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Priority sort order, subject search and filters",
+      "start": 61.6,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "Column chooser (hidden Created column)",
+      "start": 78.1,
+      "time": "1:18",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: support_tickets, support_ticket",
+      "start": 89.1,
+      "time": "1:29",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-013",
+   "playlist": "C",
+   "order": 2,
+   "path": "C-tickets/SUP-013",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Creating a ticket for a member",
+    "hi": "Member के लिए ticket बनाना"
+   },
+   "duration_seconds": {
+    "en": 87.47,
+    "hi": 92.6
+   },
+   "summary": {
+    "en": "The New Ticket dialog lets an agent log a request that arrived by phone or in person. You see the subject, the category, the rich text description, the attachments and the AI helpers, and why the Create button stays disabled until the form is complete.",
+    "hi": "New Ticket dialog से agent फ़ोन या आमने-सामने आई request को दर्ज कर सकता है। आप देखेंगे कि subject, category, rich text description, attachments और AI helpers क्या हैं, और form पूरा होने तक Create बटन disabled क्यों रहता है।"
+   },
+   "tags": [
+    "Support",
+    "tickets",
+    "create ticket",
+    "description",
+    "attachments"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_create_ticket",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.94,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.63,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.25,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 64.56,
+      "time": "1:04",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 82.56,
+      "time": "1:22",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.1,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.65,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.22,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.27,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 87.7,
+      "time": "1:27",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "New Ticket dialog opens from the Tickets page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: phone and walk-in requests also get a tracked ticket",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: agents logging phone or walk-in requests",
+      "start": 27.9,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Subject, Category, rich text Description, Improve with AI, attachments",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Create stays disabled until the form is complete; Cancel closes it",
+      "start": 51,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_create_ticket",
+      "start": 64.9,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "New Ticket dialog opens from the Tickets page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: phone and walk-in requests also get a tracked ticket",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: agents logging phone or walk-in requests",
+      "start": 31,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Subject, Category, rich text Description, Improve with AI, attachments",
+      "start": 40.5,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Create stays disabled until the form is complete; Cancel closes it",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_create_ticket",
+      "start": 70.6,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-014",
+   "playlist": "C",
+   "order": 3,
+   "path": "C-tickets/SUP-014",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Ticket detail tour: info panel and user details",
+    "hi": "Ticket detail tour: info panel और user details"
+   },
+   "duration_seconds": {
+    "en": 109.73,
+    "hi": 111.13
+   },
+   "summary": {
+    "en": "A tour of the ticket page: the header with priority and status, the chips and info panel, the Ticket raised by card with Verified chips and View in Admin, the conversation thread with day separators and system notes, and the member feedback panel.",
+    "hi": "Ticket page का टूर: priority और status वाला header, chips और info panel, Verified chips और View in Admin वाला Ticket raised by card, day separators और system notes वाला conversation thread, और member का feedback panel।"
+   },
+   "tags": [
+    "Support",
+    "tickets",
+    "ticket detail",
+    "user details",
+    "feedback"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_ticket",
+     "mode": "R"
+    },
+    {
+     "name": "support_mark_ticket_read",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.07,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.94,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.5,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 88.2,
+      "time": "1:28",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 104.83,
+      "time": "1:44",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.58,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.59,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.51,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 90,
+      "time": "1:29",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 106.23,
+      "time": "1:46",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Ticket page: header, priority and status boxes",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: full context before answering",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; opening marks the ticket read",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Chips and the Ticket raised by card (Verified chips)",
+      "start": 37.8,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "View in Admin; thread, day separators, system notes",
+      "start": 58,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "Member feedback panel; read-only notice",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: support_ticket, support_mark_ticket_read",
+      "start": 88.5,
+      "time": "1:28",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Ticket page: header, priority and status boxes",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: full context before answering",
+      "start": 19.9,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; opening marks the ticket read",
+      "start": 30.9,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Chips and the Ticket raised by card (Verified chips)",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "View in Admin; thread, day separators, system notes",
+      "start": 59.3,
+      "time": "0:59",
+      "seg": "s05"
+     },
+     {
+      "topic": "Member feedback panel; read-only notice",
+      "start": 76.8,
+      "time": "1:16",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: support_ticket, support_mark_ticket_read",
+      "start": 90.3,
+      "time": "1:30",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-016",
+   "playlist": "C",
+   "order": 5,
+   "path": "C-tickets/SUP-016",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Ticket status and priority: resolve, close, re-open",
+    "hi": "Ticket status और priority: resolve, close, re-open"
+   },
+   "duration_seconds": {
+    "en": 101.83,
+    "hi": 103.57
+   },
+   "summary": {
+    "en": "The status and priority boxes in the ticket header decide where a ticket stands and where it sits in the queue. You see the four statuses, the three priorities, the Resolve icon with its confirm dialog, Close from the resolved notice, and the Re-open icon.",
+    "hi": "Ticket header के status और priority box तय करते हैं कि ticket कहाँ खड़ा है और queue में कहाँ बैठेगा। आप देखेंगे कि चार status, तीन priorities, confirm dialog वाला Resolve icon, resolved notice से Close, और Re-open icon कैसे काम करते हैं।"
+   },
+   "tags": [
+    "Support",
+    "tickets",
+    "status",
+    "priority",
+    "resolve",
+    "reopen"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_update_ticket_priority",
+     "mode": "W"
+    },
+    {
+     "name": "support_update_ticket_status",
+     "mode": "W"
+    },
+    {
+     "name": "support_resolve_ticket",
+     "mode": "W"
+    },
+    {
+     "name": "support_reopen_ticket",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.11,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.3,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 40.88,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 78.28,
+      "time": "1:18",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 96.93,
+      "time": "1:36",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.83,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.49,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.98,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 79.24,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 98.66,
+      "time": "1:38",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Priority and Status boxes, Resolve and Re-open icons",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: status for everyone, priority for the queue order",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who changes status; re-open window",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Priority list (High, Medium, Low) and Status list (Open, Pending, Resolved, Closed)",
+      "start": 41.2,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Resolve with confirm; Close from the notice; Re-open",
+      "start": 59,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_ticket_priority, support_update_ticket_status, support_resolve_ticket, support_reopen_ticket",
+      "start": 78.6,
+      "time": "1:18",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Priority and Status boxes, Resolve and Re-open icons",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: status for everyone, priority for the queue order",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who changes status; re-open window",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Priority list (High, Medium, Low) and Status list (Open, Pending, Resolved, Closed)",
+      "start": 42.3,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Resolve with confirm; Close from the notice; Re-open",
+      "start": 60,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_ticket_priority, support_update_ticket_status, support_resolve_ticket, support_reopen_ticket",
+      "start": 79.5,
+      "time": "1:19",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-017",
+   "playlist": "C",
+   "order": 6,
+   "path": "C-tickets/SUP-017",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Ticket transcript: download or email",
+    "hi": "Ticket transcript: download या email"
+   },
+   "duration_seconds": {
+    "en": 92.17,
+    "hi": 95.43
+   },
+   "summary": {
+    "en": "The Export transcript menu turns a whole ticket conversation into a text file, a Word file or an email. You see where the menu is, what each choice does, and why the email choice needs care.",
+    "hi": "Export transcript menu पूरी ticket बातचीत को text file, Word file या email में बदलता है। आप देखेंगे कि menu कहाँ है, हर विकल्प क्या करता है, और email वाले विकल्प में सावधानी क्यों चाहिए।"
+   },
+   "tags": [
+    "Support",
+    "tickets",
+    "transcript",
+    "export",
+    "email"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_ticket_transcript",
+     "mode": "R"
+    },
+    {
+     "name": "support_email_ticket_transcript",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.05,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.08,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.89,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.9,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.27,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.52,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.49,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.25,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 73.15,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 90.52,
+      "time": "1:30",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Export transcript menu on a ticket",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: compliance, handover, a copy for the member",
+      "start": 17.3,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; email leaves Duncit",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Download .txt, Download .docx, Email transcript",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Confirmation message; check the recipient",
+      "start": 58.7,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_ticket_transcript, support_email_ticket_transcript",
+      "start": 70.2,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Export transcript menu on a ticket",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: compliance, handover, a copy for the member",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; email leaves Duncit",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Download .txt, Download .docx, Email transcript",
+      "start": 40.6,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Confirmation message; check the recipient",
+      "start": 61.4,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_ticket_transcript, support_email_ticket_transcript",
+      "start": 73.5,
+      "time": "1:13",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Tickets queue and the source chips (App, Website, Mailbox, Store)",
+   "language": "en",
+   "video": "SUP-012",
+   "title": "The Tickets list: filters, sort, search",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why one queue for every channel",
+   "language": "en",
+   "video": "SUP-012",
+   "title": "The Tickets list: filters, sort, search",
+   "start": 18.8,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it; live refresh",
+   "language": "en",
+   "video": "SUP-012",
+   "title": "The Tickets list: filters, sort, search",
+   "start": 29.8,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Columns, statuses and priorities",
+   "language": "en",
+   "video": "SUP-012",
+   "title": "The Tickets list: filters, sort, search",
+   "start": 39.3,
+   "time": "0:39",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Priority sort order, subject search and filters",
+   "language": "en",
+   "video": "SUP-012",
+   "title": "The Tickets list: filters, sort, search",
+   "start": 60.1,
+   "time": "1:00",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Column chooser (hidden Created column)",
+   "language": "en",
+   "video": "SUP-012",
+   "title": "The Tickets list: filters, sort, search",
+   "start": 76,
+   "time": "1:16",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_tickets, support_ticket",
+   "language": "en",
+   "video": "SUP-012",
+   "title": "The Tickets list: filters, sort, search",
+   "start": 86.6,
+   "time": "1:26",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Tickets queue and the source chips (App, Website, Mailbox, Store)",
+   "language": "hi",
+   "video": "SUP-012",
+   "title": "Tickets list: filter, sort, search",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why one queue for every channel",
+   "language": "hi",
+   "video": "SUP-012",
+   "title": "Tickets list: filter, sort, search",
+   "start": 18.3,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it; live refresh",
+   "language": "hi",
+   "video": "SUP-012",
+   "title": "Tickets list: filter, sort, search",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Columns, statuses and priorities",
+   "language": "hi",
+   "video": "SUP-012",
+   "title": "Tickets list: filter, sort, search",
+   "start": 40.4,
+   "time": "0:40",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Priority sort order, subject search and filters",
+   "language": "hi",
+   "video": "SUP-012",
+   "title": "Tickets list: filter, sort, search",
+   "start": 61.6,
+   "time": "1:01",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Column chooser (hidden Created column)",
+   "language": "hi",
+   "video": "SUP-012",
+   "title": "Tickets list: filter, sort, search",
+   "start": 78.1,
+   "time": "1:18",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_tickets, support_ticket",
+   "language": "hi",
+   "video": "SUP-012",
+   "title": "Tickets list: filter, sort, search",
+   "start": 89.1,
+   "time": "1:29",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "New Ticket dialog opens from the Tickets page",
+   "language": "en",
+   "video": "SUP-013",
+   "title": "Creating a ticket for a member",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: phone and walk-in requests also get a tracked ticket",
+   "language": "en",
+   "video": "SUP-013",
+   "title": "Creating a ticket for a member",
+   "start": 16.2,
+   "time": "0:16",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it: agents logging phone or walk-in requests",
+   "language": "en",
+   "video": "SUP-013",
+   "title": "Creating a ticket for a member",
+   "start": 27.9,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Subject, Category, rich text Description, Improve with AI, attachments",
+   "language": "en",
+   "video": "SUP-013",
+   "title": "Creating a ticket for a member",
+   "start": 36.6,
+   "time": "0:36",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Create stays disabled until the form is complete; Cancel closes it",
+   "language": "en",
+   "video": "SUP-013",
+   "title": "Creating a ticket for a member",
+   "start": 51,
+   "time": "0:50",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_create_ticket",
+   "language": "en",
+   "video": "SUP-013",
+   "title": "Creating a ticket for a member",
+   "start": 64.9,
+   "time": "1:04",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "New Ticket dialog opens from the Tickets page",
+   "language": "hi",
+   "video": "SUP-013",
+   "title": "Member के लिए ticket बनाना",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: phone and walk-in requests also get a tracked ticket",
+   "language": "hi",
+   "video": "SUP-013",
+   "title": "Member के लिए ticket बनाना",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it: agents logging phone or walk-in requests",
+   "language": "hi",
+   "video": "SUP-013",
+   "title": "Member के लिए ticket बनाना",
+   "start": 31,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Subject, Category, rich text Description, Improve with AI, attachments",
+   "language": "hi",
+   "video": "SUP-013",
+   "title": "Member के लिए ticket बनाना",
+   "start": 40.5,
+   "time": "0:40",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Create stays disabled until the form is complete; Cancel closes it",
+   "language": "hi",
+   "video": "SUP-013",
+   "title": "Member के लिए ticket बनाना",
+   "start": 55.9,
+   "time": "0:55",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_create_ticket",
+   "language": "hi",
+   "video": "SUP-013",
+   "title": "Member के लिए ticket बनाना",
+   "start": 70.6,
+   "time": "1:10",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Ticket page: header, priority and status boxes",
+   "language": "en",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel and user details",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: full context before answering",
+   "language": "en",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel and user details",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it; opening marks the ticket read",
+   "language": "en",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel and user details",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Chips and the Ticket raised by card (Verified chips)",
+   "language": "en",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel and user details",
+   "start": 37.8,
+   "time": "0:37",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "View in Admin; thread, day separators, system notes",
+   "language": "en",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel and user details",
+   "start": 58,
+   "time": "0:57",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Member feedback panel; read-only notice",
+   "language": "en",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel and user details",
+   "start": 75.8,
+   "time": "1:15",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_ticket, support_mark_ticket_read",
+   "language": "en",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel and user details",
+   "start": 88.5,
+   "time": "1:28",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Ticket page: header, priority and status boxes",
+   "language": "hi",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel और user details",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: full context before answering",
+   "language": "hi",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel और user details",
+   "start": 19.9,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it; opening marks the ticket read",
+   "language": "hi",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel और user details",
+   "start": 30.9,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Chips and the Ticket raised by card (Verified chips)",
+   "language": "hi",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel और user details",
+   "start": 39.8,
+   "time": "0:39",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "View in Admin; thread, day separators, system notes",
+   "language": "hi",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel और user details",
+   "start": 59.3,
+   "time": "0:59",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Member feedback panel; read-only notice",
+   "language": "hi",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel और user details",
+   "start": 76.8,
+   "time": "1:16",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_ticket, support_mark_ticket_read",
+   "language": "hi",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel और user details",
+   "start": 90.3,
+   "time": "1:30",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Priority and Status boxes, Resolve and Re-open icons",
+   "language": "en",
+   "video": "SUP-016",
+   "title": "Ticket status and priority: resolve, close, re-open",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: status for everyone, priority for the queue order",
+   "language": "en",
+   "video": "SUP-016",
+   "title": "Ticket status and priority: resolve, close, re-open",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who changes status; re-open window",
+   "language": "en",
+   "video": "SUP-016",
+   "title": "Ticket status and priority: resolve, close, re-open",
+   "start": 28.6,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Priority list (High, Medium, Low) and Status list (Open, Pending, Resolved, Closed)",
+   "language": "en",
+   "video": "SUP-016",
+   "title": "Ticket status and priority: resolve, close, re-open",
+   "start": 41.2,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Resolve with confirm; Close from the notice; Re-open",
+   "language": "en",
+   "video": "SUP-016",
+   "title": "Ticket status and priority: resolve, close, re-open",
+   "start": 59,
+   "time": "0:58",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_update_ticket_priority, support_update_ticket_status, support_resolve_ticket, support_reopen_ticket",
+   "language": "en",
+   "video": "SUP-016",
+   "title": "Ticket status and priority: resolve, close, re-open",
+   "start": 78.6,
+   "time": "1:18",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Priority and Status boxes, Resolve and Re-open icons",
+   "language": "hi",
+   "video": "SUP-016",
+   "title": "Ticket status और priority: resolve, close, re-open",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: status for everyone, priority for the queue order",
+   "language": "hi",
+   "video": "SUP-016",
+   "title": "Ticket status और priority: resolve, close, re-open",
+   "start": 17.1,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who changes status; re-open window",
+   "language": "hi",
+   "video": "SUP-016",
+   "title": "Ticket status और priority: resolve, close, re-open",
+   "start": 27.8,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Priority list (High, Medium, Low) and Status list (Open, Pending, Resolved, Closed)",
+   "language": "hi",
+   "video": "SUP-016",
+   "title": "Ticket status और priority: resolve, close, re-open",
+   "start": 42.3,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Resolve with confirm; Close from the notice; Re-open",
+   "language": "hi",
+   "video": "SUP-016",
+   "title": "Ticket status और priority: resolve, close, re-open",
+   "start": 60,
+   "time": "1:00",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_update_ticket_priority, support_update_ticket_status, support_resolve_ticket, support_reopen_ticket",
+   "language": "hi",
+   "video": "SUP-016",
+   "title": "Ticket status और priority: resolve, close, re-open",
+   "start": 79.5,
+   "time": "1:19",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Export transcript menu on a ticket",
+   "language": "en",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download or email",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: compliance, handover, a copy for the member",
+   "language": "en",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download or email",
+   "start": 17.3,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it; email leaves Duncit",
+   "language": "en",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download or email",
+   "start": 25.4,
+   "time": "0:25",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Download .txt, Download .docx, Email transcript",
+   "language": "en",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download or email",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Confirmation message; check the recipient",
+   "language": "en",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download or email",
+   "start": 58.7,
+   "time": "0:58",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_ticket_transcript, support_email_ticket_transcript",
+   "language": "en",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download or email",
+   "start": 70.2,
+   "time": "1:10",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Export transcript menu on a ticket",
+   "language": "hi",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download या email",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: compliance, handover, a copy for the member",
+   "language": "hi",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download या email",
+   "start": 16.8,
+   "time": "0:16",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it; email leaves Duncit",
+   "language": "hi",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download या email",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Download .txt, Download .docx, Email transcript",
+   "language": "hi",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download या email",
+   "start": 40.6,
+   "time": "0:40",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Confirmation message; check the recipient",
+   "language": "hi",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download या email",
+   "start": 61.4,
+   "time": "1:01",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_ticket_transcript, support_email_ticket_transcript",
+   "language": "hi",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download या email",
+   "start": 73.5,
+   "time": "1:13",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  }
+ ]
+}

@@ -1,0 +1,338 @@
+{
+ "portal": "support",
+ "playlist": {
+  "letter": "F",
+  "name": "Learnings admin"
+ },
+ "videos": [
+  {
+   "id": "SUP-027",
+   "playlist": "F",
+   "order": 1,
+   "path": "F-learnings-admin/SUP-027",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Learnings Videos: table and reach card",
+    "hi": "Learnings Videos: table और reach card"
+   },
+   "duration_seconds": {
+    "en": 79.5,
+    "hi": 81.13
+   },
+   "summary": {
+    "en": "The Learnings page is the admin list of the how-to videos members watch in the app. You see the reach card with views, likes and comments, the most watched videos, and the table with topic, language, status, length and activity columns.",
+    "hi": "Learnings page उन how-to videos की admin list है जो members app में देखते हैं। आप देखेंगे कि views, likes और comments वाला reach card, सबसे ज़्यादा देखे गए videos, और topic, language, status, length और activity columns वाली table कैसे काम करते हैं।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "videos",
+    "reach",
+    "table"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorials_table",
+     "mode": "R"
+    },
+    {
+     "name": "support_tutorial_stats",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.71,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.13,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.86,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 62.55,
+      "time": "1:02",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 74.6,
+      "time": "1:14",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.7,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.8,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.27,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 64.94,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 76.25,
+      "time": "1:16",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Reach card: members, views, likes, comments, published, most watched",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: what exists, in which language, how it performs",
+      "start": 21,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Table columns: topic, language, status, length, activity",
+      "start": 37.2,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search; Insights and Settings buttons",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorials_table, support_tutorial_stats",
+      "start": 62.9,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Reach card: members, views, likes, comments, published, most watched",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: what exists, in which language, how it performs",
+      "start": 21,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Table columns: topic, language, status, length, activity",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search; Insights and Settings buttons",
+      "start": 53.4,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorials_table, support_tutorial_stats",
+      "start": 65.2,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Reach card: members, views, likes, comments, published, most watched",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: what exists, in which language, how it performs",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 21,
+   "time": "0:21",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 29.4,
+   "time": "0:29",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Table columns: topic, language, status, length, activity",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 37.2,
+   "time": "0:37",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Search; Insights and Settings buttons",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 51.3,
+   "time": "0:51",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorials_table, support_tutorial_stats",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 62.9,
+   "time": "1:02",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Reach card: members, views, likes, comments, published, most watched",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: what exists, in which language, how it performs",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 21,
+   "time": "0:21",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Table columns: topic, language, status, length, activity",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 38.6,
+   "time": "0:38",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Search; Insights and Settings buttons",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 53.4,
+   "time": "0:53",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorials_table, support_tutorial_stats",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 65.2,
+   "time": "1:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  }
+ ]
+}

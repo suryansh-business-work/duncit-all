@@ -1,0 +1,49 @@
+{
+  "id": "FIN-010",
+  "lang": "en",
+  "duration": 107.36,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.47,
+      "text": "This is one pod, opened from Pod Finance. At the top you see its title, a Settled status, a Frozen snapshot badge, the bookings count, what customers paid, and when it completed."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.13,
+      "end": 33.93,
+      "text": "Why does it exist? When a host or a venue asks why they got a certain amount, this page is the proof. It splits the money the customers paid into five rows that always add up to the collection."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 34.59,
+      "end": 44.15,
+      "text": "Finance staff use it when they answer host and venue questions. Analysts can read it too, and nothing on this page changes any money."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 44.81,
+      "end": 83.67,
+      "text": "Now the five rows. Host Earning is what the host takes home. Venue Take is the venue share. Club Admin Take is the club admin share. Duncit Commission and Fees is what Duncit keeps. And Govt Charges, GST, is tax inside the ticket price, which goes to the government. Never count it as Duncit revenue. Each row shows its percent of the collection, and you can open any row to see how it was worked out. This is a test pod, so its numbers look odd, and that is why it is useful as an example."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 84.33,
+      "end": 99.27,
+      "text": "The MCP way: ask Claude to explain where the money of a pod goes in the five rows and say if it is reconciled. It runs pods_money_split, read only, and answers in exactly these five rows."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 100.95,
+      "end": 106.46,
+      "text": "Next, Payment Release: the approval queue. Thanks for watching."
+    }
+  ]
+}

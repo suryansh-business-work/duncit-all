@@ -1,0 +1,108 @@
+WEBVTT
+
+1
+00:00:05.849 --> 00:00:11.792
+The Partners MCP connector lets an AI
+assistant like Claude or ChatGPT use the
+
+2
+00:00:11.812 --> 00:00:14.412
+same tools as your Partners screens.
+
+3
+00:00:15.074 --> 00:00:20.349
+Its address is mcp dot duncit dot com
+slash partners slash mcp.
+
+4
+00:00:21.154 --> 00:00:22.379
+Why use it?
+
+5
+00:00:23.004 --> 00:00:27.322
+You can ask in plain words,
+like which booking requests are waiting,
+
+6
+00:00:27.342 --> 00:00:29.917
+instead of clicking through five pages.
+
+7
+00:00:30.717 --> 00:00:36.817
+Venue owners, hosts, club admins and brand
+managers who already use an AI app.
+
+8
+00:00:37.480 --> 00:00:42.342
+The assistant acts as you,
+so it sees exactly what your roles allow.
+
+9
+00:00:42.992 --> 00:00:46.055
+Your roles are listed here under Access
+roles.
+
+10
+00:00:46.859 --> 00:00:51.521
+In Claude or ChatGPT, add a custom
+connector with that address.
+
+11
+00:00:52.184 --> 00:00:56.109
+A Duncit sign-in page opens:
+use your normal login.
+
+12
+00:00:56.771 --> 00:01:01.689
+Then choose read-only, or read and write
+if you want the assistant to change things
+
+13
+00:01:01.709 --> 00:01:03.322
+after you say yes.
+
+14
+00:01:04.121 --> 00:01:08.609
+Your AI usage tab shows how much the
+assistants used for you.
+
+15
+00:01:09.209 --> 00:01:13.234
+Start with three tools:
+mcp whoami says who you are,
+
+16
+00:01:13.259 --> 00:01:18.876
+mcp list tools lists every tool by
+category, and mcp search tools finds one
+
+17
+00:01:18.896 --> 00:01:19.821
+by a word.
+
+18
+00:01:20.622 --> 00:01:24.047
+Try it: ask who am I here and what can I
+do.
+
+19
+00:01:24.709 --> 00:01:29.035
+The assistant calls mcp whoami,
+then mcp list tools.
+
+20
+00:01:29.684 --> 00:01:31.134
+Both only read.
+
+21
+00:01:31.797 --> 00:01:36.377
+Venue tools start with venues,
+host tools with hosts, and brand tools
+
+22
+00:01:36.397 --> 00:01:37.722
+with partner brand.
+
+23
+00:01:39.523 --> 00:01:40.961
+Thanks for watching.

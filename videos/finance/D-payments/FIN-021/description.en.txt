@@ -1,0 +1,17 @@
+Payment Detail: header, amounts and customer
+
+The Payment Detail page shows one payment in full. This video walks through the header with its status chip and IDs, the Amount Breakup from the original total to the total charged, the Duncit share, the Duncit Coins card and the customer and billing block. IDs, names and contact details are blurred.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:22 Why it exists
+0:36 Who uses it
+0:41 What you can do
+1:30 Do it with MCP
+1:46 Outro
+
+MCP tools: finance_payment_detail (read-only), finance_payment (read-only)
+Sample prompt: "Show payment <id> with its amount breakup, coins used and any problem flags."
+
+#Duncit #Finance #paymentdetail #amountbreakup #coins #GST #MCP

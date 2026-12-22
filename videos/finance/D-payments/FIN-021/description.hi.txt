@@ -1,0 +1,17 @@
+Payment Detail: हेडर, अमाउंट और कस्टमर
+
+Payment Detail पेज एक पेमेंट को पूरा दिखाता है। इस वीडियो में status चिप और IDs वाला हेडर, original total से total charged तक Amount Breakup, Duncit का हिस्सा, Duncit Coins कार्ड और कस्टमर व बिलिंग ब्लॉक दिखाया गया है। ID, नाम और संपर्क ब्लर हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:21 यह क्यों है
+0:34 कौन इस्तेमाल करता है
+0:41 आप क्या कर सकते हैं
+1:31 MCP से कैसे करें
+1:50 समापन
+
+MCP tools: finance_payment_detail (सिर्फ़ पढ़ना), finance_payment (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show payment <id> with its amount breakup, coins used and any problem flags."
+
+#Duncit #Finance #paymentdetail #amountbreakup #coins #GST #MCP

@@ -1,0 +1,20 @@
+Payout Cycles: immediate, weekly and month end
+FIN-015 · EN
+
+[0:05] What it is
+This is Payout Cycles. It holds one global schedule: when approved venue payouts and approved host payouts are disbursed.
+
+[0:15] Why it exists
+Why does it exist? Without it, someone would have to release money by hand after every approval. One setting decides the rhythm for everyone.
+
+[0:26] Who uses it
+Finance managers can change it, and it affects every future payout. Analysts can only read it.
+
+[0:35] What you can do
+There are two choices, Venue payout and Host payout. Right now both say Immediately, on approval, so a payout is released as soon as finance approves it. The other modes are Weekly, which runs on a chosen day, and Month end, which runs on the last day of the month. Both run at the chosen time. The help text below the choices says the same. Save cycle stores your choice. We do not press it here, because this is the live portal and it would change every future payout.
+
+[1:11] Do it with MCP
+The MCP way: ask Claude what the current venue and host payout modes are, and tell it not to change anything. It runs finance_finance_settings, which only reads. Changing the cycle uses finance_update_finance_settings, which needs your yes.
+
+[1:31] Outro
+Next, User Payout Cycles: who can withdraw and when. Thanks for watching.

@@ -1,0 +1,49 @@
+{
+  "id": "FIN-009",
+  "lang": "en",
+  "duration": 99.26,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 18.18,
+      "text": "This is Pod Finance. It is a list of pods that have money moving through payment release: each row is one pod, with how many release requests it has and how much was requested."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.84,
+      "end": 30.94,
+      "text": "Why does it exist? Every pod has its own settlement. Before you open any approval, you want to see which pods have money waiting, and which are already done."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.61,
+      "end": 39.86,
+      "text": "Finance managers and analysts use it, mostly to answer a host or venue who asks where the payout for a pod stands."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.52,
+      "end": 72.5,
+      "text": "Read the columns from the left. Pod is the title. Releases is how many release requests the pod has. Requested is the total amount asked for. And Release statuses shows how many are approved, and how many are still pending. Use the search box to find a pod by its title, and the icons at the top right to choose columns, change density, download, or refresh. Click a row, and you open that pod in full."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 73.15,
+      "end": 90.78,
+      "text": "The MCP way: ask Claude or ChatGPT which pods have payment release requests right now, and how much is requested for each. The assistant runs finance_payment_release_requests, a read only tool, and gives you the same rows as this table."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 92.43,
+      "end": 98.36,
+      "text": "Next, Pod Settlement Detail and the five-row split. Thanks for watching."
+    }
+  ]
+}

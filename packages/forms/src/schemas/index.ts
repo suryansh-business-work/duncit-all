@@ -1041,3 +1041,22 @@ export {
   type VenueZoneWaits,
   type VenueZoneWaitsValues,
 } from './venue-camera-setup';
+// Engagement console: a call logged with a partner, a Marketing audience made from partners, and the inactive window (the server's own limits).
+export {
+  ENGAGEMENT_AUDIENCE_DESCRIPTION_MAX,
+  ENGAGEMENT_AUDIENCE_MAX_PARTNERS,
+  ENGAGEMENT_AUDIENCE_NAME_MAX,
+  ENGAGEMENT_CALL_MINUTES_MAX,
+  ENGAGEMENT_CALL_OUTCOMES,
+  ENGAGEMENT_INACTIVE_DAYS,
+  ENGAGEMENT_NOTE_MAX,
+  makeEngagementAudienceSchema,
+  makeEngagementCallLogSchema,
+  makeEngagementSettingsSchema,
+  type EngagementAudienceValues,
+  type EngagementCallLogOutput,
+  type EngagementCallLogValues,
+  type EngagementCallOutcome,
+  type EngagementSettingsOutput,
+  type EngagementSettingsValues,
+} from './engagement-partner';

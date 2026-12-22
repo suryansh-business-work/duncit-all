@@ -608,6 +608,18 @@ export const OPENAI_TASKS = {
       'Translates the auto-made subtitles of a Learning or an app promo video into the other language (English ↔ Hindi) for duncit.com/apps and the apps’ Learnings players.',
     when_off: 'Only the spoken language gets subtitles; the other language’s track is marked failed and can be written by hand in the Website portal.',
   },
+  'search.global_plan': {
+    label: 'Header search: understand the question',
+    module: 'Platform',
+    description: 'The AI mode of the header search turns a question in plain words (Hindi, Hinglish or English) into the searches to run across the consoles.',
+    when_off: 'The AI mode of the header search shows that AI is switched off; the normal search keeps working.',
+  },
+  'search.global_summary': {
+    label: 'Header search: short answer',
+    module: 'Platform',
+    description: 'Writes the one-paragraph answer above the results of an AI header search.',
+    when_off: 'The AI search shows its results without the written answer.',
+  },
   'table.ai_search': {
     label: 'Table search: understand the words',
     module: 'Platform',

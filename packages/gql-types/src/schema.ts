@@ -21985,6 +21985,65 @@ export type GigViewer = {
   poster_roles: Array<GigPosterRole>;
 };
 
+/** What the AI understood of a question, and what it found. */
+export type GlobalSearchAiResult = {
+  __typename?: 'GlobalSearchAiResult';
+  failed: Scalars['Int']['output'];
+  groups: Array<GlobalSearchGroup>;
+  /** The words it searched for, so the person can see what the AI did with their question. */
+  interpreted: Array<Scalars['String']['output']>;
+  question: Scalars['String']['output'];
+  searched: Scalars['Int']['output'];
+  skipped: Scalars['Int']['output'];
+  /** A short answer in the language of the question, null when there was nothing to say or the AI could not write one. */
+  summary?: Maybe<Scalars['String']['output']>;
+};
+
+/** The hits of one kind of record in one console, best match first. */
+export type GlobalSearchGroup = {
+  __typename?: 'GlobalSearchGroup';
+  /** Heading translation key suffix: shell.globalSearch.entity followed by the entity key. */
+  entity_key: Scalars['String']['output'];
+  /** English heading, shown when the key has no translation. */
+  entity_label: Scalars['String']['output'];
+  hits: Array<GlobalSearchHit>;
+  portal: Scalars['String']['output'];
+  portal_name: Scalars['String']['output'];
+  provider: Scalars['String']['output'];
+  /** How many records of this kind matched in all, not just the ones listed. */
+  total: Scalars['Int']['output'];
+};
+
+/** One record the header search found, and where it opens. */
+export type GlobalSearchHit = {
+  __typename?: 'GlobalSearchHit';
+  id: Scalars['ID']['output'];
+  /** Page inside that console, starting with a slash. */
+  path: Scalars['String']['output'];
+  /** PORTAL_REGISTRY key of the console it opens in. */
+  portal: Scalars['String']['output'];
+  /** The provider that found it, written as portal.entity, and the key of its group. */
+  provider: Scalars['String']['output'];
+  /** One line that tells two similar records apart. */
+  subtitle?: Maybe<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+  /** The full address: the console's own address plus the path. */
+  url: Scalars['String']['output'];
+};
+
+export type GlobalSearchResult = {
+  __typename?: 'GlobalSearchResult';
+  /** Kinds that failed or timed out; the box says some sources did not answer. */
+  failed: Scalars['Int']['output'];
+  groups: Array<GlobalSearchGroup>;
+  /** How many kinds of record the person's roles open, so were searched. */
+  searched: Scalars['Int']['output'];
+  /** Kinds of record their roles refuse (counted so the page can say so, never listed). */
+  skipped: Scalars['Int']['output'];
+  /** The text that was searched, cleaned. */
+  text: Scalars['String']['output'];
+};
+
 /** Whether Duncit can read Google Analytics' reports, and as whom. Never the key itself. */
 export type GoogleAnalyticsConnection = {
   __typename?: 'GoogleAnalyticsConnection';
@@ -55016,6 +55075,18 @@ export type Query = {
   gigJobs: GigJobPage;
   gigJobsAdminTable: GigJobAdminTablePage;
   gigViewer: GigViewer;
+  /**
+   * Deep search across every console the signed-in person can open: each kind
+   * of record is read through its own list as them, so a person only ever finds
+   * what their roles already show them in that console.
+   */
+  globalSearch: GlobalSearchResult;
+  /**
+   * The same search, asked in plain words (Hindi, Hinglish or English). The AI
+   * only turns the question into searches; what it finds is read the same way,
+   * as the person, so it can never see more than the plain search.
+   */
+  globalSearchAi: GlobalSearchAiResult;
   /** Whether the insights of these websites can be read (entityAnalytics, entity GOOGLE_ANALYTICS), and what is left to set up. */
   googleAnalyticsConnection: GoogleAnalyticsConnection;
   /** Every Duncit website, with its tag where one is set. */
@@ -57039,6 +57110,14 @@ export type Query = {
   surveys: Array<Survey>;
   /** Server-side table page (search/filter/sort/paginate) over surveys. */
   surveysTable: SurveyTablePage;
+  /**
+   * AI search for a portal table. Turns what a person typed into the table's own
+   * column filters plus a keyword. Reads no rows and grants no access: the
+   * filters run through the table's own query as the caller. Signed in only; the
+   * call counts against the caller's AI usage limits and the "Table search" switch
+   * in AI Features.
+   */
+  tableAiSearch: TableAiSearchResult;
   /**
    * The change log of a portal table: every change a person made to the records
    * that table shows the caller. The table is named by its <name>Table query and
@@ -60293,6 +60372,19 @@ export type QueryGigJobsArgs = {
 
 export type QueryGigJobsAdminTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryGlobalSearchArgs = {
+  per_group?: InputMaybe<Scalars['Int']['input']>;
+  portals?: InputMaybe<Array<Scalars['String']['input']>>;
+  query: Scalars['String']['input'];
+};
+
+
+export type QueryGlobalSearchAiArgs = {
+  per_group?: InputMaybe<Scalars['Int']['input']>;
+  question: Scalars['String']['input'];
 };
 
 
@@ -64170,6 +64262,11 @@ export type QuerySurveysArgs = {
 
 export type QuerySurveysTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryTableAiSearchArgs = {
+  input: TableAiSearchInput;
 };
 
 
@@ -79049,6 +79146,47 @@ export type SurveyTablePage = {
 export type SyncVenuePosOfflineSalesInput = {
   register_id: Scalars['ID']['input'];
   sales: Array<VenuePosOfflineSaleInput>;
+};
+
+/** One filterable column of the grid, as the grid itself describes it. */
+export type TableAiSearchColumnInput = {
+  field: Scalars['String']['input'];
+  label: Scalars['String']['input'];
+  /** The allowed values of an enum column. */
+  options?: InputMaybe<Array<TableAiSearchOptionInput>>;
+  /** text, number, date, boolean or enum. */
+  type: Scalars['String']['input'];
+};
+
+/** One column filter, in the shape TableFilterInput takes. Dates are ISO instants covering whole days. */
+export type TableAiSearchFilter = {
+  __typename?: 'TableAiSearchFilter';
+  field: Scalars['String']['output'];
+  op: Scalars['String']['output'];
+  value?: Maybe<Scalars['String']['output']>;
+  values?: Maybe<Array<Scalars['String']['output']>>;
+};
+
+export type TableAiSearchInput = {
+  columns: Array<TableAiSearchColumnInput>;
+  /** The grid's id; only used to say whose spend this is. */
+  table: Scalars['String']['input'];
+  /** What the person typed, in Hindi, Hinglish or English. */
+  text: Scalars['String']['input'];
+};
+
+export type TableAiSearchOptionInput = {
+  label: Scalars['String']['input'];
+  value: Scalars['String']['input'];
+};
+
+export type TableAiSearchResult = {
+  __typename?: 'TableAiSearchResult';
+  filters: Array<TableAiSearchFilter>;
+  /** The leftover keyword to search anywhere in a row; empty when the words became filters. */
+  search: Scalars['String']['output'];
+  /** One short sentence saying what the words were understood as. */
+  summary: Scalars['String']['output'];
 };
 
 /**

@@ -141,6 +141,7 @@ import { buildAiPromptShareRouter } from '@modules/ai/prompt/prompt.share.router
 import { buildTableApiRouter } from '@modules/platform/tableApi/tableApi.router';
 import { buildMcpRouter } from '@microservices/mcp/http/mcp.router';
 import { registerAskDuncitApollo } from '@modules/ai/askDuncit/mcp/askDuncit.session';
+import { registerGlobalSearchApollo } from '@modules/platform/globalSearch/globalSearch.apollo';
 import { buildAskDuncitVoiceRouter } from '@modules/ai/askDuncit/voice/askDuncit.voice.router';
 import { buildIntelRouter } from '@modules/ai/intel/intel.router';
 import { buildSpeechLiveRouter } from '@modules/ai/speech/live/speech.live.router';
@@ -1261,6 +1262,8 @@ async function bootstrap() {
   // so it needs the Apollo server too; voice in/out is plain HTTP (binary).
   // See modules/ai/askDuncit.
   registerAskDuncitApollo(apollo);
+  // The header search reads every console's own lists as the person, through the same Apollo server.
+  registerGlobalSearchApollo(apollo);
   app.use('/ask-duncit', buildAskDuncitVoiceRouter());
 
   // Duncit Intel's binary routes: file upload/download, voice, GitHub webhook.

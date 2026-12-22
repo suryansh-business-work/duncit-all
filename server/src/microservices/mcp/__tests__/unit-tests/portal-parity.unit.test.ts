@@ -69,6 +69,9 @@ const APP_CHROME: ReadonlySet<string> = new Set([
   'MUTATION:setMyLocale',
   'MUTATION:updateMyProfile',
   'MUTATION:updateMyProfileVisibility',
+  // The header search: every record the person may open, and its AI mode.
+  'QUERY:globalSearch',
+  'QUERY:globalSearchAi',
   // Ask Duncit.
   'QUERY:agentAvailability',
   'QUERY:askBots',

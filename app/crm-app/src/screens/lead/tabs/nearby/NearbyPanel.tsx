@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { XStack, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 
-import { DuncitButton } from '@/components/DuncitButton';
 import type { NearbyMap } from '@/features/nearby/nearbyTypes';
 import { useStrategicAction } from '@/features/strategic/useStrategicAction';
 import { StrategicShortlistForm, type StrategicShortlistValues } from '@/forms/strategic-shortlist';
@@ -12,11 +11,11 @@ import {
 import { useTranslation } from '@/hooks/useTranslation';
 import { gqlRequest } from '@/services/graphql.client';
 import { ActionNotice } from '../strategic/ActionNotice';
-import { WebButton } from '../strategic/StrategicLinks';
 import { TabSheet } from '../TabSheet';
 import { FindNearby } from './FindNearby';
 import { MatchesSection } from './MatchesSection';
 import { NearbySummary } from './NearbySummary';
+import { NearbyToolbar } from './NearbyToolbar';
 import { PdfSheet } from './PdfSheet';
 import { ShortlistsSheet } from './ShortlistsSheet';
 
@@ -78,47 +77,14 @@ export function NearbyPanel({ map, onMap }: Readonly<Props>) {
   return (
     <YStack gap="$3" testID="nearby">
       <NearbySummary map={map} />
-      <XStack gap="$2" flexWrap="wrap">
-        {manage && map.status !== 'NEVER' ? (
-          <DuncitButton
-            label={t('strategic.nearby.centre.change')}
-            size="sm"
-            onPress={() => setFinding(!finding)}
-            testID="nearby-change"
-          />
-        ) : null}
-        {manage && made ? (
-          <DuncitButton
-            label={t('strategic.nearby.refresh')}
-            size="sm"
-            variant="outline"
-            loading={action.busy === 'refresh'}
-            onPress={refresh}
-            testID="nearby-refresh"
-          />
-        ) : null}
-        {manage ? (
-          <DuncitButton
-            label={t('strategic.nearby.pdf.import')}
-            size="sm"
-            variant="outline"
-            onPress={() => setSheet('pdf')}
-            testID="nearby-import"
-          />
-        ) : null}
-        <DuncitButton
-          label={t('strategic.nearby.shortlists')}
-          size="sm"
-          variant="outline"
-          onPress={() => setSheet('shortlists')}
-          testID="nearby-shortlists"
-        />
-        <WebButton
-          href={anchor.onboarding_url}
-          label={t('strategic.anchor.openHere')}
-          testID="nearby-home"
-        />
-      </XStack>
+      <NearbyToolbar
+        map={map}
+        finding={finding}
+        refreshing={action.busy === 'refresh'}
+        onChange={() => setFinding(!finding)}
+        onRefresh={refresh}
+        onSheet={setSheet}
+      />
       <ActionNotice action={action} testID="nearby-notice" />
       {finding && manage ? (
         <FindNearby

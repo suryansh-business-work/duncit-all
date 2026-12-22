@@ -441,6 +441,7 @@ describe('a console-shared operation', () => {
 const UNREAD_FRONTENDS: Readonly<Record<string, string>> = {
   'portals/developers': 'manages a person’s own API keys; apiKeyTypeDefs is kept out of MCP whole',
   'portals/engagement': 'has no screens yet, so it sends no GraphQL operation',
+  'portals/learning': 'has no screens yet, so it sends no GraphQL operation',
 };
 
 const operationsOf = (source: string): string[] => [
@@ -479,5 +480,9 @@ describe('every front end in the repository', () => {
 
   it('the Engagement portal sends no GraphQL document', () => {
     expect(operationsOf('portals/engagement/src')).toEqual([]);
+  });
+
+  it('the Learning portal sends no GraphQL document', () => {
+    expect(operationsOf('portals/learning/src')).toEqual([]);
   });
 });

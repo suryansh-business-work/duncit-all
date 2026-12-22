@@ -81,6 +81,7 @@ export const PORTALS: PortalEntry[] = [
   { key: 'workflows', name: 'Workflows', descriptionKey: 'session.portals.descriptions.workflows', port: 2051, subdomain: 'workflows', category: 'operations', image: PEXELS('1181311') },
   { key: 'agents', name: 'Agents', descriptionKey: 'session.portals.descriptions.agents', port: 2052, subdomain: 'agents', category: 'operations', image: PEXELS('1181311') },
   { key: 'engagement', name: 'Engagement', descriptionKey: 'session.portals.descriptions.engagement', port: 2053, subdomain: 'engagement', category: 'operations', image: PEXELS('3184418') },
+  { key: 'learning', name: 'Learning', descriptionKey: 'session.portals.descriptions.learning', port: 2054, subdomain: 'learning', category: 'operations', image: PEXELS('5905709') },
 ];
 
 /** Resolves a portal URL: localhost:<port> in dev, https://<sub>.duncit.com in prod. */

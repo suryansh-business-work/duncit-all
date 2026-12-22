@@ -100,6 +100,7 @@ export function appPageCopy(t: Translator['t']): AppPageCopy {
       forward: t('website.main.apps.player.forward'),
       speed: t('website.main.apps.player.speed'),
       normalSpeed: t('website.main.apps.player.normalSpeed'),
+      audio: t('website.main.apps.learning.language'),
       captions: t('website.main.apps.player.captions'),
       captionsOff: t('website.main.apps.player.captionsOff'),
       captionsEn,

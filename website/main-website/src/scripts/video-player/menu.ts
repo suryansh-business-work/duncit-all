@@ -26,8 +26,8 @@ export function createMenu<V extends string | number>(label: string, glyph: stri
   const button = el('button', { class: PLAYER_BUTTON, attrs: { type: 'button', 'aria-label': label, title: label, 'aria-haspopup': 'menu', 'aria-expanded': 'false' } }, [
     icon(glyph),
   ]);
-  const list = el('ul', { class: 'absolute right-0 bottom-12 z-20 min-w-40 rounded-2xl bg-frame/95 p-1.5 shadow-lift', attrs: { role: 'menu', 'aria-label': label, hidden: true } });
-  const root = el('div', { class: 'relative' }, [button, list]);
+  const list = el('ul', { class: 'absolute right-3 bottom-14 z-20 max-h-44 min-w-40 overflow-y-auto rounded-2xl border border-white/20 bg-frame/95 p-1.5 shadow-lift @min-[40rem]:right-0 @min-[40rem]:bottom-12 @min-[40rem]:max-h-none @min-[40rem]:border-0', attrs: { role: 'menu', 'aria-label': label, hidden: true } });
+  const root = el('div', { class: '@min-[40rem]:relative' }, [button, list]);
   let options: readonly MenuOption<V>[] = [];
   let current: V | null = null;
 

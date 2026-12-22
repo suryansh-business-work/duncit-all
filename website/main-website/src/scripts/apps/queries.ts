@@ -26,6 +26,8 @@ export interface AppVideo {
   description: string;
   language: CaptionLanguage;
   video_url: string;
+  /** The same recording spoken in other languages. */
+  audio_versions: { language: CaptionLanguage; video_url: string }[];
   thumbnail_url: string;
   duration_sec: number;
   view_count: number;
@@ -91,6 +93,10 @@ export const APP_VIDEOS = /* GraphQL */ `
         description
         language
         video_url
+        audio_versions {
+          language
+          video_url
+        }
         thumbnail_url
         duration_sec
         view_count

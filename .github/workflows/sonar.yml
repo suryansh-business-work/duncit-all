@@ -141,7 +141,7 @@ jobs:
           - { name: packages, filters: './packages/**' }
           - { name: small-portals-1, filters: './portals/support ./portals/ads-portal ./portals/ai ./portals/challenge-portal ./portals/developers ./portals/employee ./portals/hr ./portals/legal ./portals/website-app ./portals/regional-club-admin' }
           - { name: small-portals-2, filters: './portals/venues ./portals/clubs ./portals/club-admins ./portals/hosts ./portals/pods ./portals/communications ./portals/logs ./portals/analytics ./portals/ecomm-portal' }
-          - { name: small-portals-3, filters: './portals/localization ./portals/targets ./portals/mcp ./portals/loyalty ./portals/intel ./portals/uploads ./portals/workflows ./portals/agents ./portals/engagement' }
+          - { name: small-portals-3, filters: './portals/localization ./portals/targets ./portals/mcp ./portals/loyalty ./portals/intel ./portals/uploads ./portals/workflows ./portals/agents ./portals/engagement ./portals/learning' }
           - { name: websites, filters: './website/**' }
           - { name: lite, filters: './lite' }
     steps:

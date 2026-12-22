@@ -41,7 +41,7 @@ export interface Captions {
 export function createCaptions(copy: PlayerCopy): Captions {
   const overlay = el('p', {
     class:
-      'pointer-events-none absolute inset-x-4 bottom-24 mx-auto w-fit max-w-[90%] rounded-lg bg-frame/80 px-3 py-1.5 text-center font-head text-base font-bold whitespace-pre-line text-white sm:text-lg',
+      'pointer-events-none absolute inset-x-4 bottom-2 mx-auto @min-[40rem]:bottom-24 w-fit max-w-[90%] rounded-lg bg-frame/80 px-3 py-1.5 text-center font-head text-base font-bold whitespace-pre-line text-white sm:text-lg',
     attrs: { 'aria-live': 'polite', hidden: true },
   });
   const labels: Record<CaptionChoice, string> = { en: copy.captionsEn, hi: copy.captionsHi, off: copy.captionsOff };

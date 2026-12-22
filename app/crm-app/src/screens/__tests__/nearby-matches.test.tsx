@@ -270,7 +270,7 @@ describe('the picked match', () => {
     expect(callsTo(docs.CrmAppMeasureNearbyDocument)).toEqual([
       { anchor_id: 'anchor-1', record_ids: ['v1'] },
     ]);
-    expect(callsTo(docs.CrmAppNearbyMatchesTableDocument).length).toBe(before + 2);
+    expect(callsTo(docs.CrmAppNearbyMatchesTableDocument)).toHaveLength(before + 2);
     await press('nearby-selected-clear');
     expect(screen.queryByTestId('nearby-selected')).toBeNull();
     await press('nearby-row-v1');
@@ -338,7 +338,7 @@ describe('the map', () => {
     expect(injected).toHaveBeenLastCalledWith('choose("v1");true;');
     const before = callsTo(docs.CrmAppNearbyMapPinsDocument).length;
     await press('nearby-selected-measure');
-    expect(callsTo(docs.CrmAppNearbyMapPinsDocument).length).toBe(before + 1);
+    expect(callsTo(docs.CrmAppNearbyMapPinsDocument)).toHaveLength(before + 1);
   });
 
   it('holds what the list’s search holds', async () => {

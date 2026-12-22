@@ -62,6 +62,7 @@ const PORTAL_ROLES: Record<string, string[]> = {
   workflows: ['WORKFLOWS_MANAGER'],
   agents: ['AGENTS_MANAGER'],
   engagement: ['ENGAGEMENT_MANAGER'],
+  learning: ['LEARNING_MANAGER'],
   partners: [],
   mweb: [],
 };

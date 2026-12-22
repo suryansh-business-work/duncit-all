@@ -322,6 +322,15 @@ export const SURFACES: readonly Surface[] = [
       'The console for Duncit engagement. It is new: sign in, a welcome dashboard and your profile, with no engagement screens yet.',
   },
   {
+    key: 'learning',
+    name: 'Learning',
+    kind: 'PORTAL',
+    host: 'learning.duncit.com',
+    dev_port: 2054,
+    summary:
+      'The console for Duncit learning. It is new: sign in, a welcome dashboard and your profile, with no learning screens yet.',
+  },
+  {
     key: 'workflows',
     name: 'Workflows',
     kind: 'PORTAL',

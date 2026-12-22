@@ -59,6 +59,8 @@ export const PORTALS = [
   'agents',
   // Engagement: a shell-only console, awaiting its first screens.
   'engagement',
+  // Learning: a shell-only console, awaiting its first screens.
+  'learning',
 ] as const;
 export type PortalKey = (typeof PORTALS)[number];
 

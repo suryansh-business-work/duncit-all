@@ -142,6 +142,7 @@ export const PORTAL_ACCESS: PortalAccess[] = [
   { key: 'workflows', name: 'Workflows', url: url('workflows'), roles: [{ key: 'WORKFLOWS_MANAGER', name: 'Workflows Manager' }] },
   { key: 'agents', name: 'Agents', url: url('agents'), roles: [{ key: 'AGENTS_MANAGER', name: 'Agents Manager' }] },
   { key: 'engagement', name: 'Engagement', url: url('engagement'), roles: [{ key: 'ENGAGEMENT_MANAGER', name: 'Engagement Manager' }] },
+  { key: 'learning', name: 'Learning', url: url('learning'), roles: [{ key: 'LEARNING_MANAGER', name: 'Learning Manager' }] },
 ];
 
 export interface RolePortalInfo {

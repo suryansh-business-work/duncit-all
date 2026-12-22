@@ -134,7 +134,7 @@ export function startLearning(section: HTMLElement, videos: readonly AppVideo[],
   function select(id: string, autoplay: boolean): void {
     currentId = id;
     const video = current();
-    player.load({ id, src: video.video_url, poster: video.thumbnail_url, title: video.title });
+    player.load({ id, src: video.video_url, poster: video.thumbnail_url, title: video.title, spoken: video });
     drawDetails();
     comments.show(id);
     history.replaceState(null, '', `${location.pathname}?v=${encodeURIComponent(id)}`);

@@ -1240,6 +1240,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       msg91Settings: 'MSG91 Settings',
       mailAutomation: 'Mail Automation',
       mailPreferences: 'Mail Preferences',
+      emailWarmup: 'Warm-up',
       maintenance: 'Maintenance',
       mediaOrganizer: 'Media Organizer',
       meetingAvailability: 'Meeting Availability',

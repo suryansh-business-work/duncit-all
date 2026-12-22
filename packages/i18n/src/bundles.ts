@@ -48,6 +48,7 @@ import { LOCALIZATION_BUNDLE } from './bundles/localization';
 import { TARGETS_BUNDLE } from './bundles/targets';
 import { ENGAGEMENT_BUNDLE } from './bundles/engagement';
 import { MAIL_PREFERENCE_BUNDLE } from './bundles/mail-preference';
+import { EMAIL_WARMUP_BUNDLE } from './bundles/email-warmup';
 import { MEDIA_BUNDLE } from './bundles/media';
 import { AD_REQUEST_BUNDLE } from './bundles/ad-request';
 import { UI_BUNDLE } from './bundles/ui';
@@ -212,6 +213,7 @@ export {
   TARGETS_BUNDLE,
   ENGAGEMENT_BUNDLE,
   MAIL_PREFERENCE_BUNDLE,
+  EMAIL_WARMUP_BUNDLE,
   MEDIA_BUNDLE,
   LOCATION_BUNDLE,
   MWEB_BUNDLE,
@@ -486,6 +488,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   targets: TARGETS_BUNDLE,
   engagement: ENGAGEMENT_BUNDLE,
   mailPreference: MAIL_PREFERENCE_BUNDLE,
+  emailWarmup: EMAIL_WARMUP_BUNDLE,
   media: MEDIA_BUNDLE,
   adRequest: AD_REQUEST_BUNDLE,
   ui: UI_BUNDLE,

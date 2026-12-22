@@ -178,6 +178,7 @@ export const PORTAL_PAGES: readonly ManifestPage[] = [
   {"portal":"communications","path":"/emails/fragments","label":"Fragments","labelKey":"shell.nav.fragments","section":"Emails"},
   {"portal":"communications","path":"/emails/logs","label":"Logs","labelKey":"shell.nav.logs","section":"Emails"},
   {"portal":"communications","path":"/emails/mail-preferences","label":"Mail Preferences","labelKey":"shell.nav.mailPreferences","section":"Emails"},
+  {"portal":"communications","path":"/emails/warm-up","label":"Warm-up","labelKey":"shell.nav.emailWarmup","section":"Emails"},
   {"portal":"communications","path":"/mail-automation","label":"Mail Automation","labelKey":"shell.nav.mailAutomation","section":"Emails"},
   {"portal":"communications","path":"/whatsapp/openwa","label":"OpenWA","labelKey":"shell.nav.openwa","section":"WhatsApp"},
   {"portal":"communications","path":"/whatsapp/aisensy","label":"AiSensy","labelKey":"shell.nav.aisensy","section":"WhatsApp"},

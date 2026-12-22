@@ -30811,6 +30811,20 @@ export type Mutation = {
   /** Email the ticket transcript to an address (defaults to a .docx attachment). */
   emailTicketTranscript: Scalars['Boolean']['output'];
   emailVenueLeadContact: LeadContactActionResult;
+  emailWarmupAddSmtpSender: WarmupMailbox;
+  /** Check a sending domain's DNS and blocklists now. */
+  emailWarmupCheckDomain: WarmupDomainHealth;
+  /** Google's consent screen for a pool mailbox; open it in the browser. */
+  emailWarmupConnectUrl: Scalars['String']['output'];
+  /** A new tag for new mail; mail already sent keeps its own. */
+  emailWarmupRegenerateTag: WarmupSettings;
+  /** Remove a mailbox and its warm-up history; a Gmail mailbox's Google grant is withdrawn. */
+  emailWarmupRemoveMailbox: Scalars['Boolean']['output'];
+  /** Run the warm-up engine once now (send what is due, check the inboxes, refresh health). */
+  emailWarmupRunNow: Scalars['Int']['output'];
+  emailWarmupSetEnabled: WarmupMailbox;
+  emailWarmupUpdateCaps: WarmupMailbox;
+  emailWarmupUpdateSettings: WarmupSettings;
   /** Stops all collection and capture on every app at once. */
   emergencyDisableClickstream: ClickstreamConfig;
   /** Turn the public link on. regenerate mints a new token and kills the old link. */
@@ -37346,6 +37360,43 @@ export type MutationEmailVenueLeadContactArgs = {
   id: Scalars['ID']['input'];
   provider_id?: InputMaybe<Scalars['ID']['input']>;
   subject: Scalars['String']['input'];
+};
+
+
+export type MutationEmailWarmupAddSmtpSenderArgs = {
+  provider_id: Scalars['ID']['input'];
+};
+
+
+export type MutationEmailWarmupCheckDomainArgs = {
+  domain: Scalars['String']['input'];
+};
+
+
+export type MutationEmailWarmupConnectUrlArgs = {
+  login_hint?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationEmailWarmupRemoveMailboxArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationEmailWarmupSetEnabledArgs = {
+  enabled: Scalars['Boolean']['input'];
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationEmailWarmupUpdateCapsArgs = {
+  id: Scalars['ID']['input'];
+  input: WarmupMailboxCapsInput;
+};
+
+
+export type MutationEmailWarmupUpdateSettingsArgs = {
+  input: WarmupSettingsInput;
 };
 
 
@@ -54833,6 +54884,12 @@ export type Query = {
   emailTemplates: Array<EmailTemplate>;
   /** Admin › Email Validations › Logs: every validation every console ran. */
   emailValidationsTable: EmailValidationTablePage;
+  emailWarmupDashboard: WarmupDashboard;
+  emailWarmupMailboxesTable: WarmupMailboxTablePage;
+  emailWarmupMessagesTable: WarmupMessageTablePage;
+  emailWarmupOAuthSetup: WarmupOAuthSetup;
+  emailWarmupSettings: WarmupSettings;
+  emailWarmupSmtpSenders: Array<WarmupSmtpSender>;
   /** Finance: tiles across every employee's claims. */
   employeeExpenseSummary: EmployeeExpenseSummary;
   /** Finance: every employee's claims, with the employee joined on. */
@@ -59686,6 +59743,21 @@ export type QueryEmailTemplateBySlugArgs = {
 
 
 export type QueryEmailValidationsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryEmailWarmupDashboardArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryEmailWarmupMailboxesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryEmailWarmupMessagesTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
 
@@ -89534,6 +89606,193 @@ export type WalletWithdrawalTablePage = {
   page_size: Scalars['Int']['output'];
   rows: Array<WalletWithdrawal>;
   total: Scalars['Int']['output'];
+};
+
+export type WarmupDailyPoint = {
+  __typename?: 'WarmupDailyPoint';
+  date: Scalars['String']['output'];
+  inbox: Scalars['Int']['output'];
+  replies: Scalars['Int']['output'];
+  sent: Scalars['Int']['output'];
+  spam: Scalars['Int']['output'];
+};
+
+export type WarmupDashboard = {
+  __typename?: 'WarmupDashboard';
+  average_health?: Maybe<Scalars['Int']['output']>;
+  daily: Array<WarmupDailyPoint>;
+  domains: Array<WarmupDomainHealth>;
+  errors: Scalars['Int']['output'];
+  gmail: Scalars['Int']['output'];
+  mailboxes: Scalars['Int']['output'];
+  max_mailboxes: Scalars['Int']['output'];
+  needs_recovery: Scalars['Int']['output'];
+  paused: Scalars['Int']['output'];
+  ready: Scalars['Int']['output'];
+  smtp: Scalars['Int']['output'];
+  warming: Scalars['Int']['output'];
+  /** The last 7 days. */
+  week: WarmupWeek;
+};
+
+/** SPF, DKIM, DMARC, MX and blocklists of one sending domain. */
+export type WarmupDomainHealth = {
+  __typename?: 'WarmupDomainHealth';
+  blacklisted_on: Array<Scalars['String']['output']>;
+  checked_at: Scalars['String']['output'];
+  dkim_selectors: Array<Scalars['String']['output']>;
+  dmarc: Scalars['String']['output'];
+  domain: Scalars['String']['output'];
+  mx: Array<Scalars['String']['output']>;
+  /** Out of 100. */
+  score: Scalars['Int']['output'];
+  spf: Scalars['String']['output'];
+  /** Lists that refused to answer: not a listing. */
+  unchecked_lists: Array<Scalars['String']['output']>;
+};
+
+/**
+ * One address in the Email Warm-up pool (Communications › Email › Warm-up).
+ * GMAIL: a company Google Workspace mailbox connected with Google; it sends
+ * and receives. SMTP: a Tech portal email sender; it only sends.
+ */
+export type WarmupMailbox = {
+  __typename?: 'WarmupMailbox';
+  created_at: Scalars['String']['output'];
+  /** Day of warm-up, 1 on the day it was first switched on; 0 before. */
+  day: Scalars['Int']['output'];
+  email: Scalars['String']['output'];
+  /** Warm-up on or off for this address. */
+  enabled: Scalars['Boolean']['output'];
+  /** Share of its warm-up mail (last 7 days) that did not land in Spam; null until enough mail was checked. */
+  health?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['ID']['output'];
+  inbox_7d: Scalars['Int']['output'];
+  /** GMAIL or SMTP. */
+  kind: Scalars['String']['output'];
+  /** Why it stopped (a refused Google grant, an automatic pause); empty while it works. */
+  last_error: Scalars['String']['output'];
+  last_error_at: Scalars['String']['output'];
+  /** Its own daily cap; null means the settings'. */
+  max_per_day?: Maybe<Scalars['Int']['output']>;
+  replies_7d: Scalars['Int']['output'];
+  /** Its own reply rate in %; null means the settings'. */
+  reply_rate?: Maybe<Scalars['Int']['output']>;
+  scopes: Array<Scalars['String']['output']>;
+  sent_7d: Scalars['Int']['output'];
+  spam_7d: Scalars['Int']['output'];
+  started_at: Scalars['String']['output'];
+  /** WARMING, READY, NEEDS_RECOVERY, PAUSED or ERROR. */
+  status: Scalars['String']['output'];
+  /** How many new warm-up mails it sends today. */
+  today_quota: Scalars['Int']['output'];
+};
+
+export type WarmupMailboxCapsInput = {
+  max_per_day?: InputMaybe<Scalars['Int']['input']>;
+  reply_rate?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type WarmupMailboxTablePage = {
+  __typename?: 'WarmupMailboxTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WarmupMailbox>;
+  total: Scalars['Int']['output'];
+};
+
+/** One warm-up mail (a new one or a reply) and what became of it. */
+export type WarmupMessage = {
+  __typename?: 'WarmupMessage';
+  checked_at: Scalars['String']['output'];
+  /** Why, whenever the status is not SENT. */
+  error: Scalars['String']['output'];
+  from_email: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  important: Scalars['Boolean']['output'];
+  /** SEND or REPLY. */
+  kind: Scalars['String']['output'];
+  opened: Scalars['Boolean']['output'];
+  /** PENDING, INBOX, SPAM, PROMOTIONS, OTHER_TAB or NOT_FOUND. */
+  placement: Scalars['String']['output'];
+  replied: Scalars['Boolean']['output'];
+  /** It was in Spam and was moved out. */
+  rescued: Scalars['Boolean']['output'];
+  sent_at: Scalars['String']['output'];
+  /** SENT, FAILED or SKIPPED. */
+  status: Scalars['String']['output'];
+  subject: Scalars['String']['output'];
+  to_email: Scalars['String']['output'];
+};
+
+export type WarmupMessageTablePage = {
+  __typename?: 'WarmupMessageTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WarmupMessage>;
+  total: Scalars['Int']['output'];
+};
+
+export type WarmupOAuthSetup = {
+  __typename?: 'WarmupOAuthSetup';
+  configured: Scalars['Boolean']['output'];
+  /** The redirect URI the Google OAuth client must list. */
+  redirect_uri: Scalars['String']['output'];
+};
+
+/** The warm-up schedule and behaviour every mailbox follows unless it has its own caps. */
+export type WarmupSettings = {
+  __typename?: 'WarmupSettings';
+  label_name: Scalars['String']['output'];
+  languages: Array<Scalars['String']['output']>;
+  max_per_day: Scalars['Int']['output'];
+  pause_failure_rate: Scalars['Int']['output'];
+  ramp_per_day: Scalars['Int']['output'];
+  reply_rate: Scalars['Int']['output'];
+  start_per_day: Scalars['Int']['output'];
+  /** The random code in every warm-up mail; the pool finds its mail by it. */
+  tag: Scalars['String']['output'];
+  timezone: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+  weekdays_only: Scalars['Boolean']['output'];
+  window_end: Scalars['String']['output'];
+  window_start: Scalars['String']['output'];
+};
+
+export type WarmupSettingsInput = {
+  label_name: Scalars['String']['input'];
+  languages: Array<Scalars['String']['input']>;
+  max_per_day: Scalars['Int']['input'];
+  pause_failure_rate: Scalars['Int']['input'];
+  ramp_per_day: Scalars['Int']['input'];
+  reply_rate: Scalars['Int']['input'];
+  start_per_day: Scalars['Int']['input'];
+  timezone: Scalars['String']['input'];
+  weekdays_only: Scalars['Boolean']['input'];
+  window_end: Scalars['String']['input'];
+  window_start: Scalars['String']['input'];
+};
+
+/** A Tech portal email sender that can join the pool. */
+export type WarmupSmtpSender = {
+  __typename?: 'WarmupSmtpSender';
+  from_address: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+};
+
+export type WarmupWeek = {
+  __typename?: 'WarmupWeek';
+  failed: Scalars['Int']['output'];
+  inbox: Scalars['Int']['output'];
+  not_found: Scalars['Int']['output'];
+  other_tab: Scalars['Int']['output'];
+  pending: Scalars['Int']['output'];
+  promotions: Scalars['Int']['output'];
+  replies: Scalars['Int']['output'];
+  sent: Scalars['Int']['output'];
+  skipped: Scalars['Int']['output'];
+  spam: Scalars['Int']['output'];
 };
 
 /** A public video as its watch page shows it. */

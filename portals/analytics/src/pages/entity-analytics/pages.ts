@@ -138,6 +138,20 @@ export const PRODUCT_PAGE: AnalyticsPageSpec = {
 };
 
 /** The console's dashboards, in sidebar order. The first is where `/` lands. */
+/**
+ * The support desk: every way members reached support, how fast they were
+ * answered, how they rated it and who did the work. Also the Support console's
+ * Dashboard, which mounts this same spec — so a layout saved in one console is
+ * the layout in the other.
+ */
+export const SUPPORT_PAGE: AnalyticsPageSpec = {
+  path: '/support/desk',
+  entity: 'SUPPORT',
+  title: 'analytics.page.support.title',
+  subtitle: 'analytics.page.support.subtitle',
+  dashboardId: 'analytics.support',
+};
+
 export const ANALYTICS_PAGES: readonly AnalyticsPageSpec[] = [
   USERS_PAGE,
   {
@@ -228,13 +242,7 @@ export const ANALYTICS_PAGES: readonly AnalyticsPageSpec[] = [
   COMMUNICATIONS_PAGE,
   EMAIL_VALIDATIONS_PAGE,
   ...GROWTH_PAGES,
-  {
-    path: '/support/desk',
-    entity: 'SUPPORT',
-    title: 'analytics.page.support.title',
-    subtitle: 'analytics.page.support.subtitle',
-    dashboardId: 'analytics.support',
-  },
+  SUPPORT_PAGE,
   {
     path: '/support/legal',
     entity: 'LEGAL',

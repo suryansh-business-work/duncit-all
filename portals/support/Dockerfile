@@ -89,6 +89,10 @@ RUN pnpm install --frozen-lockfile
 
 COPY packages ./packages
 COPY portals/support ./portals/support
+# The Dashboard at / is the Analytics console's Support page, mounted from that
+# console's source (as Communications mounts its own), so that src folder is
+# part of this build. Its package.json is copied above.
+COPY portals/analytics/src ./portals/analytics/src
 RUN pnpm --filter support build
 
 # --- runner ---

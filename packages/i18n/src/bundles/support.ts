@@ -15,7 +15,9 @@ export const SUPPORT_BUNDLE: NestedCatalogue = {
   support: {
     dashboard: {
       title: 'Support Dashboard',
-      subtitle: 'Live overview of safety alerts, callbacks, tickets and chats awaiting your team.',
+      subtitle:
+        'What is waiting for your team right now, then how the desk did in the period: tickets, chats, callbacks and SOS alerts, reply and resolve times, ratings and who did the work.',
+      liveNow: 'Waiting right now',
       activeSos: 'Active SOS alerts',
       pendingCallbacks: 'Pending callbacks',
       openTickets: 'Open tickets',

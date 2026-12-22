@@ -798,6 +798,8 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "studioApp.dashboard.activity.infoVenue": [
     "Each bar counts the pods at this venue dated in that week or month, paid out or not. Use it to spot your busy and quiet weeks.",
   ],
+  // The Support Dashboard became the live queues plus the desk's charts for a period.
+  "support.dashboard.subtitle": ["Live overview of safety alerts, callbacks, tickets and chats awaiting your team."],
   // The carrier bridge rings the agent first, then the contact.
   "crm.call.introCarrier": [
     "Duncit calls this contact from the carrier’s number below, then rings your phone and joins you in.",

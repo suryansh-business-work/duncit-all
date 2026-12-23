@@ -97,6 +97,9 @@ export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
   { key: 'intel', label: 'Duncit Intel', portal: 'intel', categories: [] },
   // Duncit bots and automations; only the operations its screens send (connector-shared.ts).
   { key: 'agents', label: 'Agents', portal: 'agents', categories: [] },
+  // Staff-only Learnings (learning.duncit.com); only the operations its screens send (connector-shared.ts).
+  // The console opens to staff of every portal with training videos; its connector stays with its own seat.
+  { key: 'learning', label: 'Learning', portal: 'learning', roles: ['LEARNING_MANAGER'], categories: [] },
   // Builds and runs workflows; what a run does elsewhere is still the person's own consoles' tools.
   { key: 'workflows', label: 'Workflows', portal: 'workflows', categories: ['workflows'] },
   { key: 'localization', label: 'Localization', portal: 'localization', categories: ['localization'] },

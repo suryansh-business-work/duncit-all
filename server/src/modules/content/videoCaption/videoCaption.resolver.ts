@@ -14,9 +14,10 @@ interface OwnerArgs {
 
 export const videoCaptionResolvers = {
   Query: {
-    // Public: duncit.com/apps and the Learnings players read finished tracks without a sign-in.
+    // Public: duncit.com/apps and the Learnings players read finished tracks without a sign-in;
+    // a staff-only Learning's only by the staff of its portal (the Learning console).
     videoCaptions: (_p: unknown, args: OwnerArgs, ctx: GraphQLContext) =>
-      videoCaptionService.tracks(args.owner_kind, args.owner_id, isCaptionStaff(ctx.user, args.owner_kind)),
+      videoCaptionService.tracks(args.owner_kind, args.owner_id, isCaptionStaff(ctx.user, args.owner_kind), ctx.user?.roles ?? []),
   },
   Mutation: {
     saveVideoCaptions: async (_p: unknown, args: OwnerArgs & { language: TutorialLanguage; cues: unknown }, ctx: GraphQLContext) => {

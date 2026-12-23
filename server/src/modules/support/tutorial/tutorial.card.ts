@@ -1,5 +1,6 @@
 import { Types } from 'mongoose';
 import { TutorialModel } from './tutorial.model';
+import { PUBLIC_AUDIENCE } from './tutorial.audience';
 
 /** Our own CDN cuts a still from a video on request. */
 const IMAGEKIT_HOST = /(^|\.)imagekit\.io$/i;
@@ -12,10 +13,10 @@ export function tutorialImage(thumbnailUrl: string | undefined, videoUrl: string
   return `${link.origin}${link.pathname}/ik-thumbnail.jpg`;
 }
 
-/** What a shared link's card shows of a published tutorial; null for anything else. */
+/** What a shared link's card shows of a published member tutorial; null for anything else (a staff-only one included). */
 export async function tutorialCard(id: string) {
   if (!Types.ObjectId.isValid(id)) return null;
-  const doc = await TutorialModel.findOne({ _id: id, status: 'PUBLISHED' })
+  const doc = await TutorialModel.findOne({ _id: id, status: 'PUBLISHED', ...PUBLIC_AUDIENCE })
     .select('title description thumbnail_url video_url')
     .lean();
   if (!doc) return null;

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from 'react';
 import { clampTime } from '@duncit/utils';
-import { LEARNING_LOGGER, messageOf } from './learning';
+import { LEARNING_LOG_PAGE, LEARNING_LOGGER, messageOf } from './learning';
 
 interface Args {
   /** Playback speed (PLAYBACK_RATES). */
@@ -16,7 +16,7 @@ const finite = (value: number) => (Number.isFinite(value) && value > 0 ? value :
 /** A refused play() (autoplay rules, a pause before it started) is routine: the button still works. */
 const play = (video: HTMLVideoElement) => {
   Promise.resolve(video.play()).catch((error: unknown) =>
-    LEARNING_LOGGER.debug('LearningPage', 'play', { message: messageOf(error) }),
+    LEARNING_LOGGER.debug(LEARNING_LOG_PAGE, 'play', { message: messageOf(error) }),
   );
 };
 

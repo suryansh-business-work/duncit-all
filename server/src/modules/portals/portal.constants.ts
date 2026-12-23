@@ -56,7 +56,25 @@ export const PORTAL_ROLE_REQUIREMENTS: Record<string, readonly string[]> = {
   workflows: ['WORKFLOWS_MANAGER'],
   agents: ['AGENTS_MANAGER'],
   engagement: ['ENGAGEMENT_MANAGER'],
-  learning: ['LEARNING_MANAGER'],
+  // Staff training: its own seat plus the staff of every console with videos
+  // there (tutorial.audience's STAFF_PORTAL_CONSOLES: crm, finance, support,
+  // marketing, onboarding, admin, venues, hosts). Mirrors the Learning portal's
+  // requiredRoles; the server still lists each person only their own portals.
+  learning: [
+    'LEARNING_MANAGER',
+    'CRM_MANAGER',
+    'FINANCE_MANAGER',
+    'FINANCE_USER',
+    'SUPPORT_MANAGER',
+    'SUPPORT_USER',
+    'MARKETING_MANAGER',
+    'MARKETING_EDITOR',
+    'ONBOARDING_MANAGER',
+    'ALL_VENUES_ACCESS',
+    'ALL_HOSTS_ACCESS',
+    'CITY_ADMIN',
+    'ZONAL_ADMIN',
+  ],
 };
 
 // Consumer + partner surfaces are never portal-gated at login.

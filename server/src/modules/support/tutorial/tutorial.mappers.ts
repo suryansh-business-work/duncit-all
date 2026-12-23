@@ -36,6 +36,11 @@ export const toTutorialPub = (doc: ITutorial, flags: ViewerFlags = NO_FLAGS) => 
       .map(({ language, video_url, duration_sec }) => ({ language, video_url, duration_sec: duration_sec ?? 0 })),
     status: doc.status,
     apps: doc.apps ?? [],
+    // A row written before the field is a member video.
+    audience: doc.audience ?? 'PUBLIC',
+    portal: doc.audience === 'STAFF' ? doc.portal : null,
+    playlist: doc.playlist || null,
+    chapters: (doc.chapters ?? []).map(({ start_sec, title }) => ({ start_sec, title })),
     sort_order: doc.sort_order ?? 0,
     like_count: count(doc.like_count),
     comment_count: count(doc.comment_count),

@@ -27,6 +27,7 @@ consumers:
   - 'portals/communications'
   - 'portals/logs'
   - 'portals/analytics'
+  - 'portals/learning'
 exports:
   - 'mountPortal'
   - 'mountWelcomePortal'
@@ -108,6 +109,15 @@ exports:
   - 'BRAND_CHANGE_LOGS_TABLE'
   - 'trendBarPercents'
   - 'trendPeak'
+  - 'LearningWatch'
+  - 'LearningPlayer'
+  - 'LearningChapters'
+  - 'useLearningList'
+  - 'learningKeyHandler'
+  - 'LEARNING_CAPTIONS'
+  - 'RECORD_LEARNING_PLAY'
+  - 'MARK_LEARNING_WATCHED'
+  - 'LEARNING_PAGE_SIZE'
 ---
 
 ## Why this exists
@@ -361,6 +371,71 @@ call talks through.
 ```tsx
 <DevicePicker label={t('crm.call.voip.micLabel')} devices={mics} value={micId} onChange={setMicId} />
 ```
+
+### Learning player
+
+One copy of the Learning player for the Partners app (each studio's how-to videos) and the
+Learning console (staff training by portal). It plays a `Tutorial`: the video with its subtitle
+line over it, play / pause, the seek bar, Next, the EN / HI audio switch (carrying on from the same
+second), subtitles (`videoCaptions`, cycled EN → HI → off), the speed menu, the keyboard shortcuts of
+`@duncit/utils` `playerKeyAction` on the focused player, then the title, the description and,
+when asked for, the chapters (click one to jump to it; the one playing is marked, from
+`activeChapterIndex`). Beside it the playlist marks what was watched and counts done and left; the
+first play (`recordTutorialPlay`) and a play past 90 % or to the end (`markTutorialWatched`) are told
+to the server once each.
+
+A console keeps its own list query (and so its own filters and MCP operation) and hands the pages
+to `useLearningList`, which adds Retry and "Show more" (a failed next page keeps the rows and says
+so). `LearningWatch` draws the loading, empty and failed states and the player beside the playlist.
+The player's words are mWeb's `mweb.tutorials.*` — ship that slice in the console's fallback; the
+playlist's words are the console's own, passed in `copy`.
+
+```tsx
+const { data, loading, error, refetch, fetchMore } = useQuery<StaffLearningsData>(STAFF_LEARNINGS, {
+  variables: { portal, page: 1, page_size: LEARNING_PAGE_SIZE },
+});
+const list = useLearningList({
+  current: data?.staffLearnings,
+  loading,
+  error,
+  refetch,
+  fetchPage: (page) =>
+    fetchMore({
+      variables: { page },
+      updateQuery: (previous, { fetchMoreResult }) => ({
+        staffLearnings: { ...fetchMoreResult.staffLearnings, rows: [...previous.staffLearnings.rows, ...fetchMoreResult.staffLearnings.rows] },
+      }),
+    }),
+});
+
+<LearningWatch
+  key={portal}
+  list={list}
+  copy={{
+    heading: t('learning.portal.playlistLabel'),
+    nowPlaying: t('learning.portal.nowPlaying'),
+    showMore: t('learning.portal.showMore'),
+    loading: t('learning.portal.loading'),
+    empty: t('learning.portal.empty'),
+    progress: ({ done, remaining }) => t('learning.portal.progress', { vars: { done, remaining } }),
+    chapters: t('learning.portal.chapters'), // leave out to draw no chapters
+  }}
+/>;
+```
+
+| Export | Shape | Notes |
+| --- | --- | --- |
+| `LearningWatch` | `{ list: LearningList; copy: LearningWatchCopy }` | Player + playlist with loading / empty / failed states. Key it on whatever picks the list. |
+| `LearningPlayer` | `LearningPlayerProps` | One video on its own: `learning`, `autoPlay`, `onNext?`, `onPlay`, `onTime`, `onEnded`, `chaptersLabel?`. Mount it keyed on the video's id. |
+| `LearningChapters` | `{ label, chapters, position, onSeek }` | The chapter list the player draws. |
+| `useLearningList` | `(source: LearningListSource) => LearningList` | Retry and "Show more" over the console's own list query. |
+| `LEARNING_CAPTIONS`, `RECORD_LEARNING_PLAY`, `MARK_LEARNING_WATCHED` | `DocumentNode` | The player's operations (`LearningCaptions`, `RecordLearningPlay`, `MarkLearningWatched`). |
+| `LEARNING_PAGE_SIZE` | `30` | Videos per request: the server's largest page. |
+| `learningKeyHandler` | `(actions) => (event) => void` | The shortcuts, run only for a key pressed on the player itself. |
+| `LearningVideo`, `LearningChapter`, `LearningVideoPage`, `LearningList` | types | `chapters` is typed here until `@duncit/gql-types` has it. |
+
+The demo **Learning player** in Tech › Package Documentation plays three sample CRM training videos
+with chapters.
 
 ## Sample data
 

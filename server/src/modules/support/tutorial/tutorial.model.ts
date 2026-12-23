@@ -13,6 +13,20 @@ export type TutorialLanguage = (typeof TUTORIAL_LANGUAGES)[number];
 export const TUTORIAL_STATUSES = ['DRAFT', 'PUBLISHED'] as const;
 export type TutorialStatus = (typeof TUTORIAL_STATUSES)[number];
 
+/**
+ * Who may watch it. PUBLIC is every member surface (app, mWeb, duncit.com/apps);
+ * STAFF is the Learning console only, for the staff of one portal. A row written
+ * before the field has none and reads as PUBLIC.
+ */
+export const TUTORIAL_AUDIENCES = ['PUBLIC', 'STAFF'] as const;
+export type TutorialAudience = (typeof TUTORIAL_AUDIENCES)[number];
+
+/** A jump point inside a video: the player lists them under it. */
+export interface ITutorialChapter {
+  start_sec: number;
+  title: string;
+}
+
 /** The same recording spoken in another language, on the same timeline. */
 export interface ITutorialAudioVersion {
   language: TutorialLanguage;
@@ -35,6 +49,13 @@ export interface ITutorial extends Document {
   sort_order: number;
   /** The duncit.com/apps ids this learning is listed under; [] for none. */
   apps: string[];
+  /** Missing on rows written before the field: those are PUBLIC. */
+  audience?: TutorialAudience;
+  /** The staff portal key of a STAFF video (see tutorial.audience); null for PUBLIC. */
+  portal?: string | null;
+  /** The playlist it is grouped under in the Learning console; '' for none. */
+  playlist?: string;
+  chapters?: ITutorialChapter[];
   created_by: Types.ObjectId | null;
   like_count: number;
   comment_count: number;
@@ -60,6 +81,14 @@ const tutorialAudioVersionSchema = new Schema<ITutorialAudioVersion>(
   { _id: false }
 );
 
+const tutorialChapterSchema = new Schema<ITutorialChapter>(
+  {
+    start_sec: { type: Number, required: true, min: 0 },
+    title: { type: String, required: true, trim: true },
+  },
+  { _id: false }
+);
+
 const tutorialSchema = new Schema<ITutorial>(
   {
     title: { type: String, required: true, trim: true },
@@ -73,6 +102,10 @@ const tutorialSchema = new Schema<ITutorial>(
     status: { type: String, enum: TUTORIAL_STATUSES, default: 'DRAFT' },
     sort_order: { type: Number, default: 0 },
     apps: { type: [String], default: [] },
+    audience: { type: String, enum: TUTORIAL_AUDIENCES, default: 'PUBLIC' },
+    portal: { type: String, default: null, trim: true },
+    playlist: { type: String, default: '', trim: true },
+    chapters: { type: [tutorialChapterSchema], default: [] },
     created_by: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     like_count: { type: Number, default: 0, min: 0 },
     comment_count: { type: Number, default: 0, min: 0 },
@@ -91,6 +124,9 @@ const tutorialSchema = new Schema<ITutorial>(
 tutorialSchema.index({ status: 1, language: 1, topic: 1, sort_order: 1, created_at: -1 });
 // An app's Learning videos on duncit.com/apps/<id>, in the same curated order.
 tutorialSchema.index({ status: 1, apps: 1, sort_order: 1, created_at: -1 });
+
+// The Learning console: a portal's published staff videos, by playlist, in curated order.
+tutorialSchema.index({ audience: 1, status: 1, portal: 1, playlist: 1, sort_order: 1 });
 
 export const TutorialModel = model<ITutorial>('Tutorial', tutorialSchema);
 

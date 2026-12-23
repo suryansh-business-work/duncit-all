@@ -372,6 +372,18 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
     ]),
   ],
   [
+    'learning',
+    // The Learning console (learning.duncit.com): staff-only Learnings, filed under Support; their
+    // subtitles under Website. Each resolver still keeps a person to the portals they work in.
+    new Set([
+      'QUERY:staffLearningPortals',
+      'QUERY:staffLearnings',
+      'QUERY:videoCaptions',
+      'MUTATION:markTutorialWatched',
+      'MUTATION:recordTutorialPlay',
+    ]),
+  ],
+  [
     'intel',
     // Duncit Intel (intel.duncit.com): its whole module is filed under AI.
     new Set([

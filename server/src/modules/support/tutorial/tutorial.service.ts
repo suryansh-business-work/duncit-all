@@ -31,6 +31,9 @@ const TUTORIAL_TABLE_CONFIG: TableEntityConfig = {
     topic: 'topic',
     language: 'language',
     status: 'status',
+    audience: 'audience',
+    portal: 'portal',
+    playlist: 'playlist',
     sort_order: 'sort_order',
     duration_sec: 'duration_sec',
     view_count: 'view_count',
@@ -49,6 +52,9 @@ const TUTORIAL_TABLE_CONFIG: TableEntityConfig = {
     language: { type: 'enum' },
     status: { type: 'enum' },
     apps: { type: 'enum' },
+    // A staff video's portal and playlist (a member one has neither).
+    portal: { type: 'enum' },
+    playlist: { type: 'string' },
     sort_order: { type: 'number' },
     view_count: { type: 'number' },
     like_count: { type: 'number' },
@@ -94,7 +100,22 @@ const tutorialFields = (input: TutorialInput) => ({
   ...(input.apps ? { apps: input.apps } : {}),
   // The same for its other languages (builds from before that field).
   ...(input.audio_versions ? { audio_versions: input.audio_versions } : {}),
+  ...staffFields(input),
 });
+
+/**
+ * Who may watch it (the portal a staff video is filed under), its playlist and
+ * its chapters. Each left out, an edit keeps the stored one: Support portal
+ * builds from before these fields send none.
+ */
+function staffFields(input: TutorialInput) {
+  const audience = input.audience ? { audience: input.audience, portal: input.audience === 'STAFF' ? input.portal : null } : {};
+  return {
+    ...audience,
+    ...(input.playlist === undefined ? {} : { playlist: input.playlist }),
+    ...(input.chapters ? { chapters: input.chapters } : {}),
+  };
+}
 
 /** A new video has its subtitles made; a refused request never fails the save. */
 const captionVideo = (doc: ITutorial, actorId: string) =>

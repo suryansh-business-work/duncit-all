@@ -266,6 +266,8 @@ exports:
   - 'captionState'
   - 'PlaylistProgress'
   - 'playlistProgress'
+  - 'activeChapterIndex'
+  - 'VideoChapterLike'
   - 'coverImageUrl'
   - 'podPhase'
   - 'canCompletePod'
@@ -1970,6 +1972,7 @@ const afterTap = nextCaptionChoice(readyLanguages, captions); // en → hi → o
 | `captionState` | `(tracks, preferred, uiLanguage, ms) => CaptionState` | — | From the `videoCaptions` tracks: the languages to offer (empty / unknown tracks left out), the choice (`pickCaptionLanguage`) and the line at the playhead. mWeb and native Learnings both draw from it. |
 | `toCaptionChoice` | `(value: unknown) => CaptionChoice \| null` | — | A stored captions choice read back safely: `en`, `hi` or `off`, anything else null. |
 | `playlistProgress` | `(ids, watched, currentId) => PlaylistProgress` | — | Index, total, done, remaining, next and previous ids; with nothing playing, next is the first video. |
+| `activeChapterIndex` | `(chapters, position) => number` | — | The chapter the playhead is in (the last one started by `position` seconds), or -1 before the first. The Learning player highlights it in its chapter list. |
 | `CAPTION_LANGUAGES` | `['en', 'hi']` | — | The same tuple as `TUTORIAL_LANGUAGES`. |
 | `CAPTION_CUE_MAX_CHARS` / `CAPTION_MAX_CUES` | `200` / `2000` | — | The limits the caption editor and the server check. |
 

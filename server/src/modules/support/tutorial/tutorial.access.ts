@@ -1,6 +1,10 @@
-import type { Types } from 'mongoose';
-import { TutorialModel } from './tutorial.model';
+import { GraphQLError } from 'graphql';
+import { Types } from 'mongoose';
+import type { AuthUser, GraphQLContext } from '@context';
+import { hasRole, requireRole } from '@middleware/rbac';
+import { TutorialModel, type TutorialAudience } from './tutorial.model';
 import { notFound, toObjectId } from './tutorial.mappers';
+import { canWatch } from './tutorial.audience';
 
 /**
  * Tutorials are authored in the Support portal by the same seats that write its
@@ -11,6 +15,35 @@ export const TUTORIAL_ADMIN: readonly string[] = ['SUPER_ADMIN', 'CITY_ADMIN', '
 
 /** Writing the videos: Support, and the Website portal, which lists them under duncit.com/apps. */
 export const TUTORIAL_RW: readonly string[] = [...TUTORIAL_ADMIN, 'WEBSITE_MANAGER'];
+
+/** The Learning console's own seat writes staff-only videos too, and only those. */
+export const TUTORIAL_STAFF_RW: readonly string[] = [...TUTORIAL_RW, 'LEARNING_MANAGER'];
+
+/** Who may watch a stored video; null when the id names none (the service gives that answer). */
+async function storedAudience(id: string): Promise<TutorialAudience | null> {
+  if (!Types.ObjectId.isValid(id)) return null;
+  const doc = await TutorialModel.findById(id).select('audience').lean();
+  return doc ? (doc.audience ?? 'PUBLIC') : null;
+}
+
+/**
+ * TUTORIAL_RW writes any video. LEARNING_MANAGER writes only staff-only ones:
+ * a new video must be sent as STAFF, and an edit, publish or delete must find
+ * a STAFF video and leave it STAFF — it can never put a video in front of members.
+ */
+export async function requireTutorialWriter(
+  ctx: GraphQLContext,
+  target: { tutorial_id?: string; audience?: TutorialAudience | null }
+): Promise<AuthUser> {
+  const actor = requireRole(ctx, TUTORIAL_STAFF_RW);
+  if (hasRole(actor, TUTORIAL_RW)) return actor;
+  const sent = target.audience ?? (target.tutorial_id ? 'STAFF' : 'PUBLIC');
+  const stored = target.tutorial_id ? await storedAudience(target.tutorial_id) : null;
+  if (sent !== 'STAFF' || (stored ?? 'STAFF') !== 'STAFF') {
+    throw new GraphQLError('The Learning console writes staff-only videos only', { extensions: { code: 'FORBIDDEN' } });
+  }
+  return actor;
+}
 
 /** The denormalised counters on a tutorial. */
 export type TutorialCounter =
@@ -24,11 +57,15 @@ export type TutorialCounter =
   | 'helpful_count'
   | 'not_helpful_count';
 
-/** Only a PUBLISHED tutorial can be liked, saved, rated, shared, commented on or watched. */
-export async function requirePublished(id: string): Promise<Types.ObjectId> {
+/**
+ * Only a PUBLISHED tutorial can be liked, saved, rated, shared, commented on or
+ * watched, and a staff-only one only by the staff of its portal: to anyone else
+ * it does not exist (NOT_FOUND, never FORBIDDEN, so its id gives nothing away).
+ */
+export async function requirePublished(id: string, roles: readonly string[] = []): Promise<Types.ObjectId> {
   const _id = toObjectId(id, 'tutorial_id');
-  const exists = await TutorialModel.exists({ _id, status: 'PUBLISHED' });
-  if (!exists) throw notFound('Tutorial');
+  const doc = await TutorialModel.findOne({ _id, status: 'PUBLISHED' }).select('audience portal').lean();
+  if (!doc || !canWatch(doc, roles)) throw notFound('Tutorial');
   return _id;
 }
 

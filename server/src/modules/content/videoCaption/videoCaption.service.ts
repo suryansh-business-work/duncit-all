@@ -5,6 +5,7 @@ import { enqueueTranscription } from '@modules/ai/speech/job/speech.jobs';
 import type { TutorialLanguage } from '@modules/support/tutorial/tutorial.model';
 import type { VideoCaptionCue, VideoCaptionOwner } from './videoCaption.model';
 import { captionOwner, captionSourceId } from './videoCaption.owner';
+import { canWatchStaffPortal } from '@modules/support/tutorial/tutorial.audience';
 import { VIDEO_CAPTIONS_INTEGRATION } from './videoCaption.speech';
 import { saveEditedTrack, tracksOf, writeAutoTracks, type CaptionKey } from './videoCaption.store';
 
@@ -67,12 +68,16 @@ async function ownerWithVideo(kind: VideoCaptionOwner, id: string) {
 }
 
 export const videoCaptionService = {
-  /** Staff see every track as it is; anyone else only finished ones, and only of a public video. */
-  async tracks(kind: VideoCaptionOwner, id: string, staff: boolean) {
+  /**
+   * Staff see every track as it is; anyone else only finished ones, of a public
+   * video — or of a staff-only Learning when `roles` may watch its portal.
+   */
+  async tracks(kind: VideoCaptionOwner, id: string, staff: boolean, roles: readonly string[] = []) {
     const key = { owner_kind: kind, owner_id: id };
     if (staff) return tracksOf(key);
     const owner = await captionOwner(kind, id);
-    return owner?.is_public ? tracksOf(key, true) : [];
+    const readable = !!owner && (owner.is_public || canWatchStaffPortal(owner.staff_portal, roles));
+    return readable ? tracksOf(key, true) : [];
   },
 
   async save(kind: VideoCaptionOwner, id: string, language: TutorialLanguage, cues: VideoCaptionCue[]) {

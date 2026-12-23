@@ -147,6 +147,8 @@ interface TutorialFacts {
   topic: string;
   language: string;
   status: string;
+  audience?: string;
+  portal?: string | null;
 }
 
 /** The per-video figures, most watched first. */
@@ -164,6 +166,9 @@ function topTutorials(rows: MetricRows, tutorials: readonly TutorialFacts[]) {
       title: doc.title,
       thumbnail_url: doc.thumbnail_url ?? '',
       status: doc.status,
+      // A video saved before the field is a member one.
+      audience: doc.audience ?? 'PUBLIC',
+      portal: doc.portal ?? null,
       ...figures,
     };
   });
@@ -185,7 +190,7 @@ function breakdown(rows: MetricRows, tutorials: readonly TutorialFacts[], keyOf:
 
 /** The videos the report covers: every one, or the one asked for. */
 async function coveredTutorials(tutorialId: string | null): Promise<TutorialFacts[]> {
-  const fields = 'title thumbnail_url topic language status';
+  const fields = 'title thumbnail_url topic language status audience portal';
   if (!tutorialId) return TutorialModel.find({}).select(fields).lean<TutorialFacts[]>();
   const doc = await TutorialModel.findById(toObjectId(tutorialId, 'tutorial_id')).select(fields).lean<TutorialFacts>();
   if (!doc) throw notFound('Tutorial');

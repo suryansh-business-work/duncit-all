@@ -13,30 +13,34 @@ import {
   type CaptionChoice,
   type TutorialLanguageCode,
 } from '@duncit/utils';
-import { useTranslation } from '../../i18n';
+import { useTranslation } from '../i18n/useTranslation';
+import LearningChapters from './LearningChapters';
 import LearningControls from './LearningControls';
 import { learningKeyHandler } from './learning';
-import type { PartnerLearning } from './queries';
+import type { LearningVideo } from './types';
 import { useLearningCaptions } from './useLearningCaptions';
 import { useLearningVideo } from './useLearningVideo';
 
 const Video = styled('video')({ display: 'block', width: '100%', aspectRatio: '16 / 9' });
 
-interface Props {
-  learning: PartnerLearning;
-  /** Start playing on its own — once the partner picked a video or pressed Next. */
+export interface LearningPlayerProps {
+  learning: LearningVideo;
+  /** Start playing on its own — once the viewer picked a video or pressed Next. */
   autoPlay: boolean;
   onNext?: () => void;
   onPlay: () => void;
   onTime: (position: number, duration: number) => void;
   onEnded: () => void;
+  /** The chapter list's heading. Without it (or without chapters) no list is drawn. */
+  chaptersLabel?: string;
 }
 
 /**
  * One Learning: the video with its subtitle line over it, the controls under
- * it, then its title and description. Mount it keyed on the Learning's id.
+ * it, its title and description, then its chapters. Mount it keyed on the
+ * Learning's id.
  */
-export default function LearningPlayer({ learning, autoPlay, onNext, onPlay, onTime, onEnded }: Readonly<Props>) {
+export default function LearningPlayer({ learning, autoPlay, onNext, onPlay, onTime, onEnded, chaptersLabel }: Readonly<LearningPlayerProps>) {
   const { t, locale } = useTranslation();
   const [language, setLanguage] = useState<TutorialLanguageCode | null>(null);
   const [rate, setRate] = useState(1);
@@ -44,6 +48,7 @@ export default function LearningPlayer({ learning, autoPlay, onNext, onPlay, onT
   const audio = tutorialAudio(learning, [language, locale]);
   const video = useLearningVideo({ rate, onPlay, onTime, onEnded });
   const captions = useLearningCaptions(learning.id, video.position, captionChoice);
+  const chapters = learning.chapters ?? [];
 
   const cycleCaptions = () => setCaptionChoice(nextCaptionChoice(captions.available, captions.choice));
   const switchAudio = () => {
@@ -134,6 +139,9 @@ export default function LearningPlayer({ learning, autoPlay, onNext, onPlay, onT
         <Typography variant="body2" sx={{ color: 'text.secondary', whiteSpace: 'pre-line' }}>
           {learning.description}
         </Typography>
+      )}
+      {chaptersLabel && chapters.length > 0 && (
+        <LearningChapters label={chaptersLabel} chapters={chapters} position={video.position} onSeek={video.seek} />
       )}
     </Stack>
   );

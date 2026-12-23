@@ -12,11 +12,25 @@ import { tutorialInsightsService, type TutorialInsightsArgs } from './tutorialIn
 import { tutorialReactionService } from './tutorialReaction.service';
 import { tutorialSettingsService } from './tutorialSettings.service';
 import { tutorialSettingsInputSchema } from './tutorialSettings.validator';
-import type { TutorialStatus } from './tutorial.model';
+import type { TutorialAudience, TutorialStatus } from './tutorial.model';
 import { tutorialInputSchema, tutorialTopicInputSchema } from './tutorial.validator';
-import { TUTORIAL_ADMIN, TUTORIAL_RW } from './tutorial.access';
+import { TUTORIAL_ADMIN, TUTORIAL_RW, requireTutorialWriter } from './tutorial.access';
+import { tutorialStaffService, type StaffLearningsArgs } from './tutorialStaff.service';
 
-// Who may do what: tutorial.access (TUTORIAL_RW writes the videos, TUTORIAL_ADMIN runs Learnings).
+// Who may do what: tutorial.access (TUTORIAL_RW writes the videos, TUTORIAL_ADMIN runs Learnings,
+// LEARNING_MANAGER writes staff-only ones) and tutorial.audience (who watches a staff-only one).
+
+/** The signed-in person and the roles a staff-only video is judged by. */
+const viewer = (ctx: GraphQLContext) => {
+  const user = requireAuth(ctx);
+  return { id: user.id, roles: user.roles };
+};
+
+/** The audience an input names, read before validation so the gate runs first. */
+const audienceOf = (input: unknown): TutorialAudience | null => {
+  const { audience } = input as { audience?: unknown };
+  return audience === 'STAFF' || audience === 'PUBLIC' ? audience : null;
+};
 
 const resolvers = {
   TutorialComment: {
@@ -37,7 +51,13 @@ const resolvers = {
       _p: unknown,
       args: { tutorial_id: string; page?: number | null; page_size?: number | null },
       ctx: GraphQLContext
-    ) => tutorialEngagementService.comments(ctx.user?.id ?? '', args.tutorial_id, args.page, args.page_size),
+    ) => tutorialEngagementService.comments(ctx.user?.id ?? '', args.tutorial_id, args.page, args.page_size, ctx.user?.roles ?? []),
+    // The Learning console: staff-only videos of the portals the person works in.
+    staffLearnings: (_p: unknown, args: StaffLearningsArgs, ctx: GraphQLContext) => {
+      const me = viewer(ctx);
+      return tutorialStaffService.list(me.id, me.roles, args);
+    },
+    staffLearningPortals: (_p: unknown, _a: unknown, ctx: GraphQLContext) => tutorialStaffService.portals(viewer(ctx).roles),
     tutorialsTable: (_p: unknown, args: { query?: TableQueryInput | null }, ctx: GraphQLContext) => {
       requireRole(ctx, TUTORIAL_RW);
       return tutorialService.table(args.query);
@@ -65,27 +85,27 @@ const resolvers = {
   },
   Mutation: {
     createTutorial: async (_p: unknown, args: { input: unknown }, ctx: GraphQLContext) => {
-      const actor = requireRole(ctx, TUTORIAL_RW);
+      const actor = await requireTutorialWriter(ctx, { audience: audienceOf(args.input) });
       return tutorialService.create(await validate(tutorialInputSchema, args.input), actor.id);
     },
     updateTutorial: async (_p: unknown, args: { tutorial_id: string; input: unknown }, ctx: GraphQLContext) => {
-      const actor = requireRole(ctx, TUTORIAL_RW);
+      const actor = await requireTutorialWriter(ctx, { tutorial_id: args.tutorial_id, audience: audienceOf(args.input) });
       return tutorialService.update(args.tutorial_id, await validate(tutorialInputSchema, args.input), actor.id);
     },
-    setTutorialStatus: (
+    setTutorialStatus: async (
       _p: unknown,
       args: { tutorial_id: string; status: TutorialStatus },
       ctx: GraphQLContext
     ) => {
-      requireRole(ctx, TUTORIAL_RW);
+      await requireTutorialWriter(ctx, { tutorial_id: args.tutorial_id });
       return tutorialService.setStatus(args.tutorial_id, args.status);
     },
     updateTutorialSettings: async (_p: unknown, args: { input: unknown }, ctx: GraphQLContext) => {
       const actor = requireRole(ctx, TUTORIAL_ADMIN);
       return tutorialSettingsService.update(await validate(tutorialSettingsInputSchema, args.input), actor.id);
     },
-    deleteTutorial: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) => {
-      requireRole(ctx, TUTORIAL_RW);
+    deleteTutorial: async (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) => {
+      await requireTutorialWriter(ctx, { tutorial_id: args.tutorial_id });
       return tutorialService.remove(args.tutorial_id);
     },
     createTutorialTopic: async (_p: unknown, args: { input: unknown }, ctx: GraphQLContext) => {
@@ -100,27 +120,44 @@ const resolvers = {
       requireRole(ctx, TUTORIAL_ADMIN);
       return tutorialService.removeTopic(args.topic_id);
     },
-    toggleTutorialLike: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) =>
-      tutorialEngagementService.toggleLike(requireAuth(ctx).id, args.tutorial_id),
-    addTutorialComment: (_p: unknown, args: { tutorial_id: string; text: string }, ctx: GraphQLContext) =>
-      tutorialEngagementService.addComment(requireAuth(ctx).id, args.tutorial_id, args.text),
+    toggleTutorialLike: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) => {
+      const me = viewer(ctx);
+      return tutorialEngagementService.toggleLike(me.id, args.tutorial_id, me.roles);
+    },
+    addTutorialComment: (_p: unknown, args: { tutorial_id: string; text: string }, ctx: GraphQLContext) => {
+      const me = viewer(ctx);
+      return tutorialEngagementService.addComment(me.id, args.tutorial_id, args.text, me.roles);
+    },
     deleteMyTutorialComment: (_p: unknown, args: { comment_id: string }, ctx: GraphQLContext) =>
       tutorialEngagementService.deleteMyComment(requireAuth(ctx).id, args.comment_id),
     markTutorialWatched: (
       _p: unknown,
       args: { tutorial_id: string; manual?: boolean | null },
       ctx: GraphQLContext
-    ) => tutorialEngagementService.markWatched(requireAuth(ctx).id, args.tutorial_id, args.manual === true),
-    toggleTutorialSave: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) =>
-      tutorialReactionService.toggleSave(requireAuth(ctx).id, args.tutorial_id),
-    rateTutorial: (_p: unknown, args: { tutorial_id: string; helpful?: boolean | null }, ctx: GraphQLContext) =>
-      tutorialReactionService.rate(requireAuth(ctx).id, args.tutorial_id, args.helpful ?? null),
-    recordTutorialPlay: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) =>
-      tutorialReactionService.recordPlay(requireAuth(ctx).id, args.tutorial_id),
-    recordTutorialShare: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) =>
-      tutorialReactionService.recordShare(requireAuth(ctx).id, args.tutorial_id),
-    downloadTutorial: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) =>
-      tutorialReactionService.download(requireAuth(ctx).id, args.tutorial_id),
+    ) => {
+      const me = viewer(ctx);
+      return tutorialEngagementService.markWatched(me.id, args.tutorial_id, args.manual === true, me.roles);
+    },
+    toggleTutorialSave: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) => {
+      const me = viewer(ctx);
+      return tutorialReactionService.toggleSave(me.id, args.tutorial_id, me.roles);
+    },
+    rateTutorial: (_p: unknown, args: { tutorial_id: string; helpful?: boolean | null }, ctx: GraphQLContext) => {
+      const me = viewer(ctx);
+      return tutorialReactionService.rate(me.id, args.tutorial_id, args.helpful ?? null, me.roles);
+    },
+    recordTutorialPlay: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) => {
+      const me = viewer(ctx);
+      return tutorialReactionService.recordPlay(me.id, args.tutorial_id, me.roles);
+    },
+    recordTutorialShare: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) => {
+      const me = viewer(ctx);
+      return tutorialReactionService.recordShare(me.id, args.tutorial_id, me.roles);
+    },
+    downloadTutorial: (_p: unknown, args: { tutorial_id: string }, ctx: GraphQLContext) => {
+      const me = viewer(ctx);
+      return tutorialReactionService.download(me.id, args.tutorial_id, me.roles);
+    },
   },
 };
 

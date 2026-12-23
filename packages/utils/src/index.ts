@@ -3808,6 +3808,7 @@ export {
 } from './external-survey-records';
 export { POD_VIEWER_LABEL_KEY, podViewerName, type PodViewerIdentity } from './pod-viewers';
 export {
+  activeChapterIndex,
   activeCue,
   bufferedFraction,
   CAPTION_CUE_MAX_CHARS,
@@ -3833,6 +3834,7 @@ export {
   type CaptionTrackLike,
   type PlayerKeyAction,
   type PlaylistProgress,
+  type VideoChapterLike,
 } from './video-player';
 export { commissionLabel, commissionText, commissionValue, isCommissionText } from './commission';
 // Venue Smart (Venue Studio app + Partners portal): the floor plan, devices, cameras and reports, read the same way on both.

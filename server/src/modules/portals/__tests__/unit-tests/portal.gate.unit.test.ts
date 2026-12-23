@@ -41,6 +41,17 @@ describe('assertPortalLogin — server-side portal login gate', () => {
     );
   });
 
+  it('opens the Learning console to its own seat and the staff of every console with training videos', () => {
+    // [0] is what approving a portal-access request grants.
+    expect(PORTAL_ROLE_REQUIREMENTS.learning[0]).toBe('LEARNING_MANAGER');
+    for (const role of ['LEARNING_MANAGER', 'CRM_MANAGER', 'FINANCE_USER', 'SUPPORT_USER', 'MARKETING_EDITOR', 'ONBOARDING_MANAGER', 'ALL_VENUES_ACCESS', 'ALL_HOSTS_ACCESS', 'CITY_ADMIN']) {
+      expect(() => assertPortalLogin('learning', ['USER', role])).not.toThrow();
+    }
+    // Members and partners never sign in to staff training.
+    expect(() => assertPortalLogin('learning', ['USER', 'VENUE_OWNER', 'HOST'])).toThrow('You do not have access to this portal');
+    expect(() => assertPortalLogin('learning', ['ADS_MANAGER'])).toThrow('You do not have access to this portal');
+  });
+
   it('admits the analyst and agent seats to Finance and Support, manager role first', () => {
     // [0] is what approving a portal-access request grants — still the manager.
     expect(PORTAL_ROLE_REQUIREMENTS.finance).toEqual(['FINANCE_MANAGER', 'FINANCE_USER']);

@@ -2,18 +2,26 @@
 
 `learning.duncit.com` (prod) · `staging.learning.duncit.com` (staging) · dev port **2054**.
 
-A blank console on the shared shell (`mountWelcomePortal`): login, the welcome dashboard and the
-profile page. New screens go in through the `routes` option in `src/main.tsx`.
+The staff training videos of every console a person works in, on the shared shell (`mountWelcomePortal`).
+
+- **Dashboard** (`/`): a card per staff portal the person may watch (`staffLearningPortals`), with its video count.
+- **A portal's training** (`/learn/:portal`): a search, a tab per playlist (`?playlist=`), and the shared
+  Learning player from `@duncit/shell` (subtitles, speed, EN / HI audio, chapters, keyboard) beside the
+  playlist, with watched marks and "Show more" paging (`staffLearnings`).
+
+Copy is `learning.*` (`packages/i18n/src/bundles/learning.ts`) plus the player's `mweb.tutorials.*`, compiled in as
+the fallback (`src/i18n.ts`); server translations win. Every routed page sits in the shell's page error boundary.
 
 ## Access
 
-`VITE_REQUIRED_ROLES` (default `LEARNING_MANAGER`; SUPER_ADMIN always passes) gates the console. The
-server's `PORTAL_ROLE_REQUIREMENTS.learning` decides. Grant the role in Admin › Portal Access.
+`VITE_REQUIRED_ROLES` (default: `LEARNING_MANAGER` and the staff roles of every console with training here — see
+`STAFF_LEARNING_ROLES` in `src/config/app-config.ts`; SUPER_ADMIN always passes) gates the console. The server's
+`PORTAL_ROLE_REQUIREMENTS.learning` decides who signs in, and `tutorial.audience.ts` which portals each person sees.
 
 ## MCP
 
-There is no Learning connector yet: the console sends no operations of its own. Add one in
-`server/src/microservices/mcp/catalog/endpoints.ts` and `portal-parity.unit.test.ts` with its first screen.
+The `learning` connector covers what these screens send: `staffLearningPortals`, `staffLearnings`, and the player's
+`videoCaptions`, `recordTutorialPlay` and `markTutorialWatched` (`packages/shell/src/learning-player`).
 
 ## Scripts
 

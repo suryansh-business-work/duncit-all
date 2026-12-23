@@ -15,6 +15,7 @@ import { defineDemo, defineDemos } from '../types';
 import { askBotPanelDemo } from './shell/AskBotPanelDemo';
 import { floatingWindowDemo } from './shell/FloatingWindowDemo';
 import { modelNoticeDemo } from './shell/ModelNoticeDemo';
+import { learningPlayerDemo } from './shell/LearningPlayerDemo';
 import { SCROLL_UP_HISTORY_MOCK, ScrollUpHistoryDemo, type ScrollUpHistoryMock } from './shell/ScrollUpHistoryDemo';
 import { screenControlsDemo } from './shell/ScreenControlsDemo';
 
@@ -205,5 +206,6 @@ export default defineDemos('shell', [
   askBotPanelDemo,
   floatingWindowDemo,
   modelNoticeDemo,
+  learningPlayerDemo,
   screenControlsDemo,
 ]);

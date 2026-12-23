@@ -117,6 +117,32 @@ export {
   type EventRequestScope,
   type EventRequestTarget,
 } from './event-requests';
+// The Learning player — video, controls, subtitles, speed, EN/HI audio, chapters,
+// playlist and watched marks — one copy for the Partners app and the Learning console.
+export {
+  LEARNING_CAPTIONS,
+  LEARNING_PAGE_SIZE,
+  LearningChapters,
+  LearningPlayer,
+  LearningWatch,
+  MARK_LEARNING_WATCHED,
+  RECORD_LEARNING_PLAY,
+  learningKeyHandler,
+  useLearningList,
+  type LearningCaptionsData,
+  type LearningChapter,
+  type LearningKeyActions,
+  type LearningList,
+  type LearningListSource,
+  type LearningPlayerProps,
+  type LearningPlaylistCopy,
+  type LearningVideo,
+  type LearningVideoPage,
+  type LearningWatchCopy,
+  type LearningWatchProps,
+  type MarkLearningWatchedData,
+  type RecordLearningPlayData,
+} from './learning-player';
 // Studio Options — the Venues, Hosts, Club Admins and Products consoles show or
 // hide each option of their studio in the Partner app, mWeb and native.
 export { StudioOptionFlagsPage, type StudioOptionFlagsPageProps } from './studio-flags';

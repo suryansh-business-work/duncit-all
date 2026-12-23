@@ -131,6 +131,14 @@ describe('accessibleEndpoints', () => {
     expect(keysFor(['AI_MANAGER'])).not.toContain('intel');
   });
 
+  it('opens the Learning connector for a Learning manager, with only the staff-only Learnings operations', () => {
+    expect(keysFor(['LEARNING_MANAGER'])).toEqual(['app', 'partners', 'learning', 'lite']);
+    expect(findEndpoint('learning')?.categories).toEqual([]);
+    // Staff of other consoles sign in to the Learning console, but its connector stays with its own seat.
+    expect(PORTAL_ROLE_REQUIREMENTS.learning).toContain('SUPPORT_MANAGER');
+    expect(keysFor(['SUPPORT_MANAGER'])).not.toContain('learning');
+  });
+
   it('opens each partner studio for its own seat alone, beside the member and partner apps', () => {
     expect(keysFor(['VENUE_OWNER'])).toEqual(['app', 'partners', 'venue-studio', 'lite']);
     expect(keysFor(['HOST'])).toEqual(['app', 'partners', 'host-studio', 'lite']);

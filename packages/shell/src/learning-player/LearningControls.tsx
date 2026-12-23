@@ -9,7 +9,7 @@ import TranslateIcon from '@mui/icons-material/Translate';
 import SpeedIcon from '@mui/icons-material/Speed';
 import { DuncitIconButton } from '@duncit/buttons';
 import { formatTutorialDuration, PLAYBACK_RATES } from '@duncit/utils';
-import { useTranslation } from '../../i18n';
+import { useTranslation } from '../i18n/useTranslation';
 
 /** A one-button switch (subtitles, audio language): its label names what is on now. */
 export interface LearningSwitch {

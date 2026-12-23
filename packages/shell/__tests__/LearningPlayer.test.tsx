@@ -1,12 +1,16 @@
+/**
+ * The shared Learning player (Partners app › Learning, the Learning console):
+ * play / pause, the seek bar, Next, a failed video, the EN / HI audio switch at
+ * the same second, subtitles, speed, the keyboard, and the chapter list.
+ */
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import LearningPlayer from './LearningPlayer';
-import { LEARNING_LOGGER } from './learning';
-import type { PartnerLearning } from './queries';
-import { partnerUser, renderWithProviders } from '../../__tests__/render';
-import { scriptedLink, type ScriptedAnswer } from '../../__tests__/groupC-link';
+import LearningPlayer from '../src/learning-player/LearningPlayer';
+import { LEARNING_LOGGER } from '../src/learning-player/learning';
+import type { LearningVideo } from '../src/learning-player/types';
+import { playerVideo, renderWithLearningApollo, setReadOnly, type ScriptedAnswer } from './helpers/learningApollo';
 
-const LEARNING: PartnerLearning = {
+const LEARNING: LearningVideo = {
   id: 'l1',
   title: 'Set your venue timings',
   description: 'Open hours, breaks and holidays.',
@@ -17,6 +21,12 @@ const LEARNING: PartnerLearning = {
   watched_by_me: false,
   audio_versions: [{ language: 'hi', video_url: 'https://cdn.test/l1-hi.mp4' }],
 };
+
+const CHAPTERS = [
+  { start_sec: 0, title: 'Open the studio' },
+  { start_sec: 30, title: 'Set the hours' },
+  { start_sec: 75, title: 'Save' },
+];
 
 const TRACKS = {
   videoCaptions: [
@@ -33,30 +43,23 @@ const TRACKS = {
   ],
 };
 
-interface Callbacks {
+interface Options {
+  learning?: LearningVideo;
+  captions?: ScriptedAnswer;
   onNext?: () => void;
-  onPlay: ReturnType<typeof vi.fn>;
-  onTime: ReturnType<typeof vi.fn>;
-  onEnded: ReturnType<typeof vi.fn>;
+  chaptersLabel?: string;
 }
 
-const mount = (learning: PartnerLearning = LEARNING, captions: ScriptedAnswer = TRACKS, over: Partial<Callbacks> = {}) => {
-  const callbacks: Callbacks = { onPlay: vi.fn(), onTime: vi.fn(), onEnded: vi.fn(), ...over };
-  renderWithProviders(<LearningPlayer learning={learning} autoPlay={false} {...callbacks} />, {
-    user: partnerUser(),
-    link: scriptedLink({ PartnerLearningCaptions: captions }),
-  });
+const mount = ({ learning = LEARNING, captions = TRACKS, onNext, chaptersLabel }: Options = {}) => {
+  const callbacks = { onPlay: vi.fn(), onTime: vi.fn(), onEnded: vi.fn() };
+  renderWithLearningApollo(
+    <LearningPlayer learning={learning} autoPlay={false} onNext={onNext} chaptersLabel={chaptersLabel} {...callbacks} />,
+    { LearningCaptions: captions },
+  );
   return callbacks;
 };
 
-const videoEl = () => {
-  const video = screen.getByTestId('learning-player').querySelector('video');
-  if (!video) throw new Error('the player has no video');
-  return video;
-};
-
-const setReadOnly = (video: HTMLVideoElement, name: 'duration' | 'paused', value: number | boolean) =>
-  Object.defineProperty(video, name, { configurable: true, value });
+const videoEl = () => playerVideo(screen.getByTestId('learning-player'));
 
 let play: MockInstance<HTMLMediaElement['play']>;
 let pause: MockInstance<HTMLMediaElement['pause']>;
@@ -84,7 +87,7 @@ describe('LearningPlayer — playing', () => {
   });
 
   it('leaves the description out when there is none', () => {
-    mount({ ...LEARNING, description: '' });
+    mount({ learning: { ...LEARNING, description: '' } });
 
     expect(screen.queryByText('Open hours, breaks and holidays.')).toBeNull();
   });
@@ -105,13 +108,14 @@ describe('LearningPlayer — playing', () => {
     expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
   });
 
-  it('still answers the Play button when the browser refuses to start', async () => {
+  it('still answers the Play button when the browser refuses to start, and logs it quietly', async () => {
+    const debug = vi.spyOn(LEARNING_LOGGER, 'debug');
     play.mockImplementation(() => Promise.reject(new DOMException('Autoplay refused', 'NotAllowedError')));
     mount();
 
     fireEvent.click(screen.getByRole('button', { name: 'Play' }));
 
-    await waitFor(() => expect(play).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(debug).toHaveBeenCalledWith('LearningPage', 'play', { message: expect.stringContaining('Autoplay refused') }));
     expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
   });
 
@@ -132,8 +136,7 @@ describe('LearningPlayer — playing', () => {
 
   it('keeps the seek bar idle until the length is known, then seeks within it', () => {
     mount();
-    const bar = screen.getByRole('slider', { name: 'Position in the video' });
-    expect(bar).toHaveProperty('disabled', true);
+    expect(screen.getByRole('slider', { name: 'Position in the video' })).toHaveProperty('disabled', true);
 
     const video = videoEl();
     setReadOnly(video, 'duration', Number.NaN);
@@ -162,7 +165,7 @@ describe('LearningPlayer — playing', () => {
 
   it('turns Next off on the last video and moves on when there is one', () => {
     const onNext = vi.fn();
-    mount(LEARNING, TRACKS, { onNext });
+    mount({ onNext });
     fireEvent.click(screen.getByRole('button', { name: 'Next video' }));
     expect(onNext).toHaveBeenCalledTimes(1);
 
@@ -203,7 +206,7 @@ describe('LearningPlayer — language, subtitles and speed', () => {
   });
 
   it('offers no audio switch for a video heard in one language', () => {
-    mount({ ...LEARNING, audio_versions: [] });
+    mount({ learning: { ...LEARNING, audio_versions: [] } });
 
     expect(screen.queryByRole('button', { name: /^Audio:/ })).toBeNull();
   });
@@ -228,7 +231,7 @@ describe('LearningPlayer — language, subtitles and speed', () => {
 
   it('offers no subtitles button while the video has none, and logs subtitles that fail to load', async () => {
     const warn = vi.spyOn(LEARNING_LOGGER, 'warn');
-    mount(LEARNING, new Error('Captions down'));
+    mount({ captions: new Error('Captions down') });
 
     await waitFor(() => expect(warn).toHaveBeenCalledWith('LearningPage', 'captions', { message: expect.stringContaining('Captions down') }));
     expect(screen.queryByRole('button', { name: /^Subtitles/ })).toBeNull();
@@ -286,5 +289,46 @@ describe('LearningPlayer — keyboard', () => {
 
     fireEvent.keyDown(player, { key: 'c' });
     expect(screen.getByRole('button', { name: 'Subtitles: हिन्दी' })).toBeTruthy();
+  });
+});
+
+describe('LearningPlayer — chapters', () => {
+  it('lists each chapter with its start, marks the one playing and follows the playhead', () => {
+    mount({ learning: { ...LEARNING, chapters: CHAPTERS }, chaptersLabel: 'Chapters' });
+    const list = screen.getByRole('list', { name: 'Chapters' });
+    const items = within(list).getAllByRole('button');
+
+    expect(screen.getByRole('heading', { name: 'Chapters' })).toBeTruthy();
+    expect(items.map((item) => item.textContent)).toEqual(['0:00Open the studio', '0:30Set the hours', '1:15Save']);
+    expect(items[0]?.getAttribute('aria-current')).toBe('true');
+
+    const video = videoEl();
+    video.currentTime = 40;
+    fireEvent.timeUpdate(video);
+
+    expect(items[0]?.getAttribute('aria-current')).toBeNull();
+    expect(items[1]?.getAttribute('aria-current')).toBe('true');
+  });
+
+  it('jumps to a chapter when it is clicked', () => {
+    mount({ learning: { ...LEARNING, chapters: CHAPTERS }, chaptersLabel: 'Chapters' });
+    const video = videoEl();
+    setReadOnly(video, 'duration', 120);
+    fireEvent.loadedMetadata(video);
+
+    fireEvent.click(screen.getByRole('button', { name: /Save/ }));
+
+    expect(video.currentTime).toBe(75);
+    expect(screen.getByText('1:15 of 2:00')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Save/ }).getAttribute('aria-current')).toBe('true');
+  });
+
+  it('draws no chapter list without a heading for it, or for a video with no chapters', () => {
+    mount({ learning: { ...LEARNING, chapters: CHAPTERS } });
+    expect(screen.queryByRole('list', { name: 'Chapters' })).toBeNull();
+
+    cleanup();
+    mount({ learning: { ...LEARNING, chapters: null }, chaptersLabel: 'Chapters' });
+    expect(screen.queryByRole('list', { name: 'Chapters' })).toBeNull();
   });
 });

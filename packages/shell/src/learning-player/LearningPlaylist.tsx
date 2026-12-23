@@ -1,40 +1,48 @@
 import { Box, Button, List, ListItemButton, ListItemText, Paper, Stack, Typography } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import { formatTutorialDuration, type PlaylistProgress } from '@duncit/utils';
-import { useTranslation } from '../../i18n';
-import type { PartnerLearning } from './queries';
+import { formatTutorialDuration } from '@duncit/utils';
+import { useTranslation } from '../i18n/useTranslation';
+import type { LearningVideo } from './types';
+
+/** The playlist's own words, in the console's namespace. */
+export interface LearningPlaylistCopy {
+  /** The list's heading and its name for screen readers. */
+  heading: string;
+  /** "{done} done, {remaining} left", already filled in. */
+  progress: string;
+  nowPlaying: string;
+  showMore: string;
+}
 
 interface Props {
-  rows: readonly PartnerLearning[];
+  rows: readonly LearningVideo[];
   currentId: string;
-  isWatched: (learning: PartnerLearning) => boolean;
-  progress: PlaylistProgress;
+  isWatched: (learning: LearningVideo) => boolean;
   onOpen: (id: string) => void;
   hasMore: boolean;
   loadingMore: boolean;
   onMore: () => void;
+  copy: LearningPlaylistCopy;
 }
 
 const THUMB_SX = { width: 96, aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 1, bgcolor: 'action.hover', flexShrink: 0 } as const;
 
-/** The studio's videos in order: thumbnail, title, length and a mark on the ones watched. */
-export default function LearningPlaylist({ rows, currentId, isWatched, progress, onOpen, hasMore, loadingMore, onMore }: Readonly<Props>) {
+/** The videos in order: thumbnail, title, length and a mark on the ones watched. */
+export default function LearningPlaylist({ rows, currentId, isWatched, onOpen, hasMore, loadingMore, onMore, copy }: Readonly<Props>) {
   const { t } = useTranslation();
-  const label = t('partners.learning.playlistLabel');
   return (
     <Paper variant="outlined" sx={{ borderRadius: 2 }}>
       <Stack direction="row" sx={{ px: 2, pt: 1.5, alignItems: 'baseline', justifyContent: 'space-between', gap: 1 }}>
         <Typography variant="subtitle1" component="h2">
-          {label}
+          {copy.heading}
         </Typography>
         <Typography variant="caption" sx={{ color: 'text.secondary' }} data-testid="learning-progress">
-          {t('partners.learning.progress', { vars: { done: progress.done, remaining: progress.remaining } })}
+          {copy.progress}
         </Typography>
       </Stack>
-      <List aria-label={label} dense>
+      <List aria-label={copy.heading} dense>
         {rows.map((learning) => {
           const current = learning.id === currentId;
-          const watched = isWatched(learning);
           return (
             <ListItemButton
               key={learning.id}
@@ -46,10 +54,10 @@ export default function LearningPlaylist({ rows, currentId, isWatched, progress,
               <Box component="img" src={learning.thumbnail_url} alt="" sx={THUMB_SX} />
               <ListItemText
                 primary={learning.title}
-                secondary={current ? t('partners.learning.nowPlaying') : formatTutorialDuration(learning.duration_sec)}
+                secondary={current ? copy.nowPlaying : formatTutorialDuration(learning.duration_sec)}
                 slotProps={{ primary: { variant: 'body2' } }}
               />
-              {watched && (
+              {isWatched(learning) && (
                 <CheckCircleIcon
                   fontSize="small"
                   color="success"
@@ -64,7 +72,7 @@ export default function LearningPlaylist({ rows, currentId, isWatched, progress,
       {hasMore && (
         <Box sx={{ px: 2, pb: 1.5 }}>
           <Button size="small" onClick={onMore} disabled={loadingMore} fullWidth>
-            {t('partners.learning.showMore')}
+            {copy.showMore}
           </Button>
         </Box>
       )}

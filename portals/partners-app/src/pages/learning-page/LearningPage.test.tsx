@@ -27,9 +27,9 @@ const WATCHED = { markTutorialWatched: { __typename: 'TutorialWatchResult', tuto
 
 const BASE: Record<string, ScriptedAnswer> = {
   PublicFeatureFlags: { publicFeatureFlags: [{ __typename: 'FeatureFlag', key: 'is_product_visible', enabled: true }] },
-  PartnerLearningCaptions: { videoCaptions: [] },
-  RecordPartnerLearningPlay: { recordTutorialPlay: { __typename: 'TutorialActivityResult', tutorial_id: 'x' } },
-  MarkPartnerLearningWatched: WATCHED,
+  LearningCaptions: { videoCaptions: [] },
+  RecordLearningPlay: { recordTutorialPlay: { __typename: 'TutorialActivityResult', tutorial_id: 'x' } },
+  MarkLearningWatched: WATCHED,
 };
 
 const mount = (answers: Record<string, ScriptedAnswer>, roles = ['USER', 'VENUE_OWNER', 'HOST'], sent: SentOperation[] = [], route = '/learning') =>
@@ -201,13 +201,13 @@ describe('LearningPage — what the partner watched', () => {
 
     fireEvent.play(video);
     fireEvent.play(video);
-    await waitFor(() => expect(sentNamed(sent, 'RecordPartnerLearningPlay')).toHaveLength(1));
-    expect(sentNamed(sent, 'RecordPartnerLearningPlay')[0]?.variables).toEqual({ tutorial_id: 'b' });
+    await waitFor(() => expect(sentNamed(sent, 'RecordLearningPlay')).toHaveLength(1));
+    expect(sentNamed(sent, 'RecordLearningPlay')[0]?.variables).toEqual({ tutorial_id: 'b' });
 
     giveLength(video, 100);
     video.currentTime = 50;
     fireEvent.timeUpdate(video);
-    expect(sentNamed(sent, 'MarkPartnerLearningWatched')).toEqual([]);
+    expect(sentNamed(sent, 'MarkLearningWatched')).toEqual([]);
 
     video.currentTime = 95;
     fireEvent.timeUpdate(video);
@@ -215,7 +215,7 @@ describe('LearningPage — what the partner watched', () => {
     expect(screen.getByTestId('learning-progress').textContent).toBe('1 done, 1 left');
 
     fireEvent.ended(video);
-    expect(sentNamed(sent, 'MarkPartnerLearningWatched')).toEqual([{ name: 'MarkPartnerLearningWatched', variables: { tutorial_id: 'b' } }]);
+    expect(sentNamed(sent, 'MarkLearningWatched')).toEqual([{ name: 'MarkLearningWatched', variables: { tutorial_id: 'b' } }]);
   });
 
   it('asks nothing for a video already watched', async () => {
@@ -225,7 +225,7 @@ describe('LearningPage — what the partner watched', () => {
 
     fireEvent.ended(videoEl());
 
-    expect(sentNamed(sent, 'MarkPartnerLearningWatched')).toEqual([]);
+    expect(sentNamed(sent, 'MarkLearningWatched')).toEqual([]);
   });
 
   it('asks again on the next finish when marking it watched failed', async () => {
@@ -234,7 +234,7 @@ describe('LearningPage — what the partner watched', () => {
     mount(
       {
         PartnerLearnings: page([learning('b')]),
-        MarkPartnerLearningWatched: () => {
+        MarkLearningWatched: () => {
           calls += 1;
           return calls === 1 ? new Error('Try later') : WATCHED;
         },
@@ -245,7 +245,7 @@ describe('LearningPage — what the partner watched', () => {
     await screen.findByRole('heading', { name: 'Video b' });
 
     fireEvent.ended(videoEl());
-    await waitFor(() => expect(sentNamed(sent, 'MarkPartnerLearningWatched')).toHaveLength(1));
+    await waitFor(() => expect(sentNamed(sent, 'MarkLearningWatched')).toHaveLength(1));
     await waitFor(() => expect(calls).toBe(1));
     expect(screen.queryByTestId('learning-watched-b')).toBeNull();
 
@@ -254,6 +254,6 @@ describe('LearningPage — what the partner watched', () => {
     fireEvent.ended(videoEl());
 
     expect(await screen.findByTestId('learning-watched-b')).toBeTruthy();
-    expect(sentNamed(sent, 'MarkPartnerLearningWatched')).toHaveLength(2);
+    expect(sentNamed(sent, 'MarkLearningWatched')).toHaveLength(2);
   });
 });

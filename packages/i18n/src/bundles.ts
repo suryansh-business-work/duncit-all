@@ -48,6 +48,7 @@ import { LEGAL_BUNDLE } from './bundles/legal';
 import { LOCALIZATION_BUNDLE } from './bundles/localization';
 import { TARGETS_BUNDLE } from './bundles/targets';
 import { ENGAGEMENT_BUNDLE } from './bundles/engagement';
+import { LEARNING_BUNDLE } from './bundles/learning';
 import { MAIL_PREFERENCE_BUNDLE } from './bundles/mail-preference';
 import { EMAIL_WARMUP_BUNDLE } from './bundles/email-warmup';
 import { MEDIA_BUNDLE } from './bundles/media';
@@ -216,6 +217,7 @@ export {
   LOCALIZATION_BUNDLE,
   TARGETS_BUNDLE,
   ENGAGEMENT_BUNDLE,
+  LEARNING_BUNDLE,
   MAIL_PREFERENCE_BUNDLE,
   EMAIL_WARMUP_BUNDLE,
   MEDIA_BUNDLE,
@@ -494,6 +496,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   localization: LOCALIZATION_BUNDLE,
   targets: TARGETS_BUNDLE,
   engagement: ENGAGEMENT_BUNDLE,
+  learning: LEARNING_BUNDLE,
   mailPreference: MAIL_PREFERENCE_BUNDLE,
   emailWarmup: EMAIL_WARMUP_BUNDLE,
   media: MEDIA_BUNDLE,

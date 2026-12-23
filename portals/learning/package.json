@@ -19,8 +19,11 @@
   },
   "dependencies": {
     "@apollo/client": "4.3.8",
+    "@duncit/app-settings": "workspace:*",
     "@duncit/logs": "workspace:*",
     "@duncit/shell": "workspace:*",
+    "@duncit/tabs": "workspace:*",
+    "@duncit/ui": "workspace:*",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^9.6.0",
@@ -35,7 +38,6 @@
     "react-router": "^8.5.3"
   },
   "devDependencies": {
-    "@duncit/app-settings": "workspace:*",
     "@duncit/table": "workspace:*",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",

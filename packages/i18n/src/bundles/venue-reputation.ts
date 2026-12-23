@@ -161,7 +161,6 @@ export const VENUE_REPUTATION_BUNDLE: NestedCatalogue = {
       rating: 'Stars',
       allRatings: 'All stars',
       complaint: 'Complaint',
-      statusLabel: 'Status',
       allFeedback: 'All feedback',
       guest: 'Guest',
       followUpOk: 'Happy to be contacted',

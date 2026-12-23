@@ -12,7 +12,8 @@ interface Props {
 
 /** One named bar with its figure, drawn against the longest of its group. */
 export default function BarRow({ label, value, max, caption, testId }: Readonly<Props>) {
-  const percent = max > 0 ? Math.min(100, (value / max) * 100) : 0;
+  // Whole percents: a screen reader reads the bar aloud, and 33.33333333333333 is not a number anyone says.
+  const percent = max > 0 ? Math.round(Math.min(100, (value / max) * 100)) : 0;
   return (
     <Stack spacing={0.5} data-testid={testId}>
       <Stack direction="row" sx={{ justifyContent: 'space-between', gap: 1 }}>

@@ -21,7 +21,13 @@ describe('venue plan demos', () => {
         adds: 13,
         comingSoon: ['pos', 'posWeb', 'posUpi', 'posCard', 'posDiscounts', 'posRefunds', 'posOffline', 'kitchenOrders', 'devices', 'reports'],
       },
-      AI_SMART_PLUS: { price: '₹19,999', button: 'UPGRADE', adds: 4, comingSoon: ['networkCameras', 'footfall', 'tableMonitoring'] },
+      // Reviews & ratings is sold in AI Smart Plus too; none of it is on sale in this answer yet.
+      AI_SMART_PLUS: {
+        price: '₹19,999',
+        button: 'UPGRADE',
+        adds: 9,
+        comingSoon: ['networkCameras', 'footfall', 'tableMonitoring', 'reviewQr', 'googleProfile', 'feedbackInsights', 'complaints', 'aiReplies'],
+      },
     });
   });
 

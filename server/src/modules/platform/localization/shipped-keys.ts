@@ -51498,7 +51498,6 @@ export const SHIPPED_CLIENT_KEYS: Record<string, string> = {
   "venueReputation.feedback.page": "Page {page} of {pages}",
   "venueReputation.feedback.previous": "Previous",
   "venueReputation.feedback.rating": "Stars",
-  "venueReputation.feedback.statusLabel": "Status",
   "venueReputation.feedback.suggest": "Suggest next steps with AI",
   "venueReputation.feedback.suggestion": "Suggested next steps",
   "venueReputation.feedback.update": "Update complaint",

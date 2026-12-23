@@ -139,6 +139,14 @@ describe('WarmupSettingsForm', () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
+  it('names a saved time zone the browser does not know instead of saving', async () => {
+    const onSubmit = vi.fn();
+    render(<WarmupSettingsForm initial={{ ...VALUES, timezone: 'Mars/Olympus' }} busy={false} onSubmit={onSubmit} />);
+    save();
+    expect(await screen.findByText('Pick a time zone from the list.')).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it('offers every time zone the browser knows', () => {
     setup();
     expect(screen.getByTestId('warmup-timezone')).toHaveValue('Asia/Kolkata');

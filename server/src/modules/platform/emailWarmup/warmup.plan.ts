@@ -48,9 +48,9 @@ const toMinutes = (clock: string): number => {
 /** The wall clock in the settings' time zone: weekday (0 = Sunday) and minutes past midnight. */
 export function localClock(now: Date, timezone: string): { weekday: number; minutes: number } {
   const parts = new Intl.DateTimeFormat('en-US', { timeZone: timezone, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now);
-  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
-  const weekday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-  return { weekday, minutes: Number(get('hour')) * 60 + Number(get('minute')) };
+  const part: Record<string, string> = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  const weekday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(part.weekday);
+  return { weekday, minutes: Number(part.hour) * 60 + Number(part.minute) };
 }
 
 /** The instant the current local day began, in the settings' time zone. */

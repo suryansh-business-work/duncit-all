@@ -41,17 +41,17 @@ describe('domainScore', () => {
 });
 
 describe('blocklistStatus', () => {
-  it('sorts each list into listed, unchecked (refused or failed) or clean', async () => {
+  it('sorts each list into listed or unchecked (the list refused to answer)', async () => {
     r4.mockImplementation(async (name: string) => {
       if (name.endsWith('dbl.spamhaus.org')) return ['127.0.1.2'];
       if (name.endsWith('multi.uribl.com')) return ['127.0.0.1'];
-      throw dnsError('ENOTFOUND');
+      return ['127.0.0.2'];
     });
-    await expect(blocklistStatus('duncit.com')).resolves.toEqual({ listed: ['dbl.spamhaus.org'], unchecked: ['multi.uribl.com'] });
+    await expect(blocklistStatus('duncit.com')).resolves.toEqual({ listed: ['dbl.spamhaus.org', 'multi.surbl.org'], unchecked: ['multi.uribl.com'] });
     expect(r4).toHaveBeenCalledWith('duncit.com.dbl.spamhaus.org');
   });
 
-  it('counts a Spamhaus refusal and a failed lookup as unchecked', async () => {
+  it('counts a refusal and a failed lookup as unchecked, and no answer as clean', async () => {
     r4.mockImplementation(async (name: string) => {
       if (name.endsWith('dbl.spamhaus.org')) return ['127.255.255.254'];
       if (name.endsWith('multi.surbl.org')) throw dnsError('ETIMEOUT');

@@ -1123,6 +1123,23 @@ only capped. The too-long messages receive `{max}`. `subscribe` is the "tell me 
 here" tick box — a consent, so it is a plain boolean that starts `false` and is never required.
 `FoodCheckoutValues` is the inferred shape and `foodCheckoutDefaults` the blank form.
 
+### A guest's Duncit feedback on a venue
+
+`makeVenueFeedbackSchema(t)` is the Reviews & ratings feedback form in mWeb and the Duncit app.
+The limits are the server's (`VENUE_FEEDBACK_LIMITS` in `@duncit/utils`): a visit must be picked,
+`overall` is 1–5 stars (0 means nothing picked yet and fails with `venueFeedback.form.overallRequired`),
+`categories` takes only the six known categories at 1–5 stars, `comment` is trimmed and capped at 1000
+(`venueFeedback.form.commentTooLong`, with `{max}`), at most 8 `tags`, and `followUpConsent` is a
+consent that starts `false`.
+
+```ts
+import { makeVenueFeedbackSchema } from '@duncit/forms/schemas';
+import { toVenueFeedbackInput, venueFeedbackDefaults } from '@duncit/utils';
+
+const values = makeVenueFeedbackSchema(t).parse({ ...venueFeedbackDefaults(visitId), overall: 5 });
+submitVenueFeedback({ input: toVenueFeedbackInput(venueId, values) });
+```
+
 `makeFoodFeedbackSchema(t)` is what a guest says about a served order — the rating form on the
 order page, in mWeb and the app. Its limits are `FOOD_FEEDBACK_LIMITS` in `@duncit/utils`:
 

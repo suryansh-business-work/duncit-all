@@ -52,7 +52,7 @@ describe('the features page', () => {
     for (const group of VENUE_PLAN_GROUPS) {
       expect(group.features.every((feature) => feature.from === planOfGroup(group)), group.key).toBe(true);
     }
-    expect(VENUE_PLAN_GROUPS.map(planOfGroup)).toEqual(['FREE', 'FREE', 'BASIC', 'SMART', 'SMART', 'AI_SMART_PLUS']);
+    expect(VENUE_PLAN_GROUPS.map(planOfGroup)).toEqual(['FREE', 'FREE', 'BASIC', 'SMART', 'SMART', 'AI_SMART_PLUS', 'AI_SMART_PLUS']);
   });
 
   it('lives where its links say it does', () => {

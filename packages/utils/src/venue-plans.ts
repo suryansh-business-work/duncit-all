@@ -40,7 +40,7 @@ export const VENUE_PLAN_FALLBACK: readonly VenuePlanOffer[] = (
   ] as const
 ).map(([plan, annual_price_paise]) => ({ plan, annual_price_paise, gst_pct: 0, live_features: [], on_sale: plan === 'FREE' }));
 
-export type VenuePlanGroupKey = 'studio' | 'food' | 'tables' | 'counter' | 'kit' | 'cameras';
+export type VenuePlanGroupKey = 'studio' | 'food' | 'tables' | 'counter' | 'kit' | 'cameras' | 'reviews';
 
 export interface VenuePlanFeature {
   /** `venuePlans.features.<key>.title` and `.text`. */
@@ -99,6 +99,16 @@ export const VENUE_PLAN_GROUPS: readonly VenuePlanGroup[] = [
       paid('networkCameras', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.NETWORK_CAMERAS),
       paid('footfall', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.FOOTFALL),
       paid('tableMonitoring', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.TABLE_MONITORING),
+    ],
+  },
+  {
+    key: 'reviews',
+    features: [
+      paid('reviewQr', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION),
+      paid('googleProfile', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION),
+      paid('feedbackInsights', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION),
+      paid('complaints', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION),
+      paid('aiReplies', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION_AI),
     ],
   },
 ];

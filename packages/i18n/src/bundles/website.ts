@@ -1617,6 +1617,7 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         tableQr: 'A QR code on every table that opens your menu',
         footfall: 'Count visitors at the door with your phone camera',
         tableMonitoring: 'See which tables are busy, with AI that runs on your phone',
+        reputation: 'Review QR, Google reviews and AI-drafted replies you approve',
       },
       /** The careers Apply button and dialog (CareersApply.astro / ApplyButton.astro). */
       apply: {

@@ -34,7 +34,7 @@ describe('STUDIO_OPTION_LIST', () => {
       pods: ['pods', 'calendar', 'chat', 'rented-items', 'banners'],
       requests: ['slot-requests', 'pod-requests', 'change-requests', 'auto-pods', 'nearby'],
       food: ['food-dashboard', 'food-menu', 'food-orders', 'food-coupons', 'food-settings'],
-      smart: ['smart-live-desk', 'smart-pos', 'smart-kitchen', 'smart-tables', 'smart-devices', 'smart-cameras', 'smart-insights', 'smart-pos-settings'],
+      smart: ['smart-live-desk', 'smart-pos', 'smart-kitchen', 'smart-tables', 'smart-devices', 'smart-cameras', 'smart-insights', 'smart-reputation', 'smart-pos-settings'],
       finance: ['earnings', 'withdrawal'],
     });
   });

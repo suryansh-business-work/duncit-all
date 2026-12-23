@@ -3699,6 +3699,19 @@ export {
   type VenueCameraKind,
   type VenueSmartFlagKey,
 } from './venue-smart-flags';
+// Reviews & ratings: a guest's Duncit feedback on a venue (mWeb + the Duncit app).
+export {
+  VENUE_FEEDBACK_CATEGORIES,
+  VENUE_FEEDBACK_LIMITS,
+  VENUE_FEEDBACK_TAGS,
+  VENUE_FEEDBACK_WINDOW_DAYS,
+  toVenueFeedbackInput,
+  venueFeedbackDefaults,
+  venueFeedbackTagKey,
+  type VenueFeedbackCategoryKey,
+  type VenueFeedbackFormValues,
+  type VenueFeedbackTag,
+} from './venue-feedback';
 // CRM › Leads › CRM Leads Funnel + Settings › Lead Stages (CRM portal + Duncit CRM app).
 export {
   CRM_FUNNEL_MIN_WIDTH,

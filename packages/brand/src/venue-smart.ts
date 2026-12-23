@@ -31,4 +31,5 @@ export const VENUE_SMART_LINES: readonly VenueSmartLine[] = [
   { flag: VENUE_SMART_FLAGS.TABLE_QR, key: 'website.brand.venueSmart.tableQr' },
   { flag: VENUE_SMART_FLAGS.FOOTFALL, key: 'website.brand.venueSmart.footfall' },
   { flag: VENUE_SMART_FLAGS.TABLE_MONITORING, key: 'website.brand.venueSmart.tableMonitoring' },
+  { flag: VENUE_SMART_FLAGS.REPUTATION, key: 'website.brand.venueSmart.reputation' },
 ];

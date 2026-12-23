@@ -39,6 +39,7 @@ const SHOTS: Readonly<Record<PlanShotKey, PlanShot>> = {
   kitchen: shot('kitchen', 'features.kitchenOrders.title'),
   kit: shot('kit', 'features.tableLabels.title'),
   cameras: shot('cameras', 'features.footfall.title'),
+  reviews: shot('reviews', 'features.reviewQr.title'),
 };
 
 /** What a feature group looks like. The counter's group also has the kitchen's screen. */

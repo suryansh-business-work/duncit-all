@@ -186,6 +186,7 @@ export {
 } from './pod-attendance-force';
 export { makePodShopReturnSchema, type PodShopReturnFormValues } from './pod-shop-return';
 export { foodCheckoutDefaults, makeFoodCheckoutSchema, type FoodCheckoutValues } from './food-checkout';
+export { makeVenueFeedbackSchema, type VenueFeedbackSchemaValues } from './venue-feedback';
 export { makeYoutubeLinkSchema, youtubeLinkDefaults, type YoutubeLinkValues } from './video-link';
 export { foodFeedbackDefaults, makeFoodFeedbackSchema, type FoodFeedbackValues } from './food-feedback';
 export { makeNearbyFilterSchema, nearbyFilterDefaults, type NearbyFilterValues } from './nearby-filter';

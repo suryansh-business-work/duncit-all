@@ -63,7 +63,29 @@ describe('the pricing table', () => {
 
   it('lists on a card only what the plan adds', () => {
     expect(planOwnFeatures('BASIC').map((row) => row.key)).toEqual(['tables', 'tableQr', 'callStaff', 'staffTasks']);
-    expect(planOwnFeatures('AI_SMART_PLUS').map((row) => row.key)).toEqual(['phoneCameras', 'networkCameras', 'footfall', 'tableMonitoring']);
+    expect(planOwnFeatures('AI_SMART_PLUS').map((row) => row.key)).toEqual([
+      'phoneCameras',
+      'networkCameras',
+      'footfall',
+      'tableMonitoring',
+      'reviewQr',
+      'googleProfile',
+      'feedbackInsights',
+      'complaints',
+      'aiReplies',
+    ]);
+  });
+
+  it('sells Reviews & ratings in AI Smart Plus, with AI replies on their own switch', () => {
+    const reviews = VENUE_PLAN_GROUPS.find((group) => group.key === 'reviews')?.features ?? [];
+    expect(reviews.map((row) => [row.key, row.from, row.flag])).toEqual([
+      ['reviewQr', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION],
+      ['googleProfile', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION],
+      ['feedbackInsights', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION],
+      ['complaints', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION],
+      ['aiReplies', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION_AI],
+    ]);
+    expect(planForFlag(VENUE_SMART_FLAGS.REPUTATION_AI)).toBe('AI_SMART_PLUS');
   });
 });
 

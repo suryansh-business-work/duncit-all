@@ -5971,6 +5971,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       smartInsightsHint: 'Sales, visitors and busy hours for any period',
       smartPosSettings: 'POS settings',
       smartPosSettingsHint: 'Counters, payment methods, discounts and bill printing',
+      smartReputation: 'Reviews & ratings',
+      smartReputationHint: 'Review QR, Duncit feedback, complaints and your Google reviews',
       venueSettings: 'Venue Settings',
       venueSettingsHint: 'Cancellation policy for bookings at your venue',
       venueEarnings: 'Venue Earnings',

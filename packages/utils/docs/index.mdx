@@ -6287,3 +6287,21 @@ commissionLabel(0, 'Platform default'); // '0%'
 | `commissionValue(text)` | The commission for the field text; blank is `null`. |
 | `isCommissionText(text)` | Blank, or a number from 0 to 100. |
 | `commissionLabel(pct, fallback)` | `"12%"`, or `fallback` when nothing was filled in. |
+
+## A guest's Duncit feedback on a venue — `venue-feedback`
+
+Reviews & ratings: what mWeb and the Duncit app send when a guest rates a visit Duncit saw happen
+(a pod they checked in to). `VENUE_FEEDBACK_LIMITS` holds the server's limits (1000 characters, 8 tags,
+1–5 stars), `VENUE_FEEDBACK_CATEGORIES` the six categories the server knows (it says which apply to a
+venue), `VENUE_FEEDBACK_TAGS` the quick notes (label `venueFeedback.tags.<tag>`, or `venueFeedbackTagKey(tag)`,
+null for a tag the client does not know) and `VENUE_FEEDBACK_WINDOW_DAYS` (60) how long feedback stays open.
+
+```ts
+import { toVenueFeedbackInput, venueFeedbackDefaults } from '@duncit/utils';
+
+const values = venueFeedbackDefaults(visitId, given); // an edit starts from what was given
+toVenueFeedbackInput(venueId, { ...values, overall: 4 }); // unrated categories and an empty comment are left out
+```
+
+The Duncit rating and a venue's Google rating are never added together: this module is only the
+Duncit side. The form's Zod schema is `makeVenueFeedbackSchema` in `@duncit/forms/schemas`.

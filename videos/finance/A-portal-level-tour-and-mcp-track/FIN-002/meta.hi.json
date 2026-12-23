@@ -1,0 +1,166 @@
+{
+  "id": "FIN-002",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल लेवल: टूर और MCP ट्रैक"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Connector एक वेब पता है जिसे आप Claude या ChatGPT में चिपकाते हैं ताकि AI आपके नाम से Duncit के tools इस्तेमाल कर सके। इस वीडियो में Duncit MCP कंसोल पर Finance connector का पता, उसका एक gateway पते से फ़र्क, साइन-इन और read या read-and-write का चुनाव, और mcp_whoami से यह जाँचना कि आप कौन हैं, दिखाया गया है।",
+  "covers": [
+    {
+      "topic": "Finance connector क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों इस्तेमाल करें",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन जोड़ सकता है",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s03"
+    },
+    {
+      "topic": "URL खोजें, साइन इन करें, एक्सेस चुनें",
+      "start": 44.8,
+      "time": "0:44",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: mcp_whoami, mcp_search_tools",
+      "start": 106.7,
+      "time": "1:46",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 133.57,
+  "title": "Finance MCP: Claude या ChatGPT को Finance कनेक्टर से जोड़ें",
+  "description": "Connector एक वेब पता है जिसे आप Claude या ChatGPT में चिपकाते हैं ताकि AI आपके नाम से Duncit के tools इस्तेमाल कर सके। इस वीडियो में Duncit MCP कंसोल पर Finance connector का पता, उसका एक gateway पते से फ़र्क, साइन-इन और read या read-and-write का चुनाव, और mcp_whoami से यह जाँचना कि आप कौन हैं, दिखाया गया है।",
+  "labels": [
+    "Finance",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "setup"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.4,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 35.45,
+      "time": "0:35",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 44.45,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 106.4,
+      "time": "1:46",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 124.59,
+      "time": "2:04",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_search_tools",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_list_tools",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Run mcp_whoami, then list the Finance tools I can use and say which ones change data.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-002.hi.1080p.mp4",
+    "FIN-002.hi.720p.mp4",
+    "FIN-002.hi.480p.mp4",
+    "FIN-002.hi.360p.mp4",
+    "FIN-002.hi.srt",
+    "FIN-002.hi.vtt",
+    "FIN-002.hi.transcript.txt",
+    "FIN-002.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-002.hi.1080p.mp4",
+      "bytes": 14516373
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-002.hi.720p.mp4",
+      "bytes": 6929054
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-002.hi.480p.mp4",
+      "bytes": 4005379
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-002.hi.360p.mp4",
+      "bytes": 2588495
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#3: anchor \"Finance का पता\" not found in the hi narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "The Claude and ChatGPT screens need a personal sign-in to an outside product, so they are not recorded. The connector URL, the tool list and the activity log are shown from the Duncit MCP console, and the chat is shown as a prompt and answer card.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T13:29:00.692Z",
+  "playlist_dir": "A-portal-level-tour-and-mcp-track"
+}

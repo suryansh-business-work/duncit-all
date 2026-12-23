@@ -1,0 +1,17 @@
+Services Offered catalogue
+
+Services Offered is the catalogue of services filed under Super Category, Category and Sub Category. Each lead form offers the titles switched on for its lead type. This video walks through the Add Service Offered form.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:26 Who uses it
+0:30 What you can do
+1:45 Do it with MCP
+2:11 Outro
+
+MCP tools: crm_crm_services_offered (read-only), crm_create_crm_services_offered (writes), crm_update_crm_service_offered (writes), crm_delete_crm_service_offered (writes)
+Sample prompt: "Add the service Catering for venue leads."
+
+#Duncit #CRM #servicesoffered #data #MCP

@@ -1,0 +1,17 @@
+Social Calendar: views और filters
+
+Publishing › Calendar: network filter, Month, Week और Day, Queue, Awaiting approval, Drafts, Sent और Quality views, और search, status, label और quality filters।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+1:10 MCP से कैसे करें
+1:29 समापन
+
+MCP tools: marketing_social_calendar (सिर्फ़ पढ़ना), marketing_social_scheduled_posts (सिर्फ़ पढ़ना), marketing_social_weekly_goals (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "What is scheduled on Instagram next week?"
+
+#Duncit #Marketing #socialcalendar #publishing #scheduling #filters

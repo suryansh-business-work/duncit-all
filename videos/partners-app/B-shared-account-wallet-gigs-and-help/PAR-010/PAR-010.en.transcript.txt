@@ -1,0 +1,22 @@
+Your profile and security
+PAR-010 · EN
+
+[0:05] What it is
+This is your Profile in the Partners console. Open it from your name at the top right. It holds your account settings in five tabs.
+
+[0:16] Why it exists
+Why does it matter? A safe sign-in protects your payouts, and the right notification choices mean you never miss a booking or a payment.
+
+[0:26] Who uses it
+Every partner sets this up once, and comes back when changing a password or a phone.
+
+[0:32] What you can do
+On the Profile tab, Edit changes your photo, name, bio and links. The Private profile switch limits your posts to followers. Access roles lists the roles that open your studios.
+Security has Change password, Set up authenticator app for two-step sign-in, and Sign out of all devices. Login activity lists where and when you signed in.
+Notifications lets you choose, by email and by WhatsApp, which messages you get: confirmations, payments, activity, reminders and offers. Security codes always reach you.
+
+[1:13] Do it with MCP
+There is no MCP tool for editing your profile or security. Passwords and two-step codes stay out of AI chats; account me only reads your basic identity.
+
+[1:26] Outro
+Thanks for watching.

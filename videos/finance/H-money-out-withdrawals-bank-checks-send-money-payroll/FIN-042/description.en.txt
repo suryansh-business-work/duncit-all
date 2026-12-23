@@ -1,0 +1,17 @@
+Bank Verification: the Rs 1 check
+
+Before a person is paid, a one rupee check is sent to their bank account or UPI ID to confirm the account works and the name matches. This video explains the Bank Verification list: Checked on, For, Record, Holder name entered, Name at the bank, Method, Account and Result. The list is empty on production because bank checks are not set up.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:27 Who uses it
+0:33 What you can do
+1:11 Do it with MCP
+1:26 Outro
+
+MCP tools: finance_bank_checks_table (read-only), finance_bank_check (read-only)
+Sample prompt: "Show the latest bank verifications and which failed."
+
+#Duncit #Finance #bankverification #Rs1check #payout #MCP

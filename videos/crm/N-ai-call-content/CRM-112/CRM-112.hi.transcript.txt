@@ -1,0 +1,23 @@
+AI कॉल प्रॉम्प्ट: स्टैटिक कंटेंट
+CRM-112 · HI
+
+[0:05] यह क्या है
+AI Call Prompts के Static Content में उन reusable scripts की list है जिनसे AI agent AI call में बोलता है: नाम, भाषा, script और Active स्थिति।
+
+[0:17] यह क्यों है
+हर call में ज़रूरी बातें एक ही ढंग से कही जानी चाहिए। Save की हुई script शब्दों को एक जैसा रखती है, इसलिए टीम का हर सदस्य वही call करता है।
+
+[0:29] कौन इस्तेमाल करता है
+Sales operations और CRM managers, जो scripts लिखते हैं।
+
+[0:34] आप क्या कर सकते हैं
+Table में हर script का नाम, उसकी भाषा और Active है या नहीं दिखता है। Search नाम, description और script के अंदर भी खोजता है। अभी एक है: Normal Call, auto-detect भाषा की active script।
+Pencil Edit Static Content खोलता है। नाम, वैकल्पिक description, वह भाषा जिसमें AI बोलता है, और static content, यानी script: कम से कम दस और ज़्यादा से ज़्यादा पाँच हज़ार अक्षर। हर field के नीचे एक hint है।
+Active switch और Save changes button के लिए नीचे scroll कीजिए। हम Cancel दबाते हैं। Add Static Content वही form खाली खोलता है, और उसका button तब तक बंद रहता है जब तक नाम और script सही न हों।
+Bin पहले पूछता है: Delete Static Content, और यह undo नहीं हो सकता। हम Cancel दबाते हैं। Toolbar में columns, density, download, GET API button और refresh हैं। Delete all matching rows भी है, और हम उसे नहीं दबाते।
+
+[1:42] MCP से कैसे करें
+MCP में पूछिए: मेरे AI call prompts दिखाओ। crm_crm_call_prompts_table उन्हें पढ़ता है। crm_create_crm_call_prompt और crm_update_crm_call_prompt उन्हीं नियमों से एक save करते हैं, और crm_delete_crm_call_prompt पहले आपकी पुष्टि माँगता है।
+
+[2:04] समापन
+अगले वीडियो में: Dynamic Content। धन्यवाद।

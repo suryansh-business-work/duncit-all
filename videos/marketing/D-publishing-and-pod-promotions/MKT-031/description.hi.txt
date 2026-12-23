@@ -1,0 +1,17 @@
+Editors और managers का approval flow
+
+Post लिखने वाले से approve करने वाले तक कैसे जाता है: editor Needs approval चालू करता है, post Awaiting approval और Approvals पर रुकता है, और manager उसे edit, approve या note के साथ reject करता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:11 यह क्यों है
+0:18 कौन इस्तेमाल करता है
+0:21 आप क्या कर सकते हैं
+0:51 MCP से कैसे करें
+1:10 समापन
+
+MCP tools: marketing_social_scheduled_posts (सिर्फ़ पढ़ना), marketing_update_scheduled_social_post (बदलाव)
+सैंपल प्रॉम्प्ट: "List posts awaiting approval."
+
+#Duncit #Marketing #approvals #editors #managers #workflow

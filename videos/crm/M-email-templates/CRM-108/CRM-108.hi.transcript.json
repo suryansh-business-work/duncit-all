@@ -1,0 +1,70 @@
+{
+  "id": "CRM-108",
+  "lang": "hi",
+  "duration": 130.84,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.1,
+      "text": "Editor के नीचे चार आख़िरी कदम हैं: test send, attachments, image library, और Active switch।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.75,
+      "end": 25.73,
+      "text": "कोई भी email बिना test के lead तक नहीं पहुँचना चाहिए। Test असली email को असली inbox में दिखाता है, और Active तय करता है कि template इस्तेमाल में है या नहीं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.4,
+      "end": 31.93,
+      "text": "Sales और operations के लोग, जो template इस्तेमाल से पहले उसे पूरा करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.58,
+      "end": 50.22,
+      "text": "Send test एक छोटा box खोलता है जो पूछता है कि किसे भेजना है। Test Variables tab की sample values इस्तेमाल करता है, इसलिए आप email वैसा देखते हैं जैसा वह पढ़ा जाएगा। हम यहाँ कोई address नहीं लिखते और कुछ भेजते नहीं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.87,
+      "end": 65.59,
+      "text": "Attachments images या videos होते हैं, हर एक अधिकतम पच्चीस megabyte, जो इस template वाले हर email के साथ जाते हैं। Add file आपका file picker खोलता है, इसलिए हम सिर्फ़ उसकी ओर इशारा करते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 66.25,
+      "end": 81.13,
+      "text": "MJML toolbar की Image library इस template की pictures रखती है। Upload एक जोड़ता है, Insert उसे email में image block की तरह रखता है, और आप उसका address copy कर सकते हैं। अभी कोई नहीं है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 84.32,
+      "end": 95.92,
+      "text": "Active switch template को चालू या बंद करता है। यहाँ वह बंद है। Delete template को हटाता है, और पहले पूछता है। हम cancel करते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 101.7,
+      "end": 123.82,
+      "text": "MCP में पूछिए: Demo venue welcome template का test मेरे mailbox में भेजो। crm_send_crm_test_email उसे भेजता है, और उसे address चाहिए। crm_add_crm_email_template_image upload की हुई picture जोड़ता है। Picture हटाना या template delete करना पहले आपकी पुष्टि माँगता है।"
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 125.49,
+      "end": 129.95,
+      "text": "अगले वीडियो में: Email settings। धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+WEBVTT
+
+1
+00:00:05.847 --> 00:00:07.547
+This is a write prompt.
+
+2
+00:00:08.209 --> 00:00:12.290
+It adds one role to one user,
+and it waits for your yes before it
+
+3
+00:00:12.310 --> 00:00:13.722
+changes anything.
+
+4
+00:00:14.397 --> 00:00:17.947
+The place where roles live is the Access
+tab on a user.
+
+5
+00:00:18.750 --> 00:00:19.650
+Why?
+
+6
+00:00:20.125 --> 00:00:23.663
+It shows how an assistant behaves with a
+risky write.
+
+7
+00:00:24.325 --> 00:00:29.350
+It asks first, gives a reason,
+and leaves an entry in the change log.
+
+8
+00:00:30.148 --> 00:00:33.586
+Super Admins use it when they hand out
+portal access.
+
+9
+00:00:34.248 --> 00:00:37.861
+Only a Super Admin may give a role other
+than User.
+
+10
+00:00:38.662 --> 00:00:41.150
+In the console you open Manage Roles.
+
+11
+00:00:41.812 --> 00:00:44.762
+Each portal has a card with its role
+switches.
+
+12
+00:00:45.425 --> 00:00:47.212
+The User role is locked.
+
+13
+00:00:47.875 --> 00:00:51.662
+Here we only look and close the dialog
+without saving.
+
+14
+00:00:52.453 --> 00:00:56.803
+With MCP the assistant first finds the
+user and the role key.
+
+15
+00:00:57.478 --> 00:01:00.566
+It shows what will change,
+and then it waits.
+
+16
+00:01:01.228 --> 00:01:04.991
+Only after you say yes does it run,
+with a reason.
+
+17
+00:01:05.653 --> 00:01:08.541
+The change is saved in the user change
+log.
+
+18
+00:01:09.336 --> 00:01:10.574
+Do it with MCP.
+
+19
+00:01:10.824 --> 00:01:16.174
+Ask the assistant to add the support user
+role to a user and wait for your yes.
+
+20
+00:01:16.836 --> 00:01:20.879
+It reads the user and the roles first,
+shows what will change,
+
+21
+00:01:20.899 --> 00:01:21.999
+and stops.
+
+22
+00:01:22.649 --> 00:01:27.654
+Only after you say yes does users add user
+role run, with a reason,
+
+23
+00:01:27.674 --> 00:01:29.186
+and the change is logged.
+
+24
+00:01:30.985 --> 00:01:32.423
+Thanks for watching.

@@ -1,0 +1,70 @@
+{
+  "id": "ADM-001",
+  "lang": "hi",
+  "duration": 160.91,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.16,
+      "text": "Duncit Admin पोर्टल में आपका स्वागत है, admin.duncit.com पर। यह Duncit का control room है: लोग और उनके अकाउंट, शहर और catalog, और हर Duncit ऐप का look।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.82,
+      "end": 35.35,
+      "text": "यह क्यों है? Staff को अकाउंट, जगहें और ब्रांड सेटिंग्स चलाने के लिए एक ही सुरक्षित जगह चाहिए। स्क्रीन सिर्फ़ एक खिड़की है: हर request पर सर्वर तय करता है कि आपका रोल क्या देख और बदल सकता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 36,
+      "end": 57.65,
+      "text": "कौन इस्तेमाल करता है? Super Admins, City Admins, Zonal Admins, Support users और Finance users। इनमें से कोई रोल न हो तो अंदर नहीं जा सकते। देखिए: इस अकाउंट के पास कोई admin रोल नहीं है, इसलिए साइन इन को access denied मैसेज के साथ लौटा दिया जाता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 58.31,
+      "end": 80.97,
+      "text": "अब Super Admin के तौर पर साइन इन करते हैं। अपना Duncit ईमेल और पासवर्ड डालिए, फिर तीर वाला बटन दबाइए। आप Login with OTP भी चुन सकते हैं, और two factor चालू हो तो पोर्टल कोड माँगता है। Production पर Send Credentials कभी मत दबाइए। वह सिर्फ़ पहली बार के setup का helper है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 81.62,
+      "end": 101.93,
+      "text": "साइन इन के बाद आप Hub पर पहुँचते हैं। यहाँ पाँच module tiles हैं: Dashboard, User Management, Catalog, Engagement और System। किसी tile पर क्लिक करके पोर्टल का वह हिस्सा खोलिए। हर tile एक widget है, इसलिए उन्हें अपनी पसंद से सजाया जा सकता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 102.58,
+      "end": 122.92,
+      "text": "साइडबार में सब कुछ है। Dashboard, Partners, Studio apps, Approvals, Portal Access और Upload Settings अकेले पेज हैं। User Management, Membership, Catalog, Engagement, Email Validations, Login Pages और System ग्रुप हैं जो खुलकर और पेज दिखाते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 123.57,
+      "end": 134.83,
+      "text": "कहीं भी पहुँचने के लिए ऊपर के search box में पेज का नाम लिखिए, फिर result चुनिए। ऊपर दाईं तरफ़ का info आइकन आपके अपने रोल और portals दिखाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 136.45,
+      "end": 154.65,
+      "text": "MCP से करें। अपने असिस्टेंट से पूछिए: मैं Duncit पर कौन हूँ, और मेरे पास कौन से consoles और रोल हैं? वह mcp whoami चलाता है, जो सिर्फ़ पढ़ता है, और रोल की सूची के लिए users roles। कुछ भी नहीं बदलता।"
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 156.31,
+      "end": 158.41,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+इंटीग्रेशन लॉग
+
+Integration Logs हर API request, callback, WhatsApp message और booking event की साझा table है, जिसमें credentials और contact details छिपे होते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:25 किस काम आता है
+0:28 आप क्या कर सकते हैं
+0:56 MCP से कैसे करें
+1:14 समापन
+
+MCP tools: onboarding_onboarding_integration_logs_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show failed integration calls from the last 24 hours with the error text."
+
+#Duncit #Onboarding #IntegrationLogs #logs #errors #drawer

@@ -1,0 +1,49 @@
+{
+  "id": "FIN-052",
+  "lang": "en",
+  "duration": 105.73,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.77,
+      "text": "Duncit sends three kinds of invoice. Each has its own template page, found under Invoices: Venue Invoice, Host Invoice and Product Invoice."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.43,
+      "end": 27.65,
+      "text": "Why does it exist? A venue, a host and a product seller are paid for different things, so each needs its own heading, terms and covering message."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.31,
+      "end": 33.04,
+      "text": "Finance managers edit them. Analysts can read them."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.69,
+      "end": 81.27,
+      "text": "Every page has the same four fields. Document heading is the title at the top of the invoice. Terms and conditions is the legal text. Footer note is the line at the bottom. And Email note, the covering message, is the text that goes in the email with the invoice. A line at the bottom reminds you that the business name, address, GSTIN and logo are shared, and are set under Business Identity. Now the Host Invoice page, sent to the host when their pod payout is approved. And last, the Product Invoice page, sent to each product seller for products sold on a completed pod. The fields are the same, and so is the Save button, which we do not press."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 82.11,
+      "end": 97.8,
+      "text": "The MCP way: ask Claude to show the host invoice terms, without changing it. It runs finance_finance_settings, read only. A change goes through finance_update_finance_settings, and needs your yes."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 99.47,
+      "end": 104.83,
+      "text": "Next, Expense Dashboard and filters. Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "ONB-001",
+  "lang": "en",
+  "duration": 119.16,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 18.09,
+      "text": "Welcome to the Duncit Onboarding Portal at onboarding.duncit.com. It is the staff desk where hosts, venues, e-commerce brands and club admins are reviewed and onboarded."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.74,
+      "end": 31.7,
+      "text": "Why does it exist? Every applicant journey lives in one place: requests, identity and bank checks, meetings, surveys and approvals, instead of chats and spreadsheets."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 32.35,
+      "end": 57.18,
+      "text": "Onboarding managers use it every day. The server checks the role, not the screen. Here an account with no Onboarding role tries to enter. The page loads, and then it is turned away with this message: you do not have access to Duncit Onboarding, please contact your administrator. Access is always given by an admin, through the role."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 57.83,
+      "end": 66.83,
+      "text": "Now sign in as an onboarding manager. Type your Duncit email and password, press the arrow, and you land on the Dashboard."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 67.73,
+      "end": 88.88,
+      "text": "The sidebar holds everything. Surveys, Meeting Schedule, Onboarding and Verification are groups that open into more pages. Strategic Onboarding, External Lead Discovery, Onboarding Questions, Earn with Duncit, Integration Logs, APIs and Integrations and Settings are single pages."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 89.54,
+      "end": 97.9,
+      "text": "At the top right, switch between light and dark, then open your name to reach Profile, where you manage your account and sign out."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 98.56,
+      "end": 112.9,
+      "text": "There is no MCP tool for signing in, the sidebar or Profile. Sign in, codes and tokens stay with the person. Your roles can be read with the mcp whoami tool, which the next video shows."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 114.56,
+      "end": 116.14,
+      "text": "Thanks for watching."
+    }
+  ]
+}

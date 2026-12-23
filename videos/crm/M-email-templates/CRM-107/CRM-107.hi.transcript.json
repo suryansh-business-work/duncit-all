@@ -1,0 +1,70 @@
+{
+  "id": "CRM-107",
+  "lang": "hi",
+  "duration": 136.05,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 19.06,
+      "text": "Template editor के दाईं ओर दो tabs हैं। Preview email वैसा दिखाता है जैसा पाठक देखेगा। Variables template के placeholders और उन्हें भरने वाली values की list देता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.72,
+      "end": 34.16,
+      "text": "Lead की details email में तभी पहुँचती हैं जब placeholders असली lead fields से मेल खाएँ। Template इस्तेमाल करने से पहले यहाँ जाँचना उस email से बचाता है जो lead को खाली नाम से संबोधित करे।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 34.81,
+      "end": 40.39,
+      "text": "Sales और operations के लोग, जो template live होने से पहले उसे जाँचते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.04,
+      "end": 53.24,
+      "text": "Preview template को Duncit header, आपकी theme और footer के साथ, sample values लेकर दिखाता है। Full screen button उसे बड़ा खोलता है, जैसे वह mail app में पढ़ा जाएगा।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 57.5,
+      "end": 78.78,
+      "text": "Variables tab template में मिले placeholders की list देता है। उसके नीचे वे सारे fields हैं जो venue lead भर सकती है: venue का नाम, city, area, address, contact का नाम, email और बहुत कुछ। अगर कोई placeholder इनमें से नहीं है तो चेतावनी बताती है कि वह भरा नहीं जाएगा।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 79.43,
+      "end": 91.86,
+      "text": "Declared variables हर placeholder का वर्णन करते हैं। Copy icon उसे paste के लिए copy करता है, bin उसे हटाता है, और Sync all पाए गए हर placeholder को declare कर देता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 93.55,
+      "end": 106.18,
+      "text": "Default values preview को भरती हैं, और जब lead के पास value न हो तब fallback का काम करती हैं। अलग नाम लिखिए और preview तुरंत बदल जाता है। हम इसे save नहीं करते।"
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 106.84,
+      "end": 127.36,
+      "text": "MCP में पूछिए: Demo venue welcome template render करो। crm_render_crm_email_template MJML और sample values से तैयार email बनाता है, और बताता है कि उसे कौन-से variables मिले और कोई error है या नहीं। यह सिर्फ़ पढ़ता है: कुछ save या भेजा नहीं जाता।"
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 129.02,
+      "end": 135.15,
+      "text": "अगले वीडियो में: test send, attachments और Active switch। धन्यवाद।"
+    }
+  ]
+}

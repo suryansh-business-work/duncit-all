@@ -1,0 +1,17 @@
+Connect Admin to Claude or ChatGPT (MCP setup)
+
+The Duncit MCP portal shows how to connect an AI app to the Admin tools. You see the gateway and Admin connector URLs with their tool counts, the step by step guide for Claude and ChatGPT, and the Connections list where an app can be removed again.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:33 Who uses it
+0:42 What you can do
+1:29 Do it with MCP
+1:46 Outro
+
+MCP tools: mcp_whoami (read-only), mcp_list_tools (read-only), mcp_search_tools (read-only)
+Sample prompt: "List the tools you have on the Admin connector, grouped by category."
+
+#Duncit #Admin #MCP #connector #Claude #ChatGPT #setup

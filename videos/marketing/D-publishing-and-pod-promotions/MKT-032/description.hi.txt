@@ -1,0 +1,17 @@
+Bulk actions: posts चुनें, labels, reschedule, drafts, delete
+
+Social Calendar पर Select posts mode और bulk bar: labels जोड़ना, reschedule, drafts में ले जाना, quality check और delete, साथ में सिर्फ़ managers के लिए networks से भी delete करने का विकल्प।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:06 MCP से कैसे करें
+1:32 समापन
+
+MCP tools: marketing_label_social_posts (बदलाव), marketing_reschedule_social_posts (बदलाव), marketing_move_social_posts_to_drafts (बदलाव), marketing_check_social_posts_quality (बदलाव), marketing_delete_social_calendar_posts (बदलाव)
+सैंपल प्रॉम्प्ट: "Label these posts "Diwali" and move the Friday ones one day later."
+
+#Duncit #Marketing #bulkactions #selectposts #reschedule #labels

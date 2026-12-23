@@ -1,0 +1,17 @@
+Schedule, अभी publish, draft या approval के लिए भेजें
+
+Composer में post पूरा करने के चार तरीके: Schedule, Save draft, Needs approval, और Publish now, साथ में next free posting time और Publishing Guard। कौन बिना approval publish कर सकता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+1:13 MCP से कैसे करें
+1:39 समापन
+
+MCP tools: marketing_social_next_free_times (सिर्फ़ पढ़ना), marketing_social_suggested_times (सिर्फ़ पढ़ना), marketing_create_scheduled_social_post (बदलाव), marketing_update_scheduled_social_post (बदलाव), marketing_share_scheduled_social_post_now (बदलाव), marketing_retry_scheduled_social_post (बदलाव)
+सैंपल प्रॉम्प्ट: "Schedule this draft at the next free evening slot."
+
+#Duncit #Marketing #schedule #publish #draft #approval #besttimes

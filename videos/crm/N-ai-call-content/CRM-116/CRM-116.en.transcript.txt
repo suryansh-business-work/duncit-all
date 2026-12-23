@@ -1,0 +1,23 @@
+Test a workflow with a real lead (preview)
+CRM-116 · EN
+
+[0:05] What it is
+On any saved workflow in Dynamic Content there is a Preview button. It shows what the AI would be given on a call with one real lead.
+
+[0:15] Why it exists
+A workflow is easy to get wrong in ways you only notice in the middle of a call. Preview lets you check the steps and the live data first, with no call placed and nothing changed.
+
+[0:28] Who uses it
+Sales operations and CRM managers who write the call workflows.
+
+[0:33] What you can do
+Open a workflow and press Preview. The dialog repeats the promise: no call is placed and nothing changes. A new workflow that is not saved yet cannot be previewed, so save it first.
+Pick the lead. Type a name, city, phone or email, and choose from the list. The list covers every lead type. We pick AuraPulse Studio in Pune.
+Press Show preview. First comes the live data the workflow reads: the lead profile and the previous calls. It is read fresh from the CRM, at this moment.
+Below it are the instructions the AI gets: each step and each arrow written out in plain words, with the entry condition at the top. If a branch reads wrongly here, fix it in the builder before it ever reaches a call.
+
+[1:28] Do it with MCP
+With MCP, ask: preview the Demo venue owner follow-up workflow for AuraPulse Studio. crm_crm_call_workflow_preview returns the same live data and instructions. It places no call and changes nothing.
+
+[1:46] Outro
+Next, download and install the CRM app. Thanks for watching.

@@ -1,0 +1,17 @@
+AI call workflows: list and active toggle
+
+Dynamic Content lists the call workflows the AI can follow on every AI call: conversations drawn as steps and branches. Search them, read each one's entry conditions, see which are switched on, open one to edit, and see what deleting asks first.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:22 Why it exists
+0:34 Who uses it
+0:45 What you can do
+1:46 Do it with MCP
+2:08 Outro
+
+MCP tools: crm_crm_call_workflows (read-only), crm_set_crm_call_workflow_active (writes), crm_delete_crm_call_workflow (writes)
+Sample prompt: "List active call workflows."
+
+#Duncit #CRM #AIcalls #dynamiccontent #workflow #active #MCP

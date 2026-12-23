@@ -1,0 +1,21 @@
+Resolve and re-open a chat; feedback and transcript
+SUP-021 · EN
+
+[0:05] What it is
+When the member is helped, the agent resolves the chat. It moves to the Resolved tab, where every finished chat stays.
+
+[0:14] Why it exists
+A resolved chat asks the member for a rating, and it leaves a record of what was said, for the team and for the member.
+
+[0:22] Who uses it
+The agent who ends the conversation. A manager can re-open a chat when the member writes again.
+
+[0:30] What you can do
+In the chat header, Resolve asks for confirmation, and then a banner says the chat is resolved. The member can leave a rating with a comment, and the feedback panel shows it. Re-open brings the chat back to the Open tab, with a reason.
+The transcript menu downloads the conversation as a text file or a Word file, or emails it to an address you type. The email leaves Duncit, so check the recipient before sending. I change nothing here.
+
+[1:03] Do it with MCP
+With MCP, support resolve support chat, support close support chat and support reopen support chat change the status, and each needs a reason. Support support chat transcript only reads. The email version reaches a real address, so say yes in the chat first.
+
+[1:24] Outro
+Thanks for watching.

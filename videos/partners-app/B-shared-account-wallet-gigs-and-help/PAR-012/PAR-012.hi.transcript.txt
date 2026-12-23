@@ -1,0 +1,22 @@
+Wallet: balance, payout cycle और withdrawal
+PAR-012 · HI
+
+[0:05] यह क्या है
+यह आपका partner Wallet है। हर studio के Finance group में यही पेज है, sidebar में इसका नाम Withdrawal है।
+
+[0:14] यह क्यों है
+क्यों? Venues, pods, clubs और brands से आपकी कमाई यहाँ रहती है, जब तक आप उसे अपने account में withdraw न करें।
+
+[0:24] कौन इस्तेमाल करता है
+हर partner जो कमाता है, किसी भी studio से इसे इस्तेमाल करता है।
+
+[0:30] आप क्या कर सकते हैं
+Card available balance दिखाता है और अगला cycle कब चलेगा। Withdraw तब तक grey रहता है जब तक balance नीचे लिखी minimum तक न पहुँचे।
+Payout cycle तय करता है कि आपके withdrawal requests कब paid होंगे: default, immediate, weekly या month end। Finance फिर भी हर एक को approve करता है।
+जब balance काफ़ी हो, Withdraw एक dialog खोलता है। Verification पेज वाला verified bank account या UPI चुनिए, balance तक की amount डालिए और confirm कीजिए। फिर request Withdrawals में दिखती है।
+
+[1:09] MCP से कैसे करें
+पूछिए: मैं अभी कितना withdraw कर सकता हूँ? Assistant finance my wallet चलाता है, जो सिर्फ़ पढ़ता है। Withdraw के लिए finance request withdrawal और cycle बदलने के लिए finance set my payout cycle चलता है। दोनों पैसे से जुड़े हैं, इसलिए दोनों आपकी हाँ का इंतज़ार करते हैं।
+
+[1:31] समापन
+देखने के लिए धन्यवाद।

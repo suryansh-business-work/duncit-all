@@ -1,0 +1,17 @@
+Wallet: balance, payout cycle और withdrawal
+
+Partner Wallet: available balance, withdraw करने की minimum रकम, payout cycle, और verified bank account या UPI पर withdrawal कैसे होता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:09 MCP से कैसे करें
+1:31 समापन
+
+MCP tools: finance_my_wallet (सिर्फ़ पढ़ना), finance_request_withdrawal (बदलाव), finance_set_my_payout_cycle (बदलाव)
+सैंपल प्रॉम्प्ट: "How much can I withdraw right now?"
+
+#Duncit #PartnersApp #wallet #withdrawal #payoutcycle #finance

@@ -1,0 +1,17 @@
+ऐप सेटिंग: सिक्योरिटी वेरिफिकेशन
+
+वह switch जो तय करता है कि Duncit CRM app में sign-in के तुरंत बाद लोगों से location साझा करने और notice स्वीकार करने को कहा जाए या नहीं। जानिए On और Off का मतलब, बंद करने से पहले confirmation में क्या लिखा है, और web portal हर हाल में क्यों पूछता रहता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:07 MCP से कैसे करें
+1:24 समापन
+
+MCP tools: crm_crm_app_settings (सिर्फ़ पढ़ना), crm_update_crm_app_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "Is security verification on?"
+
+#Duncit #CRM #CRMmobileapp #settings #securityverification #signin #MCP

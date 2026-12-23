@@ -1,0 +1,23 @@
+AI कॉल वर्कफ़्लो: लिस्ट और एक्टिव
+CRM-113 · HI
+
+[0:05] यह क्या है
+AI Call Prompts के Dynamic Content में call workflows की list है: steps और branches में बनाई गई बातचीत। हर AI call पर AI वह active workflow चुनता है जिसकी entry conditions मेल खाती हैं, और उसे follow करता है।
+
+[0:21] यह क्यों है
+Fixed script तब टूट जाती है जब सामने वाला कुछ अनपेक्षित कह देता है। Workflow उनकी बात के हिसाब से branch करता है, इसलिए AI बिना किसी के निर्देश के सही रास्ता पकड़ लेता है।
+
+[0:35] कौन इस्तेमाल करता है
+Sales operations और CRM managers। इस पेज तक सिर्फ़ CRM managers पहुँचते हैं, और server हर पढ़ने और बदलने की जाँच फिर से करता है।
+
+[0:46] आप क्या कर सकते हैं
+हर row में नाम और description, entry conditions जो AI को बताती हैं कि इसे कब चुनना है, एक Active switch और आख़िरी update दिखता है। Search box नाम, description और entry conditions में खोजता है। हमारे पास एक है: Demo, Venue owner follow-up।
+Active switch तय करता है कि नई calls पर AI को यह workflow दिया जाए या नहीं। Off करने पर workflow save रहता है, बस दिया नहीं जाता। यह demo off रखा गया है, इसलिए हम switch की ओर सिर्फ़ इशारा करते हैं।
+Pencil builder खोलता है, जिसे अगले videos में बताया गया है। Bin पहले पूछता है: Delete Dynamic Content। जो calls चल रही हैं वे अपनी copy रखती हैं, और यह undo नहीं हो सकता। हम Cancel दबाते हैं, इसलिए कुछ delete नहीं होता।
+Add Dynamic Content खाली builder खोलता है। Toolbar में column picker, density, download और refresh हैं।
+
+[1:50] MCP से कैसे करें
+MCP में पूछिए: active call workflows की list दिखाओ। crm_crm_call_workflows उन्हें पढ़ता है। crm_set_crm_call_workflow_active किसी को on या off करता है। crm_delete_crm_call_workflow delete करता है, और पहले आपकी पुष्टि माँगता है।
+
+[2:12] समापन
+अगले वीडियो में: workflow builder। धन्यवाद।

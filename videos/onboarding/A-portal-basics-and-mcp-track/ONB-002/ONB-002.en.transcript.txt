@@ -1,0 +1,21 @@
+Connect the Onboarding MCP in Claude and ChatGPT
+ONB-002 · EN
+
+[0:05] What it is
+An MCP connector lets Claude or ChatGPT work in the Onboarding portal as you, with exactly your own permissions. This Guide page in the Duncit MCP portal shows how to connect one.
+
+[0:19] Why it exists
+So review queues, meetings and nearby mapping can be asked in plain words, with the same checks, history and audit log as the portal, instead of clicking through page after page.
+
+[0:31] What it is used for
+Onboarding staff who have the MCP user role. A person with the MCP manager role can also see everyone's activity.
+
+[0:41] What you can do
+The connector URLs card shows the gateway URL, which reaches every console you may open, and one URL per console. Pick Claude or ChatGPT and follow the numbered steps: open Settings, Connectors, add a custom connector, paste the URL, and sign in when asked.
+The Connect page lists the exact URL for every console. The Onboarding one ends with slash onboarding slash mcp, and it serves the onboarding and hosts tools. Sign in with your normal console login, and choose read only, or read and write.
+
+[1:20] Do it with MCP
+Your first prompt can be: who am I on Duncit MCP, which roles do I have, and how many Onboarding tools can I see? The assistant calls mcp whoami for your account and roles, and mcp list tools, mcp search tools and mcp describe tool to look at the tools. All four only read.
+
+[1:43] Outro
+Thanks for watching.

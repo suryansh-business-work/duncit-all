@@ -1,0 +1,127 @@
+1
+00:00:05,847 --> 00:00:09,209
+The right side of the template editor has
+two tabs.
+
+2
+00:00:09,872 --> 00:00:13,084
+Preview shows the email as a reader will
+see it.
+
+3
+00:00:13,685 --> 00:00:18,572
+Variables lists the placeholders in the
+template and the values that fill them.
+
+4
+00:00:19,354 --> 00:00:24,442
+Lead details only land in an email when
+the placeholders match real lead fields.
+
+5
+00:00:25,104 --> 00:00:30,359
+Checking here, before the template is
+used, avoids an email that greets a lead
+
+6
+00:00:30,379 --> 00:00:31,629
+with a blank name.
+
+7
+00:00:32,421 --> 00:00:36,834
+Sales and operations people checking a
+template before it goes live.
+
+8
+00:00:37,630 --> 00:00:42,022
+Preview renders the template with the
+Duncit header, your theme and the footer,
+
+9
+00:00:42,043 --> 00:00:43,793
+using sample values.
+
+10
+00:00:44,455 --> 00:00:49,005
+The full screen button opens it large,
+the way it reads in a mail app.
+
+11
+00:00:54,002 --> 00:00:58,452
+The Variables tab lists the placeholders
+detected in the template.
+
+12
+00:00:59,152 --> 00:01:03,869
+Below, it lists every field a venue lead
+can fill: the venue name,
+
+13
+00:01:03,890 --> 00:01:08,427
+city, area, address, contact name,
+email and more.
+
+14
+00:01:09,102 --> 00:01:14,077
+If a placeholder is not one of them,
+a warning says it will not be filled.
+
+15
+00:01:14,871 --> 00:01:18,209
+Declared variables describe each
+placeholder.
+
+16
+00:01:18,896 --> 00:01:24,639
+The copy icon copies it ready to paste,
+the bin removes it, and Sync all declares
+
+17
+00:01:24,659 --> 00:01:26,784
+every placeholder it detected.
+
+18
+00:01:28,924 --> 00:01:33,292
+Default values feed the preview,
+and are the fallback when a lead has no
+
+19
+00:01:33,312 --> 00:01:34,212
+value.
+
+20
+00:01:34,637 --> 00:01:38,099
+Type a different name and the preview
+changes straight away.
+
+21
+00:01:38,787 --> 00:01:40,337
+We do not save it.
+
+22
+00:01:43,275 --> 00:01:47,875
+With MCP, ask: render the Demo venue
+welcome template.
+
+23
+00:01:48,550 --> 00:01:54,530
+crm_render_crm_email_template turns the
+MJML and sample values into the finished
+
+24
+00:01:54,550 --> 00:01:58,738
+email, and tells you which variables it
+found and any errors.
+
+25
+00:01:59,413 --> 00:02:02,525
+It only reads: nothing is saved or sent.
+
+26
+00:02:04,319 --> 00:02:08,356
+Next, test sends, attachments and the
+Active switch.
+
+27
+00:02:09,007 --> 00:02:10,444
+Thanks for watching.

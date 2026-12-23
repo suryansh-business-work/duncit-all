@@ -1,0 +1,21 @@
+Post बनाएँ: composer, media rules और network checks
+MKT-029 · HI
+
+[0:05] यह क्या है
+Create post, composer खोलता है: एक या ज़्यादा accounts के लिए post लिखने की एक window।
+
+[0:12] यह क्यों है
+क्यों? हर network के media, लंबाई और format के अपने नियम हैं। Composer लिखते समय उन्हें दिखाता है, ताकि बाद में post मना न हो।
+
+[0:24] कौन इस्तेमाल करता है
+Editors और managers इसे रोज़ इस्तेमाल करते हैं।
+
+[0:28] आप क्या कर सकते हैं
+Post to में accounts चुनें। एक बार लिखें: एक ही text हर चुने हुए account पर जाता है। Add image or video एक file upload करता है या Pexels से चुनता है। Instagram को image या video चाहिए, और YouTube को video।
+Post type है feed post, reel या story। Reels और stories सिर्फ़ Instagram पर जाते हैं, और feed में दो या ज़्यादा media से carousel बनता है। फिर समय, labels जो सिर्फ़ आपकी टीम देखती है, और जाने से पहले post को score करने के लिए Check quality। हम composer बिना सेव किए बंद कर देते हैं।
+
+[1:08] MCP से कैसे करें
+MCP से पूछिए: इस caption और इस तस्वीर के साथ Instagram draft सेव करो। असिस्टेंट uploads_upload_file से upload करता है, marketing_add_media_asset से रख सकता है, और marketing_create_scheduled_social_post से draft सेव करता है। Draft सुरक्षित है, पर schedule से पहले उसे आपसे पूछना होगा।
+
+[1:32] समापन
+अगले वीडियो में Schedule, अभी publish, draft या approval के लिए भेजें। धन्यवाद।

@@ -1,0 +1,17 @@
+Admin Portal Tour: sign in, roles, Hub and sidebar
+
+A first look at admin.duncit.com, the control room for people, cities, the catalog and the look of every Duncit app. You see who may sign in, the access-denied message for an account without an admin role, the sign-in form, the five-tile Hub, the sidebar groups and the header search.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:34 Who uses it
+0:54 What you can do
+2:08 Do it with MCP
+2:25 Outro
+
+MCP tools: mcp_whoami (read-only), users_roles (read-only)
+Sample prompt: "Who am I on Duncit, and which consoles and roles do I have?"
+
+#Duncit #Admin #portaltour #signin #roles #Hub #sidebar #gettingstarted

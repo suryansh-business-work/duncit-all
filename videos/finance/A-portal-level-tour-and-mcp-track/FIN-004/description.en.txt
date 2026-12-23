@@ -1,0 +1,17 @@
+Finance MCP flagship 1: where did this pod’s money go?
+
+One question to Claude returns a pod’s five-row money split, host, venue, club admin, Duncit commission and fees, and government GST, and says if it is reconciled. This video shows the same split on the Pod Finance screen, and then the dashboard figures, so you can compare the AI answer with the portal.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:28 Who uses it
+0:37 What you can do
+1:37 Do it with MCP
+1:57 Outro
+
+MCP tools: pods_money_split (read-only), finance_pod_finance_breakdown (read-only), finance_finance_dashboard_stats (read-only)
+Sample prompt: "Show the money split for the pod "<pod title>": host, venue, club admin, Duncit commission and fees, and GST. Say whether it is reconciled, and never count GST as Duncit revenue."
+
+#Duncit #Finance #MCP #podmoneysplit #reconciled #dashboard #flagship

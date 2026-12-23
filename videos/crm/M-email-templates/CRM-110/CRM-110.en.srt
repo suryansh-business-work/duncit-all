@@ -1,0 +1,142 @@
+1
+00:00:05,853 --> 00:00:11,178
+The second tab of Email settings,
+Theme Configuration, sets how every CRM
+
+2
+00:00:11,441 --> 00:00:15,691
+email looks: colours, fonts,
+spacing and the dark version.
+
+3
+00:00:16,494 --> 00:00:21,519
+One theme keeps every email on brand
+without editing templates one by one.
+
+4
+00:00:22,182 --> 00:00:27,062
+It is applied when an email is rendered,
+so a change reaches every template,
+
+5
+00:00:27,082 --> 00:00:29,682
+test send and lead email at once.
+
+6
+00:00:30,486 --> 00:00:35,036
+CRM managers and designers who look after
+how the emails look.
+
+7
+00:00:35,817 --> 00:00:37,817
+Colours come in three groups.
+
+8
+00:00:38,492 --> 00:00:43,242
+Brand is the button and link colour,
+plus the accent stripe above the header.
+
+9
+00:00:43,917 --> 00:00:47,167
+Text is headings, body and secondary text.
+
+10
+00:00:47,830 --> 00:00:52,280
+Surfaces are the page background,
+the card, panels and borders.
+
+11
+00:00:52,942 --> 00:00:55,855
+Each one has a colour picker and a hex
+code.
+
+12
+00:00:56,645 --> 00:01:00,383
+The live preview on the right shows an
+email with your choices.
+
+13
+00:01:01,045 --> 00:01:05,207
+Switch to phone to see the narrow layout,
+then back to desktop.
+
+14
+00:01:10,991 --> 00:01:15,396
+Typography lets you pick a heading font
+and a body font from seven fonts,
+
+15
+00:01:15,416 --> 00:01:17,541
+and set the body text size.
+
+16
+00:01:18,203 --> 00:01:23,216
+Spacing and shape sets the side padding
+and the corners of buttons and panels.
+
+17
+00:01:23,878 --> 00:01:28,341
+Mail apps without web fonts fall back to a
+similar system font.
+
+18
+00:01:29,138 --> 00:01:34,093
+Light and dark mode: by default the email
+follows the reader's mail app,
+
+19
+00:01:34,113 --> 00:01:35,326
+light or dark.
+
+20
+00:01:36,001 --> 00:01:37,863
+Or choose always light.
+
+21
+00:01:38,526 --> 00:01:42,851
+Five dark colours are used when a mail app
+shows the dark version.
+
+22
+00:01:43,653 --> 00:01:48,191
+Save theme stores your changes and stays
+grey until you change something.
+
+23
+00:01:48,853 --> 00:01:52,041
+Use Duncit defaults puts every value back.
+
+24
+00:01:52,703 --> 00:01:57,603
+We press neither here: the theme on
+production is still the Duncit default.
+
+25
+00:01:58,406 --> 00:02:02,031
+With MCP, ask: preview the email theme.
+
+26
+00:02:02,694 --> 00:02:05,994
+crm_crm_email_settings reads the theme.
+
+27
+00:02:06,656 --> 00:02:12,356
+crm_render_crm_email_theme_preview renders
+the sample email and saves nothing.
+
+28
+00:02:13,031 --> 00:02:19,531
+crm_update_crm_email_theme changes it,
+and crm_reset_crm_email_theme resets it
+
+29
+00:02:19,694 --> 00:02:21,019
+after you confirm.
+
+30
+00:02:22,823 --> 00:02:25,411
+Next, the AI prompts tab.
+
+31
+00:02:26,073 --> 00:02:27,511
+Thanks for watching.

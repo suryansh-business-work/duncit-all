@@ -1,0 +1,165 @@
+{
+  "id": "MKT-031",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पब्लिशिंग और Pod प्रमोशन"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Post लिखने वाले से approve करने वाले तक कैसे जाता है: editor Needs approval चालू करता है, post Awaiting approval और Approvals पर रुकता है, और manager उसे edit, approve या note के साथ reject करता है।",
+  "covers": [
+    {
+      "topic": "Approval flow क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: कुछ भी बिना review नहीं जाता",
+      "start": 11.9,
+      "time": "0:11",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: editor लिखता है, manager तय करता है",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s03"
+    },
+    {
+      "topic": "Editor: approval के लिए भेजें",
+      "start": 22.2,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "Manager: edit, approve या reject",
+      "start": 34.1,
+      "time": "0:34",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: approval वाले posts",
+      "start": 51.5,
+      "time": "0:51",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 80.2,
+  "title": "Editors और managers का approval flow",
+  "description": "Post लिखने वाले से approve करने वाले तक कैसे जाता है: editor Needs approval चालू करता है, post Awaiting approval और Approvals पर रुकता है, और manager उसे edit, approve या note के साथ reject करता है।",
+  "labels": [
+    "Marketing",
+    "approvals",
+    "editors",
+    "managers",
+    "workflow"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 11.62,
+      "time": "0:11",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 18.08,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 21.85,
+      "time": "0:21",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 51.24,
+      "time": "0:51",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 70.79,
+      "time": "1:10",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_scheduled_posts",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_update_scheduled_social_post",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List posts awaiting approval.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-031.hi.1080p.mp4",
+    "MKT-031.hi.720p.mp4",
+    "MKT-031.hi.480p.mp4",
+    "MKT-031.hi.360p.mp4",
+    "MKT-031.hi.srt",
+    "MKT-031.hi.vtt",
+    "MKT-031.hi.transcript.txt",
+    "MKT-031.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-031.hi.1080p.mp4",
+      "bytes": 10222240
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-031.hi.720p.mp4",
+      "bytes": 4764078
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-031.hi.480p.mp4",
+      "bytes": 2707108
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-031.hi.360p.mp4",
+      "bytes": 1759129
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No post is waiting for approval on production and making one would write a post, so the hand-off (send for approval, approve, reject with a note) is explained over the empty Awaiting approval view and the Approvals page. The exact approve input of the MCP tool is unverified. Record with two staging posts if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T15:07:43.990Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

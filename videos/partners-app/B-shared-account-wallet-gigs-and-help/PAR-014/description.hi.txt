@@ -1,0 +1,17 @@
+Verification 1: identity, address, e-mail, phone
+
+Verification पेज के पहले cards: Identity document upload, Address, Email, Phone और WhatsApp codes, status chips और payouts से पहले admin approval क्यों ज़रूरी है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:10 MCP से कैसे करें
+1:23 समापन
+
+MCP tools: 
+सैंपल प्रॉम्प्ट: "इस फीचर के लिए कोई MCP tool नहीं"
+
+#Duncit #PartnersApp #verification #identity #address #phone

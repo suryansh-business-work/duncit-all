@@ -1,0 +1,17 @@
+MCP in practice 2: give a role safely, with your yes
+
+A write prompt that adds one role to one user and waits for your confirmation. You see the Access tab and the Manage Roles dialog (opened, never saved), then how the assistant finds the user and the role key, shows what will change, waits for your yes, and leaves a reason in the change log.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:29 Who uses it
+0:38 What you can do
+1:08 Do it with MCP
+1:30 Outro
+
+MCP tools: users_user (read-only), users_roles (read-only), users_add_user_role (writes)
+Sample prompt: "Add the SUPPORT_USER role to dummy.user@example.com. Show me what will change and wait for my yes."
+
+#Duncit #Admin #MCP #roles #access #confirmation #write

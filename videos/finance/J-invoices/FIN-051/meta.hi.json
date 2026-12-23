@@ -1,0 +1,162 @@
+{
+  "id": "FIN-051",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "J",
+    "name": "इनवॉइस"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Business Identity में वे कानूनी जानकारियाँ हैं जो Duncit के हर tax invoice और इवेंट टिकट पर छपती हैं: बिज़नेस का नाम, पता, GSTIN, लोगो, document heading, currency symbol, invoice prefix, support संपर्क, terms और footer note। इस वीडियो में हर फ़ील्ड और उसके बगल का live preview दिखाया गया है। कुछ सेव नहीं किया गया, और payment mode स्विच को छुआ नहीं गया।",
+  "covers": [
+    {
+      "topic": "हर इनवॉइस पर छपने वाली पहचान",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "एक ही जगह क्यों",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance manager",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "फ़ील्ड और live preview",
+      "start": 39,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_finance_settings",
+      "start": 90.9,
+      "time": "1:30",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 123.73,
+  "title": "बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू",
+  "description": "Business Identity में वे कानूनी जानकारियाँ हैं जो Duncit के हर tax invoice और इवेंट टिकट पर छपती हैं: बिज़नेस का नाम, पता, GSTIN, लोगो, document heading, currency symbol, invoice prefix, support संपर्क, terms और footer note। इस वीडियो में हर फ़ील्ड और उसके बगल का live preview दिखाया गया है। कुछ सेव नहीं किया गया, और payment mode स्विच को छुआ नहीं गया।",
+  "labels": [
+    "Finance",
+    "invoices",
+    "business identity",
+    "GSTIN",
+    "live preview",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.64,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 32.53,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.74,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 90.64,
+      "time": "1:30",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 116.39,
+      "time": "1:56",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_finance_settings",
+      "mode": "R"
+    },
+    {
+      "name": "finance_update_finance_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Read the invoice identity settings and tell me the invoice prefix and support email.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-051.hi.1080p.mp4",
+    "FIN-051.hi.720p.mp4",
+    "FIN-051.hi.480p.mp4",
+    "FIN-051.hi.360p.mp4",
+    "FIN-051.hi.srt",
+    "FIN-051.hi.vtt",
+    "FIN-051.hi.transcript.txt",
+    "FIN-051.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-051.hi.1080p.mp4",
+      "bytes": 13992215
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-051.hi.720p.mp4",
+      "bytes": 6866640
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-051.hi.480p.mp4",
+      "bytes": 3909614
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-051.hi.360p.mp4",
+      "bytes": 2555570
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#0: anchor \"Legal name\" not found in the hi narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "Save changes was only pointed at, never pressed, because the identity is printed on every real invoice. The Payment processing switch (Dummy payment mode) sits on this page and is shown ON on production; it was only read aloud as a warning and never touched. Record on staging if a saved change must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T12:51:08.391Z",
+  "playlist_dir": "J-invoices"
+}

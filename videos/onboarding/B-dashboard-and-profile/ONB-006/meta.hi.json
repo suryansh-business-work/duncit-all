@@ -1,0 +1,172 @@
+{
+  "id": "ONB-006",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "डैशबोर्ड और प्रोफ़ाइल"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Dashboard onboarding का एक-स्क्रीन overview है। आप छह KPI tiles, tile से उसकी list खुलना, और हर kind की Requested meetings वाली meeting schedule strip देखेंगे, फिर वह prompt जो वही संख्याएँ पढ़ता है।",
+  "covers": [
+    {
+      "topic": "The Dashboard overview",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: see what needs action first",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 22,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "KPI tiles; a tile opens its list",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Meeting schedule strip",
+      "start": 46.4,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: hosts_hosts, venues_venues, partner_brand_ecomm_brands, onboarding_onboarding_meetings",
+      "start": 59.9,
+      "time": "0:59",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 85.37,
+  "title": "डैशबोर्ड: KPI टाइल और मीटिंग रिक्वेस्ट स्ट्रिप",
+  "description": "Dashboard onboarding का एक-स्क्रीन overview है। आप छह KPI tiles, tile से उसकी list खुलना, और हर kind की Requested meetings वाली meeting schedule strip देखेंगे, फिर वह prompt जो वही संख्याएँ पढ़ता है।",
+  "labels": [
+    "Onboarding",
+    "dashboard",
+    "KPI",
+    "pending review",
+    "meetings"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.19,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.68,
+      "time": "0:21",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 25.42,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 59.57,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 80.48,
+      "time": "1:20",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "hosts_hosts",
+      "mode": "R"
+    },
+    {
+      "name": "venues_venues",
+      "mode": "R"
+    },
+    {
+      "name": "partner_brand_ecomm_brands",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_onboarding_meetings",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "How many hosts, venues and brands are submitted and waiting, and how many meeting requests are open per kind?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-006.hi.1080p.mp4",
+    "ONB-006.hi.720p.mp4",
+    "ONB-006.hi.480p.mp4",
+    "ONB-006.hi.360p.mp4",
+    "ONB-006.hi.srt",
+    "ONB-006.hi.vtt",
+    "ONB-006.hi.transcript.txt",
+    "ONB-006.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-006.hi.1080p.mp4",
+      "bytes": 11328519
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-006.hi.720p.mp4",
+      "bytes": 5394402
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-006.hi.480p.mp4",
+      "bytes": 3077799
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-006.hi.360p.mp4",
+      "bytes": 1992574
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:09:10.752Z",
+  "playlist_dir": "B-dashboard-and-profile"
+}

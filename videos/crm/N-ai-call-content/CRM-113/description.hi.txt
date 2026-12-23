@@ -1,0 +1,17 @@
+AI कॉल वर्कफ़्लो: लिस्ट और एक्टिव
+
+Dynamic Content उन call workflows की list है जिन्हें AI हर AI call पर follow कर सकता है: steps और branches में बनाई गई बातचीत। उन्हें search कीजिए, हर एक की entry conditions पढ़िए, देखिए कौन-से on हैं, एक को edit के लिए खोलिए, और जानिए delete करने से पहले क्या पूछा जाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:21 यह क्यों है
+0:35 कौन इस्तेमाल करता है
+0:46 आप क्या कर सकते हैं
+1:50 MCP से कैसे करें
+2:12 समापन
+
+MCP tools: crm_crm_call_workflows (सिर्फ़ पढ़ना), crm_set_crm_call_workflow_active (बदलाव), crm_delete_crm_call_workflow (बदलाव)
+सैंपल प्रॉम्प्ट: "List active call workflows."
+
+#Duncit #CRM #AIcalls #dynamiccontent #workflow #active #MCP

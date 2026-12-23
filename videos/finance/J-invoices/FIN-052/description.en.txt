@@ -1,0 +1,17 @@
+Venue, Host and Product invoice templates
+
+Duncit sends three kinds of invoice, and each has its own template page: Venue Invoice for the venue owner, Host Invoice for the host and Product Invoice for each product seller. Every page has a document heading, terms and conditions, a footer note and an email covering note. This video shows all three pages. Nothing was saved.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:28 Who uses it
+0:33 What you can do
+1:21 Do it with MCP
+1:39 Outro
+
+MCP tools: finance_finance_settings (read-only), finance_update_finance_settings (writes)
+Sample prompt: "Show the host invoice terms text. Do not change it."
+
+#Duncit #Finance #invoices #venueinvoice #hostinvoice #productinvoice #MCP

@@ -1,0 +1,176 @@
+{
+  "id": "CRM-104",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "L",
+    "name": "डेटा और सेटिंग्स"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "अपने custom CRM fields का क्रम, बंद करना और edit।",
+  "covers": [
+    {
+      "topic": "Dynamic Fields की list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Type, hint, required और कहाँ लागू",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Arrows और drag से क्रम",
+      "start": 49.4,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "Active switch",
+      "start": 68.1,
+      "time": "1:08",
+      "seg": "s06"
+    },
+    {
+      "topic": "Edit और delete",
+      "start": 81.8,
+      "time": "1:21",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: list, update, reorder, delete",
+      "start": 103.3,
+      "time": "1:43",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 132.93,
+  "title": "डायनामिक फ़ील्ड: क्रम, एक्टिव और कहाँ दिखें",
+  "description": "हर dynamic field अपना type, जिन lead types पर वह दिखता है, और एक Active switch दिखाता है। Fields का क्रम arrows या drag से बदलिए, एक को वहीं edit कीजिए, या confirmation के बाद delete कीजिए।",
+  "labels": [
+    "CRM",
+    "dynamic fields",
+    "settings",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.19,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.62,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.5,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 103.03,
+      "time": "1:43",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 127.2,
+      "time": "2:07",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_dynamic_fields",
+      "mode": "R"
+    },
+    {
+      "name": "crm_update_crm_dynamic_field",
+      "mode": "W"
+    },
+    {
+      "name": "crm_reorder_crm_dynamic_fields",
+      "mode": "W"
+    },
+    {
+      "name": "crm_delete_crm_dynamic_field",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Move field Reels up.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-104.hi.1080p.mp4",
+    "CRM-104.hi.720p.mp4",
+    "CRM-104.hi.480p.mp4",
+    "CRM-104.hi.360p.mp4",
+    "CRM-104.hi.srt",
+    "CRM-104.hi.vtt",
+    "CRM-104.hi.transcript.txt",
+    "CRM-104.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-104.hi.1080p.mp4",
+      "bytes": 14834653
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-104.hi.720p.mp4",
+      "bytes": 7019877
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-104.hi.480p.mp4",
+      "bytes": 4130462
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-104.hi.360p.mp4",
+      "bytes": 2689704
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "These are the real production fields. The reorder arrows and the Active switch save at once, so they were only pointed at. The pencil was pressed to show the edit form and Cancel was pressed; the bin was pressed to show its confirmation and Cancel was pressed: nothing was changed."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T16:04:18.389Z",
+  "playlist_dir": "L-data-and-settings"
+}

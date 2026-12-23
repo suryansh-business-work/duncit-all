@@ -1,0 +1,17 @@
+Admin पोर्टल टूर: साइन-इन, रोल्स, Hub और साइडबार
+
+admin.duncit.com का पहला परिचय: लोग, शहर, catalog और हर Duncit ऐप के look का control room। आप देखेंगे कि कौन साइन इन कर सकता है, बिना admin रोल वाले अकाउंट पर access denied मैसेज, साइन-इन फ़ॉर्म, पाँच tiles वाला Hub, साइडबार ग्रुप और हेडर search।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:35 कौन इस्तेमाल करता है
+0:58 आप क्या कर सकते हैं
+2:16 MCP से कैसे करें
+2:36 समापन
+
+MCP tools: mcp_whoami (सिर्फ़ पढ़ना), users_roles (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Who am I on Duncit, and which consoles and roles do I have?"
+
+#Duncit #Admin #portaltour #signin #roles #Hub #sidebar #gettingstarted

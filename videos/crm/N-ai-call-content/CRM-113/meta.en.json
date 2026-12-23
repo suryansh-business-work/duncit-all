@@ -1,0 +1,168 @@
+{
+  "id": "CRM-113",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "N",
+    "name": "AI call content"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Find, switch on or off, edit and delete AI call workflows.",
+  "covers": [
+    {
+      "topic": "Dynamic Content list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Name, entry conditions and search",
+      "start": 45.7,
+      "time": "0:45",
+      "seg": "s04"
+    },
+    {
+      "topic": "Active switch",
+      "start": 63.9,
+      "time": "1:03",
+      "seg": "s05"
+    },
+    {
+      "topic": "Edit and delete asks first",
+      "start": 80.2,
+      "time": "1:20",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: list, switch and delete",
+      "start": 106.8,
+      "time": "1:46",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 133.8,
+  "title": "AI call workflows: list and active toggle",
+  "description": "Dynamic Content lists the call workflows the AI can follow on every AI call: conversations drawn as steps and branches. Search them, read each one's entry conditions, see which are switched on, open one to edit, and see what deleting asks first.",
+  "labels": [
+    "CRM",
+    "AI calls",
+    "dynamic content",
+    "workflow",
+    "active",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 22.26,
+      "time": "0:22",
+      "title": "Why it exists"
+    },
+    {
+      "start": 34.77,
+      "time": "0:34",
+      "title": "Who uses it"
+    },
+    {
+      "start": 45.38,
+      "time": "0:45",
+      "title": "What you can do"
+    },
+    {
+      "start": 106.49,
+      "time": "1:46",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 128.2,
+      "time": "2:08",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_call_workflows",
+      "mode": "R"
+    },
+    {
+      "name": "crm_set_crm_call_workflow_active",
+      "mode": "W"
+    },
+    {
+      "name": "crm_delete_crm_call_workflow",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List active call workflows.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-113.en.1080p.mp4",
+    "CRM-113.en.720p.mp4",
+    "CRM-113.en.480p.mp4",
+    "CRM-113.en.360p.mp4",
+    "CRM-113.en.srt",
+    "CRM-113.en.vtt",
+    "CRM-113.en.transcript.txt",
+    "CRM-113.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-113.en.1080p.mp4",
+      "bytes": 13941492
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-113.en.720p.mp4",
+      "bytes": 6841573
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-113.en.480p.mp4",
+      "bytes": 4000863
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-113.en.360p.mp4",
+      "bytes": 2610650
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The workflow shown is \"Demo - Venue owner follow-up\", created for these videos and kept switched off so no real AI call uses it. The Active switch was only pointed at, never flipped. The delete bin was pressed to show the confirmation, and Cancel was pressed: nothing was deleted."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T14:07:06.675Z",
+  "playlist_dir": "N-ai-call-content"
+}

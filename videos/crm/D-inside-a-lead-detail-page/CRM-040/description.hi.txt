@@ -1,0 +1,17 @@
+@मेंशन के साथ मैन्युअल लॉग
+
+टीम की लीड पर लिखी नोट्स, दिन के हिसाब से, सबसे नई पहले, @mentions और time-range फ़िल्टर के साथ। New log पर सिर्फ़ इशारा किया गया है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+0:53 MCP से कैसे करें
+1:10 समापन
+
+MCP tools: crm_add_crm_manual_log (बदलाव), crm_update_crm_manual_log (बदलाव), crm_delete_crm_manual_log (बदलाव)
+सैंपल प्रॉम्प्ट: "Add a note: spoke to the owner, wants a demo on Monday."
+
+#Duncit #CRM #Manuallogs #notes #mention #MCP

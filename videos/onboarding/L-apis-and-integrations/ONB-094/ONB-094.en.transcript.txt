@@ -1,0 +1,21 @@
+Integration logs
+ONB-094 · EN
+
+[0:05] What it is
+Integration Logs is the shared table of every API request, callback, WhatsApp message and booking event, with credentials and contact details masked.
+
+[0:16] Why it exists
+When an applicant says a message did not arrive, the log shows what happened, how long it took and what went wrong.
+
+[0:24] What it is used for
+Onboarding managers and the tech team.
+
+[0:28] What you can do
+Columns show when, the type, the status, the source, the integration, the event, the reference, the duration and the error. Filter by type, status or source, and sort a column by clicking its header.
+Open a row's details drawer to read the whole call, the request number and the error text. Search finds a reference, a correlation id, a meeting number or an error.
+
+[0:56] Do it with MCP
+Ask for failed integration calls from the last day. The assistant reads them with onboarding onboarding integration logs table, which only reads. Credentials and contact details are already masked in the result.
+
+[1:13] Outro
+Thanks for watching.

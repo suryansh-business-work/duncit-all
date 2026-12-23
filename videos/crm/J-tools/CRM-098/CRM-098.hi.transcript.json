@@ -1,0 +1,70 @@
+{
+  "id": "CRM-098",
+  "lang": "hi",
+  "duration": 122.03,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.77,
+      "text": "Move leads एक guided tool है जो leads को उनके असली lead type के नीचे रखता है। जैसे venue lead के रूप में save हुआ host, host list में चला जाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.43,
+      "end": 27.63,
+      "text": "आप ग़लत रखी lead को बिना कुछ खोए ठीक करते हैं: हर contact, status, owner, call, email, reminder और image उसके साथ जाती है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.29,
+      "end": 32.36,
+      "text": "CRM managers, जो ग़लत lead type को ठीक करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.02,
+      "end": 42.31,
+      "text": "ऊपर का panel तीन steps बताता है। Start tour page के हर हिस्से की ओर इशारा करता है, और आप उसे कभी भी skip कर सकते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.86,
+      "end": 63.78,
+      "text": "Move from वह lead type है जो leads अभी हैं, और Move to वह जो वे बनेंगी। पाँच types हैं: venue, host, ecomm, creator और community। Reason वैकल्पिक है, और हर moved lead के notes में save होता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 65.51,
+      "end": 86.36,
+      "text": "नीचे चुने हुए type की leads की list है। Search उन्हें name, city, phone या email से ढूँढता है। जिन leads को move करना है उन पर tick कीजिए, सौ तक, और Move 1 lead चालू हो जाता है। वही button उन्हें move करता है, और हम यहीं रुक जाते हैं, इसलिए कुछ नहीं बदलता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 87.02,
+      "end": 97.21,
+      "text": "जिस चीज़ के लिए नए type में कोई field नहीं है, वह lead के notes में रखी जाती है, और नए type के हिसाब से उसका quality score फिर से निकाला जाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 97.86,
+      "end": 114.77,
+      "text": "MCP में पूछिए: venue के रूप में रखी इन तीन host leads को move करो। list_crm_leads_to_move leads ढूँढता है, और move_crm_leads उन्हें move करता है, सिर्फ़ आपके हाँ कहने के बाद। फिर वह हर lead का नतीजा बताता है।"
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 116.44,
+      "end": 121.13,
+      "text": "अगले वीडियो में: Reminders calendar। धन्यवाद।"
+    }
+  ]
+}

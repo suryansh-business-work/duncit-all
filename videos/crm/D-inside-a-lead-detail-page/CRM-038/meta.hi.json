@@ -1,0 +1,167 @@
+{
+  "id": "CRM-038",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "लीड के अंदर (डिटेल पेज)"
+  },
+  "order": 25,
+  "language": "hi",
+  "summary": "लीड की वेबसाइट के पेज कैसे स्क्रैप और पढ़े जाते हैं, और MCP tool।",
+  "covers": [
+    {
+      "topic": "Website टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Scrape pages",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Fetch all और पेज कंटेंट",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: वेबसाइट पेज",
+      "start": 50.3,
+      "time": "0:50",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 68.9,
+  "title": "वेबसाइट टैब: लीड की साइट स्क्रैप और पढ़ें",
+  "description": "Website टैब लीड की वेबसाइट और उससे सेव किए गए पेज दिखाता है। Scrape pages और Fetch all पर सिर्फ़ इशारा किया गया है; कुछ fetch नहीं हुआ।",
+  "labels": [
+    "CRM",
+    "Website",
+    "scrape",
+    "pages",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.71,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.92,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 27.01,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 50.01,
+      "time": "0:50",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 63.64,
+      "time": "1:03",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "website_crm_website_pages",
+      "mode": "R"
+    },
+    {
+      "name": "website_crm_scrape_website_pages",
+      "mode": "W"
+    },
+    {
+      "name": "website_crm_fetch_website_page_content",
+      "mode": "W"
+    },
+    {
+      "name": "website_crm_delete_website_page",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Scrape up to 5 pages of this lead site and summarise.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-038.hi.1080p.mp4",
+    "CRM-038.hi.720p.mp4",
+    "CRM-038.hi.480p.mp4",
+    "CRM-038.hi.360p.mp4",
+    "CRM-038.hi.srt",
+    "CRM-038.hi.vtt",
+    "CRM-038.hi.transcript.txt",
+    "CRM-038.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-038.hi.1080p.mp4",
+      "bytes": 9225113
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-038.hi.720p.mp4",
+      "bytes": 4236975
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-038.hi.480p.mp4",
+      "bytes": 2377186
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-038.hi.360p.mp4",
+      "bytes": 1549361
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0: anchor \"lead\" not found in the hi narration",
+      "s04#0: anchor \"Website\" not found in the hi narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T12:40:28.377Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

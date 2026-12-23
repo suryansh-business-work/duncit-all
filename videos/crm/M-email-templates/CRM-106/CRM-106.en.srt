@@ -1,0 +1,147 @@
+1
+00:00:05,843 --> 00:00:07,868
+This is the template editor.
+
+2
+00:00:08,543 --> 00:00:11,493
+At the top are the name,
+slug and subject.
+
+3
+00:00:12,168 --> 00:00:17,198
+Below, on the left, is the email written
+in MJML, and on the right,
+
+4
+00:00:17,218 --> 00:00:18,906
+a live preview of it.
+
+5
+00:00:19,682 --> 00:00:25,220
+MJML turns a few simple blocks into an
+email that looks right in every mail app,
+
+6
+00:00:25,257 --> 00:00:30,469
+and the AI can write those blocks for you,
+so a good looking email takes minutes.
+
+7
+00:00:31,264 --> 00:00:35,152
+Sales and operations people who write the
+emails sent to leads.
+
+8
+00:00:35,941 --> 00:00:37,979
+Name is what your team sees.
+
+9
+00:00:38,641 --> 00:00:42,546
+Slug is what the code uses,
+and it cannot be changed after the
+
+10
+00:00:42,566 --> 00:00:44,079
+template is created.
+
+11
+00:00:44,729 --> 00:00:49,779
+Subject can hold placeholders in double
+braces, which are filled in from the lead.
+
+12
+00:00:50,569 --> 00:00:56,019
+MJML source is the email itself:
+sections, columns, text and buttons.
+
+13
+00:00:56,694 --> 00:00:58,682
+Four tools sit above it.
+
+14
+00:00:59,307 --> 00:01:01,844
+Format and tidy cleans up the code.
+
+15
+00:01:02,531 --> 00:01:04,982
+Verify MJML checks it.
+
+16
+00:01:05,594 --> 00:01:07,882
+Image library adds pictures.
+
+17
+00:01:08,544 --> 00:01:10,869
+The last one writes with AI.
+
+18
+00:01:11,544 --> 00:01:14,782
+Verify now says the MJML looks good.
+
+19
+00:01:15,581 --> 00:01:19,194
+Create or update with AI opens a prompt
+box.
+
+20
+00:01:19,856 --> 00:01:25,956
+Describe the email, then Apply asks the AI
+to write the MJML, using the CRM
+
+21
+00:01:26,194 --> 00:01:29,431
+instructions, your theme and your brand
+images.
+
+22
+00:01:30,081 --> 00:01:33,881
+The result lands in the editor for you to
+review before saving.
+
+23
+00:01:34,556 --> 00:01:37,281
+We cancel here, so nothing is written.
+
+24
+00:01:38,078 --> 00:01:40,390
+The preview follows the MJML.
+
+25
+00:01:41,053 --> 00:01:45,633
+Save stays grey until you change
+something, and Back to templates returns
+
+26
+00:01:45,653 --> 00:01:46,553
+to the list.
+
+27
+00:01:48,502 --> 00:01:52,295
+With MCP, ask: generate a venue intro
+email.
+
+28
+00:01:52,315 --> 00:01:58,815
+crm_generate_crm_email_mjml asks the AI to
+write the MJML and hands it back without
+
+29
+00:01:59,427 --> 00:02:00,402
+saving it.
+
+30
+00:02:00,952 --> 00:02:07,452
+crm_crm_email_template reads a template,
+and crm_update_crm_email_template saves
+
+31
+00:02:07,677 --> 00:02:08,577
+the result.
+
+32
+00:02:10,376 --> 00:02:12,851
+Next, variables and the preview.
+
+33
+00:02:13,514 --> 00:02:14,951
+Thanks for watching.

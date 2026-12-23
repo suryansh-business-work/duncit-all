@@ -1,0 +1,179 @@
+{
+  "id": "ADM-002",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal tour and MCP track"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "The Duncit MCP portal shows how to connect an AI app to the Admin tools. You see the gateway and Admin connector URLs with their tool counts, the step by step guide for Claude and ChatGPT, and the Connections list where an app can be removed again.",
+  "covers": [
+    {
+      "topic": "What MCP is and the Guide page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: your permissions, same audit log",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: admins with the MCP user role",
+      "start": 33.4,
+      "time": "0:33",
+      "seg": "s03"
+    },
+    {
+      "topic": "Gateway and Admin URLs; the Claude and ChatGPT steps",
+      "start": 43.3,
+      "time": "0:43",
+      "seg": "s04"
+    },
+    {
+      "topic": "Connect page: the Admin URL and its tool count",
+      "start": 65.1,
+      "time": "1:05",
+      "seg": "s05"
+    },
+    {
+      "topic": "Connections list and Revoke",
+      "start": 80.2,
+      "time": "1:20",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools",
+      "start": 90.2,
+      "time": "1:30",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 110.97,
+  "title": "Connect Admin to Claude or ChatGPT (MCP setup)",
+  "description": "The Duncit MCP portal shows how to connect an AI app to the Admin tools. You see the gateway and Admin connector URLs with their tool counts, the step by step guide for Claude and ChatGPT, and the Connections list where an app can be removed again.",
+  "labels": [
+    "Admin",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "setup"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.68,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 33.13,
+      "time": "0:33",
+      "title": "Who uses it"
+    },
+    {
+      "start": 42.97,
+      "time": "0:42",
+      "title": "What you can do"
+    },
+    {
+      "start": 89.87,
+      "time": "1:29",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 106.08,
+      "time": "1:46",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_list_tools",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_search_tools",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List the tools you have on the Admin connector, grouped by category.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-002.en.1080p.mp4",
+    "ADM-002.en.720p.mp4",
+    "ADM-002.en.480p.mp4",
+    "ADM-002.en.360p.mp4",
+    "ADM-002.en.srt",
+    "ADM-002.en.vtt",
+    "ADM-002.en.transcript.txt",
+    "ADM-002.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-002.en.1080p.mp4",
+      "bytes": 15264367
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-002.en.720p.mp4",
+      "bytes": 7164192
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-002.en.480p.mp4",
+      "bytes": 3936671
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-002.en.360p.mp4",
+      "bytes": 2493807
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {
+      "SaveShellWorkspaceState": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T12:53:22.301Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track",
+  "needs_decision": "The Claude and ChatGPT screens (add connector, sign-in and the read-only or read and write consent screen) are outside Duncit and cannot be recorded here without changing a real connection. The video shows the Duncit MCP portal Guide, Connect and Connections pages and describes those screens in the narration. Nothing was revoked."
+}

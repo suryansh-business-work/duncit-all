@@ -1,0 +1,102 @@
+1
+00:00:05,847 --> 00:00:10,227
+One prompt that lists every host,
+venue and brand waiting for review,
+
+2
+00:00:10,247 --> 00:00:12,660
+plus the meeting requests still open.
+
+3
+00:00:13,335 --> 00:00:17,897
+These are the same numbers the Dashboard
+shows in the Pending review tile.
+
+4
+00:00:18,689 --> 00:00:21,702
+The morning check normally takes several
+pages.
+
+5
+00:00:22,364 --> 00:00:27,239
+An assistant can read them together and
+rank by how long each has been waiting.
+
+6
+00:00:28,034 --> 00:00:32,772
+Onboarding managers at the start of the
+day, or when they report to the team.
+
+7
+00:00:33,562 --> 00:00:37,279
+In the portal you would open the Hosts
+list and filter to Submitted,
+
+8
+00:00:37,299 --> 00:00:39,937
+then Venues, then each meeting list.
+
+9
+00:00:40,600 --> 00:00:43,562
+The assistant does all of that in one
+answer.
+
+10
+00:00:44,225 --> 00:00:48,392
+Ask for the Submitted queue,
+oldest first, and compare it with the
+
+11
+00:00:48,412 --> 00:00:49,312
+tile.
+
+12
+00:00:49,846 --> 00:00:54,159
+You can ask it to draft a summary for the
+team, but not send it.
+
+13
+00:00:54,759 --> 00:00:59,113
+And if you want one host approved,
+it will ask for your yes first,
+
+14
+00:00:59,134 --> 00:01:02,359
+because approving sends a welcome to a
+real person.
+
+15
+00:01:03,034 --> 00:01:05,359
+Say no, and nothing changes.
+
+16
+00:01:06,160 --> 00:01:11,015
+The prompt asks for the waiting queue,
+oldest first, and says do not approve
+
+17
+00:01:11,035 --> 00:01:11,935
+anything.
+
+18
+00:01:12,523 --> 00:01:18,065
+The assistant calls hosts hosts table,
+venues venues table, partner brand ecomm
+
+19
+00:01:18,085 --> 00:01:21,748
+brands table, and onboarding onboarding
+meetings table.
+
+20
+00:01:22,410 --> 00:01:23,697
+They only read.
+
+21
+00:01:24,348 --> 00:01:29,697
+Hosts approve host changes data and always
+asks for your confirmation first.
+
+22
+00:01:31,512 --> 00:01:32,950
+Thanks for watching.

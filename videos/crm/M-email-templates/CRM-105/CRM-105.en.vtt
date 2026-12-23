@@ -1,0 +1,138 @@
+WEBVTT
+
+1
+00:00:05.847 --> 00:00:10.147
+Email Templates is where the CRM keeps its
+outreach emails.
+
+2
+00:00:10.822 --> 00:00:16.452
+Each template is written in MJML and can
+use lead variables, such as the venue name
+
+3
+00:00:16.472 --> 00:00:17.909
+or the contact name.
+
+4
+00:00:18.705 --> 00:00:23.798
+Ready-made templates make every email to a
+lead consistent and quick to send,
+
+5
+00:00:23.818 --> 00:00:26.693
+instead of writing each one from scratch.
+
+6
+00:00:27.490 --> 00:00:32.357
+Sales and operations people who email
+leads, and managers who keep the templates
+
+7
+00:00:32.377 --> 00:00:33.277
+tidy.
+
+8
+00:00:33.907 --> 00:00:36.744
+Search by name, slug or subject.
+
+9
+00:00:37.407 --> 00:00:40.724
+The table shows the name,
+the slug the code uses,
+
+10
+00:00:40.744 --> 00:00:44.612
+who the template is for,
+its subject, whether it is Active,
+
+11
+00:00:44.632 --> 00:00:46.670
+and when it was last updated.
+
+12
+00:00:47.466 --> 00:00:51.746
+The toolbar picks columns,
+changes row density, shows history,
+
+13
+00:00:51.766 --> 00:00:54.304
+downloads the list and refreshes it.
+
+14
+00:00:54.903 --> 00:00:58.746
+The Settings button, top right,
+opens the brand images,
+
+15
+00:00:58.766 --> 00:01:02.679
+theme and AI instructions for every CRM
+email.
+
+16
+00:01:03.483 --> 00:01:08.426
+New template asks who the template is for:
+venue leads, host leads,
+
+17
+00:01:08.446 --> 00:01:11.771
+ecomm leads, or static with no variables.
+
+18
+00:01:12.433 --> 00:01:15.146
+Pick one and Create starts the template.
+
+19
+00:01:15.821 --> 00:01:18.133
+We only look, then cancel.
+
+20
+00:01:18.930 --> 00:01:24.023
+On each row the pencil opens the template
+to edit, and the bin deletes it after
+
+21
+00:01:24.043 --> 00:01:24.943
+asking.
+
+22
+00:01:25.418 --> 00:01:30.098
+Open one, and the editor has the MJML
+source, a live preview,
+
+23
+00:01:30.118 --> 00:01:34.418
+variables, attachments,
+a test send and the Active switch.
+
+24
+00:01:35.211 --> 00:01:39.824
+With MCP, ask: create a static template
+named Intro.
+
+25
+00:01:40.486 --> 00:01:45.399
+crm_crm_email_templates_table lists and
+searches the templates.
+
+26
+00:01:46.048 --> 00:01:51.886
+crm_create_crm_email_template creates one,
+and needs a slug, a name,
+
+27
+00:01:51.923 --> 00:01:54.111
+a subject and the MJML.
+
+28
+00:01:54.786 --> 00:01:57.774
+Anything missing is asked for,
+never guessed.
+
+29
+00:01:59.590 --> 00:02:02.840
+Next, the editor and Create with AI.
+
+30
+00:02:03.503 --> 00:02:04.940
+Thanks for watching.

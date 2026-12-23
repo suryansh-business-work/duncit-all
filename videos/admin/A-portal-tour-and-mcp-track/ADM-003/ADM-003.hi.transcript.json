@@ -1,0 +1,56 @@
+{
+  "id": "ADM-003",
+  "lang": "hi",
+  "duration": 120.99,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 20.31,
+      "text": "ये हर MCP call के guard rails हैं: एक reason, एक confirmation, और आपकी अपनी permissions। Tools page हर tool, उसका risk, और क्या उसे आपकी confirmation चाहिए, यह दिखाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.97,
+      "end": 36.16,
+      "text": "क्यों? ताकि AI कोई ज़रूरी field न छोड़ सके, कोई value न गढ़े, और आपकी अपनी seat से आगे कुछ न करे। यह server लागू करता है, इसलिए बटन छिपाना कभी अकेली सुरक्षा नहीं होती।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 36.82,
+      "end": 44.94,
+      "text": "जो भी Admin MCP जोड़ता है उसे यह पता होना चाहिए, और audit करने वाले reviewers भी यही pages इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 45.6,
+      "end": 69.4,
+      "text": "वह tool खोजिए जो user को delete करता है। उस पर Destructive लिखा है और उसे आपकी OK चाहिए। हर write को एक reason चाहिए, जो log में सेव होता है। Delete तब तक refuse होता है जब तक आप हाँ न कहें। और कोई value कम हो तो असिस्टेंट को आपसे पूछना होता है। वह अंदाज़ा नहीं लगाता।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 70.05,
+      "end": 91.72,
+      "text": "Settings में kill switches हैं। Allow write tools एक साथ हर write रोक सकता है, जबकि पढ़ना चलता रहता है। Injection guard उन arguments को रोकता है जो छिपे निर्देश जैसे दिखते हैं। Activity page हर call को दिए गए reason के साथ दिखाता है। आप किसी app को read-only भी जोड़ सकते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 92.53,
+      "end": 114.71,
+      "text": "MCP से आज़माइए। असिस्टेंट से कहिए कि user को delete करने वाले tool के बारे में बताए। वह mcp describe tool चलाता है, और बताता है कि यह destructive है और इसे reason और आपकी हाँ चाहिए। Mcp my usage आपकी अपनी calls दिखाता है। Delete खुद call नहीं होता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 116.39,
+      "end": 118.49,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

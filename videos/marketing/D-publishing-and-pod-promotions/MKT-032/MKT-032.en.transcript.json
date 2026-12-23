@@ -1,0 +1,56 @@
+{
+  "id": "MKT-032",
+  "lang": "en",
+  "duration": 96.36,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 11.83,
+      "text": "Select posts turns the calendar into a picker, so you can act on many posts at once."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.49,
+      "end": 21.48,
+      "text": "Why? When a campaign shifts, twenty posts may need to move. Doing them one by one is slow and easy to get wrong."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.14,
+      "end": 27.57,
+      "text": "Managers use it most, and only managers can also delete from the networks."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.22,
+      "end": 38.59,
+      "text": "In this mode, pressing a post ticks it instead of opening it. As soon as one is ticked, the bulk bar shows how many are picked and what you can do with them."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.24,
+      "end": 55.5,
+      "text": "From the bar: add labels, reschedule them by a number of days, move them back to drafts, check their quality, or delete them. A manager can tick also delete from the networks. We only look, then leave select mode."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.35,
+      "end": 85.93,
+      "text": "With MCP, ask: label these posts Diwali and move the Friday ones one day later. The assistant uses marketing_label_social_posts and marketing_reschedule_social_posts. marketing_move_social_posts_to_drafts and marketing_check_social_posts_quality also act on many, and marketing_delete_social_calendar_posts asks you to confirm."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 87.6,
+      "end": 95.46,
+      "text": "Next, Post drawer: insights, edit, duplicate and drag to another day. Thanks for watching."
+    }
+  ]
+}

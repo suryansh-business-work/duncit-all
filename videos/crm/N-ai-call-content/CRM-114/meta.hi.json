@@ -1,0 +1,167 @@
+{
+  "id": "CRM-114",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "N",
+    "name": "AI कॉल कंटेंट"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "AI call workflow के steps जोड़िए और भरिए।",
+  "covers": [
+    {
+      "topic": "Palette, canvas और side panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "छह steps",
+      "start": 40.5,
+      "time": "0:40",
+      "seg": "s04"
+    },
+    {
+      "topic": "Say step जोड़िए और भरिए",
+      "start": 66.6,
+      "time": "1:06",
+      "seg": "s05"
+    },
+    {
+      "topic": "Ask, Read data और Action की settings",
+      "start": 82.8,
+      "time": "1:22",
+      "seg": "s06"
+    },
+    {
+      "topic": "Fit View और save",
+      "start": 110.3,
+      "time": "1:50",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: workflow save करना",
+      "start": 131.5,
+      "time": "2:11",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 155.57,
+  "title": "वर्कफ़्लो बिल्डर (1/2): नोड और पैलेट",
+  "description": "Workflow builder में steps का palette, एक canvas और एक side panel है। वे छह steps देखिए जो आप जोड़ सकते हैं (Say, Ask, Read data, Condition, Action और End), उन्हें button से जोड़िए, side panel में हर एक की ज़रूरी जानकारी भरिए, और पूरी drawing को नज़र में लाइए।",
+  "labels": [
+    "CRM",
+    "AI calls",
+    "dynamic content",
+    "workflow builder",
+    "nodes",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.97,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 32.94,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 40.21,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 131.17,
+      "time": "2:11",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 147.87,
+      "time": "2:27",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_save_crm_call_workflow",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Save this workflow.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-114.hi.1080p.mp4",
+    "CRM-114.hi.720p.mp4",
+    "CRM-114.hi.480p.mp4",
+    "CRM-114.hi.360p.mp4",
+    "CRM-114.hi.srt",
+    "CRM-114.hi.vtt",
+    "CRM-114.hi.transcript.txt",
+    "CRM-114.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-114.hi.1080p.mp4",
+      "bytes": 19938443
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-114.hi.720p.mp4",
+      "bytes": 9449099
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-114.hi.480p.mp4",
+      "bytes": 5110446
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-114.hi.360p.mp4",
+      "bytes": 3218263
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 24
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Recorded on an unsaved new workflow: steps were added and typed into on the page only. Nothing was saved, so no new workflow was created by this recording. The MCP card shows the result of the real call that created the switched-off Demo workflow used in these videos.",
+    "Bug B-027: steps added with the palette buttons land below the visible canvas, so the video presses Fit View."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:32:50.723Z",
+  "playlist_dir": "N-ai-call-content"
+}

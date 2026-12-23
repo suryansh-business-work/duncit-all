@@ -1,0 +1,17 @@
+The Social Calendar: views and filters
+
+Publishing › Calendar: the network filter, Month, Week and Day, the Queue, Awaiting approval, Drafts, Sent and Quality views, and the search, status, label and quality filters.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:25 Who uses it
+0:29 What you can do
+1:05 Do it with MCP
+1:24 Outro
+
+MCP tools: marketing_social_calendar (read-only), marketing_social_scheduled_posts (read-only), marketing_social_weekly_goals (read-only)
+Sample prompt: "What is scheduled on Instagram next week?"
+
+#Duncit #Marketing #socialcalendar #publishing #scheduling #filters

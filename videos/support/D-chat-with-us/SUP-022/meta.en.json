@@ -1,0 +1,161 @@
+{
+  "id": "SUP-022",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Chat with Us"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "The Create user account dialog lets an agent open a member account for someone who is on the phone or in a chat. You see the fields, the temporary password rule, and what happens after Create account.",
+  "covers": [
+    {
+      "topic": "Create user account dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: help a caller without an account",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Fields and the temporary password rule",
+      "start": 31.3,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "Create account disabled until valid; duplicate error; Close",
+      "start": 45.7,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_support_create_user",
+      "start": 61.7,
+      "time": "1:01",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 84.93,
+  "title": "Create an account for a caller",
+  "description": "The Create user account dialog lets an agent open a member account for someone who is on the phone or in a chat. You see the fields, the temporary password rule, and what happens after Create account.",
+  "labels": [
+    "Support",
+    "chat",
+    "create user",
+    "account",
+    "temporary password"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.42,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.36,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 31,
+      "time": "0:31",
+      "title": "What you can do"
+    },
+    {
+      "start": 61.39,
+      "time": "1:01",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 80.04,
+      "time": "1:20",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_support_create_user",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Create an account for a caller: ask me for each missing field, never guess.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-022.en.1080p.mp4",
+    "SUP-022.en.720p.mp4",
+    "SUP-022.en.480p.mp4",
+    "SUP-022.en.360p.mp4",
+    "SUP-022.en.srt",
+    "SUP-022.en.vtt",
+    "SUP-022.en.transcript.txt",
+    "SUP-022.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-022.en.1080p.mp4",
+      "bytes": 7416502
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-022.en.720p.mp4",
+      "bytes": 3727980
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-022.en.480p.mp4",
+      "bytes": 2261181
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-022.en.360p.mp4",
+      "bytes": 1523280
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T12:21:13.237Z",
+  "playlist_dir": "D-chat-with-us",
+  "needs_decision": "No account was created: Create account makes a real member account. The dialog is opened with empty fields and closed with Close. Nothing was typed into it, so no personal detail or password appears."
+}

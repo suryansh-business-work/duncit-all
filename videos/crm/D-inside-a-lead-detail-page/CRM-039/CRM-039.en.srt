@@ -1,0 +1,63 @@
+1
+00:00:05,848 --> 00:00:09,210
+The Reminders tab keeps dated to-dos for
+this lead.
+
+2
+00:00:09,848 --> 00:00:12,273
+It is empty here, and says so.
+
+3
+00:00:13,072 --> 00:00:16,185
+No follow-up is forgotten after a busy
+day.
+
+4
+00:00:16,932 --> 00:00:20,194
+Sales people scheduling the next call or
+visit.
+
+5
+00:00:20,992 --> 00:00:24,505
+Add reminder asks for a date,
+a time and a note.
+
+6
+00:00:25,180 --> 00:00:29,085
+We only point at it here,
+because saving a reminder would write to
+
+7
+00:00:29,105 --> 00:00:30,005
+production.
+
+8
+00:00:30,809 --> 00:00:34,572
+Each reminder can be edited,
+marked done or deleted.
+
+9
+00:00:35,222 --> 00:00:40,552
+All reminders also appear on the Dashboard
+calendar, so the whole team sees what is
+
+10
+00:00:40,572 --> 00:00:41,472
+due.
+
+11
+00:00:41,915 --> 00:00:45,915
+With MCP, crm_crm_reminders lists them.
+
+12
+00:00:46,590 --> 00:00:52,378
+Creating, updating and marking done write,
+and deleting asks you to confirm first.
+
+13
+00:00:54,196 --> 00:00:56,159
+Next, manual logs.
+
+14
+00:00:56,821 --> 00:00:58,259
+Thanks for watching.

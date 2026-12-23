@@ -1,0 +1,160 @@
+{
+  "id": "FIN-059",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "L",
+    "name": "Settings"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Default Deductions holds the numbers that decide what Duncit keeps on every new order: platform fee, host commission, venue commission, venue offer pricing, product commission, club admin cut and the backout deduction. This video explains how pod money flows and each card. Nothing was saved.",
+  "covers": [
+    {
+      "topic": "The defaults for every new order",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one source of numbers",
+      "start": 16,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance managers, with care",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Walk down the cards",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_finance_settings",
+      "start": 99.9,
+      "time": "1:39",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 125.33,
+  "title": "Default Deductions: platform fee and commissions",
+  "description": "Default Deductions holds the numbers that decide what Duncit keeps on every new order: platform fee, host commission, venue commission, venue offer pricing, product commission, club admin cut and the backout deduction. This video explains how pod money flows and each card. Nothing was saved.",
+  "labels": [
+    "Finance",
+    "default deductions",
+    "platform fee",
+    "commission",
+    "settings",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.67,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.83,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.88,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 99.63,
+      "time": "1:39",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 117.35,
+      "time": "1:57",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_finance_settings",
+      "mode": "R"
+    },
+    {
+      "name": "finance_update_finance_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "What are the current platform fee and host and venue commissions? Do not change anything.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-059.en.1080p.mp4",
+    "FIN-059.en.720p.mp4",
+    "FIN-059.en.480p.mp4",
+    "FIN-059.en.360p.mp4",
+    "FIN-059.en.srt",
+    "FIN-059.en.vtt",
+    "FIN-059.en.transcript.txt",
+    "FIN-059.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-059.en.1080p.mp4",
+      "bytes": 14620167
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-059.en.720p.mp4",
+      "bytes": 7087799
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-059.en.480p.mp4",
+      "bytes": 3985957
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-059.en.360p.mp4",
+      "bytes": 2556407
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Save was only pointed at, never pressed: the values apply to every new order on the live platform. Record on staging if a saved change must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:50:31.219Z",
+  "playlist_dir": "L-settings"
+}

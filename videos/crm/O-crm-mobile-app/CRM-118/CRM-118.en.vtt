@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:05.845 --> 00:00:11.420
+On CRM Mobile App, Settings,
+the Sign-in security card has one switch:
+
+2
+00:00:11.483 --> 00:00:15.720
+ask for Security Verification on the
+Duncit CRM app.
+
+3
+00:00:16.506 --> 00:00:20.493
+Security Verification is the extra step
+after sign-in.
+
+4
+00:00:21.169 --> 00:00:25.068
+It adds a safety check on who is using the
+app, and where.
+
+5
+00:00:25.865 --> 00:00:30.465
+CRM managers, who decide the sign-in
+policy for the whole team.
+
+6
+00:00:31.259 --> 00:00:33.247
+Read the hint under the switch.
+
+7
+00:00:33.922 --> 00:00:38.564
+On: after signing in to the app,
+people share their location and accept the
+
+8
+00:00:38.584 --> 00:00:40.622
+notice before the app opens.
+
+9
+00:00:41.297 --> 00:00:44.309
+Off: the app opens straight after sign-in.
+
+10
+00:00:44.984 --> 00:00:46.672
+Right now it is off.
+
+11
+00:00:47.470 --> 00:00:53.412
+The change applies to new sign-ins only,
+and the CRM web portal always asks,
+
+12
+00:00:53.433 --> 00:00:54.345
+either way.
+
+13
+00:00:55.008 --> 00:00:57.170
+Turning it on saves at once.
+
+14
+00:00:57.832 --> 00:01:02.562
+Turning it off asks first:
+stop asking for Security Verification on
+
+15
+00:01:02.582 --> 00:01:03.482
+the app?
+
+16
+00:01:03.933 --> 00:01:07.370
+We do not flip it here,
+it is a security setting.
+
+17
+00:01:08.170 --> 00:01:12.558
+With MCP, ask: is security verification
+on?
+
+18
+00:01:13.220 --> 00:01:16.533
+crm_crm_app_settings reads the switch.
+
+19
+00:01:17.195 --> 00:01:23.233
+crm_update_crm_app_settings changes it,
+and asks for your confirmation first.
+
+20
+00:01:25.039 --> 00:01:28.689
+Next, which Slack channel announces each
+build.
+
+21
+00:01:29.352 --> 00:01:30.789
+Thanks for watching.

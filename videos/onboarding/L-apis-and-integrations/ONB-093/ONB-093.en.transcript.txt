@@ -1,0 +1,22 @@
+Integration health checks
+ONB-093 · EN
+
+[0:05] What it is
+The Health and validation tab shows how each channel is doing, and lets you run checks whenever you want.
+
+[0:12] Why it exists
+Staff learn about a broken channel before applicants do.
+
+[0:17] What it is used for
+Onboarding managers and the tech team.
+
+[0:20] What you can do
+Channel health lists the built-in channels, each marked Healthy or off, with the retry backlog and the connected OpenWA number. Press Run validation to check the slots, the surveys, the OpenWA number, the bot and the hooks.
+Each result row says Pass or Warning, with the reason. Here it warns that one onboarding type has no active survey and that no callback hook is switched on. A warning names exactly what to fix.
+Run safe API tests calls every read-only endpoint once. Nothing is booked, changed or emailed, and no applicant is messaged. If a row fails, fix the cause and run the tests again.
+
+[1:07] Do it with MCP
+The assistant reads the health with onboarding onboarding integration health and validates with onboarding validate onboarding integration, both read only. Onboarding run onboarding safe tests runs every read-only endpoint once. Nothing is booked, changed or emailed, and no applicant is messaged.
+
+[1:29] Outro
+Thanks for watching.

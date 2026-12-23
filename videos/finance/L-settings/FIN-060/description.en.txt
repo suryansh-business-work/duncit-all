@@ -1,0 +1,17 @@
+GST Registration: charging GST on or off
+
+The GST card on Default Deductions says whether Duncit charges GST at all. This video explains the registered switch, the GSTIN, the GST percentage and the line that says if GST is being charged now. On production Duncit is shown as not registered, so no GST is charged on new bills. Nothing was toggled.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:29 Who uses it
+0:34 What you can do
+1:25 Do it with MCP
+1:44 Outro
+
+MCP tools: finance_gst_registration (read-only), finance_update_gst_registration (writes)
+Sample prompt: "Is Duncit registered for GST and is GST being charged now?"
+
+#Duncit #Finance #GST #registration #GSTIN #settings #MCP

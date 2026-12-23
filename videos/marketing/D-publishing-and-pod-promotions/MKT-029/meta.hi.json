@@ -1,0 +1,170 @@
+{
+  "id": "MKT-029",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पब्लिशिंग और Pod प्रमोशन"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Create post composer: किन accounts पर post करना है, सबके लिए एक text, हर network के नियमों के साथ image या video, post type (feed, reel, story), समय, labels और quality check। इस video में कुछ सेव नहीं होता।",
+  "covers": [
+    {
+      "topic": "Composer क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: हर network के अपने नियम",
+      "start": 12.9,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: रोज़ की publishing",
+      "start": 24.4,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Accounts, text और media",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Post type, समय, labels और quality",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: drafts, uploads और media",
+      "start": 68.6,
+      "time": "1:08",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 100.3,
+  "title": "Post बनाएँ: composer, media rules और network checks",
+  "description": "Create post composer: किन accounts पर post करना है, सबके लिए एक text, हर network के नियमों के साथ image या video, post type (feed, reel, story), समय, labels और quality check। इस video में कुछ सेव नहीं होता।",
+  "labels": [
+    "Marketing",
+    "composer",
+    "create post",
+    "media rules",
+    "reels",
+    "stories"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.56,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.15,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.2,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 68.33,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 92.1,
+      "time": "1:32",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_create_scheduled_social_post",
+      "mode": "W"
+    },
+    {
+      "name": "uploads_upload_file",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_add_media_asset",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Save an Instagram DRAFT with this caption and this picture.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-029.hi.1080p.mp4",
+    "MKT-029.hi.720p.mp4",
+    "MKT-029.hi.480p.mp4",
+    "MKT-029.hi.360p.mp4",
+    "MKT-029.hi.srt",
+    "MKT-029.hi.vtt",
+    "MKT-029.hi.transcript.txt",
+    "MKT-029.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-029.hi.1080p.mp4",
+      "bytes": 15864188
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-029.hi.720p.mp4",
+      "bytes": 7224924
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-029.hi.480p.mp4",
+      "bytes": 3957648
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-029.hi.360p.mp4",
+      "bytes": 2510622
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T13:40:39.791Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

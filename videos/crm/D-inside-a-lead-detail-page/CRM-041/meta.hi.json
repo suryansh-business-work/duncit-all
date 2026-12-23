@@ -1,0 +1,159 @@
+{
+  "id": "CRM-041",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "लीड के अंदर (डिटेल पेज)"
+  },
+  "order": 28,
+  "language": "hi",
+  "summary": "लीड का कैंपेन इतिहास पढ़ना, और MCP tool।",
+  "covers": [
+    {
+      "topic": "Campaigns टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "सारांश आँकड़े",
+      "start": 24.5,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "कैंपेन खोलना",
+      "start": 35.1,
+      "time": "0:35",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: लीड के कैंपेन",
+      "start": 43.6,
+      "time": "0:43",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 61.73,
+  "title": "कैंपेन टैब",
+  "description": "लीड जिन कैंपेन में थी, हर चैनल पर, sent, opened, clicked, unsubscribed, conversions और revenue के साथ। इस लीड के लिए शून्य कैंपेन।",
+  "labels": [
+    "CRM",
+    "Campaigns",
+    "marketing",
+    "opened",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.03,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 19.53,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 24.18,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 43.29,
+      "time": "0:43",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 56.08,
+      "time": "0:56",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_lead_campaigns",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_lead_campaign_events",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which campaigns did this lead get and what did they open?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-041.hi.1080p.mp4",
+    "CRM-041.hi.720p.mp4",
+    "CRM-041.hi.480p.mp4",
+    "CRM-041.hi.360p.mp4",
+    "CRM-041.hi.srt",
+    "CRM-041.hi.vtt",
+    "CRM-041.hi.transcript.txt",
+    "CRM-041.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-041.hi.1080p.mp4",
+      "bytes": 8814191
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-041.hi.720p.mp4",
+      "bytes": 4002839
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-041.hi.480p.mp4",
+      "bytes": 2215575
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-041.hi.360p.mp4",
+      "bytes": 1421303
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0: anchor \"lead\" not found in the hi narration",
+      "s05#0: anchor \"CAMPAIGNS\" not found in the hi narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:26:39.796Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

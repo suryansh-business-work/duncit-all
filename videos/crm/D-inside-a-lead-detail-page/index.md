@@ -1,6 +1,6 @@
 # CRM playlist D: Inside a lead (detail page)
 
-5 of 18 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+13 of 18 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -9,6 +9,14 @@
 | CRM-030 | Overview, Commercial and Plans tabs | ओवरव्यू, कमर्शियल और प्लान्स टैब | 1:11 | 1:10 | Commercial terms of a venue lead, read before a call, with MCP tools to read the lead. |
 | CRM-031 | Contacts tab: people, phones and quick actions | कॉन्टैक्ट टैब: लोग, फोन और क्विक एक्शन | 1:08 | 1:08 | Reading contact cards on a lead, with MCP tools to read and update a lead. |
 | CRM-032 | Logos and Images tab | लोगो और इमेज टैब | 1:09 | 1:11 | How the lead media gallery and its caps work, with MCP tools for media. |
+| CRM-033 | Services and Social tabs | सर्विसेज़ और सोशल टैब | 1:07 | 1:11 | Reading services and social links of a lead, with MCP tools. |
+| CRM-034 | Verification tab and matched Duncit user | वेरिफिकेशन टैब और मैच्ड Duncit यूज़र | 1:04 | 1:06 | Matched Duncit account and verifications of a lead, with the MCP tool to read them. |
+| CRM-035 | Survey tab: fill a lead survey manually | सर्वे टैब: लीड सर्वे मैन्युअली भरें | 1:06 | 1:06 | How a lead survey is filled and listed, with MCP tools. |
+| CRM-037 | External Surveys tab | एक्सटर्नल सर्वे टैब | 0:59 | 1:02 | Reading verified external survey answers of a lead, with the MCP tool. |
+| CRM-038 | Website tab: scrape and read a lead site | वेबसाइट टैब: लीड की साइट स्क्रैप और पढ़ें | 1:07 | 1:08 | How lead website pages are scraped and read, with MCP tools. |
+| CRM-039 | Reminders tab on a lead | लीड का रिमाइंडर टैब | 0:59 | 1:02 | How reminders work on a lead, with MCP tools. |
+| CRM-040 | Manual logs with @mentions | @मेंशन के साथ मैन्युअल लॉग | 1:12 | 1:15 | How manual logs work on a lead, with MCP tools. |
+| CRM-041 | Campaigns tab | कैंपेन टैब | 0:59 | 1:01 | Reading the campaign history of a lead, with MCP tools. |
 
 ## What is covered where
 
@@ -34,6 +42,38 @@
 | Logos and Images groups | CRM-032 | 0:26 |
 | Caps and formats | CRM-032 | 0:43 |
 | MCP: media of a lead | CRM-032 | 0:51 |
+| Services and Social | CRM-033 | 0:05 |
+| Services tab | CRM-033 | 0:26 |
+| Social tab | CRM-033 | 0:35 |
+| MCP: services of a lead | CRM-033 | 0:45 |
+| Verification tab | CRM-034 | 0:05 |
+| Matching by phone or email | CRM-034 | 0:23 |
+| What no match means | CRM-034 | 0:31 |
+| MCP: is it a Duncit user | CRM-034 | 0:45 |
+| Survey tab | CRM-035 | 0:05 |
+| Fill manually and Generate link | CRM-035 | 0:23 |
+| The list of answers | CRM-035 | 0:33 |
+| MCP: survey answers | CRM-035 | 0:45 |
+| External Surveys tab | CRM-037 | 0:05 |
+| Matched by email | CRM-037 | 0:26 |
+| Newest first | CRM-037 | 0:36 |
+| MCP: external answers | CRM-037 | 0:43 |
+| Website tab | CRM-038 | 0:05 |
+| Scrape pages | CRM-038 | 0:26 |
+| Fetch all and page content | CRM-038 | 0:36 |
+| MCP: website pages | CRM-038 | 0:47 |
+| Reminders tab | CRM-039 | 0:05 |
+| Add reminder | CRM-039 | 0:20 |
+| Reminders and the dashboard | CRM-039 | 0:30 |
+| MCP: reminders | CRM-039 | 0:41 |
+| Manual logs tab | CRM-040 | 0:05 |
+| New log and @mentions | CRM-040 | 0:23 |
+| Time-range filter | CRM-040 | 0:35 |
+| MCP: add a note | CRM-040 | 0:50 |
+| Campaigns tab | CRM-041 | 0:05 |
+| Summary figures | CRM-041 | 0:22 |
+| Open a campaign | CRM-041 | 0:33 |
+| MCP: lead campaigns | CRM-041 | 0:41 |
 
 ## Videos
 
@@ -206,4 +246,276 @@ Shown where (EN):
 - 0:26 Logos and Images groups
 - 0:43 Caps and formats
 - 0:51 MCP: media of a lead
+
+### CRM-033: Services and Social tabs
+
+Hindi title: सर्विसेज़ और सोशल टैब
+
+Length: EN 1:07, HI 1:11. Tags: CRM, Services, Social, view only, MCP.
+
+Reading services and social links of a lead, with MCP tools.
+
+MCP tools: crm_crm_services (R), crm_venue_lead (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:18 Why it exists
+- 0:22 Who uses it
+- 0:26 What you can do
+- 0:45 Do it with MCP
+- 1:01 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:18 यह क्यों है
+- 0:23 कौन इस्तेमाल करता है
+- 0:29 आप क्या कर सकते हैं
+- 0:51 MCP से कैसे करें
+- 1:05 समापन
+
+Shown where (EN):
+- 0:05 Services and Social
+- 0:26 Services tab
+- 0:35 Social tab
+- 0:45 MCP: services of a lead
+
+### CRM-034: Verification tab and matched Duncit user
+
+Hindi title: वेरिफिकेशन टैब और मैच्ड Duncit यूज़र
+
+Length: EN 1:04, HI 1:06. Tags: CRM, Verification, matched user, Duncit account, MCP.
+
+Matched Duncit account and verifications of a lead, with the MCP tool to read them.
+
+MCP tools: users_crm_lead_verifications (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:13 Why it exists
+- 0:19 Who uses it
+- 0:23 What you can do
+- 0:45 Do it with MCP
+- 0:58 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:13 यह क्यों है
+- 0:21 कौन इस्तेमाल करता है
+- 0:25 आप क्या कर सकते हैं
+- 0:48 MCP से कैसे करें
+- 1:01 समापन
+
+Shown where (EN):
+- 0:05 Verification tab
+- 0:23 Matching by phone or email
+- 0:31 What no match means
+- 0:45 MCP: is it a Duncit user
+
+### CRM-035: Survey tab: fill a lead survey manually
+
+Hindi title: सर्वे टैब: लीड सर्वे मैन्युअली भरें
+
+Length: EN 1:06, HI 1:06. Tags: CRM, Survey, Fill manually, onboarding, MCP.
+
+How a lead survey is filled and listed, with MCP tools.
+
+MCP tools: onboarding_lead_survey (R), onboarding_save_lead_survey_response (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:13 Why it exists
+- 0:19 Who uses it
+- 0:23 What you can do
+- 0:45 Do it with MCP
+- 1:00 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:13 यह क्यों है
+- 0:19 कौन इस्तेमाल करता है
+- 0:23 आप क्या कर सकते हैं
+- 0:47 MCP से कैसे करें
+- 1:01 समापन
+
+Shown where (EN):
+- 0:05 Survey tab
+- 0:23 Fill manually and Generate link
+- 0:33 The list of answers
+- 0:45 MCP: survey answers
+
+### CRM-037: External Surveys tab
+
+Hindi title: एक्सटर्नल सर्वे टैब
+
+Length: EN 0:59, HI 1:02. Tags: CRM, External Surveys, duncit.com, answers, MCP.
+
+Reading verified external survey answers of a lead, with the MCP tool.
+
+MCP tools: onboarding_crm_lead_external_surveys (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:15 Why it exists
+- 0:21 Who uses it
+- 0:26 What you can do
+- 0:43 Do it with MCP
+- 0:53 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:14 यह क्यों है
+- 0:22 कौन इस्तेमाल करता है
+- 0:28 आप क्या कर सकते हैं
+- 0:48 MCP से कैसे करें
+- 0:57 समापन
+
+Shown where (EN):
+- 0:05 External Surveys tab
+- 0:26 Matched by email
+- 0:36 Newest first
+- 0:43 MCP: external answers
+
+### CRM-038: Website tab: scrape and read a lead site
+
+Hindi title: वेबसाइट टैब: लीड की साइट स्क्रैप और पढ़ें
+
+Length: EN 1:07, HI 1:08. Tags: CRM, Website, scrape, pages, MCP.
+
+How lead website pages are scraped and read, with MCP tools.
+
+MCP tools: website_crm_website_pages (R), website_crm_scrape_website_pages (W), website_crm_fetch_website_page_content (W), website_crm_delete_website_page (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:16 Why it exists
+- 0:21 Who uses it
+- 0:25 What you can do
+- 0:47 Do it with MCP
+- 1:02 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:16 यह क्यों है
+- 0:21 कौन इस्तेमाल करता है
+- 0:27 आप क्या कर सकते हैं
+- 0:50 MCP से कैसे करें
+- 1:03 समापन
+
+Shown where (EN):
+- 0:05 Website tab
+- 0:26 Scrape pages
+- 0:36 Fetch all and page content
+- 0:47 MCP: website pages
+
+### CRM-039: Reminders tab on a lead
+
+Hindi title: लीड का रिमाइंडर टैब
+
+Length: EN 0:59, HI 1:02. Tags: CRM, Reminders, follow-up, calendar, MCP.
+
+How reminders work on a lead, with MCP tools.
+
+MCP tools: crm_crm_reminders (R), crm_create_crm_reminder (W), crm_update_crm_reminder (W), crm_toggle_crm_reminder_done (W), crm_delete_crm_reminder (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:12 Why it exists
+- 0:16 Who uses it
+- 0:20 What you can do
+- 0:41 Do it with MCP
+- 0:53 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:13 यह क्यों है
+- 0:17 कौन इस्तेमाल करता है
+- 0:21 आप क्या कर सकते हैं
+- 0:44 MCP से कैसे करें
+- 0:56 समापन
+
+Shown where (EN):
+- 0:05 Reminders tab
+- 0:20 Add reminder
+- 0:30 Reminders and the dashboard
+- 0:41 MCP: reminders
+
+### CRM-040: Manual logs with @mentions
+
+Hindi title: @मेंशन के साथ मैन्युअल लॉग
+
+Length: EN 1:12, HI 1:15. Tags: CRM, Manual logs, notes, @mention, MCP.
+
+How manual logs work on a lead, with MCP tools.
+
+MCP tools: crm_add_crm_manual_log (W), crm_update_crm_manual_log (W), crm_delete_crm_manual_log (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:14 Why it exists
+- 0:19 Who uses it
+- 0:23 What you can do
+- 0:50 Do it with MCP
+- 1:06 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:15 यह क्यों है
+- 0:21 कौन इस्तेमाल करता है
+- 0:26 आप क्या कर सकते हैं
+- 0:53 MCP से कैसे करें
+- 1:10 समापन
+
+Shown where (EN):
+- 0:05 Manual logs tab
+- 0:23 New log and @mentions
+- 0:35 Time-range filter
+- 0:50 MCP: add a note
+
+### CRM-041: Campaigns tab
+
+Hindi title: कैंपेन टैब
+
+Length: EN 0:59, HI 1:01. Tags: CRM, Campaigns, marketing, opened, MCP.
+
+Reading the campaign history of a lead, with MCP tools.
+
+MCP tools: marketing_lead_campaigns (R), marketing_lead_campaign_events (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:13 Why it exists
+- 0:17 Who uses it
+- 0:21 What you can do
+- 0:40 Do it with MCP
+- 0:53 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:15 यह क्यों है
+- 0:19 कौन इस्तेमाल करता है
+- 0:24 आप क्या कर सकते हैं
+- 0:43 MCP से कैसे करें
+- 0:56 समापन
+
+Shown where (EN):
+- 0:05 Campaigns tab
+- 0:22 Summary figures
+- 0:33 Open a campaign
+- 0:41 MCP: lead campaigns
 

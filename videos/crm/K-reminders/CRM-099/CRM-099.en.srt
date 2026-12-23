@@ -1,0 +1,120 @@
+1
+00:00:05,852 --> 00:00:10,170
+Reminders is a calendar of your own
+reminders and your lead follow-ups,
+
+2
+00:00:10,190 --> 00:00:11,577
+all in one place.
+
+3
+00:00:12,379 --> 00:00:17,422
+You never miss a follow-up or a call that
+is due, because the late ones stand out in
+
+4
+00:00:17,442 --> 00:00:18,342
+red.
+
+5
+00:00:18,774 --> 00:00:21,736
+Everyone who owns leads,
+every morning.
+
+6
+00:00:22,537 --> 00:00:25,675
+Each coloured pill is one reminder or
+follow-up.
+
+7
+00:00:26,337 --> 00:00:30,475
+Red is overdue, amber is due soon,
+and green is later.
+
+8
+00:00:31,137 --> 00:00:33,950
+Finished ones are greyed out and struck
+through.
+
+9
+00:00:34,612 --> 00:00:39,200
+Today is highlighted, and plus more opens
+the rest of a crowded day.
+
+10
+00:00:39,837 --> 00:00:44,530
+Click a pill and a drawer opens with its
+title, due time, the lead type,
+
+11
+00:00:44,550 --> 00:00:48,062
+the lead it comes from,
+and Open lead to jump to it.
+
+12
+00:00:48,777 --> 00:00:51,365
+The buttons above the grid change the
+view.
+
+13
+00:00:52,027 --> 00:00:56,457
+Week shows seven days, Day shows one,
+Year shows the whole year,
+
+14
+00:00:56,477 --> 00:00:58,952
+and Upcoming lists what is still ahead.
+
+15
+00:00:59,614 --> 00:01:01,227
+Month brings you back.
+
+16
+00:01:09,209 --> 00:01:14,102
+The arrows move to the previous or next
+period, and Today jumps straight back to
+
+17
+00:01:14,122 --> 00:01:15,022
+now.
+
+18
+00:01:28,465 --> 00:01:33,608
+Type narrows the calendar to venue leads
+or host leads, and Status to pending or
+
+19
+00:01:33,628 --> 00:01:34,528
+done.
+
+20
+00:01:34,903 --> 00:01:38,515
+Filters only change what you see,
+nothing is edited.
+
+21
+00:01:45,340 --> 00:01:49,365
+With MCP, ask: show my overdue reminders.
+
+22
+00:01:50,028 --> 00:01:55,208
+crm_crm_reminders lists reminders,
+and can be narrowed by date,
+
+23
+00:01:55,227 --> 00:01:59,240
+by pending or done, by lead type,
+or by one lead.
+
+24
+00:01:59,878 --> 00:02:01,178
+It only reads.
+
+25
+00:02:02,990 --> 00:02:06,678
+Next, adding, editing and finishing
+reminders.
+
+26
+00:02:07,353 --> 00:02:08,790
+Thanks for watching.

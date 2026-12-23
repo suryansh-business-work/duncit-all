@@ -1,0 +1,17 @@
+Ideas: AI से post ideas बनाएँ
+
+Social Accounts › Ideas: AI तैयार post ideas लिखता है, Duncit के लिए पहले जो चला उसके हिसाब से। एक brief, networks और कितने; फिर New, Used, Dismissed और All, और Use this idea composer खोलता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+1:02 MCP से कैसे करें
+1:27 समापन
+
+MCP tools: marketing_social_ideas (सिर्फ़ पढ़ना), marketing_generate_social_ideas (बदलाव), marketing_set_social_idea_status (बदलाव), marketing_delete_social_idea (बदलाव)
+सैंपल प्रॉम्प्ट: "Give me 5 Instagram ideas for the weekend pod launch."
+
+#Duncit #Marketing #ideas #AI #contentplanning #socialposts

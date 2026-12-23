@@ -1,0 +1,71 @@
+WEBVTT
+
+1
+00:00:05.851 --> 00:00:09.701
+The Website tab keeps pages from the lead
+own website.
+
+2
+00:00:10.376 --> 00:00:13.601
+It shows the address and how many pages
+are saved.
+
+3
+00:00:14.276 --> 00:00:16.276
+Here it is zero pages.
+
+4
+00:00:17.079 --> 00:00:20.979
+You read real details of a venue or host
+before the call.
+
+5
+00:00:21.784 --> 00:00:25.397
+Sales people preparing a call with facts
+about the lead.
+
+6
+00:00:26.176 --> 00:00:30.226
+Scrape pages discovers pages of the site
+and saves them.
+
+7
+00:00:30.926 --> 00:00:35.619
+It reaches out to the lead site,
+so we only point at it here and do not run
+
+8
+00:00:35.639 --> 00:00:36.539
+it.
+
+9
+00:00:36.917 --> 00:00:42.667
+Fetch all reads the content of every saved
+page, and a page can be viewed or deleted.
+
+10
+00:00:43.317 --> 00:00:47.104
+The saved text also feeds Ask AI about the
+lead.
+
+11
+00:00:47.906 --> 00:00:53.031
+With MCP, website_crm_website_pages lists
+the saved pages.
+
+12
+00:00:53.681 --> 00:00:58.598
+Scrape and fetch write,
+and website_crm_delete_website_page asks
+
+13
+00:00:58.619 --> 00:01:00.756
+you to confirm before it deletes.
+
+14
+00:01:02.566 --> 00:01:04.754
+Next, the Reminders tab.
+
+15
+00:01:05.416 --> 00:01:06.854
+Thanks for watching.

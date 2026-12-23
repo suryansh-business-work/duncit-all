@@ -1,0 +1,23 @@
+AI से क्रिएट और MJML एडिटर
+CRM-106 · HI
+
+[0:05] यह क्या है
+यह template editor है। ऊपर name, slug और subject हैं। नीचे बाईं ओर MJML में लिखा email है, और दाईं ओर उसका live preview।
+
+[0:17] यह क्यों है
+MJML कुछ सरल blocks को ऐसे email में बदल देता है जो हर mail app में सही दिखे, और AI वे blocks आपके लिए लिख सकता है, इसलिए अच्छा दिखने वाला email मिनटों में बन जाता है।
+
+[0:30] कौन इस्तेमाल करता है
+Sales और operations के लोग, जो leads को जाने वाले emails लिखते हैं।
+
+[0:36] आप क्या कर सकते हैं
+Name वह है जो आपकी team देखती है। Slug वह है जो code इस्तेमाल करता है, और template बनने के बाद उसे बदला नहीं जा सकता। Subject में दोहरे braces वाले placeholders रखे जा सकते हैं, जो lead से भर जाते हैं।
+MJML source ही email है: sections, columns, text और buttons। उसके ऊपर चार tools हैं। Format & tidy code साफ़ करता है। Verify MJML उसे जाँचता है। Image library pictures जोड़ती है। आख़िरी AI से लिखता है। Verify अभी बता रहा है कि MJML ठीक है।
+Create / update with AI एक prompt box खोलता है। Email का वर्णन कीजिए, फिर Apply AI से MJML लिखवाता है, CRM के instructions, आपकी theme और आपकी brand images के साथ। नतीजा editor में आता है ताकि save करने से पहले आप उसे देख लें। हम यहाँ cancel करते हैं, इसलिए कुछ नहीं लिखा जाता।
+Preview MJML के साथ बदलता है। Save तब तक grey रहता है जब तक आप कुछ बदलते नहीं, और Back to templates list पर वापस ले जाता है।
+
+[1:53] MCP से कैसे करें
+MCP में पूछिए: venue intro email generate करो। crm_generate_crm_email_mjml AI से MJML लिखवाता है और उसे save किए बिना लौटा देता है। crm_crm_email_template template पढ़ता है, और crm_update_crm_email_template नतीजा save करता है।
+
+[2:14] समापन
+अगले वीडियो में: variables और preview। धन्यवाद।

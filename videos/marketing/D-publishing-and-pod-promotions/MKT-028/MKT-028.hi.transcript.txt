@@ -1,0 +1,21 @@
+Social Calendar: views और filters
+MKT-028 · HI
+
+[0:05] यह क्या है
+Social Calendar publishing का केंद्र है। यहीं से आप हर connected network पर plan, schedule और publish करते हैं, और किसी तारीख को दबाने से उस दिन का post शुरू होता है।
+
+[0:18] यह क्यों है
+क्यों? हर network का हर post एक जगह होता है, इसलिए खाली दिन और टकराव आसानी से दिखते हैं।
+
+[0:27] कौन इस्तेमाल करता है
+Editors यहाँ रोज़ लिखते हैं, और managers इसे review करते हैं।
+
+[0:32] आप क्या कर सकते हैं
+Network वाली row calendar को एक network तक सीमित करती है या सब दिखाती है। Month हर post को उसके दिन पर समय की तरह दिखाता है। Week और Day पास से दिखाते हैं, और Today वापस आज पर ले आता है।
+Calendar के बगल के views posts को list में दिखाते हैं। Queue में scheduled posts, Awaiting approval में manager का इंतज़ार करने वाले, Drafts में अधूरे, Sent में जो गए, और Quality में quality report। Search, status, label और quality filters हर view को छोटा करते हैं।
+
+[1:10] MCP से कैसे करें
+MCP से पूछिए: अगले हफ़्ते Instagram पर क्या scheduled है? असिस्टेंट marketing_social_calendar और marketing_social_scheduled_posts पढ़ता है, और goals के मुकाबले progress के लिए marketing_social_weekly_goals। तीनों सिर्फ़ पढ़ते हैं।
+
+[1:29] समापन
+अगले वीडियो में Post बनाएँ: composer, media rules और network checks। धन्यवाद।

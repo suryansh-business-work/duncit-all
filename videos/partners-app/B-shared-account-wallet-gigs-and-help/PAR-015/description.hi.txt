@@ -1,0 +1,17 @@
+Verification 2: Aadhaar, PAN और bank या UPI
+
+Verification पेज के KYC cards: Aadhaar, PAN, और एक रुपये वाली bank account या UPI जाँच, और payouts के लिए ये क्यों ज़रूरी हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:35 आप क्या कर सकते हैं
+1:08 MCP से कैसे करें
+1:22 समापन
+
+MCP tools: 
+सैंपल प्रॉम्प्ट: "इस फीचर के लिए कोई MCP tool नहीं"
+
+#Duncit #PartnersApp #verification #KYC #Aadhaar #PAN #UPI

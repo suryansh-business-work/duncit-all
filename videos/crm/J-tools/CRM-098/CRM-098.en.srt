@@ -1,0 +1,109 @@
+1
+00:00:05,843 --> 00:00:11,018
+Move leads is a guided tool for filing
+leads under the lead type they really are.
+
+2
+00:00:11,681 --> 00:00:16,531
+For example, a host saved as a venue lead
+moves to the host list.
+
+3
+00:00:17,335 --> 00:00:22,215
+You fix a wrongly filed lead without
+losing anything: every contact,
+
+4
+00:00:22,235 --> 00:00:27,498
+status, owner, call, email,
+reminder and image comes with it.
+
+5
+00:00:28,254 --> 00:00:31,504
+CRM managers who correct a wrong lead
+type.
+
+6
+00:00:32,297 --> 00:00:35,147
+The panel at the top lists the three
+steps.
+
+7
+00:00:35,797 --> 00:00:40,759
+Start tour points at each part of the
+page, and you can skip it at any time.
+
+8
+00:00:47,053 --> 00:00:51,866
+Move from is the lead type the leads are
+now, and Move to is the type they become.
+
+9
+00:00:52,528 --> 00:00:57,841
+There are five types: venue,
+host, ecomm, creator and community.
+
+10
+00:00:58,503 --> 00:01:02,653
+Reason is optional, and is saved in each
+moved lead's notes.
+
+11
+00:01:04,624 --> 00:01:07,524
+Below is the list of leads of the type you
+picked.
+
+12
+00:01:08,187 --> 00:01:11,691
+Search finds them by name,
+city, phone or email.
+
+13
+00:01:11,711 --> 00:01:15,917
+Tick the leads to move,
+up to one hundred, and Move 1 lead lights
+
+14
+00:01:15,937 --> 00:01:16,837
+up.
+
+15
+00:01:17,049 --> 00:01:21,949
+That button is what moves them,
+and we stop here, so nothing changes.
+
+16
+00:01:22,752 --> 00:01:26,520
+Anything the new type has no field for is
+kept in the lead's notes,
+
+17
+00:01:26,540 --> 00:01:30,090
+and its quality score is worked out again
+for the new type.
+
+18
+00:01:30,888 --> 00:01:36,063
+With MCP, ask: move these three host leads
+filed as venue leads.
+
+19
+00:01:36,726 --> 00:01:41,893
+list_crm_leads_to_move finds the leads,
+and move_crm_leads moves them,
+
+20
+00:01:41,913 --> 00:01:44,001
+only after you say yes.
+
+21
+00:01:44,663 --> 00:01:47,463
+It then reports each lead with its result.
+
+22
+00:01:49,268 --> 00:01:51,681
+Next, the Reminders calendar.
+
+23
+00:01:52,393 --> 00:01:53,831
+Thanks for watching.

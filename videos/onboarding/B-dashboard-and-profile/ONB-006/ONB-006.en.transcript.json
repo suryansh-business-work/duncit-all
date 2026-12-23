@@ -1,0 +1,56 @@
+{
+  "id": "ONB-006",
+  "lang": "en",
+  "duration": 82.76,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.02,
+      "text": "The Dashboard is the one-screen overview of onboarding volume, pending reviews and meeting requests. It opens when you sign in."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.68,
+      "end": 21.09,
+      "text": "So the team sees what needs action first, without opening five different lists."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.75,
+      "end": 24.91,
+      "text": "Onboarding managers, at the start of the day."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.57,
+      "end": 44.23,
+      "text": "The tiles read Total hosts, Total venues, Total brands when e-commerce is on, Total surveys, Pending review, which adds the submitted hosts, venues and brands, and Approved. Click a tile and its list opens. Total hosts opens Onboarded Hosts."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.88,
+      "end": 57.16,
+      "text": "Under the tiles is the meeting schedule strip, with Venue, Host and E-Commerce Brand. Each tile counts the requested meetings and opens that meeting list already filtered to Requested."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 57.81,
+      "end": 76.5,
+      "text": "The Dashboard itself has no MCP tool. Ask in plain words how many hosts, venues and brands are waiting, and the assistant reads them with hosts hosts, venues venues, partner brand ecomm brands and onboarding onboarding meetings. All of them only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 78.16,
+      "end": 79.74,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "ADM-003",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल टूर और MCP ट्रैक"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "हर MCP tool call server पर वही safety rules पार करती है। आप Tools list देखेंगे, जिसमें Read, Write और Destructive risk labels और Needs your OK column है, delete-user tool की search, write switch और injection guard वाली settings, और हर write के reason वाला activity log।",
+  "covers": [
+    {
+      "topic": "Tools page: risk and confirmation columns",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: the server enforces the rules",
+      "start": 21,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who needs to know",
+      "start": 36.8,
+      "time": "0:36",
+      "seg": "s03"
+    },
+    {
+      "topic": "Search the delete-user tool: Destructive, needs your OK",
+      "start": 45.6,
+      "time": "0:45",
+      "seg": "s04"
+    },
+    {
+      "topic": "Settings: write switch and injection guard; Activity log with reasons",
+      "start": 70.1,
+      "time": "1:10",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: mcp_describe_tool, mcp_my_usage, users_delete_user",
+      "start": 92.5,
+      "time": "1:32",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 121,
+  "title": "MCP सेफ्टी: रीज़न, कन्फर्मेशन और परमिशन",
+  "description": "हर MCP tool call server पर वही safety rules पार करती है। आप Tools list देखेंगे, जिसमें Read, Write और Destructive risk labels और Needs your OK column है, delete-user tool की search, write switch और injection guard वाली settings, और हर write के reason वाला activity log।",
+  "labels": [
+    "Admin",
+    "MCP",
+    "safety",
+    "permissions",
+    "confirmation",
+    "reason"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.67,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 36.52,
+      "time": "0:36",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 45.3,
+      "time": "0:45",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 92.23,
+      "time": "1:32",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 116.09,
+      "time": "1:56",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_describe_tool",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_my_usage",
+      "mode": "R"
+    },
+    {
+      "name": "users_delete_user",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Describe the tool that deletes a user and tell me what you need from me before you can run it.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-003.hi.1080p.mp4",
+    "ADM-003.hi.720p.mp4",
+    "ADM-003.hi.480p.mp4",
+    "ADM-003.hi.360p.mp4",
+    "ADM-003.hi.srt",
+    "ADM-003.hi.vtt",
+    "ADM-003.hi.transcript.txt",
+    "ADM-003.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-003.hi.1080p.mp4",
+      "bytes": 19019123
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-003.hi.720p.mp4",
+      "bytes": 8437447
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-003.hi.480p.mp4",
+      "bytes": 4633585
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-003.hi.360p.mp4",
+      "bytes": 2943299
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T13:49:32.709Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track",
+  "needs_decision": "The delete-user tool is only described and searched, never called: a real call would delete an account. The refusal for a missing reason or missing confirmation is explained, not triggered. Related decision for the owner: users_update_user and users_create_user ask for no confirmation (see S-002)."
+}

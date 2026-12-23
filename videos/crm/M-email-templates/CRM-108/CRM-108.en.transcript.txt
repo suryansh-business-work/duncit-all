@@ -1,0 +1,23 @@
+Send test, attachments, images and Active
+CRM-108 · EN
+
+[0:05] What it is
+Four finishing steps live at the bottom of the editor: a test send, attachments, the image library, and the Active switch.
+
+[0:14] Why it exists
+Nothing should reach a lead untested. A test shows the real email in a real inbox, and Active decides whether the template is in use.
+
+[0:24] Who uses it
+Sales and operations people who finish a template before it is used.
+
+[0:30] What you can do
+Send test opens a small box asking who to send to. The test uses the sample values from the Variables tab, so you see the email as it will read. We do not type an address or send anything here.
+Attachments are images or videos, up to twenty five megabytes each, sent with every email that uses this template. Add file opens your file picker, so we only point at it.
+The Image library, in the MJML toolbar, keeps the pictures for this template. Upload adds one, Insert puts it into the email as an image block, and you can copy its address. There are none yet.
+The Active switch turns the template on or off. It is off here. Delete removes the template, and asks first. We cancel.
+
+[1:30] Do it with MCP
+With MCP, ask: send a test of the Demo venue welcome template to my mailbox. crm_send_crm_test_email sends it, and needs the address. crm_add_crm_email_template_image adds an uploaded picture. Removing a picture, or deleting a template, asks for your confirmation first.
+
+[1:54] Outro
+Next, Email settings. Thanks for watching.

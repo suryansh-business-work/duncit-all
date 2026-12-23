@@ -1,0 +1,168 @@
+{
+  "id": "CRM-098",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "J",
+    "name": "टूल्स"
+  },
+  "order": 10,
+  "language": "hi",
+  "summary": "ग़लत type में रखी lead को ठीक कीजिए।",
+  "covers": [
+    {
+      "topic": "Move leads",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "How this works और tour",
+      "start": 33,
+      "time": "0:33",
+      "seg": "s04"
+    },
+    {
+      "topic": "Move from, Move to और Reason",
+      "start": 47.9,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "Search और leads पर tick",
+      "start": 65.5,
+      "time": "1:05",
+      "seg": "s06"
+    },
+    {
+      "topic": "क्या बना रहता है",
+      "start": 87,
+      "time": "1:27",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: list और move",
+      "start": 97.9,
+      "time": "1:37",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 122.03,
+  "title": "लीड एक टाइप से दूसरे में मूव करें",
+  "description": "Move leads एक guided tool है जो leads को उनके असली lead type के नीचे रखता है। जो type अभी है और जो होना चाहिए वह चुनिए, leads पर tick कीजिए, और उन्हें move कीजिए, हर contact, status, owner, call, email और reminder के साथ।",
+  "labels": [
+    "CRM",
+    "tools",
+    "move leads",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.13,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.99,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 32.72,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 97.56,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 116.14,
+      "time": "1:56",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "list_crm_leads_to_move",
+      "mode": "R"
+    },
+    {
+      "name": "move_crm_leads",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Move these 3 host leads filed as venue leads.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-098.hi.1080p.mp4",
+    "CRM-098.hi.720p.mp4",
+    "CRM-098.hi.480p.mp4",
+    "CRM-098.hi.360p.mp4",
+    "CRM-098.hi.srt",
+    "CRM-098.hi.vtt",
+    "CRM-098.hi.transcript.txt",
+    "CRM-098.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-098.hi.1080p.mp4",
+      "bytes": 18581719
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-098.hi.720p.mp4",
+      "bytes": 8318612
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-098.hi.480p.mp4",
+      "bytes": 4539436
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-098.hi.360p.mp4",
+      "bytes": 2874690
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "These are real production leads, only listed and ticked. The Move button was pointed at but never pressed: no lead was moved. Ticks and typed text are on screen only and were never submitted."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:13:32.763Z",
+  "playlist_dir": "J-tools"
+}

@@ -1,0 +1,17 @@
+Default Deductions: platform fee and commissions
+
+Default Deductions holds the numbers that decide what Duncit keeps on every new order: platform fee, host commission, venue commission, venue offer pricing, product commission, club admin cut and the backout deduction. This video explains how pod money flows and each card. Nothing was saved.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:25 Who uses it
+0:37 What you can do
+1:39 Do it with MCP
+1:57 Outro
+
+MCP tools: finance_finance_settings (read-only), finance_update_finance_settings (writes)
+Sample prompt: "What are the current platform fee and host and venue commissions? Do not change anything."
+
+#Duncit #Finance #defaultdeductions #platformfee #commission #settings #MCP

@@ -1,0 +1,17 @@
+Verification tab and matched Duncit user
+
+Shows whether a lead is already a Duncit account, matched by phone or email, and what that account has verified. This lead has no match yet.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:19 Who uses it
+0:23 What you can do
+0:45 Do it with MCP
+0:58 Outro
+
+MCP tools: users_crm_lead_verifications (read-only)
+Sample prompt: "Is this lead already a Duncit user?"
+
+#Duncit #CRM #Verification #matcheduser #Duncitaccount #MCP

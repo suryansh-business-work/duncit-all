@@ -1,0 +1,56 @@
+{
+  "id": "ONB-003",
+  "lang": "hi",
+  "duration": 119.71,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 22.56,
+      "text": "ये वे safety rules हैं जो हर MCP tool मानता है: आपके अपने roles, हर write पर सेव किया गया reason, बड़े असर वाले कामों से पहले आपकी हाँ, और कभी गढ़ी हुई values नहीं। Tools page हर tool के लिए इन्हें दिखाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 23.22,
+      "end": 34.99,
+      "text": "AI को कभी उससे ज़्यादा नहीं करना चाहिए जो आप हाथ से कर सकते हैं, और इंसान हमेशा देख सके कि उसने क्या किया। यह server लागू करता है, screen नहीं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 35.64,
+      "end": 42.01,
+      "text": "हर वह व्यक्ति जो AI को Onboarding से जोड़ता है, और वे managers जो उसका audit करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 42.68,
+      "end": 70.13,
+      "text": "Write tool तीन से पाँच सौ अक्षरों का reason माँगता है। Destructive tool, जैसे host को reject करना, तब तक मना करता है जब तक आप confirm न करें। कोई ज़रूरी field कम हो तो field के हिसाब से जवाब मिलता है और कुछ सेव नहीं होता। और जो tool आपके role में नहीं है, वह मना कर दिया जाता है। limits भी हैं: एक मिनट में तीस writes और दो सौ चालीस reads।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 70.79,
+      "end": 87.92,
+      "text": "Settings में kill switches हैं: allow write tools एक साथ हर write रोक सकता है जबकि पढ़ना चलता रहता है, और injection guard उन arguments को रोकता है जो छिपे निर्देश जैसे दिखते हैं। फिर Activity page हर call को दिए गए reason के साथ दिखाता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 88.58,
+      "end": 113.44,
+      "text": "MCP से आज़माइए। असिस्टेंट से कहिए कि hosts reject host के बारे में बताए। वह mcp describe tool चलाता है और बताता है कि यह destructive है और इसे reason और आपकी confirmation चाहिए। Mcp my usage आपकी अपनी calls दिखाता है, और mcp audit tools tool descriptions जाँचता है। कुछ reject नहीं होता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 115.11,
+      "end": 117.2,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

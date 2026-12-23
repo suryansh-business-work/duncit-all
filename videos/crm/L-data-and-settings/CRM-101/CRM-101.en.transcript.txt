@@ -1,0 +1,23 @@
+Services Offered catalogue
+CRM-101 · EN
+
+[0:05] What it is
+Services Offered is the CRM catalogue of services. Each service title is filed under a Super Category, an optional Category and an optional Sub Category.
+
+[0:17] Why it exists
+Everyone picks from the same list, so services are tagged the same way on every lead, in every form and in every filter.
+
+[0:26] Who uses it
+CRM managers who keep the catalogue tidy.
+
+[0:30] What you can do
+Search finds a title or its slug. The columns show the title, its Super Category, Category and Sub Category, which lead types it applies to, and its status. The toolbar adds a service, picks columns, changes density, shows history, downloads and refreshes. Today the catalogue is empty.
+Add Service Offered opens the form. Super Category is required, and today the choices are For You and For Your Pet. Category and Sub Category are optional, and open up once the level above is chosen.
+Service titles takes one or more titles: type one and press Enter to add it, and repeat. Then switch on the lead types that should offer it. Venue and Host start on, and All lead types switches every type at once. Add saves them, and we cancel instead.
+Once titles exist, each row has a pencil to edit it, a status switch to turn it off without deleting it, and a bin that deletes it after asking.
+
+[1:45] Do it with MCP
+With MCP, ask: add the service Catering for venue leads. crm_crm_services_offered lists the catalogue. crm_create_crm_services_offered adds titles under a super category, crm_update_crm_service_offered edits one, and crm_delete_crm_service_offered deletes one after you confirm.
+
+[2:11] Outro
+Next, the venue amenity and event options. Thanks for watching.

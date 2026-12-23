@@ -1,0 +1,17 @@
+Wallet: statement, withdrawals और transactions
+
+Partner Wallet में पैसे का पूरा हिसाब: status chips के साथ Withdrawals list, payouts और withdrawals की Transactions list, और date range का statement download।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:01 MCP से कैसे करें
+1:17 समापन
+
+MCP tools: finance_my_wallet_transactions (सिर्फ़ पढ़ना), finance_my_withdrawals (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List my withdrawals this month."
+
+#Duncit #PartnersApp #wallet #statement #transactions #finance

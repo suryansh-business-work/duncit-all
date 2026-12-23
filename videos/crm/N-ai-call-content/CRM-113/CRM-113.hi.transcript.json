@@ -1,0 +1,70 @@
+{
+  "id": "CRM-113",
+  "lang": "hi",
+  "duration": 138.7,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 21.44,
+      "text": "AI Call Prompts के Dynamic Content में call workflows की list है: steps और branches में बनाई गई बातचीत। हर AI call पर AI वह active workflow चुनता है जिसकी entry conditions मेल खाती हैं, और उसे follow करता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 22.09,
+      "end": 35.11,
+      "text": "Fixed script तब टूट जाती है जब सामने वाला कुछ अनपेक्षित कह देता है। Workflow उनकी बात के हिसाब से branch करता है, इसलिए AI बिना किसी के निर्देश के सही रास्ता पकड़ लेता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 35.78,
+      "end": 46.35,
+      "text": "Sales operations और CRM managers। इस पेज तक सिर्फ़ CRM managers पहुँचते हैं, और server हर पढ़ने और बदलने की जाँच फिर से करता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 47,
+      "end": 65.95,
+      "text": "हर row में नाम और description, entry conditions जो AI को बताती हैं कि इसे कब चुनना है, एक Active switch और आख़िरी update दिखता है। Search box नाम, description और entry conditions में खोजता है। हमारे पास एक है: Demo, Venue owner follow-up।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 66.61,
+      "end": 82.41,
+      "text": "Active switch तय करता है कि नई calls पर AI को यह workflow दिया जाए या नहीं। Off करने पर workflow save रहता है, बस दिया नहीं जाता। यह demo off रखा गया है, इसलिए हम switch की ओर सिर्फ़ इशारा करते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 83.06,
+      "end": 101.84,
+      "text": "Pencil builder खोलता है, जिसे अगले videos में बताया गया है। Bin पहले पूछता है: Delete Dynamic Content। जो calls चल रही हैं वे अपनी copy रखती हैं, और यह undo नहीं हो सकता। हम Cancel दबाते हैं, इसलिए कुछ delete नहीं होता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 102.49,
+      "end": 110.36,
+      "text": "Add Dynamic Content खाली builder खोलता है। Toolbar में column picker, density, download और refresh हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 111.02,
+      "end": 131.63,
+      "text": "MCP में पूछिए: active call workflows की list दिखाओ। crm_crm_call_workflows उन्हें पढ़ता है। crm_set_crm_call_workflow_active किसी को on या off करता है। crm_delete_crm_call_workflow delete करता है, और पहले आपकी पुष्टि माँगता है।"
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 133.29,
+      "end": 137.8,
+      "text": "अगले वीडियो में: workflow builder। धन्यवाद।"
+    }
+  ]
+}

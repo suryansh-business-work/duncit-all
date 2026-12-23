@@ -1,0 +1,21 @@
+Schedule, अभी publish, draft या approval के लिए भेजें
+MKT-030 · HI
+
+[0:05] यह क्या है
+Composer के नीचे post पूरा करने के चार तरीके हैं: Save draft, Needs approval, Publish now और Schedule।
+
+[0:14] यह क्यों है
+क्यों? आप तय करते हैं कि post कब जाए, और जाने से पहले उसे कितने review की ज़रूरत है।
+
+[0:22] कौन इस्तेमाल करता है
+Super Admins, city admins और Marketing Managers बिना approval publish कर सकते हैं। Editors अपने posts approval के लिए भेजते हैं।
+
+[0:32] आप क्या कर सकते हैं
+Schedule के लिए When ज़रूरी है, और draft भी तारीख रख सकता है। Use the next free posting time, calendar के posting times से अगला खाली slot भर देता है, ताकि posts बराबर फैलें।
+Save draft इसे बाद में पूरा करने के लिए रखता है। Needs approval चालू करें तो यह manager के फ़ैसले तक रुका रहता है। Schedule इसे इसके समय पर भेजता है, और Publish now एक confirm के बाद तुरंत भेजता है। हर एक पहले Publishing Guard से जाँचा जाता है, जो limits से ऊपर का post वजह बताकर मना करता है। हम यहाँ इनमें से कुछ नहीं दबाते।
+
+[1:13] MCP से कैसे करें
+MCP से पूछिए: इस draft को अगले खाली शाम वाले slot पर schedule करो। असिस्टेंट marketing_social_next_free_times और marketing_social_suggested_times पढ़ता है, फिर marketing_update_scheduled_social_post। marketing_share_scheduled_social_post_now आपसे confirm माँगता है, और marketing_retry_scheduled_social_post failed post दोबारा भेजता है।
+
+[1:39] समापन
+अगले वीडियो में Editors और managers का approval flow। धन्यवाद।

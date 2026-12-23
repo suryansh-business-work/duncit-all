@@ -1,0 +1,70 @@
+{
+  "id": "CRM-101",
+  "lang": "en",
+  "duration": 137.75,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 17.31,
+      "text": "Services Offered is the CRM catalogue of services. Each service title is filed under a Super Category, an optional Category and an optional Sub Category."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.96,
+      "end": 26.06,
+      "text": "Everyone picks from the same list, so services are tagged the same way on every lead, in every form and in every filter."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.72,
+      "end": 30.19,
+      "text": "CRM managers who keep the catalogue tidy."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.85,
+      "end": 53.2,
+      "text": "Search finds a title or its slug. The columns show the title, its Super Category, Category and Sub Category, which lead types it applies to, and its status. The toolbar adds a service, picks columns, changes density, shows history, downloads and refreshes. Today the catalogue is empty."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 54.23,
+      "end": 68.97,
+      "text": "Add Service Offered opens the form. Super Category is required, and today the choices are For You and For Your Pet. Category and Sub Category are optional, and open up once the level above is chosen."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 72.14,
+      "end": 91.92,
+      "text": "Service titles takes one or more titles: type one and press Enter to add it, and repeat. Then switch on the lead types that should offer it. Venue and Host start on, and All lead types switches every type at once. Add saves them, and we cancel instead."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 95.43,
+      "end": 105.53,
+      "text": "Once titles exist, each row has a pencil to edit it, a status switch to turn it off without deleting it, and a bin that deletes it after asking."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 106.2,
+      "end": 129.74,
+      "text": "With MCP, ask: add the service Catering for venue leads. crm_crm_services_offered lists the catalogue. crm_create_crm_services_offered adds titles under a super category, crm_update_crm_service_offered edits one, and crm_delete_crm_service_offered deletes one after you confirm."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 131.41,
+      "end": 136.84,
+      "text": "Next, the venue amenity and event options. Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "FIN-047",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  "order": 11,
+  "language": "en",
+  "summary": "A finance manager can release an approved payroll run so it is paid through RazorpayX, send it back to HR with a reason, or pay a held individual. This video explains the three actions and their rules. Nothing was released on the live portal; no payroll run exists to act on.",
+  "covers": [
+    {
+      "topic": "Three actions on a run",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why release is a separate step",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance managers only",
+      "start": 23.7,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Release, send back and pay held",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_release_payroll",
+      "start": 75.1,
+      "time": "1:15",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 94.6,
+  "title": "Payroll part 2: release, send back and pay held",
+  "description": "A finance manager can release an approved payroll run so it is paid through RazorpayX, send it back to HR with a reason, or pay a held individual. This video explains the three actions and their rules. Nothing was released on the live portal; no payroll run exists to act on.",
+  "labels": [
+    "Finance",
+    "payroll",
+    "release",
+    "send back",
+    "pay held",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.21,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.39,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 32.56,
+      "time": "0:32",
+      "title": "What you can do"
+    },
+    {
+      "start": 74.81,
+      "time": "1:14",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 87.89,
+      "time": "1:27",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payroll_runs",
+      "mode": "R"
+    },
+    {
+      "name": "finance_release_payroll",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Release the payroll run for <month>. Show me the totals and wait for my yes.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-047.en.1080p.mp4",
+    "FIN-047.en.720p.mp4",
+    "FIN-047.en.480p.mp4",
+    "FIN-047.en.360p.mp4",
+    "FIN-047.en.srt",
+    "FIN-047.en.vtt",
+    "FIN-047.en.transcript.txt",
+    "FIN-047.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-047.en.1080p.mp4",
+      "bytes": 8987879
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-047.en.720p.mp4",
+      "bytes": 4482834
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-047.en.480p.mp4",
+      "bytes": 2657830
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-047.en.360p.mp4",
+      "bytes": 1793768
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "There is no payroll run on production and the actions move real salaries, so Release, Send back and Pay held were not shown. They are explained by voice over the empty Payroll page. Record on staging with a test run if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T11:46:34.350Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

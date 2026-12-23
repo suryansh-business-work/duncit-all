@@ -1,0 +1,104 @@
+WEBVTT
+
+1
+00:00:05.854 --> 00:00:09.847
+On an approved payroll run,
+finance has three actions:
+
+2
+00:00:09.867 --> 00:00:12.754
+Release, Send back, and Pay held.
+
+3
+00:00:13.547 --> 00:00:15.135
+Why does it exist?
+
+4
+00:00:15.797 --> 00:00:19.272
+Approving a salary and paying it are
+different decisions.
+
+5
+00:00:19.935 --> 00:00:22.922
+Release is the moment the money actually
+leaves.
+
+6
+00:00:23.727 --> 00:00:28.802
+Only finance managers can release,
+send back or pay a held salary.
+
+7
+00:00:29.490 --> 00:00:32.102
+The server checks the role every time.
+
+8
+00:00:32.904 --> 00:00:36.746
+Release pays the whole run through
+RazorpayX on the paying date,
+
+9
+00:00:36.766 --> 00:00:40.192
+once, with a confirmation that shows the
+totals.
+
+10
+00:00:40.854 --> 00:00:45.859
+Send back returns the run to HR,
+with a reason, when something looks wrong,
+
+11
+00:00:45.879 --> 00:00:50.692
+for example a wrong total,
+so HR can fix it and approve again.
+
+12
+00:00:51.354 --> 00:00:56.496
+Pay held is for one person whose salary
+was held back, for example for a missing
+
+13
+00:00:56.516 --> 00:00:57.617
+bank account.
+
+14
+00:00:58.292 --> 00:01:03.309
+Once that is fixed, you pay that person on
+their own, without touching the rest of
+
+15
+00:01:03.329 --> 00:01:04.229
+the run.
+
+16
+00:01:04.717 --> 00:01:09.179
+Each action asks for a confirmation,
+and each is stored in the history.
+
+17
+00:01:09.879 --> 00:01:14.354
+Today no run exists, so we describe them
+over the empty page.
+
+18
+00:01:15.146 --> 00:01:19.771
+The MCP way: ask Claude to release the
+payroll run for a month,
+
+19
+00:01:19.834 --> 00:01:21.896
+and to show you the totals first.
+
+20
+00:01:22.559 --> 00:01:26.434
+The write waits for your clear yes before
+any salary moves.
+
+21
+00:01:28.227 --> 00:01:31.502
+Next, Rentals board and booking detail
+drawer.
+
+22
+00:01:32.177 --> 00:01:33.615
+Thanks for watching.

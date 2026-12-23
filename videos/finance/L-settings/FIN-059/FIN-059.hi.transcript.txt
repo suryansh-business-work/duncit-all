@@ -1,0 +1,20 @@
+Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन
+FIN-059 · HI
+
+[0:05] यह क्या है
+यह है Default Deductions। इसमें वे वैश्विक संख्याएँ हैं जो तय करती हैं कि हर ऑर्डर से Duncit क्या रखता है, और बाकी कैसे बँटता है।
+
+[0:16] यह क्यों है
+यह क्यों है? fee और commission की संख्याएँ एक ही जगह से आनी चाहिए, ताकि स्क्रीन, इनवॉइस और पेआउट सब एक जैसे रहें।
+
+[0:26] कौन इस्तेमाल करता है
+Finance manager इन्हें बदल सकते हैं, और बदलाव हर नए ऑर्डर पर असर करता है। अलग-अलग host, venue और brand का अपना override Onboarding पोर्टल में हो सकता है।
+
+[0:38] आप क्या कर सकते हैं
+ऊपर का नोट क्रम बताता है। ग्राहक की कीमत में GST शामिल है, और GST पहले निकलता है। बाकी में से platform fee कटती है। venue को बचे pool से उसकी तय रकम मिलती है, और host के पास वह रहता है जो बचे, Duncit की host commission के बाद। Platform fee पाँच प्रतिशत है। Host commission दस प्रतिशत है। Venue commission दस प्रतिशत है। Venue offer pricing में दो स्विच हैं जो बताते हैं कि venue का GST और Duncit की commission offer की कीमत में पहले से शामिल हैं या नहीं, और यह अपने बटन से सेव होता है। Product commission पाँच प्रतिशत है, अधिकतम पचास तक। Club admin cut तीन प्रतिशत है, अधिकतम दस तक। Backout deduction, पंद्रह प्रतिशत, तब रखी जाती है जब कोई सदस्य paid pod से पीछे हटता है। Save Deductions बटन sliders के लिए है। हम उसकी तरफ़ इशारा करते हैं, दबाते नहीं।
+
+[1:43] MCP से कैसे करें
+MCP से करने का तरीका: Claude से मौजूदा platform fee और commissions माँगिए, बिना कुछ बदले। यह finance_finance_settings चलाता है, सिर्फ़ पढ़ने के लिए। बदलाव finance_update_finance_settings से होता है और इसे आपकी हाँ चाहिए।
+
+[2:02] समापन
+अगले वीडियो में GST Registration: GST चार्ज करना या नहीं। धन्यवाद।

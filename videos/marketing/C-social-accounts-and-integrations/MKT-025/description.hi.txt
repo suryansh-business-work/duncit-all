@@ -1,0 +1,17 @@
+Social Analytics: followers, engagement, best day और hour
+
+Social Accounts › Analytics: account और period के filters, followers, posts, engagement, engagement rate, views और flagged comments के KPIs, engagement over time, follower growth, account और network के हिसाब से, comment sentiment, top posts, best day और hour, और AI insights।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:28 आप क्या कर सकते हैं
+1:08 MCP से कैसे करें
+1:24 समापन
+
+MCP tools: marketing_social_analytics (सिर्फ़ पढ़ना), marketing_social_insights (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which day and hour is best for Instagram this month?"
+
+#Duncit #Marketing #socialanalytics #followers #engagement #besttimetopost

@@ -1,0 +1,17 @@
+AI कॉल प्रॉम्प्ट: स्टैटिक कंटेंट
+
+Static Content उन reusable scripts की list है जिनसे AI agent AI call में बोलता है। हर एक में नाम, वैकल्पिक description, भाषा, script और Active switch होता है। Table देखिए, edit form खोलिए, नया शुरू कीजिए, और देखिए delete करने से पहले क्या पूछा जाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:42 MCP से कैसे करें
+2:04 समापन
+
+MCP tools: crm_crm_call_prompts_table (सिर्फ़ पढ़ना), crm_create_crm_call_prompt (बदलाव), crm_update_crm_call_prompt (बदलाव), crm_delete_crm_call_prompt (बदलाव)
+सैंपल प्रॉम्प्ट: "Show my AI call prompts."
+
+#Duncit #CRM #AIcalls #staticcontent #prompts #script #MCP

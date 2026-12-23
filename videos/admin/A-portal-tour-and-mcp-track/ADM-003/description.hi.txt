@@ -1,0 +1,17 @@
+MCP सेफ्टी: रीज़न, कन्फर्मेशन और परमिशन
+
+हर MCP tool call server पर वही safety rules पार करती है। आप Tools list देखेंगे, जिसमें Read, Write और Destructive risk labels और Needs your OK column है, delete-user tool की search, write switch और injection guard वाली settings, और हर write के reason वाला activity log।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:36 कौन इस्तेमाल करता है
+0:45 आप क्या कर सकते हैं
+1:32 MCP से कैसे करें
+1:56 समापन
+
+MCP tools: mcp_describe_tool (सिर्फ़ पढ़ना), mcp_my_usage (सिर्फ़ पढ़ना), users_delete_user (बदलाव)
+सैंपल प्रॉम्प्ट: "Describe the tool that deletes a user and tell me what you need from me before you can run it."
+
+#Duncit #Admin #MCP #safety #permissions #confirmation #reason

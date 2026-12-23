@@ -1,0 +1,23 @@
+लीड एक टाइप से दूसरे में मूव करें
+CRM-098 · HI
+
+[0:05] यह क्या है
+Move leads एक guided tool है जो leads को उनके असली lead type के नीचे रखता है। जैसे venue lead के रूप में save हुआ host, host list में चला जाता है।
+
+[0:17] यह क्यों है
+आप ग़लत रखी lead को बिना कुछ खोए ठीक करते हैं: हर contact, status, owner, call, email, reminder और image उसके साथ जाती है।
+
+[0:27] कौन इस्तेमाल करता है
+CRM managers, जो ग़लत lead type को ठीक करते हैं।
+
+[0:32] आप क्या कर सकते हैं
+ऊपर का panel तीन steps बताता है। Start tour page के हर हिस्से की ओर इशारा करता है, और आप उसे कभी भी skip कर सकते हैं।
+Move from वह lead type है जो leads अभी हैं, और Move to वह जो वे बनेंगी। पाँच types हैं: venue, host, ecomm, creator और community। Reason वैकल्पिक है, और हर moved lead के notes में save होता है।
+नीचे चुने हुए type की leads की list है। Search उन्हें name, city, phone या email से ढूँढता है। जिन leads को move करना है उन पर tick कीजिए, सौ तक, और Move 1 lead चालू हो जाता है। वही button उन्हें move करता है, और हम यहीं रुक जाते हैं, इसलिए कुछ नहीं बदलता।
+जिस चीज़ के लिए नए type में कोई field नहीं है, वह lead के notes में रखी जाती है, और नए type के हिसाब से उसका quality score फिर से निकाला जाता है।
+
+[1:37] MCP से कैसे करें
+MCP में पूछिए: venue के रूप में रखी इन तीन host leads को move करो। list_crm_leads_to_move leads ढूँढता है, और move_crm_leads उन्हें move करता है, सिर्फ़ आपके हाँ कहने के बाद। फिर वह हर lead का नतीजा बताता है।
+
+[1:56] समापन
+अगले वीडियो में: Reminders calendar। धन्यवाद।

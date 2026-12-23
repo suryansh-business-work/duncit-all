@@ -1,0 +1,180 @@
+{
+  "id": "SUP-021",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Chat with Us"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Chat को पूरा करना। आप Resolved tab और उसकी पूरी हो चुकी chats, Resolve और Re-open क्या करते हैं, member की rating का panel, और transcript के विकल्प देखेंगे: text या Word में download, या email।",
+  "covers": [
+    {
+      "topic": "Resolved tab with finished chats",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: rating and a record",
+      "start": 16,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 24.3,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Resolve with confirmation; feedback panel; Re-open",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Transcript: download .txt, .docx, or email",
+      "start": 50,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_resolve_support_chat, support_close_support_chat, support_reopen_support_chat, support_support_chat_transcript, support_email_support_chat_transcript",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 91.67,
+  "title": "Chat resolve और re-open; feedback और transcript",
+  "description": "Chat को पूरा करना। आप Resolved tab और उसकी पूरी हो चुकी chats, Resolve और Re-open क्या करते हैं, member की rating का panel, और transcript के विकल्प देखेंगे: text या Word में download, या email।",
+  "labels": [
+    "Support",
+    "chat",
+    "resolve",
+    "reopen",
+    "feedback",
+    "transcript"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.72,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.01,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 31.92,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 65.98,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 86.77,
+      "time": "1:26",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_resolve_support_chat",
+      "mode": "W"
+    },
+    {
+      "name": "support_close_support_chat",
+      "mode": "W"
+    },
+    {
+      "name": "support_reopen_support_chat",
+      "mode": "W"
+    },
+    {
+      "name": "support_support_chat_transcript",
+      "mode": "R"
+    },
+    {
+      "name": "support_email_support_chat_transcript",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Resolve chat <id> and show me its transcript. Reason: issue solved.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-021.hi.1080p.mp4",
+    "SUP-021.hi.720p.mp4",
+    "SUP-021.hi.480p.mp4",
+    "SUP-021.hi.360p.mp4",
+    "SUP-021.hi.srt",
+    "SUP-021.hi.vtt",
+    "SUP-021.hi.transcript.txt",
+    "SUP-021.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-021.hi.1080p.mp4",
+      "bytes": 12908686
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-021.hi.720p.mp4",
+      "bytes": 5912452
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-021.hi.480p.mp4",
+      "bytes": 3303008
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-021.hi.360p.mp4",
+      "bytes": 2106291
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "MarkSupportChatRead": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T13:19:12.892Z",
+  "playlist_dir": "D-chat-with-us",
+  "needs_decision": "No chat was resolved or re-opened and no transcript was downloaded or emailed (the email goes outside Duncit). A resolved test chat is opened (its read marker was blocked by the recorder), Re-open and the feedback panel are pointed at, and the transcript menu is opened and closed."
+}

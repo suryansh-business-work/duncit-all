@@ -1,0 +1,56 @@
+{
+  "id": "MKT-029",
+  "lang": "en",
+  "duration": 97.77,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 11.73,
+      "text": "Create post opens the composer: one window to write a post for one or more accounts."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.38,
+      "end": 23.39,
+      "text": "Why? Each network has its own rules for media, length and format. The composer shows them as you write, so a post is not refused later."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.04,
+      "end": 27.03,
+      "text": "Editors and managers use it every day."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.69,
+      "end": 44.66,
+      "text": "Pick the accounts under Post to. Write once: one text goes to every account you pick. Add image or video uploads a file or picks one from Pexels. Instagram needs an image or video, and YouTube needs a video."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.31,
+      "end": 66.37,
+      "text": "Post type is a feed post, a reel or a story. Reels and stories go to Instagram only, and two or more media in the feed make a carousel. Then the time, labels only your team sees, and Check quality to score the post before it goes out. We close the composer without saving."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 67.03,
+      "end": 88.11,
+      "text": "With MCP, ask: save an Instagram draft with this caption and this picture. The assistant uploads with uploads_upload_file, can keep it with marketing_add_media_asset, and saves the draft with marketing_create_scheduled_social_post. A draft is safe, but it must ask you before scheduling."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 89.77,
+      "end": 96.87,
+      "text": "Next, Schedule, publish now, save a draft or send for approval. Thanks for watching."
+    }
+  ]
+}

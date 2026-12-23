@@ -1,0 +1,49 @@
+{
+  "id": "FIN-004",
+  "lang": "hi",
+  "duration": 134.98,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.71,
+      "text": "यह एक सवाल है जो managers बार-बार पूछते हैं: इस pod का पैसा कहाँ गया? Claude इसका जवाब उन्हीं पाँच पंक्तियों में देता है जो Duncit की हर स्क्रीन पर दिखती हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.37,
+      "end": 29.58,
+      "text": "यह क्यों है? जब कोई host, venue या founder आपसे सवाल पूछे, तो आपको वही संख्याएँ मिलती हैं जो स्क्रीन पर हैं, पाँच पेज खोले बिना।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.24,
+      "end": 39.2,
+      "text": "Finance manager और analyst इसे host, venue और founder के सवालों के जवाब के लिए इस्तेमाल करते हैं। यह सिर्फ़ पढ़ता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.86,
+      "end": 97.14,
+      "text": "pod के नाम के साथ prompt टाइप कीजिए। Claude pods_money_split कॉल करता है और पाँच पंक्तियों में जवाब देता है: host, venue, club admin, Duncit commission और fees, और सरकारी GST। यह भी बताता है कि बँटवारा reconciled है या नहीं, यानी पंक्तियाँ उतना जोड़ती हैं जितना ग्राहकों ने दिया। चलिए पोर्टल पर जाँचते हैं। Pod Finance और एक pod खोलिए। यहाँ वही पाँच पंक्तियाँ हैं: Host Earning, Venue Take, Club Admin Take, Duncit Commission and Fees, और Govt Charges, GST। GST सरकार के लिए टैक्स है, इसलिए इसे कभी Duncit का रेवेन्यू नहीं गिना जाता। फिर इस महीने के आँकड़े माँगिए। Claude finance_finance_dashboard_stats इस्तेमाल करता है, जो Dashboard के छह कार्ड देता है, ताकि आप उन्हें भी मिला सकें।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 104.37,
+      "end": 125.4,
+      "text": "prompt में pod का नाम है, पाँच पंक्तियाँ माँगी गई हैं, और Claude से कहा गया है कि बताए कि reconciled है या नहीं, और GST को कभी Duncit का रेवेन्यू न गिने। tools हैं pods_money_split, finance_pod_finance_breakdown और finance_finance_dashboard_stats। सब सिर्फ़ पढ़ने वाले।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 127.07,
+      "end": 134.08,
+      "text": "अगले वीडियो में Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच। धन्यवाद।"
+    }
+  ]
+}

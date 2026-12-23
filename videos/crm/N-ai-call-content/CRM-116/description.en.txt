@@ -1,0 +1,17 @@
+Test a workflow with a real lead (preview)
+
+Preview shows what the AI would get on a call with one real lead: the live data the workflow reads and the exact instructions, written out step by step. Pick a lead, press Show preview, and read it. No call is placed and nothing changes.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:28 Who uses it
+0:33 What you can do
+1:28 Do it with MCP
+1:46 Outro
+
+MCP tools: crm_crm_call_workflow_preview (read-only)
+Sample prompt: "Preview the Demo venue owner follow-up workflow for AuraPulse Studio."
+
+#Duncit #CRM #AIcalls #dynamiccontent #workflow #preview #MCP

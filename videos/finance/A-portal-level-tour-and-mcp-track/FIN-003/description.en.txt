@@ -1,0 +1,17 @@
+Finance MCP safety: reason, confirmation and server permissions
+
+Three guards protect every Finance tool: server-side permissions, a written reason on every change, and your clear yes before money moves. This video shows the guards in the Duncit MCP console, where every call is logged with its person, tool, risk, outcome and reason, and explains what is deliberately not a tool.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:31 Who uses it
+0:37 What you can do
+1:32 Do it with MCP
+1:57 Outro
+
+MCP tools: finance_payments_table (read-only), finance_refund_payment (writes)
+Sample prompt: "Refund payment <payment id>."
+
+#Duncit #Finance #MCP #safety #confirmation #permissions #audit

@@ -1,6 +1,6 @@
 {
  "portal": "support",
- "recorded": 41,
+ "recorded": 44,
  "planned": 44,
  "playlists": [
   {
@@ -30,7 +30,7 @@
   {
    "letter": "D",
    "name": "Chat with Us",
-   "recorded": 2,
+   "recorded": 5,
    "planned": 5
   },
   {
@@ -2976,6 +2976,627 @@
       "topic": "MCP: support_send_support_chat_message",
       "start": 64.5,
       "time": "1:04",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-020",
+   "playlist": "D",
+   "order": 3,
+   "path": "D-chat-with-us/SUP-020",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Voice dictation in chat",
+    "hi": "Chat में voice dictation"
+   },
+   "duration_seconds": {
+    "en": 71.9,
+    "hi": 75.93
+   },
+   "summary": {
+    "en": "The microphone in the chat composer turns speech into the message. You see why it helps, how the browser asks for the microphone, what the voice strip shows, and why there is no MCP tool for it.",
+    "hi": "Chat composer का microphone बोले हुए को message में बदलता है। आप देखेंगे कि यह क्यों काम आता है, browser microphone कैसे माँगता है, voice strip क्या दिखाती है, और इसके लिए कोई MCP tool क्यों नहीं है।"
+   },
+   "tags": [
+    "Support",
+    "chat",
+    "voice",
+    "dictation",
+    "microphone"
+   ],
+   "mcp_tools": [],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.52,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.06,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.3,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 56.84,
+      "time": "0:56",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 67,
+      "time": "1:07",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.24,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.07,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.04,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.55,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 71.03,
+      "time": "1:11",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Chat panel with the microphone button",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: faster than typing, hands free",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.4,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Allow the microphone; press and speak",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Auto send on pause; stop with the microphone",
+      "start": 41.9,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: no tool for this feature",
+      "start": 57.1,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Chat panel with the microphone button",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: faster than typing, hands free",
+      "start": 14.5,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.4,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Allow the microphone; press and speak",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Auto send on pause; stop with the microphone",
+      "start": 43.3,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 59.8,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-021",
+   "playlist": "D",
+   "order": 4,
+   "path": "D-chat-with-us/SUP-021",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Resolve and re-open a chat; feedback and transcript",
+    "hi": "Chat resolve और re-open; feedback और transcript"
+   },
+   "duration_seconds": {
+    "en": 89.67,
+    "hi": 91.67
+   },
+   "summary": {
+    "en": "Closing the loop on a chat. You see the Resolved tab with its finished chats, what Resolve and Re-open do, the member rating panel, and the transcript options: download as text or Word, or email.",
+    "hi": "Chat को पूरा करना। आप Resolved tab और उसकी पूरी हो चुकी chats, Resolve और Re-open क्या करते हैं, member की rating का panel, और transcript के विकल्प देखेंगे: text या Word में download, या email।"
+   },
+   "tags": [
+    "Support",
+    "chat",
+    "resolve",
+    "reopen",
+    "feedback",
+    "transcript"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_resolve_support_chat",
+     "mode": "W"
+    },
+    {
+     "name": "support_close_support_chat",
+     "mode": "W"
+    },
+    {
+     "name": "support_reopen_support_chat",
+     "mode": "W"
+    },
+    {
+     "name": "support_support_chat_transcript",
+     "mode": "R"
+    },
+    {
+     "name": "support_email_support_chat_transcript",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.74,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.84,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.68,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.58,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.78,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.72,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.01,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.92,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.98,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.77,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Resolved tab with finished chats",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: rating and a record",
+      "start": 15,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Resolve with confirmation; feedback panel; Re-open",
+      "start": 31,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Transcript: download .txt, .docx, or email",
+      "start": 48.4,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_resolve_support_chat, support_close_support_chat, support_reopen_support_chat, support_support_chat_transcript, support_email_support_chat_transcript",
+      "start": 63.9,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Resolved tab with finished chats",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: rating and a record",
+      "start": 16,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.3,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Resolve with confirmation; feedback panel; Re-open",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Transcript: download .txt, .docx, or email",
+      "start": 50,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_resolve_support_chat, support_close_support_chat, support_reopen_support_chat, support_support_chat_transcript, support_email_support_chat_transcript",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-022",
+   "playlist": "D",
+   "order": 5,
+   "path": "D-chat-with-us/SUP-022",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Create an account for a caller",
+    "hi": "Caller के लिए account बनाना"
+   },
+   "duration_seconds": {
+    "en": 84.93,
+    "hi": 86.13
+   },
+   "summary": {
+    "en": "The Create user account dialog lets an agent open a member account for someone who is on the phone or in a chat. You see the fields, the temporary password rule, and what happens after Create account.",
+    "hi": "Create user account dialog से agent फ़ोन या chat पर मौजूद किसी के लिए member account खोल सकता है। आप fields, temporary password का नियम, और Create account के बाद क्या होता है, देखेंगे।"
+   },
+   "tags": [
+    "Support",
+    "chat",
+    "create user",
+    "account",
+    "temporary password"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_support_create_user",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.42,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.36,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 61.39,
+      "time": "1:01",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 80.04,
+      "time": "1:20",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.84,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.48,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.29,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.38,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 81.23,
+      "time": "1:21",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Create user account dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: help a caller without an account",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Fields and the temporary password rule",
+      "start": 31.3,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Create account disabled until valid; duplicate error; Close",
+      "start": 45.7,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_support_create_user",
+      "start": 61.7,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Create user account dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: help a caller without an account",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Fields and the temporary password rule",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Create account disabled until valid; duplicate error; Close",
+      "start": 46.2,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_support_create_user",
+      "start": 62.7,
+      "time": "1:02",
       "seg": "s06"
      }
     ]

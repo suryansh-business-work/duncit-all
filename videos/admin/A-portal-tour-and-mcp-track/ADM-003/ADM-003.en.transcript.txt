@@ -1,0 +1,21 @@
+MCP safety: reason, confirmation and permissions
+ADM-003 · EN
+
+[0:05] What it is
+These are the guard rails around every MCP call: a reason, a confirmation, and your own permissions. The Tools page lists every tool, with its risk, and whether it needs your confirmation.
+
+[0:20] Why it exists
+Why? So an AI can never skip a required field, guess a value, or act beyond your own seat. The server enforces this, so hiding a button is never the only protection.
+
+[0:34] Who uses it
+Everyone who connects Admin MCP should know this, and reviewers who audit it use the same pages.
+
+[0:41] What you can do
+Search for the tool that deletes a user. It is marked Destructive and it needs your OK. Every write needs a reason, saved in the log. A delete is refused until you say yes. And if a value is missing, the assistant must ask you. It never guesses.
+Settings holds the kill switches. Allow write tools can stop every write at once, while reading keeps working. The injection guard blocks arguments that look like hidden instructions. The Activity page shows each call with the reason given. You can also read-only connect an app.
+
+[1:23] Do it with MCP
+Try it with MCP. Ask the assistant to describe the tool that deletes a user. It calls mcp describe tool and tells you it is destructive and needs a reason and your yes. Mcp my usage shows your own calls. The delete itself is not called.
+
+[1:44] Outro
+Thanks for watching.

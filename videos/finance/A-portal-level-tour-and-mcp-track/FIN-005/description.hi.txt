@@ -1,0 +1,17 @@
+Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच
+
+एक ग्राहक ने पेमेंट किया पर उसे बुकिंग नहीं मिली। इस वीडियो में दिखाया गया है कि Claude हाल के फ़ेल पेमेंट कैसे लिस्ट कर सकता है, एक केस और उसकी घटनाएँ पढ़ सकता है, AI summary और रिफंड preview माँग सकता है, और कन्फर्मेशन पर रुक सकता है, जबकि Failed Payments स्क्रीन वही केस दिखाती है। कोई रिफंड शुरू नहीं हुआ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:35 आप क्या कर सकते हैं
+1:18 MCP से कैसे करें
+1:45 समापन
+
+MCP tools: finance_failed_payments_table (सिर्फ़ पढ़ना), finance_failed_payment (सिर्फ़ पढ़ना), finance_failed_payment_events (सिर्फ़ पढ़ना), finance_failed_payment_refund_preview (सिर्फ़ पढ़ना), finance_summarize_failed_payment (बदलाव), finance_initiate_failed_payment_refund (बदलाव)
+सैंपल प्रॉम्प्ट: "List failed payments from the last 7 days, summarise the most recent one, show the refund preview and ask me before you refund anything."
+
+#Duncit #Finance #MCP #failedpayments #refundpreview #AIsummary #flagship

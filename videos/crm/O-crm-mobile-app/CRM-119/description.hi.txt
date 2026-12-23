@@ -1,0 +1,17 @@
+ऐप सेटिंग: बिल्ड के लिए Slack चैनल
+
+हर नए Duncit CRM app build की खबर किस Slack channel में जाए, यह चुनिए: production builds के लिए एक और staging builds के लिए एक। देखिए वह चेतावनी जो तब आती है जब Duncit bot चुने हुए channel में नहीं है, और खाली छोड़ने पर build कहाँ जाते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:37 आप क्या कर सकते हैं
+1:43 MCP से कैसे करें
+2:00 समापन
+
+MCP tools: tech_crm_app_build_settings (सिर्फ़ पढ़ना), tech_update_crm_app_build_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "Which Slack channels get CRM builds?"
+
+#Duncit #CRM #CRMmobileapp #settings #Slack #builds #MCP

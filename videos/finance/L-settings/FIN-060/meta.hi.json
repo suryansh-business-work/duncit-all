@@ -1,0 +1,160 @@
+{
+  "id": "FIN-060",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "L",
+    "name": "सेटिंग्स"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Default Deductions का GST कार्ड बताता है कि Duncit GST चार्ज करता है या नहीं। इस वीडियो में registered स्विच, GSTIN, GST प्रतिशत और वह पंक्ति समझाई गई है जो बताती है कि अभी GST चार्ज हो रहा है या नहीं। Production पर Duncit unregistered दिखता है, इसलिए नए बिलों पर GST नहीं लगता। कुछ टॉगल नहीं किया गया।",
+  "covers": [
+    {
+      "topic": "GST स्विच",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Unregistered होने पर GST नहीं",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "CA के साथ Finance manager",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "स्विच, GSTIN और दर",
+      "start": 34.9,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_gst_registration",
+      "start": 83.6,
+      "time": "1:23",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 113.23,
+  "title": "GST Registration: GST चार्ज करना या नहीं",
+  "description": "Default Deductions का GST कार्ड बताता है कि Duncit GST चार्ज करता है या नहीं। इस वीडियो में registered स्विच, GSTIN, GST प्रतिशत और वह पंक्ति समझाई गई है जो बताती है कि अभी GST चार्ज हो रहा है या नहीं। Production पर Duncit unregistered दिखता है, इसलिए नए बिलों पर GST नहीं लगता। कुछ टॉगल नहीं किया गया।",
+  "labels": [
+    "Finance",
+    "GST",
+    "registration",
+    "GSTIN",
+    "settings",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.18,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.82,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.6,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 83.34,
+      "time": "1:23",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 105.62,
+      "time": "1:45",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_gst_registration",
+      "mode": "R"
+    },
+    {
+      "name": "finance_update_gst_registration",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Is Duncit registered for GST and is GST being charged now?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-060.hi.1080p.mp4",
+    "FIN-060.hi.720p.mp4",
+    "FIN-060.hi.480p.mp4",
+    "FIN-060.hi.360p.mp4",
+    "FIN-060.hi.srt",
+    "FIN-060.hi.vtt",
+    "FIN-060.hi.transcript.txt",
+    "FIN-060.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-060.hi.1080p.mp4",
+      "bytes": 14932954
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-060.hi.720p.mp4",
+      "bytes": 7141360
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-060.hi.480p.mp4",
+      "bytes": 3956500
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-060.hi.360p.mp4",
+      "bytes": 2525799
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The registered switch was not toggled, so the warning texts that appear after a change (and when collecting GST without a GSTIN) are described, not shown. GST registration is a tax decision that needs the CA. Record on staging if the warnings must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:46:02.951Z",
+  "playlist_dir": "L-settings"
+}

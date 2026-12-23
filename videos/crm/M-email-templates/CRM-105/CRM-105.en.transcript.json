@@ -1,0 +1,70 @@
+{
+  "id": "CRM-105",
+  "lang": "en",
+  "duration": 125.94,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.01,
+      "text": "Email Templates is where the CRM keeps its outreach emails. Each template is written in MJML and can use lead variables, such as the venue name or the contact name."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.67,
+      "end": 26.79,
+      "text": "Ready-made templates make every email to a lead consistent and quick to send, instead of writing each one from scratch."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.45,
+      "end": 33.2,
+      "text": "Sales and operations people who email leads, and managers who keep the templates tidy."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.87,
+      "end": 46.77,
+      "text": "Search by name, slug or subject. The table shows the name, the slug the code uses, who the template is for, its subject, whether it is Active, and when it was last updated."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.43,
+      "end": 62.78,
+      "text": "The toolbar picks columns, changes row density, shows history, downloads the list and refreshes it. The Settings button, top right, opens the brand images, theme and AI instructions for every CRM email."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 63.44,
+      "end": 78.23,
+      "text": "New template asks who the template is for: venue leads, host leads, ecomm leads, or static with no variables. Pick one and Create starts the template. We only look, then cancel."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 78.89,
+      "end": 94.52,
+      "text": "On each row the pencil opens the template to edit, and the bin deletes it after asking. Open one, and the editor has the MJML source, a live preview, variables, attachments, a test send and the Active switch."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 95.17,
+      "end": 117.87,
+      "text": "With MCP, ask: create a static template named Intro. crm_crm_email_templates_table lists and searches the templates. crm_create_crm_email_template creates one, and needs a slug, a name, a subject and the MJML. Anything missing is asked for, never guessed."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 119.55,
+      "end": 125.04,
+      "text": "Next, the editor and Create with AI. Thanks for watching."
+    }
+  ]
+}

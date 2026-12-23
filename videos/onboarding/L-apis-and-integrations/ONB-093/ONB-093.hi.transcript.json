@@ -1,0 +1,63 @@
+{
+  "id": "ONB-093",
+  "lang": "hi",
+  "duration": 101.46,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.67,
+      "text": "Health & validation tab दिखाता है कि हर channel कैसा चल रहा है, और जब चाहें checks चलाने देता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.34,
+      "end": 17.79,
+      "text": "Staff को टूटे channel का पता applicants से पहले चल जाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 18.44,
+      "end": 20.94,
+      "text": "Onboarding managers और tech team।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 21.6,
+      "end": 38.24,
+      "text": "Channel health में built-in channels की list है, हर एक Healthy या off के निशान के साथ, retry backlog और जुड़े OpenWA number के साथ। Slots, surveys, OpenWA number, bot और hooks जाँचने के लिए Run validation दबाइए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.9,
+      "end": 55.13,
+      "text": "हर result row में Pass या Warning लिखा होता है, कारण के साथ। यहाँ यह चेतावनी देता है कि एक onboarding type का कोई active survey नहीं है और कोई callback hook चालू नहीं है। Warning ठीक बताती है कि क्या सुधारना है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 55.79,
+      "end": 72.57,
+      "text": "Run safe API tests हर read-only endpoint को एक बार call करता है। कुछ book, change या email नहीं होता, और किसी applicant को message नहीं जाता। अगर कोई row fail हो, तो कारण ठीक कीजिए और tests दोबारा चलाइए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 73.24,
+      "end": 95.2,
+      "text": "असिस्टेंट health को onboarding onboarding integration health से पढ़ता है और onboarding validate onboarding integration से validate करता है, दोनों सिर्फ़ पढ़ते हैं। Onboarding run onboarding safe tests हर read-only endpoint को एक बार चलाता है। कुछ book, change या email नहीं होता, और किसी applicant को message नहीं जाता।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 96.86,
+      "end": 98.96,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

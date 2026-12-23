@@ -1,0 +1,17 @@
+Manual logs with @mentions
+
+Notes the team writes on a lead, grouped by day, newest first, with @mentions and a time-range filter. New log is only pointed at.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:19 Who uses it
+0:23 What you can do
+0:50 Do it with MCP
+1:06 Outro
+
+MCP tools: crm_add_crm_manual_log (writes), crm_update_crm_manual_log (writes), crm_delete_crm_manual_log (writes)
+Sample prompt: "Add a note: spoke to the owner, wants a demo on Monday."
+
+#Duncit #CRM #Manuallogs #notes #mention #MCP

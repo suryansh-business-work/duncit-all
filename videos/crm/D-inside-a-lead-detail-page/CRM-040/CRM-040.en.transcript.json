@@ -1,0 +1,56 @@
+{
+  "id": "CRM-040",
+  "lang": "en",
+  "duration": 72.5,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.15,
+      "text": "Manual Logs holds free notes that staff write on a lead. They are rich text, grouped by day, newest first."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.81,
+      "end": 19.02,
+      "text": "The whole team shares context, with no chat screenshots."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.69,
+      "end": 23.21,
+      "text": "Sales people logging the result of a call for the team."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.88,
+      "end": 35.24,
+      "text": "New log opens an editor. Type @ to tag a teammate, and they are notified. We only point at the button here, because a note is a real record."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 35.89,
+      "end": 49.68,
+      "text": "The time filter, All time by default, narrows the list. You can edit or delete your own note, and a super admin can delete any. A deleted note stays in the history without its words."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 50.35,
+      "end": 65.6,
+      "text": "With MCP, crm_add_crm_manual_log adds a note and crm_update_crm_manual_log edits one. Both write and ask for a reason. crm_delete_crm_manual_log asks you to confirm."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 67.27,
+      "end": 71.6,
+      "text": "Next, the Campaigns tab. Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "CRM-115",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "N",
+    "name": "AI कॉल कंटेंट"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Steps जोड़िए, बताइए कि AI workflow कब इस्तेमाल करे, और save से पहले errors ठीक कीजिए।",
+  "covers": [
+    {
+      "topic": "Arrows, entry conditions, errors",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Entry conditions और नाम",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Step से निकलने वाले arrows",
+      "start": 56,
+      "time": "0:55",
+      "seg": "s05"
+    },
+    {
+      "topic": "Arrow की condition edit करना",
+      "start": 74.3,
+      "time": "1:14",
+      "seg": "s06"
+    },
+    {
+      "topic": "Highlight हुई errors ठीक करना",
+      "start": 89.9,
+      "time": "1:29",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: workflow save करना",
+      "start": 116.9,
+      "time": "1:56",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 143.13,
+  "title": "वर्कफ़्लो बिल्डर (2/2): एरो, एंट्री कंडीशन, फिक्स एरर",
+  "description": "Workflow builder का logic वाला हिस्सा: entry conditions जो AI को बताती हैं कि workflow कब चुनना है, steps के बीच के arrows और हर एक की condition, और जब आप ग़लती वाली drawing पर Save workflow दबाते हैं तब क्या होता है: ठीक करने वाले steps और arrows पर निशान लग जाता है।",
+  "labels": [
+    "CRM",
+    "AI calls",
+    "dynamic content",
+    "workflow builder",
+    "arrows",
+    "entry conditions",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.15,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 31.3,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.22,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 116.58,
+      "time": "1:56",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 136.2,
+      "time": "2:16",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_save_crm_call_workflow",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Save a workflow for venue owners with a follow-up call.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-115.hi.1080p.mp4",
+    "CRM-115.hi.720p.mp4",
+    "CRM-115.hi.480p.mp4",
+    "CRM-115.hi.360p.mp4",
+    "CRM-115.hi.srt",
+    "CRM-115.hi.vtt",
+    "CRM-115.hi.transcript.txt",
+    "CRM-115.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-115.hi.1080p.mp4",
+      "bytes": 24985954
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-115.hi.720p.mp4",
+      "bytes": 10970697
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-115.hi.480p.mp4",
+      "bytes": 5734086
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-115.hi.360p.mp4",
+      "bytes": 3596847
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Recorded on the switched-off Demo workflow created for these videos. One arrow was deleted on the page only, to show the error marks; Save workflow was pressed on that broken drawing, which the builder refuses before anything is sent, so nothing was saved and the Demo workflow is unchanged. The valid drawing was never saved."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T15:54:38.606Z",
+  "playlist_dir": "N-ai-call-content"
+}

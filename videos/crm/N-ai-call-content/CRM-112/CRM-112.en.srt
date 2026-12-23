@@ -1,0 +1,144 @@
+1
+00:00:05,858 --> 00:00:11,438
+AI Call Prompts, Static Content is the
+list of reusable scripts the AI agent
+
+2
+00:00:11,458 --> 00:00:16,775
+speaks from during an AI call:
+a name, a language, the script itself,
+
+3
+00:00:16,795 --> 00:00:18,446
+and an Active status.
+
+4
+00:00:19,243 --> 00:00:22,718
+Every call should say the important things
+in the same way.
+
+5
+00:00:23,380 --> 00:00:28,348
+A saved script keeps the wording
+consistent, so everyone on the team places
+
+6
+00:00:28,368 --> 00:00:29,455
+the same call.
+
+7
+00:00:30,253 --> 00:00:34,578
+Sales operations and CRM managers who
+write the scripts.
+
+8
+00:00:35,369 --> 00:00:40,531
+The table lists each script with its name,
+its language and whether it is Active.
+
+9
+00:00:41,194 --> 00:00:45,369
+Search looks through the name,
+the description and the script itself.
+
+10
+00:00:46,031 --> 00:00:50,286
+Right now there is one:
+Normal Call, an active script in
+
+11
+00:00:50,306 --> 00:00:51,869
+auto-detect language.
+
+12
+00:00:52,672 --> 00:00:55,485
+The pencil opens Edit Static Content.
+
+13
+00:00:56,159 --> 00:01:00,577
+A name, an optional description,
+the language the AI speaks,
+
+14
+00:01:00,597 --> 00:01:04,439
+and the static content itself:
+at least ten characters,
+
+15
+00:01:04,459 --> 00:01:06,022
+up to five thousand.
+
+16
+00:01:06,697 --> 00:01:08,822
+A hint sits under each field.
+
+17
+00:01:09,625 --> 00:01:13,513
+Scroll down for the Active switch and the
+Save changes button.
+
+18
+00:01:14,175 --> 00:01:15,550
+We press Cancel.
+
+19
+00:01:16,212 --> 00:01:21,280
+Add Static Content opens the same form
+empty, and its button stays off until the
+
+20
+00:01:21,300 --> 00:01:23,138
+name and script are valid.
+
+21
+00:01:23,932 --> 00:01:28,744
+The bin asks first: Delete Static Content,
+and it cannot be undone.
+
+22
+00:01:29,420 --> 00:01:30,795
+We press Cancel.
+
+23
+00:01:31,457 --> 00:01:36,687
+The toolbar has the columns,
+density, download, a GET API button and
+
+24
+00:01:36,707 --> 00:01:37,607
+refresh.
+
+25
+00:01:38,207 --> 00:01:42,257
+Delete all matching rows is there too,
+and we do not press it.
+
+26
+00:01:42,992 --> 00:01:47,067
+With MCP, ask: show my AI call prompts.
+
+27
+00:01:47,730 --> 00:01:51,117
+crm_crm_call_prompts_table reads them.
+
+28
+00:01:51,804 --> 00:01:57,435
+crm_create_crm_call_prompt and
+crm_update_crm_call_prompt save one with
+
+29
+00:01:57,455 --> 00:02:01,722
+the same rules, and
+crm_delete_crm_call_prompt asks for your
+
+30
+00:02:01,742 --> 00:02:03,230
+confirmation first.
+
+31
+00:02:05,039 --> 00:02:07,277
+Next, Dynamic Content.
+
+32
+00:02:07,939 --> 00:02:09,377
+Thanks for watching.

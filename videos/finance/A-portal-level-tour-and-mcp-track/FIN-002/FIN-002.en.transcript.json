@@ -1,0 +1,49 @@
+{
+  "id": "FIN-002",
+  "lang": "en",
+  "duration": 128.06,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 20.17,
+      "text": "A connector is a web address that you paste into Claude or ChatGPT. After that, the AI can use Duncit tools, acting as you. The Finance connector gives it only the Finance tools."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.83,
+      "end": 34.2,
+      "text": "Why does it exist? You can ask money questions in plain words, without a second login and without extra permissions. The AI can never do more than you are allowed to do in the portal."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 34.85,
+      "end": 43.41,
+      "text": "Finance staff who hold the MCP user role can connect. The Finance connector opens only for Finance roles."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 44.06,
+      "end": 101.6,
+      "text": "Open Connect in the MCP console. The list shows every console URL, with the number of tools it offers. The first one is the Gateway, which reaches every console you have. Scroll to Finance. Its address ends in finance slash mcp, and the Copy button on the right copies it. In Claude or ChatGPT you add a custom connector, and paste this address. The app sends you to the normal Duncit sign-in, with the code step if it is switched on for you. At the consent screen you choose read only, which suits analysts, or read and write, which suits managers. Then the tools appear in the app. Open Tools here to see the same list, with the risk of each tool and whether it needs your OK. If you work across several consoles, the Gateway address is the single alternative."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 102.27,
+      "end": 117.09,
+      "text": "To check the setup, ask Claude to run mcp_whoami, and then list the Finance tools you can use. It uses mcp_whoami, mcp_search_tools and mcp_list_tools. All three only read."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 118.77,
+      "end": 127.16,
+      "text": "Next, Finance MCP safety: reason, confirmation and server permissions. Thanks for watching."
+    }
+  ]
+}

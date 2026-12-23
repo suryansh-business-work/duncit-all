@@ -1,0 +1,155 @@
+{
+  "id": "CRM-037",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Inside a lead (detail page)"
+  },
+  "order": 24,
+  "language": "en",
+  "summary": "Reading verified external survey answers of a lead, with the MCP tool.",
+  "covers": [
+    {
+      "topic": "External Surveys tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Matched by email",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Newest first",
+      "start": 36.8,
+      "time": "0:36",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: external answers",
+      "start": 43.8,
+      "time": "0:43",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 59.3,
+  "title": "External Surveys tab",
+  "description": "Answers a lead gave on Duncit surveys with one of its emails, confirmed with a code. Shown empty for this lead.",
+  "labels": [
+    "CRM",
+    "External Surveys",
+    "duncit.com",
+    "answers",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.27,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.68,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.23,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 43.47,
+      "time": "0:43",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 53.72,
+      "time": "0:53",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_crm_lead_external_surveys",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "What did this lead answer in external surveys?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-037.en.1080p.mp4",
+    "CRM-037.en.720p.mp4",
+    "CRM-037.en.480p.mp4",
+    "CRM-037.en.360p.mp4",
+    "CRM-037.en.srt",
+    "CRM-037.en.vtt",
+    "CRM-037.en.transcript.txt",
+    "CRM-037.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-037.en.1080p.mp4",
+      "bytes": 8494825
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-037.en.720p.mp4",
+      "bytes": 3822508
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-037.en.480p.mp4",
+      "bytes": 2110581
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-037.en.360p.mp4",
+      "bytes": 1357671
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s04#0: anchor \"External Surveys\" not found in the en narration",
+      "s05#0: anchor \"Survey\" not found in the en narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T12:34:11.415Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

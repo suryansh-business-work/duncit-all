@@ -1,0 +1,21 @@
+Website tab: scrape and read a lead site
+CRM-038 · EN
+
+[0:05] What it is
+The Website tab keeps pages from the lead own website. It shows the address and how many pages are saved. Here it is zero pages.
+
+[0:16] Why it exists
+You read real details of a venue or host before the call.
+
+[0:21] Who uses it
+Sales people preparing a call with facts about the lead.
+
+[0:25] What you can do
+Scrape pages discovers pages of the site and saves them. It reaches out to the lead site, so we only point at it here and do not run it.
+Fetch all reads the content of every saved page, and a page can be viewed or deleted. The saved text also feeds Ask AI about the lead.
+
+[0:47] Do it with MCP
+With MCP, website_crm_website_pages lists the saved pages. Scrape and fetch write, and website_crm_delete_website_page asks you to confirm before it deletes.
+
+[1:02] Outro
+Next, the Reminders tab. Thanks for watching.

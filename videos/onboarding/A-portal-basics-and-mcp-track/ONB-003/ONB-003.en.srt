@@ -1,0 +1,114 @@
+1
+00:00:05,852 --> 00:00:10,777
+These are the safety rules every MCP tool
+follows: your own roles,
+
+2
+00:00:10,802 --> 00:00:15,257
+a saved reason on every write,
+a yes from you before consequential
+
+3
+00:00:15,277 --> 00:00:18,127
+actions, and never invented values.
+
+4
+00:00:18,790 --> 00:00:21,552
+The Tools page shows them for every tool.
+
+5
+00:00:22,351 --> 00:00:27,656
+An AI must never do more than you could do
+by hand, and a person must always be able
+
+6
+00:00:27,676 --> 00:00:29,001
+to see what it did.
+
+7
+00:00:29,651 --> 00:00:32,739
+The server enforces this,
+not the screen.
+
+8
+00:00:33,544 --> 00:00:38,394
+Anyone who connects an AI to Onboarding,
+and the managers who audit it.
+
+9
+00:00:39,108 --> 00:00:43,296
+A write tool asks for a reason of three to
+five hundred characters.
+
+10
+00:00:43,958 --> 00:00:49,246
+A destructive one, like rejecting a host,
+refuses until you confirm.
+
+11
+00:00:49,908 --> 00:00:54,396
+A missing required field gets a field
+level answer and nothing is saved.
+
+12
+00:00:55,070 --> 00:00:57,708
+And a tool your role lacks is refused.
+
+13
+00:00:58,371 --> 00:01:02,646
+There are limits too: thirty writes and
+two hundred forty reads a minute.
+
+14
+00:01:03,441 --> 00:01:08,184
+Settings holds the kill switches:
+allow write tools can stop every write at
+
+15
+00:01:08,203 --> 00:01:12,721
+once while reading keeps working,
+and the injection guard blocks arguments
+
+16
+00:01:12,741 --> 00:01:15,079
+that look like hidden instructions.
+
+17
+00:01:15,741 --> 00:01:19,579
+The Activity page then shows each call
+with the reason given.
+
+18
+00:01:20,376 --> 00:01:21,764
+Try it with MCP.
+
+19
+00:01:22,039 --> 00:01:25,476
+Ask the assistant to describe hosts reject
+host.
+
+20
+00:01:26,139 --> 00:01:31,194
+It calls mcp describe tool and tells you
+it is destructive and needs a reason and
+
+21
+00:01:31,214 --> 00:01:32,389
+your confirmation.
+
+22
+00:01:33,064 --> 00:01:38,194
+Mcp my usage shows your own calls,
+and mcp audit tools checks the tool
+
+23
+00:01:38,214 --> 00:01:39,314
+descriptions.
+
+24
+00:01:39,976 --> 00:01:41,564
+Nothing is rejected.
+
+25
+00:01:43,372 --> 00:01:44,810
+Thanks for watching.

@@ -1,0 +1,1152 @@
+{
+ "portal": "admin",
+ "recorded": 5,
+ "planned": 74,
+ "playlists": [
+  {
+   "letter": "A",
+   "name": "Portal tour and MCP track",
+   "recorded": 5,
+   "planned": 5
+  },
+  {
+   "letter": "B",
+   "name": "Getting started tools",
+   "recorded": 0,
+   "planned": 4
+  },
+  {
+   "letter": "C",
+   "name": "Dashboards and analytics",
+   "recorded": 0,
+   "planned": 8
+  },
+  {
+   "letter": "D",
+   "name": "Users (list, create, 17 user tabs)",
+   "recorded": 0,
+   "planned": 23
+  },
+  {
+   "letter": "E",
+   "name": "Roles and access",
+   "recorded": 0,
+   "planned": 5
+  },
+  {
+   "letter": "F",
+   "name": "Partners and studio apps",
+   "recorded": 0,
+   "planned": 2
+  },
+  {
+   "letter": "G",
+   "name": "Catalog and locations",
+   "recorded": 0,
+   "planned": 9
+  },
+  {
+   "letter": "H",
+   "name": "Engagement and membership",
+   "recorded": 0,
+   "planned": 5
+  },
+  {
+   "letter": "I",
+   "name": "System, branding and settings",
+   "recorded": 0,
+   "planned": 13
+  }
+ ],
+ "videos": [
+  {
+   "id": "ADM-001",
+   "playlist": "A",
+   "order": 1,
+   "path": "A-portal-tour-and-mcp-track/ADM-001",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Admin Portal Tour: sign in, roles, Hub and sidebar",
+    "hi": "Admin पोर्टल टूर: साइन-इन, रोल्स, Hub और साइडबार"
+   },
+   "duration_seconds": {
+    "en": 150.43,
+    "hi": 160.9
+   },
+   "summary": {
+    "en": "A first look at admin.duncit.com, the control room for people, cities, the catalog and the look of every Duncit app. You see who may sign in, the access-denied message for an account without an admin role, the sign-in form, the five-tile Hub, the sidebar groups and the header search.",
+    "hi": "admin.duncit.com का पहला परिचय: लोग, शहर, catalog और हर Duncit ऐप के look का control room। आप देखेंगे कि कौन साइन इन कर सकता है, बिना admin रोल वाले अकाउंट पर access denied मैसेज, साइन-इन फ़ॉर्म, पाँच tiles वाला Hub, साइडबार ग्रुप और हेडर search।"
+   },
+   "tags": [
+    "Admin",
+    "portal tour",
+    "sign in",
+    "roles",
+    "Hub",
+    "sidebar",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    },
+    {
+     "name": "users_roles",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.01,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 34.07,
+      "time": "0:34",
+      "title": "Who uses it"
+     },
+     {
+      "start": 54.8,
+      "time": "0:54",
+      "title": "What you can do"
+     },
+     {
+      "start": 128.36,
+      "time": "2:08",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 145.54,
+      "time": "2:25",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.52,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 35.7,
+      "time": "0:35",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 58.01,
+      "time": "0:58",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 136.15,
+      "time": "2:16",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 156.01,
+      "time": "2:36",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Admin Portal is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one control room, with the server deciding",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who can sign in: access denied without an admin role",
+      "start": 34.4,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "Sign in with email and password; OTP; the setup helper",
+      "start": 55.1,
+      "time": "0:55",
+      "seg": "s04"
+     },
+     {
+      "topic": "The Hub: five module tiles",
+      "start": 76.9,
+      "time": "1:16",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sidebar: single pages and seven groups",
+      "start": 94.6,
+      "time": "1:34",
+      "seg": "s06"
+     },
+     {
+      "topic": "Header search and the roles and portals icon",
+      "start": 115.9,
+      "time": "1:55",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: mcp_whoami, users_roles",
+      "start": 128.7,
+      "time": "2:08",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the Admin Portal is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one control room, with the server deciding",
+      "start": 19.8,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who can sign in: access denied without an admin role",
+      "start": 36,
+      "time": "0:36",
+      "seg": "s03"
+     },
+     {
+      "topic": "Sign in with email and password; OTP; the setup helper",
+      "start": 58.3,
+      "time": "0:58",
+      "seg": "s04"
+     },
+     {
+      "topic": "The Hub: five module tiles",
+      "start": 81.6,
+      "time": "1:21",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sidebar: single pages and seven groups",
+      "start": 102.6,
+      "time": "1:42",
+      "seg": "s06"
+     },
+     {
+      "topic": "Header search and the roles and portals icon",
+      "start": 123.6,
+      "time": "2:03",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: mcp_whoami, users_roles",
+      "start": 136.4,
+      "time": "2:16",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-002",
+   "playlist": "A",
+   "order": 2,
+   "path": "A-portal-tour-and-mcp-track/ADM-002",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Connect Admin to Claude or ChatGPT (MCP setup)",
+    "hi": "Admin को Claude या ChatGPT से जोड़ें (MCP सेटअप)"
+   },
+   "duration_seconds": {
+    "en": 110.97,
+    "hi": 119.67
+   },
+   "summary": {
+    "en": "The Duncit MCP portal shows how to connect an AI app to the Admin tools. You see the gateway and Admin connector URLs with their tool counts, the step by step guide for Claude and ChatGPT, and the Connections list where an app can be removed again.",
+    "hi": "Duncit MCP portal बताता है कि AI app को Admin tools से कैसे जोड़ें। आप gateway और Admin connector URLs उनके tool counts के साथ, Claude और ChatGPT की step by step guide, और Connections list देखेंगे जहाँ से app को वापस हटाया जा सकता है।"
+   },
+   "tags": [
+    "Admin",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "setup"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_list_tools",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_search_tools",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.68,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 33.13,
+      "time": "0:33",
+      "title": "Who uses it"
+     },
+     {
+      "start": 42.97,
+      "time": "0:42",
+      "title": "What you can do"
+     },
+     {
+      "start": 89.87,
+      "time": "1:29",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 106.08,
+      "time": "1:46",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.23,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 36.34,
+      "time": "0:36",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 49.06,
+      "time": "0:49",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 97.52,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 114.75,
+      "time": "1:54",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What MCP is and the Guide page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: your permissions, same audit log",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: admins with the MCP user role",
+      "start": 33.4,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "Gateway and Admin URLs; the Claude and ChatGPT steps",
+      "start": 43.3,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "Connect page: the Admin URL and its tool count",
+      "start": 65.1,
+      "time": "1:05",
+      "seg": "s05"
+     },
+     {
+      "topic": "Connections list and Revoke",
+      "start": 80.2,
+      "time": "1:20",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools",
+      "start": 90.2,
+      "time": "1:30",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What MCP is and the Guide page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: your permissions, same audit log",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: admins with the MCP user role",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s03"
+     },
+     {
+      "topic": "Gateway and Admin URLs; the Claude and ChatGPT steps",
+      "start": 49.4,
+      "time": "0:49",
+      "seg": "s04"
+     },
+     {
+      "topic": "Connect page: the Admin URL and its tool count",
+      "start": 73,
+      "time": "1:13",
+      "seg": "s05"
+     },
+     {
+      "topic": "Connections list and Revoke",
+      "start": 86.8,
+      "time": "1:26",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools",
+      "start": 97.8,
+      "time": "1:37",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-003",
+   "playlist": "A",
+   "order": 3,
+   "path": "A-portal-tour-and-mcp-track/ADM-003",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "MCP safety: reason, confirmation and permissions",
+    "hi": "MCP सेफ्टी: रीज़न, कन्फर्मेशन और परमिशन"
+   },
+   "duration_seconds": {
+    "en": 109.4,
+    "hi": 121
+   },
+   "summary": {
+    "en": "Every MCP tool call passes the same safety rules on the server. You see the Tools list with its Read, Write and Destructive risk labels and the Needs your OK column, a search for the delete-user tool, the settings with the write switch and the injection guard, and the activity log with a reason for every write.",
+    "hi": "हर MCP tool call server पर वही safety rules पार करती है। आप Tools list देखेंगे, जिसमें Read, Write और Destructive risk labels और Needs your OK column है, delete-user tool की search, write switch और injection guard वाली settings, और हर write के reason वाला activity log।"
+   },
+   "tags": [
+    "Admin",
+    "MCP",
+    "safety",
+    "permissions",
+    "confirmation",
+    "reason"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_describe_tool",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_my_usage",
+     "mode": "R"
+    },
+    {
+     "name": "users_delete_user",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.05,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 34.05,
+      "time": "0:34",
+      "title": "Who uses it"
+     },
+     {
+      "start": 41.12,
+      "time": "0:41",
+      "title": "What you can do"
+     },
+     {
+      "start": 83.82,
+      "time": "1:23",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 104.49,
+      "time": "1:44",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.67,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 36.52,
+      "time": "0:36",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 45.3,
+      "time": "0:45",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 92.23,
+      "time": "1:32",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 116.09,
+      "time": "1:56",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Tools page: risk and confirmation columns",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the server enforces the rules",
+      "start": 20.4,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who needs to know",
+      "start": 34.3,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "Search the delete-user tool: Destructive, needs your OK",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Settings: write switch and injection guard; Activity log with reasons",
+      "start": 62.7,
+      "time": "1:02",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_describe_tool, mcp_my_usage, users_delete_user",
+      "start": 84.1,
+      "time": "1:24",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Tools page: risk and confirmation columns",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the server enforces the rules",
+      "start": 21,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who needs to know",
+      "start": 36.8,
+      "time": "0:36",
+      "seg": "s03"
+     },
+     {
+      "topic": "Search the delete-user tool: Destructive, needs your OK",
+      "start": 45.6,
+      "time": "0:45",
+      "seg": "s04"
+     },
+     {
+      "topic": "Settings: write switch and injection guard; Activity log with reasons",
+      "start": 70.1,
+      "time": "1:10",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_describe_tool, mcp_my_usage, users_delete_user",
+      "start": 92.5,
+      "time": "1:32",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-004",
+   "playlist": "A",
+   "order": 4,
+   "path": "A-portal-tour-and-mcp-track/ADM-004",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "MCP in practice 1: audit user data issues in plain language",
+    "hi": "MCP प्रैक्टिस 1: यूज़र डेटा इश्यू प्लेन भाषा में ऑडिट करें"
+   },
+   "duration_seconds": {
+    "en": 100.6,
+    "hi": 105.3
+   },
+   "summary": {
+    "en": "A read-only prompt that finds accounts with missing or duplicate contact data. First you see the same check in the console, the Data Issues filter and the red rows on All Users, then the one sentence that does it through MCP with nothing changed.",
+    "hi": "एक read-only prompt जो ऐसे अकाउंट खोजता है जिनमें contact डेटा कम या duplicate है। पहले कंसोल में वही जाँच दिखती है, All Users पर Data Issues filter और लाल rows, फिर वह एक वाक्य जो MCP से यही करता है और कुछ भी नहीं बदलता।"
+   },
+   "tags": [
+    "Admin",
+    "MCP",
+    "users",
+    "data issues",
+    "audit",
+    "read only"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_users_table",
+     "mode": "R"
+    },
+    {
+     "name": "users_user",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.41,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.74,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.42,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 71.77,
+      "time": "1:11",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 95.7,
+      "time": "1:35",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.25,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.96,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.28,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.47,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 100.41,
+      "time": "1:40",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the prompt finds",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one sentence beats ten clicks",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who cleans data before a campaign",
+      "start": 30,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Console: Data Issues filter, duplicate phone",
+      "start": 37.7,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Red rows and issue chips; clear the filter",
+      "start": 56.7,
+      "time": "0:56",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_users_table, users_user",
+      "start": 72.1,
+      "time": "1:12",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the prompt finds",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one sentence beats ten clicks",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who cleans data before a campaign",
+      "start": 32.3,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Console: Data Issues filter, duplicate phone",
+      "start": 41.6,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Red rows and issue chips; clear the filter",
+      "start": 60.5,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_users_table, users_user",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-005",
+   "playlist": "A",
+   "order": 5,
+   "path": "A-portal-tour-and-mcp-track/ADM-005",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "MCP in practice 2: give a role safely, with your yes",
+    "hi": "MCP प्रैक्टिस 2: रोल सुरक्षित तरीके से दें, आपकी हाँ के साथ"
+   },
+   "duration_seconds": {
+    "en": 95.53,
+    "hi": 100.5
+   },
+   "summary": {
+    "en": "A write prompt that adds one role to one user and waits for your confirmation. You see the Access tab and the Manage Roles dialog (opened, never saved), then how the assistant finds the user and the role key, shows what will change, waits for your yes, and leaves a reason in the change log.",
+    "hi": "एक write prompt जो एक user को एक role जोड़ता है और आपकी confirmation का इंतज़ार करता है। आप Access tab और Manage Roles dialog देखेंगे (खोला जाता है, सेव कभी नहीं), फिर देखेंगे कि असिस्टेंट user और role key कैसे खोजता है, बदलाव दिखाता है, आपकी हाँ का इंतज़ार करता है, और change log में reason छोड़ता है।"
+   },
+   "tags": [
+    "Admin",
+    "MCP",
+    "roles",
+    "access",
+    "confirmation",
+    "write"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_user",
+     "mode": "R"
+    },
+    {
+     "name": "users_roles",
+     "mode": "R"
+    },
+    {
+     "name": "users_add_user_role",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.41,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.81,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.32,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 69,
+      "time": "1:08",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 90.65,
+      "time": "1:30",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.32,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.67,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.11,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 72.13,
+      "time": "1:12",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 95.59,
+      "time": "1:35",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Access tab: where roles live",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: ask first, reason, change log",
+      "start": 18.7,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who gives roles",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Manage Roles dialog, closed without saving",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "The assistant waits for your yes",
+      "start": 52.4,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_user, users_roles, users_add_user_role",
+      "start": 69.3,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Access tab: where roles live",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: ask first, reason, change log",
+      "start": 18.6,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who gives roles",
+      "start": 31,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Manage Roles dialog, closed without saving",
+      "start": 40.4,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "The assistant waits for your yes",
+      "start": 55.7,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_user, users_roles, users_add_user_role",
+      "start": 72.4,
+      "time": "1:12",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ]
+}

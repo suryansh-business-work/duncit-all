@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:05.846 --> 00:00:11.414
+An MCP connector lets Claude or ChatGPT
+work in the Onboarding portal as you,
+
+2
+00:00:11.434 --> 00:00:13.671
+with exactly your own permissions.
+
+3
+00:00:14.334 --> 00:00:19.059
+This Guide page in the Duncit MCP portal
+shows how to connect one.
+
+4
+00:00:19.855 --> 00:00:24.710
+So review queues, meetings and nearby
+mapping can be asked in plain words,
+
+5
+00:00:24.730 --> 00:00:29.523
+with the same checks, history and audit
+log as the portal, instead of clicking
+
+6
+00:00:29.543 --> 00:00:31.255
+through page after page.
+
+7
+00:00:32.049 --> 00:00:35.462
+Onboarding staff who have the MCP user
+role.
+
+8
+00:00:36.124 --> 00:00:41.149
+A person with the MCP manager role can
+also see everyone's activity.
+
+9
+00:00:41.951 --> 00:00:47.406
+The connector URLs card shows the gateway
+URL, which reaches every console you may
+
+10
+00:00:47.426 --> 00:00:50.176
+open, and one URL per console.
+
+11
+00:00:50.826 --> 00:00:55.606
+Pick Claude or ChatGPT and follow the
+numbered steps: open Settings,
+
+12
+00:00:55.626 --> 00:01:01.113
+Connectors, add a custom connector,
+paste the URL, and sign in when asked.
+
+13
+00:01:01.906 --> 00:01:05.969
+The Connect page lists the exact URL for
+every console.
+
+14
+00:01:06.631 --> 00:01:11.461
+The Onboarding one ends with slash
+onboarding slash mcp, and it serves the
+
+15
+00:01:11.481 --> 00:01:13.556
+onboarding and hosts tools.
+
+16
+00:01:14.219 --> 00:01:19.606
+Sign in with your normal console login,
+and choose read only, or read and write.
+
+17
+00:01:20.407 --> 00:01:24.094
+Your first prompt can be:
+who am I on Duncit MCP,
+
+18
+00:01:24.532 --> 00:01:28.944
+which roles do I have, and how many
+Onboarding tools can I see?
+
+19
+00:01:29.582 --> 00:01:35.237
+The assistant calls mcp whoami for your
+account and roles, and mcp list tools,
+
+20
+00:01:35.257 --> 00:01:39.720
+mcp search tools and mcp describe tool to
+look at the tools.
+
+21
+00:01:40.395 --> 00:01:42.119
+All four only read.
+
+22
+00:01:43.928 --> 00:01:45.366
+Thanks for watching.

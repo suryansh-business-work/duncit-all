@@ -1,0 +1,56 @@
+{
+  "id": "ONB-004",
+  "lang": "hi",
+  "duration": 99.22,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.97,
+      "text": "एक prompt जो review का इंतज़ार कर रहे हर host, venue और brand की list देता है, साथ में अभी खुली meeting requests। ये वही संख्याएँ हैं जो Dashboard का Pending review tile दिखाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.63,
+      "end": 29.83,
+      "text": "सुबह की जाँच में आम तौर पर कई पेज खोलने पड़ते हैं। असिस्टेंट उन्हें साथ पढ़ सकता है और इंतज़ार के समय के हिसाब से क्रम में रख सकता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.48,
+      "end": 35.26,
+      "text": "Onboarding managers दिन की शुरुआत में, या टीम को रिपोर्ट देते समय।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.92,
+      "end": 50.82,
+      "text": "Portal में आप Hosts list खोलकर Submitted पर filter करते, फिर Venues, फिर हर meeting list। असिस्टेंट यह सब एक ही जवाब में कर देता है। Submitted queue पुराने से नया क्रम में माँगिए और tile से मिलाइए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.48,
+      "end": 68.53,
+      "text": "आप टीम के लिए summary का draft बनवा सकते हैं, पर भेजना नहीं। और अगर किसी host को approve कराना हो तो वह पहले आपकी हाँ माँगेगा, क्योंकि approve करने से असली व्यक्ति को welcome जाता है। ना कहिए, तो कुछ नहीं बदलता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 69.19,
+      "end": 92.96,
+      "text": "Prompt waiting queue पुराने से नया क्रम में माँगता है, और कहता है कि कुछ approve मत करना। असिस्टेंट hosts hosts table, venues venues table, partner brand ecomm brands table और onboarding onboarding meetings table चलाता है। ये सिर्फ़ पढ़ते हैं। Hosts approve host डेटा बदलता है और हमेशा पहले आपकी confirmation माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 94.62,
+      "end": 96.72,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

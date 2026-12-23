@@ -1,0 +1,70 @@
+{
+  "id": "ADM-001",
+  "lang": "en",
+  "duration": 150.44,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.65,
+      "text": "Welcome to the Duncit Admin portal at admin.duncit.com. It is the control room for Duncit: the people and their accounts, the cities and the catalog, and the look of every Duncit app."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.31,
+      "end": 33.71,
+      "text": "Why does it exist? Staff need one safe place to run accounts, places and brand settings. The screen is only a window: for every request, the server decides what your role may see and change."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 34.37,
+      "end": 54.44,
+      "text": "Who uses it? Super Admins, City Admins, Zonal Admins, Support users and Finance users. An account without one of these roles cannot get in. Watch: this account holds no admin role, so the sign in is turned away with an access denied message."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 55.1,
+      "end": 76.23,
+      "text": "Now sign in as a Super Admin. Type your Duncit email and password, then press the arrow. You can also use Login with OTP, and if two factor is on, the portal asks for the code. Never use Send Credentials on production. It is only a first time setup helper."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 76.89,
+      "end": 93.98,
+      "text": "After login you land on the Hub. It has five module tiles: Dashboard, User Management, Catalog, Engagement and System. Click a tile to open that part of the portal. Each tile is a widget, so you can rearrange them."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 94.63,
+      "end": 115.24,
+      "text": "The sidebar lists everything. Dashboard, Partners, Studio apps, Approvals, Portal Access and Upload Settings are single pages. User Management, Membership, Catalog, Engagement, Email Validations, Login Pages and System are groups that open into more pages."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 115.9,
+      "end": 126.88,
+      "text": "To jump anywhere, type a page name in the search box at the top, then pick the result. The info icon at the top right shows your own roles and portals."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 128.66,
+      "end": 144.18,
+      "text": "Do it with MCP. Ask your assistant: who am I on Duncit, and which consoles and roles do I have? It calls mcp whoami, which only reads, and users roles to list the roles. Nothing changes."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 145.84,
+      "end": 147.41,
+      "text": "Thanks for watching."
+    }
+  ]
+}

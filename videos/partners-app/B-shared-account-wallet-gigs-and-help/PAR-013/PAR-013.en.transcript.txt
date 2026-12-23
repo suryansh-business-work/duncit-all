@@ -1,0 +1,22 @@
+Wallet: statement, withdrawals and transactions
+PAR-013 · EN
+
+[0:05] What it is
+The lower half of the Wallet is your money trail: Withdrawals, Transactions and a statement you can download.
+
+[0:12] Why it exists
+Why? You can match every rupee Duncit paid you against your bank, without asking support.
+
+[0:20] Who uses it
+Partners use it at month end or at tax time, and when a payout looks late.
+
+[0:26] What you can do
+Withdrawals lists each request with amount, method and date, and a status chip: pending, paid or failed. Payout ids and bank references stay hidden in this video.
+Transactions lists money in and money out: a payout for a pod adds to your balance, and a withdrawal request takes it out.
+At the top, Download statement asks for a date range and gives you one file with every line for that period.
+
+[0:56] Do it with MCP
+Ask: list my withdrawals this month. The assistant calls finance my withdrawals and finance my wallet transactions, which only read. The statement file itself is downloaded in the console.
+
+[1:12] Outro
+Thanks for watching.

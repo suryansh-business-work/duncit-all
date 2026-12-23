@@ -1,0 +1,23 @@
+AI Call Prompts: static content
+CRM-112 · EN
+
+[0:05] What it is
+AI Call Prompts, Static Content is the list of reusable scripts the AI agent speaks from during an AI call: a name, a language, the script itself, and an Active status.
+
+[0:18] Why it exists
+Every call should say the important things in the same way. A saved script keeps the wording consistent, so everyone on the team places the same call.
+
+[0:29] Who uses it
+Sales operations and CRM managers who write the scripts.
+
+[0:35] What you can do
+The table lists each script with its name, its language and whether it is Active. Search looks through the name, the description and the script itself. Right now there is one: Normal Call, an active script in auto-detect language.
+The pencil opens Edit Static Content. A name, an optional description, the language the AI speaks, and the static content itself: at least ten characters, up to five thousand. A hint sits under each field.
+Scroll down for the Active switch and the Save changes button. We press Cancel. Add Static Content opens the same form empty, and its button stays off until the name and script are valid.
+The bin asks first: Delete Static Content, and it cannot be undone. We press Cancel. The toolbar has the columns, density, download, a GET API button and refresh. Delete all matching rows is there too, and we do not press it.
+
+[1:42] Do it with MCP
+With MCP, ask: show my AI call prompts. crm_crm_call_prompts_table reads them. crm_create_crm_call_prompt and crm_update_crm_call_prompt save one with the same rules, and crm_delete_crm_call_prompt asks for your confirmation first.
+
+[2:04] Outro
+Next, Dynamic Content. Thanks for watching.

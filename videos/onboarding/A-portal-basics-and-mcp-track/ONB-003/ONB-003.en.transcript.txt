@@ -1,0 +1,21 @@
+MCP safety: permissions, reason and confirmation
+ONB-003 · EN
+
+[0:05] What it is
+These are the safety rules every MCP tool follows: your own roles, a saved reason on every write, a yes from you before consequential actions, and never invented values. The Tools page shows them for every tool.
+
+[0:22] Why it exists
+An AI must never do more than you could do by hand, and a person must always be able to see what it did. The server enforces this, not the screen.
+
+[0:33] What it is used for
+Anyone who connects an AI to Onboarding, and the managers who audit it.
+
+[0:38] What you can do
+A write tool asks for a reason of three to five hundred characters. A destructive one, like rejecting a host, refuses until you confirm. A missing required field gets a field level answer and nothing is saved. And a tool your role lacks is refused. There are limits too: thirty writes and two hundred forty reads a minute.
+Settings holds the kill switches: allow write tools can stop every write at once while reading keeps working, and the injection guard blocks arguments that look like hidden instructions. The Activity page then shows each call with the reason given.
+
+[1:20] Do it with MCP
+Try it with MCP. Ask the assistant to describe hosts reject host. It calls mcp describe tool and tells you it is destructive and needs a reason and your confirmation. Mcp my usage shows your own calls, and mcp audit tools checks the tool descriptions. Nothing is rejected.
+
+[1:43] Outro
+Thanks for watching.

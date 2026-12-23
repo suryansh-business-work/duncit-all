@@ -1,0 +1,169 @@
+{
+  "id": "MKT-028",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Publishing and Pod promotions"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Publishing › Calendar: the network filter, Month, Week and Day, the Queue, Awaiting approval, Drafts, Sent and Quality views, and the search, status, label and quality filters.",
+  "covers": [
+    {
+      "topic": "What the Social Calendar is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: every post of every network in one place",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: editors and managers",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Network filter, Month, Week and Day",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Queue, Awaiting approval, Drafts, Sent, Quality",
+      "start": 45.8,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: calendar, scheduled posts, weekly goals",
+      "start": 66.2,
+      "time": "1:06",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 93.63,
+  "title": "The Social Calendar: views and filters",
+  "description": "Publishing › Calendar: the network filter, Month, Week and Day, the Queue, Awaiting approval, Drafts, Sent and Quality views, and the search, status, label and quality filters.",
+  "labels": [
+    "Marketing",
+    "social calendar",
+    "publishing",
+    "scheduling",
+    "filters"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.17,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.21,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 29.79,
+      "time": "0:29",
+      "title": "What you can do"
+    },
+    {
+      "start": 65.92,
+      "time": "1:05",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 84.99,
+      "time": "1:24",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_calendar",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_scheduled_posts",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_weekly_goals",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "What is scheduled on Instagram next week?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-028.en.1080p.mp4",
+    "MKT-028.en.720p.mp4",
+    "MKT-028.en.480p.mp4",
+    "MKT-028.en.360p.mp4",
+    "MKT-028.en.srt",
+    "MKT-028.en.vtt",
+    "MKT-028.en.transcript.txt",
+    "MKT-028.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-028.en.1080p.mp4",
+      "bytes": 14217442
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-028.en.720p.mp4",
+      "bytes": 6452253
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-028.en.480p.mp4",
+      "bytes": 3555582
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-028.en.360p.mp4",
+      "bytes": 2293962
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T14:24:07.193Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

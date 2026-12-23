@@ -1,0 +1,17 @@
+Integration logs
+
+Integration Logs is the shared table of every API request, callback, WhatsApp message and booking event, with credentials and contact details masked.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:24 What it is used for
+0:28 What you can do
+0:56 Do it with MCP
+1:13 Outro
+
+MCP tools: onboarding_onboarding_integration_logs_table (read-only)
+Sample prompt: "Show failed integration calls from the last 24 hours with the error text."
+
+#Duncit #Onboarding #IntegrationLogs #logs #errors #drawer

@@ -1,0 +1,173 @@
+{
+  "id": "MKT-027",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "सोशल अकाउंट और इंटीग्रेशन"
+  },
+  "order": 15,
+  "language": "hi",
+  "summary": "Social Accounts › Auto-replies: वे rules जो पहले लिखने वालों को जवाब देते हैं, keyword DM, सवाल, पहला message या price या link पूछने वाला comment, 24 घंटे के अंदर, trusted rules Approvals छोड़ते हैं और Settings में master switch है।",
+  "covers": [
+    {
+      "topic": "Auto-replies क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: आम सवालों के तुरंत जवाब",
+      "start": 18.1,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: managers",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "Rules table",
+      "start": 36.4,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "New rule और trusted rules",
+      "start": 55.3,
+      "time": "0:55",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: rules, हर बदलाव confirm",
+      "start": 74.8,
+      "time": "1:14",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 106,
+  "title": "Auto-replies: keyword DM, question और first-message rules",
+  "description": "Social Accounts › Auto-replies: वे rules जो पहले लिखने वालों को जवाब देते हैं, keyword DM, सवाल, पहला message या price या link पूछने वाला comment, 24 घंटे के अंदर, trusted rules Approvals छोड़ते हैं और Settings में master switch है।",
+  "labels": [
+    "Marketing",
+    "auto-replies",
+    "DM automation",
+    "keywords",
+    "approvals"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.76,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 32.47,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 36.05,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 74.5,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 98.98,
+      "time": "1:38",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_auto_reply_rules_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_create_social_auto_reply_rule",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_update_social_auto_reply_rule",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_social_auto_reply_rule",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Show my auto-reply rules.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-027.hi.1080p.mp4",
+    "MKT-027.hi.720p.mp4",
+    "MKT-027.hi.480p.mp4",
+    "MKT-027.hi.360p.mp4",
+    "MKT-027.hi.srt",
+    "MKT-027.hi.vtt",
+    "MKT-027.hi.transcript.txt",
+    "MKT-027.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-027.hi.1080p.mp4",
+      "bytes": 14741683
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-027.hi.720p.mp4",
+      "bytes": 6818004
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-027.hi.480p.mp4",
+      "bytes": 3832835
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-027.hi.360p.mp4",
+      "bytes": 2474294
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T12:46:32.381Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

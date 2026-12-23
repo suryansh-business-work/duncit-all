@@ -1,0 +1,603 @@
+{
+ "portal": "crm",
+ "playlist": {
+  "letter": "O",
+  "name": "CRM mobile app"
+ },
+ "videos": [
+  {
+   "id": "CRM-118",
+   "playlist": "O",
+   "order": 2,
+   "path": "O-crm-mobile-app/CRM-118",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "App settings: Security Verification",
+    "hi": "ऐप सेटिंग: सिक्योरिटी वेरिफिकेशन"
+   },
+   "duration_seconds": {
+    "en": 91.8,
+    "hi": 91.5
+   },
+   "summary": {
+    "en": "Decide whether the CRM app asks for Security Verification at sign-in.",
+    "hi": "तय कीजिए कि CRM app sign-in पर Security Verification माँगे या नहीं।"
+   },
+   "tags": [
+    "CRM",
+    "CRM mobile app",
+    "settings",
+    "security verification",
+    "sign-in",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_app_settings",
+     "mode": "R"
+    },
+    {
+     "name": "crm_update_crm_app_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.17,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.52,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.92,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 67.83,
+      "time": "1:07",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.7,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.12,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.9,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.52,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68,
+      "time": "1:07",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 84.05,
+      "time": "1:24",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Sign-in security switch",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "What On and Off mean",
+      "start": 31.2,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Turning it off asks first",
+      "start": 47.4,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: read and change the switch",
+      "start": 68.1,
+      "time": "1:08",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Sign-in security switch",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "On और Off का मतलब",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "बंद करने से पहले पूछता है",
+      "start": 47.6,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: switch पढ़ना और बदलना",
+      "start": 68.3,
+      "time": "1:08",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-119",
+   "playlist": "O",
+   "order": 3,
+   "path": "O-crm-mobile-app/CRM-119",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "App settings: Slack channels per build",
+    "hi": "ऐप सेटिंग: बिल्ड के लिए Slack चैनल"
+   },
+   "duration_seconds": {
+    "en": 123.6,
+    "hi": 130.03
+   },
+   "summary": {
+    "en": "Pick where new CRM app builds are announced on Slack.",
+    "hi": "चुनिए कि नए CRM app builds की खबर Slack में कहाँ जाए।"
+   },
+   "tags": [
+    "CRM",
+    "CRM mobile app",
+    "settings",
+    "Slack",
+    "builds",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "tech_crm_app_build_settings",
+     "mode": "R"
+    },
+    {
+     "name": "tech_update_crm_app_build_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.7,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.77,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.72,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 96.47,
+      "time": "1:36",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 113.57,
+      "time": "1:53",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.43,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.37,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 37.8,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 103.24,
+      "time": "1:43",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 120.42,
+      "time": "2:00",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Build announcements on Slack",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Pick a channel for production and staging",
+      "start": 37,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Empty choice fallbacks",
+      "start": 52.6,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "Bot not in the channel warning",
+      "start": 66.8,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "Save channels and the not-connected notice",
+      "start": 81.2,
+      "time": "1:21",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: read and set build channels",
+      "start": 96.8,
+      "time": "1:36",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Slack पर build की खबर",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Production और staging का channel चुनना",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "खाली छोड़ने पर fallback",
+      "start": 55.4,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "Bot channel में नहीं: चेतावनी",
+      "start": 70.6,
+      "time": "1:10",
+      "seg": "s06"
+     },
+     {
+      "topic": "Save channels और not-connected नोटिस",
+      "start": 86.3,
+      "time": "1:26",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: build channels पढ़ना और बदलना",
+      "start": 103.5,
+      "time": "1:43",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Sign-in security switch",
+   "language": "en",
+   "video": "CRM-118",
+   "title": "App settings: Security Verification",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "What On and Off mean",
+   "language": "en",
+   "video": "CRM-118",
+   "title": "App settings: Security Verification",
+   "start": 31.2,
+   "time": "0:31",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Turning it off asks first",
+   "language": "en",
+   "video": "CRM-118",
+   "title": "App settings: Security Verification",
+   "start": 47.4,
+   "time": "0:47",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "MCP: read and change the switch",
+   "language": "en",
+   "video": "CRM-118",
+   "title": "App settings: Security Verification",
+   "start": 68.1,
+   "time": "1:08",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Sign-in security switch",
+   "language": "hi",
+   "video": "CRM-118",
+   "title": "ऐप सेटिंग: सिक्योरिटी वेरिफिकेशन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "On और Off का मतलब",
+   "language": "hi",
+   "video": "CRM-118",
+   "title": "ऐप सेटिंग: सिक्योरिटी वेरिफिकेशन",
+   "start": 30.8,
+   "time": "0:30",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "बंद करने से पहले पूछता है",
+   "language": "hi",
+   "video": "CRM-118",
+   "title": "ऐप सेटिंग: सिक्योरिटी वेरिफिकेशन",
+   "start": 47.6,
+   "time": "0:47",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "MCP: switch पढ़ना और बदलना",
+   "language": "hi",
+   "video": "CRM-118",
+   "title": "ऐप सेटिंग: सिक्योरिटी वेरिफिकेशन",
+   "start": 68.3,
+   "time": "1:08",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Build announcements on Slack",
+   "language": "en",
+   "video": "CRM-119",
+   "title": "App settings: Slack channels per build",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Pick a channel for production and staging",
+   "language": "en",
+   "video": "CRM-119",
+   "title": "App settings: Slack channels per build",
+   "start": 37,
+   "time": "0:37",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Empty choice fallbacks",
+   "language": "en",
+   "video": "CRM-119",
+   "title": "App settings: Slack channels per build",
+   "start": 52.6,
+   "time": "0:52",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Bot not in the channel warning",
+   "language": "en",
+   "video": "CRM-119",
+   "title": "App settings: Slack channels per build",
+   "start": 66.8,
+   "time": "1:06",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Save channels and the not-connected notice",
+   "language": "en",
+   "video": "CRM-119",
+   "title": "App settings: Slack channels per build",
+   "start": 81.2,
+   "time": "1:21",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "MCP: read and set build channels",
+   "language": "en",
+   "video": "CRM-119",
+   "title": "App settings: Slack channels per build",
+   "start": 96.8,
+   "time": "1:36",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Slack पर build की खबर",
+   "language": "hi",
+   "video": "CRM-119",
+   "title": "ऐप सेटिंग: बिल्ड के लिए Slack चैनल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Production और staging का channel चुनना",
+   "language": "hi",
+   "video": "CRM-119",
+   "title": "ऐप सेटिंग: बिल्ड के लिए Slack चैनल",
+   "start": 38.1,
+   "time": "0:38",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "खाली छोड़ने पर fallback",
+   "language": "hi",
+   "video": "CRM-119",
+   "title": "ऐप सेटिंग: बिल्ड के लिए Slack चैनल",
+   "start": 55.4,
+   "time": "0:55",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Bot channel में नहीं: चेतावनी",
+   "language": "hi",
+   "video": "CRM-119",
+   "title": "ऐप सेटिंग: बिल्ड के लिए Slack चैनल",
+   "start": 70.6,
+   "time": "1:10",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Save channels और not-connected नोटिस",
+   "language": "hi",
+   "video": "CRM-119",
+   "title": "ऐप सेटिंग: बिल्ड के लिए Slack चैनल",
+   "start": 86.3,
+   "time": "1:26",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "MCP: build channels पढ़ना और बदलना",
+   "language": "hi",
+   "video": "CRM-119",
+   "title": "ऐप सेटिंग: बिल्ड के लिए Slack चैनल",
+   "start": 103.5,
+   "time": "1:43",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  }
+ ]
+}

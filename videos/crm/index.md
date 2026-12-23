@@ -1,24 +1,24 @@
 # CRM portal: master video index
 
-25 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+51 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal and MCP track | 4 | 6 |
 | B | Getting started: dashboard and tables | 6 | 6 |
 | C | Lead lists and records | 10 | 15 |
-| D | Inside a lead (detail page) | 5 | 18 |
+| D | Inside a lead (detail page) | 13 | 18 |
 | E | Calling and communication | 0 | 9 |
 | F | Lead quality | 0 | 9 |
 | G | Lead Research | 0 | 5 |
 | H | Pipeline analytics | 0 | 8 |
 | I | WhatsApp Leads | 0 | 12 |
-| J | Tools | 0 | 10 |
-| K | Reminders | 0 | 2 |
-| L | Data and settings | 0 | 4 |
-| M | Email templates | 0 | 7 |
-| N | AI call content | 0 | 5 |
-| O | CRM mobile app | 0 | 3 |
+| J | Tools | 1 | 10 |
+| K | Reminders | 1 | 2 |
+| L | Data and settings | 3 | 4 |
+| M | Email templates | 6 | 7 |
+| N | AI call content | 5 | 5 |
+| O | CRM mobile app | 2 | 3 |
 
 ## All videos
 
@@ -49,6 +49,32 @@
 | CRM-030 | D | Overview, Commercial and Plans tabs | ओवरव्यू, कमर्शियल और प्लान्स टैब | 1:11 | 1:10 |
 | CRM-031 | D | Contacts tab: people, phones and quick actions | कॉन्टैक्ट टैब: लोग, फोन और क्विक एक्शन | 1:08 | 1:08 |
 | CRM-032 | D | Logos and Images tab | लोगो और इमेज टैब | 1:09 | 1:11 |
+| CRM-033 | D | Services and Social tabs | सर्विसेज़ और सोशल टैब | 1:07 | 1:11 |
+| CRM-034 | D | Verification tab and matched Duncit user | वेरिफिकेशन टैब और मैच्ड Duncit यूज़र | 1:04 | 1:06 |
+| CRM-035 | D | Survey tab: fill a lead survey manually | सर्वे टैब: लीड सर्वे मैन्युअली भरें | 1:06 | 1:06 |
+| CRM-037 | D | External Surveys tab | एक्सटर्नल सर्वे टैब | 0:59 | 1:02 |
+| CRM-038 | D | Website tab: scrape and read a lead site | वेबसाइट टैब: लीड की साइट स्क्रैप और पढ़ें | 1:07 | 1:08 |
+| CRM-039 | D | Reminders tab on a lead | लीड का रिमाइंडर टैब | 0:59 | 1:02 |
+| CRM-040 | D | Manual logs with @mentions | @मेंशन के साथ मैन्युअल लॉग | 1:12 | 1:15 |
+| CRM-041 | D | Campaigns tab | कैंपेन टैब | 0:59 | 1:01 |
+| CRM-098 | J | Move leads between types | लीड एक टाइप से दूसरे में मूव करें | 1:54 | 2:02 |
+| CRM-099 | K | Reminders calendar: views and filters | रिमाइंडर कैलेंडर: व्यू और फ़िल्टर | 2:09 | 2:14 |
+| CRM-101 | L | Services Offered catalogue | सर्विसेज़ ऑफर्ड कैटलॉग | 2:17 | 2:20 |
+| CRM-103 | L | Dynamic Fields: add a custom field | डायनामिक फ़ील्ड: कस्टम फ़ील्ड जोड़ें | 1:47 | 1:50 |
+| CRM-104 | L | Dynamic Fields: order, active and where they show | डायनामिक फ़ील्ड: क्रम, एक्टिव और कहाँ दिखें | 2:02 | 2:12 |
+| CRM-105 | M | Email templates: list and create | ईमेल टेम्पलेट: लिस्ट और क्रिएट | 2:05 | 2:13 |
+| CRM-106 | M | Create with AI and the MJML editor | AI से क्रिएट और MJML एडिटर | 2:15 | 2:20 |
+| CRM-107 | M | Variables and preview | वेरिएबल और प्रीव्यू | 2:11 | 2:16 |
+| CRM-108 | M | Send test, attachments, images and Active | टेस्ट भेजें, अटैचमेंट, इमेज और एक्टिव | 2:00 | 2:10 |
+| CRM-109 | M | Email settings: Assets | ईमेल सेटिंग: असेट्स | 1:57 | 2:07 |
+| CRM-110 | M | Email settings: Theme | ईमेल सेटिंग: थीम | 2:28 | 2:32 |
+| CRM-112 | N | AI Call Prompts: static content | AI कॉल प्रॉम्प्ट: स्टैटिक कंटेंट | 2:10 | 2:10 |
+| CRM-113 | N | AI call workflows: list and active toggle | AI कॉल वर्कफ़्लो: लिस्ट और एक्टिव | 2:13 | 2:18 |
+| CRM-114 | N | Workflow builder (1/2): nodes and palette | वर्कफ़्लो बिल्डर (1/2): नोड और पैलेट | 2:25 | 2:35 |
+| CRM-115 | N | Workflow builder (2/2): arrows, entry conditions, fix errors | वर्कफ़्लो बिल्डर (2/2): एरो, एंट्री कंडीशन, फिक्स एरर | 2:14 | 2:23 |
+| CRM-116 | N | Test a workflow with a real lead (preview) | असली लीड के साथ वर्कफ़्लो टेस्ट | 1:53 | 2:01 |
+| CRM-118 | O | App settings: Security Verification | ऐप सेटिंग: सिक्योरिटी वेरिफिकेशन | 1:31 | 1:31 |
+| CRM-119 | O | App settings: Slack channels per build | ऐप सेटिंग: बिल्ड के लिए Slack चैनल | 2:03 | 2:10 |
 
 ## What is covered where (all playlists)
 
@@ -179,3 +205,138 @@
 | Logos and Images groups | CRM-032 | 0:26 |
 | Caps and formats | CRM-032 | 0:43 |
 | MCP: media of a lead | CRM-032 | 0:51 |
+| Services and Social | CRM-033 | 0:05 |
+| Services tab | CRM-033 | 0:26 |
+| Social tab | CRM-033 | 0:35 |
+| MCP: services of a lead | CRM-033 | 0:45 |
+| Verification tab | CRM-034 | 0:05 |
+| Matching by phone or email | CRM-034 | 0:23 |
+| What no match means | CRM-034 | 0:31 |
+| MCP: is it a Duncit user | CRM-034 | 0:45 |
+| Survey tab | CRM-035 | 0:05 |
+| Fill manually and Generate link | CRM-035 | 0:23 |
+| The list of answers | CRM-035 | 0:33 |
+| MCP: survey answers | CRM-035 | 0:45 |
+| External Surveys tab | CRM-037 | 0:05 |
+| Matched by email | CRM-037 | 0:26 |
+| Newest first | CRM-037 | 0:36 |
+| MCP: external answers | CRM-037 | 0:43 |
+| Website tab | CRM-038 | 0:05 |
+| Scrape pages | CRM-038 | 0:26 |
+| Fetch all and page content | CRM-038 | 0:36 |
+| MCP: website pages | CRM-038 | 0:47 |
+| Reminders tab | CRM-039 | 0:05 |
+| Add reminder | CRM-039 | 0:20 |
+| Reminders and the dashboard | CRM-039 | 0:30 |
+| MCP: reminders | CRM-039 | 0:41 |
+| Manual logs tab | CRM-040 | 0:05 |
+| New log and @mentions | CRM-040 | 0:23 |
+| Time-range filter | CRM-040 | 0:35 |
+| MCP: add a note | CRM-040 | 0:50 |
+| Campaigns tab | CRM-041 | 0:05 |
+| Summary figures | CRM-041 | 0:22 |
+| Open a campaign | CRM-041 | 0:33 |
+| MCP: lead campaigns | CRM-041 | 0:41 |
+| Move leads | CRM-098 | 0:05 |
+| How this works and the tour | CRM-098 | 0:32 |
+| Move from, Move to and Reason | CRM-098 | 0:47 |
+| Search and tick leads | CRM-098 | 1:04 |
+| What is kept | CRM-098 | 1:22 |
+| MCP: list and move | CRM-098 | 1:30 |
+| The Reminders calendar | CRM-099 | 0:05 |
+| Colours and the day cells | CRM-099 | 0:22 |
+| Day, Week, Month, Year, Upcoming | CRM-099 | 0:48 |
+| Previous, Next and Today | CRM-099 | 1:09 |
+| Type and Status filters | CRM-099 | 1:28 |
+| MCP: list reminders | CRM-099 | 1:45 |
+| The catalogue | CRM-101 | 0:05 |
+| Search, toolbar and columns | CRM-101 | 0:30 |
+| Super Category, Category, Sub Category | CRM-101 | 0:54 |
+| Titles and the lead types switches | CRM-101 | 1:12 |
+| Edit, switch off and delete | CRM-101 | 1:35 |
+| MCP: list, add, update, delete | CRM-101 | 1:46 |
+| New field | CRM-103 | 0:05 |
+| Label, type, placeholder, default, hint | CRM-103 | 0:29 |
+| Applies to, Required, Active | CRM-103 | 0:51 |
+| Fill the form and cancel | CRM-103 | 1:06 |
+| MCP: list and create a field | CRM-103 | 1:21 |
+| The Dynamic Fields list | CRM-104 | 0:05 |
+| Type, hint, required and where it applies | CRM-104 | 0:31 |
+| Order with arrows and drag | CRM-104 | 0:45 |
+| Active switch | CRM-104 | 1:01 |
+| Edit and delete | CRM-104 | 1:13 |
+| MCP: list, update, reorder, delete | CRM-104 | 1:34 |
+| Email Templates page | CRM-105 | 0:05 |
+| Search and the table | CRM-105 | 0:33 |
+| Toolbar and Settings | CRM-105 | 0:47 |
+| New template: who is it for | CRM-105 | 1:03 |
+| Edit and delete a template | CRM-105 | 1:18 |
+| MCP: list and create templates | CRM-105 | 1:35 |
+| The template editor | CRM-106 | 0:05 |
+| Name, slug and subject | CRM-106 | 0:35 |
+| MJML source and its tools | CRM-106 | 0:50 |
+| Create / update with AI | CRM-106 | 1:15 |
+| Preview and Save | CRM-106 | 1:38 |
+| MCP: generate and update MJML | CRM-106 | 1:48 |
+| Preview and Variables tabs | CRM-107 | 0:05 |
+| Preview and full screen | CRM-107 | 0:37 |
+| Detected and available variables | CRM-107 | 0:53 |
+| Declared variables and Sync all | CRM-107 | 1:14 |
+| Default values change the preview | CRM-107 | 1:28 |
+| MCP: render a template | CRM-107 | 1:43 |
+| Finishing a template | CRM-108 | 0:05 |
+| Send test email | CRM-108 | 0:30 |
+| Attachments | CRM-108 | 0:46 |
+| Image library | CRM-108 | 0:59 |
+| Active switch and delete | CRM-108 | 1:15 |
+| MCP: test send, images, delete | CRM-108 | 1:30 |
+| Email settings, Logos and Images tab | CRM-109 | 0:05 |
+| Logos and the email logo | CRM-109 | 0:34 |
+| Banners and images | CRM-109 | 0:51 |
+| Upload and per-picture actions | CRM-109 | 1:11 |
+| MCP: read the brand library | CRM-109 | 1:34 |
+| Email settings, Theme tab | CRM-110 | 0:05 |
+| Colours: brand, text, surfaces | CRM-110 | 0:35 |
+| Live preview: desktop and phone | CRM-110 | 0:56 |
+| Typography, spacing and shape | CRM-110 | 1:10 |
+| Light and dark mode | CRM-110 | 1:29 |
+| Save theme and Use Duncit defaults | CRM-110 | 1:43 |
+| MCP: read, preview, update, reset the theme | CRM-110 | 1:58 |
+| Static Content list | CRM-112 | 0:05 |
+| Table and search | CRM-112 | 0:35 |
+| Edit form: name, language, script | CRM-112 | 0:52 |
+| Active switch and Add | CRM-112 | 1:09 |
+| Delete asks first | CRM-112 | 1:23 |
+| MCP: list, create, update, delete | CRM-112 | 1:42 |
+| Dynamic Content list | CRM-113 | 0:05 |
+| Name, entry conditions and search | CRM-113 | 0:45 |
+| Active switch | CRM-113 | 1:03 |
+| Edit and delete asks first | CRM-113 | 1:20 |
+| MCP: list, switch and delete | CRM-113 | 1:46 |
+| Palette, canvas and side panel | CRM-114 | 0:05 |
+| The six steps | CRM-114 | 0:37 |
+| Add a Say step and fill it | CRM-114 | 1:00 |
+| Ask, Read data and Action settings | CRM-114 | 1:15 |
+| Fit View and saving | CRM-114 | 1:43 |
+| MCP: save a workflow | CRM-114 | 2:01 |
+| Arrows, entry conditions, errors | CRM-115 | 0:05 |
+| Entry conditions and name | CRM-115 | 0:36 |
+| Arrows out of a step | CRM-115 | 0:54 |
+| Edit an arrow condition | CRM-115 | 1:11 |
+| Fix the highlighted errors | CRM-115 | 1:24 |
+| MCP: save a workflow | CRM-115 | 1:48 |
+| Preview button on a saved workflow | CRM-116 | 0:05 |
+| Pick a real lead | CRM-116 | 0:48 |
+| Live data the workflow reads | CRM-116 | 1:01 |
+| Instructions the AI gets | CRM-116 | 1:14 |
+| MCP: preview a workflow for a lead | CRM-116 | 1:29 |
+| Sign-in security switch | CRM-118 | 0:05 |
+| What On and Off mean | CRM-118 | 0:31 |
+| Turning it off asks first | CRM-118 | 0:47 |
+| MCP: read and change the switch | CRM-118 | 1:08 |
+| Build announcements on Slack | CRM-119 | 0:05 |
+| Pick a channel for production and staging | CRM-119 | 0:37 |
+| Empty choice fallbacks | CRM-119 | 0:52 |
+| Bot not in the channel warning | CRM-119 | 1:06 |
+| Save channels and the not-connected notice | CRM-119 | 1:21 |
+| MCP: read and set build channels | CRM-119 | 1:36 |

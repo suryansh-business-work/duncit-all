@@ -1,0 +1,17 @@
+Campaigns tab
+
+Every campaign a lead was part of, on every channel, with sent, opened, clicked, unsubscribed, conversions and revenue. Zero campaigns for this lead.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:17 Who uses it
+0:21 What you can do
+0:40 Do it with MCP
+0:53 Outro
+
+MCP tools: marketing_lead_campaigns (read-only), marketing_lead_campaign_events (read-only)
+Sample prompt: "Which campaigns did this lead get and what did they open?"
+
+#Duncit #CRM #Campaigns #marketing #opened #MCP

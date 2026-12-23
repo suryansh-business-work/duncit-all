@@ -1,0 +1,17 @@
+Create with AI and the MJML editor
+
+The template editor holds the name, slug and subject, and the email written in MJML with tools to tidy it, check it, add images and write or rework it with AI. A live preview sits beside it.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:30 Who uses it
+0:35 What you can do
+1:48 Do it with MCP
+2:10 Outro
+
+MCP tools: crm_generate_crm_email_mjml (writes), crm_crm_email_template (read-only), crm_update_crm_email_template (writes)
+Sample prompt: "Generate a venue intro email."
+
+#Duncit #CRM #emailtemplates #MJML #CreatewithAI #MCP

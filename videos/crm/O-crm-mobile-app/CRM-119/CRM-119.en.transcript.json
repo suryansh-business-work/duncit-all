@@ -1,0 +1,70 @@
+{
+  "id": "CRM-119",
+  "lang": "en",
+  "duration": 123.59,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 18.34,
+      "text": "Every new Duncit CRM app build is announced on Slack. Under CRM Mobile App, Settings, you choose where: one channel for production builds and one for staging builds."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19,
+      "end": 26.41,
+      "text": "So the team hears about each new build the moment it is ready, and test builds are never mixed up with the real ones."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.07,
+      "end": 36.36,
+      "text": "CRM managers and Tech. The same two settings also live in Tech, App Builds, Settings, so the two screens never disagree."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.02,
+      "end": 51.94,
+      "text": "Open Production builds channel. The list holds every Slack channel the Duncit bot can see, private ones marked private. Pick one, or choose Not set. We close it without changing anything."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 52.6,
+      "end": 66.14,
+      "text": "Leave production empty and builds go to the general Android or iOS builds channel. Leave staging empty and staging builds go to the production channel. The hint under each box says so."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 66.8,
+      "end": 80.59,
+      "text": "This yellow warning matters. It says the Duncit bot is not in the channel yet. Invite it there, or nothing will be posted. Right now both CRM build channels show it."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 81.25,
+      "end": 96.12,
+      "text": "Save channels stores both choices and shows Channels saved. If Slack is not connected, the page says so and asks Tech to connect it. We do not save here: it would change where real build news goes."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 96.77,
+      "end": 112.19,
+      "text": "With MCP, ask: which Slack channels get CRM builds? tech_crm_app_build_settings reads them, and tech_update_crm_app_build_settings changes them. Each channel must be one the bot can see."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 113.87,
+      "end": 122.7,
+      "text": "That was the last video of the CRM series. Back to the start with the portal tour. Thanks for watching."
+    }
+  ]
+}

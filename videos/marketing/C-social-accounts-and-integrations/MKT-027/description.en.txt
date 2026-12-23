@@ -1,0 +1,17 @@
+Auto-replies: keyword DM, question and first-message rules
+
+Social Accounts › Auto-replies: rules that answer people who write first, a keyword DM, a question, a first message or a comment asking for a price or link, inside the 24-hour window, with trusted rules skipping Approvals and a master switch in Settings.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:31 Who uses it
+0:34 What you can do
+1:11 Do it with MCP
+1:35 Outro
+
+MCP tools: marketing_social_auto_reply_rules_table (read-only), marketing_create_social_auto_reply_rule (writes), marketing_update_social_auto_reply_rule (writes), marketing_delete_social_auto_reply_rule (writes)
+Sample prompt: "Show my auto-reply rules."
+
+#Duncit #Marketing #autoreplies #DMautomation #keywords #approvals

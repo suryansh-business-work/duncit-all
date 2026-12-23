@@ -1,0 +1,67 @@
+1
+00:00:05,846 --> 00:00:10,864
+The External Surveys tab lists answers
+this lead gave on Duncit surveys,
+
+2
+00:00:10,884 --> 00:00:14,808
+using any of its contact emails,
+confirmed with a code.
+
+3
+00:00:15,611 --> 00:00:19,716
+What a lead said on the website is matched
+to the right lead by email,
+
+4
+00:00:19,736 --> 00:00:21,224
+so nothing is lost.
+
+5
+00:00:22,018 --> 00:00:25,768
+Onboarding people reading what a lead
+already told Duncit.
+
+6
+00:00:26,568 --> 00:00:27,743
+Open the tab.
+
+7
+00:00:28,406 --> 00:00:32,043
+Answers appear newest first,
+each with its survey.
+
+8
+00:00:32,731 --> 00:00:36,081
+This lead has none yet,
+so the tab says so.
+
+9
+00:00:36,856 --> 00:00:41,461
+Only answers confirmed with a code are
+shown, so you can trust that the email
+
+10
+00:00:41,481 --> 00:00:43,006
+belongs to the person.
+
+11
+00:00:43,810 --> 00:00:45,860
+With MCP,
+onboarding_crm_lead_external_surveys
+
+12
+00:00:47,760 --> 00:00:50,298
+returns the same verified answers.
+
+13
+00:00:50,960 --> 00:00:52,260
+It only reads.
+
+14
+00:00:54,063 --> 00:00:56,213
+Next, the Website tab.
+
+15
+00:00:56,875 --> 00:00:58,313
+Thanks for watching.

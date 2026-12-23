@@ -1,0 +1,21 @@
+Chat resolve और re-open; feedback और transcript
+SUP-021 · HI
+
+[0:05] यह क्या है
+जब member की मदद हो जाती है, agent chat को resolve करता है। वह Resolved tab में चली जाती है, जहाँ हर पूरी हुई chat रहती है।
+
+[0:15] यह क्यों है
+Resolved chat member से rating माँगती है, और बातचीत का रिकॉर्ड छोड़ती है, टीम के लिए भी और member के लिए भी।
+
+[0:24] कौन इस्तेमाल करता है
+बातचीत खत्म करने वाला agent। Member के दोबारा लिखने पर manager chat को re-open कर सकता है।
+
+[0:31] आप क्या कर सकते हैं
+Chat header में Resolve पहले confirmation माँगता है, फिर एक banner बताता है कि chat resolved है। Member comment के साथ rating दे सकता है, और feedback panel उसे दिखाता है। Re-open chat को वापस Open tab में लाता है, एक reason के साथ।
+Transcript menu बातचीत को text file या Word file में download करता है, या आपके लिखे address पर email करता है। Email Duncit के बाहर जाता है, इसलिए भेजने से पहले recipient जाँचिए। मैं यहाँ कुछ नहीं बदलता।
+
+[1:05] MCP से कैसे करें
+MCP में support resolve support chat, support close support chat और support reopen support chat status बदलते हैं, और हर एक को reason चाहिए। Support support chat transcript सिर्फ़ पढ़ता है। Email वाला असली address तक पहुँचता है, इसलिए पहले चैट में हाँ कहिए।
+
+[1:26] समापन
+देखने के लिए धन्यवाद।

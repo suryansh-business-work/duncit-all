@@ -1,0 +1,17 @@
+Finance MCP: connect Claude or ChatGPT to the Finance connector
+
+A connector is a web address you paste into Claude or ChatGPT so the AI can use Duncit tools as you. This video shows the Finance connector address on the Duncit MCP console, how it differs from the one gateway address, how the sign-in and read or read-and-write choice work, and how to check who you are with mcp_whoami.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:20 Why it exists
+0:34 Who uses it
+0:43 What you can do
+1:41 Do it with MCP
+1:58 Outro
+
+MCP tools: mcp_whoami (read-only), mcp_search_tools (read-only), mcp_list_tools (read-only)
+Sample prompt: "Run mcp_whoami, then list the Finance tools I can use and say which ones change data."
+
+#Duncit #Finance #MCP #connector #Claude #ChatGPT #setup

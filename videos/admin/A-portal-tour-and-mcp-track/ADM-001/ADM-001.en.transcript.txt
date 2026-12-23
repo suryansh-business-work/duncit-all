@@ -1,0 +1,23 @@
+Admin Portal Tour: sign in, roles, Hub and sidebar
+ADM-001 · EN
+
+[0:05] What it is
+Welcome to the Duncit Admin portal at admin.duncit.com. It is the control room for Duncit: the people and their accounts, the cities and the catalog, and the look of every Duncit app.
+
+[0:19] Why it exists
+Why does it exist? Staff need one safe place to run accounts, places and brand settings. The screen is only a window: for every request, the server decides what your role may see and change.
+
+[0:34] Who uses it
+Who uses it? Super Admins, City Admins, Zonal Admins, Support users and Finance users. An account without one of these roles cannot get in. Watch: this account holds no admin role, so the sign in is turned away with an access denied message.
+
+[0:54] What you can do
+Now sign in as a Super Admin. Type your Duncit email and password, then press the arrow. You can also use Login with OTP, and if two factor is on, the portal asks for the code. Never use Send Credentials on production. It is only a first time setup helper.
+After login you land on the Hub. It has five module tiles: Dashboard, User Management, Catalog, Engagement and System. Click a tile to open that part of the portal. Each tile is a widget, so you can rearrange them.
+The sidebar lists everything. Dashboard, Partners, Studio apps, Approvals, Portal Access and Upload Settings are single pages. User Management, Membership, Catalog, Engagement, Email Validations, Login Pages and System are groups that open into more pages.
+To jump anywhere, type a page name in the search box at the top, then pick the result. The info icon at the top right shows your own roles and portals.
+
+[2:08] Do it with MCP
+Do it with MCP. Ask your assistant: who am I on Duncit, and which consoles and roles do I have? It calls mcp whoami, which only reads, and users roles to list the roles. Nothing changes.
+
+[2:25] Outro
+Thanks for watching.

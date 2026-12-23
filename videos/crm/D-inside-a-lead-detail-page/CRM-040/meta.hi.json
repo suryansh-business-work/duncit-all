@@ -1,0 +1,163 @@
+{
+  "id": "CRM-040",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "लीड के अंदर (डिटेल पेज)"
+  },
+  "order": 27,
+  "language": "hi",
+  "summary": "लीड पर मैन्युअल लॉग कैसे काम करते हैं, और MCP tool।",
+  "covers": [
+    {
+      "topic": "Manual logs टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "New log और @mentions",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Time-range फ़िल्टर",
+      "start": 39.7,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: नोट जोड़ना",
+      "start": 53.9,
+      "time": "0:53",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 75.37,
+  "title": "@मेंशन के साथ मैन्युअल लॉग",
+  "description": "टीम की लीड पर लिखी नोट्स, दिन के हिसाब से, सबसे नई पहले, @mentions और time-range फ़िल्टर के साथ। New log पर सिर्फ़ इशारा किया गया है।",
+  "labels": [
+    "CRM",
+    "Manual logs",
+    "notes",
+    "@mention",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.12,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.67,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 26.14,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 53.59,
+      "time": "0:53",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 70.2,
+      "time": "1:10",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_add_crm_manual_log",
+      "mode": "W"
+    },
+    {
+      "name": "crm_update_crm_manual_log",
+      "mode": "W"
+    },
+    {
+      "name": "crm_delete_crm_manual_log",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add a note: spoke to the owner, wants a demo on Monday.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-040.hi.1080p.mp4",
+    "CRM-040.hi.720p.mp4",
+    "CRM-040.hi.480p.mp4",
+    "CRM-040.hi.360p.mp4",
+    "CRM-040.hi.srt",
+    "CRM-040.hi.vtt",
+    "CRM-040.hi.transcript.txt",
+    "CRM-040.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-040.hi.1080p.mp4",
+      "bytes": 9592525
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-040.hi.720p.mp4",
+      "bytes": 4470983
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-040.hi.480p.mp4",
+      "bytes": 2516524
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-040.hi.360p.mp4",
+      "bytes": 1632533
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0: anchor \"lead\" not found in the hi narration",
+      "s04#0: anchor \"Manual Logs\" not found in the hi narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:10:32.902Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

@@ -1,0 +1,17 @@
+ईमेल टेम्पलेट: लिस्ट और क्रिएट
+
+Email Templates पेज हर CRM outreach template को search, filters और Active status के साथ दिखाता है, और दो click में नया template शुरू करता है: चुनिए वह किसके लिए है, फिर Create। Settings brand images, theme और AI instructions खोलता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:37 आप क्या कर सकते हैं
+1:42 MCP से कैसे करें
+2:07 समापन
+
+MCP tools: crm_crm_email_templates_table (सिर्फ़ पढ़ना), crm_create_crm_email_template (बदलाव)
+सैंपल प्रॉम्प्ट: "Create a static template named Intro."
+
+#Duncit #CRM #emailtemplates #MCP

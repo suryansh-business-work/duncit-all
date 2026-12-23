@@ -1,0 +1,63 @@
+{
+  "id": "ONB-093",
+  "lang": "en",
+  "duration": 94.73,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.35,
+      "text": "The Health and validation tab shows how each channel is doing, and lets you run checks whenever you want."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.01,
+      "end": 16.93,
+      "text": "Staff learn about a broken channel before applicants do."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 17.59,
+      "end": 20.18,
+      "text": "Onboarding managers and the tech team."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 20.83,
+      "end": 36.47,
+      "text": "Channel health lists the built-in channels, each marked Healthy or off, with the retry backlog and the connected OpenWA number. Press Run validation to check the slots, the surveys, the OpenWA number, the bot and the hooks."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.13,
+      "end": 51.62,
+      "text": "Each result row says Pass or Warning, with the reason. Here it warns that one onboarding type has no active survey and that no callback hook is switched on. A warning names exactly what to fix."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 52.27,
+      "end": 66.92,
+      "text": "Run safe API tests calls every read-only endpoint once. Nothing is booked, changed or emailed, and no applicant is messaged. If a row fails, fix the cause and run the tests again."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 67.58,
+      "end": 88.46,
+      "text": "The assistant reads the health with onboarding onboarding integration health and validates with onboarding validate onboarding integration, both read only. Onboarding run onboarding safe tests runs every read-only endpoint once. Nothing is booked, changed or emailed, and no applicant is messaged."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 90.13,
+      "end": 91.71,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "FIN-047",
+  "lang": "en",
+  "duration": 94.62,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.85,
+      "text": "On an approved payroll run, finance has three actions: Release, Send back, and Pay held."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.51,
+      "end": 23.02,
+      "text": "Why does it exist? Approving a salary and paying it are different decisions. Release is the moment the money actually leaves."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.69,
+      "end": 32.2,
+      "text": "Only finance managers can release, send back or pay a held salary. The server checks the role every time."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.86,
+      "end": 74.45,
+      "text": "Release pays the whole run through RazorpayX on the paying date, once, with a confirmation that shows the totals. Send back returns the run to HR, with a reason, when something looks wrong, for example a wrong total, so HR can fix it and approve again. Pay held is for one person whose salary was held back, for example for a missing bank account. Once that is fixed, you pay that person on their own, without touching the rest of the run. Each action asks for a confirmation, and each is stored in the history. Today no run exists, so we describe them over the empty page."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 75.11,
+      "end": 86.53,
+      "text": "The MCP way: ask Claude to release the payroll run for a month, and to show you the totals first. The write waits for your clear yes before any salary moves."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 88.19,
+      "end": 93.72,
+      "text": "Next, Rentals board and booking detail drawer. Thanks for watching."
+    }
+  ]
+}

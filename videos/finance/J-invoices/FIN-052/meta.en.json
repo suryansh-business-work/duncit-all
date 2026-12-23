@@ -1,0 +1,160 @@
+{
+  "id": "FIN-052",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "J",
+    "name": "Invoices"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Duncit sends three kinds of invoice, and each has its own template page: Venue Invoice for the venue owner, Host Invoice for the host and Product Invoice for each product seller. Every page has a document heading, terms and conditions, a footer note and an email covering note. This video shows all three pages. Nothing was saved.",
+  "covers": [
+    {
+      "topic": "One template page per invoice",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why separate wording",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance managers",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "The four fields on each page",
+      "start": 33.7,
+      "time": "0:33",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_finance_settings",
+      "start": 82.1,
+      "time": "1:22",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 105.73,
+  "title": "Venue, Host and Product invoice templates",
+  "description": "Duncit sends three kinds of invoice, and each has its own template page: Venue Invoice for the venue owner, Host Invoice for the host and Product Invoice for each product seller. Every page has a document heading, terms and conditions, a footer note and an email covering note. This video shows all three pages. Nothing was saved.",
+  "labels": [
+    "Finance",
+    "invoices",
+    "venue invoice",
+    "host invoice",
+    "product invoice",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.13,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.01,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 33.39,
+      "time": "0:33",
+      "title": "What you can do"
+    },
+    {
+      "start": 81.81,
+      "time": "1:21",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 99.17,
+      "time": "1:39",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_finance_settings",
+      "mode": "R"
+    },
+    {
+      "name": "finance_update_finance_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the host invoice terms text. Do not change it.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-052.en.1080p.mp4",
+    "FIN-052.en.720p.mp4",
+    "FIN-052.en.480p.mp4",
+    "FIN-052.en.360p.mp4",
+    "FIN-052.en.srt",
+    "FIN-052.en.vtt",
+    "FIN-052.en.transcript.txt",
+    "FIN-052.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-052.en.1080p.mp4",
+      "bytes": 9917809
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-052.en.720p.mp4",
+      "bytes": 4929730
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-052.en.480p.mp4",
+      "bytes": 2950818
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-052.en.360p.mp4",
+      "bytes": 1932178
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Save was only pointed at, never pressed: these templates are sent to real venue owners, hosts and sellers. Record on staging if a saved change must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T12:59:35.987Z",
+  "playlist_dir": "J-invoices"
+}

@@ -1,0 +1,22 @@
+आपकी profile और security
+PAR-010 · HI
+
+[0:05] यह क्या है
+यह Partners console में आपकी Profile है। ऊपर दाईं तरफ अपने नाम से इसे खोलिए। इसमें आपकी account settings पाँच tabs में हैं।
+
+[0:16] यह क्यों है
+यह क्यों ज़रूरी है? सुरक्षित sign-in आपके payouts को बचाता है, और सही notification choices से आप कोई booking या payment miss नहीं करते।
+
+[0:27] कौन इस्तेमाल करता है
+हर partner इसे एक बार set करता है, और password या phone बदलते समय वापस आता है।
+
+[0:34] आप क्या कर सकते हैं
+Profile tab पर Edit से photo, नाम, bio और links बदलते हैं। Private profile switch आपके posts को सिर्फ़ followers तक रखता है। Access roles उन roles की list है जो आपके studios खोलते हैं।
+Security में Change password, two-step sign-in के लिए Set up authenticator app, और Sign out of all devices हैं। Login activity बताती है कि आपने कहाँ और कब sign in किया।
+Notifications में आप email और WhatsApp के हिसाब से चुनते हैं कि कौन से messages आएँ: confirmations, payments, activity, reminders और offers। Security codes हमेशा आते हैं।
+
+[1:16] MCP से कैसे करें
+Profile या security बदलने का कोई MCP tool नहीं है। Passwords और two-step codes AI chat से बाहर रहते हैं; account me सिर्फ़ आपकी basic पहचान पढ़ता है।
+
+[1:30] समापन
+देखने के लिए धन्यवाद।

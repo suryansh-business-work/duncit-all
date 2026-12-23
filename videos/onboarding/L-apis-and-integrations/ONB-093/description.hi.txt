@@ -1,0 +1,17 @@
+इंटीग्रेशन हेल्थ चेक
+
+Health & validation tab दिखाता है कि हर channel कैसा चल रहा है, और जब चाहें checks चलाने देता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:18 किस काम आता है
+0:21 आप क्या कर सकते हैं
+1:12 MCP से कैसे करें
+1:36 समापन
+
+MCP tools: onboarding_onboarding_integration_health (सिर्फ़ पढ़ना), onboarding_validate_onboarding_integration (सिर्फ़ पढ़ना), onboarding_run_onboarding_safe_tests (बदलाव)
+सैंपल प्रॉम्प्ट: "Run an Onboarding integration health check and list any failing items."
+
+#Duncit #Onboarding #APIsIntegrations #health #validation #safetests

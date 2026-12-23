@@ -1,0 +1,56 @@
+{
+  "id": "ONB-094",
+  "lang": "en",
+  "duration": 78.27,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.61,
+      "text": "Integration Logs is the shared table of every API request, callback, WhatsApp message and booking event, with credentials and contact details masked."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.27,
+      "end": 24.63,
+      "text": "When an applicant says a message did not arrive, the log shows what happened, how long it took and what went wrong."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.28,
+      "end": 27.87,
+      "text": "Onboarding managers and the tech team."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.53,
+      "end": 42.96,
+      "text": "Columns show when, the type, the status, the source, the integration, the event, the reference, the duration and the error. Filter by type, status or source, and sort a column by clicking its header."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.61,
+      "end": 55.8,
+      "text": "Open a row's details drawer to read the whole call, the request number and the error text. Search finds a reference, a correlation id, a meeting number or an error."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.46,
+      "end": 72,
+      "text": "Ask for failed integration calls from the last day. The assistant reads them with onboarding onboarding integration logs table, which only reads. Credentials and contact details are already masked in the result."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 73.67,
+      "end": 75.25,
+      "text": "Thanks for watching."
+    }
+  ]
+}

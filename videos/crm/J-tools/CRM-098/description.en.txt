@@ -1,0 +1,17 @@
+Move leads between types
+
+Move leads is a guided tool to file leads under the lead type they really are. Pick the type they are now and the type they should be, tick the leads, and move them, keeping every contact, status, owner, call, email and reminder.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:27 Who uses it
+0:31 What you can do
+1:30 Do it with MCP
+1:48 Outro
+
+MCP tools: list_crm_leads_to_move (read-only), move_crm_leads (writes)
+Sample prompt: "Move these 3 host leads filed as venue leads."
+
+#Duncit #CRM #tools #moveleads #MCP

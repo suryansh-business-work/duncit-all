@@ -1,0 +1,17 @@
+Food Menu Defaults: GST on venue food
+
+Food Menu Defaults sets how GST meets the food prices of venues that take QR orders: prices include GST or GST is added on top, and the GST percentage. Every venue follows it unless it sets its own. This video explains the choice, the limits and that a change only prices the next order. Nothing was saved.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:31 Who uses it
+0:37 What you can do
+1:27 Do it with MCP
+1:45 Outro
+
+MCP tools: finance_food_tax_defaults (read-only), finance_update_food_tax_defaults (writes)
+Sample prompt: "What is the default GST on venue food and is it inclusive?"
+
+#Duncit #Finance #foodmenu #GST #venue #settings #MCP

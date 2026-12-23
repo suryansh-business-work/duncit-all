@@ -1,0 +1,146 @@
+WEBVTT
+
+1
+00:00:05.853 --> 00:00:08.465
+Every Finance tool has three guards.
+
+2
+00:00:09.128 --> 00:00:12.003
+First, the server checks your permissions.
+
+3
+00:00:12.666 --> 00:00:15.816
+Second, every change needs a written
+reason.
+
+4
+00:00:16.478 --> 00:00:19.440
+Third, risky tools need your clear yes.
+
+5
+00:00:20.233 --> 00:00:21.821
+Why does it exist?
+
+6
+00:00:22.483 --> 00:00:27.096
+An AI must never move money alone,
+and must never invent a value.
+
+7
+00:00:27.758 --> 00:00:30.796
+If a field is missing, it has to ask you.
+
+8
+00:00:31.522 --> 00:00:36.064
+Every finance user should know this before
+their first change through Claude or
+
+9
+00:00:36.085 --> 00:00:37.235
+ChatGPT.
+
+10
+00:00:38.030 --> 00:00:40.692
+The Activity page logs every call.
+
+11
+00:00:41.367 --> 00:00:46.185
+You see the time, the person,
+which AI app, which connector and which
+
+12
+00:00:46.205 --> 00:00:47.105
+tool.
+
+13
+00:00:47.467 --> 00:00:52.635
+Category and Risk say what kind of call it
+was, and Outcome says if it worked,
+
+14
+00:00:52.655 --> 00:00:54.318
+failed or was blocked.
+
+15
+00:00:54.980 --> 00:00:59.285
+Reason holds the sentence that was saved
+with a change, and Duration,
+
+16
+00:00:59.305 --> 00:01:01.493
+Tokens and Cost show the price.
+
+17
+00:01:02.155 --> 00:01:04.030
+Reading tools run freely.
+
+18
+00:01:04.718 --> 00:01:10.717
+A finance analyst is refused every write,
+on the server, whatever the AI says.
+
+19
+00:01:11.380 --> 00:01:14.880
+A write that comes without your yes
+returns CONFIRMATION_REQUIRED,
+
+20
+00:01:15.542 --> 00:01:19.410
+and one with missing fields returns
+VALIDATION_FAILED with the list,
+
+21
+00:01:19.430 --> 00:01:20.855
+and nothing is saved.
+
+22
+00:01:21.517 --> 00:01:24.268
+Writes are also limited to thirty a
+minute.
+
+23
+00:01:24.955 --> 00:01:28.935
+And some things are not tools at all:
+checkout payment sheets,
+
+24
+00:01:28.955 --> 00:01:31.955
+signed evidence links and bank
+credentials.
+
+25
+00:01:32.754 --> 00:01:34.404
+Here is what you see.
+
+26
+00:01:35.142 --> 00:01:40.072
+Asked to refund a payment,
+the AI first asks why, then stops at the
+
+27
+00:01:40.092 --> 00:01:44.154
+confirmation, and nothing is refunded
+until you say yes.
+
+28
+00:01:44.804 --> 00:01:48.954
+It reads with finance_payments_table,
+and the write, finance_refund_payment,
+
+29
+00:01:49.904 --> 00:01:52.067
+needs the reason and your yes.
+
+30
+00:01:52.729 --> 00:01:55.929
+Never confirm a real refund just to try
+it.
+
+31
+00:01:57.690 --> 00:02:02.940
+Next, Finance MCP flagship 1:
+where did this pod’s money go?.
+
+32
+00:02:03.590 --> 00:02:05.028
+Thanks for watching.

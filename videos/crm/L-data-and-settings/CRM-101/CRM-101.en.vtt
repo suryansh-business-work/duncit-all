@@ -1,0 +1,147 @@
+WEBVTT
+
+1
+00:00:05.858 --> 00:00:09.895
+Services Offered is the CRM catalogue of
+services.
+
+2
+00:00:10.558 --> 00:00:15.601
+Each service title is filed under a Super
+Category, an optional Category and an
+
+3
+00:00:15.621 --> 00:00:17.208
+optional Sub Category.
+
+4
+00:00:17.998 --> 00:00:22.516
+Everyone picks from the same list,
+so services are tagged the same way on
+
+5
+00:00:22.536 --> 00:00:25.961
+every lead, in every form and in every
+filter.
+
+6
+00:00:26.763 --> 00:00:30.088
+CRM managers who keep the catalogue tidy.
+
+7
+00:00:30.886 --> 00:00:33.499
+Search finds a title or its slug.
+
+8
+00:00:34.161 --> 00:00:38.354
+The columns show the title,
+its Super Category, Category and Sub
+
+9
+00:00:38.374 --> 00:00:42.499
+Category, which lead types it applies to,
+and its status.
+
+10
+00:00:43.161 --> 00:00:47.378
+The toolbar adds a service,
+picks columns, changes density,
+
+11
+00:00:47.399 --> 00:00:50.386
+shows history, downloads and refreshes.
+
+12
+00:00:51.049 --> 00:00:53.099
+Today the catalogue is empty.
+
+13
+00:00:54.271 --> 00:00:56.784
+Add Service Offered opens the form.
+
+14
+00:00:57.446 --> 00:01:01.876
+Super Category is required,
+and today the choices are For You and For
+
+15
+00:01:01.896 --> 00:01:02.796
+Your Pet.
+
+16
+00:01:03.371 --> 00:01:08.114
+Category and Sub Category are optional,
+and open up once the level above is
+
+17
+00:01:08.134 --> 00:01:09.034
+chosen.
+
+18
+00:01:12.184 --> 00:01:17.627
+Service titles takes one or more titles:
+type one and press Enter to add it,
+
+19
+00:01:17.646 --> 00:01:18.672
+and repeat.
+
+20
+00:01:19.359 --> 00:01:22.521
+Then switch on the lead types that should
+offer it.
+
+21
+00:01:23.134 --> 00:01:27.639
+Venue and Host start on,
+and All lead types switches every type at
+
+22
+00:01:27.659 --> 00:01:28.559
+once.
+
+23
+00:01:29.059 --> 00:01:31.821
+Add saves them, and we cancel instead.
+
+24
+00:01:35.472 --> 00:01:41.315
+Once titles exist, each row has a pencil
+to edit it, a status switch to turn it off
+
+25
+00:01:41.335 --> 00:01:45.435
+without deleting it, and a bin that
+deletes it after asking.
+
+26
+00:01:46.240 --> 00:01:50.803
+With MCP, ask: add the service Catering
+for venue leads.
+
+27
+00:01:51.465 --> 00:01:55.290
+crm_crm_services_offered lists the
+catalogue.
+
+28
+00:01:55.978 --> 00:02:01.283
+crm_create_crm_services_offered adds
+titles under a super category,
+
+29
+00:02:01.303 --> 00:02:07.803
+crm_update_crm_service_offered edits one,
+and crm_delete_crm_service_offered deletes
+
+30
+00:02:08.015 --> 00:02:09.640
+one after you confirm.
+
+31
+00:02:11.445 --> 00:02:14.657
+Next, the venue amenity and event options.
+
+32
+00:02:15.308 --> 00:02:16.745
+Thanks for watching.

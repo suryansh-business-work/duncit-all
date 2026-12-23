@@ -1,0 +1,164 @@
+{
+  "id": "CRM-109",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "ईमेल टेम्पलेट"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "CRM emails में इस्तेमाल होने वाले logos, banners और images संभालिए।",
+  "covers": [
+    {
+      "topic": "Email settings, Logos & Images tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Logos और email logo",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "Banners और images",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s05"
+    },
+    {
+      "topic": "Upload और हर picture की actions",
+      "start": 78.1,
+      "time": "1:18",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: brand library पढ़ना",
+      "start": 104.5,
+      "time": "1:44",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 127.97,
+  "title": "ईमेल सेटिंग: असेट्स",
+  "description": "Email settings के Logos & Images tab में वे brand pictures हैं जिन्हें हर CRM email इस्तेमाल कर सकता है: logos, banners और images। Email logo चुनिए जो हर email के header में Duncit logo की जगह लेता है, और देखिए AI email writer को कौन-सी pictures दी जाती हैं।",
+  "labels": [
+    "CRM",
+    "email templates",
+    "email settings",
+    "logos",
+    "brand images",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.33,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29.99,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 36,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 104.25,
+      "time": "1:44",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 122.5,
+      "time": "2:02",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_email_settings",
+      "mode": "R"
+    },
+    {
+      "name": "crm_add_crm_email_brand_assets",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "What email brand images do we have?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-109.hi.1080p.mp4",
+    "CRM-109.hi.720p.mp4",
+    "CRM-109.hi.480p.mp4",
+    "CRM-109.hi.360p.mp4",
+    "CRM-109.hi.srt",
+    "CRM-109.hi.vtt",
+    "CRM-109.hi.transcript.txt",
+    "CRM-109.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-109.hi.1080p.mp4",
+      "bytes": 14839354
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-109.hi.720p.mp4",
+      "bytes": 7012897
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-109.hi.480p.mp4",
+      "bytes": 3799499
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-109.hi.360p.mp4",
+      "bytes": 2441197
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Production has no uploaded pictures yet, so each group shows its empty message and the per-picture actions (preview, use as email logo, replace, rename, move, delete) are described in the narration, not shown. The Upload buttons open a file picker, so they were only pointed at."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T15:59:15.854Z",
+  "playlist_dir": "M-email-templates"
+}

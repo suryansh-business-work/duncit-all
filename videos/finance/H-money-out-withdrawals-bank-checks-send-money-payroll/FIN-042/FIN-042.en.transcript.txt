@@ -1,0 +1,20 @@
+Bank Verification: the Rs 1 check
+FIN-042 · EN
+
+[0:05] What it is
+This is Bank Verification. Every one rupee check sent to a bank account or a UPI ID is listed here.
+
+[0:14] Why it exists
+Why does it exist? A payout to a wrong account is hard to bring back. A tiny test first proves that the account works, and that the name at the bank matches the name given.
+
+[0:27] Who uses it
+Finance and support staff use it when a person says their payout did not arrive.
+
+[0:33] What you can do
+Checked on is when the test was sent. For and Record say whose account it is. Holder name entered is what the person typed, and Name at the bank is what the bank returned, so a mismatch is easy to see. Method says bank account or UPI. Account is masked. Result says if the check passed. Open a row to see its details. Right now the list is empty, because bank checks are not set up yet on this portal, and the page says so. The setting lives in the Tech portal, under Razorpay.
+
+[1:11] Do it with MCP
+The MCP way: ask Claude for the latest bank verifications and which failed. It uses finance_bank_checks_table and finance_bank_check, both read only, with the account masked.
+
+[1:26] Outro
+Next, Send Money part 1: choose the recipient and account. Thanks for watching.

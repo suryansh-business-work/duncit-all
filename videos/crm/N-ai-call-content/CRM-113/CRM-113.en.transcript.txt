@@ -1,0 +1,23 @@
+AI call workflows: list and active toggle
+CRM-113 · EN
+
+[0:05] What it is
+AI Call Prompts, Dynamic Content is the list of call workflows: conversations drawn as steps and branches. On every AI call, the AI picks the active workflow whose entry conditions match, and follows it.
+
+[0:22] Why it exists
+A fixed script breaks the moment a person says something unexpected. A workflow branches on what they say, so the AI follows the right path without anyone steering it.
+
+[0:34] Who uses it
+Sales operations and CRM managers. Only CRM managers reach this page, and the server checks every read and write again.
+
+[0:45] What you can do
+Each row shows the name and description, the entry conditions that tell the AI when to pick it, an Active switch, and the last update. The search box looks through name, description and entry conditions. We have one: Demo, Venue owner follow-up.
+The Active switch decides whether the AI is offered this workflow on new calls. Switch it off and the workflow stays saved, it is just not offered. This demo is kept off, so we only point at the switch.
+The pencil opens the builder, which the next videos cover. The bin asks first: Delete Dynamic Content. Calls already running keep their copy, and it cannot be undone. We press Cancel, so nothing is deleted.
+Add Dynamic Content opens an empty builder. The toolbar has the column picker, density, download and refresh.
+
+[1:46] Do it with MCP
+With MCP, ask: list active call workflows. crm_crm_call_workflows reads them. crm_set_crm_call_workflow_active switches one on or off. crm_delete_crm_call_workflow deletes, and asks for your confirmation first.
+
+[2:08] Outro
+Next, the workflow builder. Thanks for watching.

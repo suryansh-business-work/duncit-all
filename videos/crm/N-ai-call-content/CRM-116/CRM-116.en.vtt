@@ -1,0 +1,124 @@
+WEBVTT
+
+1
+00:00:05.842 --> 00:00:10.267
+On any saved workflow in Dynamic Content
+there is a Preview button.
+
+2
+00:00:10.930 --> 00:00:15.167
+It shows what the AI would be given on a
+call with one real lead.
+
+3
+00:00:15.968 --> 00:00:21.143
+A workflow is easy to get wrong in ways
+you only notice in the middle of a call.
+
+4
+00:00:21.806 --> 00:00:26.711
+Preview lets you check the steps and the
+live data first, with no call placed and
+
+5
+00:00:26.731 --> 00:00:27.906
+nothing changed.
+
+6
+00:00:28.707 --> 00:00:33.420
+Sales operations and CRM managers who
+write the call workflows.
+
+7
+00:00:34.218 --> 00:00:36.618
+Open a workflow and press Preview.
+
+8
+00:00:37.281 --> 00:00:42.143
+The dialog repeats the promise:
+no call is placed and nothing changes.
+
+9
+00:00:42.805 --> 00:00:47.956
+A new workflow that is not saved yet
+cannot be previewed, so save it first.
+
+10
+00:00:48.753 --> 00:00:49.691
+Pick the lead.
+
+11
+00:00:50.353 --> 00:00:54.753
+Type a name, city, phone or email,
+and choose from the list.
+
+12
+00:00:55.428 --> 00:00:57.753
+The list covers every lead type.
+
+13
+00:00:58.428 --> 00:01:00.866
+We pick AuraPulse Studio in Pune.
+
+14
+00:01:01.662 --> 00:01:02.975
+Press Show preview.
+
+15
+00:01:03.625 --> 00:01:08.530
+First comes the live data the workflow
+reads: the lead profile and the previous
+
+16
+00:01:08.550 --> 00:01:09.450
+calls.
+
+17
+00:01:09.925 --> 00:01:13.525
+It is read fresh from the CRM,
+at this moment.
+
+18
+00:01:14.327 --> 00:01:19.207
+Below it are the instructions the AI gets:
+each step and each arrow written out in
+
+19
+00:01:19.227 --> 00:01:22.377
+plain words, with the entry condition at
+the top.
+
+20
+00:01:23.039 --> 00:01:27.307
+If a branch reads wrongly here,
+fix it in the builder before it ever
+
+21
+00:01:27.327 --> 00:01:28.502
+reaches a call.
+
+22
+00:01:29.306 --> 00:01:34.874
+With MCP, ask: preview the Demo venue
+owner follow-up workflow for AuraPulse
+
+23
+00:01:34.893 --> 00:01:35.794
+Studio.
+
+24
+00:01:36.306 --> 00:01:41.881
+crm_crm_call_workflow_preview returns the
+same live data and instructions.
+
+25
+00:01:42.556 --> 00:01:45.406
+It places no call and changes nothing.
+
+26
+00:01:47.213 --> 00:01:50.688
+Next, download and install the CRM app.
+
+27
+00:01:51.338 --> 00:01:52.776
+Thanks for watching.

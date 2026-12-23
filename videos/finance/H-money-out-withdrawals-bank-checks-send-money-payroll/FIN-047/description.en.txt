@@ -1,0 +1,17 @@
+Payroll part 2: release, send back and pay held
+
+A finance manager can release an approved payroll run so it is paid through RazorpayX, send it back to HR with a reason, or pay a held individual. This video explains the three actions and their rules. Nothing was released on the live portal; no payroll run exists to act on.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:23 Who uses it
+0:32 What you can do
+1:14 Do it with MCP
+1:27 Outro
+
+MCP tools: finance_payroll_runs (read-only), finance_release_payroll (writes)
+Sample prompt: "Release the payroll run for <month>. Show me the totals and wait for my yes."
+
+#Duncit #Finance #payroll #release #sendback #payheld #MCP

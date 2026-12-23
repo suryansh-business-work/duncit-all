@@ -1,0 +1,56 @@
+{
+  "id": "CRM-118",
+  "lang": "hi",
+  "duration": 91.5,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.76,
+      "text": "CRM Mobile App के Settings में Sign-in security card पर एक switch है: Duncit CRM app पर Security Verification माँगना।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.42,
+      "end": 24.54,
+      "text": "Security Verification sign-in के बाद का अतिरिक्त क़दम है। यह जाँच जोड़ता है कि app कौन चला रहा है, और कहाँ से।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.2,
+      "end": 30.16,
+      "text": "CRM managers, जो पूरी टीम के लिए sign-in policy तय करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.82,
+      "end": 46.94,
+      "text": "Switch के नीचे का hint पढ़िए। On: app में sign-in के बाद लोग अपनी location साझा करते हैं और notice स्वीकार करते हैं, तब app खुलता है। Off: sign-in के तुरंत बाद app खुल जाता है। अभी यह off है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.6,
+      "end": 67.65,
+      "text": "बदलाव सिर्फ़ नए sign-ins पर लागू होता है, और CRM web portal हर हाल में पूछता है। On करने पर तुरंत save हो जाता है। Off करने से पहले पूछता है: क्या app पर Security Verification माँगना बंद करें? हम इसे यहाँ बदलते नहीं, यह security setting है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 68.3,
+      "end": 82.68,
+      "text": "MCP में पूछिए: क्या security verification on है? crm_crm_app_settings switch पढ़ता है। crm_update_crm_app_settings उसे बदलता है, और पहले आपकी पुष्टि माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84.35,
+      "end": 90.6,
+      "text": "अगले वीडियो में: हर build की खबर किस Slack channel में जाए। धन्यवाद।"
+    }
+  ]
+}

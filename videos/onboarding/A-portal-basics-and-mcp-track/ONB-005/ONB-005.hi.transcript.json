@@ -1,0 +1,56 @@
+{
+  "id": "ONB-005",
+  "lang": "hi",
+  "duration": 100.16,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.78,
+      "text": "Strategic Onboarding दिखाता है कि किसी host, venue या community के पास Duncit के पास पहले से कौन है। यह वीडियो इसे आपके असिस्टेंट को एक prompt देकर करता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.44,
+      "end": 30.92,
+      "text": "इससे मैप का हाथ का काम बचता है। यह सिर्फ़ CRM, onboarded partners और Google Maps इस्तेमाल करता है, कोई AI research नहीं, और कभी कोई lead नहीं जोड़ता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.58,
+      "end": 37.6,
+      "text": "Onboarding और CRM staff जो एक शहर में partners का cluster बनाने की योजना बनाते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.27,
+      "end": 56.29,
+      "text": "असिस्टेंट पहले anchors की list देता है, फिर centre तय करता है। वह कोई पता खुद नहीं लिख सकता। जगह न मिले तो वह कहता है: location verification required। फिर तीन किलोमीटर के अंदर nearby records ढूँढता है और नतीजे पढ़ता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 56.94,
+      "end": 71.54,
+      "text": "फिर वह पाँच सबसे पास वालों की सड़क की दूरी नापता है, सीधी रेखा की दूरी के साथ, और उन्हें shortlist के रूप में सेव करता है। हर write को reason चाहिए, और इनमें से किसी को confirmation नहीं चाहिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 72.2,
+      "end": 93.89,
+      "text": "Prompt में host का नाम, radius और shortlist है। असिस्टेंट strategic list anchors, strategic resolve mapping centre, strategic find nearby records, strategic get mapping results, strategic calculate distance और strategic save shortlist चलाता है। Reads कुछ नहीं बदलतीं, और हर write को reason चाहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 95.56,
+      "end": 97.66,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

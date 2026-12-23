@@ -1,0 +1,176 @@
+{
+  "id": "ONB-002",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal basics and MCP track"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "The Duncit MCP portal explains how to connect an AI app to the Onboarding tools. You see the connector URLs, the step by step guide for Claude and ChatGPT, the Connect page with the Onboarding URL, and the first prompt to try: who am I and which tools can I use.",
+  "covers": [
+    {
+      "topic": "MCP Guide page: what MCP is for",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: ask in plain words, every call on record",
+      "start": 19.8,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: Onboarding staff with the MCP user role",
+      "start": 32,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "Connector URLs and the Claude and ChatGPT steps",
+      "start": 41.9,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "Connect page: the Onboarding connector URL",
+      "start": 61.9,
+      "time": "1:01",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools, mcp_describe_tool",
+      "start": 80.4,
+      "time": "1:20",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 108.5,
+  "title": "Connect the Onboarding MCP in Claude and ChatGPT",
+  "description": "The Duncit MCP portal explains how to connect an AI app to the Onboarding tools. You see the connector URLs, the step by step guide for Claude and ChatGPT, the Connect page with the Onboarding URL, and the first prompt to try: who am I and which tools can I use.",
+  "labels": [
+    "Onboarding",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "mcp_whoami"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.52,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 31.71,
+      "time": "0:31",
+      "title": "What it is used for"
+    },
+    {
+      "start": 41.61,
+      "time": "0:41",
+      "title": "What you can do"
+    },
+    {
+      "start": 80.07,
+      "time": "1:20",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 103.59,
+      "time": "1:43",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_list_tools",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_search_tools",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_describe_tool",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Who am I on Duncit MCP, which roles do I have and how many Onboarding tools can I see?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-002.en.1080p.mp4",
+    "ONB-002.en.720p.mp4",
+    "ONB-002.en.480p.mp4",
+    "ONB-002.en.360p.mp4",
+    "ONB-002.en.srt",
+    "ONB-002.en.vtt",
+    "ONB-002.en.transcript.txt",
+    "ONB-002.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-002.en.1080p.mp4",
+      "bytes": 14632446
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-002.en.720p.mp4",
+      "bytes": 6884602
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-002.en.480p.mp4",
+      "bytes": 3811218
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-002.en.360p.mp4",
+      "bytes": 2415112
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "SaveShellWorkspaceState": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T13:42:47.572Z",
+  "playlist_dir": "A-portal-basics-and-mcp-track",
+  "needs_decision": "The Claude and ChatGPT screens (add connector, sign-in consent) are outside Duncit and are described in the narration; the Duncit MCP portal guide and Connect page are shown as they are, nothing is connected or revoked."
+}

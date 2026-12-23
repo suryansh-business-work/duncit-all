@@ -1,0 +1,135 @@
+WEBVTT
+
+1
+00:00:05.843 --> 00:00:10.536
+AI Call Prompts, Dynamic Content is the
+list of call workflows:
+
+2
+00:00:10.556 --> 00:00:13.618
+conversations drawn as steps and branches.
+
+3
+00:00:14.281 --> 00:00:20.431
+On every AI call, the AI picks the active
+workflow whose entry conditions match,
+
+4
+00:00:20.481 --> 00:00:21.868
+and follows it.
+
+5
+00:00:22.602 --> 00:00:26.927
+A fixed script breaks the moment a person
+says something unexpected.
+
+6
+00:00:27.590 --> 00:00:32.845
+A workflow branches on what they say,
+so the AI follows the right path without
+
+7
+00:00:32.865 --> 00:00:34.390
+anyone steering it.
+
+8
+00:00:35.108 --> 00:00:38.233
+Sales operations and CRM managers.
+
+9
+00:00:38.908 --> 00:00:44.263
+Only CRM managers reach this page,
+and the server checks every read and write
+
+10
+00:00:44.283 --> 00:00:45.183
+again.
+
+11
+00:00:45.719 --> 00:00:50.711
+Each row shows the name and description,
+the entry conditions that tell the AI when
+
+12
+00:00:50.732 --> 00:00:54.157
+to pick it, an Active switch,
+and the last update.
+
+13
+00:00:54.831 --> 00:00:59.194
+The search box looks through name,
+description and entry conditions.
+
+14
+00:00:59.844 --> 00:01:03.156
+We have one: Demo, Venue owner follow-up.
+
+15
+00:01:03.949 --> 00:01:09.524
+The Active switch decides whether the AI
+is offered this workflow on new calls.
+
+16
+00:01:10.187 --> 00:01:14.649
+Switch it off and the workflow stays
+saved, it is just not offered.
+
+17
+00:01:15.324 --> 00:01:19.424
+This demo is kept off, so we only point at
+the switch.
+
+18
+00:01:20.214 --> 00:01:24.214
+The pencil opens the builder,
+which the next videos cover.
+
+19
+00:01:24.902 --> 00:01:28.389
+The bin asks first: Delete Dynamic
+Content.
+
+20
+00:01:29.051 --> 00:01:33.152
+Calls already running keep their copy,
+and it cannot be undone.
+
+21
+00:01:33.827 --> 00:01:36.739
+We press Cancel, so nothing is deleted.
+
+22
+00:01:37.534 --> 00:01:40.572
+Add Dynamic Content opens an empty
+builder.
+
+23
+00:01:41.247 --> 00:01:46.034
+The toolbar has the column picker,
+density, download and refresh.
+
+24
+00:01:46.830 --> 00:01:51.005
+With MCP, ask: list active call workflows.
+
+25
+00:01:51.667 --> 00:01:54.893
+crm_crm_call_workflows reads them.
+
+26
+00:01:55.568 --> 00:02:00.442
+crm_set_crm_call_workflow_active switches
+one on or off.
+
+27
+00:02:01.092 --> 00:02:06.730
+crm_delete_crm_call_workflow deletes,
+and asks for your confirmation first.
+
+28
+00:02:08.542 --> 00:02:10.679
+Next, the workflow builder.
+
+29
+00:02:11.355 --> 00:02:12.792
+Thanks for watching.

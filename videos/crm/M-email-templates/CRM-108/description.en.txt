@@ -1,0 +1,17 @@
+Send test, attachments, images and Active
+
+The finishing steps of a CRM email template: send yourself a test, attach images or videos, keep a library of pictures for the template, switch it Active, and delete it when it is no longer needed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:24 Who uses it
+0:30 What you can do
+1:30 Do it with MCP
+1:54 Outro
+
+MCP tools: crm_send_crm_test_email (writes), crm_add_crm_email_template_image (writes), crm_remove_crm_email_template_image (writes), crm_delete_crm_email_template (writes)
+Sample prompt: "Send a test of the Demo venue welcome template to my mailbox."
+
+#Duncit #CRM #emailtemplates #sendtest #attachments #MCP

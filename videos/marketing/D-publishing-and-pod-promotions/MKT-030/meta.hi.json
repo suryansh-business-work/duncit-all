@@ -1,0 +1,182 @@
+{
+  "id": "MKT-030",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पब्लिशिंग और Pod प्रमोशन"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Composer में post पूरा करने के चार तरीके: Schedule, Save draft, Needs approval, और Publish now, साथ में next free posting time और Publishing Guard। कौन बिना approval publish कर सकता है।",
+  "covers": [
+    {
+      "topic": "Post पूरा करने के चार तरीके",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: समय और जोखिम पर नियंत्रण",
+      "start": 14.4,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन बिना approval publish कर सकता है",
+      "start": 22.6,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "When, और next free posting time",
+      "start": 32.7,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Save draft, Needs approval, Publish now, Schedule",
+      "start": 46.8,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: times, schedule, publish, retry",
+      "start": 73.6,
+      "time": "1:13",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 106.5,
+  "title": "Schedule, अभी publish, draft या approval के लिए भेजें",
+  "description": "Composer में post पूरा करने के चार तरीके: Schedule, Save draft, Needs approval, और Publish now, साथ में next free posting time और Publishing Guard। कौन बिना approval publish कर सकता है।",
+  "labels": [
+    "Marketing",
+    "schedule",
+    "publish",
+    "draft",
+    "approval",
+    "best times"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.07,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.33,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 32.43,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 73.35,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 99.85,
+      "time": "1:39",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_next_free_times",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_suggested_times",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_create_scheduled_social_post",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_update_scheduled_social_post",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_share_scheduled_social_post_now",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_retry_scheduled_social_post",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Schedule this draft at the next free evening slot.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-030.hi.1080p.mp4",
+    "MKT-030.hi.720p.mp4",
+    "MKT-030.hi.480p.mp4",
+    "MKT-030.hi.360p.mp4",
+    "MKT-030.hi.srt",
+    "MKT-030.hi.vtt",
+    "MKT-030.hi.transcript.txt",
+    "MKT-030.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-030.hi.1080p.mp4",
+      "bytes": 13910026
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-030.hi.720p.mp4",
+      "bytes": 6611979
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-030.hi.480p.mp4",
+      "bytes": 3717571
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-030.hi.360p.mp4",
+      "bytes": 2402634
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T13:59:09.946Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

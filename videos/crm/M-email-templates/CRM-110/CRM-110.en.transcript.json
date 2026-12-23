@@ -1,0 +1,77 @@
+{
+  "id": "CRM-110",
+  "lang": "en",
+  "duration": 148.51,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.79,
+      "text": "The second tab of Email settings, Theme Configuration, sets how every CRM email looks: colours, fonts, spacing and the dark version."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.45,
+      "end": 29.78,
+      "text": "One theme keeps every email on brand without editing templates one by one. It is applied when an email is rendered, so a change reaches every template, test send and lead email at once."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.45,
+      "end": 35.12,
+      "text": "CRM managers and designers who look after how the emails look."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.78,
+      "end": 55.95,
+      "text": "Colours come in three groups. Brand is the button and link colour, plus the accent stripe above the header. Text is headings, body and secondary text. Surfaces are the page background, the card, panels and borders. Each one has a colour picker and a hex code."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 56.6,
+      "end": 65.31,
+      "text": "The live preview on the right shows an email with your choices. Switch to phone to see the narrow layout, then back to desktop."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 70.95,
+      "end": 88.44,
+      "text": "Typography lets you pick a heading font and a body font from seven fonts, and set the body text size. Spacing and shape sets the side padding and the corners of buttons and panels. Mail apps without web fonts fall back to a similar system font."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 89.1,
+      "end": 102.95,
+      "text": "Light and dark mode: by default the email follows the reader's mail app, light or dark. Or choose always light. Five dark colours are used when a mail app shows the dark version."
+    },
+    {
+      "id": "s08",
+      "chapter": "do",
+      "start": 103.61,
+      "end": 117.7,
+      "text": "Save theme stores your changes and stays grey until you change something. Use Duncit defaults puts every value back. We press neither here: the theme on production is still the Duncit default."
+    },
+    {
+      "id": "s09",
+      "chapter": "mcp",
+      "start": 118.37,
+      "end": 141.12,
+      "text": "With MCP, ask: preview the email theme. crm_crm_email_settings reads the theme. crm_render_crm_email_theme_preview renders the sample email and saves nothing. crm_update_crm_email_theme changes it, and crm_reset_crm_email_theme resets it after you confirm."
+    },
+    {
+      "id": "s10",
+      "chapter": "outro",
+      "start": 142.78,
+      "end": 147.61,
+      "text": "Next, the AI prompts tab. Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "CRM-119",
+  "lang": "hi",
+  "duration": 130.04,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.07,
+      "text": "हर नए Duncit CRM app build की खबर Slack पर जाती है। CRM Mobile App के Settings में आप चुनते हैं कि कहाँ: production builds के लिए एक channel और staging builds के लिए एक।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.73,
+      "end": 27.02,
+      "text": "ताकि हर नया build तैयार होते ही टीम को पता चले, और test builds असली builds के साथ कभी न मिलें।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.67,
+      "end": 37.44,
+      "text": "CRM managers और Tech। यही दो settings Tech के App Builds, Settings में भी हैं, इसलिए दोनों स्क्रीन कभी अलग नहीं दिखातीं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.1,
+      "end": 54.73,
+      "text": "Production builds channel खोलिए। सूची में वे सारे Slack channels हैं जो Duncit bot देख सकता है, private channels private लिखे होते हैं। एक चुनिए, या Not set चुनिए। हम इसे बिना कुछ बदले बंद करते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 55.39,
+      "end": 69.92,
+      "text": "Production खाली छोड़ेंगे तो builds सामान्य Android या iOS builds channel में जाएँगे। Staging खाली छोड़ेंगे तो staging builds production channel में जाएँगे। हर box के नीचे का hint यही बताता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 70.58,
+      "end": 85.61,
+      "text": "यह पीली चेतावनी ज़रूरी है। यह कहती है कि Duncit bot अभी उस channel में नहीं है। उसे वहाँ invite कीजिए, वरना कुछ post नहीं होगा। अभी दोनों CRM build channels पर यह दिख रही है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 86.27,
+      "end": 102.88,
+      "text": "Save channels दोनों चुनाव सहेजता है और Channels saved दिखाता है। अगर Slack connected नहीं है तो पेज यही बताता है और Tech से connect कराने को कहता है। हम यहाँ save नहीं करते: इससे असली build खबरों की जगह बदल जाएगी।"
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 103.54,
+      "end": 119.04,
+      "text": "MCP में पूछिए: CRM builds किन Slack channels में जाते हैं? tech_crm_app_build_settings उन्हें पढ़ता है, और tech_update_crm_app_build_settings बदलता है। हर channel ऐसा होना चाहिए जो bot देख सके।"
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 120.72,
+      "end": 129.14,
+      "text": "CRM series का यह आख़िरी वीडियो था। अब portal tour के साथ शुरुआत पर लौटिए। धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "id": "CRM-103",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "L",
+    "name": "डेटा और सेटिंग्स"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "CRM के lead forms में अपना सवाल जोड़िए।",
+  "covers": [
+    {
+      "topic": "New field",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Label, type, placeholder, default, hint",
+      "start": 30.4,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Applies to, Required, Active",
+      "start": 53.8,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "Form भरना और cancel",
+      "start": 69.9,
+      "time": "1:09",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: field की list और create",
+      "start": 85.4,
+      "time": "1:25",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 110.9,
+  "title": "डायनामिक फ़ील्ड: कस्टम फ़ील्ड जोड़ें",
+  "description": "CRM के lead forms में custom field जोड़िए: उसे label दीजिए, type चुनिए, placeholder, default value और hint जोड़िए, चुनिए कि कौन-से lead types उसे पूछें, और बताइए कि वह ज़रूरी और active है या नहीं।",
+  "labels": [
+    "CRM",
+    "dynamic fields",
+    "settings",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.01,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.18,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 30.07,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 85.06,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 104.7,
+      "time": "1:44",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_dynamic_fields",
+      "mode": "R"
+    },
+    {
+      "name": "crm_create_crm_dynamic_field",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add a text field GST number for venues.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-103.hi.1080p.mp4",
+    "CRM-103.hi.720p.mp4",
+    "CRM-103.hi.480p.mp4",
+    "CRM-103.hi.360p.mp4",
+    "CRM-103.hi.srt",
+    "CRM-103.hi.vtt",
+    "CRM-103.hi.transcript.txt",
+    "CRM-103.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-103.hi.1080p.mp4",
+      "bytes": 13169810
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-103.hi.720p.mp4",
+      "bytes": 6271519
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-103.hi.480p.mp4",
+      "bytes": 3609460
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-103.hi.360p.mp4",
+      "bytes": 2371096
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The New field form was opened and filled in with the example \"GST number\", then Cancel was pressed: no field was created or changed."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:31:36.780Z",
+  "playlist_dir": "L-data-and-settings"
+}

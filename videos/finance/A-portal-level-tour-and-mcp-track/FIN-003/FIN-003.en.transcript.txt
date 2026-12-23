@@ -1,0 +1,20 @@
+Finance MCP safety: reason, confirmation and server permissions
+FIN-003 · EN
+
+[0:05] What it is
+Every Finance tool has three guards. First, the server checks your permissions. Second, every change needs a written reason. Third, risky tools need your clear yes.
+
+[0:19] Why it exists
+Why does it exist? An AI must never move money alone, and must never invent a value. If a field is missing, it has to ask you.
+
+[0:31] Who uses it
+Every finance user should know this before their first change through Claude or ChatGPT.
+
+[0:37] What you can do
+The Activity page logs every call. You see the time, the person, which AI app, which connector and which tool. Category and Risk say what kind of call it was, and Outcome says if it worked, failed or was blocked. Reason holds the sentence that was saved with a change, and Duration, Tokens and Cost show the price. Reading tools run freely. A finance analyst is refused every write, on the server, whatever the AI says. A write that comes without your yes returns CONFIRMATION_REQUIRED, and one with missing fields returns VALIDATION_FAILED with the list, and nothing is saved. Writes are also limited to thirty a minute. And some things are not tools at all: checkout payment sheets, signed evidence links and bank credentials.
+
+[1:32] Do it with MCP
+Here is what you see. Asked to refund a payment, the AI first asks why, then stops at the confirmation, and nothing is refunded until you say yes. It reads with finance_payments_table, and the write, finance_refund_payment, needs the reason and your yes. Never confirm a real refund just to try it.
+
+[1:57] Outro
+Next, Finance MCP flagship 1: where did this pod’s money go?. Thanks for watching.

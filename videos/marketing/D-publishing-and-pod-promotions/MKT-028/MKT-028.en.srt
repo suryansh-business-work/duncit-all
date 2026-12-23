@@ -1,0 +1,102 @@
+1
+00:00:05,841 --> 00:00:08,541
+The Social Calendar is the publishing hub.
+
+2
+00:00:09,204 --> 00:00:13,859
+You plan, schedule and publish to every
+connected network from here,
+
+3
+00:00:13,878 --> 00:00:16,754
+and pressing a date starts a post for that
+day.
+
+4
+00:00:17,509 --> 00:00:18,409
+Why?
+
+5
+00:00:18,884 --> 00:00:24,152
+Every post of every network sits in one
+place, so gaps and clashes are easy to
+
+6
+00:00:24,172 --> 00:00:25,072
+see.
+
+7
+00:00:25,553 --> 00:00:29,391
+Editors write here every day,
+and managers review it.
+
+8
+00:00:30,134 --> 00:00:34,472
+The network row narrows the calendar to
+one network or shows all.
+
+9
+00:00:35,122 --> 00:00:38,397
+Month shows each post as a time on its
+day.
+
+10
+00:00:39,072 --> 00:00:42,134
+Week and Day zoom in, and Today jumps
+back.
+
+11
+00:00:45,857 --> 00:00:49,020
+The views beside Calendar list posts
+instead.
+
+12
+00:00:49,695 --> 00:00:53,487
+Queue is what is scheduled,
+Awaiting approval is what waits for a
+
+13
+00:00:53,507 --> 00:00:58,687
+manager, Drafts are unfinished,
+Sent is what went out, and Quality is the
+
+14
+00:00:58,707 --> 00:00:59,945
+quality report.
+
+15
+00:01:00,607 --> 00:01:05,270
+Search, status, label and quality filters
+narrow any view.
+
+16
+00:01:06,260 --> 00:01:10,998
+With MCP, ask: what is scheduled on
+Instagram next week?
+
+17
+00:01:11,660 --> 00:01:14,715
+The assistant reads
+marketing_social_calendar and
+
+18
+00:01:14,735 --> 00:01:19,240
+marketing_social_scheduled_posts,
+and marketing_social_weekly_goals for
+
+19
+00:01:19,260 --> 00:01:21,160
+progress against the goals.
+
+20
+00:01:21,822 --> 00:01:23,523
+All three only read.
+
+21
+00:01:25,325 --> 00:01:30,538
+Next, Create a post: composer,
+media rules and per-network checks.
+
+22
+00:01:31,200 --> 00:01:32,638
+Thanks for watching.

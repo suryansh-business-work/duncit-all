@@ -1,0 +1,22 @@
+Verification 2: Aadhaar, PAN and bank or UPI
+PAR-015 · EN
+
+[0:05] What it is
+The lower cards of Verification are the KYC cards: Aadhaar, PAN, and Bank account or UPI.
+
+[0:13] Why it exists
+Why? Payout rules need a real identity and a real account that belongs to you, so money never goes to the wrong person.
+
+[0:23] Who uses it
+Partners who withdraw money fill these in once. Every number stays blurred in this video, and you should never share them in a chat.
+
+[0:32] What you can do
+Aadhaar takes the number or a card image with Choose card, then Submit for review. An admin checks it before the chip turns Verified.
+PAN works the same way: the number, a proof, and review.
+Bank account or UPI asks for the account holder name and a UPI ID or bank details. Verify with one rupee sends a single rupee to check the account is real and is yours. Only a verified account appears in the Withdraw dialog.
+
+[1:05] Do it with MCP
+There is no MCP tool for KYC. Aadhaar, PAN, bank and UPI numbers and the one-rupee check stay out of AI chats on purpose.
+
+[1:18] Outro
+Thanks for watching.

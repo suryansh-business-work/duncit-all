@@ -1,0 +1,178 @@
+{
+  "id": "CRM-112",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "N",
+    "name": "AI कॉल कंटेंट"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "अपनी AI calls जिन scripts से बोलती हैं, उन्हें संभालिए।",
+  "covers": [
+    {
+      "topic": "Static Content list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Table और search",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Edit form: नाम, भाषा, script",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s05"
+    },
+    {
+      "topic": "Active switch और Add",
+      "start": 68.4,
+      "time": "1:08",
+      "seg": "s06"
+    },
+    {
+      "topic": "Delete पहले पूछता है",
+      "start": 84.3,
+      "time": "1:24",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: list, create, update, delete",
+      "start": 103,
+      "time": "1:43",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 130.77,
+  "title": "AI कॉल प्रॉम्प्ट: स्टैटिक कंटेंट",
+  "description": "Static Content उन reusable scripts की list है जिनसे AI agent AI call में बोलता है। हर एक में नाम, वैकल्पिक description, भाषा, script और Active switch होता है। Table देखिए, edit form खोलिए, नया शुरू कीजिए, और देखिए delete करने से पहले क्या पूछा जाता है।",
+  "labels": [
+    "CRM",
+    "AI calls",
+    "static content",
+    "prompts",
+    "script",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.26,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29.2,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.43,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 102.71,
+      "time": "1:42",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 124.84,
+      "time": "2:04",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_call_prompts_table",
+      "mode": "R"
+    },
+    {
+      "name": "crm_create_crm_call_prompt",
+      "mode": "W"
+    },
+    {
+      "name": "crm_update_crm_call_prompt",
+      "mode": "W"
+    },
+    {
+      "name": "crm_delete_crm_call_prompt",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show my AI call prompts.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-112.hi.1080p.mp4",
+    "CRM-112.hi.720p.mp4",
+    "CRM-112.hi.480p.mp4",
+    "CRM-112.hi.360p.mp4",
+    "CRM-112.hi.srt",
+    "CRM-112.hi.vtt",
+    "CRM-112.hi.transcript.txt",
+    "CRM-112.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-112.hi.1080p.mp4",
+      "bytes": 17342802
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-112.hi.720p.mp4",
+      "bytes": 8141077
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-112.hi.480p.mp4",
+      "bytes": 4664341
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-112.hi.360p.mp4",
+      "bytes": 2981958
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The one script on production, \"Normal Call\", is a real script used by AI calls: it was only opened to read. Cancel was pressed on the edit form, on the add form and on the delete confirmation, so nothing was saved or deleted. \"Delete all matching rows\" in the toolbar was only pointed at."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:14:43.218Z",
+  "playlist_dir": "N-ai-call-content"
+}

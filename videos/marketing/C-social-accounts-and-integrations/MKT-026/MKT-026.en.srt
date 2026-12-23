@@ -1,0 +1,96 @@
+1
+00:00:05,852 --> 00:00:08,040
+Ideas is an idea bank.
+
+2
+00:00:08,702 --> 00:00:13,595
+The AI writes ready-to-post ideas,
+shaped by what has worked for Duncit
+
+3
+00:00:13,615 --> 00:00:14,515
+before.
+
+4
+00:00:15,132 --> 00:00:16,032
+Why?
+
+5
+00:00:16,507 --> 00:00:20,507
+So nobody has to start a week of posts
+from a blank page.
+
+6
+00:00:21,302 --> 00:00:24,577
+The content team uses it while planning
+the calendar.
+
+7
+00:00:25,368 --> 00:00:30,011
+Write what the ideas should be about,
+for example monsoon indoor pods in
+
+8
+00:00:30,031 --> 00:00:34,485
+Bengaluru, pick the networks,
+or none for the ones you are connected to,
+
+9
+00:00:34,506 --> 00:00:35,693
+and how many.
+
+10
+00:00:36,356 --> 00:00:42,068
+Generate ideas asks the AI and uses
+credits, so we do not press it here.
+
+11
+00:00:42,862 --> 00:00:44,625
+Ideas land under New.
+
+12
+00:00:45,287 --> 00:00:49,899
+Use this idea opens the composer with it
+filled in and moves it to Used.
+
+13
+00:00:50,562 --> 00:00:55,750
+Dismiss moves it away, Restore brings it
+back, and an idea can be deleted.
+
+14
+00:00:56,424 --> 00:00:58,649
+There are no ideas here yet.
+
+15
+00:00:59,448 --> 00:01:05,385
+With MCP, ask: give me five Instagram
+ideas for the weekend pod launch.
+
+16
+00:01:06,048 --> 00:01:07,986
+The assistant runs
+marketing_generate_social_ideas,
+
+17
+00:01:09,498 --> 00:01:12,360
+which uses AI, then reads
+marketing_social_ideas.
+
+18
+00:01:14,235 --> 00:01:18,973
+marketing_set_social_idea_status moves an
+idea, and marketing_delete_social_idea
+
+19
+00:01:20,173 --> 00:01:21,723
+asks you to confirm.
+
+20
+00:01:23,526 --> 00:01:28,739
+Next, Auto-replies: keyword DM,
+question and first-message rules.
+
+21
+00:01:29,414 --> 00:01:30,851
+Thanks for watching.

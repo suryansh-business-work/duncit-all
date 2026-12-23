@@ -1,0 +1,17 @@
+Website tab: scrape and read a lead site
+
+The Website tab shows the lead website and the pages saved from it. Scrape pages and Fetch all are only pointed at; nothing is fetched.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:21 Who uses it
+0:25 What you can do
+0:47 Do it with MCP
+1:02 Outro
+
+MCP tools: website_crm_website_pages (read-only), website_crm_scrape_website_pages (writes), website_crm_fetch_website_page_content (writes), website_crm_delete_website_page (writes)
+Sample prompt: "Scrape up to 5 pages of this lead site and summarise."
+
+#Duncit #CRM #Website #scrape #pages #MCP

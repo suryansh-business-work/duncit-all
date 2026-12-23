@@ -1,0 +1,184 @@
+{
+  "id": "CRM-110",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "Email templates"
+  },
+  "order": 8,
+  "language": "en",
+  "summary": "Set the colours, fonts and shape of every CRM email in one place.",
+  "covers": [
+    {
+      "topic": "Email settings, Theme tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Colours: brand, text, surfaces",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "Live preview: desktop and phone",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s05"
+    },
+    {
+      "topic": "Typography, spacing and shape",
+      "start": 71,
+      "time": "1:10",
+      "seg": "s06"
+    },
+    {
+      "topic": "Light and dark mode",
+      "start": 89.1,
+      "time": "1:29",
+      "seg": "s07"
+    },
+    {
+      "topic": "Save theme and Use Duncit defaults",
+      "start": 103.6,
+      "time": "1:43",
+      "seg": "s08"
+    },
+    {
+      "topic": "MCP: read, preview, update, reset the theme",
+      "start": 118.4,
+      "time": "1:58",
+      "seg": "s09"
+    }
+  ],
+  "duration_seconds": 148.5,
+  "title": "Email settings: Theme",
+  "description": "The Theme Configuration tab sets how every CRM email looks: brand, text and surface colours, fonts and text size, side padding and corners, and the dark version for mail apps that show one. A live preview updates as you change things.",
+  "labels": [
+    "CRM",
+    "email templates",
+    "email settings",
+    "theme",
+    "dark mode",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.15,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 30.15,
+      "time": "0:30",
+      "title": "Who uses it"
+    },
+    {
+      "start": 35.48,
+      "time": "0:35",
+      "title": "What you can do"
+    },
+    {
+      "start": 118.07,
+      "time": "1:58",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 142.48,
+      "time": "2:22",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_email_settings",
+      "mode": "R"
+    },
+    {
+      "name": "crm_render_crm_email_theme_preview",
+      "mode": "R"
+    },
+    {
+      "name": "crm_update_crm_email_theme",
+      "mode": "W"
+    },
+    {
+      "name": "crm_reset_crm_email_theme",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Preview the email theme.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-110.en.1080p.mp4",
+    "CRM-110.en.720p.mp4",
+    "CRM-110.en.480p.mp4",
+    "CRM-110.en.360p.mp4",
+    "CRM-110.en.srt",
+    "CRM-110.en.vtt",
+    "CRM-110.en.transcript.txt",
+    "CRM-110.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-110.en.1080p.mp4",
+      "bytes": 23083159
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-110.en.720p.mp4",
+      "bytes": 10424850
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-110.en.480p.mp4",
+      "bytes": 5714787
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-110.en.360p.mp4",
+      "bytes": 3643082
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The theme on production is still the Duncit defaults (it has never been saved). Nothing was changed: the colour boxes, sliders and mode choice were only pointed at, and Save theme and Use Duncit defaults were only hovered. The desktop and phone buttons only change the preview."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:07:44.322Z",
+  "playlist_dir": "M-email-templates"
+}

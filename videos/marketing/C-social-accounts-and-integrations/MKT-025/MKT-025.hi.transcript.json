@@ -1,0 +1,56 @@
+{
+  "id": "MKT-025",
+  "lang": "hi",
+  "duration": 91.72,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.28,
+      "text": "Analytics tab हर connected social account का account-level analytics है, सात, तीस या नब्बे दिनों के लिए।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.94,
+      "end": 23.55,
+      "text": "क्यों? यह बताता है कि आपकी audience कहाँ और कब जवाब देती है, ताकि आप वहीं और तभी post करें जब असर हो।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.2,
+      "end": 27.95,
+      "text": "Social टीम इसे हफ़्ते की planning में इस्तेमाल करती है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.6,
+      "end": 44.83,
+      "text": "ऊपर छह KPIs: followers, period में published posts, likes, comments और shares के रूप में engagement, followers के हिस्से के रूप में हर post का engagement rate, जहाँ network बताए वहाँ views, और AI के flag किए comments।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.49,
+      "end": 68.1,
+      "text": "नीचे: हर post के दिन के हिसाब से engagement over time, follower growth, account और network के हिसाब से engagement, comments कैसे पढ़े गए, top posts, और post करने का सबसे अच्छा दिन और घंटा, portal के time zone में। Get AI insights बताता है कि numbers क्या कहते हैं, और AI credits खर्च करता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 68.76,
+      "end": 82.97,
+      "text": "MCP से पूछिए: इस महीने Instagram के लिए कौन सा दिन और घंटा सबसे अच्छा है? असिस्टेंट marketing_social_analytics और marketing_social_insights चलाता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84.64,
+      "end": 90.82,
+      "text": "अगले वीडियो में Ideas: AI से post ideas बनाएँ। धन्यवाद।"
+    }
+  ]
+}

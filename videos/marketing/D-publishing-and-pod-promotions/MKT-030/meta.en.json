@@ -1,0 +1,182 @@
+{
+  "id": "MKT-030",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Publishing and Pod promotions"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "The four ways to finish a post in the composer: Schedule, Save draft, Needs approval, and Publish now, plus the next free posting time and the Publishing Guard. Who may publish without approval.",
+  "covers": [
+    {
+      "topic": "The four ways to finish a post",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: control timing and risk",
+      "start": 14.5,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who may publish without approval",
+      "start": 21.9,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "When, and the next free posting time",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "Save draft, Needs approval, Publish now, Schedule",
+      "start": 44,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: times, schedule, publish, retry",
+      "start": 68.5,
+      "time": "1:08",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 101.03,
+  "title": "Schedule, publish now, save a draft or send for approval",
+  "description": "The four ways to finish a post in the composer: Schedule, Save draft, Needs approval, and Publish now, plus the next free posting time and the Publishing Guard. Who may publish without approval.",
+  "labels": [
+    "Marketing",
+    "schedule",
+    "publish",
+    "draft",
+    "approval",
+    "best times"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.19,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.64,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 30.82,
+      "time": "0:30",
+      "title": "What you can do"
+    },
+    {
+      "start": 68.2,
+      "time": "1:08",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 94.25,
+      "time": "1:34",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_next_free_times",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_suggested_times",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_create_scheduled_social_post",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_update_scheduled_social_post",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_share_scheduled_social_post_now",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_retry_scheduled_social_post",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Schedule this draft at the next free evening slot.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-030.en.1080p.mp4",
+    "MKT-030.en.720p.mp4",
+    "MKT-030.en.480p.mp4",
+    "MKT-030.en.360p.mp4",
+    "MKT-030.en.srt",
+    "MKT-030.en.vtt",
+    "MKT-030.en.transcript.txt",
+    "MKT-030.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-030.en.1080p.mp4",
+      "bytes": 13492952
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-030.en.720p.mp4",
+      "bytes": 6377859
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-030.en.480p.mp4",
+      "bytes": 3555248
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-030.en.360p.mp4",
+      "bytes": 2297535
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T13:56:56.706Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

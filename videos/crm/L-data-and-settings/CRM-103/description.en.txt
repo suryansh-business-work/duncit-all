@@ -1,0 +1,17 @@
+Dynamic Fields: add a custom field
+
+Add a custom field to the CRM lead forms: give it a label, pick its type, add a placeholder, default value and hint, choose which lead types ask for it, and say whether it is required and active.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:23 Who uses it
+0:29 What you can do
+1:21 Do it with MCP
+1:41 Outro
+
+MCP tools: crm_crm_dynamic_fields (read-only), crm_create_crm_dynamic_field (writes)
+Sample prompt: "Add a text field GST number for venues."
+
+#Duncit #CRM #dynamicfields #settings #MCP

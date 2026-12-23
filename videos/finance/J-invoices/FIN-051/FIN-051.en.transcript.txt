@@ -1,0 +1,20 @@
+Business Identity and the live invoice preview
+FIN-051 · EN
+
+[0:05] What it is
+This is Business Identity, the first page under Invoices. It controls the branding and text printed on every tax invoice and every event ticket.
+
+[0:16] Why it exists
+Why does it exist? An invoice is a legal document. The business name, the address and the GSTIN must be identical on every one, so they are written once, here, and every invoice reads them.
+
+[0:32] Who uses it
+Finance managers edit it. Analysts can open it and read it.
+
+[0:38] What you can do
+On the left, Business identity has the legal or business name, the address, the GSTIN, and a logo image link. Below it, Invoice document has the Document heading, the Currency symbol and the Invoice prefix, which starts every invoice number. Then the Support email and phone, the Terms and conditions, and a Footer note. On the right, the live preview redraws a sample invoice as you type, so you see the result before anything is saved. Last, the card at the bottom is Payment processing, with a switch for dummy mode. It decides if real money is charged. It does not belong to the invoice, so we never touch it in a recording. Save changes at the top is only pressed after you have read the preview.
+
+[1:28] Do it with MCP
+The MCP way: ask Claude to read the invoice identity, and tell you the prefix and support email. It runs finance_finance_settings, read only. Changing it uses finance_update_finance_settings, which needs your yes. That one tool also holds the payment mode switch, so it warns you first.
+
+[1:52] Outro
+Next, Venue, Host and Product invoice templates. Thanks for watching.

@@ -1,0 +1,20 @@
+Venue, Host and Product invoice templates
+FIN-052 · EN
+
+[0:05] What it is
+Duncit sends three kinds of invoice. Each has its own template page, found under Invoices: Venue Invoice, Host Invoice and Product Invoice.
+
+[0:17] Why it exists
+Why does it exist? A venue, a host and a product seller are paid for different things, so each needs its own heading, terms and covering message.
+
+[0:28] Who uses it
+Finance managers edit them. Analysts can read them.
+
+[0:33] What you can do
+Every page has the same four fields. Document heading is the title at the top of the invoice. Terms and conditions is the legal text. Footer note is the line at the bottom. And Email note, the covering message, is the text that goes in the email with the invoice. A line at the bottom reminds you that the business name, address, GSTIN and logo are shared, and are set under Business Identity. Now the Host Invoice page, sent to the host when their pod payout is approved. And last, the Product Invoice page, sent to each product seller for products sold on a completed pod. The fields are the same, and so is the Save button, which we do not press.
+
+[1:21] Do it with MCP
+The MCP way: ask Claude to show the host invoice terms, without changing it. It runs finance_finance_settings, read only. A change goes through finance_update_finance_settings, and needs your yes.
+
+[1:39] Outro
+Next, Expense Dashboard and filters. Thanks for watching.

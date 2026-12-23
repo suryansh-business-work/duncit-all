@@ -1,0 +1,56 @@
+{
+  "id": "ONB-006",
+  "lang": "hi",
+  "duration": 85.38,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.83,
+      "text": "Dashboard onboarding की मात्रा, pending reviews और meeting requests का एक-स्क्रीन overview है। साइन इन करते ही यही खुलता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.49,
+      "end": 21.32,
+      "text": "ताकि टीम को पहले वही दिखे जिस पर कार्रवाई चाहिए, पाँच अलग lists खोले बिना।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.98,
+      "end": 25.06,
+      "text": "Onboarding managers, दिन की शुरुआत में।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.72,
+      "end": 45.78,
+      "text": "Tiles में Total hosts, Total venues, Total brands जब e-commerce चालू हो, Total surveys, Pending review, जो submitted hosts, venues और brands जोड़ता है, और Approved हैं। किसी tile पर क्लिक कीजिए और उसकी list खुल जाती है। Total hosts Onboarded Hosts खोलता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.43,
+      "end": 59.21,
+      "text": "Tiles के नीचे meeting schedule strip है, Venue, Host और E-Commerce Brand के साथ। हर tile requested meetings गिनता है और वह meeting list पहले से Requested पर filter होकर खोलता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.87,
+      "end": 79.12,
+      "text": "Dashboard का अपना कोई MCP tool नहीं है। सादे शब्दों में पूछिए कि कितने hosts, venues और brands इंतज़ार में हैं, और असिस्टेंट hosts hosts, venues venues, partner brand ecomm brands और onboarding onboarding meetings से पढ़ लेता है। सब सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.78,
+      "end": 82.88,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

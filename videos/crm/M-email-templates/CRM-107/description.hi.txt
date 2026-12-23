@@ -1,0 +1,17 @@
+वेरिएबल और प्रीव्यू
+
+Template editor के दाईं ओर Preview tab है जो email वैसा दिखाता है जैसा पाठक देखेगा, और Variables tab है जो template के placeholders, उनके लिए इस्तेमाल हो सकने वाले lead fields, और preview भरने वाली sample values दिखाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:34 कौन इस्तेमाल करता है
+0:40 आप क्या कर सकते हैं
+1:46 MCP से कैसे करें
+2:08 समापन
+
+MCP tools: crm_render_crm_email_template (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Render the Demo venue welcome template."
+
+#Duncit #CRM #emailtemplates #variables #preview #MCP

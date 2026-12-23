@@ -1,0 +1,179 @@
+{
+  "id": "MKT-032",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Publishing and Pod promotions"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "Select posts mode on the Social Calendar and the bulk bar: add labels, reschedule, move to drafts, check quality and delete, with the managers-only option to also delete from the networks.",
+  "covers": [
+    {
+      "topic": "What bulk actions are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one change touches many posts",
+      "start": 12.5,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: managers",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Pick posts, the bulk bar appears",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Labels, reschedule, drafts, quality, delete",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: bulk tools",
+      "start": 61.4,
+      "time": "1:01",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 96.37,
+  "title": "Bulk actions: select posts, labels, reschedule, drafts, delete",
+  "description": "Select posts mode on the Social Calendar and the bulk bar: add labels, reschedule, move to drafts, check quality and delete, with the managers-only option to also delete from the networks.",
+  "labels": [
+    "Marketing",
+    "bulk actions",
+    "select posts",
+    "reschedule",
+    "labels"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.19,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.84,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.92,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 61.05,
+      "time": "1:01",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 87.3,
+      "time": "1:27",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_label_social_posts",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_reschedule_social_posts",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_move_social_posts_to_drafts",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_check_social_posts_quality",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_social_calendar_posts",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Label these posts \"Diwali\" and move the Friday ones one day later.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-032.en.1080p.mp4",
+    "MKT-032.en.720p.mp4",
+    "MKT-032.en.480p.mp4",
+    "MKT-032.en.360p.mp4",
+    "MKT-032.en.srt",
+    "MKT-032.en.vtt",
+    "MKT-032.en.transcript.txt",
+    "MKT-032.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-032.en.1080p.mp4",
+      "bytes": 14219400
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-032.en.720p.mp4",
+      "bytes": 6608009
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-032.en.480p.mp4",
+      "bytes": 3680833
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-032.en.360p.mp4",
+      "bytes": 2379285
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s05#2 click: not found: {\"text\":\"Select posts\",\"nth\":0,\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:17:20.807Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

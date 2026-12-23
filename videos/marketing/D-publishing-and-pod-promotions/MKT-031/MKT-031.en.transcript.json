@@ -1,0 +1,56 @@
+{
+  "id": "MKT-031",
+  "lang": "en",
+  "duration": 79.9,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 11.28,
+      "text": "The approval flow is the hand-off from the person who writes a post to the person who approves it."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 11.93,
+      "end": 18.34,
+      "text": "Why? So that nothing goes out on the brand's accounts without a second pair of eyes."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19,
+      "end": 22.11,
+      "text": "The editor writes, and a manager decides."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.77,
+      "end": 34.47,
+      "text": "The editor writes the post and turns on Needs approval in the composer. The post is parked in Awaiting approval, and also shows on the Approvals page and in the manager's alerts."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 35.13,
+      "end": 50.01,
+      "text": "The manager opens Approvals, reads the post, edits it if needed, and approves it, so it moves to Scheduled. Or rejects it with a note that tells the editor what to change. The queue is empty right now."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 50.66,
+      "end": 68.85,
+      "text": "With MCP, ask: list posts awaiting approval. The assistant reads marketing_social_scheduled_posts with that filter. A decision goes through marketing_update_scheduled_social_post; check its exact input with mcp_describe_tool first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 70.51,
+      "end": 79,
+      "text": "Next, Bulk actions: select posts, labels, reschedule, drafts, delete. Thanks for watching."
+    }
+  ]
+}

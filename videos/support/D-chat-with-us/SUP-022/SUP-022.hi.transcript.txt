@@ -1,0 +1,21 @@
+Caller के लिए account बनाना
+SUP-022 · HI
+
+[0:05] यह क्या है
+Chat inbox के ऊपर का person icon Create user account खोलता है। यह एक छोटा form है जो member account बनाता है।
+
+[0:14] यह क्यों है
+जिस caller का app account नहीं है उसकी भी मदद हो सकती है। आप account बनाते हैं, और वह बाद में login करके अपनी history देख सकता है।
+
+[0:25] कौन इस्तेमाल करता है
+नए member की मदद करने वाला agent, जब व्यक्ति account के लिए सहमत हो।
+
+[0:31] आप क्या कर सकते हैं
+पहला नाम भरिए, वैकल्पिक last name, email, और वैकल्पिक phone number extension के साथ। Temporary password में कम से कम आठ अक्षर चाहिए, और आप उसे व्यक्ति को सुरक्षित तरीके से देते हैं।
+जब तक ज़रूरी fields सही न हों, Create account disabled रहता है। उसके बाद एक message बताता है कि account बन गया, और duplicate email पर server का error दिखता है। मैं form को खाली छोड़कर बंद कर देता हूँ।
+
+[1:02] MCP से कैसे करें
+MCP में support support create user account बनाता है। वह हर कम field पूछता है और अंदाज़ा नहीं लगाता। इसमें temporary password लगता है, इसलिए असली password कभी चैट में न लिखें। पहले tool का description देखिए।
+
+[1:21] समापन
+देखने के लिए धन्यवाद।

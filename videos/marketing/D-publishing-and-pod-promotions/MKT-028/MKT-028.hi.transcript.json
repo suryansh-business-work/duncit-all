@@ -1,0 +1,56 @@
+{
+  "id": "MKT-028",
+  "lang": "hi",
+  "duration": 97.59,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.13,
+      "text": "Social Calendar publishing का केंद्र है। यहीं से आप हर connected network पर plan, schedule और publish करते हैं, और किसी तारीख को दबाने से उस दिन का post शुरू होता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.79,
+      "end": 26.69,
+      "text": "क्यों? हर network का हर post एक जगह होता है, इसलिए खाली दिन और टकराव आसानी से दिखते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.36,
+      "end": 31.7,
+      "text": "Editors यहाँ रोज़ लिखते हैं, और managers इसे review करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.35,
+      "end": 47.16,
+      "text": "Network वाली row calendar को एक network तक सीमित करती है या सब दिखाती है। Month हर post को उसके दिन पर समय की तरह दिखाता है। Week और Day पास से दिखाते हैं, और Today वापस आज पर ले आता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.87,
+      "end": 68.3,
+      "text": "Calendar के बगल के views posts को list में दिखाते हैं। Queue में scheduled posts, Awaiting approval में manager का इंतज़ार करने वाले, Drafts में अधूरे, Sent में जो गए, और Quality में quality report। Search, status, label और quality filters हर view को छोटा करते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 70.79,
+      "end": 88.03,
+      "text": "MCP से पूछिए: अगले हफ़्ते Instagram पर क्या scheduled है? असिस्टेंट marketing_social_calendar और marketing_social_scheduled_posts पढ़ता है, और goals के मुकाबले progress के लिए marketing_social_weekly_goals। तीनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 89.71,
+      "end": 96.69,
+      "text": "अगले वीडियो में Post बनाएँ: composer, media rules और network checks। धन्यवाद।"
+    }
+  ]
+}

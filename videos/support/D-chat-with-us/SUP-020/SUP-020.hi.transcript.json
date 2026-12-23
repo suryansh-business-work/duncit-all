@@ -1,0 +1,56 @@
+{
+  "id": "SUP-020",
+  "lang": "hi",
+  "duration": 75.93,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.88,
+      "text": "Open chat में message box के पास microphone बटन है। यह आपके बोले हुए को message के text में बदल देता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.54,
+      "end": 20.71,
+      "text": "जब बहुत सी chats इंतज़ार में हों तो बोलना typing से तेज़ है, और हाथ खाली रहते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.37,
+      "end": 26.67,
+      "text": "कई chats सँभालने वाला agent, शांत जगह पर, microphone के साथ।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.34,
+      "end": 42.68,
+      "text": "पहली बार browser microphone की अनुमति माँगता है। अनुमति दीजिए। Microphone दबाइए और बोलिए। एक voice strip दिखती है जो बताती है कि सुन रहा है, और आपके शब्द text में बदल जाते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.34,
+      "end": 59.19,
+      "text": "रुकने पर बोले हुए शब्द अपने आप भेज दिए जाते हैं, और microphone फिर से दबाने पर recording रुकती है। यह आपका अपना microphone इस्तेमाल करता है, इसलिए यह browser की सुविधा है, और इसके लिए कोई MCP tool नहीं है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.85,
+      "end": 69.66,
+      "text": "Voice dictation के लिए कोई MCP tool नहीं है। यह आपके browser का microphone इस्तेमाल करता है, इसलिए सिर्फ़ portal में काम करता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 71.33,
+      "end": 73.43,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

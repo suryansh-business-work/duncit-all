@@ -1,0 +1,21 @@
+Auto-replies: keyword DM, question और first-message rules
+MKT-027 · HI
+
+[0:05] यह क्या है
+Auto-replies वे rules हैं जो खुद जवाब देते हैं, उन लोगों को जो पहले लिखते हैं: keyword DM, सवाल, पहला message, या price या link पूछने वाला comment।
+
+[0:17] यह क्यों है
+क्यों? आम सवालों का तुरंत जवाब मिलता है, रात में भी। Rules कभी conversation शुरू नहीं करते, सिर्फ़ चौबीस घंटे के अंदर जवाब देते हैं, और opt-out करने वालों को छोड़ देते हैं।
+
+[0:32] कौन इस्तेमाल करता है
+Managers rules लिखते और चालू करते हैं।
+
+[0:36] आप क्या कर सकते हैं
+Table हर rule दिखाती है: वह किसका जवाब देता है, उसके keywords, accounts, trusted है या नहीं, on है या नहीं, सात दिनों में कितने भेजे, और कब बदला। अभी कोई rule नहीं है, और Settings में master switch off है, इसलिए कुछ नहीं भेजा जाता।
+New rule form खोलता है: rule का प्रकार, keywords, जवाब और accounts। Trusted rule Approvals छोड़ देता है; बाकी हर auto-reply वहाँ किसी इंसान की हाँ का इंतज़ार करता है। हम form सिर्फ़ देखने के लिए खोलते हैं और बिना सेव किए बंद कर देते हैं।
+
+[1:14] MCP से कैसे करें
+MCP से पूछिए: मेरे auto-reply rules दिखाओ। असिस्टेंट marketing_social_auto_reply_rules_table पढ़ता है। marketing_create_social_auto_reply_rule, marketing_update_social_auto_reply_rule और marketing_delete_social_auto_reply_rule हर एक आपसे confirm माँगता है, क्योंकि rule असली लोगों से बात करता है।
+
+[1:38] समापन
+अगले वीडियो में Social Calendar: views और filters। धन्यवाद।

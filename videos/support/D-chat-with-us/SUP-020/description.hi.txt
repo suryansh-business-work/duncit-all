@@ -1,0 +1,17 @@
+Chat में voice dictation
+
+Chat composer का microphone बोले हुए को message में बदलता है। आप देखेंगे कि यह क्यों काम आता है, browser microphone कैसे माँगता है, voice strip क्या दिखाती है, और इसके लिए कोई MCP tool क्यों नहीं है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+0:59 MCP से कैसे करें
+1:11 समापन
+
+MCP tools: 
+सैंपल प्रॉम्प्ट: "No MCP tool for this feature"
+
+#Duncit #Support #chat #voice #dictation #microphone

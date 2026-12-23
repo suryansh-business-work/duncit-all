@@ -1,0 +1,20 @@
+Finance MCP: connect Claude or ChatGPT to the Finance connector
+FIN-002 · EN
+
+[0:05] What it is
+A connector is a web address that you paste into Claude or ChatGPT. After that, the AI can use Duncit tools, acting as you. The Finance connector gives it only the Finance tools.
+
+[0:20] Why it exists
+Why does it exist? You can ask money questions in plain words, without a second login and without extra permissions. The AI can never do more than you are allowed to do in the portal.
+
+[0:34] Who uses it
+Finance staff who hold the MCP user role can connect. The Finance connector opens only for Finance roles.
+
+[0:43] What you can do
+Open Connect in the MCP console. The list shows every console URL, with the number of tools it offers. The first one is the Gateway, which reaches every console you have. Scroll to Finance. Its address ends in finance slash mcp, and the Copy button on the right copies it. In Claude or ChatGPT you add a custom connector, and paste this address. The app sends you to the normal Duncit sign-in, with the code step if it is switched on for you. At the consent screen you choose read only, which suits analysts, or read and write, which suits managers. Then the tools appear in the app. Open Tools here to see the same list, with the risk of each tool and whether it needs your OK. If you work across several consoles, the Gateway address is the single alternative.
+
+[1:41] Do it with MCP
+To check the setup, ask Claude to run mcp_whoami, and then list the Finance tools you can use. It uses mcp_whoami, mcp_search_tools and mcp_list_tools. All three only read.
+
+[1:58] Outro
+Next, Finance MCP safety: reason, confirmation and server permissions. Thanks for watching.

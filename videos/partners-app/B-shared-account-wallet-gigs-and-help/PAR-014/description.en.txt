@@ -1,0 +1,17 @@
+Verification 1: identity, address, e-mail, phone
+
+The first cards of the Verification page: Identity document upload, Address, Email, Phone and WhatsApp codes, the status chips and why admin approval matters before payouts.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:25 Who uses it
+0:32 What you can do
+1:06 Do it with MCP
+1:20 Outro
+
+MCP tools: 
+Sample prompt: "No MCP tool for this feature"
+
+#Duncit #PartnersApp #verification #identity #address #phone

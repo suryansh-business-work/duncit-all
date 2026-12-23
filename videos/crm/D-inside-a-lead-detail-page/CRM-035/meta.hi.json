@@ -1,0 +1,160 @@
+{
+  "id": "CRM-035",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "लीड के अंदर (डिटेल पेज)"
+  },
+  "order": 23,
+  "language": "hi",
+  "summary": "लीड सर्वे कैसे भरा और दिखाया जाता है, और MCP tool।",
+  "covers": [
+    {
+      "topic": "Survey टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Fill manually और Generate link",
+      "start": 23.9,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "जवाबों की सूची",
+      "start": 34.9,
+      "time": "0:34",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: सर्वे के जवाब",
+      "start": 47.5,
+      "time": "0:47",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 66.73,
+  "title": "सर्वे टैब: लीड सर्वे मैन्युअली भरें",
+  "description": "लीड का Survey टैब, Default Survey, Fill manually और Generate link के साथ। बटनों पर सिर्फ़ इशारा किया गया है; कोई सर्वे भरा या बनाया नहीं गया।",
+  "labels": [
+    "CRM",
+    "Survey",
+    "Fill manually",
+    "onboarding",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.11,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 19.3,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 23.59,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 47.25,
+      "time": "0:47",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 61.05,
+      "time": "1:01",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_lead_survey",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_save_lead_survey_response",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the survey answers of this lead.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-035.hi.1080p.mp4",
+    "CRM-035.hi.720p.mp4",
+    "CRM-035.hi.480p.mp4",
+    "CRM-035.hi.360p.mp4",
+    "CRM-035.hi.srt",
+    "CRM-035.hi.vtt",
+    "CRM-035.hi.transcript.txt",
+    "CRM-035.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-035.hi.1080p.mp4",
+      "bytes": 8853870
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-035.hi.720p.mp4",
+      "bytes": 4063182
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-035.hi.480p.mp4",
+      "bytes": 2275797
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-035.hi.360p.mp4",
+      "bytes": 1463694
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0: anchor \"lead\" not found in the hi narration",
+      "s04#0: anchor \"Survey\" not found in the hi narration",
+      "s05#0: anchor \"Generate link\" not found in the hi narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T12:05:22.863Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

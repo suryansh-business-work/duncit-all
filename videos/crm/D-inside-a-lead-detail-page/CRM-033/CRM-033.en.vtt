@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:05.857 --> 00:00:10.300
+Services shows what the lead offers,
+grouped as super category,
+
+2
+00:00:10.320 --> 00:00:12.282
+category and sub category.
+
+3
+00:00:12.982 --> 00:00:15.420
+Social shows its profile links.
+
+4
+00:00:16.082 --> 00:00:17.595
+Both are view only.
+
+5
+00:00:18.387 --> 00:00:21.712
+You see fit and reach at a glance,
+before you pitch.
+
+6
+00:00:22.511 --> 00:00:25.811
+Sales people judging whether a lead suits
+Duncit.
+
+7
+00:00:26.609 --> 00:00:27.984
+Open Services.
+
+8
+00:00:28.647 --> 00:00:33.777
+This lead has no services tagged yet,
+so the tab says so and points to the lead
+
+9
+00:00:33.797 --> 00:00:34.697
+form.
+
+10
+00:00:35.195 --> 00:00:36.408
+Open Social.
+
+11
+00:00:37.070 --> 00:00:40.858
+It lists the profile links,
+here an Instagram page.
+
+12
+00:00:41.520 --> 00:00:45.220
+To change them, edit the lead and open its
+Social step.
+
+13
+00:00:46.017 --> 00:00:51.092
+With MCP, crm_venue_lead reads the
+services and links of a lead.
+
+14
+00:00:51.767 --> 00:00:57.259
+crm_crm_services lists the services
+catalogue, which is now deprecated in
+
+15
+00:00:57.280 --> 00:00:59.805
+favour of the services offered list.
+
+16
+00:01:01.616 --> 00:01:03.991
+Next, the Verification tab.
+
+17
+00:01:04.653 --> 00:01:06.091
+Thanks for watching.

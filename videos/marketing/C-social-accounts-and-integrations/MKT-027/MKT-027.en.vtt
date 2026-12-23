@@ -1,0 +1,116 @@
+WEBVTT
+
+1
+00:00:05.852 --> 00:00:10.745
+Auto-replies are rules that answer by
+themselves, to people who write first:
+
+2
+00:00:10.765 --> 00:00:15.820
+a keyword DM, a question,
+a first message, or a comment asking for a
+
+3
+00:00:15.840 --> 00:00:17.265
+price or a link.
+
+4
+00:00:18.068 --> 00:00:18.968
+Why?
+
+5
+00:00:19.443 --> 00:00:23.193
+Common questions get an instant answer,
+even at night.
+
+6
+00:00:23.856 --> 00:00:28.498
+Rules never start a conversation,
+answer only within twenty-four hours,
+
+7
+00:00:28.518 --> 00:00:30.768
+and skip anyone who opted out.
+
+8
+00:00:31.570 --> 00:00:34.195
+Managers write and switch on the rules.
+
+9
+00:00:34.985 --> 00:00:39.115
+The table lists each rule:
+what it answers, its keywords,
+
+10
+00:00:39.135 --> 00:00:44.002
+the accounts, whether it is trusted,
+whether it is on, how many it sent in
+
+11
+00:00:44.022 --> 00:00:46.348
+seven days, and when it changed.
+
+12
+00:00:47.010 --> 00:00:51.402
+Right now there are no rules,
+and the master switch in Settings is off,
+
+13
+00:00:51.423 --> 00:00:52.860
+so nothing is sent.
+
+14
+00:00:53.654 --> 00:00:57.659
+New rule opens the form:
+the kind of rule, the keywords,
+
+15
+00:00:57.679 --> 00:00:59.542
+the answer and the accounts.
+
+16
+00:01:00.204 --> 00:01:04.834
+A trusted rule skips Approvals;
+any other auto-reply waits there for a
+
+17
+00:01:04.854 --> 00:01:06.104
+person's yes.
+
+18
+00:01:06.767 --> 00:01:10.617
+We open the form only to look and close it
+without saving.
+
+19
+00:01:11.407 --> 00:01:15.395
+With MCP, ask: show my auto-reply rules.
+
+20
+00:01:16.069 --> 00:01:18.020
+The assistant reads
+marketing_social_auto_reply_rules_table.
+
+21
+00:01:20.895 --> 00:01:24.782
+marketing_create_social_auto_reply_rule,
+marketing_update_social_auto_reply_rule
+
+22
+00:01:26.819 --> 00:01:27.782
+and
+marketing_delete_social_auto_reply_rule
+
+23
+00:01:29.757 --> 00:01:33.832
+each ask you to confirm,
+because a rule talks to real people.
+
+24
+00:01:35.634 --> 00:01:39.409
+Next, The Social Calendar:
+views and filters.
+
+25
+00:01:40.084 --> 00:01:41.522
+Thanks for watching.

@@ -1,0 +1,346 @@
+{
+ "portal": "onboarding",
+ "playlist": {
+  "letter": "B",
+  "name": "Dashboard and profile"
+ },
+ "videos": [
+  {
+   "id": "ONB-006",
+   "playlist": "B",
+   "order": 1,
+   "path": "B-dashboard-and-profile/ONB-006",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Dashboard: KPI tiles and the meeting request strip",
+    "hi": "डैशबोर्ड: KPI टाइल और मीटिंग रिक्वेस्ट स्ट्रिप"
+   },
+   "duration_seconds": {
+    "en": 82.77,
+    "hi": 85.37
+   },
+   "summary": {
+    "en": "The Dashboard is the one-screen overview of onboarding. You see the six KPI tiles, how a tile opens its list, and the meeting schedule strip with the Requested meetings per kind, then the prompt that reads the same numbers.",
+    "hi": "Dashboard onboarding का एक-स्क्रीन overview है। आप छह KPI tiles, tile से उसकी list खुलना, और हर kind की Requested meetings वाली meeting schedule strip देखेंगे, फिर वह prompt जो वही संख्याएँ पढ़ता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "dashboard",
+    "KPI",
+    "pending review",
+    "meetings"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_hosts",
+     "mode": "R"
+    },
+    {
+     "name": "venues_venues",
+     "mode": "R"
+    },
+    {
+     "name": "partner_brand_ecomm_brands",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_onboarding_meetings",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.38,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.45,
+      "time": "0:21",
+      "title": "What it is used for"
+     },
+     {
+      "start": 25.27,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 57.51,
+      "time": "0:57",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 77.86,
+      "time": "1:17",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.19,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.68,
+      "time": "0:21",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 25.42,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.57,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.48,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Dashboard overview",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: see what needs action first",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.7,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "KPI tiles; a tile opens its list",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Meeting schedule strip",
+      "start": 44.9,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_hosts, venues_venues, partner_brand_ecomm_brands, onboarding_onboarding_meetings",
+      "start": 57.8,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Dashboard overview",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: see what needs action first",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "KPI tiles; a tile opens its list",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Meeting schedule strip",
+      "start": 46.4,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_hosts, venues_venues, partner_brand_ecomm_brands, onboarding_onboarding_meetings",
+      "start": 59.9,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The Dashboard overview",
+   "language": "en",
+   "video": "ONB-006",
+   "title": "Dashboard: KPI tiles and the meeting request strip",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Why: see what needs action first",
+   "language": "en",
+   "video": "ONB-006",
+   "title": "Dashboard: KPI tiles and the meeting request strip",
+   "start": 15.7,
+   "time": "0:15",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-006",
+   "title": "Dashboard: KPI tiles and the meeting request strip",
+   "start": 21.7,
+   "time": "0:21",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "KPI tiles; a tile opens its list",
+   "language": "en",
+   "video": "ONB-006",
+   "title": "Dashboard: KPI tiles and the meeting request strip",
+   "start": 25.6,
+   "time": "0:25",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Meeting schedule strip",
+   "language": "en",
+   "video": "ONB-006",
+   "title": "Dashboard: KPI tiles and the meeting request strip",
+   "start": 44.9,
+   "time": "0:44",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "MCP: hosts_hosts, venues_venues, partner_brand_ecomm_brands, onboarding_onboarding_meetings",
+   "language": "en",
+   "video": "ONB-006",
+   "title": "Dashboard: KPI tiles and the meeting request strip",
+   "start": 57.8,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "The Dashboard overview",
+   "language": "hi",
+   "video": "ONB-006",
+   "title": "डैशबोर्ड: KPI टाइल और मीटिंग रिक्वेस्ट स्ट्रिप",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Why: see what needs action first",
+   "language": "hi",
+   "video": "ONB-006",
+   "title": "डैशबोर्ड: KPI टाइल और मीटिंग रिक्वेस्ट स्ट्रिप",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-006",
+   "title": "डैशबोर्ड: KPI टाइल और मीटिंग रिक्वेस्ट स्ट्रिप",
+   "start": 22,
+   "time": "0:21",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "KPI tiles; a tile opens its list",
+   "language": "hi",
+   "video": "ONB-006",
+   "title": "डैशबोर्ड: KPI टाइल और मीटिंग रिक्वेस्ट स्ट्रिप",
+   "start": 25.7,
+   "time": "0:25",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "Meeting schedule strip",
+   "language": "hi",
+   "video": "ONB-006",
+   "title": "डैशबोर्ड: KPI टाइल और मीटिंग रिक्वेस्ट स्ट्रिप",
+   "start": 46.4,
+   "time": "0:46",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  },
+  {
+   "topic": "MCP: hosts_hosts, venues_venues, partner_brand_ecomm_brands, onboarding_onboarding_meetings",
+   "language": "hi",
+   "video": "ONB-006",
+   "title": "डैशबोर्ड: KPI टाइल और मीटिंग रिक्वेस्ट स्ट्रिप",
+   "start": 59.9,
+   "time": "0:59",
+   "playlist": "B",
+   "playlist_name": "Dashboard and profile"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "CRM-104",
+  "lang": "en",
+  "duration": 122.74,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.15,
+      "text": "Dynamic Fields are the extra questions the CRM adds to its lead forms. This page lists them: five today, for venue, host and ecomm leads."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.8,
+      "end": 25.6,
+      "text": "Teams can capture the details they need without waiting for a developer, and decide which kinds of lead are asked for them."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.27,
+      "end": 30.72,
+      "text": "CRM administrators and managers who shape the lead forms."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.37,
+      "end": 45.21,
+      "text": "Each row shows the label, with its hint underneath, a Required badge if staff must fill it, the type such as text, long text or yes or no, and the lead types it applies to: venue, host or ecomm."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.86,
+      "end": 61.32,
+      "text": "To change the order, drag a row by its handle, or use the arrows. The order is saved as soon as you move it, so we only point at the arrows. The first field cannot move up, and the last cannot move down."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 61.98,
+      "end": 72.38,
+      "text": "The Active switch hides a field from the forms without deleting it, so you can bring it back later. It saves at once too, so we leave it as it is."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 73.04,
+      "end": 89.6,
+      "text": "The pencil opens the field in place to edit its label, type, hint and where it applies. The bin deletes the field, and asks first: values already on leads stay in the database but are no longer shown. We cancel both."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 94.38,
+      "end": 115.83,
+      "text": "With MCP, ask: move the Reels field up. crm_crm_dynamic_fields lists the fields. crm_reorder_crm_dynamic_fields changes the order, crm_update_crm_dynamic_field edits one, and crm_delete_crm_dynamic_field deletes one after you confirm."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 117.5,
+      "end": 121.84,
+      "text": "Next, email templates. Thanks for watching."
+    }
+  ]
+}

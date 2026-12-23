@@ -1,0 +1,22 @@
+Wallet: balance, payout cycle and withdrawal
+PAR-012 · EN
+
+[0:05] What it is
+This is your partner Wallet. It is the same page from every studio's Finance group, called Withdrawal in the sidebar.
+
+[0:14] Why it exists
+Why? Your earnings from venues, pods, clubs and brands wait here until you withdraw them to your own account.
+
+[0:23] Who uses it
+Every partner who earns uses it, from any studio.
+
+[0:27] What you can do
+The card shows the available balance and when the next cycle runs. Withdraw stays grey until your balance reaches the minimum shown below it.
+Payout cycle decides when your withdrawal requests are paid: default, immediate, weekly or month end. Finance still approves each one.
+When the balance is enough, Withdraw opens a dialog. Pick a verified bank account or UPI from the Verification page, enter an amount up to your balance and confirm. The request then shows under Withdrawals.
+
+[1:05] Do it with MCP
+Ask: how much can I withdraw right now? The assistant calls finance my wallet, which only reads. Withdrawing uses finance request withdrawal, and changing the cycle uses finance set my payout cycle. Both move money, so both wait for your yes.
+
+[1:26] Outro
+Thanks for watching.

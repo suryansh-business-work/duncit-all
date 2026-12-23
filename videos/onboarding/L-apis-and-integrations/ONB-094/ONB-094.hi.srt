@@ -1,0 +1,78 @@
+1
+00:00:05,845 --> 00:00:11,022
+Integration Logs हर API request,
+callback, WhatsApp message और booking
+
+2
+00:00:11,042 --> 00:00:15,628
+event की साझा table है,
+जिसमें credentials और contact details छिपे
+
+3
+00:00:15,648 --> 00:00:16,548
+होते हैं।
+
+4
+00:00:17,264 --> 00:00:22,487
+जब applicant कहता है कि message नहीं आया,
+तो log दिखाता है कि क्या हुआ,
+
+5
+00:00:22,507 --> 00:00:25,033
+कितना समय लगा और क्या गलत हुआ।
+
+6
+00:00:25,827 --> 00:00:28,191
+Onboarding managers और tech team।
+
+7
+00:00:28,986 --> 00:00:33,167
+Columns में when, type,
+status, source, integration,
+
+8
+00:00:33,187 --> 00:00:36,596
+event, reference, duration और error दिखते
+हैं।
+
+9
+00:00:37,107 --> 00:00:42,411
+Type, status या source से filter कीजिए,
+और column को उसके header पर click करके
+
+10
+00:00:42,431 --> 00:00:43,569
+sort कीजिए।
+
+11
+00:00:44,359 --> 00:00:50,103
+किसी row का details drawer खोलकर पूरी
+call, request number और error text पढ़िए।
+
+12
+00:00:50,652 --> 00:00:56,040
+Search किसी reference, correlation id,
+meeting number या error को ढूँढता है।
+
+13
+00:00:56,757 --> 00:01:00,938
+पूछिए कि पिछले दिन में कौन सी integration
+calls फ़ेल हुईं।
+
+14
+00:01:01,545 --> 00:01:06,305
+असिस्टेंट उन्हें onboarding onboarding
+integration logs table से पढ़ता है,
+
+15
+00:01:06,325 --> 00:01:07,801
+जो सिर्फ़ पढ़ता है।
+
+16
+00:01:08,316 --> 00:01:12,685
+नतीजे में credentials और contact details
+पहले से छिपे हैं।
+
+17
+00:01:14,443 --> 00:01:16,402
+देखने के लिए धन्यवाद।

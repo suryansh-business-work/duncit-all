@@ -1,0 +1,167 @@
+{
+  "id": "ADM-004",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल टूर और MCP ट्रैक"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "एक read-only prompt जो ऐसे अकाउंट खोजता है जिनमें contact डेटा कम या duplicate है। पहले कंसोल में वही जाँच दिखती है, All Users पर Data Issues filter और लाल rows, फिर वह एक वाक्य जो MCP से यही करता है और कुछ भी नहीं बदलता।",
+  "covers": [
+    {
+      "topic": "What the prompt finds",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one sentence beats ten clicks",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who cleans data before a campaign",
+      "start": 32.3,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "Console: Data Issues filter, duplicate phone",
+      "start": 41.6,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "Red rows and issue chips; clear the filter",
+      "start": 60.5,
+      "time": "1:00",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_users_table, users_user",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 105.3,
+  "title": "MCP प्रैक्टिस 1: यूज़र डेटा इश्यू प्लेन भाषा में ऑडिट करें",
+  "description": "एक read-only prompt जो ऐसे अकाउंट खोजता है जिनमें contact डेटा कम या duplicate है। पहले कंसोल में वही जाँच दिखती है, All Users पर Data Issues filter और लाल rows, फिर वह एक वाक्य जो MCP से यही करता है और कुछ भी नहीं बदलता।",
+  "labels": [
+    "Admin",
+    "MCP",
+    "users",
+    "data issues",
+    "audit",
+    "read only"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.25,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 31.96,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 41.28,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.47,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 100.41,
+      "time": "1:40",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_users_table",
+      "mode": "R"
+    },
+    {
+      "name": "users_user",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the first 20 users in Lucknow whose phone or email is missing or duplicated, with roles and last login. Do not change anything.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-004.hi.1080p.mp4",
+    "ADM-004.hi.720p.mp4",
+    "ADM-004.hi.480p.mp4",
+    "ADM-004.hi.360p.mp4",
+    "ADM-004.hi.srt",
+    "ADM-004.hi.vtt",
+    "ADM-004.hi.transcript.txt",
+    "ADM-004.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-004.hi.1080p.mp4",
+      "bytes": 17463730
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-004.hi.720p.mp4",
+      "bytes": 7971368
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-004.hi.480p.mp4",
+      "bytes": 4327049
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-004.hi.360p.mp4",
+      "bytes": 2742901
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:15:33.416Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track",
+  "needs_decision": "The Data Issues filter is applied and cleared on All Users: that only changes the table view, no account is touched. Real names, emails and phones appear on screen as they are, with no blur, as the owner allowed."
+}

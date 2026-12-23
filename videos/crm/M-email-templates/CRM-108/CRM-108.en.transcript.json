@@ -1,0 +1,70 @@
+{
+  "id": "CRM-108",
+  "lang": "en",
+  "duration": 120.15,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.41,
+      "text": "Four finishing steps live at the bottom of the editor: a test send, attachments, the image library, and the Active switch."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.06,
+      "end": 24.61,
+      "text": "Nothing should reach a lead untested. A test shows the real email in a real inbox, and Active decides whether the template is in use."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.26,
+      "end": 29.83,
+      "text": "Sales and operations people who finish a template before it is used."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.48,
+      "end": 45.23,
+      "text": "Send test opens a small box asking who to send to. The test uses the sample values from the Variables tab, so you see the email as it will read. We do not type an address or send anything here."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.1,
+      "end": 59.25,
+      "text": "Attachments are images or videos, up to twenty five megabytes each, sent with every email that uses this template. Add file opens your file picker, so we only point at it."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 59.9,
+      "end": 74.75,
+      "text": "The Image library, in the MJML toolbar, keeps the pictures for this template. Upload adds one, Insert puts it into the email as an image block, and you can copy its address. There are none yet."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 75.41,
+      "end": 86.62,
+      "text": "The Active switch turns the template on or off. It is off here. Delete removes the template, and asks first. We cancel."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 90.39,
+      "end": 113.3,
+      "text": "With MCP, ask: send a test of the Demo venue welcome template to my mailbox. crm_send_crm_test_email sends it, and needs the address. crm_add_crm_email_template_image adds an uploaded picture. Removing a picture, or deleting a template, asks for your confirmation first."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 114.97,
+      "end": 119.25,
+      "text": "Next, Email settings. Thanks for watching."
+    }
+  ]
+}

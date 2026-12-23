@@ -1,0 +1,166 @@
+{
+  "id": "FIN-004",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल लेवल: टूर और MCP ट्रैक"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Claude से एक सवाल एक pod का पाँच-पंक्ति वाला पैसे का बँटवारा देता है: host, venue, club admin, Duncit commission और fees, और सरकारी GST, और बताता है कि हिसाब मिलता है या नहीं। इस वीडियो में वही बँटवारा Pod Finance स्क्रीन पर और फिर डैशबोर्ड के आँकड़े दिखाए गए हैं, ताकि आप AI के जवाब को पोर्टल से मिला सकें।",
+  "covers": [
+    {
+      "topic": "एक सवाल, पाँच पंक्तियाँ",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "पेज खोलने की जगह पूछें क्यों",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Manager और analyst",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "जवाब को पोर्टल से मिलाएँ",
+      "start": 39.9,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: pods_money_split",
+      "start": 104.4,
+      "time": "1:44",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 134.97,
+  "title": "Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया?",
+  "description": "Claude से एक सवाल एक pod का पाँच-पंक्ति वाला पैसे का बँटवारा देता है: host, venue, club admin, Duncit commission और fees, और सरकारी GST, और बताता है कि हिसाब मिलता है या नहीं। इस वीडियो में वही बँटवारा Pod Finance स्क्रीन पर और फिर डैशबोर्ड के आँकड़े दिखाए गए हैं, ताकि आप AI के जवाब को पोर्टल से मिला सकें।",
+  "labels": [
+    "Finance",
+    "MCP",
+    "pod money split",
+    "reconciled",
+    "dashboard",
+    "flagship"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.07,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29.94,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 39.56,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 104.07,
+      "time": "1:44",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 126.77,
+      "time": "2:06",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_money_split",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_finance_breakdown",
+      "mode": "R"
+    },
+    {
+      "name": "finance_finance_dashboard_stats",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the money split for the pod \"<pod title>\": host, venue, club admin, Duncit commission and fees, and GST. Say whether it is reconciled, and never count GST as Duncit revenue.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-004.hi.1080p.mp4",
+    "FIN-004.hi.720p.mp4",
+    "FIN-004.hi.480p.mp4",
+    "FIN-004.hi.360p.mp4",
+    "FIN-004.hi.srt",
+    "FIN-004.hi.vtt",
+    "FIN-004.hi.transcript.txt",
+    "FIN-004.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-004.hi.1080p.mp4",
+      "bytes": 11695772
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-004.hi.720p.mp4",
+      "bytes": 6038632
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-004.hi.480p.mp4",
+      "bytes": 3653931
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-004.hi.360p.mp4",
+      "bytes": 2433833
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#0: anchor \"Pod Finance खोलिए\" not found in the hi narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "The AI answer is shown as a prompt and answer card with placeholders, not a live chat (no outside sign-in was recorded). The numbers on screen come from the real Pod Finance page.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T16:57:54.868Z",
+  "playlist_dir": "A-portal-level-tour-and-mcp-track"
+}

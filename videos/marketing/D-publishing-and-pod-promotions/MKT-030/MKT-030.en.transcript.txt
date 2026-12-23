@@ -1,0 +1,21 @@
+Schedule, publish now, save a draft or send for approval
+MKT-030 · EN
+
+[0:05] What it is
+The bottom of the composer has the four ways to finish a post: Save draft, Needs approval, Publish now and Schedule.
+
+[0:14] Why it exists
+Why? You decide when a post goes out, and how much review it needs before it does.
+
+[0:21] Who uses it
+Super Admins, city admins and Marketing Managers may publish without approval. Editors send their posts for approval.
+
+[0:30] What you can do
+When is needed to schedule, and a draft can keep a date too. Use the next free posting time fills in the next slot from the calendar's posting times, so posts spread out evenly.
+Save draft keeps it to finish later. Turn on Needs approval to park it until a manager decides. Schedule sends it at its time, and Publish now sends it straight away after a confirm. Every one is checked by the Publishing Guard first, which refuses a post over the limits and says why. We do not press any of them here.
+
+[1:08] Do it with MCP
+With MCP, ask: schedule this draft at the next free evening slot. The assistant reads marketing_social_next_free_times and marketing_social_suggested_times, then marketing_update_scheduled_social_post. marketing_share_scheduled_social_post_now asks you to confirm, and marketing_retry_scheduled_social_post retries a failed post.
+
+[1:34] Outro
+Next, Approval flow for editors and managers. Thanks for watching.

@@ -142,6 +142,406 @@
    "playlist_name": "Portal level: Tour and MCP track"
   },
   {
+   "topic": "What the Finance connector is",
+   "language": "en",
+   "video": "FIN-002",
+   "title": "Finance MCP: connect Claude or ChatGPT to the Finance connector",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Why use it",
+   "language": "en",
+   "video": "FIN-002",
+   "title": "Finance MCP: connect Claude or ChatGPT to the Finance connector",
+   "start": 20.8,
+   "time": "0:20",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Who can connect",
+   "language": "en",
+   "video": "FIN-002",
+   "title": "Finance MCP: connect Claude or ChatGPT to the Finance connector",
+   "start": 34.9,
+   "time": "0:34",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Find the URL, sign in, choose the access",
+   "language": "en",
+   "video": "FIN-002",
+   "title": "Finance MCP: connect Claude or ChatGPT to the Finance connector",
+   "start": 44.1,
+   "time": "0:44",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_whoami, mcp_search_tools",
+   "language": "en",
+   "video": "FIN-002",
+   "title": "Finance MCP: connect Claude or ChatGPT to the Finance connector",
+   "start": 102.3,
+   "time": "1:42",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Finance connector क्या है",
+   "language": "hi",
+   "video": "FIN-002",
+   "title": "Finance MCP: Claude या ChatGPT को Finance कनेक्टर से जोड़ें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "क्यों इस्तेमाल करें",
+   "language": "hi",
+   "video": "FIN-002",
+   "title": "Finance MCP: Claude या ChatGPT को Finance कनेक्टर से जोड़ें",
+   "start": 20.7,
+   "time": "0:20",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "कौन जोड़ सकता है",
+   "language": "hi",
+   "video": "FIN-002",
+   "title": "Finance MCP: Claude या ChatGPT को Finance कनेक्टर से जोड़ें",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "URL खोजें, साइन इन करें, एक्सेस चुनें",
+   "language": "hi",
+   "video": "FIN-002",
+   "title": "Finance MCP: Claude या ChatGPT को Finance कनेक्टर से जोड़ें",
+   "start": 44.8,
+   "time": "0:44",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_whoami, mcp_search_tools",
+   "language": "hi",
+   "video": "FIN-002",
+   "title": "Finance MCP: Claude या ChatGPT को Finance कनेक्टर से जोड़ें",
+   "start": 106.7,
+   "time": "1:46",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "The three guards",
+   "language": "en",
+   "video": "FIN-003",
+   "title": "Finance MCP safety: reason, confirmation and server permissions",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Why an AI must not move money alone",
+   "language": "en",
+   "video": "FIN-003",
+   "title": "Finance MCP safety: reason, confirmation and server permissions",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Every Finance user",
+   "language": "en",
+   "video": "FIN-003",
+   "title": "Finance MCP safety: reason, confirmation and server permissions",
+   "start": 31.5,
+   "time": "0:31",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Reading the activity log and the guards",
+   "language": "en",
+   "video": "FIN-003",
+   "title": "Finance MCP safety: reason, confirmation and server permissions",
+   "start": 38,
+   "time": "0:37",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: the refusal",
+   "language": "en",
+   "video": "FIN-003",
+   "title": "Finance MCP safety: reason, confirmation and server permissions",
+   "start": 92.7,
+   "time": "1:32",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "तीन सुरक्षा",
+   "language": "hi",
+   "video": "FIN-003",
+   "title": "Finance MCP सेफ़्टी: वजह, कन्फर्मेशन और सर्वर परमिशन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "AI अकेले पैसा क्यों न हिलाए",
+   "language": "hi",
+   "video": "FIN-003",
+   "title": "Finance MCP सेफ़्टी: वजह, कन्फर्मेशन और सर्वर परमिशन",
+   "start": 22,
+   "time": "0:22",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "हर Finance यूज़र",
+   "language": "hi",
+   "video": "FIN-003",
+   "title": "Finance MCP सेफ़्टी: वजह, कन्फर्मेशन और सर्वर परमिशन",
+   "start": 35.1,
+   "time": "0:35",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Activity लॉग और सुरक्षा",
+   "language": "hi",
+   "video": "FIN-003",
+   "title": "Finance MCP सेफ़्टी: वजह, कन्फर्मेशन और सर्वर परमिशन",
+   "start": 42.6,
+   "time": "0:42",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: मना करना",
+   "language": "hi",
+   "video": "FIN-003",
+   "title": "Finance MCP सेफ़्टी: वजह, कन्फर्मेशन और सर्वर परमिशन",
+   "start": 100.2,
+   "time": "1:40",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "One question, five rows",
+   "language": "en",
+   "video": "FIN-004",
+   "title": "Finance MCP flagship 1: where did this pod’s money go?",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Why ask instead of opening pages",
+   "language": "en",
+   "video": "FIN-004",
+   "title": "Finance MCP flagship 1: where did this pod’s money go?",
+   "start": 17.7,
+   "time": "0:17",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Managers and analysts",
+   "language": "en",
+   "video": "FIN-004",
+   "title": "Finance MCP flagship 1: where did this pod’s money go?",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Compare the answer with the portal",
+   "language": "en",
+   "video": "FIN-004",
+   "title": "Finance MCP flagship 1: where did this pod’s money go?",
+   "start": 37.6,
+   "time": "0:37",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: pods_money_split",
+   "language": "en",
+   "video": "FIN-004",
+   "title": "Finance MCP flagship 1: where did this pod’s money go?",
+   "start": 97.3,
+   "time": "1:37",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "एक सवाल, पाँच पंक्तियाँ",
+   "language": "hi",
+   "video": "FIN-004",
+   "title": "Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया?",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "पेज खोलने की जगह पूछें क्यों",
+   "language": "hi",
+   "video": "FIN-004",
+   "title": "Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया?",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Manager और analyst",
+   "language": "hi",
+   "video": "FIN-004",
+   "title": "Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया?",
+   "start": 30.2,
+   "time": "0:30",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "जवाब को पोर्टल से मिलाएँ",
+   "language": "hi",
+   "video": "FIN-004",
+   "title": "Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया?",
+   "start": 39.9,
+   "time": "0:39",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: pods_money_split",
+   "language": "hi",
+   "video": "FIN-004",
+   "title": "Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया?",
+   "start": 104.4,
+   "time": "1:44",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "An AI-led review of a failed checkout",
+   "language": "en",
+   "video": "FIN-005",
+   "title": "Finance MCP flagship 2: investigate a failed payment",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Why evidence first",
+   "language": "en",
+   "video": "FIN-005",
+   "title": "Finance MCP flagship 2: investigate a failed payment",
+   "start": 15.8,
+   "time": "0:15",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-005",
+   "title": "Finance MCP flagship 2: investigate a failed payment",
+   "start": 26,
+   "time": "0:25",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Ask, read, preview and stop",
+   "language": "en",
+   "video": "FIN-005",
+   "title": "Finance MCP flagship 2: investigate a failed payment",
+   "start": 31.7,
+   "time": "0:31",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: failed payment tools",
+   "language": "en",
+   "video": "FIN-005",
+   "title": "Finance MCP flagship 2: investigate a failed payment",
+   "start": 74.8,
+   "time": "1:14",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "फ़ेल चेकआउट की AI-आधारित जाँच",
+   "language": "hi",
+   "video": "FIN-005",
+   "title": "Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "पहले सबूत क्यों",
+   "language": "hi",
+   "video": "FIN-005",
+   "title": "Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच",
+   "start": 18.3,
+   "time": "0:18",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-005",
+   "title": "Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच",
+   "start": 30.2,
+   "time": "0:30",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "पूछिए, पढ़िए, preview देखिए और रुकिए",
+   "language": "hi",
+   "video": "FIN-005",
+   "title": "Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच",
+   "start": 36.3,
+   "time": "0:36",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: failed payment tools",
+   "language": "hi",
+   "video": "FIN-005",
+   "title": "Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच",
+   "start": 78.9,
+   "time": "1:18",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
    "topic": "What the Finance Dashboard is",
    "language": "en",
    "video": "FIN-006",
@@ -3722,6 +4122,106 @@
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   },
   {
+   "topic": "The one rupee check",
+   "language": "en",
+   "video": "FIN-042",
+   "title": "Bank Verification: the Rs 1 check",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why test before paying",
+   "language": "en",
+   "video": "FIN-042",
+   "title": "Bank Verification: the Rs 1 check",
+   "start": 14.8,
+   "time": "0:14",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance and support",
+   "language": "en",
+   "video": "FIN-042",
+   "title": "Bank Verification: the Rs 1 check",
+   "start": 27.9,
+   "time": "0:27",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The columns and an empty list",
+   "language": "en",
+   "video": "FIN-042",
+   "title": "Bank Verification: the Rs 1 check",
+   "start": 33.9,
+   "time": "0:33",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_bank_checks_table",
+   "language": "en",
+   "video": "FIN-042",
+   "title": "Bank Verification: the Rs 1 check",
+   "start": 71.7,
+   "time": "1:11",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "एक रुपये का चेक",
+   "language": "hi",
+   "video": "FIN-042",
+   "title": "Bank Verification: ₹1 चेक",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "भुगतान से पहले जाँच क्यों",
+   "language": "hi",
+   "video": "FIN-042",
+   "title": "Bank Verification: ₹1 चेक",
+   "start": 14.7,
+   "time": "0:14",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance और support",
+   "language": "hi",
+   "video": "FIN-042",
+   "title": "Bank Verification: ₹1 चेक",
+   "start": 27.8,
+   "time": "0:27",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "कॉलम और ख़ाली लिस्ट",
+   "language": "hi",
+   "video": "FIN-042",
+   "title": "Bank Verification: ₹1 चेक",
+   "start": 35.1,
+   "time": "0:35",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_bank_checks_table",
+   "language": "hi",
+   "video": "FIN-042",
+   "title": "Bank Verification: ₹1 चेक",
+   "start": 75,
+   "time": "1:15",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
    "topic": "Pay a person by hand",
    "language": "en",
    "video": "FIN-043",
@@ -4120,6 +4620,606 @@
    "time": "1:15",
    "playlist": "H",
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Three actions on a run",
+   "language": "en",
+   "video": "FIN-047",
+   "title": "Payroll part 2: release, send back and pay held",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why release is a separate step",
+   "language": "en",
+   "video": "FIN-047",
+   "title": "Payroll part 2: release, send back and pay held",
+   "start": 13.5,
+   "time": "0:13",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers only",
+   "language": "en",
+   "video": "FIN-047",
+   "title": "Payroll part 2: release, send back and pay held",
+   "start": 23.7,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Release, send back and pay held",
+   "language": "en",
+   "video": "FIN-047",
+   "title": "Payroll part 2: release, send back and pay held",
+   "start": 32.9,
+   "time": "0:32",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_release_payroll",
+   "language": "en",
+   "video": "FIN-047",
+   "title": "Payroll part 2: release, send back and pay held",
+   "start": 75.1,
+   "time": "1:15",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "रन पर तीन एक्शन",
+   "language": "hi",
+   "video": "FIN-047",
+   "title": "Payroll भाग 2: रिलीज़, send back और pay held",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "रिलीज़ अलग चरण क्यों",
+   "language": "hi",
+   "video": "FIN-047",
+   "title": "Payroll भाग 2: रिलीज़, send back और pay held",
+   "start": 13.3,
+   "time": "0:13",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "सिर्फ़ finance manager",
+   "language": "hi",
+   "video": "FIN-047",
+   "title": "Payroll भाग 2: रिलीज़, send back और pay held",
+   "start": 22.8,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Release, send back और pay held",
+   "language": "hi",
+   "video": "FIN-047",
+   "title": "Payroll भाग 2: रिलीज़, send back और pay held",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_release_payroll",
+   "language": "hi",
+   "video": "FIN-047",
+   "title": "Payroll भाग 2: रिलीज़, send back और pay held",
+   "start": 74.9,
+   "time": "1:14",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The identity on every invoice",
+   "language": "en",
+   "video": "FIN-051",
+   "title": "Business Identity and the live invoice preview",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "Why one place",
+   "language": "en",
+   "video": "FIN-051",
+   "title": "Business Identity and the live invoice preview",
+   "start": 17.2,
+   "time": "0:17",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-051",
+   "title": "Business Identity and the live invoice preview",
+   "start": 32.5,
+   "time": "0:32",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "Fields and the live preview",
+   "language": "en",
+   "video": "FIN-051",
+   "title": "Business Identity and the live invoice preview",
+   "start": 38.5,
+   "time": "0:38",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "en",
+   "video": "FIN-051",
+   "title": "Business Identity and the live invoice preview",
+   "start": 89.2,
+   "time": "1:29",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "हर इनवॉइस पर छपने वाली पहचान",
+   "language": "hi",
+   "video": "FIN-051",
+   "title": "बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "एक ही जगह क्यों",
+   "language": "hi",
+   "video": "FIN-051",
+   "title": "बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू",
+   "start": 16.9,
+   "time": "0:16",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-051",
+   "title": "बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू",
+   "start": 32.8,
+   "time": "0:32",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "फ़ील्ड और live preview",
+   "language": "hi",
+   "video": "FIN-051",
+   "title": "बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू",
+   "start": 39,
+   "time": "0:39",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "hi",
+   "video": "FIN-051",
+   "title": "बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू",
+   "start": 90.9,
+   "time": "1:30",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "One template page per invoice",
+   "language": "en",
+   "video": "FIN-052",
+   "title": "Venue, Host and Product invoice templates",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "Why separate wording",
+   "language": "en",
+   "video": "FIN-052",
+   "title": "Venue, Host and Product invoice templates",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-052",
+   "title": "Venue, Host and Product invoice templates",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "The four fields on each page",
+   "language": "en",
+   "video": "FIN-052",
+   "title": "Venue, Host and Product invoice templates",
+   "start": 33.7,
+   "time": "0:33",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "en",
+   "video": "FIN-052",
+   "title": "Venue, Host and Product invoice templates",
+   "start": 82.1,
+   "time": "1:22",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "हर इनवॉइस का एक टेम्पलेट पेज",
+   "language": "hi",
+   "video": "FIN-052",
+   "title": "वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "अलग भाषा क्यों",
+   "language": "hi",
+   "video": "FIN-052",
+   "title": "वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-052",
+   "title": "वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट",
+   "start": 29,
+   "time": "0:28",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "हर पेज के चार फ़ील्ड",
+   "language": "hi",
+   "video": "FIN-052",
+   "title": "वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट",
+   "start": 34.8,
+   "time": "0:34",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "hi",
+   "video": "FIN-052",
+   "title": "वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट",
+   "start": 84.9,
+   "time": "1:24",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "The defaults for every new order",
+   "language": "en",
+   "video": "FIN-059",
+   "title": "Default Deductions: platform fee and commissions",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Why one source of numbers",
+   "language": "en",
+   "video": "FIN-059",
+   "title": "Default Deductions: platform fee and commissions",
+   "start": 16,
+   "time": "0:15",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Finance managers, with care",
+   "language": "en",
+   "video": "FIN-059",
+   "title": "Default Deductions: platform fee and commissions",
+   "start": 26.1,
+   "time": "0:26",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Walk down the cards",
+   "language": "en",
+   "video": "FIN-059",
+   "title": "Default Deductions: platform fee and commissions",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "en",
+   "video": "FIN-059",
+   "title": "Default Deductions: platform fee and commissions",
+   "start": 99.9,
+   "time": "1:39",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "हर नए ऑर्डर के डिफ़ॉल्ट",
+   "language": "hi",
+   "video": "FIN-059",
+   "title": "Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "संख्याओं का एक ही स्रोत क्यों",
+   "language": "hi",
+   "video": "FIN-059",
+   "title": "Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Finance manager, सावधानी से",
+   "language": "hi",
+   "video": "FIN-059",
+   "title": "Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन",
+   "start": 27.1,
+   "time": "0:27",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "कार्ड्स पर एक-एक करके",
+   "language": "hi",
+   "video": "FIN-059",
+   "title": "Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन",
+   "start": 39.3,
+   "time": "0:39",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "hi",
+   "video": "FIN-059",
+   "title": "Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन",
+   "start": 104.1,
+   "time": "1:44",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "The GST switch",
+   "language": "en",
+   "video": "FIN-060",
+   "title": "GST Registration: charging GST on or off",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "No GST while unregistered",
+   "language": "en",
+   "video": "FIN-060",
+   "title": "GST Registration: charging GST on or off",
+   "start": 15.4,
+   "time": "0:15",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Finance managers with the CA",
+   "language": "en",
+   "video": "FIN-060",
+   "title": "GST Registration: charging GST on or off",
+   "start": 29.8,
+   "time": "0:29",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Switch, GSTIN and rate",
+   "language": "en",
+   "video": "FIN-060",
+   "title": "GST Registration: charging GST on or off",
+   "start": 35.2,
+   "time": "0:35",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: finance_gst_registration",
+   "language": "en",
+   "video": "FIN-060",
+   "title": "GST Registration: charging GST on or off",
+   "start": 85.8,
+   "time": "1:25",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "GST स्विच",
+   "language": "hi",
+   "video": "FIN-060",
+   "title": "GST Registration: GST चार्ज करना या नहीं",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Unregistered होने पर GST नहीं",
+   "language": "hi",
+   "video": "FIN-060",
+   "title": "GST Registration: GST चार्ज करना या नहीं",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "CA के साथ Finance manager",
+   "language": "hi",
+   "video": "FIN-060",
+   "title": "GST Registration: GST चार्ज करना या नहीं",
+   "start": 29.1,
+   "time": "0:29",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "स्विच, GSTIN और दर",
+   "language": "hi",
+   "video": "FIN-060",
+   "title": "GST Registration: GST चार्ज करना या नहीं",
+   "start": 34.9,
+   "time": "0:34",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: finance_gst_registration",
+   "language": "hi",
+   "video": "FIN-060",
+   "title": "GST Registration: GST चार्ज करना या नहीं",
+   "start": 83.6,
+   "time": "1:23",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Default tax on venue food",
+   "language": "en",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: GST on venue food",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Why a default",
+   "language": "en",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: GST on venue food",
+   "start": 17.1,
+   "time": "0:17",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: GST on venue food",
+   "start": 32.3,
+   "time": "0:32",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Included or added, and the rate",
+   "language": "en",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: GST on venue food",
+   "start": 37.6,
+   "time": "0:37",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: finance_food_tax_defaults",
+   "language": "en",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: GST on venue food",
+   "start": 87.6,
+   "time": "1:27",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "वेन्यू फ़ूड पर डिफ़ॉल्ट टैक्स",
+   "language": "hi",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: वेन्यू फ़ूड पर GST",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "डिफ़ॉल्ट क्यों",
+   "language": "hi",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: वेन्यू फ़ूड पर GST",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: वेन्यू फ़ूड पर GST",
+   "start": 33.4,
+   "time": "0:33",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "शामिल या जुड़ा, और दर",
+   "language": "hi",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: वेन्यू फ़ूड पर GST",
+   "start": 39.2,
+   "time": "0:39",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: finance_food_tax_defaults",
+   "language": "hi",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: वेन्यू फ़ूड पर GST",
+   "start": 93.2,
+   "time": "1:33",
+   "playlist": "L",
+   "playlist_name": "Settings"
   }
  ]
 }

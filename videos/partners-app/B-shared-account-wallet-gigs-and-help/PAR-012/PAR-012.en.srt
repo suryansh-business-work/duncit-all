@@ -1,0 +1,98 @@
+1
+00:00:05,850 --> 00:00:07,788
+This is your partner Wallet.
+
+2
+00:00:08,462 --> 00:00:13,318
+It is the same page from every studio's
+Finance group, called Withdrawal in the
+
+3
+00:00:13,338 --> 00:00:14,275
+sidebar.
+
+4
+00:00:15,067 --> 00:00:15,967
+Why?
+
+5
+00:00:16,442 --> 00:00:20,747
+Your earnings from venues,
+pods, clubs and brands wait here until you
+
+6
+00:00:20,767 --> 00:00:22,842
+withdraw them to your own account.
+
+7
+00:00:23,636 --> 00:00:27,399
+Every partner who earns uses it,
+from any studio.
+
+8
+00:00:28,189 --> 00:00:32,627
+The card shows the available balance and
+when the next cycle runs.
+
+9
+00:00:33,302 --> 00:00:37,877
+Withdraw stays grey until your balance
+reaches the minimum shown below it.
+
+10
+00:00:38,611 --> 00:00:43,341
+Payout cycle decides when your withdrawal
+requests are paid: default,
+
+11
+00:00:43,361 --> 00:00:45,924
+immediate, weekly or month end.
+
+12
+00:00:46,586 --> 00:00:48,999
+Finance still approves each one.
+
+13
+00:00:49,797 --> 00:00:53,435
+When the balance is enough,
+Withdraw opens a dialog.
+
+14
+00:00:54,097 --> 00:00:59,602
+Pick a verified bank account or UPI from
+the Verification page, enter an amount up
+
+15
+00:00:59,622 --> 00:01:01,535
+to your balance and confirm.
+
+16
+00:01:02,197 --> 00:01:04,959
+The request then shows under Withdrawals.
+
+17
+00:01:05,752 --> 00:01:08,665
+Ask: how much can I withdraw right now?
+
+18
+00:01:09,327 --> 00:01:13,415
+The assistant calls finance my wallet,
+which only reads.
+
+19
+00:01:14,065 --> 00:01:18,720
+Withdrawing uses finance request
+withdrawal, and changing the cycle uses
+
+20
+00:01:18,740 --> 00:01:21,027
+finance set my payout cycle.
+
+21
+00:01:21,702 --> 00:01:24,915
+Both move money, so both wait for your
+yes.
+
+22
+00:01:26,717 --> 00:01:28,155
+Thanks for watching.

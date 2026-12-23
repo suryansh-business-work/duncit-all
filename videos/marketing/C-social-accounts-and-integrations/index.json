@@ -2550,6 +2550,643 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "MKT-025",
+   "playlist": "C",
+   "order": 13,
+   "path": "C-social-accounts-and-integrations/MKT-025",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Social Analytics: followers, engagement, best day and hour",
+    "hi": "Social Analytics: followers, engagement, best day और hour"
+   },
+   "duration_seconds": {
+    "en": 86.23,
+    "hi": 91.73
+   },
+   "summary": {
+    "en": "Social Accounts › Analytics: filters by account and period, KPIs for followers, posts, engagement, engagement rate, views and flagged comments, engagement over time, follower growth, by account and network, comment sentiment, top posts, best day and hour, and AI insights.",
+    "hi": "Social Accounts › Analytics: account और period के filters, followers, posts, engagement, engagement rate, views और flagged comments के KPIs, engagement over time, follower growth, account और network के हिसाब से, comment sentiment, top posts, best day और hour, और AI insights।"
+   },
+   "tags": [
+    "Marketing",
+    "social analytics",
+    "followers",
+    "engagement",
+    "best time to post"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_analytics",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_insights",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.06,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.03,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.03,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.52,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 78.59,
+      "time": "1:18",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.64,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.9,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.3,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68.46,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 84.34,
+      "time": "1:24",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Social Analytics is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: decide where and when to post",
+      "start": 14.4,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: weekly planning",
+      "start": 22.3,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "The six KPIs",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Charts, top posts, best day and hour",
+      "start": 43.2,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: social analytics and insights",
+      "start": 63.8,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Social Analytics क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: कहाँ और कब post करें",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: हफ़्ते की planning",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "छह KPIs",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Charts, top posts, best day और hour",
+      "start": 45.5,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: social analytics और insights",
+      "start": 68.8,
+      "time": "1:08",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-026",
+   "playlist": "C",
+   "order": 14,
+   "path": "C-social-accounts-and-integrations/MKT-026",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Ideas: generate post ideas with AI",
+    "hi": "Ideas: AI से post ideas बनाएँ"
+   },
+   "duration_seconds": {
+    "en": 91.87,
+    "hi": 96.03
+   },
+   "summary": {
+    "en": "Social Accounts › Ideas: the AI writes ready-to-post ideas shaped by what has worked for Duncit before. A brief, the networks and how many; then New, Used, Dismissed and All, with Use this idea opening the composer.",
+    "hi": "Social Accounts › Ideas: AI तैयार post ideas लिखता है, Duncit के लिए पहले जो चला उसके हिसाब से। एक brief, networks और कितने; फिर New, Used, Dismissed और All, और Use this idea composer खोलता है।"
+   },
+   "tags": [
+    "Marketing",
+    "ideas",
+    "AI",
+    "content planning",
+    "social posts"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_ideas",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_generate_social_ideas",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_set_social_idea_status",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_delete_social_idea",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.79,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.96,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.03,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.11,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 83.19,
+      "time": "1:23",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.28,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.85,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.56,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.38,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 87.54,
+      "time": "1:27",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Ideas is: an idea bank",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: never start from a blank page",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: content planning",
+      "start": 21.3,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Brief, networks, how many, Generate",
+      "start": 25.3,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "New, Used, Dismissed and All",
+      "start": 42.8,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: list, generate, status, delete",
+      "start": 59.4,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Ideas क्या है: ideas का बैंक",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: कभी खाली पेज से शुरू नहीं",
+      "start": 15.6,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: content planning",
+      "start": 22.2,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Brief, networks, कितने, Generate",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "New, Used, Dismissed और All",
+      "start": 45.2,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: list, generate, status, delete",
+      "start": 62.7,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-027",
+   "playlist": "C",
+   "order": 15,
+   "path": "C-social-accounts-and-integrations/MKT-027",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Auto-replies: keyword DM, question and first-message rules",
+    "hi": "Auto-replies: keyword DM, question और first-message rules"
+   },
+   "duration_seconds": {
+    "en": 102.53,
+    "hi": 106
+   },
+   "summary": {
+    "en": "Social Accounts › Auto-replies: rules that answer people who write first, a keyword DM, a question, a first message or a comment asking for a price or link, inside the 24-hour window, with trusted rules skipping Approvals and a master switch in Settings.",
+    "hi": "Social Accounts › Auto-replies: वे rules जो पहले लिखने वालों को जवाब देते हैं, keyword DM, सवाल, पहला message या price या link पूछने वाला comment, 24 घंटे के अंदर, trusted rules Approvals छोड़ते हैं और Settings में master switch है।"
+   },
+   "tags": [
+    "Marketing",
+    "auto-replies",
+    "DM automation",
+    "keywords",
+    "approvals"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_auto_reply_rules_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_create_social_auto_reply_rule",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_update_social_auto_reply_rule",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_delete_social_auto_reply_rule",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.73,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.23,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.64,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 71.07,
+      "time": "1:11",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 95.29,
+      "time": "1:35",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.76,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.47,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36.05,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.5,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 98.98,
+      "time": "1:38",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What auto-replies are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: instant answers to common asks",
+      "start": 18,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: managers",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "The rules table",
+      "start": 34.9,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "New rule and trusted rules",
+      "start": 53.6,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: rules, every change confirmed",
+      "start": 71.4,
+      "time": "1:11",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Auto-replies क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: आम सवालों के तुरंत जवाब",
+      "start": 18.1,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: managers",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Rules table",
+      "start": 36.4,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "New rule और trusted rules",
+      "start": 55.3,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: rules, हर बदलाव confirm",
+      "start": 74.8,
+      "time": "1:14",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -3990,6 +4627,366 @@
    "title": "Posts और Monitoring: synced posts, comments और AI sentiment",
    "start": 76.2,
    "time": "1:16",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "What Social Analytics is",
+   "language": "en",
+   "video": "MKT-025",
+   "title": "Social Analytics: followers, engagement, best day and hour",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: decide where and when to post",
+   "language": "en",
+   "video": "MKT-025",
+   "title": "Social Analytics: followers, engagement, best day and hour",
+   "start": 14.4,
+   "time": "0:14",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: weekly planning",
+   "language": "en",
+   "video": "MKT-025",
+   "title": "Social Analytics: followers, engagement, best day and hour",
+   "start": 22.3,
+   "time": "0:22",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "The six KPIs",
+   "language": "en",
+   "video": "MKT-025",
+   "title": "Social Analytics: followers, engagement, best day and hour",
+   "start": 26.3,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Charts, top posts, best day and hour",
+   "language": "en",
+   "video": "MKT-025",
+   "title": "Social Analytics: followers, engagement, best day and hour",
+   "start": 43.2,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: social analytics and insights",
+   "language": "en",
+   "video": "MKT-025",
+   "title": "Social Analytics: followers, engagement, best day and hour",
+   "start": 63.8,
+   "time": "1:03",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Social Analytics क्या है",
+   "language": "hi",
+   "video": "MKT-025",
+   "title": "Social Analytics: followers, engagement, best day और hour",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: कहाँ और कब post करें",
+   "language": "hi",
+   "video": "MKT-025",
+   "title": "Social Analytics: followers, engagement, best day और hour",
+   "start": 13.9,
+   "time": "0:13",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: हफ़्ते की planning",
+   "language": "hi",
+   "video": "MKT-025",
+   "title": "Social Analytics: followers, engagement, best day और hour",
+   "start": 24.2,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "छह KPIs",
+   "language": "hi",
+   "video": "MKT-025",
+   "title": "Social Analytics: followers, engagement, best day और hour",
+   "start": 28.6,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Charts, top posts, best day और hour",
+   "language": "hi",
+   "video": "MKT-025",
+   "title": "Social Analytics: followers, engagement, best day और hour",
+   "start": 45.5,
+   "time": "0:45",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: social analytics और insights",
+   "language": "hi",
+   "video": "MKT-025",
+   "title": "Social Analytics: followers, engagement, best day और hour",
+   "start": 68.8,
+   "time": "1:08",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "What Ideas is: an idea bank",
+   "language": "en",
+   "video": "MKT-026",
+   "title": "Ideas: generate post ideas with AI",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: never start from a blank page",
+   "language": "en",
+   "video": "MKT-026",
+   "title": "Ideas: generate post ideas with AI",
+   "start": 15.1,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: content planning",
+   "language": "en",
+   "video": "MKT-026",
+   "title": "Ideas: generate post ideas with AI",
+   "start": 21.3,
+   "time": "0:21",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Brief, networks, how many, Generate",
+   "language": "en",
+   "video": "MKT-026",
+   "title": "Ideas: generate post ideas with AI",
+   "start": 25.3,
+   "time": "0:25",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "New, Used, Dismissed and All",
+   "language": "en",
+   "video": "MKT-026",
+   "title": "Ideas: generate post ideas with AI",
+   "start": 42.8,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: list, generate, status, delete",
+   "language": "en",
+   "video": "MKT-026",
+   "title": "Ideas: generate post ideas with AI",
+   "start": 59.4,
+   "time": "0:59",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Ideas क्या है: ideas का बैंक",
+   "language": "hi",
+   "video": "MKT-026",
+   "title": "Ideas: AI से post ideas बनाएँ",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: कभी खाली पेज से शुरू नहीं",
+   "language": "hi",
+   "video": "MKT-026",
+   "title": "Ideas: AI से post ideas बनाएँ",
+   "start": 15.6,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: content planning",
+   "language": "hi",
+   "video": "MKT-026",
+   "title": "Ideas: AI से post ideas बनाएँ",
+   "start": 22.2,
+   "time": "0:22",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Brief, networks, कितने, Generate",
+   "language": "hi",
+   "video": "MKT-026",
+   "title": "Ideas: AI से post ideas बनाएँ",
+   "start": 26.9,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "New, Used, Dismissed और All",
+   "language": "hi",
+   "video": "MKT-026",
+   "title": "Ideas: AI से post ideas बनाएँ",
+   "start": 45.2,
+   "time": "0:45",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: list, generate, status, delete",
+   "language": "hi",
+   "video": "MKT-026",
+   "title": "Ideas: AI से post ideas बनाएँ",
+   "start": 62.7,
+   "time": "1:02",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "What auto-replies are",
+   "language": "en",
+   "video": "MKT-027",
+   "title": "Auto-replies: keyword DM, question and first-message rules",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: instant answers to common asks",
+   "language": "en",
+   "video": "MKT-027",
+   "title": "Auto-replies: keyword DM, question and first-message rules",
+   "start": 18,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: managers",
+   "language": "en",
+   "video": "MKT-027",
+   "title": "Auto-replies: keyword DM, question and first-message rules",
+   "start": 31.5,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "The rules table",
+   "language": "en",
+   "video": "MKT-027",
+   "title": "Auto-replies: keyword DM, question and first-message rules",
+   "start": 34.9,
+   "time": "0:34",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "New rule and trusted rules",
+   "language": "en",
+   "video": "MKT-027",
+   "title": "Auto-replies: keyword DM, question and first-message rules",
+   "start": 53.6,
+   "time": "0:53",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: rules, every change confirmed",
+   "language": "en",
+   "video": "MKT-027",
+   "title": "Auto-replies: keyword DM, question and first-message rules",
+   "start": 71.4,
+   "time": "1:11",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Auto-replies क्या हैं",
+   "language": "hi",
+   "video": "MKT-027",
+   "title": "Auto-replies: keyword DM, question और first-message rules",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: आम सवालों के तुरंत जवाब",
+   "language": "hi",
+   "video": "MKT-027",
+   "title": "Auto-replies: keyword DM, question और first-message rules",
+   "start": 18.1,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: managers",
+   "language": "hi",
+   "video": "MKT-027",
+   "title": "Auto-replies: keyword DM, question और first-message rules",
+   "start": 32.8,
+   "time": "0:32",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Rules table",
+   "language": "hi",
+   "video": "MKT-027",
+   "title": "Auto-replies: keyword DM, question और first-message rules",
+   "start": 36.4,
+   "time": "0:36",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "New rule और trusted rules",
+   "language": "hi",
+   "video": "MKT-027",
+   "title": "Auto-replies: keyword DM, question और first-message rules",
+   "start": 55.3,
+   "time": "0:55",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: rules, हर बदलाव confirm",
+   "language": "hi",
+   "video": "MKT-027",
+   "title": "Auto-replies: keyword DM, question और first-message rules",
+   "start": 74.8,
+   "time": "1:14",
    "playlist": "C",
    "playlist_name": "Social accounts and integrations"
   }

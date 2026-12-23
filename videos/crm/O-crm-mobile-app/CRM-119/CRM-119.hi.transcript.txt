@@ -1,0 +1,23 @@
+ऐप सेटिंग: बिल्ड के लिए Slack चैनल
+CRM-119 · HI
+
+[0:05] यह क्या है
+हर नए Duncit CRM app build की खबर Slack पर जाती है। CRM Mobile App के Settings में आप चुनते हैं कि कहाँ: production builds के लिए एक channel और staging builds के लिए एक।
+
+[0:19] यह क्यों है
+ताकि हर नया build तैयार होते ही टीम को पता चले, और test builds असली builds के साथ कभी न मिलें।
+
+[0:27] कौन इस्तेमाल करता है
+CRM managers और Tech। यही दो settings Tech के App Builds, Settings में भी हैं, इसलिए दोनों स्क्रीन कभी अलग नहीं दिखातीं।
+
+[0:37] आप क्या कर सकते हैं
+Production builds channel खोलिए। सूची में वे सारे Slack channels हैं जो Duncit bot देख सकता है, private channels private लिखे होते हैं। एक चुनिए, या Not set चुनिए। हम इसे बिना कुछ बदले बंद करते हैं।
+Production खाली छोड़ेंगे तो builds सामान्य Android या iOS builds channel में जाएँगे। Staging खाली छोड़ेंगे तो staging builds production channel में जाएँगे। हर box के नीचे का hint यही बताता है।
+यह पीली चेतावनी ज़रूरी है। यह कहती है कि Duncit bot अभी उस channel में नहीं है। उसे वहाँ invite कीजिए, वरना कुछ post नहीं होगा। अभी दोनों CRM build channels पर यह दिख रही है।
+Save channels दोनों चुनाव सहेजता है और Channels saved दिखाता है। अगर Slack connected नहीं है तो पेज यही बताता है और Tech से connect कराने को कहता है। हम यहाँ save नहीं करते: इससे असली build खबरों की जगह बदल जाएगी।
+
+[1:43] MCP से कैसे करें
+MCP में पूछिए: CRM builds किन Slack channels में जाते हैं? tech_crm_app_build_settings उन्हें पढ़ता है, और tech_update_crm_app_build_settings बदलता है। हर channel ऐसा होना चाहिए जो bot देख सके।
+
+[2:00] समापन
+CRM series का यह आख़िरी वीडियो था। अब portal tour के साथ शुरुआत पर लौटिए। धन्यवाद।

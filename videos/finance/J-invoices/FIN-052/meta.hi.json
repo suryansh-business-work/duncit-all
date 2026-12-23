@@ -1,0 +1,160 @@
+{
+  "id": "FIN-052",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "J",
+    "name": "इनवॉइस"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Duncit तीन तरह के इनवॉइस भेजता है, और हर एक का अपना टेम्पलेट पेज है: venue owner के लिए Venue Invoice, host के लिए Host Invoice और हर product seller के लिए Product Invoice। हर पेज में document heading, terms and conditions, footer note और ईमेल का covering note है। इस वीडियो में तीनों पेज दिखाए गए हैं। कुछ सेव नहीं किया गया।",
+  "covers": [
+    {
+      "topic": "हर इनवॉइस का एक टेम्पलेट पेज",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "अलग भाषा क्यों",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance manager",
+      "start": 29,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "हर पेज के चार फ़ील्ड",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_finance_settings",
+      "start": 84.9,
+      "time": "1:24",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 109.67,
+  "title": "वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट",
+  "description": "Duncit तीन तरह के इनवॉइस भेजता है, और हर एक का अपना टेम्पलेट पेज है: venue owner के लिए Venue Invoice, host के लिए Host Invoice और हर product seller के लिए Product Invoice। हर पेज में document heading, terms and conditions, footer note और ईमेल का covering note है। इस वीडियो में तीनों पेज दिखाए गए हैं। कुछ सेव नहीं किया गया।",
+  "labels": [
+    "Finance",
+    "invoices",
+    "venue invoice",
+    "host invoice",
+    "product invoice",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.07,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.68,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.45,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 84.6,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 103.34,
+      "time": "1:43",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_finance_settings",
+      "mode": "R"
+    },
+    {
+      "name": "finance_update_finance_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the host invoice terms text. Do not change it.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-052.hi.1080p.mp4",
+    "FIN-052.hi.720p.mp4",
+    "FIN-052.hi.480p.mp4",
+    "FIN-052.hi.360p.mp4",
+    "FIN-052.hi.srt",
+    "FIN-052.hi.vtt",
+    "FIN-052.hi.transcript.txt",
+    "FIN-052.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-052.hi.1080p.mp4",
+      "bytes": 10323814
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-052.hi.720p.mp4",
+      "bytes": 5136379
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-052.hi.480p.mp4",
+      "bytes": 3053742
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-052.hi.360p.mp4",
+      "bytes": 2009595
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Save was only pointed at, never pressed: these templates are sent to real venue owners, hosts and sellers. Record on staging if a saved change must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T12:59:47.211Z",
+  "playlist_dir": "J-invoices"
+}

@@ -1,0 +1,170 @@
+{
+  "id": "ONB-003",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal basics and MCP track"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Every MCP tool call passes the same safety rules on the server. You see the Tools list with its Read, Write and Destructive risk labels and the needs-confirmation column, the settings with the write switch and the injection guard, and the activity log with a reason for every write.",
+  "covers": [
+    {
+      "topic": "Tools page: risk and confirmation columns",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: server enforces; Read, Write, Destructive",
+      "start": 22.3,
+      "time": "0:22",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who needs to know",
+      "start": 33.5,
+      "time": "0:33",
+      "seg": "s03"
+    },
+    {
+      "topic": "Reason, confirmation, field errors and limits",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "Settings: write switch and injection guard; Activity log with reasons",
+      "start": 63.4,
+      "time": "1:03",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+      "start": 80.3,
+      "time": "1:20",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 107.93,
+  "title": "MCP safety: permissions, reason and confirmation",
+  "description": "Every MCP tool call passes the same safety rules on the server. You see the Tools list with its Read, Write and Destructive risk labels and the needs-confirmation column, the settings with the write switch and the injection guard, and the activity log with a reason for every write.",
+  "labels": [
+    "Onboarding",
+    "MCP",
+    "safety",
+    "permissions",
+    "confirmation",
+    "reason"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 22.01,
+      "time": "0:22",
+      "title": "Why it exists"
+    },
+    {
+      "start": 33.2,
+      "time": "0:33",
+      "title": "What it is used for"
+    },
+    {
+      "start": 38.77,
+      "time": "0:38",
+      "title": "What you can do"
+    },
+    {
+      "start": 80.04,
+      "time": "1:20",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 103.03,
+      "time": "1:43",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_describe_tool",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_my_usage",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_audit_tools",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Describe hosts_reject_host: what does it need before it runs? Do not run it.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ONB-003.en.1080p.mp4",
+    "ONB-003.en.720p.mp4",
+    "ONB-003.en.480p.mp4",
+    "ONB-003.en.360p.mp4",
+    "ONB-003.en.srt",
+    "ONB-003.en.vtt",
+    "ONB-003.en.transcript.txt",
+    "ONB-003.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-003.en.1080p.mp4",
+      "bytes": 18977780
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-003.en.720p.mp4",
+      "bytes": 8632361
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-003.en.480p.mp4",
+      "bytes": 4666708
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-003.en.360p.mp4",
+      "bytes": 2930228
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T14:28:26.569Z",
+  "playlist_dir": "A-portal-basics-and-mcp-track",
+  "needs_decision": "No Onboarding write was run, no host was rejected: the rule that a destructive tool refuses without a confirmation is described and shown in the Tools list, not triggered on a real applicant."
+}

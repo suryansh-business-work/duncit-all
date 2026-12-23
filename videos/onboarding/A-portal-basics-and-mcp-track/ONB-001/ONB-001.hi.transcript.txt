@@ -1,0 +1,22 @@
+Onboarding पोर्टल टूर: साइन इन, रोल और साइडबार
+ONB-001 · HI
+
+[0:05] यह क्या है
+Duncit Onboarding पोर्टल में आपका स्वागत है, onboarding.duncit.com पर। यह स्टाफ डेस्क है जहाँ hosts, venues, e-commerce brands और club admins को रिव्यू करके onboard किया जाता है।
+
+[0:19] यह क्यों है
+यह क्यों है? हर आवेदक की पूरी यात्रा एक ही जगह है: requests, पहचान और बैंक की जाँच, meetings, surveys और approvals, chats और spreadsheets की जगह।
+
+[0:33] किस काम आता है
+Onboarding managers इसे रोज़ इस्तेमाल करते हैं। रोल की जाँच सर्वर पर होती है, screen पर नहीं। यहाँ बिना Onboarding रोल वाला अकाउंट अंदर आने की कोशिश करता है। पेज खुलता है, और फिर उसे यह संदेश दिखाकर रोक दिया जाता है: आपके पास Duncit Onboarding का access नहीं है, कृपया अपने administrator से संपर्क करें। Access हमेशा admin देता है, रोल के ज़रिए।
+
+[1:02] आप क्या कर सकते हैं
+अब onboarding manager के तौर पर साइन इन करते हैं। अपना Duncit ईमेल और पासवर्ड डालिए, तीर वाला बटन दबाइए, और आप Dashboard पर पहुँच जाते हैं।
+साइडबार में सब कुछ है। Surveys, Meeting Schedule, Onboarding और Verification ग्रुप हैं जो खुलकर और पेज दिखाते हैं। Strategic Onboarding, External Lead Discovery, Onboarding Questions, Earn with Duncit, Integration Logs, APIs and Integrations और Settings अकेले पेज हैं।
+ऊपर दाईं तरफ light और dark बदलिए, फिर अपने नाम पर क्लिक करके Profile खोलिए, जहाँ आप अपना अकाउंट मैनेज करते हैं और साइन आउट करते हैं।
+
+[1:46] MCP से कैसे करें
+साइन इन, साइडबार या Profile के लिए कोई MCP tool नहीं है। साइन इन, कोड और token सिर्फ़ व्यक्ति के पास रहते हैं। आपके रोल mcp whoami tool से पढ़े जा सकते हैं, जो अगला वीडियो दिखाता है।
+
+[2:03] समापन
+देखने के लिए धन्यवाद।

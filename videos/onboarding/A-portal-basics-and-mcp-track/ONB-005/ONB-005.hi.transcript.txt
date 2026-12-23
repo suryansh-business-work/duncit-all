@@ -1,0 +1,21 @@
+MCP फ्लैगशिप 2: होस्ट या वेन्यू के पास हमारे कौन पहले से हैं
+ONB-005 · HI
+
+[0:05] यह क्या है
+Strategic Onboarding दिखाता है कि किसी host, venue या community के पास Duncit के पास पहले से कौन है। यह वीडियो इसे आपके असिस्टेंट को एक prompt देकर करता है।
+
+[0:18] यह क्यों है
+इससे मैप का हाथ का काम बचता है। यह सिर्फ़ CRM, onboarded partners और Google Maps इस्तेमाल करता है, कोई AI research नहीं, और कभी कोई lead नहीं जोड़ता।
+
+[0:31] किस काम आता है
+Onboarding और CRM staff जो एक शहर में partners का cluster बनाने की योजना बनाते हैं।
+
+[0:37] आप क्या कर सकते हैं
+असिस्टेंट पहले anchors की list देता है, फिर centre तय करता है। वह कोई पता खुद नहीं लिख सकता। जगह न मिले तो वह कहता है: location verification required। फिर तीन किलोमीटर के अंदर nearby records ढूँढता है और नतीजे पढ़ता है।
+फिर वह पाँच सबसे पास वालों की सड़क की दूरी नापता है, सीधी रेखा की दूरी के साथ, और उन्हें shortlist के रूप में सेव करता है। हर write को reason चाहिए, और इनमें से किसी को confirmation नहीं चाहिए।
+
+[1:11] MCP से कैसे करें
+Prompt में host का नाम, radius और shortlist है। असिस्टेंट strategic list anchors, strategic resolve mapping centre, strategic find nearby records, strategic get mapping results, strategic calculate distance और strategic save shortlist चलाता है। Reads कुछ नहीं बदलतीं, और हर write को reason चाहिए।
+
+[1:35] समापन
+देखने के लिए धन्यवाद।

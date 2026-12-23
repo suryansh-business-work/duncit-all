@@ -1,0 +1,56 @@
+{
+  "id": "SUP-021",
+  "lang": "en",
+  "duration": 89.68,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.38,
+      "text": "When the member is helped, the agent resolves the chat. It moves to the Resolved tab, where every finished chat stays."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.04,
+      "end": 22.48,
+      "text": "A resolved chat asks the member for a rating, and it leaves a record of what was said, for the team and for the member."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.14,
+      "end": 30.33,
+      "text": "The agent who ends the conversation. A manager can re-open a chat when the member writes again."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.98,
+      "end": 47.79,
+      "text": "In the chat header, Resolve asks for confirmation, and then a banner says the chat is resolved. The member can leave a rating with a comment, and the feedback panel shows it. Re-open brings the chat back to the Open tab, with a reason."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.44,
+      "end": 63.23,
+      "text": "The transcript menu downloads the conversation as a text file or a Word file, or emails it to an address you type. The email leaves Duncit, so check the recipient before sending. I change nothing here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 63.88,
+      "end": 83.41,
+      "text": "With MCP, support resolve support chat, support close support chat and support reopen support chat change the status, and each needs a reason. Support support chat transcript only reads. The email version reaches a real address, so say yes in the chat first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 85.08,
+      "end": 86.66,
+      "text": "Thanks for watching."
+    }
+  ]
+}

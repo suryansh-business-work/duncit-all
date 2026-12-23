@@ -1,0 +1,17 @@
+डायनामिक फ़ील्ड: क्रम, एक्टिव और कहाँ दिखें
+
+हर dynamic field अपना type, जिन lead types पर वह दिखता है, और एक Active switch दिखाता है। Fields का क्रम arrows या drag से बदलिए, एक को वहीं edit कीजिए, या confirmation के बाद delete कीजिए।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:43 MCP से कैसे करें
+2:07 समापन
+
+MCP tools: crm_crm_dynamic_fields (सिर्फ़ पढ़ना), crm_update_crm_dynamic_field (बदलाव), crm_reorder_crm_dynamic_fields (बदलाव), crm_delete_crm_dynamic_field (बदलाव)
+सैंपल प्रॉम्प्ट: "Move field Reels up."
+
+#Duncit #CRM #dynamicfields #settings #MCP

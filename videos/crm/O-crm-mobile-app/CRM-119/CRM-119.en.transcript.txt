@@ -1,0 +1,23 @@
+App settings: Slack channels per build
+CRM-119 · EN
+
+[0:05] What it is
+Every new Duncit CRM app build is announced on Slack. Under CRM Mobile App, Settings, you choose where: one channel for production builds and one for staging builds.
+
+[0:18] Why it exists
+So the team hears about each new build the moment it is ready, and test builds are never mixed up with the real ones.
+
+[0:26] Who uses it
+CRM managers and Tech. The same two settings also live in Tech, App Builds, Settings, so the two screens never disagree.
+
+[0:36] What you can do
+Open Production builds channel. The list holds every Slack channel the Duncit bot can see, private ones marked private. Pick one, or choose Not set. We close it without changing anything.
+Leave production empty and builds go to the general Android or iOS builds channel. Leave staging empty and staging builds go to the production channel. The hint under each box says so.
+This yellow warning matters. It says the Duncit bot is not in the channel yet. Invite it there, or nothing will be posted. Right now both CRM build channels show it.
+Save channels stores both choices and shows Channels saved. If Slack is not connected, the page says so and asks Tech to connect it. We do not save here: it would change where real build news goes.
+
+[1:36] Do it with MCP
+With MCP, ask: which Slack channels get CRM builds? tech_crm_app_build_settings reads them, and tech_update_crm_app_build_settings changes them. Each channel must be one the bot can see.
+
+[1:53] Outro
+That was the last video of the CRM series. Back to the start with the portal tour. Thanks for watching.

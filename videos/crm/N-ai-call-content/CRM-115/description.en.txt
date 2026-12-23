@@ -1,0 +1,17 @@
+Workflow builder (2/2): arrows, entry conditions, fix errors
+
+The logic side of the workflow builder: the entry conditions that tell the AI when to pick a workflow, the arrows between steps and the condition on each, and what happens when you press Save workflow on a drawing with a mistake: the steps and arrows to fix are marked.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:29 Who uses it
+0:36 What you can do
+1:48 Do it with MCP
+2:08 Outro
+
+MCP tools: crm_save_crm_call_workflow (writes)
+Sample prompt: "Save a workflow for venue owners with a follow-up call."
+
+#Duncit #CRM #AIcalls #dynamiccontent #workflowbuilder #arrows #entryconditions #MCP

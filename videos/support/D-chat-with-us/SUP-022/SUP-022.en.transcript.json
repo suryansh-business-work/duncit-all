@@ -1,0 +1,56 @@
+{
+  "id": "SUP-022",
+  "lang": "en",
+  "duration": 84.94,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.06,
+      "text": "At the top of the chat inbox, the person icon opens Create user account. It is a small form that creates a member account."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.72,
+      "end": 25,
+      "text": "A caller who has no app account can still be helped. You create the account, and they can log in afterwards and see their own history."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.66,
+      "end": 30.65,
+      "text": "An agent helping a new member, once the person agrees to have an account."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.3,
+      "end": 45.04,
+      "text": "Fill in the first name, an optional last name, the email, and an optional phone number with its extension. The temporary password needs at least eight characters, and you share it with the person safely."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.7,
+      "end": 61.03,
+      "text": "Create account stays disabled until the required fields are valid. After it, a message says the account was created, and a duplicate email shows the error from the server. I leave the form empty and close it."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.69,
+      "end": 78.67,
+      "text": "With MCP, support support create user makes the account. It asks for every missing field and never guesses. It takes a temporary password, so never type a real password into the chat. Check the tool description first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.34,
+      "end": 81.91,
+      "text": "Thanks for watching."
+    }
+  ]
+}

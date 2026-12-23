@@ -1,0 +1,154 @@
+{
+  "id": "CRM-034",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "लीड के अंदर (डिटेल पेज)"
+  },
+  "order": 22,
+  "language": "hi",
+  "summary": "लीड का matched Duncit अकाउंट और verifications, और उन्हें पढ़ने का MCP tool।",
+  "covers": [
+    {
+      "topic": "Verification टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "फ़ोन या ईमेल से मिलान",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "मिलान न होने का मतलब",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: क्या यह Duncit यूज़र है",
+      "start": 48.5,
+      "time": "0:48",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 66.57,
+  "title": "वेरिफिकेशन टैब और मैच्ड Duncit यूज़र",
+  "description": "दिखाता है कि लीड पहले से Duncit अकाउंट है या नहीं, फ़ोन या ईमेल से मिलान करके, और उस अकाउंट ने क्या verify किया है। इस लीड का अभी कोई मिलान नहीं है।",
+  "labels": [
+    "CRM",
+    "Verification",
+    "matched user",
+    "Duncit account",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.08,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.13,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.34,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 48.19,
+      "time": "0:48",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 61.56,
+      "time": "1:01",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_crm_lead_verifications",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Is this lead already a Duncit user?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-034.hi.1080p.mp4",
+    "CRM-034.hi.720p.mp4",
+    "CRM-034.hi.480p.mp4",
+    "CRM-034.hi.360p.mp4",
+    "CRM-034.hi.srt",
+    "CRM-034.hi.vtt",
+    "CRM-034.hi.transcript.txt",
+    "CRM-034.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-034.hi.1080p.mp4",
+      "bytes": 9366884
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-034.hi.720p.mp4",
+      "bytes": 4265430
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-034.hi.480p.mp4",
+      "bytes": 2345148
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-034.hi.360p.mp4",
+      "bytes": 1525589
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0: anchor \"lead\" not found in the hi narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T11:44:14.835Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "ONB-001",
+  "lang": "hi",
+  "duration": 128.56,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 19.59,
+      "text": "Duncit Onboarding पोर्टल में आपका स्वागत है, onboarding.duncit.com पर। यह स्टाफ डेस्क है जहाँ hosts, venues, e-commerce brands और club admins को रिव्यू करके onboard किया जाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.25,
+      "end": 32.73,
+      "text": "यह क्यों है? हर आवेदक की पूरी यात्रा एक ही जगह है: requests, पहचान और बैंक की जाँच, meetings, surveys और approvals, chats और spreadsheets की जगह।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 33.38,
+      "end": 61.74,
+      "text": "Onboarding managers इसे रोज़ इस्तेमाल करते हैं। रोल की जाँच सर्वर पर होती है, screen पर नहीं। यहाँ बिना Onboarding रोल वाला अकाउंट अंदर आने की कोशिश करता है। पेज खुलता है, और फिर उसे यह संदेश दिखाकर रोक दिया जाता है: आपके पास Duncit Onboarding का access नहीं है, कृपया अपने administrator से संपर्क करें। Access हमेशा admin देता है, रोल के ज़रिए।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 62.41,
+      "end": 73.42,
+      "text": "अब onboarding manager के तौर पर साइन इन करते हैं। अपना Duncit ईमेल और पासवर्ड डालिए, तीर वाला बटन दबाइए, और आप Dashboard पर पहुँच जाते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 74.47,
+      "end": 95.25,
+      "text": "साइडबार में सब कुछ है। Surveys, Meeting Schedule, Onboarding और Verification ग्रुप हैं जो खुलकर और पेज दिखाते हैं। Strategic Onboarding, External Lead Discovery, Onboarding Questions, Earn with Duncit, Integration Logs, APIs and Integrations और Settings अकेले पेज हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 95.91,
+      "end": 105.78,
+      "text": "ऊपर दाईं तरफ light और dark बदलिए, फिर अपने नाम पर क्लिक करके Profile खोलिए, जहाँ आप अपना अकाउंट मैनेज करते हैं और साइन आउट करते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 106.44,
+      "end": 122.29,
+      "text": "साइन इन, साइडबार या Profile के लिए कोई MCP tool नहीं है। साइन इन, कोड और token सिर्फ़ व्यक्ति के पास रहते हैं। आपके रोल mcp whoami tool से पढ़े जा सकते हैं, जो अगला वीडियो दिखाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 123.96,
+      "end": 126.06,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

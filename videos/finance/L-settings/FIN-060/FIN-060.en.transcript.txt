@@ -1,0 +1,20 @@
+GST Registration: charging GST on or off
+FIN-060 · EN
+
+[0:05] What it is
+On Default Deductions, the GST card decides if Duncit charges GST at all, with which GSTIN, and at what rate.
+
+[0:15] Why it exists
+Why does it exist? A business must not charge GST before it is registered. Once registered, it must charge the correct GST. One switch keeps both rules.
+
+[0:29] Who uses it
+Finance managers change it, with the chartered accountant’s advice.
+
+[0:34] What you can do
+The first line is a live status. Here it says that no GST is charged on new bills. Duncit is GST-registered is the switch. When it is off, no GST is charged and invoices carry no GSTIN. When it is on, you fill the GSTIN, fifteen characters long, which is printed on every tax invoice, and GST on tickets, a percent from zero to fifty. The ticket price stays the same, and the GST is taken out of it. If you turn it on without a GSTIN, a warning tells you that you would be collecting GST without one. And every change shows a note about what it does to the next bills. Save GST settings has its own button, and we do not press it.
+
+[1:25] Do it with MCP
+The MCP way: ask Claude whether Duncit is registered for GST and if GST is being charged now. It runs finance_gst_registration, read only. Changing it uses finance_update_gst_registration, and needs your yes.
+
+[1:44] Outro
+Next, Food Menu Defaults: GST on venue food. Thanks for watching.

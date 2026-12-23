@@ -1,0 +1,56 @@
+{
+  "id": "ONB-003",
+  "lang": "en",
+  "duration": 107.93,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 21.65,
+      "text": "These are the safety rules every MCP tool follows: your own roles, a saved reason on every write, a yes from you before consequential actions, and never invented values. The Tools page shows them for every tool."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 22.31,
+      "end": 32.84,
+      "text": "An AI must never do more than you could do by hand, and a person must always be able to see what it did. The server enforces this, not the screen."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 33.5,
+      "end": 38.41,
+      "text": "Anyone who connects an AI to Onboarding, and the managers who audit it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.07,
+      "end": 62.75,
+      "text": "A write tool asks for a reason of three to five hundred characters. A destructive one, like rejecting a host, refuses until you confirm. A missing required field gets a field level answer and nothing is saved. And a tool your role lacks is refused. There are limits too: thirty writes and two hundred forty reads a minute."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 63.4,
+      "end": 79.68,
+      "text": "Settings holds the kill switches: allow write tools can stop every write at once while reading keeps working, and the injection guard blocks arguments that look like hidden instructions. The Activity page then shows each call with the reason given."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 80.34,
+      "end": 101.66,
+      "text": "Try it with MCP. Ask the assistant to describe hosts reject host. It calls mcp describe tool and tells you it is destructive and needs a reason and your confirmation. Mcp my usage shows your own calls, and mcp audit tools checks the tool descriptions. Nothing is rejected."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 103.33,
+      "end": 104.91,
+      "text": "Thanks for watching."
+    }
+  ]
+}

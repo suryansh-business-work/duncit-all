@@ -1,0 +1,21 @@
+Manual logs with @mentions
+CRM-040 · EN
+
+[0:05] What it is
+Manual Logs holds free notes that staff write on a lead. They are rich text, grouped by day, newest first.
+
+[0:14] Why it exists
+The whole team shares context, with no chat screenshots.
+
+[0:19] Who uses it
+Sales people logging the result of a call for the team.
+
+[0:23] What you can do
+New log opens an editor. Type @ to tag a teammate, and they are notified. We only point at the button here, because a note is a real record.
+The time filter, All time by default, narrows the list. You can edit or delete your own note, and a super admin can delete any. A deleted note stays in the history without its words.
+
+[0:50] Do it with MCP
+With MCP, crm_add_crm_manual_log adds a note and crm_update_crm_manual_log edits one. Both write and ask for a reason. crm_delete_crm_manual_log asks you to confirm.
+
+[1:06] Outro
+Next, the Campaigns tab. Thanks for watching.

@@ -221,6 +221,814 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "FIN-002",
+   "playlist": "A",
+   "order": 2,
+   "path": "A-portal-level-tour-and-mcp-track/FIN-002",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Finance MCP: connect Claude or ChatGPT to the Finance connector",
+    "hi": "Finance MCP: Claude या ChatGPT को Finance कनेक्टर से जोड़ें"
+   },
+   "duration_seconds": {
+    "en": 128.07,
+    "hi": 133.57
+   },
+   "summary": {
+    "en": "A connector is a web address you paste into Claude or ChatGPT so the AI can use Duncit tools as you. This video shows the Finance connector address on the Duncit MCP console, how it differs from the one gateway address, how the sign-in and read or read-and-write choice work, and how to check who you are with mcp_whoami.",
+    "hi": "Connector एक वेब पता है जिसे आप Claude या ChatGPT में चिपकाते हैं ताकि AI आपके नाम से Duncit के tools इस्तेमाल कर सके। इस वीडियो में Duncit MCP कंसोल पर Finance connector का पता, उसका एक gateway पते से फ़र्क, साइन-इन और read या read-and-write का चुनाव, और mcp_whoami से यह जाँचना कि आप कौन हैं, दिखाया गया है।"
+   },
+   "tags": [
+    "Finance",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "setup"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_search_tools",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_list_tools",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.53,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 34.55,
+      "time": "0:34",
+      "title": "Who uses it"
+     },
+     {
+      "start": 43.76,
+      "time": "0:43",
+      "title": "What you can do"
+     },
+     {
+      "start": 101.97,
+      "time": "1:41",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 118.47,
+      "time": "1:58",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.4,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 35.45,
+      "time": "0:35",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 44.45,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 106.4,
+      "time": "1:46",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 124.59,
+      "time": "2:04",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Finance connector is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why use it",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who can connect",
+      "start": 34.9,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "Find the URL, sign in, choose the access",
+      "start": 44.1,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: mcp_whoami, mcp_search_tools",
+      "start": 102.3,
+      "time": "1:42",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Finance connector क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों इस्तेमाल करें",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन जोड़ सकता है",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s03"
+     },
+     {
+      "topic": "URL खोजें, साइन इन करें, एक्सेस चुनें",
+      "start": 44.8,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: mcp_whoami, mcp_search_tools",
+      "start": 106.7,
+      "time": "1:46",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-003",
+   "playlist": "A",
+   "order": 3,
+   "path": "A-portal-level-tour-and-mcp-track/FIN-003",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Finance MCP safety: reason, confirmation and server permissions",
+    "hi": "Finance MCP सेफ़्टी: वजह, कन्फर्मेशन और सर्वर परमिशन"
+   },
+   "duration_seconds": {
+    "en": 126.03,
+    "hi": 134.5
+   },
+   "summary": {
+    "en": "Three guards protect every Finance tool: server-side permissions, a written reason on every change, and your clear yes before money moves. This video shows the guards in the Duncit MCP console, where every call is logged with its person, tool, risk, outcome and reason, and explains what is deliberately not a tool.",
+    "hi": "हर Finance tool की तीन सुरक्षा हैं: सर्वर-साइड परमिशन, हर बदलाव पर लिखी हुई वजह, और पैसा हिलने से पहले आपकी साफ़ हाँ। इस वीडियो में Duncit MCP कंसोल में ये सुरक्षा दिखाई गई हैं, जहाँ हर कॉल व्यक्ति, tool, जोखिम, नतीजे और वजह के साथ लॉग होती है, और यह भी कि क्या जानबूझकर tool नहीं है।"
+   },
+   "tags": [
+    "Finance",
+    "MCP",
+    "safety",
+    "confirmation",
+    "permissions",
+    "audit"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payments_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_refund_payment",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.89,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.18,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.69,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 92.41,
+      "time": "1:32",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 117.35,
+      "time": "1:57",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.71,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 34.75,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.28,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 99.85,
+      "time": "1:39",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 126.32,
+      "time": "2:06",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The three guards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why an AI must not move money alone",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Every Finance user",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Reading the activity log and the guards",
+      "start": 38,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: the refusal",
+      "start": 92.7,
+      "time": "1:32",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "तीन सुरक्षा",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "AI अकेले पैसा क्यों न हिलाए",
+      "start": 22,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "हर Finance यूज़र",
+      "start": 35.1,
+      "time": "0:35",
+      "seg": "s03"
+     },
+     {
+      "topic": "Activity लॉग और सुरक्षा",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: मना करना",
+      "start": 100.2,
+      "time": "1:40",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-004",
+   "playlist": "A",
+   "order": 4,
+   "path": "A-portal-level-tour-and-mcp-track/FIN-004",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Finance MCP flagship 1: where did this pod’s money go?",
+    "hi": "Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया?"
+   },
+   "duration_seconds": {
+    "en": 126.5,
+    "hi": 134.97
+   },
+   "summary": {
+    "en": "One question to Claude returns a pod’s five-row money split, host, venue, club admin, Duncit commission and fees, and government GST, and says if it is reconciled. This video shows the same split on the Pod Finance screen, and then the dashboard figures, so you can compare the AI answer with the portal.",
+    "hi": "Claude से एक सवाल एक pod का पाँच-पंक्ति वाला पैसे का बँटवारा देता है: host, venue, club admin, Duncit commission और fees, और सरकारी GST, और बताता है कि हिसाब मिलता है या नहीं। इस वीडियो में वही बँटवारा Pod Finance स्क्रीन पर और फिर डैशबोर्ड के आँकड़े दिखाए गए हैं, ताकि आप AI के जवाब को पोर्टल से मिला सकें।"
+   },
+   "tags": [
+    "Finance",
+    "MCP",
+    "pod money split",
+    "reconciled",
+    "dashboard",
+    "flagship"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_money_split",
+     "mode": "R"
+    },
+    {
+     "name": "finance_pod_finance_breakdown",
+     "mode": "R"
+    },
+    {
+     "name": "finance_finance_dashboard_stats",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.4,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.86,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.33,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 97.01,
+      "time": "1:37",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 117.76,
+      "time": "1:57",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.07,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.94,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.56,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 104.07,
+      "time": "1:44",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 126.77,
+      "time": "2:06",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "One question, five rows",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why ask instead of opening pages",
+      "start": 17.7,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Managers and analysts",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Compare the answer with the portal",
+      "start": 37.6,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: pods_money_split",
+      "start": 97.3,
+      "time": "1:37",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "एक सवाल, पाँच पंक्तियाँ",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पेज खोलने की जगह पूछें क्यों",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Manager और analyst",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "जवाब को पोर्टल से मिलाएँ",
+      "start": 39.9,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: pods_money_split",
+      "start": 104.4,
+      "time": "1:44",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-005",
+   "playlist": "A",
+   "order": 5,
+   "path": "A-portal-level-tour-and-mcp-track/FIN-005",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Finance MCP flagship 2: investigate a failed payment",
+    "hi": "Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच"
+   },
+   "duration_seconds": {
+    "en": 110.8,
+    "hi": 114.7
+   },
+   "summary": {
+    "en": "A buyer paid but did not get a booking. This video shows how Claude can list recent failed payments, read one case and its events, ask for the AI summary and a refund preview, and stop at the confirmation, while the Failed Payments screen shows the same case. No refund was started.",
+    "hi": "एक ग्राहक ने पेमेंट किया पर उसे बुकिंग नहीं मिली। इस वीडियो में दिखाया गया है कि Claude हाल के फ़ेल पेमेंट कैसे लिस्ट कर सकता है, एक केस और उसकी घटनाएँ पढ़ सकता है, AI summary और रिफंड preview माँग सकता है, और कन्फर्मेशन पर रुक सकता है, जबकि Failed Payments स्क्रीन वही केस दिखाती है। कोई रिफंड शुरू नहीं हुआ।"
+   },
+   "tags": [
+    "Finance",
+    "MCP",
+    "failed payments",
+    "refund preview",
+    "AI summary",
+    "flagship"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_failed_payments_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_failed_payment",
+     "mode": "R"
+    },
+    {
+     "name": "finance_failed_payment_events",
+     "mode": "R"
+    },
+    {
+     "name": "finance_failed_payment_refund_preview",
+     "mode": "R"
+    },
+    {
+     "name": "finance_summarize_failed_payment",
+     "mode": "W"
+    },
+    {
+     "name": "finance_initiate_failed_payment_refund",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.53,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.67,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.36,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.49,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 101.13,
+      "time": "1:41",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.04,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.94,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.95,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 78.56,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 105.82,
+      "time": "1:45",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "An AI-led review of a failed checkout",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why evidence first",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 26,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Ask, read, preview and stop",
+      "start": 31.7,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: failed payment tools",
+      "start": 74.8,
+      "time": "1:14",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "फ़ेल चेकआउट की AI-आधारित जाँच",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पहले सबूत क्यों",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "पूछिए, पढ़िए, preview देखिए और रुकिए",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: failed payment tools",
+      "start": 78.9,
+      "time": "1:18",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -361,6 +1169,406 @@
    "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
    "start": 114.6,
    "time": "1:54",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "What the Finance connector is",
+   "language": "en",
+   "video": "FIN-002",
+   "title": "Finance MCP: connect Claude or ChatGPT to the Finance connector",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Why use it",
+   "language": "en",
+   "video": "FIN-002",
+   "title": "Finance MCP: connect Claude or ChatGPT to the Finance connector",
+   "start": 20.8,
+   "time": "0:20",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Who can connect",
+   "language": "en",
+   "video": "FIN-002",
+   "title": "Finance MCP: connect Claude or ChatGPT to the Finance connector",
+   "start": 34.9,
+   "time": "0:34",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Find the URL, sign in, choose the access",
+   "language": "en",
+   "video": "FIN-002",
+   "title": "Finance MCP: connect Claude or ChatGPT to the Finance connector",
+   "start": 44.1,
+   "time": "0:44",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_whoami, mcp_search_tools",
+   "language": "en",
+   "video": "FIN-002",
+   "title": "Finance MCP: connect Claude or ChatGPT to the Finance connector",
+   "start": 102.3,
+   "time": "1:42",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Finance connector क्या है",
+   "language": "hi",
+   "video": "FIN-002",
+   "title": "Finance MCP: Claude या ChatGPT को Finance कनेक्टर से जोड़ें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "क्यों इस्तेमाल करें",
+   "language": "hi",
+   "video": "FIN-002",
+   "title": "Finance MCP: Claude या ChatGPT को Finance कनेक्टर से जोड़ें",
+   "start": 20.7,
+   "time": "0:20",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "कौन जोड़ सकता है",
+   "language": "hi",
+   "video": "FIN-002",
+   "title": "Finance MCP: Claude या ChatGPT को Finance कनेक्टर से जोड़ें",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "URL खोजें, साइन इन करें, एक्सेस चुनें",
+   "language": "hi",
+   "video": "FIN-002",
+   "title": "Finance MCP: Claude या ChatGPT को Finance कनेक्टर से जोड़ें",
+   "start": 44.8,
+   "time": "0:44",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_whoami, mcp_search_tools",
+   "language": "hi",
+   "video": "FIN-002",
+   "title": "Finance MCP: Claude या ChatGPT को Finance कनेक्टर से जोड़ें",
+   "start": 106.7,
+   "time": "1:46",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "The three guards",
+   "language": "en",
+   "video": "FIN-003",
+   "title": "Finance MCP safety: reason, confirmation and server permissions",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Why an AI must not move money alone",
+   "language": "en",
+   "video": "FIN-003",
+   "title": "Finance MCP safety: reason, confirmation and server permissions",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Every Finance user",
+   "language": "en",
+   "video": "FIN-003",
+   "title": "Finance MCP safety: reason, confirmation and server permissions",
+   "start": 31.5,
+   "time": "0:31",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Reading the activity log and the guards",
+   "language": "en",
+   "video": "FIN-003",
+   "title": "Finance MCP safety: reason, confirmation and server permissions",
+   "start": 38,
+   "time": "0:37",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: the refusal",
+   "language": "en",
+   "video": "FIN-003",
+   "title": "Finance MCP safety: reason, confirmation and server permissions",
+   "start": 92.7,
+   "time": "1:32",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "तीन सुरक्षा",
+   "language": "hi",
+   "video": "FIN-003",
+   "title": "Finance MCP सेफ़्टी: वजह, कन्फर्मेशन और सर्वर परमिशन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "AI अकेले पैसा क्यों न हिलाए",
+   "language": "hi",
+   "video": "FIN-003",
+   "title": "Finance MCP सेफ़्टी: वजह, कन्फर्मेशन और सर्वर परमिशन",
+   "start": 22,
+   "time": "0:22",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "हर Finance यूज़र",
+   "language": "hi",
+   "video": "FIN-003",
+   "title": "Finance MCP सेफ़्टी: वजह, कन्फर्मेशन और सर्वर परमिशन",
+   "start": 35.1,
+   "time": "0:35",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Activity लॉग और सुरक्षा",
+   "language": "hi",
+   "video": "FIN-003",
+   "title": "Finance MCP सेफ़्टी: वजह, कन्फर्मेशन और सर्वर परमिशन",
+   "start": 42.6,
+   "time": "0:42",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: मना करना",
+   "language": "hi",
+   "video": "FIN-003",
+   "title": "Finance MCP सेफ़्टी: वजह, कन्फर्मेशन और सर्वर परमिशन",
+   "start": 100.2,
+   "time": "1:40",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "One question, five rows",
+   "language": "en",
+   "video": "FIN-004",
+   "title": "Finance MCP flagship 1: where did this pod’s money go?",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Why ask instead of opening pages",
+   "language": "en",
+   "video": "FIN-004",
+   "title": "Finance MCP flagship 1: where did this pod’s money go?",
+   "start": 17.7,
+   "time": "0:17",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Managers and analysts",
+   "language": "en",
+   "video": "FIN-004",
+   "title": "Finance MCP flagship 1: where did this pod’s money go?",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Compare the answer with the portal",
+   "language": "en",
+   "video": "FIN-004",
+   "title": "Finance MCP flagship 1: where did this pod’s money go?",
+   "start": 37.6,
+   "time": "0:37",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: pods_money_split",
+   "language": "en",
+   "video": "FIN-004",
+   "title": "Finance MCP flagship 1: where did this pod’s money go?",
+   "start": 97.3,
+   "time": "1:37",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "एक सवाल, पाँच पंक्तियाँ",
+   "language": "hi",
+   "video": "FIN-004",
+   "title": "Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया?",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "पेज खोलने की जगह पूछें क्यों",
+   "language": "hi",
+   "video": "FIN-004",
+   "title": "Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया?",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Manager और analyst",
+   "language": "hi",
+   "video": "FIN-004",
+   "title": "Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया?",
+   "start": 30.2,
+   "time": "0:30",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "जवाब को पोर्टल से मिलाएँ",
+   "language": "hi",
+   "video": "FIN-004",
+   "title": "Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया?",
+   "start": 39.9,
+   "time": "0:39",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: pods_money_split",
+   "language": "hi",
+   "video": "FIN-004",
+   "title": "Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया?",
+   "start": 104.4,
+   "time": "1:44",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "An AI-led review of a failed checkout",
+   "language": "en",
+   "video": "FIN-005",
+   "title": "Finance MCP flagship 2: investigate a failed payment",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Why evidence first",
+   "language": "en",
+   "video": "FIN-005",
+   "title": "Finance MCP flagship 2: investigate a failed payment",
+   "start": 15.8,
+   "time": "0:15",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-005",
+   "title": "Finance MCP flagship 2: investigate a failed payment",
+   "start": 26,
+   "time": "0:25",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Ask, read, preview and stop",
+   "language": "en",
+   "video": "FIN-005",
+   "title": "Finance MCP flagship 2: investigate a failed payment",
+   "start": 31.7,
+   "time": "0:31",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: failed payment tools",
+   "language": "en",
+   "video": "FIN-005",
+   "title": "Finance MCP flagship 2: investigate a failed payment",
+   "start": 74.8,
+   "time": "1:14",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "फ़ेल चेकआउट की AI-आधारित जाँच",
+   "language": "hi",
+   "video": "FIN-005",
+   "title": "Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "पहले सबूत क्यों",
+   "language": "hi",
+   "video": "FIN-005",
+   "title": "Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच",
+   "start": 18.3,
+   "time": "0:18",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-005",
+   "title": "Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच",
+   "start": 30.2,
+   "time": "0:30",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "पूछिए, पढ़िए, preview देखिए और रुकिए",
+   "language": "hi",
+   "video": "FIN-005",
+   "title": "Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच",
+   "start": 36.3,
+   "time": "0:36",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: failed payment tools",
+   "language": "hi",
+   "video": "FIN-005",
+   "title": "Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच",
+   "start": 78.9,
+   "time": "1:18",
    "playlist": "A",
    "playlist_name": "Portal level: Tour and MCP track"
   }

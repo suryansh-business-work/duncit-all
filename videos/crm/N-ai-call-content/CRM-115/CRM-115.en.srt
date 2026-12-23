@@ -1,0 +1,150 @@
+1
+00:00:05,857 --> 00:00:10,500
+The second half of the builder is the
+logic: the entry conditions that tell the
+
+2
+00:00:10,520 --> 00:00:14,250
+AI when to pick a workflow,
+the arrows between the steps,
+
+3
+00:00:14,269 --> 00:00:17,607
+and the list of mistakes to fix before you
+can save.
+
+4
+00:00:18,403 --> 00:00:23,346
+Arrows decide which way a call goes,
+and entry conditions decide whether this
+
+5
+00:00:23,366 --> 00:00:25,403
+workflow is used at all.
+
+6
+00:00:26,066 --> 00:00:29,291
+Get them right and the AI takes the right
+path.
+
+7
+00:00:30,083 --> 00:00:35,608
+Sales operations and CRM managers who
+finish a workflow before it goes live.
+
+8
+00:00:36,404 --> 00:00:41,821
+At the top, Entry conditions is where you
+say, in plain words, when the AI should
+
+9
+00:00:41,842 --> 00:00:43,129
+pick this workflow.
+
+10
+00:00:43,792 --> 00:00:46,442
+Entry conditions and the name are
+required.
+
+11
+00:00:47,116 --> 00:00:52,234
+The Active switch decides whether the AI
+is offered it, and Save workflow sits
+
+12
+00:00:52,254 --> 00:00:53,342
+beside it.
+
+13
+00:00:54,083 --> 00:00:58,496
+Select a step on the canvas and the panel
+lists the arrows leaving it.
+
+14
+00:00:59,071 --> 00:01:03,071
+The Ask step has two, each with the
+condition for taking it.
+
+15
+00:01:03,646 --> 00:01:05,396
+The bin deletes an arrow.
+
+16
+00:01:06,058 --> 00:01:10,533
+To draw a new one, pick a step in Connect
+to, then press Add arrow.
+
+17
+00:01:11,330 --> 00:01:14,798
+Press an arrow in the list,
+or the arrow on the canvas,
+
+18
+00:01:14,818 --> 00:01:16,305
+to edit its condition.
+
+19
+00:01:17,005 --> 00:01:21,697
+When a step has several arrows,
+each one needs a condition in plain words,
+
+20
+00:01:21,717 --> 00:01:24,167
+so the AI knows which one to take.
+
+21
+00:01:24,967 --> 00:01:29,229
+If something is wrong, Save workflow
+refuses and shows where.
+
+22
+00:01:29,917 --> 00:01:34,597
+Here we delete the arrow out of Earlier
+calls, so most of the drawing can no
+
+23
+00:01:34,617 --> 00:01:37,530
+longer be reached, and press Save
+workflow.
+
+24
+00:01:38,192 --> 00:01:42,610
+The page says: fix the highlighted steps
+and arrows before saving,
+
+25
+00:01:42,630 --> 00:01:46,054
+and each step that cannot be reached is
+marked in red.
+
+26
+00:01:46,730 --> 00:01:48,005
+Nothing is sent.
+
+27
+00:01:48,808 --> 00:01:54,333
+With MCP, ask: save a workflow for venue
+owners with a follow-up call.
+
+28
+00:01:54,996 --> 00:02:00,201
+crm_save_crm_call_workflow takes the name,
+the entry conditions and the whole
+
+29
+00:02:00,221 --> 00:02:03,021
+drawing, and checks it like the builder
+does.
+
+30
+00:02:03,721 --> 00:02:06,958
+A mistake comes back naming the step or
+arrow.
+
+31
+00:02:08,772 --> 00:02:11,560
+Next, test a workflow with a real lead.
+
+32
+00:02:12,222 --> 00:02:13,660
+Thanks for watching.

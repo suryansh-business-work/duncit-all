@@ -8,7 +8,7 @@ server downloads each finished segment, stores it, and deletes it here.
 
 The API server is its only client, over a private Docker network
 (`meeting-net`), with a shared secret on every request. It has no public port.
-Staging only for now (`deploy/docker-compose.staging.yml`).
+Runs in staging (`deploy/docker-compose.staging.yml`) and production (`deploy/docker-compose.yml`), each with its own key.
 
 ## How a session runs
 
@@ -103,7 +103,7 @@ a restart of the container removes everything.
 
 | Variable | Default | |
 |---|---|---|
-| `MEETING_WORKER_SECRET` | (required, 32+ characters) | Shared with the API server; the deploy derives it from the stack's JWT secret (HMAC of `duncit-meeting-worker-v1`) and writes `/opt/duncit-staging/meeting-worker.env` for both containers |
+| `MEETING_WORKER_SECRET` | (required, 32+ characters) | Shared with the API server; the deploy derives it from the stack's own JWT secret (HMAC of `duncit-meeting-worker-v1`) and writes `meeting-worker.env` in the stack directory (`/opt/duncit-staging` or `/opt/duncit`) for both containers |
 | `MAX_SESSIONS` | `1` | Calls at once (each is a Chromium) |
 | `WORK_DIR` | `/work` | Recordings, under `sessions/<id>/` |
 | `MIN_FREE_MB` | `2048` | Below this, new sessions get `507 DISK_FULL` |
@@ -113,12 +113,12 @@ a restart of the container removes everything.
 | `FFMPEG_PATH` / `PACTL_PATH` | `ffmpeg` / `pactl` | |
 | `PORT` | `2070` | |
 
-The API server reads `MEETING_WORKER_URL` (`http://meeting-worker:2070` on
-staging) and `MEETING_WORKER_SECRET`.
+The API server reads `MEETING_WORKER_URL` (`http://meeting-worker:2070` in
+both stacks) and `MEETING_WORKER_SECRET`.
 
 ## Limits
 
-The staging container is capped at 2 CPUs, 3 GB memory (no swap), 1 GB
+Each stack's container is capped at 2 CPUs, 3 GB memory (no swap), 1 GB
 `/dev/shm` and 1024 processes. One call is a headful Chromium decoding the
 call's media: keep `MAX_SESSIONS` at 1 per 2 CPUs / 3 GB.
 

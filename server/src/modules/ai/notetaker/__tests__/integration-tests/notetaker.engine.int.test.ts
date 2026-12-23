@@ -38,7 +38,7 @@ import { syncAllCalendars } from '../../notetaker.calendar';
 import { NotetakerMeetingModel } from '../../notetaker.model';
 import { NotetakerSettingsModel, NOTETAKER_DEFAULTS, type NotetakerSettingsValues } from '../../notetakerSettings.model';
 import { notetakerSettingsService } from '../../notetakerSettings.service';
-import { follow, followLive, joinBlocker, queueDue, startNext, tick } from '../../notetaker.runner';
+import { expireQueued, follow, followLive, joinBlocker, queueDue, startNext, tick } from '../../notetaker.runner';
 import { applyRetention, deleteAudio, finishProcessing, makeNotes, purgeMeeting } from '../../notetaker.finish';
 import { canReadSegment, onSegmentCompleted, onSegmentFailed, storeAndTranscribe } from '../../notetaker.speech';
 import { meetingLines } from '../../notetaker.transcript';
@@ -147,6 +147,50 @@ describe('queue and join', () => {
     expect(warn).toHaveBeenCalledWith('notetaker', 'worker-load', expect.anything());
     expect((await reloadMeeting(m._id)).status).toBe('QUEUED');
     expect(worker.start).not.toHaveBeenCalled();
+  });
+
+  it('says on the waiting meeting why it waits, once per wait, whatever held it back', async () => {
+    const m = await createMeeting({ status: 'QUEUED', scheduled_at: new Date() });
+    mockHost.cpu = 95;
+    expect(await startNext(ON)).toBe('PAUSED');
+    mockHost.cpu = 96;
+    expect(await startNext(ON)).toBe('PAUSED');
+    const held = (await reloadMeeting(m._id)).events.filter((e) => e.action === 'WAITING');
+    expect(held).toHaveLength(1);
+    expect(held[0]).toMatchObject({ by: 'system', note: 'The server CPU is at 95% (limit 85%).' });
+    const refused = await createMeeting({ status: 'QUEUED', scheduled_at: new Date(Date.now() - 60_000) });
+    mockHost.cpu = 10;
+    worker.start.mockRejectedValue(new WorkerRefusal('AT_CAPACITY', 'The worker is full.', 429));
+    expect(await startNext(ON)).toBe('PAUSED');
+    expect(await startNext(ON)).toBe('PAUSED');
+    worker.start.mockReset();
+    expect((await reloadMeeting(refused._id)).events.filter((e) => e.action === 'WAITING').map((e) => e.note)).toEqual(['The worker is full.']);
+  });
+
+  it('fails a meeting that waited past its time, with the reason it was held back, and leaves the rest', async () => {
+    const old = new Date(Date.now() - 31 * 60_000);
+    const held = await createMeeting({ status: 'QUEUED', scheduled_at: old, events: [{ at: old, action: 'WAITING', by: 'system', note: 'The meeting worker is not reachable.' }] });
+    const bare = await createMeeting({ status: 'QUEUED', scheduled_at: old });
+    const fresh = await createMeeting({ status: 'QUEUED', scheduled_at: new Date(Date.now() - 29 * 60_000) });
+    const scheduled = await createMeeting({ status: 'SCHEDULED', scheduled_at: old });
+    const recording = await createMeeting({ status: 'RECORDING', scheduled_at: old });
+    expect(await expireQueued()).toBe(2);
+    const failed = await reloadMeeting(held._id);
+    expect(failed).toMatchObject({ status: 'FAILED', failure_code: 'QUEUE_EXPIRED', failure_reason: 'The bot could not join: the meeting waited 30 minutes in the queue. The meeting worker is not reachable.' });
+    expect(failed.events.at(-1)).toMatchObject({ action: 'FAILED', by: 'system' });
+    expect((await reloadMeeting(bare._id)).failure_reason).toBe('The bot could not join: the meeting waited 30 minutes in the queue.');
+    expect([(await reloadMeeting(fresh._id)).status, (await reloadMeeting(scheduled._id)).status, (await reloadMeeting(recording._id)).status]).toEqual(['QUEUED', 'SCHEDULED', 'RECORDING']);
+    expect(await expireQueued()).toBe(0);
+  });
+
+  it('does not fail a meeting that was sent to the bot while the expiry was looking', async () => {
+    const m = await createMeeting({ status: 'QUEUED', scheduled_at: new Date(Date.now() - 31 * 60_000) });
+    const snapshot = await NotetakerMeetingModel.findById(m._id).lean();
+    await NotetakerMeetingModel.updateOne({ _id: m._id }, { $set: { status: 'JOINING' } });
+    const find = jest.spyOn(NotetakerMeetingModel, 'find').mockReturnValueOnce({ lean: async () => [snapshot] } as never);
+    expect(await expireQueued()).toBe(0);
+    find.mockRestore();
+    expect((await reloadMeeting(m._id)).status).toBe('JOINING');
   });
 
   it('sends the bot to the oldest queued meeting under its console name', async () => {
@@ -323,6 +367,17 @@ describe('following the bot', () => {
     worker.start.mockResolvedValueOnce(session());
     await tick();
     expect((await reloadMeeting(due._id)).status).toBe('JOINING');
+  });
+
+  it('lets a long-waiting meeting expire on the same tick, before the bot is sent to anyone', async () => {
+    await NotetakerSettingsModel.create({ key: 'default', values: ON });
+    const stale = await createMeeting({ status: 'QUEUED', scheduled_at: new Date(Date.now() - 45 * 60_000) });
+    const live = await createMeeting({ status: 'QUEUED', scheduled_at: new Date() });
+    worker.start.mockResolvedValueOnce(session());
+    await tick();
+    expect((await reloadMeeting(stale._id)).failure_code).toBe('QUEUE_EXPIRED');
+    expect((await reloadMeeting(live._id)).status).toBe('JOINING');
+    expect(worker.start).toHaveBeenCalledTimes(1);
   });
 });
 

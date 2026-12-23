@@ -10,6 +10,7 @@ import { Types } from 'mongoose';
 jest.mock('@services/openai/openai.client', () => ({ ...jest.requireActual('@services/openai/openai.client'), openaiChat: jest.fn() }));
 jest.mock('@modules/ai/prompt/prompt.service', () => ({ ...jest.requireActual('@modules/ai/prompt/prompt.service'), resolvePrompt: jest.fn() }));
 jest.mock('@modules/crm/manualLog/manualLog.service', () => ({ manualLogService: { create: jest.fn() } }));
+jest.mock('../../notetaker.worker.client', () => ({ ...jest.requireActual('../../notetaker.worker.client'), workerUnavailableReason: jest.fn() }));
 
 import { openaiChat } from '@services/openai/openai.client';
 import { resolvePrompt } from '@modules/ai/prompt/prompt.service';
@@ -22,12 +23,14 @@ import { TranscriptModel } from '@modules/ai/speech/transcript/transcript.model'
 import type { AuthUser, GraphQLContext } from '@context';
 import { notetakerResolvers } from '../../graphql/notetaker.resolver';
 import { NotetakerMeetingModel } from '../../notetaker.model';
+import { workerUnavailableReason } from '../../notetaker.worker.client';
 import { NOTETAKER_DEFAULTS, NotetakerSettingsModel } from '../../notetakerSettings.model';
 import { createMeeting, OWNER, piece, reloadMeeting } from '../notetaker.fixtures';
 
 const { Query: Q, Mutation: M } = notetakerResolvers;
 const createLog = manualLogService.create as jest.Mock;
 const chat = openaiChat as jest.Mock;
+const workerReason = workerUnavailableReason as jest.Mock;
 
 const user = (roles: string[], id = new Types.ObjectId()): AuthUser => ({ id: String(id), roles, email: null });
 const ctx = (who: AuthUser | null) => ({ user: who }) as unknown as GraphQLContext;
@@ -65,6 +68,7 @@ beforeEach(async () => {
   (resolvePrompt as jest.Mock).mockResolvedValue({ content: 'P', model: '' });
   chat.mockResolvedValue({ ok: true, content: NOTES_JSON, model: 'm', usage: {} });
   createLog.mockResolvedValue({ id: 'log-1' });
+  workerReason.mockResolvedValue('');
 });
 
 describe('scheduling', () => {
@@ -185,6 +189,20 @@ describe('who sees and changes what', () => {
 });
 
 describe('the bot’s lifecycle', () => {
+  it('takes no meeting while the worker is not ready, and leaves a scheduled one where it was', async () => {
+    const m = await createMeeting({ source: 'CRM', status: 'SCHEDULED', scheduled_at: new Date(Date.now() + 86_400_000) });
+    workerReason.mockResolvedValue('The meeting worker is not set up yet. Ask Tech to set it up.');
+    const refused = { extensions: { code: 'BAD_USER_INPUT' }, message: 'The meeting worker is not set up yet. Ask Tech to set it up.' };
+    const before = await NotetakerMeetingModel.countDocuments();
+    expect(await errorOf(schedule(OWNER_CRM, {}))).toMatchObject(refused);
+    expect(await errorOf(schedule(OWNER_CRM, { scheduled_at: new Date(Date.now() + 3_600_000).toISOString() }))).toMatchObject(refused);
+    expect(await NotetakerMeetingModel.countDocuments()).toBe(before);
+    expect(await errorOf(M.joinNotetakerNow(null, { id: String(m._id) }, ctx(OWNER_CRM)))).toMatchObject(refused);
+    expect((await reloadMeeting(m._id)).status).toBe('SCHEDULED');
+    workerReason.mockResolvedValue('');
+    expect((await M.joinNotetakerNow(null, { id: String(m._id) }, ctx(OWNER_CRM))).status).toBe('QUEUED');
+  });
+
   it('sends a scheduled meeting now, and refuses one that moved on or whose console is off', async () => {
     const m = await createMeeting({ source: 'CRM', status: 'SCHEDULED', scheduled_at: new Date(Date.now() + 86_400_000) });
     const view = await M.joinNotetakerNow(null, { id: String(m._id) }, ctx(OWNER_CRM));
@@ -327,6 +345,15 @@ describe('availability, settings and health', () => {
     await NotetakerSettingsModel.updateOne({ key: 'default' }, { $set: { 'values.enabled': false } });
     expect(await Q.notetakerAvailability(null, { source: 'CRM' }, ctx(OWNER_CRM))).toMatchObject({ enabled: false, reason: 'The Notetaker is switched off. Ask Tech to switch it on.' });
     expect(await errorOf(Q.notetakerAvailability(null, { source: 'AI' }, ctx(OWNER_CRM)))).toMatchObject({ extensions: { code: 'FORBIDDEN' } });
+  });
+
+  it('keeps a console off, with the reason, while the worker is not ready, and does not ask the worker when it is switched off', async () => {
+    workerReason.mockResolvedValue('The meeting worker is not answering right now. Try again in a few minutes.');
+    expect(await Q.notetakerAvailability(null, { source: 'CRM' }, ctx(OWNER_CRM))).toMatchObject({ enabled: false, reason: 'The meeting worker is not answering right now. Try again in a few minutes.' });
+    expect(workerReason).toHaveBeenCalledTimes(1);
+    await NotetakerSettingsModel.updateOne({ key: 'default' }, { $set: { 'values.enabled': false } });
+    expect(await Q.notetakerAvailability(null, { source: 'CRM' }, ctx(OWNER_CRM))).toMatchObject({ enabled: false, reason: 'The Notetaker is switched off. Ask Tech to switch it on.' });
+    expect(workerReason).toHaveBeenCalledTimes(1);
   });
 
   it('lets only Tech read and change the settings and read the health', async () => {

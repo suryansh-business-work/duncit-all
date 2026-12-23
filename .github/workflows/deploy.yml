@@ -2571,12 +2571,11 @@ jobs:
               --push .
 
   # The Meeting Notetaker capture worker: a standalone npm project
-  # (services/meeting-worker/README.md). STAGING ONLY for now: the production
-  # compose has no meeting-worker service, so a production run skips this job
-  # and never asks redeploy.sh to start it.
+  # (services/meeting-worker/README.md). Built for staging and production alike:
+  # both composes run it, each with its own key (meeting-worker.env).
   build-meeting-worker:
     needs: changes
-    if: ${{ !cancelled() && !failure() && github.ref_name == 'staging' && (needs.changes.outputs.meeting_worker == 'true' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.meeting_worker == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -2875,16 +2874,15 @@ jobs:
             echo "::add-mask::${SIMULATOR_SECRET}"
           fi
           printf 'NODE_ENV=production\nSIMULATOR_SECRET=%s\n' "${SIMULATOR_SECRET}" > /tmp/simulator.env
-          # The key the API server and the Meeting Notetaker worker share (staging only, like the
-          # worker itself), derived the same way. One file, given to both containers by compose.
-          if [ "${{ github.ref_name }}" = "staging" ]; then
-            MEETING_WORKER_SECRET=""
-            if [ -n "${JWT_SECRET}" ]; then
-              MEETING_WORKER_SECRET="$(printf '%s' 'duncit-meeting-worker-v1' | openssl dgst -sha256 -hmac "${JWT_SECRET}" -r | cut -d' ' -f1)"
-              echo "::add-mask::${MEETING_WORKER_SECRET}"
-            fi
-            printf 'MEETING_WORKER_SECRET=%s\n' "${MEETING_WORKER_SECRET}" > /tmp/meeting-worker.env
+          # The key the API server and the Meeting Notetaker worker share, derived the same
+          # way (per environment: each stack's own JWT secret). One file, given to both
+          # containers by compose.
+          MEETING_WORKER_SECRET=""
+          if [ -n "${JWT_SECRET}" ]; then
+            MEETING_WORKER_SECRET="$(printf '%s' 'duncit-meeting-worker-v1' | openssl dgst -sha256 -hmac "${JWT_SECRET}" -r | cut -d' ' -f1)"
+            echo "::add-mask::${MEETING_WORKER_SECRET}"
           fi
+          printf 'MEETING_WORKER_SECRET=%s\n' "${MEETING_WORKER_SECRET}" > /tmp/meeting-worker.env
           envsubst '$DOCKERHUB_USERNAME' < "${{ env.COMPOSE_SRC }}" > /tmp/docker-compose.yml
           # OpenWA 0.19+ refuses a production boot when API_MASTER_KEY is shorter
           # than 32 characters. A short secret is stretched for the GATEWAY only
@@ -3095,14 +3093,12 @@ jobs:
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 /tmp/simulator.env \
             deploy/simulator-seccomp.json \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/
-          # Staging only: the staging compose hands it to the server and the meeting worker.
-          if [ "${{ github.ref_name }}" = "staging" ]; then
-            with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 /tmp/meeting-worker.env \
-              ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/meeting-worker.env
-            with_retry ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
-              ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
-              "chmod 600 ${{ env.STACK_DIR }}/meeting-worker.env"
-          fi
+          # Both composes hand it to the server and the meeting worker.
+          with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 /tmp/meeting-worker.env \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/meeting-worker.env
+          with_retry ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "chmod 600 ${{ env.STACK_DIR }}/meeting-worker.env"
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 /tmp/open-wa.env \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/open-wa.env
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 /tmp/lite.env \

@@ -5,7 +5,7 @@
  * the bot is in, and bring each finished piece of audio home to be transcribed.
  */
 import { logs } from '@observability/log';
-import { LIVE_STATUSES } from './notetaker.constants';
+import { LIVE_STATUSES, QUEUE_EXPIRY_MS } from './notetaker.constants';
 import { NotetakerMeetingModel, type LeanNotetakerMeeting, type NotetakerSegment } from './notetaker.model';
 import { notetakerSettingsService } from './notetakerSettings.service';
 import type { NotetakerSettingsValues } from './notetakerSettings.model';
@@ -26,6 +26,31 @@ export async function queueDue(settings: NotetakerSettingsValues, now = new Date
   return res.modifiedCount;
 }
 
+/**
+ * A meeting that waited longer than QUEUE_EXPIRY_MS past its time fails with the last reason it
+ * was held back, instead of sending the bot into a call that is long over. Retry queues it again.
+ */
+export async function expireQueued(now = new Date()): Promise<number> {
+  const stale = await NotetakerMeetingModel.find({ status: 'QUEUED', scheduled_at: { $lt: new Date(now.getTime() - QUEUE_EXPIRY_MS) } }).lean<LeanNotetakerMeeting[]>();
+  let expired = 0;
+  for (const meeting of stale) {
+    const held = [...meeting.events].reverse().find((entry) => entry.action === 'WAITING')?.note ?? '';
+    const reason = [`The bot could not join: the meeting waited ${QUEUE_EXPIRY_MS / 60_000} minutes in the queue.`, held].filter(Boolean).join(' ');
+    const res = await NotetakerMeetingModel.updateOne(
+      { _id: meeting._id, status: 'QUEUED' },
+      { $set: { status: 'FAILED', failure_code: 'QUEUE_EXPIRED', failure_reason: reason }, $push: { events: event('FAILED', 'system', reason) } }
+    );
+    expired += res.modifiedCount;
+  }
+  return expired;
+}
+
+/** Say on the meeting why it waits. Once per wait: the reason's own numbers move every few seconds. */
+async function noteWaiting(meeting: LeanNotetakerMeeting, reason: string): Promise<void> {
+  if (meeting.events.at(-1)?.action === 'WAITING') return;
+  await NotetakerMeetingModel.updateOne({ _id: meeting._id, status: 'QUEUED' }, { $push: { events: event('WAITING', 'system', reason) } });
+}
+
 /** Why the next join waits, or '' when it may go now. */
 export async function joinBlocker(settings: NotetakerSettingsValues): Promise<string> {
   const worker = await meetingWorker.load().catch((error: unknown) => {
@@ -42,7 +67,11 @@ export async function startNext(settings: NotetakerSettingsValues): Promise<'STA
     .sort({ scheduled_at: 1, created_at: 1 })
     .lean<LeanNotetakerMeeting>();
   if (!next) return 'NOTHING';
-  if (await joinBlocker(settings)) return 'PAUSED';
+  const blocker = await joinBlocker(settings);
+  if (blocker) {
+    await noteWaiting(next, blocker);
+    return 'PAUSED';
+  }
   const attempt = next.join_attempts + 1;
   const sessionId = `${String(next._id)}-${attempt}`;
   try {
@@ -56,7 +85,10 @@ export async function startNext(settings: NotetakerSettingsValues): Promise<'STA
       consent_message: settings.consent_message,
     });
   } catch (error) {
-    if (error instanceof WorkerRefusal && (error.code === 'AT_CAPACITY' || error.code === 'DISK_FULL' || error.code === 'UNREACHABLE')) return 'PAUSED';
+    if (error instanceof WorkerRefusal && (error.code === 'AT_CAPACITY' || error.code === 'DISK_FULL' || error.code === 'UNREACHABLE')) {
+      await noteWaiting(next, error.message);
+      return 'PAUSED';
+    }
     const message = error instanceof Error ? error.message : 'The bot could not be started.';
     await updateWithEvent(next._id, { status: 'FAILED', failure_code: 'START_FAILED', failure_reason: message, join_attempts: attempt }, event('FAILED', 'system', message));
     return 'STARTED';
@@ -143,5 +175,6 @@ export async function tick(): Promise<void> {
   await followLive();
   if (!settings.enabled) return;
   await queueDue(settings);
+  await expireQueued();
   await startNext(settings);
 }

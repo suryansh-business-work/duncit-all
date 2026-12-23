@@ -18,6 +18,7 @@ import { MeetingModel } from '@modules/survey/meeting.model';
 import { LANGUAGES, LIVE_STATUSES, MEET_URL, NOTETAKER_SOURCES, type NotetakerSource } from './notetaker.constants';
 import { NotetakerMeetingModel, type LeanNotetakerMeeting, type NotetakerMeetingFields } from './notetaker.model';
 import { notetakerSettingsService } from './notetakerSettings.service';
+import { workerUnavailableReason } from './notetaker.worker.client';
 import { assertAnySource, assertSource, readableMeeting, writableMeeting } from './notetaker.access';
 import { event, updateWithEvent } from './notetaker.events';
 import { makeNotes, purgeMeeting } from './notetaker.finish';
@@ -81,6 +82,12 @@ async function move(meeting: LeanNotetakerMeeting, from: readonly string[], set:
   return reload(meeting._id);
 }
 
+/** No meeting is taken while there is no worker to send: it would only wait in the queue and fail. */
+async function assertWorkerReady(): Promise<void> {
+  const reason = await workerUnavailableReason();
+  if (reason) throw badInput(reason);
+}
+
 async function crmSave(user: AuthUser, meeting: LeanNotetakerMeeting, by: string): Promise<void> {
   if (meeting.source !== 'CRM' || meeting.link?.kind !== 'CRM_LEAD') throw badInput('Only a CRM meeting linked to a lead can be saved to the CRM.');
   if (!hasRole(user, CRM_RW)) throw new GraphQLError('Access Denied', { extensions: { code: 'FORBIDDEN' } });
@@ -115,6 +122,7 @@ export const notetakerService = {
     assertSource(user, input.source);
     const { settings, row, on } = await notetakerSettingsService.source(input.source);
     if (!on) throw badInput('The Notetaker is switched off for this console. Ask Tech to switch it on.');
+    await assertWorkerReady();
     const waiting = await NotetakerMeetingModel.countDocuments({ status: { $in: ['SCHEDULED', 'QUEUED'] } });
     if (waiting >= settings.max_queue) throw badInput(`${waiting} meetings are already waiting for the bot. Try again later.`);
     const at = input.scheduled_at ? new Date(input.scheduled_at) : null;
@@ -142,6 +150,7 @@ export const notetakerService = {
   async joinNow(user: AuthUser, id: string) {
     const meeting = await writableMeeting(user, id);
     if (!(await notetakerSettingsService.source(meeting.source)).on) throw badInput('The Notetaker is switched off for this console.');
+    await assertWorkerReady();
     return move(meeting, ['SCHEDULED'], { status: 'QUEUED', scheduled_at: new Date() }, 'QUEUED', await ownerName(new Types.ObjectId(user.id)), 'Join now.');
   },
 

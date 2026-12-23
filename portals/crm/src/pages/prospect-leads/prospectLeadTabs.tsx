@@ -139,13 +139,13 @@ export function buildProspectLeadTabs(
       render: () => <ManualLogsTab entityType={entity} entityId={lead.id} activities={lead.activity_log} />,
     },
     leadCampaignsTab(entity, lead.id, t),
-    leadMeetingsTab(entity, lead.id, displayName, t),
     {
       value: 'communications',
       label: t('crm.common.communications'),
       icon: <ForumIcon fontSize="small" />,
       render: () => <CommsLogsSection entityType={entity} entityId={lead.id} />,
     },
+    leadMeetingsTab(entity, lead.id, displayName, t),
     socialChatsTab(entity, lead.id, t),
   ];
 }

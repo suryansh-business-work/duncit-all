@@ -128,7 +128,6 @@ export function buildHostLeadTabs({ lead, t, followUpLabel, preferredDate }: Bui
     },
 
     leadCampaignsTab('HOST_LEAD', lead.id, t),
-    leadMeetingsTab('HOST_LEAD', lead.id, lead.host_name, t),
 
     {
       value: 'communications',
@@ -137,6 +136,7 @@ export function buildHostLeadTabs({ lead, t, followUpLabel, preferredDate }: Bui
       render: () => <CommsLogsSection entityType="HOST_LEAD" entityId={lead.id} />,
     },
 
+    leadMeetingsTab('HOST_LEAD', lead.id, lead.host_name, t),
     socialChatsTab('HOST_LEAD', lead.id, t),
   ];
 }

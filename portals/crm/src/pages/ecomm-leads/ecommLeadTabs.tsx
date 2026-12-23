@@ -173,13 +173,13 @@ export function buildEcommLeadTabs(lead: EcommLead, t: Translate): LeadTab[] {
       ),
     },
     leadCampaignsTab('ECOMM_LEAD', lead.id, t),
-    leadMeetingsTab('ECOMM_LEAD', lead.id, lead.seller_name, t),
     {
       value: 'communications',
       label: t('crm.common.communications'),
       icon: <ForumIcon fontSize="small" />,
       render: () => <CommsLogsSection entityType="ECOMM_LEAD" entityId={lead.id} />,
     },
+    leadMeetingsTab('ECOMM_LEAD', lead.id, lead.seller_name, t),
     socialChatsTab('ECOMM_LEAD', lead.id, t),
   ];
 }

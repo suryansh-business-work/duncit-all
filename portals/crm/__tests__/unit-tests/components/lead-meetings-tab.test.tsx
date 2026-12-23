@@ -30,10 +30,11 @@ describe('a lead’s Meetings tab', () => {
       'Brand X',
       () => buildEcommLeadTabs({ id: 'ec-1', seller_name: 'Brand X', contacts: [], services_offered: [] } as unknown as EcommLead, t),
     ],
-  ])('is on every kind of lead, after its campaigns: %s', (entityType, entityId, label, build) => {
+  ])('is on every kind of lead, right after Communications and before the chats, as in the CRM app: %s', (entityType, entityId, label, build) => {
     const tabs = build();
     const at = tabs.findIndex((tab) => tab.value === 'meetings');
-    expect(tabs[at - 1].value).toBe('campaigns');
+    expect(tabs[at - 1].value).toBe('communications');
+    expect(tabs[at + 1].value).toBe('chats');
     expect(tabs[at].label).toBe('notetaker.linked.tab');
     render(<>{tabs[at].render()}</>);
     expect(JSON.parse(screen.getByTestId('meetings').textContent ?? '')).toEqual({ entityType, entityId, label });

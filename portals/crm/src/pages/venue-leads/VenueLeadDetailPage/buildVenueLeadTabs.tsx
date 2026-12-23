@@ -138,7 +138,6 @@ export function buildVenueLeadTabs({ lead, t, navigate, followUpLabel }: BuildAr
     },
 
     leadCampaignsTab('VENUE_LEAD', lead.id, t),
-    leadMeetingsTab('VENUE_LEAD', lead.id, lead.venue_name, t),
 
     {
       value: 'communications',
@@ -147,6 +146,7 @@ export function buildVenueLeadTabs({ lead, t, navigate, followUpLabel }: BuildAr
       render: () => <CommsLogsSection entityType="VENUE_LEAD" entityId={lead.id} />,
     },
 
+    leadMeetingsTab('VENUE_LEAD', lead.id, lead.venue_name, t),
     socialChatsTab('VENUE_LEAD', lead.id, t),
   ];
 }

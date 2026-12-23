@@ -38,8 +38,8 @@ describe('Reviews & ratings registration', () => {
     const names = documents.flatMap((doc) =>
       doc.definitions.map((definition) => ('name' in definition ? definition.name?.value : '')),
     );
-    expect(names.length).toBe(documents.length);
-    expect(new Set(names).size).toBe(names.length);
+    // A query carries the fragments it spreads, so a fragment name repeats; each export still adds one name of its own.
+    expect(new Set(names).size).toBe(documents.length);
     for (const name of names) expect(name).toMatch(/^VenueSmartReputation[A-Z]/);
   });
 });

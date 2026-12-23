@@ -97,6 +97,8 @@ export function VenueReviewLandingScreen() {
   const { landing, loading } = useVenueReviewLanding(venueId, src, ref);
 
   const openGoogle = (url: string) => {
+    // The button is off without a Google page; a press that still arrives opens nothing and counts nothing.
+    if (!url) return;
     fireAndForget(recordVenueReviewClick(venueId, VenueReviewTarget.Google, src));
     fireAndForget(Linking.openURL(url));
   };

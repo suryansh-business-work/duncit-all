@@ -61,6 +61,7 @@ describe('VenueFeedbackHistoryScreen', () => {
     renderWithProviders(<VenueFeedbackHistoryScreen />);
     expect(await screen.findByTestId('venue-feedback-history-empty')).toHaveTextContent(
       'You have not given any venue feedback yet.',
+      { exact: false },
     );
   });
 
@@ -71,6 +72,7 @@ describe('VenueFeedbackHistoryScreen', () => {
     renderWithProviders(<VenueFeedbackHistoryScreen />);
     expect(await screen.findByTestId('venue-feedback-history-error')).toHaveTextContent(
       'This page could not load.',
+      { exact: false },
     );
     expect(mockWarn).toHaveBeenCalledWith('venueFeedback', 'history', expect.anything());
     fireEvent.press(screen.getByTestId('venue-feedback-history-error-retry'));

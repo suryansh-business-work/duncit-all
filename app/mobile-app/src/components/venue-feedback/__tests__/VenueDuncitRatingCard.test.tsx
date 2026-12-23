@@ -94,6 +94,7 @@ describe('VenueDuncitRatingCard', () => {
     await act(async () => {
       answer({ venueDuncitRating: rating() });
     });
-    expect(screen.queryByTestId('venue-duncit-rating')).toBeNull();
+    // Gone before the answer: the late answer is dropped, nothing is drawn again.
+    expect(view.toJSON()).toBeNull();
   });
 });

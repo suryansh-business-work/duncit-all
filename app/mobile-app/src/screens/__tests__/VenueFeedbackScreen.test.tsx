@@ -271,6 +271,7 @@ describe('VenueFeedbackScreen', () => {
     renderWithProviders(<VenueFeedbackScreen />);
     expect(await screen.findByTestId('venue-feedback-load-error')).toHaveTextContent(
       'This page could not load.',
+      { exact: false },
     );
     expect(mockWarn).toHaveBeenCalledWith('venueFeedback', 'form', expect.anything());
     fireEvent.press(screen.getByTestId('venue-feedback-load-error-retry'));

@@ -43,10 +43,13 @@ const settingsSchema = z.object({
   complaints_enabled: z.boolean().optional(),
 });
 
+/** Zod still runs the object's checks when a date was refused, with that date left as the raw text: compare only two real dates. */
+const bothDates = (value: { from: unknown; to: unknown }) => value.from instanceof Date && value.to instanceof Date;
+
 const periodSchema = z
   .object({ from: instantField('Choose a start date'), to: instantField('Choose an end date') })
-  .refine((value) => value.from <= value.to, { message: 'The start must be before the end' })
-  .refine((value) => value.to.getTime() - value.from.getTime() <= 400 * DAY_MS, { message: 'Choose a period of at most 400 days' });
+  .refine((value) => !bothDates(value) || value.from <= value.to, { message: 'The start must be before the end' })
+  .refine((value) => !bothDates(value) || value.to.getTime() - value.from.getTime() <= 400 * DAY_MS, { message: 'Choose a period of at most 400 days' });
 
 const complaintSchema = z.object({
   status: z.enum(COMPLAINT_STATUSES, { error: 'Choose a status' }).optional(),

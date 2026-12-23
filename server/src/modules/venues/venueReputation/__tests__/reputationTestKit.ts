@@ -1,6 +1,7 @@
 import mongoose, { Types } from 'mongoose';
 import { consoleEditors } from '@modules/portals/console-access';
 import { makeContext } from '@test/harness';
+import { TicketModel } from '@modules/pods/ticket/ticket.model';
 import { VenueModel } from '@modules/venues/venue/venue.model';
 import { VenueFeedbackModel } from '../venueFeedback.model';
 import { VenueGoogleConnectionModel, type IVenueGoogleConnection } from '../venueGoogleConnection.model';
@@ -40,7 +41,8 @@ export async function attendedPod(venueId: string, userId: string, options: { da
     pod_date_time: new Date(Date.now() - (options.daysAgo ?? 2) * DAY_MS),
     deleted_at: options.deleted ? new Date() : null,
   });
-  await mongoose.connection.collection('tickets').insertOne({
+  // The ticket model's own collection (eventtickets), where the feedback check reads.
+  await TicketModel.collection.insertOne({
     ticket_code: `T-${podId.toHexString()}-${userId}`,
     membership_id: new Types.ObjectId(),
     pod_id: podId,

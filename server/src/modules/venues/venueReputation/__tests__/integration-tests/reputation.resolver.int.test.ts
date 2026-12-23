@@ -11,7 +11,7 @@ import { REPUTATION_AI_FIELDS, venueReputationResolvers } from '../../reputation
 import { venueGoogleReviews as reviews } from '../../reputation.reviews';
 import { venueReputationTypeDefs } from '../../reputation.schema';
 import { venueReputationService as service } from '../../reputation.service';
-import { guest, hex, makeVenue, refusal, setVenueSmartFlags } from '../reputationTestKit';
+import { guest, hex, makeVenue, member as signedIn, refusal, setVenueSmartFlags } from '../reputationTestKit';
 
 type Field = (parent: unknown, args: unknown, ctx: GraphQLContext, info: unknown) => Promise<unknown>;
 type Root = 'Query' | 'Mutation';
@@ -109,6 +109,8 @@ describe('the schema', () => {
 });
 
 describe('customer feedback input', () => {
+  // Giving feedback needs a signed-in member: the gate refuses a guest before the service is reached.
+  const member = signedIn();
   const base = { venue_id: V, experience: 'ATTENDANCE', experience_id: 'e1', overall: 4 };
 
   it.each([
@@ -116,15 +118,15 @@ describe('customer feedback input', () => {
     ['sent empty', { categories: null, comment: null, tags: null, follow_up_consent: null }],
   ])('reads optional fields %s as none', async (_label, optional) => {
     const spy = stub(feedback, 'submit');
-    await run('Mutation', 'submitVenueFeedback', { input: { ...base, ...optional } }, ctx);
-    expect(spy).toHaveBeenCalledWith(ctx, { venueId: V, experience: 'ATTENDANCE', experienceId: 'e1', overall: 4, categories: {}, comment: undefined, tags: [], followUpConsent: false });
+    await run('Mutation', 'submitVenueFeedback', { input: { ...base, ...optional } }, member);
+    expect(spy).toHaveBeenCalledWith(member, { venueId: V, experience: 'ATTENDANCE', experienceId: 'e1', overall: 4, categories: {}, comment: undefined, tags: [], followUpConsent: false });
   });
 
   it('turns the category list into ratings by category and keeps the rest as given', async () => {
     const spy = stub(feedback, 'submit');
     const input = { ...base, categories: [{ category: 'SERVICE', rating: 5 }, { category: 'AMBIENCE', rating: 3 }], comment: 'Great', tags: ['music'], follow_up_consent: true };
-    await run('Mutation', 'submitVenueFeedback', { input }, ctx);
-    expect(spy).toHaveBeenCalledWith(ctx, {
+    await run('Mutation', 'submitVenueFeedback', { input }, member);
+    expect(spy).toHaveBeenCalledWith(member, {
       venueId: V,
       experience: 'ATTENDANCE',
       experienceId: 'e1',

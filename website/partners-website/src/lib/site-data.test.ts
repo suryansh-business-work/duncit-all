@@ -207,3 +207,83 @@ describe('fetchStudioApps', () => {
     expect(warn).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('fetchMcpVideos', () => {
+  const row = (id: string, topic = 'partners-mcp') => ({
+    id,
+    title: `Video ${id}`,
+    description: `About ${id}`,
+    video_url: `https://cdn.test/${id}.mp4`,
+    thumbnail_url: `https://cdn.test/${id}.jpg`,
+    topic,
+  });
+  const cue = { start_ms: 1000, end_ms: 2500, text: 'Open the Partners app' };
+
+  /** Answers each operation by its name; captions by the video they are for. */
+  const answerBy = (videos: unknown, captions: Record<string, unknown> = {}) =>
+    fetchMock.mockImplementation(async (_url: string, init: { body: string }) => {
+      const { query, variables } = JSON.parse(init.body) as { query: string; variables: { owner_id?: string } };
+      if (query.includes('PartnersMcpVideos')) return ok(videos);
+      const tracks = captions[variables.owner_id ?? ''];
+      return tracks instanceof Error ? { ok: false, json: async () => ({}) } : ok({ videoCaptions: tracks ?? [] });
+    });
+
+  it('asks every studio app once and keeps only the connecting videos, each once, with their subtitles as WebVTT', async () => {
+    answerBy(
+      { venue: { rows: [row('slots', 'venue-slots'), row('connect')] }, host: { rows: [row('connect'), row('prompts')] }, club: null },
+      { connect: [{ language: 'en', cues: [cue] }, { language: 'hi', cues: [{ ...cue, text: 'पार्टनर्स ऐप खोलें' }] }] }
+    );
+
+    const videos = await siteData.fetchMcpVideos();
+
+    expect(videos.map((video) => video.id)).toEqual(['connect', 'prompts']);
+    expect(videos[0]).toMatchObject({ title: 'Video connect', description: 'About connect', video_url: 'https://cdn.test/connect.mp4', thumbnail_url: 'https://cdn.test/connect.jpg' });
+    expect(videos[0]).not.toHaveProperty('topic');
+    expect(videos[0].captions.map((track) => track.language)).toEqual(['en', 'hi']);
+    const vtt = decodeURIComponent(videos[0].captions[0].src.replace('data:text/vtt;charset=utf-8,', ''));
+    expect(vtt).toBe('WEBVTT\n\n1\n00:00:01.000 --> 00:00:02.500\nOpen the Partners app\n');
+    expect(decodeURIComponent(videos[0].captions[1].src)).toContain('पार्टनर्स ऐप खोलें');
+    expect(videos[1].captions).toEqual([]);
+
+    const list = JSON.parse(fetchMock.mock.calls[0][1].body as string) as { query: string; variables: unknown };
+    expect(list.query.match(/publicAppVideos/g)).toHaveLength(4);
+    expect(list.variables).toEqual({ page_size: 50 });
+    const asked = fetchMock.mock.calls.slice(1).map((call) => JSON.parse(call[1].body as string).variables.owner_id);
+    expect(asked).toEqual(['connect', 'prompts']);
+  });
+
+  it('leaves out an empty track and a language the page has no label for', async () => {
+    answerBy({ brand: { rows: [row('connect')] } }, { connect: [{ language: 'en', cues: [] }, { language: 'fr', cues: [cue] }, { language: 'hi', cues: [cue] }] });
+
+    const [video] = await siteData.fetchMcpVideos();
+
+    expect(video.captions.map((track) => track.language)).toEqual(['hi']);
+  });
+
+  it('keeps the video without subtitles when its subtitles cannot be read', async () => {
+    answerBy({ venue: { rows: [row('connect')] } }, { connect: new Error('down') });
+
+    const [video] = await siteData.fetchMcpVideos();
+
+    expect(video.id).toBe('connect');
+    expect(video.captions).toEqual([]);
+  });
+
+  it('gives no videos, and asks for no subtitles, when none is about connecting', async () => {
+    answerBy({ venue: { rows: [row('slots', 'venue-slots')] }, host: { rows: [] } });
+
+    await expect(siteData.fetchMcpVideos()).resolves.toEqual([]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('gives no videos when the API cannot be read or answers with an error', async () => {
+    fetchMock.mockRejectedValue(new Error('offline'));
+    await expect(siteData.fetchMcpVideos()).resolves.toEqual([]);
+
+    vi.resetModules();
+    siteData = await import('./site-data');
+    fetchMock.mockReset();
+    fetchMock.mockResolvedValue(ok(null, [{ message: 'Learnings are off' }]));
+    await expect(siteData.fetchMcpVideos()).resolves.toEqual([]);
+  });
+});

@@ -3025,6 +3025,18 @@ export {
   type VenuePlanKey,
   type VenuePlanOffer,
 } from './venue-plans';
+// The partner MCP connectors on the websites: the Partners app page and the Learnings on connecting.
+export {
+  PARTNER_MCP_APPS,
+  PARTNER_MCP_APP_PATH,
+  PARTNER_MCP_PAGE_PATH,
+  PARTNER_MCP_PAGE_SIZE,
+  PARTNER_MCP_TOPIC,
+  partnerMcpVideos,
+  partnerMcpVideosQuery,
+  type PartnerMcpAnswer,
+  type PartnerMcpApp,
+} from './partner-mcp';
 export {
   SOLUTION_AUDIENCES,
   SOLUTION_AUDIENCE_KEYS,

@@ -6125,7 +6125,7 @@ both; these helpers only choose what a screen shows.
 | Export | What it is |
 | --- | --- |
 | `VENUE_PLAN_KEYS` / `venuePlanRank(plan)` | The four plans, cheapest first. Each one holds everything the one before it holds. |
-| `VENUE_PLAN_GROUPS` | Every row of the pricing table, grouped: its copy key, the cheapest plan that has it (`from`) and the flag it waits for, if any. |
+| `VENUE_PLAN_GROUPS` | Every row of the pricing table, grouped: its copy key, the cheapest plan that has it (`from`) and the flag it waits for, if any. The last group, `ai`, is the owner's own Claude or ChatGPT on the Venue Studio MCP connector (`VENUE_SMART_FLAGS.MCP`, AI Smart Plus). |
 | `planHasFeature(plan, row)` / `planOwnFeatures(plan)` | Whether a plan has a row; the rows a plan adds to the one below it. |
 | `planForFlag(flag)` | The cheapest plan with a switched feature, or `null` when no plan sells it. |
 | `resolveVenuePlans(raw)` / `VENUE_PLAN_FALLBACK` | The price list in plan order; a plan the answer left out or sent broken keeps its launch row, with nothing claimed live or on sale. |
@@ -6140,6 +6140,32 @@ both; these helpers only choose what a screen shows.
 Renderers: website `/solutions/plans`, `@duncit/venue-smart/plans` (Partners portal, mWeb, the Venues
 and Onboarding consoles), native `venueSmart/plans` (no prices and no buy button there).
 Server: `server/src/modules/venues/venuePlan`.
+
+## The partner MCP connectors on the websites
+
+`partner-mcp.ts` is what duncit.com/solutions/mcp and partners.duncit.com/mcp share about the
+Venue Studio, Host Studio, Club Admin Studio and Brand Studio connectors: where a partner copies their
+address, and which Learnings show how to connect Claude or ChatGPT.
+
+```ts
+import { partnerMcpVideos, partnerMcpVideosQuery, PARTNER_MCP_APP_PATH, PARTNER_MCP_PAGE_SIZE } from '@duncit/utils';
+
+const query = partnerMcpVideosQuery('SiteMcpVideos', 'id title video_url'); // one request, one alias per studio app
+const videos = partnerMcpVideos(data); // topic `partners-mcp` only, each video once
+const connect = `${partnersAppUrl}${PARTNER_MCP_APP_PATH}`; // the Partners app › MCP
+```
+
+| Export | What it is |
+| --- | --- |
+| `PARTNER_MCP_APP_PATH` | The Partners app page with each partner's connector address, `/mcp`. |
+| `PARTNER_MCP_PAGE_PATH` | The full page on duncit.com, `/solutions/mcp`; partners.duncit.com/mcp links to it. |
+| `PARTNER_MCP_TOPIC` | The Learnings topic of the connecting videos, `partners-mcp`. |
+| `PARTNER_MCP_APPS` / `PARTNER_MCP_PAGE_SIZE` | The studio apps whose Learnings are read (venue, host, club, brand) and the rows asked of each. |
+| `partnerMcpVideosQuery(operation, fields)` | One query for every app's `publicAppVideos`, each row with `fields` and its topic; takes `$page_size`. |
+| `partnerMcpVideos(answer)` | The connecting videos from that answer, each once, in the apps' order; empty when the API gave nothing. |
+
+For venues the connector comes with AI Smart Plus (`VENUE_SMART_FLAGS.MCP`, the `ai` group of
+`VENUE_PLAN_GROUPS`); hosts, club admins and brands get it free. The server decides who may connect.
 
 ## duncit.com/solutions
 

@@ -40,6 +40,8 @@ const SHOTS: Readonly<Record<PlanShotKey, PlanShot>> = {
   kit: shot('kit', 'features.tableLabels.title'),
   cameras: shot('cameras', 'features.footfall.title'),
   reviews: shot('reviews', 'features.reviewQr.title'),
+  // A frame of the Learning "Connect the Partners MCP to Claude or ChatGPT" (PAR-006), at 1:25.
+  ai: shot('ai', 'features.mcp.title'),
 };
 
 /** What a feature group looks like. The counter's group also has the kitchen's screen. */

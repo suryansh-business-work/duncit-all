@@ -3,7 +3,7 @@
 // SOLUTIONS), listed by who it is for: venues, hosts, club admins, creators
 // and communities. Audiences with nothing yet share one short "on the way"
 // list, so the page stays brief and still says who is next.
-import { VENUE_KIT_SOLUTION_SLUG, VENUE_PLANS_PATH, groupSolutions } from '@duncit/utils';
+import { PARTNER_MCP_PAGE_PATH, VENUE_KIT_SOLUTION_SLUG, VENUE_PLANS_PATH, groupSolutions } from '@duncit/utils';
 import PageLayout from '../../layouts/PageLayout.astro';
 import Block from '../../components/page/Block.astro';
 import CtaBand from '../../components/page/CtaBand.astro';
@@ -40,6 +40,7 @@ const studioApps = await fetchStudioApps();
           <ul data-reveal-group class="grid gap-5 sm:grid-cols-2">
             <PhotoCard as="h3" href={VENUE_PLANS_PATH} title={t('venuePlans.page.heading')} text={t('venuePlans.page.intro')} image="/venue-plans/counter.webp" />
             <PhotoCard as="h3" href={VENUE_FEATURES_PATH} title={t('venuePlans.featuresPage.heading')} text={t('venuePlans.featuresPage.intro')} image="/venue-plans/tables.webp" />
+            <PhotoCard as="h3" href={PARTNER_MCP_PAGE_PATH} title={t('website.mcp.heading')} text={t('website.mcp.intro')} image="/venue-plans/ai.webp" />
           </ul>
         )}
         {group.categories.map((category) => (

@@ -36,6 +36,113 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
     },
 
     /**
+     * The partner MCP connectors (Venue Studio, Host Studio, Club Admin Studio,
+     * Brand Studio): duncit.com/solutions/mcp in full and partners.duncit.com/mcp
+     * in short read the same words, so the two never describe it differently.
+     */
+    mcp: {
+      metaDescription:
+        'Connect Claude or ChatGPT to Duncit. Venue owners, hosts, club admins and brands ask in plain words about their own pods, bookings, clubs and products, read-only or with changes.',
+      partnersMetaDescription: 'Connect Claude or ChatGPT to your Duncit partner account and run your venue, pods, club or brand by asking.',
+      eyebrow: 'AI assistant (MCP)',
+      heading: 'Run Duncit from Claude or ChatGPT',
+      intro: 'Connect your own AI assistant to Duncit and ask in plain words. It sees and changes only what you can.',
+      what: {
+        kicker: 'What it is',
+        title: 'Your assistant, signed in as you',
+        text: 'MCP (Model Context Protocol) is how an AI assistant such as Claude or ChatGPT uses outside tools. With the Duncit connector it can look up your requests, pods, bookings and earnings, and make the changes you ask for.',
+        readTitle: 'Read-only',
+        readText: 'The assistant can look things up and answer. It cannot change anything.',
+        writeTitle: 'Read and write',
+        writeText: 'The assistant can also make changes for you, the same ones your Partners app allows.',
+      },
+      roles: {
+        kicker: 'For every partner',
+        title: 'A connector for each studio',
+        text: 'Each partner app has its own connector, so the assistant gets only the tools for what you run.',
+        manage: 'What it can do',
+        tryAsking: 'Try asking',
+        venue: {
+          name: 'Venue Studio',
+          text: 'Slot and host requests, the pods at your venue, bookings, food orders and earnings.',
+          plan: 'Comes with the AI Smart Plus plan.',
+          prompt1: 'Which slot requests are waiting for me this week?',
+          prompt2: 'List the bookings at my venue for Saturday.',
+          prompt3: 'How much did my venue earn last month?',
+        },
+        host: {
+          name: 'Host Studio',
+          text: 'Your pods, who joined and who checked in, your requests to venues and your earnings.',
+          plan: 'Free for every host.',
+          prompt1: 'Which of my pods this month still have seats?',
+          prompt2: 'Who checked in to my last pod?',
+          prompt3: 'What did I earn from pods in November?',
+        },
+        club: {
+          name: 'Club Admin Studio',
+          text: 'Your club, its hosts and members, and the pods and events planned for it.',
+          plan: 'Free for every club admin.',
+          prompt1: 'How many members joined my club this month?',
+          prompt2: 'Which hosts in my club have no pod planned next week?',
+          prompt3: 'List my club’s events for this weekend.',
+        },
+        brand: {
+          name: 'Brand Studio',
+          text: 'Your products, prices and stock, the pods that sell them, and your orders and shipping.',
+          plan: 'Free for every brand.',
+          prompt1: 'Which of my products are out of stock?',
+          prompt2: 'Show the orders still waiting to be shipped.',
+          prompt3: 'How many units did I sell at pods last month?',
+        },
+      },
+      steps: {
+        kicker: 'How to connect',
+        title: 'Connected in three steps',
+        copy: { title: 'Copy your address', text: 'Open the Partners app, go to MCP and copy the connector address for your studio.' },
+        add: { title: 'Add it to your assistant', text: 'In Claude or ChatGPT, add a custom connector and paste the address.' },
+        signIn: { title: 'Sign in and choose', text: 'Sign in with your normal Duncit login, then choose read-only, or read and write.' },
+      },
+      safety: {
+        kicker: 'You stay in charge',
+        title: 'Safe by design',
+        own: { title: 'Only your own records', text: 'The assistant sees and changes only what you can: your own venues, pods, clubs and products.' },
+        reason: { title: 'A reason for every change', text: 'Each change is saved with the reason the assistant gave, so you can see why it was made.' },
+        confirm: { title: 'Your yes for money and deletes', text: 'Nothing that moves money or deletes anything happens until you say yes.' },
+        revoke: { title: 'Revoke any time', text: 'Disconnect an assistant whenever you like at mcp.duncit.com.' },
+      },
+      plan: {
+        title: 'For venues, part of AI Smart Plus',
+        text: 'Venue owners get the AI assistant with the AI Smart Plus plan. Hosts, club admins and brands get it free.',
+        cta: 'See the plans',
+      },
+      demo: {
+        kicker: 'Watch',
+        title: 'See it connect',
+        text: 'Short videos from the Partners app, with subtitles.',
+        captionsEn: 'English',
+        captionsHi: 'Hindi',
+      },
+      faq: {
+        title: 'Questions',
+        cost: { q: 'What does it cost?', a: 'Nothing for hosts, club admins and brands. Venue owners get it with the AI Smart Plus plan. Your Claude or ChatGPT subscription is separate.' },
+        assistants: { q: 'Which assistants work?', a: 'Any assistant that lets you add a custom MCP connector, such as Claude and ChatGPT.' },
+        privacy: { q: 'Can the assistant see other partners’ data?', a: 'No. It signs in as you, so it sees only your own venues, pods, clubs and products, the same as your Partners app.' },
+        access: {
+          q: 'What is the difference between read-only and read and write?',
+          a: 'Read-only lets the assistant look things up. Read and write also lets it make changes, each with a reason, and it asks for your yes before anything that moves money or deletes.',
+        },
+        revoke: { q: 'How do I disconnect it?', a: 'Remove the connector in your assistant, or revoke its access at mcp.duncit.com.' },
+      },
+      cta: {
+        heading: 'Connect your assistant',
+        text: 'Open the Partners app, go to MCP and copy your address.',
+        button: 'Open Partners app › MCP',
+        help: 'Talk to us',
+        fullGuide: 'Read the full guide',
+      },
+    },
+
+    /**
      * partners.duncit.com — the venue-and-host marketing site.
      *
      * Its own section, not the Partners CONSOLE's `partners.*` namespace: this
@@ -54,6 +161,8 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         listVenue: 'List your venue',
         becomeHost: 'Become a host',
         getApp: 'Get the app',
+        /** partners.duncit.com/mcp: connecting Claude or ChatGPT. */
+        mcp: 'AI assistant',
         login: 'Partner login',
         join: 'Become a partner',
         brandAria: 'Duncit',

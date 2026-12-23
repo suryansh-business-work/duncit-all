@@ -73,7 +73,17 @@ describe('the pricing table', () => {
       'feedbackInsights',
       'complaints',
       'aiReplies',
+      'mcp',
     ]);
+  });
+
+  it('sells the AI assistant (MCP) connection in AI Smart Plus, on its own switch', () => {
+    const ai = VENUE_PLAN_GROUPS.find((group) => group.key === 'ai')?.features ?? [];
+    expect(ai.map((row) => [row.key, row.from, row.flag])).toEqual([['mcp', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.MCP]]);
+    expect(planForFlag('venue_smart_mcp')).toBe('AI_SMART_PLUS');
+    expect(planHasFeature('SMART', feature('mcp'))).toBe(false);
+    expect(isFeatureComingSoon(feature('mcp'), [VENUE_SMART_FLAGS.REPUTATION])).toBe(true);
+    expect(isFeatureComingSoon(feature('mcp'), [VENUE_SMART_FLAGS.MCP])).toBe(false);
   });
 
   it('sells Reviews & ratings in AI Smart Plus, with AI replies on their own switch', () => {

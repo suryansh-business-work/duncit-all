@@ -1,0 +1,43 @@
+---
+// The Learnings on connecting a partner MCP, in the browser's own player:
+// nothing loads until the visitor presses play, and each subtitle language
+// the video has is a track. Left out when there is no video.
+import type { SiteTranslate } from '@duncit/brand/site-i18n';
+import SectionHead from '../home/SectionHead.astro';
+import type { McpVideo } from '../../lib/site-data';
+
+interface Props {
+  videos: McpVideo[];
+  t: SiteTranslate;
+}
+
+const { videos, t } = Astro.props;
+const label = { en: t('website.mcp.demo.captionsEn'), hi: t('website.mcp.demo.captionsHi') };
+---
+
+{
+  videos.length > 0 && (
+    <section class="mt-3 rounded-[2rem] bg-cream px-5 py-20 sm:rounded-[2.75rem] sm:px-8 lg:py-28" aria-labelledby="mcp-videos-heading">
+      <div class="mx-auto max-w-6xl">
+        <SectionHead id="mcp-videos-heading" kicker={t('website.mcp.demo.kicker')} title={t('website.mcp.demo.title')} lead={t('website.mcp.demo.text')} />
+        <ul class:list={['grid gap-6', videos.length > 1 && 'lg:grid-cols-2']} data-reveal-group>
+          {videos.map((video) => (
+            <li data-reveal>
+              <figure class="m-0 overflow-hidden rounded-[1.75rem] border border-line bg-surface">
+                <video class="block aspect-video w-full bg-frame" controls preload="none" playsinline poster={video.thumbnail_url || undefined} src={video.video_url} aria-label={video.title}>
+                  {video.captions.map((track) => (
+                    <track kind="captions" srclang={track.language} label={label[track.language]} src={track.src} />
+                  ))}
+                </video>
+                <figcaption class="p-6">
+                  <h3 class="text-xl text-ink">{video.title}</h3>
+                  {video.description && <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">{video.description}</p>}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

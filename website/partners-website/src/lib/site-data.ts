@@ -6,6 +6,16 @@ import {
   type SiteBrandingData,
 } from '@duncit/brand/site-branding';
 import { clientIdentityHeaders } from '@duncit/user-core';
+import {
+  CAPTION_LANGUAGES,
+  PARTNER_MCP_PAGE_SIZE,
+  cuesToVtt,
+  partnerMcpVideos,
+  partnerMcpVideosQuery,
+  type CaptionLanguage,
+  type CaptionTrackLike,
+  type PartnerMcpAnswer,
+} from '@duncit/utils';
 import { urlConfigs } from '../config/url-configs';
 
 /** Build-time GraphQL helpers for the static site. Every call degrades to a
@@ -114,6 +124,78 @@ export type { SiteStudioApp };
 export async function fetchStudioApps(): Promise<SiteStudioApp[]> {
   const data = await gqlFetch<{ studioApps: SiteStudioApp[] | null }>(WEBSITE_STUDIO_APPS_QUERY);
   return siteStudioApps(data?.studioApps, 'partners.duncit.com');
+}
+
+interface McpVideoRow {
+  id: string;
+  title: string;
+  description: string;
+  video_url: string;
+  thumbnail_url: string;
+  topic: string;
+}
+
+/** One subtitle track of a video, as a WebVTT file the page's `<track>` can load. */
+export interface McpVideoCaption {
+  language: CaptionLanguage;
+  src: string;
+}
+
+/** A video on connecting a partner MCP, as the /mcp page plays it. */
+export interface McpVideo {
+  id: string;
+  title: string;
+  description: string;
+  video_url: string;
+  thumbnail_url: string;
+  captions: McpVideoCaption[];
+}
+
+const MCP_VIDEOS_QUERY = partnerMcpVideosQuery('PartnersMcpVideos', 'id title description video_url thumbnail_url');
+
+const MCP_CAPTIONS_QUERY = `
+  query PartnersMcpVideoCaptions($owner_id: ID!) {
+    videoCaptions(owner_kind: TUTORIAL, owner_id: $owner_id) {
+      language
+      cues {
+        start_ms
+        end_ms
+        text
+      }
+    }
+  }
+`;
+
+const isCaptionLanguage = (language: string): language is CaptionLanguage => (CAPTION_LANGUAGES as readonly string[]).includes(language);
+
+/** A video's subtitles, each language with lines as a WebVTT data address; none when they could not be read. */
+async function mcpCaptions(id: string): Promise<McpVideoCaption[]> {
+  const data = await gqlFetch<{ videoCaptions: CaptionTrackLike[] }>(MCP_CAPTIONS_QUERY, { owner_id: id });
+  return (data?.videoCaptions ?? []).flatMap((track) =>
+    isCaptionLanguage(track.language) && track.cues.length > 0
+      ? [{ language: track.language, src: `data:text/vtt;charset=utf-8,${encodeURIComponent(cuesToVtt(track.cues))}` }]
+      : []
+  );
+}
+
+/**
+ * The Learnings on connecting a partner MCP (topic `partners-mcp`) from the
+ * studio apps' lists, each with its subtitles, read once while the site is
+ * built. Empty when none is published or the API cannot be read, so the page
+ * leaves its video section out.
+ */
+export async function fetchMcpVideos(): Promise<McpVideo[]> {
+  const rows = partnerMcpVideos(await gqlFetch<PartnerMcpAnswer<McpVideoRow>>(MCP_VIDEOS_QUERY, { page_size: PARTNER_MCP_PAGE_SIZE }));
+  return Promise.all(
+    rows.map(async (row) => ({
+      id: row.id,
+      title: row.title,
+      description: row.description,
+      video_url: row.video_url,
+      thumbnail_url: row.thumbnail_url,
+      captions: await mcpCaptions(row.id),
+    }))
+  );
 }
 
 export interface SiteNavLink {

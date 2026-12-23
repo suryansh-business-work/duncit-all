@@ -109,6 +109,11 @@ describe('Plans', () => {
     expect(screen.getByTestId('venue-plan-feature-footfall')).toHaveTextContent(
       /AI Smart Plus · Coming soon$/,
     );
+    // The owner's own AI assistant (MCP) comes with AI Smart Plus, on its own switch.
+    expect(screen.getByTestId('venue-plan-group-ai')).toHaveTextContent(/AI assistant \(MCP\)/);
+    expect(screen.getByTestId('venue-plan-feature-mcp')).toHaveTextContent(
+      /AI Smart Plus · Coming soon$/,
+    );
     expect(screen.queryByTestId('venue-plan-pos-needs')).toBeNull();
   });
 

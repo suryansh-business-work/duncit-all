@@ -26,6 +26,8 @@ export const VENUE_SMART_FLAGS = {
   REPORTS: 'venue_smart_reports',
   REPUTATION: 'venue_smart_reputation',
   REPUTATION_AI: 'venue_smart_reputation_ai',
+  /** The venue owner's own AI assistant (Claude, ChatGPT) on the Venue Studio MCP connector. */
+  MCP: 'venue_smart_mcp',
 } as const;
 
 export type VenueSmartFlagKey = (typeof VENUE_SMART_FLAGS)[keyof typeof VENUE_SMART_FLAGS];

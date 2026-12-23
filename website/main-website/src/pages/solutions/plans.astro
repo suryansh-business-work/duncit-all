@@ -3,6 +3,7 @@
 // Venues console's (venuePlans) at build time; what each plan gives is
 // VENUE_PLAN_GROUPS in @duncit/utils, the list every app reads, and the words
 // are the shared `venuePlans.*`.
+import { PARTNER_MCP_PAGE_PATH } from '@duncit/utils';
 import PageLayout from '../../layouts/PageLayout.astro';
 import Block from '../../components/page/Block.astro';
 import CtaBand from '../../components/page/CtaBand.astro';
@@ -40,8 +41,9 @@ const steps = (['register', 'choose', 'pay', 'start'] as const).map((key, index)
     <div class="grid gap-5 md:grid-cols-3">
       {PLAN_SHOWCASE.map((shot) => <PlanShot shot={shot} />)}
     </div>
-    <p class="mt-8">
+    <p class="mt-8 flex flex-wrap gap-3">
       <PillLink href={VENUE_FEATURES_PATH} label={t('venuePlans.actions.seeFeatures')} variant="ink" />
+      <PillLink href={PARTNER_MCP_PAGE_PATH} label={t('website.mcp.eyebrow')} icon="fa-plug" variant="ink" />
     </p>
   </Block>
 

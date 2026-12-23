@@ -64,7 +64,7 @@ export default function LearningPlayer({ learning, autoPlay, onNext, onPlay, onT
   return (
     <Stack spacing={1.5}>
       <Box
-        role="group"
+        role="toolbar"
         tabIndex={0}
         onKeyDown={onKeyDown}
         aria-label={t('mweb.tutorials.videoLabel', { vars: { title: learning.title } })}

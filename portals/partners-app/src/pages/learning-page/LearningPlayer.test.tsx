@@ -77,7 +77,7 @@ describe('LearningPlayer — playing', () => {
   it('names the video for screen readers and shows its title, description and poster', () => {
     mount();
 
-    expect(screen.getByRole('group', { name: 'Learning video: Set your venue timings' })).toBeTruthy();
+    expect(screen.getByRole('toolbar', { name: 'Learning video: Set your venue timings' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Set your venue timings' })).toBeTruthy();
     expect(screen.getByText('Open hours, breaks and holidays.')).toBeTruthy();
     expect(videoEl().getAttribute('poster')).toBe('https://cdn.test/l1.jpg');

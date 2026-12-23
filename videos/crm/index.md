@@ -1,13 +1,13 @@
 # CRM portal: master video index
 
-23 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+25 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal and MCP track | 4 | 6 |
 | B | Getting started: dashboard and tables | 6 | 6 |
 | C | Lead lists and records | 10 | 15 |
-| D | Inside a lead (detail page) | 3 | 18 |
+| D | Inside a lead (detail page) | 5 | 18 |
 | E | Calling and communication | 0 | 9 |
 | F | Lead quality | 0 | 9 |
 | G | Lead Research | 0 | 5 |
@@ -47,6 +47,8 @@
 | CRM-028 | D | Lead detail page: hero, tiles and tabs | लीड डिटेल पेज: हीरो, टाइल और टैब | 1:19 | 1:21 |
 | CRM-029 | D | Changing a lead stage safely | लीड स्टेज सुरक्षित तरीके से बदलना | 1:08 | 1:10 |
 | CRM-030 | D | Overview, Commercial and Plans tabs | ओवरव्यू, कमर्शियल और प्लान्स टैब | 1:11 | 1:10 |
+| CRM-031 | D | Contacts tab: people, phones and quick actions | कॉन्टैक्ट टैब: लोग, फोन और क्विक एक्शन | 1:08 | 1:08 |
+| CRM-032 | D | Logos and Images tab | लोगो और इमेज टैब | 1:09 | 1:11 |
 
 ## What is covered where (all playlists)
 
@@ -169,3 +171,11 @@
 | Commercial tab | CRM-030 | 0:30 |
 | Quality Score summary | CRM-030 | 0:40 |
 | MCP: charges and deposit | CRM-030 | 0:50 |
+| Contacts tab | CRM-031 | 0:05 |
+| Contact cards | CRM-031 | 0:27 |
+| Primary contact | CRM-031 | 0:38 |
+| MCP: contacts of a lead | CRM-031 | 0:47 |
+| Media gallery | CRM-032 | 0:05 |
+| Logos and Images groups | CRM-032 | 0:26 |
+| Caps and formats | CRM-032 | 0:43 |
+| MCP: media of a lead | CRM-032 | 0:51 |

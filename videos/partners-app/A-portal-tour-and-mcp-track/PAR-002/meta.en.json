@@ -130,25 +130,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "PAR-002.en.1080p.mp4",
-      "bytes": 15555580
+      "bytes": 15927845
     },
     {
       "label": "720p",
       "height": 720,
       "file": "PAR-002.en.720p.mp4",
-      "bytes": 7109836
+      "bytes": 7339247
     },
     {
       "label": "480p",
       "height": 480,
       "file": "PAR-002.en.480p.mp4",
-      "bytes": 3759233
+      "bytes": 3861738
     },
     {
       "label": "360p",
       "height": 360,
       "file": "PAR-002.en.360p.mp4",
-      "bytes": 2423159
+      "bytes": 2487919
     }
   ],
   "fps": 30,
@@ -164,6 +164,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-22T14:55:36.014Z",
+  "generated_at": "2026-12-23T08:48:03.781Z",
   "playlist_dir": "A-portal-tour-and-mcp-track"
 }

@@ -1,0 +1,56 @@
+{
+  "id": "SUP-019",
+  "lang": "hi",
+  "duration": 84.95,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.16,
+      "text": "जब आप कोई open chat चुनते हैं, तो बातचीत दाईं तरफ़ खुलती है, और नीचे एक message box होता है। यह composer है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.82,
+      "end": 22.47,
+      "text": "तेज़, साफ़ जवाब members को app में रखते हैं, ताकि वे मदद के लिए कहीं और न जाएँ।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.13,
+      "end": 28.91,
+      "text": "वह agent जिसने chat ली है। उसके लिए composer किसी और को नहीं दिखता।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.56,
+      "end": 47.09,
+      "text": "जवाब लिखिए और भेजने के लिए Enter दबाइए। Shift के साथ Enter नई line शुरू करता है। Paperclip तीन तक files जोड़ता है। जब member लिखता है तो typing संकेत दिखता है, और आपके messages पर डिलीवर और पढ़े जाने के ticks आते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.74,
+      "end": 63.87,
+      "text": "ऊपर scroll करने पर पुराने messages लोड होते हैं, और jump to latest बटन वापस ले आता है। AI असिस्टेंट की लिखी lines पर AI badge होता है, ताकि आप उन्हें agent से अलग पहचान सकें। मैं यहाँ कुछ नहीं भेजता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 64.52,
+      "end": 78.68,
+      "text": "MCP में support send support chat message जवाब भेजता है। यह member तक live पहुँचता है और उसमें confirm flag नहीं है, इसलिए असिस्टेंट draft दिखाता है और आपके चैट में हाँ कहने के बाद ही भेजता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.35,
+      "end": 82.45,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

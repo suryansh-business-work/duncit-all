@@ -1,12 +1,12 @@
 {
  "portal": "partners-app",
- "recorded": 8,
+ "recorded": 9,
  "planned": null,
  "playlists": [
   {
    "letter": "A",
    "name": "Portal tour and MCP track",
-   "recorded": 8,
+   "recorded": 9,
    "planned": null
   }
  ],
@@ -1676,6 +1676,217 @@
       "topic": "MCP: venues_venue_slot_request_count, venues_my_venue_upcoming_bookings, venues_venue_pods_summary, finance_my_venue_earnings_summary",
       "start": 61.4,
       "time": "1:01",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-009",
+   "playlist": "A",
+   "order": 9,
+   "path": "A-portal-tour-and-mcp-track/PAR-009",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Flagship prompt: brand orders and returns desk",
+    "hi": "Flagship prompt: brand के orders और returns"
+   },
+   "duration_seconds": {
+    "en": 92.17,
+    "hi": 98.17
+   },
+   "summary": {
+    "en": "Partner Brand only: one prompt that lists orders needing a shipment and returns waiting for a decision, and approves a return only after you say yes. Not the ecomm.duncit.com store.",
+    "hi": "सिर्फ़ Partner Brand: एक prompt जो shipment वाले orders और decision वाले returns की list देता है, और return सिर्फ़ आपकी हाँ के बाद approve करता है। ecomm.duncit.com store नहीं।"
+   },
+   "tags": [
+    "Partners App",
+    "MCP",
+    "Partner Brand",
+    "orders",
+    "returns"
+   ],
+   "mcp_tools": [
+    {
+     "name": "partner_brand_brand_product_orders_table",
+     "mode": "R"
+    },
+    {
+     "name": "partner_brand_pod_shop_returns_table",
+     "mode": "R"
+    },
+    {
+     "name": "partner_brand_approve_pod_shop_return",
+     "mode": "W+C"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.08,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.61,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.48,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 66.12,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.25,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.3,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.1,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36.21,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 69.51,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 93.26,
+      "time": "1:33",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the orders and returns desk is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: two pages in one question",
+      "start": 16.4,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: brand managers",
+      "start": 25.9,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Brand Orders",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Product Returns",
+      "start": 51.6,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: partner_brand_brand_product_orders_table, partner_brand_pod_shop_returns_table, partner_brand_approve_pod_shop_return",
+      "start": 66.4,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the orders and returns desk is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: two pages in one question",
+      "start": 16.6,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: brand managers",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Brand Orders",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Product Returns",
+      "start": 53.7,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: partner_brand_brand_product_orders_table, partner_brand_pod_shop_returns_table, partner_brand_approve_pod_shop_return",
+      "start": 69.8,
+      "time": "1:09",
       "seg": "s06"
      }
     ]

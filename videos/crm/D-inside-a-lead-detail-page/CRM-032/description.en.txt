@@ -1,0 +1,17 @@
+Logos and Images tab
+
+The media gallery of a lead: Logos 0 of 10 and Images 0 of 50, saved as soon as you upload. Shown empty; nothing is uploaded.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:22 Who uses it
+0:26 What you can do
+0:51 Do it with MCP
+1:02 Outro
+
+MCP tools: crm_crm_lead_media (read-only), crm_add_crm_lead_media (writes), crm_update_crm_lead_media (writes), crm_delete_crm_lead_media (writes)
+Sample prompt: "List the media of this lead."
+
+#Duncit #CRM #Logos #Images #media #MCP

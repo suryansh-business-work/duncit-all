@@ -1,6 +1,6 @@
 # FINANCE playlist H: Money Out (withdrawals, bank checks, send money, payroll)
 
-8 of 11 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+9 of 11 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -12,6 +12,7 @@
 | FIN-043 | Send Money part 1: choose the recipient and account | Send Money भाग 1: रिसीवर और अकाउंट चुनें | 1:47 | 1:51 | Send Money pays a person by hand: salary, a manual refund, a reimbursement or an adjustment. This first video shows the page, the warning that it is switched off while payouts are not set up, and how to choose the Recipient and the account to pay. Nothing was typed or sent. |
 | FIN-044 | Send Money part 2: amount, reason and confirmation | Send Money भाग 2: रकम, वजह और कन्फर्मेशन | 1:48 | 1:51 | The rest of the Send Money form: Amount, Payment category, Withdrawal Method (IMPS), a required Reason the recipient will see, optional notes, a supporting reference and a supporting document link, then the Send Money button and its confirmation. The button was never pressed and nothing was typed. |
 | FIN-045 | Send Money Logs: status and retry | Send Money Logs: स्टेटस और रिट्राई | 1:26 | 1:29 | Send Money Logs lists every manual payment: who received it, how much and why, who sent and approved it, and where the bank stands. This video explains the columns and the Review action. The log is empty on production because nothing has been sent from Send Money yet. |
+| FIN-046 | Payroll part 1: runs, tabs and run detail | Payroll भाग 1: रन, टैब और रन डिटेल | 1:33 | 1:40 | Payroll lists the monthly salary runs that HR has approved, in tabs: Waiting for release, Released, Paid and All. This video explains the columns (Month, Status, Employees, Net pay, Scheduled pay date, Paying on) and what a run detail shows. The list is empty on production because no payroll is waiting. |
 
 ## What is covered where
 
@@ -57,6 +58,11 @@
 | Finance and auditors | FIN-045 | 0:26 |
 | The columns and status | FIN-045 | 0:30 |
 | MCP: finance_payout_audit_table | FIN-045 | 1:06 |
+| What Payroll shows finance | FIN-046 | 0:05 |
+| Why two sets of eyes | FIN-046 | 0:17 |
+| Finance managers release | FIN-046 | 0:30 |
+| Tabs, columns and the run detail | FIN-046 | 0:36 |
+| MCP: finance_payroll_runs | FIN-046 | 1:10 |
 
 ## Videos
 
@@ -339,4 +345,39 @@ Shown where (EN):
 - 0:26 Finance and auditors
 - 0:30 The columns and status
 - 1:06 MCP: finance_payout_audit_table
+
+### FIN-046: Payroll part 1: runs, tabs and run detail
+
+Hindi title: Payroll भाग 1: रन, टैब और रन डिटेल
+
+Length: EN 1:33, HI 1:40. Tags: Finance, payroll, salary run, HR, MCP.
+
+Payroll lists the monthly salary runs that HR has approved, in tabs: Waiting for release, Released, Paid and All. This video explains the columns (Month, Status, Employees, Net pay, Scheduled pay date, Paying on) and what a run detail shows. The list is empty on production because no payroll is waiting.
+
+MCP tools: finance_payroll_runs (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:17 Why it exists
+- 0:30 Who uses it
+- 0:35 What you can do
+- 1:10 Do it with MCP
+- 1:25 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:18 यह क्यों है
+- 0:32 कौन इस्तेमाल करता है
+- 0:38 आप क्या कर सकते हैं
+- 1:14 MCP से कैसे करें
+- 1:32 समापन
+
+Shown where (EN):
+- 0:05 What Payroll shows finance
+- 0:17 Why two sets of eyes
+- 0:30 Finance managers release
+- 0:36 Tabs, columns and the run detail
+- 1:10 MCP: finance_payroll_runs
 

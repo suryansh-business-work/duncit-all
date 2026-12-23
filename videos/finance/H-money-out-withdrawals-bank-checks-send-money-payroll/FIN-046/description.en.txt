@@ -1,0 +1,17 @@
+Payroll part 1: runs, tabs and run detail
+
+Payroll lists the monthly salary runs that HR has approved, in tabs: Waiting for release, Released, Paid and All. This video explains the columns (Month, Status, Employees, Net pay, Scheduled pay date, Paying on) and what a run detail shows. The list is empty on production because no payroll is waiting.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:30 Who uses it
+0:35 What you can do
+1:10 Do it with MCP
+1:25 Outro
+
+MCP tools: finance_payroll_runs (read-only)
+Sample prompt: "Which payroll runs are waiting for release, and for which month?"
+
+#Duncit #Finance #payroll #salaryrun #HR #MCP

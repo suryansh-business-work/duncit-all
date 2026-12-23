@@ -1,10 +1,10 @@
 # PARTNERS-APP portal: master video index
 
-8 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+9 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
-| A | Portal tour and MCP track | 8 | - |
+| A | Portal tour and MCP track | 9 | - |
 
 ## All videos
 
@@ -18,6 +18,7 @@
 | PAR-006 | A | Connect the Partners MCP to Claude or ChatGPT | Partners MCP को Claude या ChatGPT से connect करें | 1:44 | 1:53 |
 | PAR-007 | A | MCP safety: permissions, reason and confirmation | MCP safety: permission, reason और confirmation | 1:50 | 1:59 |
 | PAR-008 | A | Flagship prompt: venue owner morning brief | Flagship prompt: venue owner का सुबह का brief | 1:23 | 1:23 |
+| PAR-009 | A | Flagship prompt: brand orders and returns desk | Flagship prompt: brand के orders और returns | 1:32 | 1:38 |
 
 ## What is covered where (all playlists)
 
@@ -74,3 +75,9 @@
 | Source pages: dashboard and requests | PAR-008 | 0:32 |
 | Source pages: pods and earnings | PAR-008 | 0:43 |
 | MCP: venues_venue_slot_request_count, venues_my_venue_upcoming_bookings, venues_venue_pods_summary, finance_my_venue_earnings_summary | PAR-008 | 1:00 |
+| What the orders and returns desk is | PAR-009 | 0:05 |
+| Why: two pages in one question | PAR-009 | 0:16 |
+| Who: brand managers | PAR-009 | 0:25 |
+| Brand Orders | PAR-009 | 0:35 |
+| Product Returns | PAR-009 | 0:51 |
+| MCP: partner_brand_brand_product_orders_table, partner_brand_pod_shop_returns_table, partner_brand_approve_pod_shop_return | PAR-009 | 1:06 |

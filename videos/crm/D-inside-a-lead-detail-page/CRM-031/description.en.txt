@@ -1,0 +1,17 @@
+Contacts tab: people, phones and quick actions
+
+The Contacts tab of a lead: one card per person with role, mobile, WhatsApp and email status. The phone number is hidden in this video.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:22 Who uses it
+0:27 What you can do
+0:47 Do it with MCP
+1:02 Outro
+
+MCP tools: crm_venue_lead (read-only), crm_update_venue_lead (writes)
+Sample prompt: "Add a contact to this lead."
+
+#Duncit #CRM #Contacts #phone #WhatsApp #MCP

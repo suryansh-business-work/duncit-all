@@ -1,0 +1,21 @@
+Flagship prompt: brand orders and returns desk
+PAR-009 · EN
+
+[0:05] What it is
+This is an ops-desk prompt for Partner Brands. It reads your Brand Orders and Product Returns in Brand Studio and tells you what needs action.
+
+[0:16] Why it exists
+Why? Orders and returns sit on two pages with many filters. One question gives you both lists at once.
+
+[0:25] Who uses it
+Brand managers who ship from their own ShipRocket account use it. This is Partner Brand on partners-app, not the Duncit store.
+
+[0:35] What you can do
+Brand Orders lists Pod Shop orders on your brands with buyer, total, delivery, status, refund and AWB. Buyer details stay hidden in this video. An order with no shipment yet is the one to book.
+Product Returns lists what buyers sent back, with value and status. A requested return waits for you to approve or reject it. Through MCP, approving needs a reason and your yes.
+
+[1:06] Do it with MCP
+Ask: which orders need booking and which returns wait for me? It calls partner brand brand product orders table and partner brand pod shop returns table, both read-only. To approve a return it uses partner brand approve pod shop return, which needs a reason and your confirmation.
+
+[1:27] Outro
+Thanks for watching.

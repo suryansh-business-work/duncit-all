@@ -1,6 +1,6 @@
 # PARTNERS-APP playlist A: Portal tour and MCP track
 
-8 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+9 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -12,6 +12,7 @@
 | PAR-006 | Connect the Partners MCP to Claude or ChatGPT | Partners MCP को Claude या ChatGPT से connect करें | 1:44 | 1:53 | What the Partners MCP connector is, the address to add in Claude or ChatGPT, signing in with your normal Duncit login, read-only or read and write, and the first three tools to try: mcp whoami, mcp list tools and mcp search tools. |
 | PAR-007 | MCP safety: permissions, reason and confirmation | MCP safety: permission, reason और confirmation | 1:50 | 1:59 | The three guard rails on every Partners MCP call: server-side permissions, a reason on every change, and a yes before anything destructive or about money. Plus the tools that do not exist on purpose. |
 | PAR-008 | Flagship prompt: venue owner morning brief | Flagship prompt: venue owner का सुबह का brief | 1:23 | 1:23 | One prompt that reads four tools and gives a venue owner the morning picture: requests waiting, upcoming bookings, pods and earnings. The same facts live on four Venue Studio pages. |
+| PAR-009 | Flagship prompt: brand orders and returns desk | Flagship prompt: brand के orders और returns | 1:32 | 1:38 | Partner Brand only: one prompt that lists orders needing a shipment and returns waiting for a decision, and approves a return only after you say yes. Not the ecomm.duncit.com store. |
 
 ## What is covered where
 
@@ -68,6 +69,12 @@
 | Source pages: dashboard and requests | PAR-008 | 0:32 |
 | Source pages: pods and earnings | PAR-008 | 0:43 |
 | MCP: venues_venue_slot_request_count, venues_my_venue_upcoming_bookings, venues_venue_pods_summary, finance_my_venue_earnings_summary | PAR-008 | 1:00 |
+| What the orders and returns desk is | PAR-009 | 0:05 |
+| Why: two pages in one question | PAR-009 | 0:16 |
+| Who: brand managers | PAR-009 | 0:25 |
+| Brand Orders | PAR-009 | 0:35 |
+| Product Returns | PAR-009 | 0:51 |
+| MCP: partner_brand_brand_product_orders_table, partner_brand_pod_shop_returns_table, partner_brand_approve_pod_shop_return | PAR-009 | 1:06 |
 
 ## Videos
 
@@ -359,4 +366,40 @@ Shown where (EN):
 - 0:32 Source pages: dashboard and requests
 - 0:43 Source pages: pods and earnings
 - 1:00 MCP: venues_venue_slot_request_count, venues_my_venue_upcoming_bookings, venues_venue_pods_summary, finance_my_venue_earnings_summary
+
+### PAR-009: Flagship prompt: brand orders and returns desk
+
+Hindi title: Flagship prompt: brand के orders और returns
+
+Length: EN 1:32, HI 1:38. Tags: Partners App, MCP, Partner Brand, orders, returns.
+
+Partner Brand only: one prompt that lists orders needing a shipment and returns waiting for a decision, and approves a return only after you say yes. Not the ecomm.duncit.com store.
+
+MCP tools: partner_brand_brand_product_orders_table (R), partner_brand_pod_shop_returns_table (R), partner_brand_approve_pod_shop_return (W+C)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:16 Why it exists
+- 0:25 Who uses it
+- 0:35 What you can do
+- 1:06 Do it with MCP
+- 1:27 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:16 यह क्यों है
+- 0:26 कौन इस्तेमाल करता है
+- 0:36 आप क्या कर सकते हैं
+- 1:09 MCP से कैसे करें
+- 1:33 समापन
+
+Shown where (EN):
+- 0:05 What the orders and returns desk is
+- 0:16 Why: two pages in one question
+- 0:25 Who: brand managers
+- 0:35 Brand Orders
+- 0:51 Product Returns
+- 1:06 MCP: partner_brand_brand_product_orders_table, partner_brand_pod_shop_returns_table, partner_brand_approve_pod_shop_return
 

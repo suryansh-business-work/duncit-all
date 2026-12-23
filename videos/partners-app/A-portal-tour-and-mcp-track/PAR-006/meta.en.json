@@ -130,25 +130,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "PAR-006.en.1080p.mp4",
-      "bytes": 10147213
+      "bytes": 10576898
     },
     {
       "label": "720p",
       "height": 720,
       "file": "PAR-006.en.720p.mp4",
-      "bytes": 4988156
+      "bytes": 5186901
     },
     {
       "label": "480p",
       "height": 480,
       "file": "PAR-006.en.480p.mp4",
-      "bytes": 2965421
+      "bytes": 3058348
     },
     {
       "label": "360p",
       "height": 360,
       "file": "PAR-006.en.360p.mp4",
-      "bytes": 1946359
+      "bytes": 2006316
     }
   ],
   "fps": 30,
@@ -164,7 +164,7 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-22T17:04:20.233Z",
+  "generated_at": "2026-12-23T09:50:59.802Z",
   "playlist_dir": "A-portal-tour-and-mcp-track",
   "needs_decision": "The Claude and ChatGPT connector screens are outside the Partners app and were not recorded on production; the video shows the Partners profile (roles) and the MCP overlay. Connecting also needs the MCP_USER role (plan decision D1)."
 }

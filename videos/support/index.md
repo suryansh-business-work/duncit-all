@@ -1,6 +1,6 @@
 # SUPPORT portal: master video index
 
-40 of 44 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+41 of 44 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | M | MCP track (Support connector) | 5 | 5 |
 | B | Emergency and callbacks | 4 | 4 |
 | C | Tickets | 6 | 6 |
-| D | Chat with Us | 1 | 5 |
+| D | Chat with Us | 2 | 5 |
 | E | FAQs | 4 | 4 |
 | F | Learnings admin | 11 | 11 |
 | G | Automation and reporting | 7 | 7 |
@@ -30,6 +30,7 @@
 | SUP-016 | C | Ticket status and priority: resolve, close, re-open | Ticket status और priority: resolve, close, re-open | 1:41 | 1:43 |
 | SUP-017 | C | Ticket transcript: download or email | Ticket transcript: download या email | 1:32 | 1:35 |
 | SUP-018 | D | Chat console tour: inbox, tabs, search | Chat console tour: inbox, tabs, search | 1:33 | 1:39 |
+| SUP-019 | D | Answering a live chat: typing and attachments | Live chat का जवाब: typing और attachments | 1:22 | 1:24 |
 | SUP-023 | E | App FAQs: read and add a FAQ | App FAQs: पढ़ना और FAQ जोड़ना | 1:24 | 1:28 |
 | SUP-024 | E | Edit, hide and delete a FAQ | FAQ edit, hide और delete | 1:22 | 1:26 |
 | SUP-025 | E | Partner FAQs by topic | Partner FAQs topic के हिसाब से | 1:20 | 1:21 |
@@ -144,6 +145,12 @@
 | Open and Resolved tabs | SUP-018 | 0:39 |
 | Search and paging; selecting a chat claims it | SUP-018 | 0:54 |
 | MCP: support_support_chat_sessions, support_support_chat_messages, support_claim_support_chat, support_mark_support_chat_read | SUP-018 | 1:11 |
+| The chat panel and its composer | SUP-019 | 0:05 |
+| Why: quick replies keep members in the app | SUP-019 | 0:15 |
+| Who uses it | SUP-019 | 0:21 |
+| Enter to send, Shift+Enter, three attachments, typing and ticks | SUP-019 | 0:27 |
+| Older messages, jump to latest, AI badge | SUP-019 | 0:45 |
+| MCP: support_send_support_chat_message | SUP-019 | 1:01 |
 | App FAQs page and its banner | SUP-023 | 0:05 |
 | Why: a good answer removes a ticket | SUP-023 | 0:18 |
 | Who uses it | SUP-023 | 0:27 |

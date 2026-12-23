@@ -219,6 +219,209 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "SUP-019",
+   "playlist": "D",
+   "order": 2,
+   "path": "D-chat-with-us/SUP-019",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Answering a live chat: typing and attachments",
+    "hi": "Live chat का जवाब: typing और attachments"
+   },
+   "duration_seconds": {
+    "en": 82.6,
+    "hi": 84.97
+   },
+   "summary": {
+    "en": "The composer at the bottom of an open chat sends text and files to the member in real time. You see how Enter and Shift plus Enter work, the attachment limit, the typing and read indicators, and the AI label on automatic lines.",
+    "hi": "Open chat के नीचे का composer member को real time में text और files भेजता है। आप देखेंगे कि Enter और Shift के साथ Enter कैसे काम करते हैं, attachment की सीमा, typing और read संकेत, और automatic lines पर AI label।"
+   },
+   "tags": [
+    "Support",
+    "chat",
+    "live chat",
+    "composer",
+    "attachments"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_send_support_chat_message",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.97,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.32,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.68,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 61.67,
+      "time": "1:01",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 77.72,
+      "time": "1:17",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.52,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.83,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.26,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 64.22,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.05,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The chat panel and its composer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: quick replies keep members in the app",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.6,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Enter to send, Shift+Enter, three attachments, typing and ticks",
+      "start": 28,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Older messages, jump to latest, AI badge",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_send_support_chat_message",
+      "start": 62,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The chat panel and its composer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: quick replies keep members in the app",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Enter to send, Shift+Enter, three attachments, typing and ticks",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Older messages, jump to latest, AI badge",
+      "start": 47.7,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_send_support_chat_message",
+      "start": 64.5,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -339,6 +542,126 @@
    "title": "Chat console tour: inbox, tabs, search",
    "start": 76.1,
    "time": "1:16",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "The chat panel and its composer",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: quick replies keep members in the app",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 15.3,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 21.6,
+   "time": "0:21",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Enter to send, Shift+Enter, three attachments, typing and ticks",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 28,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Older messages, jump to latest, AI badge",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 45.9,
+   "time": "0:45",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_send_support_chat_message",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 62,
+   "time": "1:01",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "The chat panel and its composer",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: quick replies keep members in the app",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 15.8,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Enter to send, Shift+Enter, three attachments, typing and ticks",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Older messages, jump to latest, AI badge",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 47.7,
+   "time": "0:47",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_send_support_chat_message",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 64.5,
+   "time": "1:04",
    "playlist": "D",
    "playlist_name": "Chat with Us"
   }

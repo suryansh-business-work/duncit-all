@@ -1,0 +1,17 @@
+Flagship prompt: brand के orders और returns
+
+सिर्फ़ Partner Brand: एक prompt जो shipment वाले orders और decision वाले returns की list देता है, और return सिर्फ़ आपकी हाँ के बाद approve करता है। ecomm.duncit.com store नहीं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:36 आप क्या कर सकते हैं
+1:09 MCP से कैसे करें
+1:33 समापन
+
+MCP tools: partner_brand_brand_product_orders_table (सिर्फ़ पढ़ना), partner_brand_pod_shop_returns_table (सिर्फ़ पढ़ना), partner_brand_approve_pod_shop_return (बदलाव)
+सैंपल प्रॉम्प्ट: "Which orders need booking, and which returns wait for me?"
+
+#Duncit #PartnersApp #MCP #PartnerBrand #orders #returns

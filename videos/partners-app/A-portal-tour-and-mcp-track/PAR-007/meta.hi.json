@@ -125,25 +125,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "PAR-007.hi.1080p.mp4",
-      "bytes": 16676970
+      "bytes": 17030255
     },
     {
       "label": "720p",
       "height": 720,
       "file": "PAR-007.hi.720p.mp4",
-      "bytes": 7791841
+      "bytes": 7972963
     },
     {
       "label": "480p",
       "height": 480,
       "file": "PAR-007.hi.480p.mp4",
-      "bytes": 4312622
+      "bytes": 4413631
     },
     {
       "label": "360p",
       "height": 360,
       "file": "PAR-007.hi.360p.mp4",
-      "bytes": 2773512
+      "bytes": 2841550
     }
   ],
   "fps": 30,
@@ -159,7 +159,7 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-22T18:44:17.166Z",
+  "generated_at": "2026-12-23T09:59:41.879Z",
   "playlist_dir": "A-portal-tour-and-mcp-track",
   "needs_decision": "Live AI-client calls (a write asking for a reason, a cancel waiting for yes) were not run on production; the video shows the venue pods screen and the MCP overlay with mcp_describe_tool only."
 }

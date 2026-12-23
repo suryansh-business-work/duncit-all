@@ -1,0 +1,159 @@
+{
+  "id": "CRM-031",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Inside a lead (detail page)"
+  },
+  "order": 19,
+  "language": "en",
+  "summary": "Reading contact cards on a lead, with MCP tools to read and update a lead.",
+  "covers": [
+    {
+      "topic": "Contacts tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Contact cards",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Primary contact",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: contacts of a lead",
+      "start": 47.5,
+      "time": "0:47",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 68.43,
+  "title": "Contacts tab: people, phones and quick actions",
+  "description": "The Contacts tab of a lead: one card per person with role, mobile, WhatsApp and email status. The phone number is hidden in this video.",
+  "labels": [
+    "CRM",
+    "Contacts",
+    "phone",
+    "WhatsApp",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.33,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.96,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.03,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 47.19,
+      "time": "0:47",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 62.26,
+      "time": "1:02",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_venue_lead",
+      "mode": "R"
+    },
+    {
+      "name": "crm_update_venue_lead",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add a contact to this lead.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-031.en.1080p.mp4",
+    "CRM-031.en.720p.mp4",
+    "CRM-031.en.480p.mp4",
+    "CRM-031.en.360p.mp4",
+    "CRM-031.en.srt",
+    "CRM-031.en.vtt",
+    "CRM-031.en.transcript.txt",
+    "CRM-031.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-031.en.1080p.mp4",
+      "bytes": 8494940
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-031.en.720p.mp4",
+      "bytes": 3982269
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-031.en.480p.mp4",
+      "bytes": 2265683
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-031.en.360p.mp4",
+      "bytes": 1465882
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s04#0: anchor \"Contacts\" not found in the en narration",
+      "s05#0: anchor \"Contacts\" not found in the en narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T04:48:49.431Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

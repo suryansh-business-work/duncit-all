@@ -1,0 +1,17 @@
+Payroll भाग 1: रन, टैब और रन डिटेल
+
+Payroll में HR के अप्रूव किए मासिक सैलरी रन की लिस्ट है, टैब में: Waiting for release, Released, Paid और All। इस वीडियो में कॉलम (Month, Status, Employees, Net pay, Scheduled pay date, Paying on) और रन डिटेल क्या दिखाता है समझाया गया है। Production पर लिस्ट ख़ाली है क्योंकि कोई payroll इंतज़ार में नहीं है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:32 कौन इस्तेमाल करता है
+0:38 आप क्या कर सकते हैं
+1:14 MCP से कैसे करें
+1:32 समापन
+
+MCP tools: finance_payroll_runs (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which payroll runs are waiting for release, and for which month?"
+
+#Duncit #Finance #payroll #salaryrun #HR #MCP

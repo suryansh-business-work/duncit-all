@@ -1,0 +1,102 @@
+1
+00:00:05,853 --> 00:00:07,153
+This is Payroll.
+
+2
+00:00:07,816 --> 00:00:10,940
+HR prepares and approves the monthly
+salaries.
+
+3
+00:00:11,603 --> 00:00:17,128
+Finance sees each approved run here,
+and releases it to pay through RazorpayX.
+
+4
+00:00:17,924 --> 00:00:19,511
+Why does it exist?
+
+5
+00:00:20,174 --> 00:00:22,987
+HR decides what each person is owed.
+
+6
+00:00:23,649 --> 00:00:26,274
+Finance decides when the money leaves.
+
+7
+00:00:26,937 --> 00:00:29,849
+Two teams means one cannot pay out alone.
+
+8
+00:00:30,645 --> 00:00:33,083
+Finance managers release a run.
+
+9
+00:00:33,758 --> 00:00:35,470
+Analysts can read it.
+
+10
+00:00:36,228 --> 00:00:40,008
+The tabs filter the runs:
+Waiting for release, Released,
+
+11
+00:00:40,028 --> 00:00:41,478
+Paid, and All.
+
+12
+00:00:42,141 --> 00:00:46,821
+The columns are Month, Status,
+Employees, which is how many people are in
+
+13
+00:00:46,841 --> 00:00:51,858
+the run, Net pay, the total,
+the Scheduled pay date set by HR,
+
+14
+00:00:51,878 --> 00:00:54,828
+and Paying on, the date finance chose.
+
+15
+00:00:55,491 --> 00:00:59,791
+Open a run, and you see its employees and
+what each will receive,
+
+16
+00:00:59,891 --> 00:01:04,891
+which is private, so a run is only opened
+by people who may see salaries.
+
+17
+00:01:05,553 --> 00:01:09,741
+Today no payroll is waiting for release,
+and the screen says so.
+
+18
+00:01:10,509 --> 00:01:15,452
+The MCP way: ask Claude which payroll runs
+are waiting for release,
+
+19
+00:01:15,471 --> 00:01:16,822
+and for which month.
+
+20
+00:01:17,484 --> 00:01:21,114
+It returns totals only,
+never individual salaries,
+
+21
+00:01:21,134 --> 00:01:23,684
+and only to people who may see payroll.
+
+22
+00:01:25,481 --> 00:01:30,169
+Next, Payroll part 2: release,
+send back and pay held.
+
+23
+00:01:30,869 --> 00:01:32,306
+Thanks for watching.

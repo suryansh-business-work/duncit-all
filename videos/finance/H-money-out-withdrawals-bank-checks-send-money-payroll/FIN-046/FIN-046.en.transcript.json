@@ -1,0 +1,49 @@
+{
+  "id": "FIN-046",
+  "lang": "en",
+  "duration": 93.31,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.23,
+      "text": "This is Payroll. HR prepares and approves the monthly salaries. Finance sees each approved run here, and releases it to pay through RazorpayX."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.88,
+      "end": 29.95,
+      "text": "Why does it exist? HR decides what each person is owed. Finance decides when the money leaves. Two teams means one cannot pay out alone."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.61,
+      "end": 35.53,
+      "text": "Finance managers release a run. Analysts can read it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.19,
+      "end": 69.82,
+      "text": "The tabs filter the runs: Waiting for release, Released, Paid, and All. The columns are Month, Status, Employees, which is how many people are in the run, Net pay, the total, the Scheduled pay date set by HR, and Paying on, the date finance chose. Open a run, and you see its employees and what each will receive, which is private, so a run is only opened by people who may see salaries. Today no payroll is waiting for release, and the screen says so."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 70.47,
+      "end": 83.78,
+      "text": "The MCP way: ask Claude which payroll runs are waiting for release, and for which month. It returns totals only, never individual salaries, and only to people who may see payroll."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 85.44,
+      "end": 92.41,
+      "text": "Next, Payroll part 2: release, send back and pay held. Thanks for watching."
+    }
+  ]
+}

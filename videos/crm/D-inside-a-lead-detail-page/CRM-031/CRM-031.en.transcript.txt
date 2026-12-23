@@ -1,0 +1,21 @@
+Contacts tab: people, phones and quick actions
+CRM-031 · EN
+
+[0:05] What it is
+The Contacts tab lists the people of a lead. Each card has a name, role, mobile number, WhatsApp and an email status. Numbers are hidden in this video.
+
+[0:18] Why it exists
+You know whom to call, in which role, and on which channel.
+
+[0:22] Who uses it
+Sales people picking the right person to speak to.
+
+[0:27] What you can do
+Read the card. The one marked Primary is the main contact. The call and email icons start those actions, and we only read them here.
+To add or change a person, use Edit on the lead and open its contact step. This tab only shows the result.
+
+[0:47] Do it with MCP
+With MCP, crm_venue_lead reads the contacts. Adding a contact goes through crm_update_venue_lead, which writes, follows the same rules as the form and asks for a reason.
+
+[1:02] Outro
+Next, the Logos and Images tab. Thanks for watching.

@@ -1020,6 +1020,126 @@
    "time": "1:01",
    "playlist": "A",
    "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What the orders and returns desk is",
+   "language": "en",
+   "video": "PAR-009",
+   "title": "Flagship prompt: brand orders and returns desk",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: two pages in one question",
+   "language": "en",
+   "video": "PAR-009",
+   "title": "Flagship prompt: brand orders and returns desk",
+   "start": 16.4,
+   "time": "0:16",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who: brand managers",
+   "language": "en",
+   "video": "PAR-009",
+   "title": "Flagship prompt: brand orders and returns desk",
+   "start": 25.9,
+   "time": "0:25",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Brand Orders",
+   "language": "en",
+   "video": "PAR-009",
+   "title": "Flagship prompt: brand orders and returns desk",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Product Returns",
+   "language": "en",
+   "video": "PAR-009",
+   "title": "Flagship prompt: brand orders and returns desk",
+   "start": 51.6,
+   "time": "0:51",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: partner_brand_brand_product_orders_table, partner_brand_pod_shop_returns_table, partner_brand_approve_pod_shop_return",
+   "language": "en",
+   "video": "PAR-009",
+   "title": "Flagship prompt: brand orders and returns desk",
+   "start": 66.4,
+   "time": "1:06",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What the orders and returns desk is",
+   "language": "hi",
+   "video": "PAR-009",
+   "title": "Flagship prompt: brand के orders और returns",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: two pages in one question",
+   "language": "hi",
+   "video": "PAR-009",
+   "title": "Flagship prompt: brand के orders और returns",
+   "start": 16.6,
+   "time": "0:16",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who: brand managers",
+   "language": "hi",
+   "video": "PAR-009",
+   "title": "Flagship prompt: brand के orders और returns",
+   "start": 26.4,
+   "time": "0:26",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Brand Orders",
+   "language": "hi",
+   "video": "PAR-009",
+   "title": "Flagship prompt: brand के orders और returns",
+   "start": 36.5,
+   "time": "0:36",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Product Returns",
+   "language": "hi",
+   "video": "PAR-009",
+   "title": "Flagship prompt: brand के orders और returns",
+   "start": 53.7,
+   "time": "0:53",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: partner_brand_brand_product_orders_table, partner_brand_pod_shop_returns_table, partner_brand_approve_pod_shop_return",
+   "language": "hi",
+   "video": "PAR-009",
+   "title": "Flagship prompt: brand के orders और returns",
+   "start": 69.8,
+   "time": "1:09",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
   }
  ]
 }

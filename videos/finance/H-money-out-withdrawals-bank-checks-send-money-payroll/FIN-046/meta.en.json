@@ -1,0 +1,157 @@
+{
+  "id": "FIN-046",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  "order": 10,
+  "language": "en",
+  "summary": "Payroll lists the monthly salary runs that HR has approved, in tabs: Waiting for release, Released, Paid and All. This video explains the columns (Month, Status, Employees, Net pay, Scheduled pay date, Paying on) and what a run detail shows. The list is empty on production because no payroll is waiting.",
+  "covers": [
+    {
+      "topic": "What Payroll shows finance",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why two sets of eyes",
+      "start": 17.9,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance managers release",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Tabs, columns and the run detail",
+      "start": 36.2,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_payroll_runs",
+      "start": 70.5,
+      "time": "1:10",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 93.3,
+  "title": "Payroll part 1: runs, tabs and run detail",
+  "description": "Payroll lists the monthly salary runs that HR has approved, in tabs: Waiting for release, Released, Paid and All. This video explains the columns (Month, Status, Employees, Net pay, Scheduled pay date, Paying on) and what a run detail shows. The list is empty on production because no payroll is waiting.",
+  "labels": [
+    "Finance",
+    "payroll",
+    "salary run",
+    "HR",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.58,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 30.3,
+      "time": "0:30",
+      "title": "Who uses it"
+    },
+    {
+      "start": 35.89,
+      "time": "0:35",
+      "title": "What you can do"
+    },
+    {
+      "start": 70.17,
+      "time": "1:10",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 85.14,
+      "time": "1:25",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payroll_runs",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which payroll runs are waiting for release, and for which month?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-046.en.1080p.mp4",
+    "FIN-046.en.720p.mp4",
+    "FIN-046.en.480p.mp4",
+    "FIN-046.en.360p.mp4",
+    "FIN-046.en.srt",
+    "FIN-046.en.vtt",
+    "FIN-046.en.transcript.txt",
+    "FIN-046.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-046.en.1080p.mp4",
+      "bytes": 8774921
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-046.en.720p.mp4",
+      "bytes": 4403026
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-046.en.480p.mp4",
+      "bytes": 2613054
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-046.en.360p.mp4",
+      "bytes": 1760019
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#6: anchor \"empty\" not found in the en narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "No payroll run exists on production (the list is empty), so a run detail with employees could not be shown, and showing one would also expose salaries. The tabs and columns are shown; the run detail is explained by voice. Record on staging with a test run if it must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T04:34:20.020Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

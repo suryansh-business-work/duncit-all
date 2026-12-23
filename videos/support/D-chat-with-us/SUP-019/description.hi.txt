@@ -1,0 +1,17 @@
+Live chat का जवाब: typing और attachments
+
+Open chat के नीचे का composer member को real time में text और files भेजता है। आप देखेंगे कि Enter और Shift के साथ Enter कैसे काम करते हैं, attachment की सीमा, typing और read संकेत, और automatic lines पर AI label।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:04 MCP से कैसे करें
+1:20 समापन
+
+MCP tools: support_send_support_chat_message (बदलाव)
+सैंपल प्रॉम्प्ट: "Draft a reply for chat <id>; send only after I confirm."
+
+#Duncit #Support #chat #livechat #composer #attachments

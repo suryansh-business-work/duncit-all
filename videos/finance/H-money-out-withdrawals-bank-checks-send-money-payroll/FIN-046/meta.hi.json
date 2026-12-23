@@ -1,0 +1,157 @@
+{
+  "id": "FIN-046",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out: विदड्रॉल, बैंक चेक, सेंड मनी, पेरोल"
+  },
+  "order": 10,
+  "language": "hi",
+  "summary": "Payroll में HR के अप्रूव किए मासिक सैलरी रन की लिस्ट है, टैब में: Waiting for release, Released, Paid और All। इस वीडियो में कॉलम (Month, Status, Employees, Net pay, Scheduled pay date, Paying on) और रन डिटेल क्या दिखाता है समझाया गया है। Production पर लिस्ट ख़ाली है क्योंकि कोई payroll इंतज़ार में नहीं है।",
+  "covers": [
+    {
+      "topic": "Payroll finance को क्या दिखाता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "दो नज़रें क्यों",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance manager रिलीज़ करते हैं",
+      "start": 32.7,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "टैब, कॉलम और रन डिटेल",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_payroll_runs",
+      "start": 75.3,
+      "time": "1:15",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 100.83,
+  "title": "Payroll भाग 1: रन, टैब और रन डिटेल",
+  "description": "Payroll में HR के अप्रूव किए मासिक सैलरी रन की लिस्ट है, टैब में: Waiting for release, Released, Paid और All। इस वीडियो में कॉलम (Month, Status, Employees, Net pay, Scheduled pay date, Paying on) और रन डिटेल क्या दिखाता है समझाया गया है। Production पर लिस्ट ख़ाली है क्योंकि कोई payroll इंतज़ार में नहीं है।",
+  "labels": [
+    "Finance",
+    "payroll",
+    "salary run",
+    "HR",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.14,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 32.36,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.24,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 74.99,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 92.84,
+      "time": "1:32",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payroll_runs",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which payroll runs are waiting for release, and for which month?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-046.hi.1080p.mp4",
+    "FIN-046.hi.720p.mp4",
+    "FIN-046.hi.480p.mp4",
+    "FIN-046.hi.360p.mp4",
+    "FIN-046.hi.srt",
+    "FIN-046.hi.vtt",
+    "FIN-046.hi.transcript.txt",
+    "FIN-046.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-046.hi.1080p.mp4",
+      "bytes": 9369621
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-046.hi.720p.mp4",
+      "bytes": 4695409
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-046.hi.480p.mp4",
+      "bytes": 2808280
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-046.hi.360p.mp4",
+      "bytes": 1887351
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#6: anchor \"ख़ाली\" not found in the hi narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "No payroll run exists on production (the list is empty), so a run detail with employees could not be shown, and showing one would also expose salaries. The tabs and columns are shown; the run detail is explained by voice. Record on staging with a test run if it must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T04:36:30.706Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

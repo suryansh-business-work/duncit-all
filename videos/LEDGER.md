@@ -95,14 +95,14 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | MKT-022 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: A hashtag search spends one of the 30 weekly unique hashtags Instagram allows the account, so no search was run on production: the video shows the form and explains top and recent posts. Mentions rows, if any, are blurred (Who, What they wrote). |
 | MKT-023 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | MKT-024 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
-| PAR-001 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
-| PAR-002 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
-| PAR-003 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
-| PAR-004 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
-| PAR-005 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
-| PAR-006 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Claude and ChatGPT connector screens are outside the Partners app and were not recorded on production; the video shows the Partners profile (roles) and the MCP overlay. Connecting also needs the MCP_USER role (plan decision D1)..  |
-| PAR-007 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Live AI-client calls (a write asking for a reason, a cancel waiting for yes) were not run on production; the video shows the venue pods screen and the MCP overlay with mcp_describe_tool only..  |
-| PAR-008 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| PAR-001 | done | done | 4/4 of 4 | auto-checks pass; visual review passed (frames, thumbnail, MCP card EN+HI) |  |
+| PAR-002 | done | done | 4/4 of 4 | auto-checks pass; visual review passed (frames, thumbnail, MCP card EN+HI) | PAR-S03 fixed: re-rendered 23 Dec |
+| PAR-003 | done | done | 4/4 of 4 | auto-checks pass; visual review passed (frames, thumbnail, MCP card EN+HI) | PAR-S03 fixed: re-rendered 23 Dec |
+| PAR-004 | done | done | 4/4 of 4 | auto-checks pass; visual review passed (frames, thumbnail, MCP card EN+HI) | PAR-S03 fixed: re-rendered 23 Dec |
+| PAR-005 | done | done | 4/4 of 4 | auto-checks pass; visual review passed (frames, thumbnail, MCP card EN+HI) | PAR-S03 fixed: re-rendered 23 Dec |
+| PAR-006 | done | done | 4/4 of 4 | auto-checks pass; visual review passed (frames, thumbnail, MCP card EN+HI) | needs_decision: The Claude and ChatGPT connector screens are outside the Partners app and were not recorded on production; the video shows the Partners profile (roles) and the MCP overlay. Connecting also needs the MCP_USER role (plan decision D1)..; PAR-S03 fixed: re-rendered 23 Dec |
+| PAR-007 | done | done | 4/4 of 4 | auto-checks pass; visual review passed (frames, thumbnail, MCP card EN+HI) | needs_decision: Live AI-client calls (a write asking for a reason, a cancel waiting for yes) were not run on production; the video shows the venue pods screen and the MCP overlay with mcp_describe_tool only..; PAR-S03 fixed: re-rendered 23 Dec |
+| PAR-008 | done | done | 4/4 of 4 | auto-checks pass; visual review passed (frames, thumbnail, MCP card EN+HI) | PAR-S03 fixed: re-rendered 23 Dec |
 | SUP-001 | done | done | 4/4 of 4 | auto-checks pass; EN and HI frames reviewed after re-record: staff email blurred on login help line, Profile page and sidebar | needs_decision: sign-in itself is not recorded (the click would open the security gate); the Support access-denied screen is shown with a second account that has no Support role. |
 | SUP-002 | done | done | 4/4 of 4 | auto-checks pass; EN frames reviewed, no PII, no foreign content |  |
 | SUP-003 | done | done | 4/4 of 4 | QA auto-checks pass; MCP portal Guide/Connect pages; needs_decision: Claude/ChatGPT consent screens not recorded |  |
@@ -144,3 +144,4 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | SUP-042 | done | done | 4/4 of 4 | EN frames reviewed; email, phone, user id blurred; test reporter name TC Policies visible (QA test account); needs_decision: status not changed (write) |  |
 | SUP-043 | done | done | 4/4 of 4 | QA auto-checks pass; RP settings form read-only; needs_decision: no category/Slack change saved, no test sent |  |
 | SUP-044 | done | done | 4/4 of 4 | QA auto-checks pass; Slack alerts routing read-only; needs_decision: no channel changed, no test alert sent (real Slack post) |  |
+| PAR-009 | done | done | 4/4 of 4 | auto-checks pass; visual review passed (frames, thumbnail, MCP card EN+HI) | PAR-S03 fixed: re-rendered 23 Dec |

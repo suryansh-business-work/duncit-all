@@ -1,6 +1,6 @@
 # FINANCE portal: master video index
 
-39 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+40 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -11,7 +11,7 @@
 | E | Failed payments | 4 | 4 |
 | F | Cancellations and refunds | 4 | 5 |
 | G | Pod Shop and Ecomm | 2 | 2 |
-| H | Money Out (withdrawals, bank checks, send money, payroll) | 8 | 11 |
+| H | Money Out (withdrawals, bank checks, send money, payroll) | 9 | 11 |
 | I | Rented items | 0 | 3 |
 | J | Invoices | 0 | 2 |
 | K | Expenses | 0 | 6 |
@@ -61,6 +61,7 @@
 | FIN-043 | H | Send Money part 1: choose the recipient and account | Send Money भाग 1: रिसीवर और अकाउंट चुनें | 1:47 | 1:51 |
 | FIN-044 | H | Send Money part 2: amount, reason and confirmation | Send Money भाग 2: रकम, वजह और कन्फर्मेशन | 1:48 | 1:51 |
 | FIN-045 | H | Send Money Logs: status and retry | Send Money Logs: स्टेटस और रिट्राई | 1:26 | 1:29 |
+| FIN-046 | H | Payroll part 1: runs, tabs and run detail | Payroll भाग 1: रन, टैब और रन डिटेल | 1:33 | 1:40 |
 
 ## What is covered where (all playlists)
 
@@ -267,3 +268,8 @@
 | Finance and auditors | FIN-045 | 0:26 |
 | The columns and status | FIN-045 | 0:30 |
 | MCP: finance_payout_audit_table | FIN-045 | 1:06 |
+| What Payroll shows finance | FIN-046 | 0:05 |
+| Why two sets of eyes | FIN-046 | 0:17 |
+| Finance managers release | FIN-046 | 0:30 |
+| Tabs, columns and the run detail | FIN-046 | 0:36 |
+| MCP: finance_payroll_runs | FIN-046 | 1:10 |

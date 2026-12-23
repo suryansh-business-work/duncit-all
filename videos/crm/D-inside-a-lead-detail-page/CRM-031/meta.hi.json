@@ -1,0 +1,160 @@
+{
+  "id": "CRM-031",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "लीड के अंदर (डिटेल पेज)"
+  },
+  "order": 19,
+  "language": "hi",
+  "summary": "लीड के contact कार्ड पढ़ना, और लीड पढ़ने व अपडेट करने के MCP tool।",
+  "covers": [
+    {
+      "topic": "Contacts टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Contact कार्ड",
+      "start": 28,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Primary contact",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: लीड के contacts",
+      "start": 48.1,
+      "time": "0:48",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 68.03,
+  "title": "कॉन्टैक्ट टैब: लोग, फोन और क्विक एक्शन",
+  "description": "लीड का Contacts टैब: हर व्यक्ति का एक कार्ड, role, मोबाइल, WhatsApp और ईमेल स्टेटस के साथ। इस वीडियो में फ़ोन नंबर छिपाया गया है।",
+  "labels": [
+    "CRM",
+    "Contacts",
+    "phone",
+    "WhatsApp",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.88,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.37,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 27.71,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 47.78,
+      "time": "0:47",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 61.91,
+      "time": "1:01",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_venue_lead",
+      "mode": "R"
+    },
+    {
+      "name": "crm_update_venue_lead",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add a contact to this lead.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-031.hi.1080p.mp4",
+    "CRM-031.hi.720p.mp4",
+    "CRM-031.hi.480p.mp4",
+    "CRM-031.hi.360p.mp4",
+    "CRM-031.hi.srt",
+    "CRM-031.hi.vtt",
+    "CRM-031.hi.transcript.txt",
+    "CRM-031.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-031.hi.1080p.mp4",
+      "bytes": 8415435
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-031.hi.720p.mp4",
+      "bytes": 3936411
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-031.hi.480p.mp4",
+      "bytes": 2238475
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-031.hi.360p.mp4",
+      "bytes": 1457481
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0: anchor \"lead\" not found in the hi narration",
+      "s04#0: anchor \"Contacts\" not found in the hi narration",
+      "s05#0: anchor \"Contacts\" not found in the hi narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T04:48:57.873Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

@@ -999,6 +999,26 @@ export {
   type AppPageMessages,
   type AppPageValues,
 } from './app-page';
+// Website portal › Banners: a top strip or a page banner (server twin: websiteExperience/banners/wxBanner.validator.ts).
+export {
+  BANNER_KINDS,
+  BANNER_POSITIONS,
+  BANNER_SITES,
+  BANNER_THEMES,
+  isBannerPagePattern,
+  makeWebsiteBannerSchema,
+  MARQUEE_DIRECTIONS,
+  MARQUEE_SPEEDS,
+  PAGE_BANNER_STYLES,
+  STRIP_ANIMATIONS,
+  STRIP_ICONS,
+  WEBSITE_BANNER_LIMITS,
+  websiteBannerDefaults,
+  websiteBannerMessages,
+  type BannerKind,
+  type WebsiteBannerMessages,
+  type WebsiteBannerValues,
+} from './website-banner';
 // Website › Apps › Subtitles: one caption track's cues (server twin: content/videoCaption/videoCaption.validator.ts).
 export { captionCueMessages, makeCaptionCuesSchema, type CaptionCueMessages, type CaptionCuesValues } from './video-captions';
 // Venue Smart: a table, a device's name, a camera's name and a network camera's address (server twins: venueTable, venueDevice, venueCamera validators).

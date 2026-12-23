@@ -22,7 +22,8 @@ export interface Drawable {
 
 const LINKS = ['cta_url', 'secondary_cta_url'] as const;
 
-const SITE_SOURCE: Readonly<Record<WxSite, string>> = { MAIN: 'duncit_website', EARNWITH: 'earnwith_website', ADS: 'ads_website', PARTNERS: 'partners_website' };
+/** The utm_source of each website, for every tagged link it shows. */
+export const SITE_SOURCE: Readonly<Record<WxSite, string>> = { MAIN: 'duncit_website', EARNWITH: 'earnwith_website', ADS: 'ads_website', PARTNERS: 'partners_website' };
 
 /** The values with the campaign's tags on every button that leads to a Duncit page. */
 async function withUtm(values: WxValues, utm: WxUtm): Promise<WxValues> {

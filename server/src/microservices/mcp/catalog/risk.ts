@@ -424,6 +424,10 @@ const CONFIRM_FIELDS = new Set([
   'setWebsiteOccasionEnabled',
   'setWebsiteExperienceSwitch',
   'updateWebsiteExperienceSafeguards',
+  // Website portal › Banners: a strip or banner that is on shows to every visitor at once.
+  'createWebsiteBanner',
+  'updateWebsiteBanner',
+  'setWebsiteBannerEnabled',
   // Venue-offer pricing switches decide whether the venue's GST and Duncit's
   // commission sit inside an offered price or on top — what every new venue
   // offer costs a pod and pays the venue — so a person agrees first.
@@ -609,6 +613,11 @@ const OUTWARD_FIELDS = new Set([
   'rollbackWebsiteOccasion',
   'setWebsiteOccasionEnabled',
   'setWebsiteExperienceSwitch',
+  // Website portal › Banners: what the public websites show, and in what order.
+  'createWebsiteBanner',
+  'updateWebsiteBanner',
+  'setWebsiteBannerEnabled',
+  'setWebsiteBannerPriority',
   // Slack: every channel change happens in the Slack workspace.
   'createSlackChannel',
   'renameSlackChannel',

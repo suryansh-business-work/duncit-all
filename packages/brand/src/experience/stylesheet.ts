@@ -5,6 +5,8 @@
  * the first thing that is drawn and taken off with the last.
  */
 
+import { BANNER_STYLES } from './stylesheet-banners';
+
 const TOKENS = `
 .wx,.wx-decor,.wx-pause,.wx-ribbon{
   --wx-brand:#F82C2E;--wx-brand-deep:#B3171A;--wx-dark:#16131A;--wx-light:#FFFFFF;--wx-pale:#F5F2F7;
@@ -215,4 +217,4 @@ const DECOR = `
 @media print{.wx-float,.wx-sticky,.wx-dialog,.wx-decor,.wx-pause,.wx-ribbon{display:none}}
 `;
 
-export const STYLESHEET = TOKENS + PARTS + FLOW + OVER + DECOR;
+export const STYLESHEET = TOKENS + PARTS + FLOW + OVER + DECOR + BANNER_STYLES;

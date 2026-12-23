@@ -1822,6 +1822,32 @@ import { appPageDefaults, appPageMessages, makeAppPageSchema } from '@duncit/for
 makeAppPageSchema(appPageMessages(t)).safeParse({ ...appPageDefaults, tagline: 'Run your venue' }).success; // true
 ```
 
+### A website banner — `makeWebsiteBannerSchema`
+
+Website portal › Banners: a top strip (`kind: 'STRIP'`) or a page banner (`kind: 'PAGE'`) on
+the main, earnwith, ads and partners websites (`BANNER_SITES`). Every banner has a name, one or
+more websites, a priority (0 to `WEBSITE_BANNER_LIMITS.priority` = 9999, higher shows first), a
+theme (`BANNER_THEMES`), whether visitors may close it and an optional link (a path such as
+`/join` or an `https://` address). A strip needs its text and may carry an icon (`STRIP_ICONS`),
+an animation (`STRIP_ANIMATIONS`, with marquee speed and direction) and a terms link (address
+and words together). A page banner picks its pages (`/`, `/blog`, `/blog/*`; none means every
+page, see `isBannerPagePattern`), a position (`BANNER_POSITIONS`) and a style: `PLAIN` needs a
+heading, and words for its button when it has a link; `IMAGE` needs an `https://` picture and
+its alt text. `websiteBannerMessages(t)` reads `websiteApp.banners.form.errors.*`;
+`websiteBannerDefaults(kind)` is a new banner, switched off. The server
+(`crm/marketing/websiteExperience/banners/wxBanner.validator.ts`) checks the same rules and also
+which hosts a link may reach.
+
+```ts
+import { makeWebsiteBannerSchema, websiteBannerDefaults, websiteBannerMessages } from '@duncit/forms/schemas';
+
+makeWebsiteBannerSchema(websiteBannerMessages(t)).safeParse({
+  ...websiteBannerDefaults('STRIP'),
+  name: 'Launch offer',
+  text: 'First 3 months free, 0% commission',
+}).success; // true
+```
+
 ### One subtitle track — `makeCaptionCuesSchema`
 
 The cues of one language of a video's subtitles, as Website › Apps › Subtitles saves them: at most

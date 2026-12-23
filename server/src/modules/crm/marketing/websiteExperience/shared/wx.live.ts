@@ -1,5 +1,7 @@
 import { ttlCache } from '@utils/ttlCache';
 import { WxCampaignModel } from '../campaigns/wxCampaign.model';
+import { WxBannerModel } from '../banners/wxBanner.model';
+import type { LiveBanner } from '../banners/wxBanner.items';
 import { WxOccasionModel } from '../occasions/wxOccasion.model';
 import type { Claim } from './wx.conflicts';
 import type { Drawable } from './wx.items';
@@ -21,6 +23,8 @@ export type LiveRecord<C> = WxRecord<C> & { live: C };
 export interface LiveSet {
   campaigns: LiveRecord<CampaignContent>[];
   occasions: LiveRecord<OccasionContent>[];
+  /** Website portal › Banners that are switched on. They have no schedule. */
+  banners: LiveBanner[];
 }
 
 const cache = ttlCache<LiveSet>(LIVE_TTL_MS, 1);
@@ -28,11 +32,12 @@ const CACHE_KEY = 'live';
 
 async function load(): Promise<LiveSet> {
   const published = { state: 'LIVE', live: { $ne: null } };
-  const [campaigns, occasions] = await Promise.all([
+  const [campaigns, occasions, banners] = await Promise.all([
     WxCampaignModel.find(published).lean<LiveRecord<CampaignContent>[]>(),
     WxOccasionModel.find({ ...published, enabled: { $ne: false } }).lean<LiveRecord<OccasionContent>[]>(),
+    WxBannerModel.find({ enabled: true }).lean<LiveBanner[]>(),
   ]);
-  return { campaigns, occasions };
+  return { campaigns, occasions, banners };
 }
 
 export const liveSet = (): Promise<LiveSet> => cache.get(CACHE_KEY, load);

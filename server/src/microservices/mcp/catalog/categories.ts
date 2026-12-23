@@ -314,6 +314,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   websiteReelTypeDefs: 'website',
   // duncit.com/apps pages and the subtitles of their promo videos and Learnings (Website portal > Apps).
   appPageTypeDefs: 'website',
+  websiteBannerTypeDefs: 'website',
   videoCaptionTypeDefs: 'website',
   websiteEarnTypeDefs: 'website',
   cmsTypeDefs: 'website',

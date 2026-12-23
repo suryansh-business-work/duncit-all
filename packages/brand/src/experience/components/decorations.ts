@@ -7,6 +7,7 @@ import { anchorOf, type Draw, type Stage } from '../stage';
 import { wear } from '../surface';
 import { choice, text, texts } from '../values';
 import { prefersReducedMotion } from '../visitor';
+import { PAUSE, PLAY } from '../parts/glyphs';
 import { currentHero } from './hero';
 
 /** Decoration is behind or around the page: no screen reader meets it and no press lands on it. */
@@ -83,9 +84,6 @@ export const confetti: Draw = (stage) => {
   if (!prefersReducedMotion()) withDrawing(stage, ({ burst }) => burst(canvasIn(root), stage.values, stage.bag));
   return root;
 };
-
-const PAUSE = { d: 'M7 5h4v14H7zM13 5h4v14h-4z', fill: 'currentColor' };
-const PLAY = { d: 'M8 5v14l11-7z', fill: 'currentColor' };
 
 /** The button that stops what keeps moving (WCAG 2.2.2). */
 function pauseButton(stage: Stage, onToggle: (paused: boolean) => void): HTMLButtonElement {

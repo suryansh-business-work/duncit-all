@@ -621,9 +621,23 @@ import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
 | `experience-preview` | `isExperiencePreview(search?)` | Nothing that counts or remembers a visit may start when it is true (GA and short-link attribution check it). |
 
 The slots a website must render are listed on the server (`wx.sites.ts`); `FLOATING`,
-`POPUP`, `OVERLAY` and `STICKY_BOTTOM` are made by the renderer and need no markup. An empty
-slot takes no room (`display: contents`), so `class` on it is only for handing down the
-`--wx-*` properties below.
+`POPUP`, `OVERLAY` and `STICKY_BOTTOM` are made by the renderer and need no markup. So are
+`PAGE_TOP`, `PAGE_MIDDLE` and `PAGE_BOTTOM` (`page-slots.ts`): on any page with a `<main>`
+(`main#main` first) the renderer adds them at the start of its content, between its sections
+(following a lone wrapper down at most three levels; a page of one section has no middle) and
+at its end, and takes them away again as the page is left. An empty slot takes no room
+(`display: contents`), so `class` on it is only for handing down the `--wx-*` properties below.
+
+**Website portal › Banners.** The server sends them as plain items of kind `BANNER` after the
+campaigns and occasions, highest priority first, each counted under its tracking id
+(`TS-…` / `PB-…`). `OFFER_STRIP` goes in `TOP_BAR` and stacks (no group): an icon, the offer
+text, an optional link and terms link, a close button when allowed, and an animation (`MARQUEE`
+with a pause button, `PULSE`, `SHINE`, `BOUNCE`; still under `prefers-reduced-motion`).
+`PAGE_BANNER` goes in a `PAGE_*` slot: `PLAIN` is a heading, words and a button; `IMAGE` is a
+picture that is its link, named by its description. Both paint one of eight themes
+(`data-wx-theme`, `stylesheet-banners.ts`), each with white text that meets WCAG AA, or `SITE`
+for the website's own colours. A link press counts as a click and a link click, a terms press
+as an interaction.
 
 **Hooks in a site's own markup**
 

@@ -1,4 +1,5 @@
 import { ttlCache } from '@utils/ttlCache';
+import { bannerItemsAt } from '../banners/wxBanner.items';
 import { precedence } from './wx.conflicts';
 import { itemsOf, type Drawable } from './wx.items';
 import { drawnAt, liveSet, nextChange, type LiveSet } from './wx.live';
@@ -42,6 +43,7 @@ export const forgetSettings = (): void => settingsCache.forget('settings');
 export const withSwitches = (set: LiveSet, settings: WxSettingsDoc): LiveSet => ({
   campaigns: isOn(settings, 'CAMPAIGN') ? set.campaigns : [],
   occasions: isOn(settings, 'OCCASION') ? set.occasions : [],
+  banners: set.banners,
 });
 
 /** What is published, with the emergency switches applied. */
@@ -52,7 +54,9 @@ export async function publishedNow(): Promise<{ set: LiveSet; settings: WxSettin
 
 export async function publicConfig(site: WxSite, rawPath: string, now = new Date()): Promise<WxConfig> {
   const { set, settings } = await publishedNow();
-  return configOf(site, normalizePath(rawPath).slice(0, 200), drawnAt(set, now), safeguardsOf(settings), now, nextChange(set, site, now));
+  const config = await configOf(site, normalizePath(rawPath).slice(0, 200), drawnAt(set, now), safeguardsOf(settings), now, nextChange(set, site, now));
+  // Website portal › Banners come after the campaigns and occasions: a strip stacks under a campaign's bar.
+  return { ...config, items: [...config.items, ...(await bannerItemsAt(set.banners, site, config.path))] };
 }
 
 /** How long an answer may be kept: never past the moment it would change by itself. */

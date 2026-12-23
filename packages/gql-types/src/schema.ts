@@ -30324,6 +30324,8 @@ export type Mutation = {
   /** Make a shared version of a finished export. It starts PRIVATE. */
   createVideoGenShare: VideoGenShare;
   createWaCampaignName: WaCampaignNameOption;
+  /** Website portal > Banners: add a top strip or a page banner. It is off until switched on. */
+  createWebsiteBanner: WebsiteBanner;
   /** A new draft. client_key makes a retry safe: the same key from the same person returns the same draft. */
   createWebsiteCampaign: WebsiteCampaign;
   createWebsiteContent: WebsiteContentItem;
@@ -30673,6 +30675,8 @@ export type Mutation = {
   deleteVideoGenShare: Scalars['Boolean']['output'];
   deleteWaCampaign: Scalars['Boolean']['output'];
   deleteWaCampaignName: Scalars['Boolean']['output'];
+  /** Website portal > Banners: delete it for good. What was counted for it stays. */
+  deleteWebsiteBanner: Scalars['Boolean']['output'];
   /** Deletes a draft that was never published and has no figures. */
   deleteWebsiteCampaignDraft: Scalars['Boolean']['output'];
   deleteWebsiteContent: Scalars['Boolean']['output'];
@@ -32778,6 +32782,10 @@ export type Mutation = {
   setVenueTableZones: VenueCameraSource;
   /** PRIVATE at once. PUBLIC at once for a manager; for anyone else it waits for a manager in Approvals. */
   setVideoGenShareVisibility: VideoGenShare;
+  /** Website portal > Banners: show it on its websites, or take it off, within seconds. */
+  setWebsiteBannerEnabled: WebsiteBanner;
+  /** Website portal > Banners: 0 to 9999; higher shows first. */
+  setWebsiteBannerPriority: WebsiteBanner;
   /** Everybody gets this variant from now on; null runs the test again. A running campaign changes at once. */
   setWebsiteCampaignWinner: WebsiteCampaign;
   /** The emergency switch: off takes every campaign, or every occasion, off all four websites within a minute. Nothing is unpublished. */
@@ -33699,6 +33707,8 @@ export type Mutation = {
   updateVideoGenShare: VideoGenShare;
   /** Change the rate card. Applies to sends made from now on — past sends keep the rate they froze. */
   updateWaPricing: WaPricing;
+  /** Website portal > Banners: save the whole banner. Its kind and tracking id never change. */
+  updateWebsiteBanner: WebsiteBanner;
   /** Saves the working copy. Visitors keep seeing the live one until it is published again. */
   updateWebsiteCampaign: WebsiteCampaign;
   updateWebsiteContent: WebsiteContentItem;
@@ -36028,6 +36038,11 @@ export type MutationCreateWaCampaignNameArgs = {
 };
 
 
+export type MutationCreateWebsiteBannerArgs = {
+  input: WebsiteBannerInput;
+};
+
+
 export type MutationCreateWebsiteCampaignArgs = {
   client_key?: InputMaybe<Scalars['String']['input']>;
   input: WebsiteCampaignInput;
@@ -37046,6 +37061,11 @@ export type MutationDeleteWaCampaignArgs = {
 
 
 export type MutationDeleteWaCampaignNameArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteWebsiteBannerArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -41798,6 +41818,18 @@ export type MutationSetVideoGenShareVisibilityArgs = {
 };
 
 
+export type MutationSetWebsiteBannerEnabledArgs = {
+  enabled: Scalars['Boolean']['input'];
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetWebsiteBannerPriorityArgs = {
+  id: Scalars['ID']['input'];
+  priority: Scalars['Int']['input'];
+};
+
+
 export type MutationSetWebsiteCampaignWinnerArgs = {
   expected_version: Scalars['Int']['input'];
   id: Scalars['ID']['input'];
@@ -44494,6 +44526,12 @@ export type MutationUpdateVideoGenShareArgs = {
 
 export type MutationUpdateWaPricingArgs = {
   input: UpdateWaPricingInput;
+};
+
+
+export type MutationUpdateWebsiteBannerArgs = {
+  id: Scalars['ID']['input'];
+  input: WebsiteBannerInput;
 };
 
 
@@ -57851,6 +57889,10 @@ export type Query = {
   warehouseApprovalRequests: Array<ApprovalRequest>;
   /** A public video for its watch page; null when there is none to show. */
   watchVideo?: Maybe<WatchVideo>;
+  /** Website portal > Banners: the four websites and their known pages, for choosing where a banner goes. */
+  websiteBannerSites: Array<WebsiteBannerSite>;
+  /** Website portal > Banners: one kind's banners, highest priority first, with what was counted over the last days (7 to 400, 30 by default). */
+  websiteBanners: Array<WebsiteBanner>;
   websiteCampaign?: Maybe<WebsiteCampaign>;
   websiteCampaignAnalytics: WebsiteCampaignAnalytics;
   /** Campaigns that run between two days (yyyy-mm-dd). */
@@ -65691,6 +65733,12 @@ export type QueryWarehouseApprovalRequestsArgs = {
 
 export type QueryWatchVideoArgs = {
   slug: Scalars['String']['input'];
+};
+
+
+export type QueryWebsiteBannersArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+  kind: WebsiteBannerKind;
 };
 
 
@@ -90561,6 +90609,144 @@ export type WatchVideoReport = {
   watched_ms: Scalars['Int']['input'];
 };
 
+export type WebsiteBanner = {
+  __typename?: 'WebsiteBanner';
+  animation: WebsiteStripAnimation;
+  body: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  /** Visitors may close it; it stays away from them for a day. */
+  dismissible: Scalars['Boolean']['output'];
+  /** Showing on its websites. */
+  enabled: Scalars['Boolean']['output'];
+  /** Set on websiteBanners only. */
+  figures?: Maybe<WebsiteBannerFigures>;
+  heading: Scalars['String']['output'];
+  icon: WebsiteStripIcon;
+  id: Scalars['ID']['output'];
+  image_alt: Scalars['String']['output'];
+  image_desktop: Scalars['String']['output'];
+  image_mobile: Scalars['String']['output'];
+  kind: WebsiteBannerKind;
+  link_label: Scalars['String']['output'];
+  link_url: Scalars['String']['output'];
+  marquee_direction: WebsiteMarqueeDirection;
+  marquee_speed: WebsiteMarqueeSpeed;
+  name: Scalars['String']['output'];
+  /** Page patterns; empty is every page. */
+  pages: Array<Scalars['String']['output']>;
+  position: WebsiteBannerPosition;
+  /** Higher shows first. */
+  priority: Scalars['Int']['output'];
+  sites: Array<WebsiteNavSite>;
+  style: WebsitePageBannerStyle;
+  terms_label: Scalars['String']['output'];
+  terms_url: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+  theme: WebsiteBannerTheme;
+  /** TS-XXXXXX or PB-XXXXXX. Its figures, and the utm_campaign of its link, carry it. */
+  track_id: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+};
+
+/** What the websites counted for a banner over the days asked for. Only visitors who allowed analytics are counted. */
+export type WebsiteBannerFigures = {
+  __typename?: 'WebsiteBannerFigures';
+  /** Presses anywhere on it. */
+  clicks: Scalars['Int']['output'];
+  /** Clicks per hundred impressions. */
+  ctr: Scalars['Float']['output'];
+  dismissals: Scalars['Int']['output'];
+  impressions: Scalars['Int']['output'];
+  /** Presses on its own link. */
+  link_clicks: Scalars['Int']['output'];
+  /** Presses on its terms link (strips). */
+  terms_clicks: Scalars['Int']['output'];
+};
+
+/** The whole banner. STRIP needs text; a PAGE banner in PLAIN style needs a heading, in IMAGE style a picture and its description. */
+export type WebsiteBannerInput = {
+  animation?: InputMaybe<WebsiteStripAnimation>;
+  /** PAGE (PLAIN): at most 400 characters. */
+  body?: InputMaybe<Scalars['String']['input']>;
+  dismissible?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Off by default: a new banner shows only once switched on. */
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** PAGE (PLAIN): at most 120 characters. */
+  heading?: InputMaybe<Scalars['String']['input']>;
+  icon?: InputMaybe<WebsiteStripIcon>;
+  /** PAGE (IMAGE): at most 160 characters. */
+  image_alt?: InputMaybe<Scalars['String']['input']>;
+  /** PAGE (IMAGE): an https picture link. */
+  image_desktop?: InputMaybe<Scalars['String']['input']>;
+  /** PAGE (IMAGE): an https picture link for phones; the desktop picture is used without it. */
+  image_mobile?: InputMaybe<Scalars['String']['input']>;
+  kind: WebsiteBannerKind;
+  /** At most 40 characters. A plain page banner with a link needs it. */
+  link_label?: InputMaybe<Scalars['String']['input']>;
+  /** A path (/contact), an anchor, or an https link to a Duncit site, a store or a social profile. */
+  link_url?: InputMaybe<Scalars['String']['input']>;
+  marquee_direction?: InputMaybe<WebsiteMarqueeDirection>;
+  marquee_speed?: InputMaybe<WebsiteMarqueeSpeed>;
+  /** 1 to 80 characters, for the console only. */
+  name: Scalars['String']['input'];
+  /** PAGE: at most 30 paths like / or /blog/*; empty is every page. */
+  pages?: InputMaybe<Array<Scalars['String']['input']>>;
+  position?: InputMaybe<WebsiteBannerPosition>;
+  /** 0 to 9999. Higher shows first. */
+  priority?: InputMaybe<Scalars['Int']['input']>;
+  /** At least one. */
+  sites: Array<WebsiteNavSite>;
+  style?: InputMaybe<WebsitePageBannerStyle>;
+  /** STRIP: at most 40 characters, for example T&C apply. */
+  terms_label?: InputMaybe<Scalars['String']['input']>;
+  /** STRIP: the terms and conditions page. Needs terms_label. */
+  terms_url?: InputMaybe<Scalars['String']['input']>;
+  /** STRIP: at most 160 characters. */
+  text?: InputMaybe<Scalars['String']['input']>;
+  theme?: InputMaybe<WebsiteBannerTheme>;
+};
+
+/** Website portal Banners: a strip above the header of every page, or a banner on chosen pages. */
+export type WebsiteBannerKind =
+  /** A plain or picture banner on chosen pages, at the top, middle or bottom. */
+  | 'PAGE'
+  /** An offer or announcement strip above the header. Several stack, highest priority on top. */
+  | 'STRIP';
+
+export type WebsiteBannerPage = {
+  __typename?: 'WebsiteBannerPage';
+  label: Scalars['String']['output'];
+  /** An exact path, or a pattern ending in /*. */
+  path: Scalars['String']['output'];
+};
+
+export type WebsiteBannerPosition =
+  /** Above the footer. */
+  | 'BOTTOM'
+  /** Between the page's sections. */
+  | 'MIDDLE'
+  /** Below the header. */
+  | 'TOP';
+
+export type WebsiteBannerSite = {
+  __typename?: 'WebsiteBannerSite';
+  name: Scalars['String']['output'];
+  pages: Array<WebsiteBannerPage>;
+  site: WebsiteNavSite;
+};
+
+/** A colour theme. Each one keeps its text readable (WCAG AA). */
+export type WebsiteBannerTheme =
+  | 'BRAND'
+  | 'FOREST'
+  | 'GOLD'
+  | 'MIDNIGHT'
+  | 'OCEAN'
+  | 'ROYAL'
+  /** The website's own colours. */
+  | 'SITE'
+  | 'SUNSET';
+
 export type WebsiteCampaign = {
   __typename?: 'WebsiteCampaign';
   components: Array<WebsiteCampaignComponent>;
@@ -91247,12 +91433,19 @@ export type WebsiteExperienceEventInput = {
   entity_id: Scalars['ID']['input'];
   /** The first of its type for this component in this browser. */
   first?: InputMaybe<Scalars['Boolean']['input']>;
-  kind: WebsiteExperienceKind;
+  kind: WebsiteExperienceEventKind;
   /** RENDER_ERROR only. */
   message?: InputMaybe<Scalars['String']['input']>;
   type: WebsiteExperienceEventType;
   variant?: InputMaybe<Scalars['String']['input']>;
 };
+
+/** Who a website figure is about: a campaign, an occasion, or a Website portal banner. */
+export type WebsiteExperienceEventKind =
+  /** A Website portal banner (a top strip or a page banner). */
+  | 'BANNER'
+  | 'CAMPAIGN'
+  | 'OCCASION';
 
 export type WebsiteExperienceEventType =
   /** A press anywhere on it, its buttons included. */
@@ -91466,6 +91659,12 @@ export type WebsiteExperiencePlacement =
   | 'OVERLAY'
   /** A page of its own. */
   | 'PAGE'
+  /** Website portal Banners: above the footer of any page. */
+  | 'PAGE_BOTTOM'
+  /** Website portal Banners: between the sections of any page. */
+  | 'PAGE_MIDDLE'
+  /** Website portal Banners: below the header of any page. */
+  | 'PAGE_TOP'
   /** A dialog over the page. */
   | 'POPUP'
   /** A bar along the bottom of the screen. */
@@ -91626,6 +91825,15 @@ export type WebsiteExperienceVersion = {
   saved_by: Scalars['String']['output'];
   version: Scalars['Int']['output'];
 };
+
+export type WebsiteMarqueeDirection =
+  | 'LEFT'
+  | 'RIGHT';
+
+export type WebsiteMarqueeSpeed =
+  | 'FAST'
+  | 'NORMAL'
+  | 'SLOW';
 
 export type WebsiteNavArea =
   | 'FOOTER'
@@ -91894,6 +92102,12 @@ export type WebsiteOccasionWindowInput = {
   starts_at: Scalars['String']['input'];
 };
 
+export type WebsitePageBannerStyle =
+  /** A picture; the whole picture is the link. */
+  | 'IMAGE'
+  /** Heading, words and a button on a coloured card. */
+  | 'PLAIN';
+
 export type WebsitePageType =
   | 'BLOG'
   | 'CAREERS'
@@ -91998,6 +92212,28 @@ export type WebsiteReelTablePage = {
   rows: Array<WebsiteReel>;
   total: Scalars['Int']['output'];
 };
+
+/** How a strip moves. Visitors who ask for less motion always see it still. */
+export type WebsiteStripAnimation =
+  | 'BOUNCE'
+  /** The text scrolls across the strip. */
+  | 'MARQUEE'
+  | 'NONE'
+  | 'PULSE'
+  /** A light sweeps across it. */
+  | 'SHINE';
+
+export type WebsiteStripIcon =
+  | 'BOLT'
+  | 'CELEBRATION'
+  | 'GIFT'
+  | 'INFO'
+  | 'MEGAPHONE'
+  | 'NONE'
+  | 'OFFER'
+  | 'PERCENT'
+  | 'ROCKET'
+  | 'STAR';
 
 export type WhatsAppOtpRequestResult = {
   __typename?: 'WhatsAppOtpRequestResult';

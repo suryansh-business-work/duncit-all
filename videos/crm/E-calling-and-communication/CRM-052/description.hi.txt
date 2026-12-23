@@ -1,0 +1,17 @@
+ट्रांसक्रिप्ट, AI सारांश और फ़ॉलो-अप रिमाइंडर
+
+रिकॉर्ड हुई कॉल कैसे टेक्स्ट और नोट बनती है: recording के नीचे transcript, AI summary कार्ड जिसमें sentiment, outcome, key points और follow-ups हैं, Retry summary, Get transcript, और वह follow-up reminder जो सारांश बना सकता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:35 समापन
+
+MCP tools: crm_request_communication_transcript (बदलाव), crm_summarize_communication_log (बदलाव), crm_create_crm_reminder (बदलाव)
+सैंपल प्रॉम्प्ट: "Summarise the last call with this lead and add a follow-up reminder."
+
+#Duncit #CRM #transcript #AIsummary #followup #reminder #MCP

@@ -1,11 +1,11 @@
 # PARTNERS-APP portal: master video index
 
-15 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+18 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal tour and MCP track | 9 | - |
-| B | Shared: account, wallet, gigs and help | 6 | - |
+| B | Shared: account, wallet, gigs and help | 9 | - |
 
 ## All videos
 
@@ -26,6 +26,9 @@
 | PAR-013 | B | Wallet: statement, withdrawals and transactions | Wallet: statement, withdrawals और transactions | 1:17 | 1:22 |
 | PAR-014 | B | Verification 1: identity, address, e-mail, phone | Verification 1: identity, address, e-mail, phone | 1:25 | 1:28 |
 | PAR-015 | B | Verification 2: Aadhaar, PAN and bank or UPI | Verification 2: Aadhaar, PAN और bank या UPI | 1:22 | 1:27 |
+| PAR-016 | B | Help: FAQs and Policies | Help: FAQs और Policies | 1:12 | 1:14 |
+| PAR-017 | B | Help: send a support request | Help: support request भेजें | 1:16 | 1:20 |
+| PAR-018 | B | Gig Jobs: browse and show interest | Gig Jobs: browse करें और interest दिखाएँ | 1:28 | 1:29 |
 
 ## What is covered where (all playlists)
 
@@ -130,3 +133,21 @@
 | PAN | PAR-015 | 0:43 |
 | Bank or UPI and the one-rupee check | PAR-015 | 0:48 |
 | MCP: no tool for this feature | PAR-015 | 1:06 |
+| What the Help pages are | PAR-016 | 0:05 |
+| Why: answers without waiting | PAR-016 | 0:15 |
+| Who: any partner | PAR-016 | 0:24 |
+| Search, topic chips and answers | PAR-016 | 0:28 |
+| Policies list and reading a policy | PAR-016 | 0:38 |
+| MCP: support_public_partner_faqs, legal_public_policies, legal_policy_by_slug | PAR-016 | 0:50 |
+| What the Support page is | PAR-017 | 0:05 |
+| Why: a tracked route to the team | PAR-017 | 0:11 |
+| Who: any partner with a problem | PAR-017 | 0:19 |
+| Name, email and category | PAR-017 | 0:29 |
+| Subject, message and Send | PAR-017 | 0:38 |
+| MCP: website_submit_contact_form | PAR-017 | 0:53 |
+| What Gig Jobs is | PAR-018 | 0:05 |
+| Why: help and work in one board | PAR-018 | 0:16 |
+| Who posts and who joins | PAR-018 | 0:25 |
+| Search, filters and gig cards | PAR-018 | 0:37 |
+| A gig's detail and expressing interest | PAR-018 | 0:50 |
+| MCP: gig_jobs_gig_jobs, gig_jobs_gig_job, gig_jobs_express_gig_interest | PAR-018 | 1:06 |

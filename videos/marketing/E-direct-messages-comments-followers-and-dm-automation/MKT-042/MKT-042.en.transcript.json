@@ -1,0 +1,56 @@
+{
+  "id": "MKT-042",
+  "lang": "en",
+  "duration": 95.12,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.29,
+      "text": "Under the message box sit the composer's helpers: attach, location, Suggest reply and tracked links."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.95,
+      "end": 20.47,
+      "text": "Why? Replies go faster, and the checks stop a message the network would refuse."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.13,
+      "end": 25.53,
+      "text": "Anyone replying with a picture, a place or a link uses them."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.19,
+      "end": 44.46,
+      "text": "Attach checks the file against the network: which types it takes and how large. Location sends a place. Any duncit.com link you type becomes a tracked link, so you later see who clicked it. The overview card lists what each network allows."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.11,
+      "end": 64.38,
+      "text": "Suggest reply asks the AI for a draft based on the chat, which you edit before sending. If a draft still has missing parts, such as a date or a link, a fill-in-the-blanks dialog asks for them before it can go. These show only while the chat's window is open."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 65.04,
+      "end": 85.24,
+      "text": "With MCP, ask: suggest a reply in Hindi, and tell me which blanks are left. The assistant drafts with marketing_suggest_social_message, which uses AI. marketing_send_social_chat_message asks you to confirm, and sends placeholders only if you say so."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 86.91,
+      "end": 94.22,
+      "text": "Next, AI pause banners, the auto-reply switch and reply options. Thanks for watching."
+    }
+  ]
+}

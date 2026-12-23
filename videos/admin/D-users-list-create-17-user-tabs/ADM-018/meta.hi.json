@@ -1,0 +1,162 @@
+{
+  "id": "ADM-018",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Duncit के हर अकाउंट की list। आप search box, User, Contact, Roles, Login Method, Status, Platforms और Last Activity columns, row से व्यक्ति का पेज खुलना, और Download menu देखेंगे।",
+  "covers": [
+    {
+      "topic": "The list of every account",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one searchable place",
+      "start": 14.9,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Search and read the columns",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Open a person, go back, download",
+      "start": 49,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_users_table",
+      "start": 65.6,
+      "time": "1:05",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 89.17,
+  "title": "All Users: टेबल से किसी को भी खोजें",
+  "description": "Duncit के हर अकाउंट की list। आप search box, User, Contact, Roles, Login Method, Status, Platforms और Last Activity columns, row से व्यक्ति का पेज खुलना, और Download menu देखेंगे।",
+  "labels": [
+    "Admin",
+    "All Users",
+    "table",
+    "search",
+    "users"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.62,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.47,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.23,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 65.31,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 84.27,
+      "time": "1:24",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_users_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Find users named Priya in Lucknow who signed in with Google, newest first.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-018.hi.1080p.mp4",
+    "ADM-018.hi.720p.mp4",
+    "ADM-018.hi.480p.mp4",
+    "ADM-018.hi.360p.mp4",
+    "ADM-018.hi.srt",
+    "ADM-018.hi.vtt",
+    "ADM-018.hi.transcript.txt",
+    "ADM-018.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-018.hi.1080p.mp4",
+      "bytes": 14265533
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-018.hi.720p.mp4",
+      "bytes": 6575968
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-018.hi.480p.mp4",
+      "bytes": 3537399
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-018.hi.360p.mp4",
+      "bytes": 2260221
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:51:45.511Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Real names, emails and phones appear on screen as they are, no blur, as the owner allowed. Nothing is changed: search and open only. Download is opened to show the choices and never pressed."
+}

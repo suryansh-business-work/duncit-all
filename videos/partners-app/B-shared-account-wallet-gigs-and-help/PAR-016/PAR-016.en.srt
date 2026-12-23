@@ -1,0 +1,75 @@
+1
+00:00:05,852 --> 00:00:07,815
+Help has two reading pages.
+
+2
+00:00:08,477 --> 00:00:13,957
+FAQs answers common partner questions,
+and Policies holds the rules partners
+
+3
+00:00:13,977 --> 00:00:14,890
+agree to.
+
+4
+00:00:15,647 --> 00:00:16,547
+Why?
+
+5
+00:00:17,022 --> 00:00:19,685
+Most questions already have an answer.
+
+6
+00:00:20,347 --> 00:00:23,547
+Finding it here is faster than waiting for
+support.
+
+7
+00:00:24,343 --> 00:00:27,531
+Any partner with a doubt,
+from any studio.
+
+8
+00:00:28,325 --> 00:00:34,363
+Type in Search FAQs, or pick a topic chip:
+All, Venue, Host or Products.
+
+9
+00:00:35,025 --> 00:00:37,400
+Click a question to open its answer.
+
+10
+00:00:38,905 --> 00:00:44,360
+Policies lists every policy on the left,
+from the age restriction policy to refund
+
+11
+00:00:44,380 --> 00:00:47,330
+and cancellation and the terms and
+conditions.
+
+12
+00:00:47,992 --> 00:00:49,843
+Click one to read it in full.
+
+13
+00:00:50,644 --> 00:00:55,044
+Ask: what is the refund and cancellation
+policy for partners?
+
+14
+00:00:55,707 --> 00:01:00,287
+The assistant calls legal public policies
+and legal policy by slug,
+
+15
+00:01:00,307 --> 00:01:03,544
+and for FAQs support public partner faqs.
+
+16
+00:01:04,219 --> 00:01:05,919
+All three only read.
+
+17
+00:01:07,729 --> 00:01:09,167
+Thanks for watching.

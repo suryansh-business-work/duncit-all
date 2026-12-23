@@ -1,0 +1,20 @@
+Cancellation Dashboard
+FIN-030 · HI
+
+[0:05] यह क्या है
+यह है Cancel and Refunds डैशबोर्ड। यह हर रद्द pod दिखाता है: किसने रद्द किया, क्यों, और पैसा कहाँ गया।
+
+[0:15] यह क्यों है
+यह क्यों है? रद्द pod attendee, host और venue तीनों को छूता है। Finance को एक जगह चाहिए जो गिनती, कारण और रिफंड दिखाए।
+
+[0:26] कौन इस्तेमाल करता है
+इसे Finance manager और analyst देखते हैं, और वे support स्टाफ़ भी जो रद्द pod के सवाल सँभालते हैं।
+
+[0:34] आप क्या कर सकते हैं
+ऊपर पाँच कार्ड हैं। Total pod cancels, फिर कितने hosts ने, venues ने और club admins ने रद्द किए। और Total refund amount, यानी attendee को लौटाया गया पैसा। नीचे टेबल है। Pod टाइटल है। Cancelled by बताता है कि किसने ख़त्म किया, host, venue, club admin, या सिस्टम ने खुद, जो तब होता है जब booking cutoff तक pod को पर्याप्त paid guests नहीं मिलते। Reason वह टेक्स्ट है जो उन्होंने दिया। Attendees बताता है कितने लोग बुक थे, और Attendee refunds बताता है कितनों को रिफंड मिला। आख़िरी दो कॉलम venue और venue booking से जुड़ा पैसा दिखाते हैं। दूसरे डैशबोर्ड की तरह आप पेज डाउनलोड कर सकते हैं या layout बदल सकते हैं।
+
+[1:26] MCP से कैसे करें
+MCP से करने का तरीका: Claude से पूछिए कि इस महीने कितने pods रद्द हुए और कितने attendee रिफंड अभी बाकी हैं। यह finance_pod_cancellation_stats और finance_pod_cancellations इस्तेमाल करता है, दोनों सिर्फ़ पढ़ने वाले।
+
+[1:44] समापन
+अगले वीडियो में Venue Cancel और Host Cancel। धन्यवाद।

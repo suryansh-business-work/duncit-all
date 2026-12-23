@@ -1,0 +1,56 @@
+{
+  "id": "ONB-092",
+  "lang": "hi",
+  "duration": 93.26,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.05,
+      "text": "Event channels यह map है कि हर applicant event कैसे भेजा जाता है: email से, और OpenWA की switch चालू हो तो WhatsApp पर OpenWA से भी।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.72,
+      "end": 23.24,
+      "text": "Applicant के messages सही sender से, सही number से जाने चाहिए, और कभी दो बार नहीं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.9,
+      "end": 27.56,
+      "text": "Onboarding managers, Communications team के साथ।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.22,
+      "end": 48.29,
+      "text": "सबसे ऊपर OpenWA number वह जुड़ा हुआ number है जिससे onboarding messages जाते हैं। हर row एक event है, जैसे Application created या Meeting booked। Email हमेशा जाता है; OpenWA की switch WhatsApp message भी जोड़ देती है। Email code सिर्फ़ email से जाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.94,
+      "end": 70.81,
+      "text": "जहाँ OpenWA, AiSensy की जगह लेता है, वहाँ AiSensy का message रुक जाता है, ताकि किसी को दो बार न मिले। Switch बदलकर Save दबाना असली applicant messages को दूसरे sender पर ले जाता है, इसलिए पहले Communications से पूछ लीजिए। मैं सिर्फ़ screen पढ़ता हूँ और save नहीं करता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 71.46,
+      "end": 87,
+      "text": "असिस्टेंट map को onboarding onboarding channel settings से पढ़ता है। बदलाव को onboarding save onboarding channel settings से सेव करना असली applicant messages को दूसरे sender पर ले जाता है, इसलिए वह रुककर आपकी हाँ माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 88.66,
+      "end": 90.76,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

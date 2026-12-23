@@ -1,0 +1,90 @@
+1
+00:00:05,853 --> 00:00:11,266
+Direct Messages opens on one card per
+network: Instagram, Facebook,
+
+2
+00:00:11,291 --> 00:00:14,341
+Threads, YouTube, LinkedIn and X.
+
+3
+00:00:15,132 --> 00:00:16,032
+Why?
+
+4
+00:00:16,507 --> 00:00:20,875
+At a glance you see which inbox is ready,
+which has unread chats,
+
+5
+00:00:20,895 --> 00:00:23,069
+and which cannot message at all.
+
+6
+00:00:23,871 --> 00:00:26,371
+The team lead opens it every morning.
+
+7
+00:00:27,168 --> 00:00:31,086
+A ready card says Can message,
+with the unread and open counts,
+
+8
+00:00:31,106 --> 00:00:35,448
+and lists what that network allows:
+the text length, images,
+
+9
+00:00:35,468 --> 00:00:40,061
+video, audio, files, emoji,
+location and tracked links,
+
+10
+00:00:40,081 --> 00:00:43,493
+and whether a sent message can be deleted
+or edited.
+
+11
+00:00:44,296 --> 00:00:48,709
+Threads, YouTube and LinkedIn show No
+messages, with the reason:
+
+12
+00:00:48,771 --> 00:00:51,259
+their APIs do not give messages.
+
+13
+00:00:51,909 --> 00:00:54,571
+X says Not connected, with Connect.
+
+14
+00:00:55,234 --> 00:00:59,446
+A ready card has Open chat,
+which takes you to that inbox.
+
+15
+00:01:00,242 --> 00:01:06,742
+With MCP, ask: which networks can receive
+DMs right now, and how many are unread?
+
+16
+00:01:07,592 --> 00:01:09,554
+The assistant runs
+marketing_social_chat_channels,
+
+17
+00:01:10,942 --> 00:01:12,304
+which only reads.
+
+18
+00:01:14,117 --> 00:01:19,610
+Next, The chat list: search,
+tabs, filters, new message and mark all
+
+19
+00:01:19,630 --> 00:01:20,530
+read.
+
+20
+00:01:20,892 --> 00:01:22,330
+Thanks for watching.

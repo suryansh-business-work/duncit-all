@@ -1,0 +1,17 @@
+Users Dashboard: KPI टारगेट, चार्ट और लीडरबोर्ड
+
+Period bar के नीचे के widgets: Set a goal flag वाले KPI tiles, trend charts, city, age, gender और language के breakdowns, और search box वाली members की ranking table। Goal dialog खोला और बिना सेव किए बंद किया जाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:19 MCP से कैसे करें
+1:43 समापन
+
+MCP tools: analytics_entity_analytics (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which KPIs on the users dashboard are below target this month?"
+
+#Duncit #Admin #UsersDashboard #KPI #targets #charts #leaderboard

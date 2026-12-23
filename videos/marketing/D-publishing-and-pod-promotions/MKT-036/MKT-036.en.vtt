@@ -1,0 +1,95 @@
+WEBVTT
+
+1
+00:00:05.852 --> 00:00:10.745
+Pod promotions are automatic posts for
+upcoming pods: a banner made from the
+
+2
+00:00:10.765 --> 00:00:15.090
+pod's own details, posted ahead of it with
+a short tracking link.
+
+3
+00:00:15.884 --> 00:00:16.784
+Why?
+
+4
+00:00:17.259 --> 00:00:21.464
+Every pod gets promoted without anyone
+writing a post by hand,
+
+5
+00:00:21.484 --> 00:00:24.972
+and the tracking link shows what each
+promotion brought in.
+
+6
+00:00:25.680 --> 00:00:28.280
+The marketing and city teams watch it.
+
+7
+00:00:29.021 --> 00:00:33.926
+The counters follow a promotion from start
+to money: planned, scheduled,
+
+8
+00:00:33.946 --> 00:00:38.709
+published and failed, then link clicks,
+bookings, payments and revenue.
+
+9
+00:00:39.506 --> 00:00:44.623
+The Promotions table has one row per pod,
+soonest first, with its status,
+
+10
+00:00:44.643 --> 00:00:47.369
+banner, clicks, bookings and revenue.
+
+11
+00:00:48.031 --> 00:00:52.498
+Opening a row shows the banner,
+the caption, the tracking link to copy,
+
+12
+00:00:52.518 --> 00:00:53.519
+and the funnel.
+
+13
+00:00:54.193 --> 00:00:57.268
+A promotion can be cancelled after a
+confirm.
+
+14
+00:00:57.931 --> 00:01:00.244
+No pods have been promoted yet.
+
+15
+00:01:01.048 --> 00:01:06.023
+With MCP, ask: which pod promotions failed
+this week and why?
+
+16
+00:01:06.698 --> 00:01:08.636
+The assistant reads
+marketing_pod_promo_summary,
+
+17
+00:01:09.861 --> 00:01:12.748
+marketing_pod_promos_table and
+marketing_pod_promo.
+
+18
+00:01:14.185 --> 00:01:17.598
+marketing_cancel_pod_promo asks you to
+confirm.
+
+19
+00:01:19.395 --> 00:01:24.383
+Next, Pod promotions: preview a pod,
+make banners and schedule.
+
+20
+00:01:25.045 --> 00:01:26.483
+Thanks for watching.

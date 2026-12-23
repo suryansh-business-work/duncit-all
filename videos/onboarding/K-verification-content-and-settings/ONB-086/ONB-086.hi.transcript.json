@@ -1,0 +1,56 @@
+{
+  "id": "ONB-086",
+  "lang": "hi",
+  "duration": 83.09,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.36,
+      "text": "Onboarding AI panel table के बगल में है। यह onboarding questions से जवाब देता है, इसलिए staff को हाथ से खोजना नहीं पड़ता।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.02,
+      "end": 22.23,
+      "text": "Call के बीच staff को तुरंत जवाब मिलता है, और जवाब मंज़ूर की हुई entries से आता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.88,
+      "end": 28.58,
+      "text": "Onboarding और support staff। इसके लिए AI backend चालू होना चाहिए।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.24,
+      "end": 42.97,
+      "text": "Box में सवाल टाइप कीजिए और Send दबाइए। जवाब active entries से बनता है। उसे पढ़िए, फिर table की source entry से मिलाइए, ताकि पता रहे कि जवाब आधार पर टिका है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.17,
+      "end": 62.13,
+      "text": "ऐसा कुछ पूछिए जो entries में नहीं है, और bot को बताना चाहिए कि उसे नहीं पता, जवाब गढ़ना नहीं चाहिए। Start over chat साफ़ करता है। Voice typing hands-free इस्तेमाल के लिए है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 62.78,
+      "end": 76.82,
+      "text": "असिस्टेंट bot से ai ask bot chat के ज़रिए पूछता है। इसे write इसलिए गिना जाता है क्योंकि chat आपकी history में सेव होती है। यह entries पढ़ता है और onboarding data में कुछ नहीं बदलता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 78.49,
+      "end": 80.58,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

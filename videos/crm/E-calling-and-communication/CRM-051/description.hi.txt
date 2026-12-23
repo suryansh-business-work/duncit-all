@@ -1,0 +1,17 @@
+कम्युनिकेशन टैब: कॉल और ईमेल लॉग, रिकॉर्डिंग
+
+लीड का Communications टैब हर कॉल और ईमेल दिखाता है: All, Email और Call फ़िल्टर, सर्च बॉक्स, और हर कॉल का नंबर, status, carrier, cost, billed seconds, hangup का कारण, recording player और transcript।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:09 MCP से कैसे करें
+1:30 समापन
+
+MCP tools: crm_communication_logs (सिर्फ़ पढ़ना), crm_communication_log (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show calls to this lead in the last 7 days."
+
+#Duncit #CRM #communications #calllog #emaillog #recording #transcript #MCP

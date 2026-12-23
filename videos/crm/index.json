@@ -1,6 +1,6 @@
 {
  "portal": "crm",
- "recorded": 51,
+ "recorded": 69,
  "planned": 119,
  "playlists": [
   {
@@ -24,13 +24,13 @@
   {
    "letter": "D",
    "name": "Inside a lead (detail page)",
-   "recorded": 13,
+   "recorded": 17,
    "planned": 18
   },
   {
    "letter": "E",
    "name": "Calling and communication",
-   "recorded": 0,
+   "recorded": 8,
    "planned": 9
   },
   {
@@ -60,25 +60,25 @@
   {
    "letter": "J",
    "name": "Tools",
-   "recorded": 1,
+   "recorded": 3,
    "planned": 10
   },
   {
    "letter": "K",
    "name": "Reminders",
-   "recorded": 1,
+   "recorded": 2,
    "planned": 2
   },
   {
    "letter": "L",
    "name": "Data and settings",
-   "recorded": 3,
+   "recorded": 4,
    "planned": 4
   },
   {
    "letter": "M",
    "name": "Email templates",
-   "recorded": 6,
+   "recorded": 7,
    "planned": 7
   },
   {
@@ -90,7 +90,7 @@
   {
    "letter": "O",
    "name": "CRM mobile app",
-   "recorded": 2,
+   "recorded": 3,
    "planned": 3
   }
  ],
@@ -6543,6 +6543,2716 @@
    }
   },
   {
+   "id": "CRM-042",
+   "playlist": "D",
+   "order": 29,
+   "path": "D-inside-a-lead-detail-page/CRM-042",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Social chats tab",
+    "hi": "सोशल चैट टैब"
+   },
+   "duration_seconds": {
+    "en": 63.6,
+    "hi": 65.47
+   },
+   "summary": {
+    "en": "Reading social chats of a lead, with MCP tools.",
+    "hi": "लीड की सोशल चैट पढ़ना, और MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Social chats",
+    "Instagram",
+    "messages",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_chat_history",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_chat_history_thread",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.44,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.12,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.89,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 44.34,
+      "time": "0:44",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 57.18,
+      "time": "0:57",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.65,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.89,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.21,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 46.8,
+      "time": "0:46",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 59.26,
+      "time": "0:59",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Social chats tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "How a chat is matched",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Communications tab",
+      "start": 36,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: social chats",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Social chats टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "चैट कैसे मिलाई जाती है",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Communications टैब",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: सोशल चैट",
+      "start": 47.1,
+      "time": "0:47",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-043",
+   "playlist": "D",
+   "order": 30,
+   "path": "D-inside-a-lead-detail-page/CRM-043",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Linked hosts and Custom fields tabs",
+    "hi": "लिंक्ड होस्ट और कस्टम फील्ड टैब"
+   },
+   "duration_seconds": {
+    "en": 66.8,
+    "hi": 68.77
+   },
+   "summary": {
+    "en": "Linked hosts and custom fields of a lead, with MCP tools.",
+    "hi": "लीड के linked hosts और custom fields, और MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Linked hosts",
+    "Custom fields",
+    "Dynamic Fields",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_dynamic_fields",
+     "mode": "R"
+    },
+    {
+     "name": "crm_venue_lead",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.87,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.36,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.84,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 48.84,
+      "time": "0:48",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 61.3,
+      "time": "1:01",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.78,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.41,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.14,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 51.61,
+      "time": "0:51",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 63.58,
+      "time": "1:03",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Linked hosts",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Linked hosts tab",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Custom fields tab",
+      "start": 37,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: custom fields",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Linked hosts",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Linked hosts टैब",
+      "start": 30.4,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Custom fields टैब",
+      "start": 40.4,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: custom fields",
+      "start": 51.9,
+      "time": "0:51",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-044",
+   "playlist": "D",
+   "order": 31,
+   "path": "D-inside-a-lead-detail-page/CRM-044",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Nearby tab on a lead",
+    "hi": "लीड पर नियरबाय टैब"
+   },
+   "duration_seconds": {
+    "en": 67.4,
+    "hi": 71.47
+   },
+   "summary": {
+    "en": "Finding who Duncit already has near a lead, with MCP tools.",
+    "hi": "लीड के पास Duncit के पास पहले से कौन है, यह ढूँढना, और MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Nearby",
+    "map",
+    "shortlists",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_strategic_nearby_for_lead",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_strategic_nearby_matches_table",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_find_strategic_nearby",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.08,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.03,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 29.08,
+      "time": "0:29",
+      "title": "What you can do"
+     },
+     {
+      "start": 46.38,
+      "time": "0:46",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 61.26,
+      "time": "1:01",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.2,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.21,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 32.18,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 50.33,
+      "time": "0:50",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 65.79,
+      "time": "1:05",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Nearby tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Pick an address and radius",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Shortlists and PDF",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: nearby partners",
+      "start": 46.7,
+      "time": "0:46",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Nearby टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पता और radius चुनना",
+      "start": 32.5,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Shortlists और PDF",
+      "start": 41.3,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: पास के partners",
+      "start": 50.6,
+      "time": "0:50",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-045",
+   "playlist": "D",
+   "order": 32,
+   "path": "D-inside-a-lead-detail-page/CRM-045",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Strategic Network tab",
+    "hi": "स्ट्रैटेजिक नेटवर्क टैब"
+   },
+   "duration_seconds": {
+    "en": 70.93,
+    "hi": 74.6
+   },
+   "summary": {
+    "en": "Reading the strategic network of a lead, with MCP tools.",
+    "hi": "लीड का strategic network पढ़ना, और MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Strategic Network",
+    "connections",
+    "evidence",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_strategic_lead_network",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_get_connections",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_get_score_evidence",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_sync_strategic_crm",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.74,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.3,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.45,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 46.82,
+      "time": "0:46",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 61.63,
+      "time": "1:01",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.22,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.11,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.9,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 51.77,
+      "time": "0:51",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 65.94,
+      "time": "1:05",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Strategic Network tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Not researched yet",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Location and Open in Strategic Onboarding",
+      "start": 37,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: connections with evidence",
+      "start": 47.1,
+      "time": "0:47",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Strategic Network टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "अभी research नहीं हुई",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Location और Open in Strategic Onboarding",
+      "start": 41.1,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: evidence के साथ connections",
+      "start": 52.1,
+      "time": "0:52",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-046",
+   "playlist": "E",
+   "order": 1,
+   "path": "E-calling-and-communication/CRM-046",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Start a call from the call window",
+    "hi": "कॉल विंडो से कॉल शुरू करें"
+   },
+   "duration_seconds": {
+    "en": 116.6,
+    "hi": 113.57
+   },
+   "summary": {
+    "en": "Open the call window on a lead and get it ready to call.",
+    "hi": "लीड पर call window खोलें और कॉल के लिए तैयार करें।"
+   },
+   "tags": [
+    "CRM",
+    "calling",
+    "call window",
+    "Vobiz",
+    "browser calling",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_call_setup",
+     "mode": "R"
+    },
+    {
+     "name": "crm_call_venue_lead_contact",
+     "mode": "W"
+    },
+    {
+     "name": "crm_start_crm_portal_call",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.32,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.73,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 29.45,
+      "time": "0:29",
+      "title": "What you can do"
+     },
+     {
+      "start": 89.92,
+      "time": "1:29",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 109.98,
+      "time": "1:49",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.03,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.78,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 32.54,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 86.31,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 106.53,
+      "time": "1:46",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The call window",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Open it from the Call button",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Talk from browser or phone",
+      "start": 53.7,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "Start Call and the window controls",
+      "start": 72.1,
+      "time": "1:12",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: call a lead",
+      "start": 90.2,
+      "time": "1:30",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Call window",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Call बटन से खोलें",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Browser या फ़ोन से बात",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "Start Call और window के बटन",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: लीड को कॉल",
+      "start": 86.6,
+      "time": "1:26",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-047",
+   "playlist": "E",
+   "order": 2,
+   "path": "E-calling-and-communication/CRM-047",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "During and after a call: mute, hold, hang up, log",
+    "hi": "कॉल के दौरान और बाद: म्यूट, होल्ड, हैंग अप, लॉग"
+   },
+   "duration_seconds": {
+    "en": 102.2,
+    "hi": 104.83
+   },
+   "summary": {
+    "en": "Live call controls and the call record that follows.",
+    "hi": "चालू कॉल के बटन और उसके बाद बनने वाला रिकॉर्ड।"
+   },
+   "tags": [
+    "CRM",
+    "calling",
+    "mute",
+    "hold",
+    "end call",
+    "call log",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_my_active_crm_call",
+     "mode": "R"
+    },
+    {
+     "name": "crm_control_crm_call",
+     "mode": "W"
+    },
+    {
+     "name": "crm_reconcile_crm_call",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.97,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.83,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 28.4,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.52,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 96.63,
+      "time": "1:36",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.73,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.34,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.02,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 76.74,
+      "time": "1:16",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 99.61,
+      "time": "1:39",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Live call controls",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Mute, Hold, End call",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Minimise and the close warning",
+      "start": 48.3,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "The finished call in Communications",
+      "start": 61.7,
+      "time": "1:01",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: hold a live call",
+      "start": 74.8,
+      "time": "1:14",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "चालू कॉल के बटन",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Mute, Hold, End call",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Minimise और बंद करने की चेतावनी",
+      "start": 50.3,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "Communications में ख़त्म हुई कॉल",
+      "start": 64.7,
+      "time": "1:04",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: चालू कॉल होल्ड",
+      "start": 77,
+      "time": "1:17",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-048",
+   "playlist": "E",
+   "order": 3,
+   "path": "E-calling-and-communication/CRM-048",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "AI Call: prompt, voice and a live AI call",
+    "hi": "AI कॉल: प्रॉम्प्ट, आवाज़ और लाइव AI कॉल"
+   },
+   "duration_seconds": {
+    "en": 99.27,
+    "hi": 104.63
+   },
+   "summary": {
+    "en": "Set up an AI voice call to a lead, up to the Start button.",
+    "hi": "लीड को AI वॉइस कॉल सेट करें, Start बटन तक।"
+   },
+   "tags": [
+    "CRM",
+    "AI call",
+    "voice agent",
+    "static content",
+    "Vobiz",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_ai_call_options",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_call_prompts",
+     "mode": "R"
+    },
+    {
+     "name": "crm_start_crm_ai_call",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.36,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.38,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.53,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.85,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 93.91,
+      "time": "1:33",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.79,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.61,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.07,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 79.98,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 99.23,
+      "time": "1:39",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What an AI call is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Open AI Call and pick a prompt",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Voice, model and price",
+      "start": 40.6,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "Start AI call",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: start an AI call",
+      "start": 73.1,
+      "time": "1:13",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "AI कॉल क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "AI Call खोलें और prompt चुनें",
+      "start": 30.4,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "आवाज़, मॉडल और क़ीमत",
+      "start": 44.1,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "Start AI call",
+      "start": 66.4,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: AI कॉल शुरू करें",
+      "start": 80.3,
+      "time": "1:20",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-049",
+   "playlist": "E",
+   "order": 4,
+   "path": "E-calling-and-communication/CRM-049",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Email a lead from the CRM",
+    "hi": "CRM से लीड को ईमेल करें"
+   },
+   "duration_seconds": {
+    "en": 109.3,
+    "hi": 106.17
+   },
+   "summary": {
+    "en": "Compose an email to a lead without leaving the CRM.",
+    "hi": "CRM छोड़े बिना लीड को ईमेल लिखें।"
+   },
+   "tags": [
+    "CRM",
+    "email",
+    "compose",
+    "templates",
+    "email verification",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_email_templates",
+     "mode": "R"
+    },
+    {
+     "name": "crm_email_venue_lead_contact",
+     "mode": "W"
+    },
+    {
+     "name": "crm_crm_email_statuses",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.66,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.71,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 28.89,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 84.49,
+      "time": "1:24",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 103.61,
+      "time": "1:43",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.36,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.46,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.84,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 81.37,
+      "time": "1:21",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 100.67,
+      "time": "1:40",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The compose window",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Provider, To and the email check",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Template, Simple Text, Rich Text",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s05"
+     },
+     {
+      "topic": "Send and the status badge",
+      "start": 73.2,
+      "time": "1:13",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: email a lead",
+      "start": 84.8,
+      "time": "1:24",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Compose window",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Provider, To और ईमेल जाँच",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Template, Simple Text, Rich Text",
+      "start": 51.4,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "Send और status badge",
+      "start": 69.8,
+      "time": "1:09",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: लीड को ईमेल",
+      "start": 81.7,
+      "time": "1:21",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-050",
+   "playlist": "E",
+   "order": 5,
+   "path": "E-calling-and-communication/CRM-050",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "WhatsApp from a lead",
+    "hi": "लीड से WhatsApp"
+   },
+   "duration_seconds": {
+    "en": 90.23,
+    "hi": 90.47
+   },
+   "summary": {
+    "en": "Reach a lead on WhatsApp and check a number first.",
+    "hi": "लीड तक WhatsApp पर पहुँचें और पहले नंबर जाँचें।"
+   },
+   "tags": [
+    "CRM",
+    "WhatsApp",
+    "wa.me",
+    "check number",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_wa_check_number",
+     "mode": "W"
+    },
+    {
+     "name": "crm_wa_send_message",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.12,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.69,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.84,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 68.1,
+      "time": "1:08",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.38,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.85,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.05,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.51,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68.12,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 85.04,
+      "time": "1:25",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "WhatsApp from the lead header",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "The wa.me chat",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Check on WhatsApp",
+      "start": 40.8,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: check and send",
+      "start": 68.4,
+      "time": "1:08",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "लीड header से WhatsApp",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "wa.me chat",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Check on WhatsApp",
+      "start": 43.3,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: जाँच और भेजना",
+      "start": 68.4,
+      "time": "1:08",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-051",
+   "playlist": "E",
+   "order": 6,
+   "path": "E-calling-and-communication/CRM-051",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Communications tab: call and email log, recordings",
+    "hi": "कम्युनिकेशन टैब: कॉल और ईमेल लॉग, रिकॉर्डिंग"
+   },
+   "duration_seconds": {
+    "en": 92.4,
+    "hi": 96.6
+   },
+   "summary": {
+    "en": "Read a lead contact history: calls, emails, recordings and costs.",
+    "hi": "लीड का संपर्क इतिहास पढ़ें: कॉल, ईमेल, रिकॉर्डिंग और cost।"
+   },
+   "tags": [
+    "CRM",
+    "communications",
+    "call log",
+    "email log",
+    "recording",
+    "transcript",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_communication_logs",
+     "mode": "R"
+    },
+    {
+     "name": "crm_communication_log",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.41,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.04,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 29.69,
+      "time": "0:29",
+      "title": "What you can do"
+     },
+     {
+      "start": 66.96,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 85.84,
+      "time": "1:25",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.42,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.28,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.57,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 69.82,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 90.17,
+      "time": "1:30",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Communication Log",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Filters and search",
+      "start": 30,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "One call: status, cost, recording",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "Calls without a recording",
+      "start": 58.1,
+      "time": "0:58",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: recent calls",
+      "start": 67.3,
+      "time": "1:07",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Communication Log",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "फ़िल्टर और सर्च",
+      "start": 31.9,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "एक कॉल: status, cost, recording",
+      "start": 43.8,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "बिना recording वाली कॉल",
+      "start": 60.5,
+      "time": "1:00",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: हाल की कॉलें",
+      "start": 70.1,
+      "time": "1:10",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-052",
+   "playlist": "E",
+   "order": 7,
+   "path": "E-calling-and-communication/CRM-052",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Transcript, AI summary and follow-up reminder",
+    "hi": "ट्रांसक्रिप्ट, AI सारांश और फ़ॉलो-अप रिमाइंडर"
+   },
+   "duration_seconds": {
+    "en": 97.97,
+    "hi": 101.6
+   },
+   "summary": {
+    "en": "Turn a call into a transcript, a summary and a next step.",
+    "hi": "कॉल को transcript, सारांश और अगले क़दम में बदलें।"
+   },
+   "tags": [
+    "CRM",
+    "transcript",
+    "AI summary",
+    "follow-up",
+    "reminder",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_request_communication_transcript",
+     "mode": "W"
+    },
+    {
+     "name": "crm_summarize_communication_log",
+     "mode": "W"
+    },
+    {
+     "name": "crm_create_crm_reminder",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.46,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.25,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.71,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.16,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 91.81,
+      "time": "1:31",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.64,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.92,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.76,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.76,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 95.44,
+      "time": "1:35",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Transcript and AI summary",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Reading the summary",
+      "start": 28,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Retry summary and Get transcript",
+      "start": 40.4,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "Follow-up reminder",
+      "start": 58.1,
+      "time": "0:58",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: summarise and remind",
+      "start": 72.5,
+      "time": "1:12",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Transcript और AI सारांश",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "सारांश पढ़ना",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Retry summary और Get transcript",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "Follow-up reminder",
+      "start": 61,
+      "time": "1:01",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: सारांश और रिमाइंडर",
+      "start": 76.1,
+      "time": "1:16",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-053",
+   "playlist": "E",
+   "order": 8,
+   "path": "E-calling-and-communication/CRM-053",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Ask AI about a lead: chat with context",
+    "hi": "लीड के बारे में AI से पूछें: संदर्भ के साथ चैट"
+   },
+   "duration_seconds": {
+    "en": 95.13,
+    "hi": 95.27
+   },
+   "summary": {
+    "en": "Get a quick AI brief on one lead before you call.",
+    "hi": "कॉल से पहले एक लीड पर AI से जल्दी ब्रीफ़ लें।"
+   },
+   "tags": [
+    "CRM",
+    "Ask AI",
+    "lead assistant",
+    "context",
+    "voice typing",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_ask_crm_lead_ai",
+     "mode": "W"
+    },
+    {
+     "name": "crm_crm_lead_ai_thread",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.14,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.01,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.79,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 71.28,
+      "time": "1:11",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 88.14,
+      "time": "1:28",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.27,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.16,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.84,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 73.08,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 89.12,
+      "time": "1:29",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Ask AI drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "What the assistant knows",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Ask a question",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "Voice typing and a new conversation",
+      "start": 59,
+      "time": "0:59",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: ask about a lead",
+      "start": 71.6,
+      "time": "1:11",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Ask AI ड्रॉअर",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Assistant क्या जानता है",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "सवाल पूछें",
+      "start": 37.2,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "बोलकर लिखना और नई बातचीत",
+      "start": 59.8,
+      "time": "0:59",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: लीड के बारे में पूछें",
+      "start": 73.4,
+      "time": "1:13",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-096",
+   "playlist": "J",
+   "order": 8,
+   "path": "J-tools/CRM-096",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Email Verifier: single check",
+    "hi": "ईमेल वेरिफायर: सिंगल चेक"
+   },
+   "duration_seconds": {
+    "en": 121.27,
+    "hi": 132.1
+   },
+   "summary": {
+    "en": "Check one email address before you write to it.",
+    "hi": "लिखने से पहले एक email address जाँचिए।"
+   },
+   "tags": [
+    "CRM",
+    "email verifier",
+    "single check",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_verify_email",
+     "mode": "W"
+    },
+    {
+     "name": "crm_crm_email_verifications_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.15,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.07,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.5,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 88.75,
+      "time": "1:28",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 115.21,
+      "time": "1:55",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.45,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.3,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.34,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 97.56,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 125.91,
+      "time": "2:05",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Email Verifier does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Check one email and Verify",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Verification history",
+      "start": 49.3,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "The four statuses",
+      "start": 67.7,
+      "time": "1:07",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: verify one address",
+      "start": 89.1,
+      "time": "1:29",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Email Verifier क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Check one email और Verify",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Verification history",
+      "start": 52.8,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "चार statuses",
+      "start": 72.2,
+      "time": "1:12",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: एक address verify करना",
+      "start": 97.9,
+      "time": "1:37",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-097",
+   "playlist": "J",
+   "order": 9,
+   "path": "J-tools/CRM-097",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Email Verifier: bulk upload and history",
+    "hi": "ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री"
+   },
+   "duration_seconds": {
+    "en": 106.8,
+    "hi": 108.27
+   },
+   "summary": {
+    "en": "Clean a whole list of emails and browse every check.",
+    "hi": "पूरी email list साफ़ कीजिए और हर check देखिए।"
+   },
+   "tags": [
+    "CRM",
+    "email verifier",
+    "bulk",
+    "history",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_verify_emails_bulk",
+     "mode": "W"
+    },
+    {
+     "name": "crm_crm_email_verifications_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.83,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.08,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.91,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 79.16,
+      "time": "1:19",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 100.6,
+      "time": "1:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.6,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.23,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.53,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 79.95,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 100.99,
+      "time": "1:40",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What bulk check does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Choose CSV file and the file rules",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "The history table and toolbar",
+      "start": 47,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "Filters: Status, Source, dates",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: bulk check and history",
+      "start": 79.5,
+      "time": "1:19",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Bulk check क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Choose CSV file और file के नियम",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "History table और toolbar",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "Filters: Status, Source, dates",
+      "start": 66.8,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: bulk check और history",
+      "start": 80.3,
+      "time": "1:20",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "CRM-098",
    "playlist": "J",
    "order": 10,
@@ -6951,6 +9661,221 @@
    }
   },
   {
+   "id": "CRM-100",
+   "playlist": "K",
+   "order": 2,
+   "path": "K-reminders/CRM-100",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reminders: add, edit, done, delete",
+    "hi": "रिमाइंडर: जोड़ें, एडिट, डन, डिलीट"
+   },
+   "duration_seconds": {
+    "en": 121.33,
+    "hi": 129.3
+   },
+   "summary": {
+    "en": "Add, edit, finish and delete a reminder.",
+    "hi": "Reminder जोड़िए, edit, पूरा और delete कीजिए।"
+   },
+   "tags": [
+    "CRM",
+    "reminders",
+    "add",
+    "edit",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_create_crm_reminder",
+     "mode": "W"
+    },
+    {
+     "name": "crm_update_crm_reminder",
+     "mode": "W"
+    },
+    {
+     "name": "crm_toggle_crm_reminder_done",
+     "mode": "W"
+    },
+    {
+     "name": "crm_delete_crm_reminder",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.32,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.15,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.36,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 89.78,
+      "time": "1:29",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 115.01,
+      "time": "1:55",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.58,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.48,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.31,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 96.69,
+      "time": "1:36",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 122.94,
+      "time": "2:02",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Reminders you add yourself",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "The New reminder form",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "The reminder drawer and Open lead",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "Edit a reminder",
+      "start": 62.6,
+      "time": "1:02",
+      "seg": "s06"
+     },
+     {
+      "topic": "Mark done and Delete",
+      "start": 76.7,
+      "time": "1:16",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: create, update, done, delete",
+      "start": 90.1,
+      "time": "1:30",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "आपके अपने reminders",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "New reminder form",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reminder drawer और Open lead",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "Reminder edit करना",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "Mark done और Delete",
+      "start": 81.9,
+      "time": "1:21",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: create, update, done, delete",
+      "start": 97,
+      "time": "1:36",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "CRM-101",
    "playlist": "L",
    "order": 1,
@@ -7145,6 +10070,221 @@
       "topic": "MCP: list, add, update, delete",
       "start": 107.1,
       "time": "1:47",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-102",
+   "playlist": "L",
+   "order": 2,
+   "path": "L-data-and-settings/CRM-102",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Venue amenities and event suitability options",
+    "hi": "वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी"
+   },
+   "duration_seconds": {
+    "en": 131.07,
+    "hi": 135.53
+   },
+   "summary": {
+    "en": "Keep the venue form choices consistent.",
+    "hi": "Venue form के विकल्प एक जैसे रखिए।"
+   },
+   "tags": [
+    "CRM",
+    "venues",
+    "amenities",
+    "event suitability",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_managed_options",
+     "mode": "R"
+    },
+    {
+     "name": "crm_create_crm_managed_option",
+     "mode": "W"
+    },
+    {
+     "name": "crm_update_crm_managed_option",
+     "mode": "W"
+    },
+    {
+     "name": "crm_delete_crm_managed_option",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.52,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.02,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 28.86,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 101.36,
+      "time": "1:41",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 125.4,
+      "time": "2:05",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.5,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.48,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.1,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 104.44,
+      "time": "1:44",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 129.74,
+      "time": "2:09",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Amenities and Event Suitability",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "The amenities list and search",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Add amenity row",
+      "start": 46.2,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "Active, edit and delete",
+      "start": 63.6,
+      "time": "1:03",
+      "seg": "s06"
+     },
+     {
+      "topic": "Event Suitability",
+      "start": 86.6,
+      "time": "1:26",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: list, create, update, delete",
+      "start": 101.7,
+      "time": "1:41",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Amenities और Event Suitability",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Amenities list और search",
+      "start": 31.4,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Add amenity row",
+      "start": 49,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "Active, edit और delete",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "Event Suitability",
+      "start": 89.4,
+      "time": "1:29",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: list, create, update, delete",
+      "start": 104.7,
+      "time": "1:44",
       "seg": "s08"
      }
     ]
@@ -8831,6 +11971,205 @@
    }
   },
   {
+   "id": "CRM-111",
+   "playlist": "M",
+   "order": 9,
+   "path": "M-email-templates/CRM-111",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Email settings: AI prompts",
+    "hi": "ईमेल सेटिंग: AI प्रॉम्प्ट"
+   },
+   "duration_seconds": {
+    "en": 123.13,
+    "hi": 126.1
+   },
+   "summary": {
+    "en": "Control how the AI writes CRM emails.",
+    "hi": "AI CRM emails कैसे लिखे, यह नियंत्रित कीजिए।"
+   },
+   "tags": [
+    "CRM",
+    "email templates",
+    "email settings",
+    "AI prompts",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_email_ai_prompts",
+     "mode": "R"
+    },
+    {
+     "name": "crm_update_crm_email_ai_prompt",
+     "mode": "W"
+    },
+    {
+     "name": "crm_reset_crm_email_ai_prompt",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 21.21,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 37.02,
+      "time": "0:37",
+      "title": "Who uses it"
+     },
+     {
+      "start": 42.39,
+      "time": "0:42",
+      "title": "What you can do"
+     },
+     {
+      "start": 95.63,
+      "time": "1:35",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 116.93,
+      "time": "1:56",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.93,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 38.96,
+      "time": "0:38",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 44.75,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 99.52,
+      "time": "1:39",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 120.14,
+      "time": "2:00",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Email settings, Prompt Injection tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Instructions for the AI",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reset to default and Save prompt",
+      "start": 63.8,
+      "time": "1:03",
+      "seg": "s05"
+     },
+     {
+      "topic": "Request format and placeholders",
+      "start": 77.6,
+      "time": "1:17",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: read, update, reset the AI prompts",
+      "start": 95.9,
+      "time": "1:35",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Email settings, Prompt Injection tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Instructions for the AI",
+      "start": 45,
+      "time": "0:45",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reset to default और Save prompt",
+      "start": 66.5,
+      "time": "1:06",
+      "seg": "s05"
+     },
+     {
+      "topic": "Request format और placeholders",
+      "start": 81.4,
+      "time": "1:21",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: AI prompts पढ़ना, update, reset",
+      "start": 99.8,
+      "time": "1:39",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "CRM-112",
    "playlist": "N",
    "order": 1,
@@ -9829,6 +13168,198 @@
       "start": 96.4,
       "time": "1:36",
       "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-117",
+   "playlist": "O",
+   "order": 1,
+   "path": "O-crm-mobile-app/CRM-117",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Download and install the CRM app",
+    "hi": "CRM ऐप डाउनलोड और इंस्टॉल"
+   },
+   "duration_seconds": {
+    "en": 105.33,
+    "hi": 106.73
+   },
+   "summary": {
+    "en": "Find the newest CRM app build and install it on Android or iPhone.",
+    "hi": "CRM app का सबसे नया build ढूँढिए और Android या iPhone पर install कीजिए।"
+   },
+   "tags": [
+    "CRM",
+    "CRM mobile app",
+    "download",
+    "APK",
+    "iPhone",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "tech_crm_app_download",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.5,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.3,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.7,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 85.05,
+      "time": "1:25",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 97.92,
+      "time": "1:37",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.66,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.75,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 86,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 99.81,
+      "time": "1:39",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Download CRM App page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Android build: APK, AAB and details",
+      "start": 36,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Copy link and install on Android",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "iPhone build and TestFlight",
+      "start": 67.6,
+      "time": "1:07",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: newest build",
+      "start": 85.4,
+      "time": "1:25",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Download CRM App पेज",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Android build: APK, AAB और जानकारी",
+      "start": 36,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Copy link और Android पर install",
+      "start": 50.8,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "iPhone build और TestFlight",
+      "start": 69.1,
+      "time": "1:09",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: सबसे नया build",
+      "start": 86.3,
+      "time": "1:26",
+      "seg": "s07"
      }
     ]
    },

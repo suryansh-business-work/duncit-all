@@ -1,0 +1,49 @@
+{
+  "id": "FIN-058",
+  "lang": "en",
+  "duration": 107.23,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.53,
+      "text": "This is Expense Settings. Every dropdown that the expense screens show comes from the lists on this page."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.19,
+      "end": 24.75,
+      "text": "Why does it exist? Categories and methods must stay consistent. Changing a list here changes it on every screen, with no release."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.42,
+      "end": 30.46,
+      "text": "Finance managers edit the lists. Analysts can read them."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.12,
+      "end": 79.96,
+      "text": "Four tabs: Expense Related From, Expense Categories, Payment Methods and Compensation Methods. In each tab a table lists the options with the Option name, its Entity list on the first tab, its Status, how many expenses it is Used by, and its Origin, which says Built-in or added by you. Actions let you edit or delete an option. A note explains the safe way. Switching an option off removes it from the form, and it keeps labelling every expense already filed under it, so switch off instead of deleting. Add option creates a new one. Here the first tab shows Club, Club Admin, Host, Pod and Venue. We do not press Add option or any action."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 80.61,
+      "end": 98.15,
+      "text": "The MCP way: ask Claude to list the expense categories and which are disabled. It uses finance_expense_options and finance_expense_options_table, read only. Adding an option is a write with a reason, and deleting one needs your yes."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 99.81,
+      "end": 106.33,
+      "text": "Next, Default Deductions: platform fee and commissions. Thanks for watching."
+    }
+  ]
+}

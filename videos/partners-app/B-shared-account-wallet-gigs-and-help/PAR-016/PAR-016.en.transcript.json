@@ -1,0 +1,56 @@
+{
+  "id": "PAR-016",
+  "lang": "en",
+  "duration": 72.29,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.95,
+      "text": "Help has two reading pages. FAQs answers common partner questions, and Policies holds the rules partners agree to."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.61,
+      "end": 23.65,
+      "text": "Why? Most questions already have an answer. Finding it here is faster than waiting for support."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.3,
+      "end": 27.63,
+      "text": "Any partner with a doubt, from any studio."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.29,
+      "end": 37.5,
+      "text": "Type in Search FAQs, or pick a topic chip: All, Venue, Host or Products. Click a question to open its answer."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.86,
+      "end": 49.94,
+      "text": "Policies lists every policy on the left, from the age restriction policy to refund and cancellation and the terms and conditions. Click one to read it in full."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 50.6,
+      "end": 66.02,
+      "text": "Ask: what is the refund and cancellation policy for partners? The assistant calls legal public policies and legal policy by slug, and for FAQs support public partner faqs. All three only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 67.69,
+      "end": 69.27,
+      "text": "Thanks for watching."
+    }
+  ]
+}

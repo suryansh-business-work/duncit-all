@@ -1,13 +1,13 @@
 # ADMIN portal: master video index
 
-5 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+18 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal tour and MCP track | 5 | 5 |
-| B | Getting started tools | 0 | 4 |
-| C | Dashboards and analytics | 0 | 8 |
-| D | Users (list, create, 17 user tabs) | 0 | 23 |
+| B | Getting started tools | 4 | 4 |
+| C | Dashboards and analytics | 8 | 8 |
+| D | Users (list, create, 17 user tabs) | 1 | 23 |
 | E | Roles and access | 0 | 5 |
 | F | Partners and studio apps | 0 | 2 |
 | G | Catalog and locations | 0 | 9 |
@@ -23,6 +23,19 @@
 | ADM-003 | A | MCP safety: reason, confirmation and permissions | MCP सेफ्टी: रीज़न, कन्फर्मेशन और परमिशन | 1:49 | 2:01 |
 | ADM-004 | A | MCP in practice 1: audit user data issues in plain language | MCP प्रैक्टिस 1: यूज़र डेटा इश्यू प्लेन भाषा में ऑडिट करें | 1:40 | 1:45 |
 | ADM-005 | A | MCP in practice 2: give a role safely, with your yes | MCP प्रैक्टिस 2: रोल सुरक्षित तरीके से दें, आपकी हाँ के साथ | 1:35 | 1:40 |
+| ADM-006 | B | Header tools: search, dark mode, Apps and Jump to portal | हेडर टूल्स: सर्च, डार्क मोड, Apps और Jump to portal | 1:35 | 1:40 |
+| ADM-007 | B | Your profile and security: password, authenticator, devices | आपकी प्रोफ़ाइल और सिक्योरिटी: पासवर्ड, authenticator, डिवाइस | 1:30 | 1:39 |
+| ADM-008 | B | Rearranging dashboards: edit mode, resize, reset | डैशबोर्ड सजाएँ: edit mode, resize, reset | 1:16 | 1:23 |
+| ADM-009 | B | Working with tables: search, filters, columns, download | टेबल के साथ काम: सर्च, फ़िल्टर, कॉलम, डाउनलोड | 1:33 | 1:36 |
+| ADM-010 | C | Dashboard: summary tiles and super-category filter | डैशबोर्ड: समरी टाइल्स और super-category फ़िल्टर | 1:25 | 1:30 |
+| ADM-011 | C | Users Dashboard: periods, calendar and compare | Users Dashboard: पीरियड, कैलेंडर और कम्पेयर | 1:41 | 1:42 |
+| ADM-012 | C | Users Dashboard: KPI targets, charts and leaderboard | Users Dashboard: KPI टारगेट, चार्ट और लीडरबोर्ड | 1:35 | 1:48 |
+| ADM-013 | C | Real-Time Dashboard: live board and filters | Real-Time Dashboard: लाइव बोर्ड और फ़िल्टर | 1:36 | 1:38 |
+| ADM-014 | C | Real-Time Dashboard: growth, platform, map and downloads | Real-Time Dashboard: ग्रोथ, प्लेटफ़ॉर्म, मैप और डाउनलोड | 1:22 | 1:27 |
+| ADM-015 | C | Real-Time Dashboard: share links and access modes | Real-Time Dashboard: शेयर लिंक और एक्सेस मोड | 1:20 | 1:27 |
+| ADM-016 | C | Real-Time Dashboard: TV mode and the shared page | Real-Time Dashboard: TV मोड और शेयर्ड पेज | 1:23 | 1:25 |
+| ADM-017 | C | Email Validations dashboard | Email Validations डैशबोर्ड | 1:24 | 1:52 |
+| ADM-018 | D | All Users: find anyone with the table | All Users: टेबल से किसी को भी खोजें | 1:21 | 1:29 |
 
 ## What is covered where (all playlists)
 
@@ -61,3 +74,82 @@
 | Manage Roles dialog, closed without saving | ADM-005 | 0:38 |
 | The assistant waits for your yes | ADM-005 | 0:52 |
 | MCP: users_user, users_roles, users_add_user_role | ADM-005 | 1:09 |
+| The shared top bar | ADM-006 | 0:05 |
+| Same tools in the same place | ADM-006 | 0:19 |
+| Who uses the header | ADM-006 | 0:28 |
+| Global search and the light and dark switch | ADM-006 | 0:34 |
+| Apps drawer and Jump to portal | ADM-006 | 0:47 |
+| Chat with a coworker | ADM-006 | 1:07 |
+| MCP: no tool for this feature | ADM-006 | 1:14 |
+| The profile page | ADM-007 | 0:05 |
+| Why: keep a powerful seat safe | ADM-007 | 0:15 |
+| Who should visit and when | ADM-007 | 0:24 |
+| Profile and Security tabs | ADM-007 | 0:30 |
+| Login activity and notification choices | ADM-007 | 0:52 |
+| MCP: account_update_my_profile | ADM-007 | 1:04 |
+| A dashboard is a grid of widgets | ADM-008 | 0:05 |
+| Why: your numbers first, saved per user | ADM-008 | 0:15 |
+| Who it helps | ADM-008 | 0:25 |
+| Edit mode: move, resize, cancel, save, reset | ADM-008 | 0:30 |
+| MCP: platform_my_dashboard_layout, platform_save_dashboard_layout, platform_reset_dashboard_layout | ADM-008 | 0:50 |
+| The shared table | ADM-009 | 0:05 |
+| Why one table everywhere | ADM-009 | 0:17 |
+| Who reads lists | ADM-009 | 0:29 |
+| Search, column filter and sort | ADM-009 | 0:34 |
+| Columns, density, Download and GET API | ADM-009 | 0:50 |
+| MCP: no tool for this feature | ADM-009 | 1:09 |
+| Six summary tiles | ADM-010 | 0:05 |
+| Why a ten second health check | ADM-010 | 0:17 |
+| Who starts here | ADM-010 | 0:28 |
+| Super Category filter | ADM-010 | 0:30 |
+| Doughnuts by super category | ADM-010 | 0:45 |
+| MCP: analytics_dashboard_totals, pods_categories | ADM-010 | 1:02 |
+| The Users Dashboard | ADM-011 | 0:05 |
+| Why: are we growing? | ADM-011 | 0:18 |
+| Who reviews growth | ADM-011 | 0:26 |
+| Period buttons: 7, 30, 90 days, 12 months | ADM-011 | 0:31 |
+| This month, Last month, Custom, Compare with | ADM-011 | 0:51 |
+| MCP: analytics_entity_analytics | ADM-011 | 1:15 |
+| KPI tiles, charts and ranking | ADM-012 | 0:05 |
+| Why: what moved, then who | ADM-012 | 0:15 |
+| Who follows targets | ADM-012 | 0:22 |
+| Set a goal on a KPI tile | ADM-012 | 0:26 |
+| Trend charts and breakdowns | ADM-012 | 0:41 |
+| Search the ranking table | ADM-012 | 0:58 |
+| MCP: analytics_entity_analytics | ADM-012 | 1:09 |
+| A live board with a synced time | ADM-013 | 0:05 |
+| Why: watch a launch land | ADM-013 | 0:17 |
+| Who uses it on launch days | ADM-013 | 0:25 |
+| Live chip and KPI tiles | ADM-013 | 0:29 |
+| Filters, time range and refresh | ADM-013 | 0:48 |
+| MCP: analytics_live_users_dashboard | ADM-013 | 1:12 |
+| Growth chart and platform donut | ADM-014 | 0:05 |
+| Why: where, on what, how fast | ADM-014 | 0:16 |
+| Who reads the panels | ADM-014 | 0:23 |
+| Platform donut, map and store downloads | ADM-014 | 0:27 |
+| Cities table: filter, columns | ADM-014 | 0:45 |
+| MCP: analytics_live_users_dashboard | ADM-014 | 0:58 |
+| What a share link is | ADM-015 | 0:05 |
+| Why: show numbers without an account | ADM-015 | 0:12 |
+| Who creates links | ADM-015 | 0:20 |
+| The Share live dashboard dialog | ADM-015 | 0:25 |
+| Link list, copy and revoke | ADM-015 | 0:42 |
+| MCP: analytics_live_dashboard_links, analytics_create_live_dashboard_link, analytics_revoke_live_dashboard_link | ADM-015 | 0:56 |
+| TV mode and the shared view | ADM-016 | 0:05 |
+| Why: wall display and guests | ADM-016 | 0:14 |
+| Who uses it | ADM-016 | 0:22 |
+| Open in new tab opens TV mode | ADM-016 | 0:26 |
+| The shared page and expired notices | ADM-016 | 0:44 |
+| MCP: analytics_live_dashboard_links | ADM-016 | 1:00 |
+| Email validation trends | ADM-017 | 0:05 |
+| Why: protect sending reputation | ADM-017 | 0:15 |
+| Who reads it | ADM-017 | 0:23 |
+| Period, compare and the validation tiles | ADM-017 | 0:26 |
+| Checks by console, failed checks and ranking | ADM-017 | 0:45 |
+| MCP: analytics_entity_analytics, platform_email_validations_table | ADM-017 | 1:00 |
+| The list of every account | ADM-018 | 0:05 |
+| Why one searchable place | ADM-018 | 0:15 |
+| Who uses it | ADM-018 | 0:22 |
+| Search and read the columns | ADM-018 | 0:26 |
+| Open a person, go back, download | ADM-018 | 0:43 |
+| MCP: users_users_table | ADM-018 | 1:00 |

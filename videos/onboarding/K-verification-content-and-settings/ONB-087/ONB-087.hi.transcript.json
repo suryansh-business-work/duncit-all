@@ -1,0 +1,56 @@
+{
+  "id": "ONB-087",
+  "lang": "hi",
+  "duration": 69.92,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.16,
+      "text": "Earn with Duncit में हर card के लिए एक featured image है: Host, Venue, E-Commerce Brand, Club Admin और Freelancer।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.81,
+      "end": 22.03,
+      "text": "Earn website और apps के cards को अच्छी तस्वीरें चाहिए, और staff उन्हें बिना developer के बदल सकते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.69,
+      "end": 24.99,
+      "text": "Onboarding और marketing staff।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.64,
+      "end": 35.35,
+      "text": "हर card में image address का field है, device या Pexels से image चुनने का button है, उसे खोलने का link है, और नीचे address के साथ preview है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 36,
+      "end": 47.81,
+      "text": "किसी image को clear कीजिए तो Duncit का default लौट आता है। Save तब तक धुँधला रहता है जब तक कुछ बदले नहीं। मैं देखता हूँ और कुछ नहीं बदलता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 48.46,
+      "end": 63.64,
+      "text": "असिस्टेंट हर card की image को onboarding onboarding intro से पढ़ता है। बदलना onboarding update onboarding intro से होता है, जो reason सेव करता है। यह सिर्फ़ वही image field बदलता है जिसका आप नाम लें।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 65.32,
+      "end": 67.42,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

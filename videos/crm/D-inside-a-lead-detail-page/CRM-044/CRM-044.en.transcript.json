@@ -1,0 +1,56 @@
+{
+  "id": "CRM-044",
+  "lang": "en",
+  "duration": 67.39,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.73,
+      "text": "The Nearby tab shows hosts, venues, creators and communities Duncit already has near this lead. It uses only existing CRM leads and partners, and adds nothing new."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.38,
+      "end": 24.68,
+      "text": "You can plan introductions between this lead and Duncit partners who are close by."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.33,
+      "end": 28.72,
+      "text": "Onboarding people planning introductions near a lead."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.38,
+      "end": 37.5,
+      "text": "The tab asks you to pick an address and a radius. Search runs only when you press it, and we do not press it here."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.16,
+      "end": 46.02,
+      "text": "Along the top are Import PDF, to check a list of people against Duncit, and Shortlists, to keep the ones you like."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 46.68,
+      "end": 59.88,
+      "text": "With MCP, onboarding_strategic_nearby_for_lead reads the nearby list and onboarding_strategic_nearby_matches_table filters it. onboarding_find_strategic_nearby builds a new list and writes."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 61.55,
+      "end": 66.5,
+      "text": "Next, the Strategic Network tab. Thanks for watching."
+    }
+  ]
+}

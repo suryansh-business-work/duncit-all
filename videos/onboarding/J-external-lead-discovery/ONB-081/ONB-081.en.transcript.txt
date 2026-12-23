@@ -1,0 +1,21 @@
+Score weights
+ONB-081 · EN
+
+[0:05] What it is
+The Compatibility weights drawer holds six weights: category and interests, distance, past events, price and budget, capacity, and contact and booking. They must add up to one hundred.
+
+[0:19] Why it exists
+The team decides what matters most in a good match, so the score follows the business and not a guess.
+
+[0:26] What it is used for
+Onboarding managers, or the CRM lead.
+
+[0:30] What you can do
+Read the six weights. A higher weight makes that part count for more in every compatibility score, and the new weights apply from the next scoring.
+Under the fields the drawer shows the total, here one hundred of one hundred. Save weights stores a change. I leave the weights as they are.
+
+[0:52] Do it with MCP
+The assistant reads the weights with onboarding strategic settings. Changing them with onboarding update strategic settings stops and asks for your yes, and the total must stay one hundred or the server refuses.
+
+[1:08] Outro
+Thanks for watching.

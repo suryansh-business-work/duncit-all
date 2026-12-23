@@ -1,0 +1,63 @@
+{
+  "id": "CRM-117",
+  "lang": "hi",
+  "duration": 106.74,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.64,
+      "text": "CRM Mobile App के नीचे Download CRM App पेज Duncit CRM के सबसे नए builds देता है: Android के लिए APK और AAB, और iPhone के लिए IPA।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.3,
+      "end": 28.31,
+      "text": "स्टाफ़ फ़ोन से leads, reminders और calls सँभालता है। Android पर app हर call log भी करता है और CRM से caller ID दिखाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.96,
+      "end": 35.39,
+      "text": "CRM टीम का हर व्यक्ति जो app install करता है, और testers जिन्हें staging build चाहिए।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.05,
+      "end": 50.13,
+      "text": "Android card में version, build number, size और build की तारीख दिखती है। Download APK वह file है जो फ़ोन में install होती है। Download AAB सिर्फ़ Google Play पर publish करने के लिए है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.79,
+      "end": 68.4,
+      "text": "Copy link APK का पता copy करता है, फ़ोन पर भेजने के लिए। फिर चार install steps चलिए: download, browser से installs की अनुमति, अपने सामान्य email और password से sign in, और phone, call log और notifications की अनुमति।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 69.07,
+      "end": 85.64,
+      "text": "iPhone पर उसी card में IPA है, लेकिन iPhone app को TestFlight से install करता है: Tech से अपनी Apple ID जुड़वाइए, TestFlight install कीजिए, invitation खोलिए। Staging build बनने पर staging card production के बग़ल में दिखता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 86.3,
+      "end": 98.45,
+      "text": "MCP में पूछिए: CRM app का सबसे नया build कौन सा है? tech_crm_app_download सबसे नए Android और iPhone builds, उनके file links के साथ देता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 100.11,
+      "end": 105.84,
+      "text": "अगले वीडियो में app settings: Security Verification। धन्यवाद।"
+    }
+  ]
+}

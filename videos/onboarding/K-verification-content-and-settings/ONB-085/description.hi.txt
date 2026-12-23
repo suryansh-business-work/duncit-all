@@ -1,0 +1,17 @@
+ऑनबोर्डिंग प्रश्न जोड़ना और एडिट करना
+
+New question एक dialog खोलता है जिसमें सवाल और उसका जवाब जोड़ा जाता है। वही dialog मौजूदा सवाल को edit भी करता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:22 किस काम आता है
+0:25 आप क्या कर सकते हैं
+1:18 MCP से कैसे करें
+1:37 समापन
+
+MCP tools: onboarding_create_onboarding_question (बदलाव), onboarding_update_onboarding_question (बदलाव), onboarding_delete_onboarding_question (बदलाव)
+सैंपल प्रॉम्प्ट: "Add a General question 'How long does host approval take' with the answer 'Usually 3 working days'."
+
+#Duncit #Onboarding #OnboardingQuestions #form #create #edit #delete

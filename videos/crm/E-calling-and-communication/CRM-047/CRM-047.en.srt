@@ -1,0 +1,105 @@
+1
+00:00:05,849 --> 00:00:10,717
+Once a call connects, the same window
+becomes the call: a running timer,
+
+2
+00:00:10,737 --> 00:00:12,999
+Mute, Hold and End call.
+
+3
+00:00:13,674 --> 00:00:16,511
+When it ends, the call is written to the
+lead.
+
+4
+00:00:17,311 --> 00:00:22,386
+You handle the call and its record in one
+place, without switching to another app.
+
+5
+00:00:23,166 --> 00:00:26,921
+Sales staff on a live call,
+and anyone checking the outcome
+
+6
+00:00:26,941 --> 00:00:27,941
+afterwards.
+
+7
+00:00:28,738 --> 00:00:32,738
+After Start Call, Mute turns your
+microphone off and on.
+
+8
+00:00:33,401 --> 00:00:36,563
+Hold parks the lead and Resume brings them
+back.
+
+9
+00:00:37,226 --> 00:00:39,813
+Both work once the call is connected.
+
+10
+00:00:40,476 --> 00:00:42,963
+End call hangs up for both sides.
+
+11
+00:00:43,626 --> 00:00:47,588
+We are not on a live call here,
+so this is the ready state.
+
+12
+00:00:48,388 --> 00:00:52,601
+Minimise shrinks the window to a bar so
+you can keep working on the lead.
+
+13
+00:00:53,276 --> 00:00:57,868
+If you try to close a window while a call
+is live, it asks first:
+
+14
+00:00:57,888 --> 00:01:00,901
+continue the call, or end it and close.
+
+15
+00:01:01,691 --> 00:01:05,559
+A finished call lands in the
+Communications tab: the number,
+
+16
+00:01:05,578 --> 00:01:11,134
+the status such as Completed or No answer,
+the carrier, the cost, the billed seconds
+
+17
+00:01:11,154 --> 00:01:14,066
+and why it ended, here a normal hangup.
+
+18
+00:01:14,856 --> 00:01:20,194
+With MCP, ask: is there a call in progress
+for me, put it on hold.
+
+19
+00:01:20,881 --> 00:01:27,374
+crm_my_active_crm_call finds your live
+call, crm_control_crm_call mutes,
+
+20
+00:01:27,394 --> 00:01:32,886
+holds or ends it after you confirm,
+and crm_reconcile_crm_call re-checks a
+
+21
+00:01:32,906 --> 00:01:35,169
+status the carrier never reported.
+
+22
+00:01:36,970 --> 00:01:39,095
+Next, AI calls.
+
+23
+00:01:39,758 --> 00:01:41,195
+Thanks for watching.

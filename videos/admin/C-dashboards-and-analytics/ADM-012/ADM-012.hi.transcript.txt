@@ -1,0 +1,22 @@
+Users Dashboard: KPI टारगेट, चार्ट और लीडरबोर्ड
+ADM-012 · HI
+
+[0:05] यह क्या है
+Period bar के नीचे आपको Users Dashboard के widgets मिलते हैं: KPI tiles, trend charts, breakdowns, और एक ranking table।
+
+[0:15] यह क्यों है
+क्यों? एक tile दिखाता है कि क्या बदला। एक क्लिक दिखाता है कि किसने बदला।
+
+[0:23] कौन इस्तेमाल करता है
+जो operations reviewers targets पर नज़र रखते हैं, वे इसे हर हफ़्ते इस्तेमाल करते हैं।
+
+[0:29] आप क्या कर सकते हैं
+हर KPI tile पर एक flag है। Set a goal एक छोटा dialog खोलता है जहाँ आप उस tile का target लिखते हैं, ताकि tile दिखा सके कि आप कितना पीछे या आगे हैं। यहाँ हम उसे खोलकर बिना सेव किए बंद कर देते हैं।
+Charts के लिए नीचे scroll कीजिए। New sign-ups, Accounts over time और How often members come back trends दिखाते हैं। Members by city, age, gender और language दिखाते हैं कि आपके members कौन हैं, और वे Duncit कहाँ इस्तेमाल करते हैं।
+सबसे नीचे ranking table है, जिसमें members days active के हिसाब से हैं। किसी एक व्यक्ति को खोजने के लिए ranking में search कीजिए, और सूची छोटी करने के लिए column filters इस्तेमाल कीजिए।
+
+[1:19] MCP से कैसे करें
+MCP से करें। पूछिए कि users dashboard के कौन से KPIs इस महीने target से पीछे हैं। असिस्टेंट analytics entity analytics चलाता है, जो सिर्फ़ पढ़ता है, और पीछे चल रहे tiles गिनाता है। Target सेव करना स्क्रीन पर होता है, क्योंकि इसके लिए कोई MCP write नहीं है।
+
+[1:43] समापन
+देखने के लिए धन्यवाद।

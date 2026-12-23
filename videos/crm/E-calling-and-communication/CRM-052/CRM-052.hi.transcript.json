@@ -1,0 +1,63 @@
+{
+  "id": "CRM-052",
+  "lang": "hi",
+  "duration": 101.61,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 17.29,
+      "text": "जब कॉल रिकॉर्ड होती है, तो recording को टेक्स्ट में बदला जाता है, और AI उस टेक्स्ट से छोटे नोट लिखता है: क्या कहा गया, नतीजा क्या रहा और आगे क्या करना है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.94,
+      "end": 23.57,
+      "text": "व्यस्त दिन के बाद किसी को अगला क़दम याद करने के लिए कॉल दोबारा नहीं सुननी पड़ती।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.22,
+      "end": 30.41,
+      "text": "सेल्स के लोग कॉल के ठीक बाद, और मैनेजर जो देखते हैं कि क्या वादा किया गया।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.06,
+      "end": 42.03,
+      "text": "Recording के नीचे transcript है। AI summary कार्ड में sentiment चिप है, यहाँ Positive, एक छोटा सारांश, outcome, key points और follow-ups।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.68,
+      "end": 60.39,
+      "text": "Retry summary transcript से नोट दोबारा लिखता है, जैसे किसी असफल कोशिश के बाद। जिस कॉल की recording है पर टेक्स्ट नहीं, उस पर Get transcript उसे queue में डालता है। यहाँ हम सिर्फ़ इशारा करते हैं, ताकि सहेजे नोट वैसे ही रहें।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 61.04,
+      "end": 75.41,
+      "text": "जब सारांश में तारीख़ वाला follow-up मिलता है, तो वह लीड पर एक reminder बनाता है और कार्ड पर Follow-up reminder created लिखा आता है। फिर वह reminder लीड के Reminders टैब और डैशबोर्ड कैलेंडर पर दिखता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 76.06,
+      "end": 94.09,
+      "text": "MCP में पूछिए: इस लीड की आख़िरी कॉल का सारांश दो और follow-up reminder जोड़ो। crm_request_communication_transcript टेक्स्ट queue में डालता है, crm_summarize_communication_log नोट लिखता है, और crm_create_crm_reminder reminder जोड़ता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 95.74,
+      "end": 100.71,
+      "text": "अगले वीडियो में लीड के बारे में Ask AI। धन्यवाद।"
+    }
+  ]
+}

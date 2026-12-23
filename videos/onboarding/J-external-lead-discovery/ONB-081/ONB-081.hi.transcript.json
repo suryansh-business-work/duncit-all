@@ -1,0 +1,56 @@
+{
+  "id": "ONB-081",
+  "lang": "hi",
+  "duration": 73.98,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 18.77,
+      "text": "Compatibility weights drawer में छह weights हैं: category and interests, distance, past events, price and budget, capacity, और contact and booking। इनका जोड़ सौ होना चाहिए।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.42,
+      "end": 27.25,
+      "text": "Team तय करती है कि अच्छे match में सबसे ज़रूरी क्या है, इसलिए score अंदाज़े पर नहीं, business पर चलता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.91,
+      "end": 31.07,
+      "text": "Onboarding managers, या CRM lead।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.74,
+      "end": 41.97,
+      "text": "छह weights पढ़िए। ज़्यादा weight उस हिस्से को हर compatibility score में ज़्यादा अहमियत देता है, और नए weights अगली scoring से लागू होते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.63,
+      "end": 53.96,
+      "text": "Fields के नीचे drawer total दिखाता है, यहाँ सौ में से सौ। Save weights बदलाव को सेव करता है। मैं weights को जैसा है वैसा छोड़ता हूँ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 54.62,
+      "end": 67.72,
+      "text": "असिस्टेंट weights को onboarding strategic settings से पढ़ता है। उन्हें onboarding update strategic settings से बदलना रुककर आपकी हाँ माँगता है, और total सौ रहना चाहिए वरना server मना कर देता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 69.38,
+      "end": 71.48,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

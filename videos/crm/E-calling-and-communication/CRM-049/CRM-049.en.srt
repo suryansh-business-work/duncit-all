@@ -1,0 +1,102 @@
+1
+00:00:05,849 --> 00:00:10,679
+Email on a lead opens a compose window at
+the side, already addressed to the lead
+
+2
+00:00:10,699 --> 00:00:15,199
+contact, with a template picker and a
+plain or rich text editor.
+
+3
+00:00:15,999 --> 00:00:20,467
+Every email sent from here is logged on
+the lead with a delivery status,
+
+4
+00:00:20,487 --> 00:00:23,249
+so the team sees who was written to and
+when.
+
+5
+00:00:24,049 --> 00:00:27,862
+Sales staff following up with a lead
+without leaving the CRM.
+
+6
+00:00:29,229 --> 00:00:32,417
+Provider is the mailbox the email goes
+from.
+
+7
+00:00:33,079 --> 00:00:34,792
+To is the lead address.
+
+8
+00:00:35,454 --> 00:00:39,997
+The chip next to it says Not checked:
+click it and the verifier checks whether
+
+9
+00:00:40,017 --> 00:00:41,829
+the address can receive mail.
+
+10
+00:00:56,592 --> 00:00:58,055
+Choose how to write.
+
+11
+00:00:58,717 --> 00:01:03,322
+Template picks a saved email;
+here it says no active template yet,
+
+12
+00:01:03,342 --> 00:01:06,717
+so one must be made under Email Templates
+first.
+
+13
+00:01:07,380 --> 00:01:11,780
+Simple Text is a plain message,
+and Rich Text adds formatting.
+
+14
+00:01:13,277 --> 00:01:18,132
+Send email sends it for real and logs it
+on the lead with a status badge,
+
+15
+00:01:18,152 --> 00:01:20,165
+such as delivered or bounced.
+
+16
+00:01:20,827 --> 00:01:24,027
+This is a real venue, so we cancel
+instead.
+
+17
+00:01:24,830 --> 00:01:29,068
+With MCP, ask: email this lead the intro
+template.
+
+18
+00:01:29,755 --> 00:01:34,292
+crm_crm_email_templates finds the
+template, crm_email_venue_lead_contact
+
+19
+00:01:35,705 --> 00:01:40,385
+sends it after you confirm,
+and crm_crm_email_statuses reads the
+
+20
+00:01:40,405 --> 00:01:42,143
+delivery status later.
+
+21
+00:01:43,954 --> 00:01:46,192
+Next, WhatsApp from a lead.
+
+22
+00:01:46,867 --> 00:01:48,304
+Thanks for watching.

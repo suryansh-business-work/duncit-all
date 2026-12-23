@@ -1,0 +1,21 @@
+Strategic Network tab
+CRM-045 · EN
+
+[0:05] What it is
+The Strategic Network tab shows the partners connected to this lead. Opening it starts no research. For this lead it says Not researched.
+
+[0:16] Why it exists
+You understand why two records fit and how far apart they are.
+
+[0:21] Who uses it
+Onboarding people deciding whom to introduce to whom.
+
+[0:25] What you can do
+The tab needs a verified place first, so it says no verified location yet and nothing is searched. Check location again retries the place only.
+Open in Strategic Onboarding takes you to the full tool, where research is started. There each connection has a score with its evidence and a map.
+
+[0:46] Do it with MCP
+With MCP, onboarding_strategic_lead_network reads the network and strategic_get_score_evidence shows the evidence. onboarding_sync_strategic_crm writes, so it asks you to confirm.
+
+[1:01] Outro
+That completes the lead detail page. Next, calling and communication. Thanks for watching.

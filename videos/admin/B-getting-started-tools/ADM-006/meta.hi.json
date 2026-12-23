@@ -1,0 +1,165 @@
+{
+  "id": "ADM-006",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "शुरुआती टूल्स"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "ऊपर की वह bar जो हर Duncit console में एक जैसी है। आप global search, light और dark स्विच, Apps drawer, उन सभी consoles की Jump to portal सूची जिन्हें आप खोल सकते हैं, और coworker के साथ chat देखेंगे।",
+  "covers": [
+    {
+      "topic": "The shared top bar",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Same tools in the same place",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses the header",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Global search and the light and dark switch",
+      "start": 34.3,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Apps drawer and Jump to portal",
+      "start": 48.5,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "Chat with a coworker",
+      "start": 71,
+      "time": "1:11",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 79,
+      "time": "1:18",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 100.1,
+  "title": "हेडर टूल्स: सर्च, डार्क मोड, Apps और Jump to portal",
+  "description": "ऊपर की वह bar जो हर Duncit console में एक जैसी है। आप global search, light और dark स्विच, Apps drawer, उन सभी consoles की Jump to portal सूची जिन्हें आप खोल सकते हैं, और coworker के साथ chat देखेंगे।",
+  "labels": [
+    "Admin",
+    "header",
+    "search",
+    "dark mode",
+    "apps",
+    "jump to portal",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.93,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.14,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.03,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 78.66,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 95.19,
+      "time": "1:35",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [],
+  "mcp_sample_prompt": "इस फीचर के लिए कोई MCP tool नहीं",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-006.hi.1080p.mp4",
+    "ADM-006.hi.720p.mp4",
+    "ADM-006.hi.480p.mp4",
+    "ADM-006.hi.360p.mp4",
+    "ADM-006.hi.srt",
+    "ADM-006.hi.vtt",
+    "ADM-006.hi.transcript.txt",
+    "ADM-006.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-006.hi.1080p.mp4",
+      "bytes": 10242235
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-006.hi.720p.mp4",
+      "bytes": 4960620
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-006.hi.480p.mp4",
+      "bytes": 2930032
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-006.hi.360p.mp4",
+      "bytes": 1930779
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:41:37.014Z",
+  "playlist_dir": "B-getting-started-tools",
+  "needs_decision": "Jump to portal is only opened and closed here: pressing a portal card you cannot open would send a real access request to the admins. No MCP tool exists for the header (it is console chrome)."
+}

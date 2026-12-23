@@ -1,0 +1,20 @@
+Pod Profit Calculator: single pod
+FIN-063 · EN
+
+[0:05] What it is
+This is the Pod Profit Calculator, on its Single pod tab. Enter a ticket price and a number of spots, and it shows what the venue, the host and Duncit would earn.
+
+[0:17] Why it exists
+Why does it exist? You can test a price before you run a pod, and see who gets what. It follows the live finance engine, so the answer is the real one.
+
+[0:29] Who uses it
+Finance and city teams use it when they plan pods.
+
+[0:34] What you can do
+Pod pricing has the Ticket price per spot, with GST included, and the number of spots, including the host’s own seat. The host’s spot is free, so the maths runs on spots minus one. Total number of pods multiplies the totals. Then the percentages: GST, the platform fee, the venue fixed cost, and the venue, host and club admin commissions. They start from the live defaults, and you can change them here without saving anything. Expenses adds costs for one pod, and each cost comes off the side that carries it. Results show total Duncit revenue, the collection, the platform fee, the three commissions, what the venue and the host receive, the GST that goes to the government, and a check that it reconciles to the collection. Charts below show where the money goes, and gross against net by party.
+
+[1:33] Do it with MCP
+There is no MCP tool for this calculation. The defaults it starts from can be read with finance_finance_settings. Saved calculations are in the next video.
+
+[1:47] Outro
+This feature has no MCP tool, so there is nothing to ask Claude here. Next, the Multiple pods tab. Thanks for watching.

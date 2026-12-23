@@ -1,0 +1,17 @@
+During and after a call: mute, hold, hang up, log
+
+What the call window offers once a call is live (Mute, Hold, End call, the timer, and a warning before you close a live call), and where a finished call lands: the Communications tab with its status, cost, billed seconds and why it ended.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:22 Who uses it
+0:28 What you can do
+1:14 Do it with MCP
+1:36 Outro
+
+MCP tools: crm_my_active_crm_call (read-only), crm_control_crm_call (writes), crm_reconcile_crm_call (writes)
+Sample prompt: "Is there a call in progress for me? Put it on hold."
+
+#Duncit #CRM #calling #mute #hold #endcall #calllog #MCP

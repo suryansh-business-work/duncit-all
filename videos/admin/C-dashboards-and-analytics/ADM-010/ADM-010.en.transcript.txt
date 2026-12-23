@@ -1,0 +1,21 @@
+Dashboard: summary tiles and super-category filter
+ADM-010 · EN
+
+[0:05] What it is
+This is the landing page of the Admin portal. Six tiles show the live totals: users, pods, clubs, venues, hosts and support tickets.
+
+[0:16] Why it exists
+Why? It is a ten second health check of the platform. And you can filter it by super category, so For You and For Your Pet are read apart.
+
+[0:27] Who uses it
+Admins start their day here.
+
+[0:30] What you can do
+Use the Super Category filter at the top right to pick one category. The tiles and the charts follow your choice. Then clear it to see everything again.
+Scroll down to the doughnuts. Pods by super category and Clubs by super category show how the totals split. Hover a slice to read its number. You can also rearrange all of these widgets with Customise layout.
+
+[1:02] Do it with MCP
+Do it with MCP. Ask for the dashboard totals of the For You super category. The assistant calls analytics dashboard totals, and pods categories for the category names. Both only read, and the numbers match the tiles you just saw.
+
+[1:20] Outro
+Thanks for watching.

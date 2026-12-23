@@ -1,0 +1,21 @@
+Working with tables: search, filters, columns, download
+ADM-009 · EN
+
+[0:05] What it is
+This is the shared table that every Admin list uses. We use All Users as the example, but Locations, Approvals and the other lists work the same way.
+
+[0:17] Why it exists
+Why? There is one learning curve for every list. The search and the sort run on the server, so they stay fast, even with many thousands of rows.
+
+[0:29] Who uses it
+Anyone who reads lists uses it, from support to finance.
+
+[0:34] What you can do
+Type in the search box to find a row, here by name, email or phone. Every column header has its own filter icon, and a click on the header sorts by that column.
+Columns lets you show or hide columns. The density icon makes rows compact. Download offers the table as a CSV or a JSON file. The GET API button gives developers the same data as a link, and we leave it closed.
+
+[1:09] Do it with MCP
+There is no MCP tool for the table chrome: the column chooser and the download are part of the portal. The read tools behind the tables take the same query, with search, filters, sort, page and page size, so you can ask for the same slice in plain words.
+
+[1:28] Outro
+Thanks for watching.

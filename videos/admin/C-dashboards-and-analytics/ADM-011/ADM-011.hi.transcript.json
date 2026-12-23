@@ -1,0 +1,56 @@
+{
+  "id": "ADM-011",
+  "lang": "hi",
+  "duration": 102.68,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.09,
+      "text": "यह Users Dashboard है। यह दिखाता है कि Duncit के कितने members हैं, कितने नए हैं, कितने active हैं, और पिछले period से तुलना कैसी है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.75,
+      "end": 26.13,
+      "text": "क्यों? यह इस सवाल का जवाब देता है: क्या हम बढ़ रहे हैं? और इसके लिए कुछ export नहीं करना पड़ता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.79,
+      "end": 31.41,
+      "text": "City leads और founders इसे अपने weekly reviews में इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.06,
+      "end": 47.15,
+      "text": "ऊपर के बटनों से period चुनिए: सात दिन, तीस दिन, नब्बे दिन, या बारह महीने। हर tile और chart आपके चुने period के साथ बदलता है, और हर tile पिछले period के मुक़ाबले बदलाव दिखाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.04,
+      "end": 68.3,
+      "text": "Calendar periods के लिए This month, Last month, कोई एक Month, या दो तारीख़ें चुनने के लिए Custom चुनिए। Compare with से आप तय करते हैं कि किससे तुलना हो, जैसे पिछला period। More details पूरा analytics पेज खोलता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 75.54,
+      "end": 96.41,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि इस महीने के नए members की पिछले महीने से तुलना करे और सबसे बड़े बदलाव बताए। वह हर period के लिए analytics entity analytics चलाता है, जो सिर्फ़ पढ़ता है, और tiles की तुलना करता है। यह tool analytics connector और gateway पर है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 98.08,
+      "end": 100.17,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

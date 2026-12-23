@@ -1,0 +1,124 @@
+1
+00:00:05,844 --> 00:00:07,894
+This is Pod Expenses.
+
+2
+00:00:08,557 --> 00:00:14,274
+It records what Duncit spends to run each
+pod, and it shows which pods still have no
+
+3
+00:00:14,294 --> 00:00:15,194
+bill.
+
+4
+00:00:15,636 --> 00:00:17,223
+Why does it exist?
+
+5
+00:00:17,886 --> 00:00:22,061
+Without the cost of a pod,
+you cannot know its real profit.
+
+6
+00:00:22,736 --> 00:00:26,173
+And a cost without a bill is hard to
+defend later.
+
+7
+00:00:26,964 --> 00:00:29,102
+The finance team uses it.
+
+8
+00:00:29,702 --> 00:00:33,452
+Managers add and edit entries,
+and analysts read them.
+
+9
+00:00:34,216 --> 00:00:36,091
+Four cards sit on top.
+
+10
+00:00:36,754 --> 00:00:40,366
+Total pod spend, with the number of
+entries recorded.
+
+11
+00:00:41,041 --> 00:00:42,479
+Spent this month.
+
+12
+00:00:43,154 --> 00:00:44,879
+Pods with expenses.
+
+13
+00:00:45,541 --> 00:00:50,496
+And Bills uploaded, which says how many
+bills are in, and how many are still
+
+14
+00:00:50,516 --> 00:00:51,416
+missing.
+
+15
+00:00:51,841 --> 00:00:57,016
+Below are three tabs: All pods,
+With expenses, and Bill missing.
+
+16
+00:00:57,679 --> 00:01:02,646
+The table lists each pod with its date,
+its Status, the number of Entries,
+
+17
+00:01:02,666 --> 00:01:06,391
+the Bills uploaded out of the total,
+and the Total spent.
+
+18
+00:01:07,066 --> 00:01:11,209
+Open a pod, and a drawer shows the pod
+header and its entries,
+
+19
+00:01:11,229 --> 00:01:14,816
+where you can add, edit or delete an entry
+with its bill.
+
+20
+00:01:15,453 --> 00:01:19,654
+Today none of the pods has an entry,
+so every figure is zero.
+
+21
+00:01:20,446 --> 00:01:26,083
+The MCP way: ask Claude to list completed
+pods that have no expense bill.
+
+22
+00:01:26,733 --> 00:01:32,214
+It uses finance_pod_expense_pods_table,
+finance_pod_expense_summary and
+
+23
+00:01:32,233 --> 00:01:35,771
+finance_pod_expenses_table,
+which only read.
+
+24
+00:01:36,483 --> 00:01:41,151
+Adding and editing an entry are writes
+with a reason, and deleting one needs your
+
+25
+00:01:41,171 --> 00:01:42,071
+yes.
+
+26
+00:01:43,675 --> 00:01:47,575
+Next, Employee Expenses:
+review and decide.
+
+27
+00:01:48,250 --> 00:01:49,688
+Thanks for watching.

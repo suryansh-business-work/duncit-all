@@ -1,0 +1,21 @@
+API catalogue and the API tester
+ONB-089 · EN
+
+[0:05] What it is
+The API and Test tab lists the Onboarding endpoints partners can call, grouped as Configuration, Availability, Applicant and Meetings, with a tester for each.
+
+[0:17] Why it exists
+Partners connect faster when the endpoints are listed and testable. All of them sit under one base path, and a partner key goes in the x-api-key header.
+
+[0:28] What it is used for
+Onboarding managers and partner developers.
+
+[0:32] What you can do
+Each card shows the method, the path and what it does. Open a card, here GET types, to see the scope it needs, its parameters and an example response.
+Press Test API to run that endpoint with the sample parameters, then read the response. The tester runs one read-only endpoint exactly as a partner's request would, so nothing is booked, changed or emailed.
+
+[1:00] Do it with MCP
+The assistant lists the endpoints with onboarding onboarding api catalogue, which only reads. Onboarding test onboarding api runs one read-only endpoint exactly as a partner's request would, so nothing is booked, changed or emailed.
+
+[1:18] Outro
+Thanks for watching.

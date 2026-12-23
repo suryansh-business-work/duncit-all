@@ -1,0 +1,21 @@
+Real-Time Dashboard: share links and access modes
+ADM-015 · EN
+
+[0:05] What it is
+A share link opens the live board for someone else. You make it from the Share link button.
+
+[0:12] Why it exists
+Why? You can show the numbers to a partner, or on a TV, without giving them an account.
+
+[0:20] Who uses it
+Super Admins and operations leads create these links.
+
+[0:24] What you can do
+In the dialog, give the link a name, and choose who can open it. Anyone with the link needs nothing. Anyone with the password asks for a password. Signed in staff needs a normal login. Then set when it expires.
+Below, the list shows every link with its views, access mode and expiry. Copy link copies it, and Revoke ends it. We close the dialog without creating anything.
+
+[0:56] Do it with MCP
+Do it with MCP. Ask the assistant to create a live dashboard link called Board review, signed in only, for seven days. It lists the current links first, then waits for your yes before it creates one. Revoking a link works the same way.
+
+[1:15] Outro
+Thanks for watching.

@@ -1,0 +1,162 @@
+{
+  "id": "ADM-011",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "डैशबोर्ड और एनालिटिक्स"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "आपके चुने हुए period के लिए member growth और activity। आप 7 day, 30 day, 90 day और 12 month बटन, This month और Last month, Month और Custom calendar के विकल्प, Compare with menu और More details link देखेंगे।",
+  "covers": [
+    {
+      "topic": "The Users Dashboard",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: are we growing?",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who reviews growth",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Period buttons: 7, 30, 90 days, 12 months",
+      "start": 32.1,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "This month, Last month, Custom, Compare with",
+      "start": 51,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: analytics_entity_analytics",
+      "start": 75.5,
+      "time": "1:15",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 102.67,
+  "title": "Users Dashboard: पीरियड, कैलेंडर और कम्पेयर",
+  "description": "आपके चुने हुए period के लिए member growth और activity। आप 7 day, 30 day, 90 day और 12 month बटन, This month और Last month, Month और Custom calendar के विकल्प, Compare with menu और More details link देखेंगे।",
+  "labels": [
+    "Admin",
+    "Users Dashboard",
+    "analytics",
+    "period",
+    "compare"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.45,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.49,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 31.76,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.24,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 97.78,
+      "time": "1:37",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "analytics_entity_analytics",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Compare new members this month with last month and tell me the biggest movers.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-011.hi.1080p.mp4",
+    "ADM-011.hi.720p.mp4",
+    "ADM-011.hi.480p.mp4",
+    "ADM-011.hi.360p.mp4",
+    "ADM-011.hi.srt",
+    "ADM-011.hi.vtt",
+    "ADM-011.hi.transcript.txt",
+    "ADM-011.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-011.hi.1080p.mp4",
+      "bytes": 14941593
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-011.hi.720p.mp4",
+      "bytes": 7022535
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-011.hi.480p.mp4",
+      "bytes": 3886847
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-011.hi.360p.mp4",
+      "bytes": 2485172
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:55:25.262Z",
+  "playlist_dir": "C-dashboards-and-analytics",
+  "needs_decision": "The period buttons and Compare with only change what the page shows. The MCP tool analytics_entity_analytics is served on the Analytics connector and the gateway but not on the Admin connector, although the Admin Users Dashboard page uses the same query. Logged as a suggestion."
+}

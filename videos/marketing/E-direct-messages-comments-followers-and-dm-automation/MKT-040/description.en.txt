@@ -1,0 +1,17 @@
+The chat list: search, tabs, filters, new message and mark all read
+
+The Instagram DMs chat list: search by person or message, the All, Unread, Mine and Flagged tabs, chat score and lead tags, New message with Meta's wrote-first rule, and the sidebar menu with Show unread and Mark all as read.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:24 Who uses it
+0:29 What you can do
+1:06 Do it with MCP
+1:30 Outro
+
+MCP tools: marketing_social_conversations_table (read-only), marketing_social_dm_summary (read-only), marketing_mark_social_conversations_read (writes), marketing_send_new_social_message (writes)
+Sample prompt: "List my unread Instagram chats, newest first."
+
+#Duncit #Marketing #chatlist #DMs #newmessage #unread

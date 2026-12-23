@@ -1,0 +1,63 @@
+{
+  "id": "CRM-052",
+  "lang": "en",
+  "duration": 97.95,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.1,
+      "text": "When a call is recorded, the recording is turned into text, and AI writes short notes from that text: what was said, the outcome and what to do next."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.76,
+      "end": 21.9,
+      "text": "After a busy day nobody has to listen to a call again to remember the next step."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.55,
+      "end": 27.36,
+      "text": "Sales people right after a call, and managers checking what was promised."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.01,
+      "end": 39.75,
+      "text": "Under the recording is the transcript. The AI summary card has the sentiment chip, here Positive, a short summary, the outcome, the key points and the follow-ups."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.41,
+      "end": 57.48,
+      "text": "Retry summary writes the notes again from the transcript, for example after a failed attempt. On a call that has a recording but no text yet, Get transcript puts it in the queue. We only point here, so the stored notes stay as they are."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 58.13,
+      "end": 71.81,
+      "text": "When the summary finds a follow-up with a date, it creates one reminder on the lead and the card says Follow-up reminder created. The reminder then shows in the lead Reminders tab and on the dashboard calendar."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 72.46,
+      "end": 90.45,
+      "text": "With MCP, ask: summarise the last call with this lead and add a follow-up reminder. crm_request_communication_transcript queues the text, crm_summarize_communication_log writes the notes, and crm_create_crm_reminder adds the reminder."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 92.11,
+      "end": 97.05,
+      "text": "Next, Ask AI about a lead. Thanks for watching."
+    }
+  ]
+}

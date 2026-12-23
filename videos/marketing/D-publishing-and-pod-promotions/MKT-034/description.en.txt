@@ -1,0 +1,17 @@
+Post quality checks and the quality report
+
+Post quality: the checklist each post is scored against, the Quality view with average score, posts checked, below 70 and changed since the check, Check quality in the composer, and where the parameters come from.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:18 Who uses it
+0:22 What you can do
+1:01 Do it with MCP
+1:23 Outro
+
+MCP tools: marketing_social_post_quality (read-only), marketing_social_quality_report (read-only), marketing_check_social_posts_quality (writes), marketing_check_social_draft_quality (writes)
+Sample prompt: "Run a quality check on all drafts and list failures."
+
+#Duncit #Marketing #qualitycheck #qualityreport #AI #checklist

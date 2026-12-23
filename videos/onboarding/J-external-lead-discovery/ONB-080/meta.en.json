@@ -1,0 +1,168 @@
+{
+  "id": "ONB-080",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "J",
+    "name": "External Lead Discovery"
+  },
+  "order": 7,
+  "language": "en",
+  "summary": "The Repeating research drawer lists the researches that run again on their own, so you can see every schedule in one place.",
+  "covers": [
+    {
+      "topic": "The Repeating research drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: fresh without manual starts",
+      "start": 14.5,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 20.3,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "What a schedule shows",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "Where a schedule is created",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_strategic_schedules, strategic_schedule_research, onboarding_delete_strategic_schedule",
+      "start": 52.6,
+      "time": "0:52",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 75.23,
+  "title": "Research schedules",
+  "description": "The Repeating research drawer lists the researches that run again on their own, so you can see every schedule in one place.",
+  "labels": [
+    "Onboarding",
+    "External Lead Discovery",
+    "schedules",
+    "repeating research"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.16,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.98,
+      "time": "0:19",
+      "title": "What it is used for"
+    },
+    {
+      "start": 22.44,
+      "time": "0:22",
+      "title": "What you can do"
+    },
+    {
+      "start": 52.27,
+      "time": "0:52",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 70.34,
+      "time": "1:10",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_strategic_schedules",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_schedule_research",
+      "mode": "W"
+    },
+    {
+      "name": "onboarding_delete_strategic_schedule",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Schedule research for ANCHOR-DEMO-1 every 14 days.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ONB-080.en.1080p.mp4",
+    "ONB-080.en.720p.mp4",
+    "ONB-080.en.480p.mp4",
+    "ONB-080.en.360p.mp4",
+    "ONB-080.en.srt",
+    "ONB-080.en.vtt",
+    "ONB-080.en.transcript.txt",
+    "ONB-080.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-080.en.1080p.mp4",
+      "bytes": 9433580
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-080.en.720p.mp4",
+      "bytes": 4411787
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-080.en.480p.mp4",
+      "bytes": 2483282
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-080.en.360p.mp4",
+      "bytes": 1614250
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:22:43.603Z",
+  "playlist_dir": "J-external-lead-discovery",
+  "needs_decision": "No schedule was created or stopped: every run spends searches and AI tokens."
+}

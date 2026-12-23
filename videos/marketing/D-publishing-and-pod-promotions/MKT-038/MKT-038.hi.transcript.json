@@ -1,0 +1,56 @@
+{
+  "id": "MKT-038",
+  "lang": "hi",
+  "duration": 88.41,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.09,
+      "text": "Promotion settings automatic planner के नियम हैं। ये उन pods पर लागू होते हैं जिन्हें अभी promote नहीं किया गया।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.75,
+      "end": 20.66,
+      "text": "क्यों? आप इन्हें एक बार सेट करते हैं, और planner हर दिन खुद चलता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.31,
+      "end": 23.77,
+      "text": "ये settings managers के हाथ में हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.42,
+      "end": 44.03,
+      "text": "Promotions चालू करें, और चुनें कि posts को approval चाहिए या नहीं। फिर pod से कितने दिन पहले post जाए, Asia Kolkata में घंटा, banner shape, जहाँ portrait Instagram feed के लिए सबसे अच्छा है, accounts, banner call to action और tracking links के लिए campaign prefix।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.68,
+      "end": 64.77,
+      "text": "Which pods इसे cities, clubs और categories से छोटा करता है, जहाँ खाली मतलब सब, price से, paid या free, और बहुत जल्दी शुरू होने वाले pods छोड़ देता है। Save settings इन्हें सेव करता है, और ऊपर का guide और Start tour flow समझाते हैं। हम यहाँ सेव नहीं करते।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 65.42,
+      "end": 79.01,
+      "text": "MCP से पूछिए: pod promotion settings दिखाओ। असिस्टेंट marketing_pod_promo_settings पढ़ता है, और marketing_update_pod_promo_settings इन्हें इसी card जैसी limits के साथ बदलता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.68,
+      "end": 87.51,
+      "text": "अगले वीडियो में Direct Messages overview: सारे networks एक नज़र में। धन्यवाद।"
+    }
+  ]
+}

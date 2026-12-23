@@ -1,0 +1,17 @@
+Real-Time Dashboard: TV मोड और शेयर्ड पेज
+
+TV के लिए एक-स्क्रीन board, और वह पेज जो share link खोलता है। आप Open in new tab बटन, जो TV mode खोलता है, और full-screen board देखेंगे, फिर views और expiry के साथ link की सूची। Public shared page बताया जाता है, खोला नहीं जाता, ताकि कोई असली link इस्तेमाल न हो।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+1:01 MCP से कैसे करें
+1:20 समापन
+
+MCP tools: analytics_live_dashboard_links (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which live dashboard links are active, and how many views has each had?"
+
+#Duncit #Admin #RealTimeDashboard #TVmode #sharedpage

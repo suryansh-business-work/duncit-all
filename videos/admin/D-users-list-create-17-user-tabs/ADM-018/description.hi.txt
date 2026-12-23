@@ -1,0 +1,17 @@
+All Users: टेबल से किसी को भी खोजें
+
+Duncit के हर अकाउंट की list। आप search box, User, Contact, Roles, Login Method, Status, Platforms और Last Activity columns, row से व्यक्ति का पेज खुलना, और Download menu देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:28 आप क्या कर सकते हैं
+1:05 MCP से कैसे करें
+1:24 समापन
+
+MCP tools: users_users_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Find users named Priya in Lucknow who signed in with Google, newest first."
+
+#Duncit #Admin #AllUsers #table #search #users

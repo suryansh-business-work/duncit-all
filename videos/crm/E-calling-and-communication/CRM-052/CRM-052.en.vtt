@@ -1,0 +1,108 @@
+WEBVTT
+
+1
+00:00:05.841 --> 00:00:09.584
+When a call is recorded,
+the recording is turned into text,
+
+2
+00:00:09.604 --> 00:00:15.271
+and AI writes short notes from that text:
+what was said, the outcome and what to do
+
+3
+00:00:15.291 --> 00:00:16.191
+next.
+
+4
+00:00:16.796 --> 00:00:21.796
+After a busy day nobody has to listen to a
+call again to remember the next step.
+
+5
+00:00:22.589 --> 00:00:27.264
+Sales people right after a call,
+and managers checking what was promised.
+
+6
+00:00:28.054 --> 00:00:30.367
+Under the recording is the transcript.
+
+7
+00:00:31.042 --> 00:00:36.559
+The AI summary card has the sentiment
+chip, here Positive, a short summary,
+
+8
+00:00:36.579 --> 00:00:39.654
+the outcome, the key points and the
+follow-ups.
+
+9
+00:00:40.451 --> 00:00:45.993
+Retry summary writes the notes again from
+the transcript, for example after a failed
+
+10
+00:00:46.013 --> 00:00:46.913
+attempt.
+
+11
+00:00:47.463 --> 00:00:52.888
+On a call that has a recording but no text
+yet, Get transcript puts it in the queue.
+
+12
+00:00:53.551 --> 00:00:57.389
+We only point here, so the stored notes
+stay as they are.
+
+13
+00:00:58.173 --> 00:01:03.178
+When the summary finds a follow-up with a
+date, it creates one reminder on the lead
+
+14
+00:01:03.198 --> 00:01:06.098
+and the card says Follow-up reminder
+created.
+
+15
+00:01:06.761 --> 00:01:10.866
+The reminder then shows in the lead
+Reminders tab and on the dashboard
+
+16
+00:01:10.886 --> 00:01:11.786
+calendar.
+
+17
+00:01:12.501 --> 00:01:17.681
+With MCP, ask: summarise the last call
+with this lead and add a follow-up
+
+18
+00:01:17.701 --> 00:01:18.601
+reminder.
+
+19
+00:01:19.251 --> 00:01:23.056
+crm_request_communication_transcript
+queues the text,
+
+20
+00:01:23.076 --> 00:01:29.331
+crm_summarize_communication_log writes the
+notes, and crm_create_crm_reminder adds
+
+21
+00:01:29.351 --> 00:01:30.351
+the reminder.
+
+22
+00:01:32.150 --> 00:01:34.850
+Next, Ask AI about a lead.
+
+23
+00:01:35.513 --> 00:01:36.950
+Thanks for watching.

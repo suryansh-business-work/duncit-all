@@ -1,0 +1,162 @@
+{
+  "id": "CRM-096",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "J",
+    "name": "Tools"
+  },
+  "order": 8,
+  "language": "en",
+  "summary": "Check one email address before you write to it.",
+  "covers": [
+    {
+      "topic": "What Email Verifier does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Check one email and Verify",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Verification history",
+      "start": 49.3,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "The four statuses",
+      "start": 67.7,
+      "time": "1:07",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: verify one address",
+      "start": 89.1,
+      "time": "1:29",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 121.27,
+  "title": "Email Verifier: single check",
+  "description": "Email Verifier asks the mail server whether an address really exists, before you write to it. Type one address, press Verify, and the result is kept in the Verification history with a status of Verified, Risky, Invalid or Unknown.",
+  "labels": [
+    "CRM",
+    "email verifier",
+    "single check",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.15,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.07,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.5,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 88.75,
+      "time": "1:28",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 115.21,
+      "time": "1:55",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_verify_email",
+      "mode": "W"
+    },
+    {
+      "name": "crm_crm_email_verifications_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Verify this email.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-096.en.1080p.mp4",
+    "CRM-096.en.720p.mp4",
+    "CRM-096.en.480p.mp4",
+    "CRM-096.en.360p.mp4",
+    "CRM-096.en.srt",
+    "CRM-096.en.vtt",
+    "CRM-096.en.transcript.txt",
+    "CRM-096.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-096.en.1080p.mp4",
+      "bytes": 16549658
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-096.en.720p.mp4",
+      "bytes": 7723903
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-096.en.480p.mp4",
+      "bytes": 4290038
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-096.en.360p.mp4",
+      "bytes": 2735425
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 12
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "This is the real production tool. An address was typed and Verify was only pointed at, never pressed, because a check reaches a real mail server. Nothing was verified and no history row was added."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:56:26.128Z",
+  "playlist_dir": "J-tools"
+}

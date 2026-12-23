@@ -1,0 +1,107 @@
+1
+00:00:05,849 --> 00:00:09,792
+Under the period bar you find the widgets
+of the Users Dashboard:
+
+2
+00:00:09,812 --> 00:00:14,311
+KPI tiles, trend charts,
+breakdowns, and a ranking table.
+
+3
+00:00:15,110 --> 00:00:16,010
+Why?
+
+4
+00:00:16,485 --> 00:00:18,560
+One tile shows you what moved.
+
+5
+00:00:19,235 --> 00:00:21,460
+One click shows you who moved it.
+
+6
+00:00:22,227 --> 00:00:26,115
+Operations reviewers who follow targets
+use it every week.
+
+7
+00:00:26,909 --> 00:00:29,172
+Each KPI tile has a flag.
+
+8
+00:00:29,834 --> 00:00:34,451
+Set a goal opens a small dialog where you
+type the target for that tile,
+
+9
+00:00:34,472 --> 00:00:36,959
+so the tile can show how far you are.
+
+10
+00:00:37,597 --> 00:00:40,997
+Here we open it and close it again without
+saving.
+
+11
+00:00:41,786 --> 00:00:43,736
+Scroll down for the charts.
+
+12
+00:00:44,399 --> 00:00:49,066
+New sign-ups, Accounts over time,
+and How often members come back show
+
+13
+00:00:49,086 --> 00:00:49,986
+trends.
+
+14
+00:00:50,524 --> 00:00:55,491
+Members by city, age, gender and language
+show who your members are,
+
+15
+00:00:55,511 --> 00:00:57,323
+and where they use Duncit.
+
+16
+00:00:58,120 --> 00:01:02,433
+At the bottom is the ranking table,
+with members by days active.
+
+17
+00:01:03,095 --> 00:01:08,013
+Search the ranking to find one person,
+and use the column filters to narrow the
+
+18
+00:01:08,033 --> 00:01:08,933
+list.
+
+19
+00:01:09,447 --> 00:01:10,772
+Do it with MCP.
+
+20
+00:01:11,035 --> 00:01:15,647
+Ask which KPIs on the users dashboard are
+below target this month.
+
+21
+00:01:16,310 --> 00:01:21,052
+The assistant calls analytics entity
+analytics, which only reads,
+
+22
+00:01:21,072 --> 00:01:23,422
+and lists the tiles that are behind.
+
+23
+00:01:24,097 --> 00:01:29,197
+Saving a target is done on the screen,
+as there is no MCP write for it.
+
+24
+00:01:30,934 --> 00:01:32,372
+Thanks for watching.

@@ -1,0 +1,21 @@
+Email Validations डैशबोर्ड
+ADM-017 · HI
+
+[0:05] यह क्या है
+यह dashboard ईमेल validation के trends दिखाता है: कितने addresses valid थे, कितने risky, और कितने invalid।
+
+[0:14] यह क्यों है
+क्यों? ख़राब ईमेल डेटा sending reputation को नुक़सान पहुँचाता है, और यह पेज ख़राब डेटा जल्दी दिखा देता है।
+
+[0:23] कौन इस्तेमाल करता है
+Marketing और support teams इसे पढ़ती हैं।
+
+[0:27] आप क्या कर सकते हैं
+ऊपर period चुनिए, और Compare with का विकल्प। Tiles दिखाते हैं कि कितने checks चले, कितने अलग addresses, valid rate क्या है, और कितने valid, risky या invalid थे। Risky का मतलब है कि मेल पहुँच सकता है पर address संदिग्ध लगता है।
+और नीचे Checks by console दिखाता है कि कौन से console ने हर check चलाया, जैसे CRM और Admin। Checks that failed fail हुए checks की सूची देता है, और ranking table सबसे ज़्यादा validate करने वाले consoles दिखाती है।
+
+[1:26] MCP से कैसे करें
+MCP से करें। पूछिए कि इस महीने के कितने ईमेल validations valid, risky या invalid थे, और कौन सा check सबसे ज़्यादा fail हुआ। असिस्टेंट analytics entity analytics, और platform email validations table चलाता है। दोनों सिर्फ़ पढ़ते हैं।
+
+[1:47] समापन
+देखने के लिए धन्यवाद।

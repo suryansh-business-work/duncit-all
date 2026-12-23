@@ -1,0 +1,17 @@
+Pod promotions: pod preview, banners और schedule
+
+हाथ से एक Pod promotion बनाना: banner और caption देखने के लिए Preview for a pod, size, look और slides के साथ Make banners, एक slide दोबारा बनाना, फिर समय और accounts चुनकर schedule या अभी promote करना।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+1:28 MCP से कैसे करें
+1:56 समापन
+
+MCP tools: marketing_pod_promo_candidates (सिर्फ़ पढ़ना), marketing_preview_pod_promo (सिर्फ़ पढ़ना), marketing_generate_pod_banners (बदलाव), marketing_regenerate_pod_banner_slide (बदलाव), marketing_create_pod_promo (बदलाव), marketing_schedule_pod_promo (बदलाव)
+सैंपल प्रॉम्प्ट: "Preview a promotion for the Saturday pod; do not schedule."
+
+#Duncit #Marketing #podpromotions #banners #preview #schedule

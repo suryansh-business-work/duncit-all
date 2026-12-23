@@ -1,6 +1,6 @@
 # FINANCE portal: master video index
 
-51 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+64 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -9,14 +9,14 @@
 | C | Pod settlements and payout cycles | 9 | 9 |
 | D | Payments | 8 | 8 |
 | E | Failed payments | 4 | 4 |
-| F | Cancellations and refunds | 4 | 5 |
+| F | Cancellations and refunds | 5 | 5 |
 | G | Pod Shop and Ecomm | 2 | 2 |
 | H | Money Out (withdrawals, bank checks, send money, payroll) | 11 | 11 |
-| I | Rented items | 0 | 3 |
+| I | Rented items | 3 | 3 |
 | J | Invoices | 2 | 2 |
-| K | Expenses | 0 | 6 |
-| L | Settings | 3 | 4 |
-| M | Calculators | 0 | 2 |
+| K | Expenses | 6 | 6 |
+| L | Settings | 4 | 4 |
+| M | Calculators | 2 | 2 |
 
 ## All videos
 
@@ -51,6 +51,7 @@
 | FIN-027 | E | Failed Payment Detail: the AI recommendation | Failed Payment Detail: AI सिफ़ारिश | 2:03 | 2:07 |
 | FIN-028 | E | Failed Payment Detail: evidence, verification and timeline | Failed Payment Detail: एविडेंस, वेरिफिकेशन और टाइमलाइन | 1:56 | 1:54 |
 | FIN-029 | E | Failed Payments: refund, review and not refundable | Failed Payments: रिफंड, रिव्यू और Not Refundable | 1:40 | 2:04 |
+| FIN-030 | F | Cancellation Dashboard | Cancellation Dashboard | 1:49 | 1:50 |
 | FIN-031 | F | Venue cancel and host cancel | Venue Cancel और Host Cancel | 1:44 | 1:56 |
 | FIN-032 | F | User Backout Refunds: list and detail | User Backout Refunds: लिस्ट और डिटेल | 1:58 | 2:03 |
 | FIN-033 | F | Backout refund breakup: cash, coins and earn-revoke | Backout refund breakup: कैश, कॉइन और earn-revoke | 1:44 | 1:52 |
@@ -68,11 +69,23 @@
 | FIN-045 | H | Send Money Logs: status and retry | Send Money Logs: स्टेटस और रिट्राई | 1:26 | 1:29 |
 | FIN-046 | H | Payroll part 1: runs, tabs and run detail | Payroll भाग 1: रन, टैब और रन डिटेल | 1:33 | 1:40 |
 | FIN-047 | H | Payroll part 2: release, send back and pay held | Payroll भाग 2: रिलीज़, send back और pay held | 1:34 | 1:36 |
+| FIN-048 | I | Rentals board and booking detail drawer | Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर | 1:54 | 2:03 |
+| FIN-049 | I | Rental refunds: why a refund needs review | Rental refunds: रिफंड को रिव्यू क्यों चाहिए | 1:51 | 1:58 |
+| FIN-050 | I | Rental Settings | Rental Settings | 2:06 | 2:14 |
 | FIN-051 | J | Business Identity and the live invoice preview | बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू | 2:00 | 2:03 |
 | FIN-052 | J | Venue, Host and Product invoice templates | वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट | 1:45 | 1:49 |
+| FIN-053 | K | Expense Dashboard and filters | Expense Dashboard और फ़िल्टर | 1:44 | 1:48 |
+| FIN-054 | K | Duncit Expenses: the list and adding an expense | Duncit Expenses: लिस्ट और नया expense जोड़ना | 2:12 | 2:16 |
+| FIN-055 | K | Duncit Expenses: compensation, vendor refunds and the timeline | Duncit Expenses: compensation, vendor refunds और timeline | 1:57 | 2:04 |
+| FIN-056 | K | Pod Expenses and missing bills | Pod Expenses और missing bills | 1:50 | 1:56 |
+| FIN-057 | K | Employee Expenses: review and decide | Employee Expenses: रिव्यू और फ़ैसला | 1:42 | 1:44 |
+| FIN-058 | K | Expense Settings: the options for every list | Expense Settings: हर लिस्ट के विकल्प | 1:47 | 1:52 |
 | FIN-059 | L | Default Deductions: platform fee and commissions | Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन | 2:05 | 2:10 |
 | FIN-060 | L | GST Registration: charging GST on or off | GST Registration: GST चार्ज करना या नहीं | 1:52 | 1:53 |
 | FIN-061 | L | Food Menu Defaults: GST on venue food | Food Menu Defaults: वेन्यू फ़ूड पर GST | 1:53 | 2:01 |
+| FIN-062 | L | Slack alerts: one channel per money event | Slack alerts: हर मनी इवेंट का एक चैनल | 1:56 | 2:02 |
+| FIN-063 | M | Pod Profit Calculator: single pod | Pod Profit Calculator: सिंगल pod | 1:58 | 2:05 |
+| FIN-064 | M | Pod Profit Calculator: multiple pods, saved comparisons and reports | Pod Profit Calculator: multiple pods, saved comparisons और reports | 2:03 | 2:11 |
 
 ## What is covered where (all playlists)
 
@@ -229,6 +242,11 @@
 | Only finance managers | FIN-029 | 0:27 |
 | Refund, Review and Not refundable | FIN-029 | 0:35 |
 | MCP: finance_failed_payment_refund_preview | FIN-029 | 1:15 |
+| What the dashboard counts | FIN-030 | 0:05 |
+| Why cancellations need their own view | FIN-030 | 0:15 |
+| Who looks at it | FIN-030 | 0:28 |
+| The five cards and the table | FIN-030 | 0:35 |
+| MCP: finance_pod_cancellation_stats | FIN-030 | 1:26 |
 | Host Cancel | FIN-031 | 0:05 |
 | Why two views | FIN-031 | 0:15 |
 | Who uses them | FIN-031 | 0:29 |
@@ -314,6 +332,21 @@
 | Finance managers only | FIN-047 | 0:23 |
 | Release, send back and pay held | FIN-047 | 0:32 |
 | MCP: finance_release_payroll | FIN-047 | 1:15 |
+| Every rented item on the platform | FIN-048 | 0:05 |
+| Why finance follows rentals | FIN-048 | 0:17 |
+| The finance team | FIN-048 | 0:30 |
+| Columns and the detail drawer | FIN-048 | 0:36 |
+| MCP: venues_rental_bookings_table | FIN-048 | 1:32 |
+| The refund on a rental | FIN-049 | 0:05 |
+| Razorpay is the proof | FIN-049 | 0:16 |
+| Finance managers | FIN-049 | 0:28 |
+| Read the amounts and the reason | FIN-049 | 0:35 |
+| MCP: venues_send_rental_refund | FIN-049 | 1:27 |
+| The rules for every rental | FIN-050 | 0:05 |
+| Decide the rules once | FIN-050 | 0:17 |
+| Finance managers | FIN-050 | 0:30 |
+| Each setting | FIN-050 | 0:36 |
+| MCP: venues_rental_settings | FIN-050 | 1:44 |
 | The identity on every invoice | FIN-051 | 0:05 |
 | Why one place | FIN-051 | 0:17 |
 | Finance managers | FIN-051 | 0:32 |
@@ -324,6 +357,36 @@
 | Finance managers | FIN-052 | 0:28 |
 | The four fields on each page | FIN-052 | 0:33 |
 | MCP: finance_finance_settings | FIN-052 | 1:22 |
+| A summary of company expenses | FIN-053 | 0:05 |
+| Why finance watches it | FIN-053 | 0:15 |
+| The finance team | FIN-053 | 0:25 |
+| Filters, tiles and breakdowns | FIN-053 | 0:31 |
+| MCP: finance_expense_dashboard | FIN-053 | 1:18 |
+| The ledger of company spending | FIN-054 | 0:05 |
+| Receipt, payer and category for every rupee | FIN-054 | 0:15 |
+| The finance team | FIN-054 | 0:26 |
+| Chips, table and the New expense drawer | FIN-054 | 0:34 |
+| MCP: finance_create_expense | FIN-054 | 1:35 |
+| Repay the payer, record vendor refunds | FIN-055 | 0:05 |
+| What is still owed, what came back | FIN-055 | 0:18 |
+| The finance team | FIN-055 | 0:28 |
+| The compensation block and the timeline | FIN-055 | 0:34 |
+| MCP: finance_update_expense | FIN-055 | 1:25 |
+| What Duncit spends on each pod | FIN-056 | 0:05 |
+| Why bills matter | FIN-056 | 0:15 |
+| The finance team | FIN-056 | 0:26 |
+| KPIs, tabs and the pods table | FIN-056 | 0:34 |
+| MCP: finance_pod_expense_pods_table | FIN-056 | 1:20 |
+| Claims employees paid themselves | FIN-057 | 0:05 |
+| A second pair of eyes | FIN-057 | 0:19 |
+| Finance managers decide | FIN-057 | 0:28 |
+| Cards, tabs, columns and the review | FIN-057 | 0:34 |
+| MCP: employee_employee_expenses_table | FIN-057 | 1:14 |
+| The lists behind the forms | FIN-058 | 0:05 |
+| Why edit lists here | FIN-058 | 0:14 |
+| Finance managers | FIN-058 | 0:25 |
+| Four tabs and the option table | FIN-058 | 0:31 |
+| MCP: finance_expense_options | FIN-058 | 1:20 |
 | The defaults for every new order | FIN-059 | 0:05 |
 | Why one source of numbers | FIN-059 | 0:15 |
 | Finance managers, with care | FIN-059 | 0:26 |
@@ -339,3 +402,18 @@
 | Finance managers | FIN-061 | 0:32 |
 | Included or added, and the rate | FIN-061 | 0:37 |
 | MCP: finance_food_tax_defaults | FIN-061 | 1:27 |
+| Finance events to Slack | FIN-062 | 0:05 |
+| Why route events | FIN-062 | 0:16 |
+| Who can edit | FIN-062 | 0:27 |
+| Thirteen events, channel and test | FIN-062 | 0:36 |
+| MCP: communications_slack_alert_settings | FIN-062 | 1:28 |
+| A what-if for one pod | FIN-063 | 0:05 |
+| Price a pod before you run it | FIN-063 | 0:17 |
+| Finance and city teams | FIN-063 | 0:30 |
+| Inputs, splits, expenses and results | FIN-063 | 0:34 |
+| MCP: no tool for this | FIN-063 | 1:33 |
+| Compare several pods and keep it | FIN-064 | 0:05 |
+| Plan a month of pods | FIN-064 | 0:19 |
+| Finance and city teams | FIN-064 | 0:29 |
+| Saved comparisons, the editor and the report actions | FIN-064 | 0:32 |
+| MCP: finance_pod_calculators | FIN-064 | 1:31 |

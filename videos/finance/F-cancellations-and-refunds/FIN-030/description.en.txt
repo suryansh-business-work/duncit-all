@@ -1,0 +1,17 @@
+Cancellation Dashboard
+
+The Cancel and Refunds dashboard counts every cancelled pod: total, by hosts, by venues, by club admins, and the total refund amount, then lists each cancelled pod with who cancelled it, why, how many attendees were refunded, and the venue money involved.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:27 Who uses it
+0:35 What you can do
+1:26 Do it with MCP
+1:42 Outro
+
+MCP tools: finance_pod_cancellation_stats (read-only), finance_pod_cancellations (read-only)
+Sample prompt: "How many pods were cancelled this month and how many attendee refunds are still unrefunded?"
+
+#Duncit #Finance #cancellations #refunds #dashboard #MCP

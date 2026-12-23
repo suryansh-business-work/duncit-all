@@ -1,0 +1,102 @@
+WEBVTT
+
+1
+00:00:05.852 --> 00:00:08.002
+This is the Users Dashboard.
+
+2
+00:00:08.677 --> 00:00:14.340
+It shows how many members Duncit has,
+how many are new, how many are active,
+
+3
+00:00:14.389 --> 00:00:17.252
+and how that compares with an earlier
+period.
+
+4
+00:00:18.050 --> 00:00:18.950
+Why?
+
+5
+00:00:19.425 --> 00:00:22.213
+It answers the question:
+are we growing?
+
+6
+00:00:22.888 --> 00:00:26.213
+And you do not need to export anything to
+find out.
+
+7
+00:00:27.015 --> 00:00:30.615
+City leads and founders use it in their
+weekly reviews.
+
+8
+00:00:31.415 --> 00:00:35.620
+Pick a period with the buttons at the top:
+seven days, thirty days,
+
+9
+00:00:35.640 --> 00:00:38.015
+ninety days, or twelve months.
+
+10
+00:00:38.678 --> 00:00:43.895
+Every tile and chart follows the period
+you choose, and each tile shows the change
+
+11
+00:00:43.915 --> 00:00:45.678
+against the period before.
+
+12
+00:00:51.299 --> 00:00:56.387
+For calendar periods, choose This month,
+Last month, a single Month,
+
+13
+00:00:56.437 --> 00:00:58.349
+or Custom to pick two dates.
+
+14
+00:00:59.012 --> 00:01:04.362
+Compare with lets you set what to compare
+against, for example the period before.
+
+15
+00:01:05.037 --> 00:01:08.199
+More details opens the full analytics
+page.
+
+16
+00:01:15.199 --> 00:01:16.411
+Do it with MCP.
+
+17
+00:01:16.586 --> 00:01:21.304
+Ask the assistant to compare new members
+this month with last month and name the
+
+18
+00:01:21.324 --> 00:01:22.599
+biggest movers.
+
+19
+00:01:23.261 --> 00:01:28.654
+It calls analytics entity analytics,
+which only reads, for each period and
+
+20
+00:01:28.674 --> 00:01:30.174
+compares the tiles.
+
+21
+00:01:30.824 --> 00:01:34.649
+This tool lives on the analytics connector
+and on the gateway.
+
+22
+00:01:36.456 --> 00:01:37.894
+Thanks for watching.

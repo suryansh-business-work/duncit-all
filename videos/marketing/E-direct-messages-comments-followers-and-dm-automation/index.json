@@ -1,0 +1,1654 @@
+{
+ "portal": "marketing",
+ "playlist": {
+  "letter": "E",
+  "name": "Direct Messages, Comments, Followers and DM Automation"
+ },
+ "videos": [
+  {
+   "id": "MKT-039",
+   "playlist": "E",
+   "order": 1,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-039",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Direct Messages overview: all networks at a glance",
+    "hi": "Direct Messages overview: सारे networks एक नज़र में"
+   },
+   "duration_seconds": {
+    "en": 83.33,
+    "hi": 85.4
+   },
+   "summary": {
+    "en": "Direct Messages › All networks: one card per network with unread and open counts, whether the account can message, what each network allows (text length, media, location, tracked links, delete, edit), and Open chat or Connect.",
+    "hi": "Direct Messages › All networks: हर network का एक card, unread और open counts के साथ, क्या account message कर सकता है, हर network क्या allow करता है (text length, media, location, tracked links, delete, edit), और Open chat या Connect।"
+   },
+   "tags": [
+    "Marketing",
+    "direct messages",
+    "inbox",
+    "networks",
+    "overview"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_chat_channels",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.79,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.53,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.83,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.9,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 73.78,
+      "time": "1:13",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.31,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.75,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.99,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.74,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 75.97,
+      "time": "1:15",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the overview is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: see which inbox is ready",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: the team lead each morning",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Can message, and what the network allows",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "No messages, not connected, Open chat",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_social_chat_channels",
+      "start": 60.2,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Overview क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: कौन सा inbox तैयार है",
+      "start": 15.6,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: हर सुबह team lead",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Can message, और network क्या allow करता है",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "No messages, not connected, Open chat",
+      "start": 46.7,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_social_chat_channels",
+      "start": 63,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-040",
+   "playlist": "E",
+   "order": 2,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-040",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The chat list: search, tabs, filters, new message and mark all read",
+    "hi": "Chat list: search, tabs, filters, new message और mark all read"
+   },
+   "duration_seconds": {
+    "en": 98.13,
+    "hi": 96.77
+   },
+   "summary": {
+    "en": "The Instagram DMs chat list: search by person or message, the All, Unread, Mine and Flagged tabs, chat score and lead tags, New message with Meta's wrote-first rule, and the sidebar menu with Show unread and Mark all as read.",
+    "hi": "Instagram DMs chat list: व्यक्ति या message से search, All, Unread, Mine और Flagged tabs, chat score और lead tags, Meta के wrote-first नियम के साथ New message, और Show unread व Mark all as read वाला sidebar menu।"
+   },
+   "tags": [
+    "Marketing",
+    "chat list",
+    "DMs",
+    "new message",
+    "unread"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_conversations_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_dm_summary",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_mark_social_conversations_read",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_send_new_social_message",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.49,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.31,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 29.2,
+      "time": "0:29",
+      "title": "What you can do"
+     },
+     {
+      "start": 66.29,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 90.68,
+      "time": "1:30",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.56,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.63,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.71,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 64.91,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 89.63,
+      "time": "1:29",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the chat list is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: find the right chat fast",
+      "start": 12.8,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: daily inbox work",
+      "start": 24.6,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Search and the four tabs",
+      "start": 29.5,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "New message and the wrote-first rule",
+      "start": 44.2,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: conversations, summary, read, new message",
+      "start": 66.6,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Chat list क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: सही chat जल्दी मिले",
+      "start": 12.9,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: रोज़ का inbox काम",
+      "start": 24.9,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Search और चार tabs",
+      "start": 30,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "New message और wrote-first नियम",
+      "start": 43.7,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: conversations, summary, read, new message",
+      "start": 65.2,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-041",
+   "playlist": "E",
+   "order": 3,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-041",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Working a chat: thread and composer basics",
+    "hi": "Chat पर काम: thread और composer basics"
+   },
+   "duration_seconds": {
+    "en": 93.83,
+    "hi": 95.07
+   },
+   "summary": {
+    "en": "Working one chat: the thread with each message's menu (copy, delete where the network allows), the chat header, the messaging window state and why a closed window stops replies, and the composer basics.",
+    "hi": "एक chat पर काम: हर message के menu वाला thread (copy, जहाँ network allow करे वहाँ delete), chat header, messaging window की स्थिति और बंद window क्यों reply रोकती है, और composer basics।"
+   },
+   "tags": [
+    "Marketing",
+    "chat thread",
+    "composer",
+    "messaging window",
+    "DMs"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_conversation",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_send_social_chat_message",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_delete_social_message",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.7,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.68,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.36,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.74,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 83.6,
+      "time": "1:23",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.39,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 19.64,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 23.52,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.49,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 85.06,
+      "time": "1:25",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the conversation view is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: reply where you read",
+      "start": 13,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: support and sales replies",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Messages and their menu",
+      "start": 23.7,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "The messaging window and the composer",
+      "start": 40,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: read, send, delete",
+      "start": 64,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Conversation view क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: जहाँ पढ़ें वहीं जवाब",
+      "start": 12.7,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: support और sales replies",
+      "start": 19.9,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Messages और उनका menu",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Messaging window और composer",
+      "start": 41,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: पढ़ना, भेजना, delete",
+      "start": 65.8,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-042",
+   "playlist": "E",
+   "order": 4,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-042",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Composer extras: files, location, AI suggest reply and fill-in-the-blanks",
+    "hi": "Composer extras: files, location, AI suggest reply और fill-in-the-blanks"
+   },
+   "duration_seconds": {
+    "en": 95.1,
+    "hi": 100.27
+   },
+   "summary": {
+    "en": "The composer's helpers: attach a file with each network's type and size checks, send a location, AI Suggest reply, the fill-in-the-blanks dialog when a message has missing parts, and tracked duncit.com links.",
+    "hi": "Composer के helpers: हर network के type और size checks के साथ file attach, location भेजना, AI Suggest reply, जब message में हिस्से खाली हों तो fill-in-the-blanks dialog, और tracked duncit.com links।"
+   },
+   "tags": [
+    "Marketing",
+    "composer",
+    "attachments",
+    "AI reply",
+    "tracked links"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_suggest_social_message",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_send_social_chat_message",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.65,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.83,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.89,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 64.74,
+      "time": "1:04",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.61,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.6,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.67,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.02,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.38,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 92.08,
+      "time": "1:32",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the composer helpers are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: faster, safer replies",
+      "start": 14,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: replies with media or links",
+      "start": 21.1,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Attach, location and tracked links",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Suggest reply and the blanks dialog",
+      "start": 45.1,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: suggest and send",
+      "start": 65,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Composer helpers क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: तेज़ और सुरक्षित replies",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: media या links वाले replies",
+      "start": 22,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Attach, location और tracked links",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Suggest reply और blanks dialog",
+      "start": 49.9,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: suggest और send",
+      "start": 70.7,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-043",
+   "playlist": "E",
+   "order": 5,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-043",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "AI pause banners, the auto-reply switch and reply options",
+    "hi": "AI pause banners, auto-reply switch और reply options"
+   },
+   "duration_seconds": {
+    "en": 90.37,
+    "hi": 90.73
+   },
+   "summary": {
+    "en": "The AI answering one chat: the AI auto-reply section of a chat, why the AI pauses (asked for a person, an attempt to change its rules, a sensitive or unsure message, a limit reached) and Resume, the per-chat switch, and the reply options.",
+    "hi": "एक chat में AI का जवाब देना: chat का AI auto-reply हिस्सा, AI क्यों रुकता है (किसी इंसान को माँगा, नियम बदलने की कोशिश, sensitive या अनिश्चित message, limit पूरी) और Resume, हर chat का switch, और reply options।"
+   },
+   "tags": [
+    "Marketing",
+    "AI auto-reply",
+    "pause",
+    "reply options",
+    "DMs"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_dm_automation",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_set_social_auto_reply",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.69,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.2,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 28.82,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.97,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 81.51,
+      "time": "1:21",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.95,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.71,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.72,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.33,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 82.01,
+      "time": "1:22",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What AI auto-reply in a chat is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: automation with brakes",
+      "start": 14,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: managers turn it on",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pause reasons and Resume",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reply options and the automation page",
+      "start": 49.9,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: automation and the chat switch",
+      "start": 64.3,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Chat में AI auto-reply क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: brakes के साथ automation",
+      "start": 13.2,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: managers चालू करते हैं",
+      "start": 23,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "रुकने की वजहें और Resume",
+      "start": 30,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reply options और automation page",
+      "start": 51.6,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: automation और chat switch",
+      "start": 65.6,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "What the overview is",
+   "language": "en",
+   "video": "MKT-039",
+   "title": "Direct Messages overview: all networks at a glance",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: see which inbox is ready",
+   "language": "en",
+   "video": "MKT-039",
+   "title": "Direct Messages overview: all networks at a glance",
+   "start": 15.1,
+   "time": "0:15",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: the team lead each morning",
+   "language": "en",
+   "video": "MKT-039",
+   "title": "Direct Messages overview: all networks at a glance",
+   "start": 23.8,
+   "time": "0:23",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Can message, and what the network allows",
+   "language": "en",
+   "video": "MKT-039",
+   "title": "Direct Messages overview: all networks at a glance",
+   "start": 27.1,
+   "time": "0:27",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "No messages, not connected, Open chat",
+   "language": "en",
+   "video": "MKT-039",
+   "title": "Direct Messages overview: all networks at a glance",
+   "start": 44.3,
+   "time": "0:44",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: marketing_social_chat_channels",
+   "language": "en",
+   "video": "MKT-039",
+   "title": "Direct Messages overview: all networks at a glance",
+   "start": 60.2,
+   "time": "1:00",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Overview क्या है",
+   "language": "hi",
+   "video": "MKT-039",
+   "title": "Direct Messages overview: सारे networks एक नज़र में",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: कौन सा inbox तैयार है",
+   "language": "hi",
+   "video": "MKT-039",
+   "title": "Direct Messages overview: सारे networks एक नज़र में",
+   "start": 15.6,
+   "time": "0:15",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: हर सुबह team lead",
+   "language": "hi",
+   "video": "MKT-039",
+   "title": "Direct Messages overview: सारे networks एक नज़र में",
+   "start": 25.1,
+   "time": "0:25",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Can message, और network क्या allow करता है",
+   "language": "hi",
+   "video": "MKT-039",
+   "title": "Direct Messages overview: सारे networks एक नज़र में",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "No messages, not connected, Open chat",
+   "language": "hi",
+   "video": "MKT-039",
+   "title": "Direct Messages overview: सारे networks एक नज़र में",
+   "start": 46.7,
+   "time": "0:46",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: marketing_social_chat_channels",
+   "language": "hi",
+   "video": "MKT-039",
+   "title": "Direct Messages overview: सारे networks एक नज़र में",
+   "start": 63,
+   "time": "1:03",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "What the chat list is",
+   "language": "en",
+   "video": "MKT-040",
+   "title": "The chat list: search, tabs, filters, new message and mark all read",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: find the right chat fast",
+   "language": "en",
+   "video": "MKT-040",
+   "title": "The chat list: search, tabs, filters, new message and mark all read",
+   "start": 12.8,
+   "time": "0:12",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: daily inbox work",
+   "language": "en",
+   "video": "MKT-040",
+   "title": "The chat list: search, tabs, filters, new message and mark all read",
+   "start": 24.6,
+   "time": "0:24",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Search and the four tabs",
+   "language": "en",
+   "video": "MKT-040",
+   "title": "The chat list: search, tabs, filters, new message and mark all read",
+   "start": 29.5,
+   "time": "0:29",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "New message and the wrote-first rule",
+   "language": "en",
+   "video": "MKT-040",
+   "title": "The chat list: search, tabs, filters, new message and mark all read",
+   "start": 44.2,
+   "time": "0:44",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: conversations, summary, read, new message",
+   "language": "en",
+   "video": "MKT-040",
+   "title": "The chat list: search, tabs, filters, new message and mark all read",
+   "start": 66.6,
+   "time": "1:06",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Chat list क्या है",
+   "language": "hi",
+   "video": "MKT-040",
+   "title": "Chat list: search, tabs, filters, new message और mark all read",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: सही chat जल्दी मिले",
+   "language": "hi",
+   "video": "MKT-040",
+   "title": "Chat list: search, tabs, filters, new message और mark all read",
+   "start": 12.9,
+   "time": "0:12",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: रोज़ का inbox काम",
+   "language": "hi",
+   "video": "MKT-040",
+   "title": "Chat list: search, tabs, filters, new message और mark all read",
+   "start": 24.9,
+   "time": "0:24",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Search और चार tabs",
+   "language": "hi",
+   "video": "MKT-040",
+   "title": "Chat list: search, tabs, filters, new message और mark all read",
+   "start": 30,
+   "time": "0:30",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "New message और wrote-first नियम",
+   "language": "hi",
+   "video": "MKT-040",
+   "title": "Chat list: search, tabs, filters, new message और mark all read",
+   "start": 43.7,
+   "time": "0:43",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: conversations, summary, read, new message",
+   "language": "hi",
+   "video": "MKT-040",
+   "title": "Chat list: search, tabs, filters, new message और mark all read",
+   "start": 65.2,
+   "time": "1:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "What the conversation view is",
+   "language": "en",
+   "video": "MKT-041",
+   "title": "Working a chat: thread and composer basics",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: reply where you read",
+   "language": "en",
+   "video": "MKT-041",
+   "title": "Working a chat: thread and composer basics",
+   "start": 13,
+   "time": "0:12",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: support and sales replies",
+   "language": "en",
+   "video": "MKT-041",
+   "title": "Working a chat: thread and composer basics",
+   "start": 20,
+   "time": "0:19",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Messages and their menu",
+   "language": "en",
+   "video": "MKT-041",
+   "title": "Working a chat: thread and composer basics",
+   "start": 23.7,
+   "time": "0:23",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "The messaging window and the composer",
+   "language": "en",
+   "video": "MKT-041",
+   "title": "Working a chat: thread and composer basics",
+   "start": 40,
+   "time": "0:39",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: read, send, delete",
+   "language": "en",
+   "video": "MKT-041",
+   "title": "Working a chat: thread and composer basics",
+   "start": 64,
+   "time": "1:04",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Conversation view क्या है",
+   "language": "hi",
+   "video": "MKT-041",
+   "title": "Chat पर काम: thread और composer basics",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: जहाँ पढ़ें वहीं जवाब",
+   "language": "hi",
+   "video": "MKT-041",
+   "title": "Chat पर काम: thread और composer basics",
+   "start": 12.7,
+   "time": "0:12",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: support और sales replies",
+   "language": "hi",
+   "video": "MKT-041",
+   "title": "Chat पर काम: thread और composer basics",
+   "start": 19.9,
+   "time": "0:19",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Messages और उनका menu",
+   "language": "hi",
+   "video": "MKT-041",
+   "title": "Chat पर काम: thread और composer basics",
+   "start": 23.8,
+   "time": "0:23",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Messaging window और composer",
+   "language": "hi",
+   "video": "MKT-041",
+   "title": "Chat पर काम: thread और composer basics",
+   "start": 41,
+   "time": "0:40",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: पढ़ना, भेजना, delete",
+   "language": "hi",
+   "video": "MKT-041",
+   "title": "Chat पर काम: thread और composer basics",
+   "start": 65.8,
+   "time": "1:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "What the composer helpers are",
+   "language": "en",
+   "video": "MKT-042",
+   "title": "Composer extras: files, location, AI suggest reply and fill-in-the-blanks",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: faster, safer replies",
+   "language": "en",
+   "video": "MKT-042",
+   "title": "Composer extras: files, location, AI suggest reply and fill-in-the-blanks",
+   "start": 14,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: replies with media or links",
+   "language": "en",
+   "video": "MKT-042",
+   "title": "Composer extras: files, location, AI suggest reply and fill-in-the-blanks",
+   "start": 21.1,
+   "time": "0:21",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Attach, location and tracked links",
+   "language": "en",
+   "video": "MKT-042",
+   "title": "Composer extras: files, location, AI suggest reply and fill-in-the-blanks",
+   "start": 26.2,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Suggest reply and the blanks dialog",
+   "language": "en",
+   "video": "MKT-042",
+   "title": "Composer extras: files, location, AI suggest reply and fill-in-the-blanks",
+   "start": 45.1,
+   "time": "0:45",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: suggest and send",
+   "language": "en",
+   "video": "MKT-042",
+   "title": "Composer extras: files, location, AI suggest reply and fill-in-the-blanks",
+   "start": 65,
+   "time": "1:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Composer helpers क्या हैं",
+   "language": "hi",
+   "video": "MKT-042",
+   "title": "Composer extras: files, location, AI suggest reply और fill-in-the-blanks",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: तेज़ और सुरक्षित replies",
+   "language": "hi",
+   "video": "MKT-042",
+   "title": "Composer extras: files, location, AI suggest reply और fill-in-the-blanks",
+   "start": 13.9,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: media या links वाले replies",
+   "language": "hi",
+   "video": "MKT-042",
+   "title": "Composer extras: files, location, AI suggest reply और fill-in-the-blanks",
+   "start": 22,
+   "time": "0:21",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Attach, location और tracked links",
+   "language": "hi",
+   "video": "MKT-042",
+   "title": "Composer extras: files, location, AI suggest reply और fill-in-the-blanks",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Suggest reply और blanks dialog",
+   "language": "hi",
+   "video": "MKT-042",
+   "title": "Composer extras: files, location, AI suggest reply और fill-in-the-blanks",
+   "start": 49.9,
+   "time": "0:49",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: suggest और send",
+   "language": "hi",
+   "video": "MKT-042",
+   "title": "Composer extras: files, location, AI suggest reply और fill-in-the-blanks",
+   "start": 70.7,
+   "time": "1:10",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "What AI auto-reply in a chat is",
+   "language": "en",
+   "video": "MKT-043",
+   "title": "AI pause banners, the auto-reply switch and reply options",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: automation with brakes",
+   "language": "en",
+   "video": "MKT-043",
+   "title": "AI pause banners, the auto-reply switch and reply options",
+   "start": 14,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: managers turn it on",
+   "language": "en",
+   "video": "MKT-043",
+   "title": "AI pause banners, the auto-reply switch and reply options",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Pause reasons and Resume",
+   "language": "en",
+   "video": "MKT-043",
+   "title": "AI pause banners, the auto-reply switch and reply options",
+   "start": 29.1,
+   "time": "0:29",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Reply options and the automation page",
+   "language": "en",
+   "video": "MKT-043",
+   "title": "AI pause banners, the auto-reply switch and reply options",
+   "start": 49.9,
+   "time": "0:49",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: automation and the chat switch",
+   "language": "en",
+   "video": "MKT-043",
+   "title": "AI pause banners, the auto-reply switch and reply options",
+   "start": 64.3,
+   "time": "1:04",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Chat में AI auto-reply क्या है",
+   "language": "hi",
+   "video": "MKT-043",
+   "title": "AI pause banners, auto-reply switch और reply options",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: brakes के साथ automation",
+   "language": "hi",
+   "video": "MKT-043",
+   "title": "AI pause banners, auto-reply switch और reply options",
+   "start": 13.2,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: managers चालू करते हैं",
+   "language": "hi",
+   "video": "MKT-043",
+   "title": "AI pause banners, auto-reply switch और reply options",
+   "start": 23,
+   "time": "0:23",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "रुकने की वजहें और Resume",
+   "language": "hi",
+   "video": "MKT-043",
+   "title": "AI pause banners, auto-reply switch और reply options",
+   "start": 30,
+   "time": "0:30",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Reply options और automation page",
+   "language": "hi",
+   "video": "MKT-043",
+   "title": "AI pause banners, auto-reply switch और reply options",
+   "start": 51.6,
+   "time": "0:51",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: automation और chat switch",
+   "language": "hi",
+   "video": "MKT-043",
+   "title": "AI pause banners, auto-reply switch और reply options",
+   "start": 65.6,
+   "time": "1:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  }
+ ]
+}

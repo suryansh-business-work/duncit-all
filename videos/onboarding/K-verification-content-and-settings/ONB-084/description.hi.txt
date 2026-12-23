@@ -1,0 +1,17 @@
+ऑनबोर्डिंग प्रश्न टेबल
+
+Onboarding Questions वह table है जिसमें venues, hosts, club admins, brands और freelancers के जुड़ने से पहले के सवाल और Duncit के जवाब हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:24 किस काम आता है
+0:28 आप क्या कर सकते हैं
+0:57 MCP से कैसे करें
+1:11 समापन
+
+MCP tools: onboarding_onboarding_questions_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Search onboarding questions about 'police verification'."
+
+#Duncit #Onboarding #OnboardingQuestions #table #search

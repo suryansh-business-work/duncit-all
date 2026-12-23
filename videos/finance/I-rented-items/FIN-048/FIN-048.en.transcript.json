@@ -1,0 +1,49 @@
+{
+  "id": "FIN-048",
+  "lang": "en",
+  "duration": 114.59,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.78,
+      "text": "This is Rented Items, the Rentals board. Guests can rent items for a pod, such as a card game or a board. Each rental is one row here."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.43,
+      "end": 30.12,
+      "text": "Why does it exist? A rental has rent and a deposit, and it can end in a refund. Finance needs to see what was paid, what the guest is owed and what the venue earns."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.78,
+      "end": 36.13,
+      "text": "The finance team uses it. Only managers can send a refund."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.8,
+      "end": 90.11,
+      "text": "Each row shows when it was booked, the item, the pod, the guest, the rent and the deposit. Status says how it closed, for example returned, or guest left the pod. Damage kept is what the venue kept for damage. Then the refund columns: Refund eligible, Refund outstanding, Refunded and Refund status, and Venue earns and Commission. Click a row, and a drawer opens. It lists the rental, with the quantity and rate. Who rented it and the pod, with a link to each. Where to return the item. The Money section, with rent, deposit, commission and what the venue earns. The Refund section, with the amounts and why it needs review. The Payment section, and last, an Activity list in time order."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 92.31,
+      "end": 105.85,
+      "text": "The MCP way: ask Claude for rental bookings with an outstanding refund. It uses venues_rental_bookings_table and venues_rental_booking_detail, read only, with guest details masked."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 107.5,
+      "end": 113.69,
+      "text": "Next, Rental refunds: why a refund needs review. Thanks for watching."
+    }
+  ]
+}

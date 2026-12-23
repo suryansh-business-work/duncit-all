@@ -1,0 +1,56 @@
+{
+  "id": "ONB-010",
+  "lang": "en",
+  "duration": 88.92,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.96,
+      "text": "Acknowledge is the first step on a host request. Staff confirm they have seen it and note who spoke to the host."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.63,
+      "end": 21.85,
+      "text": "The host knows the request is being worked on, and the contact person is on record for anyone who follows up."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.52,
+      "end": 26.02,
+      "text": "Onboarding staff who make the first call to the host."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.67,
+      "end": 34.14,
+      "text": "On a Requested row, open the row menu and choose Acknowledge. A small contact dialog opens."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 54.36,
+      "end": 67.44,
+      "text": "Fill the contact name, email and phone of the person who spoke to the host, then save. The status turns to Acknowledged. I stop here, because saving tells the real host."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 68.1,
+      "end": 82.65,
+      "text": "Ask the assistant to acknowledge the request by its number. It runs hosts acknowledge host request, which needs a one line reason that is saved in the activity log, then reads the table to confirm the new status."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84.32,
+      "end": 85.9,
+      "text": "Thanks for watching."
+    }
+  ]
+}

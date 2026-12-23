@@ -1,0 +1,17 @@
+Event channels
+
+Event channels is the map of how each applicant event is sent: by email, and through OpenWA on WhatsApp when its switch is on.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:21 What it is used for
+0:26 What you can do
+1:06 Do it with MCP
+1:21 Outro
+
+MCP tools: onboarding_onboarding_channel_settings (read-only), onboarding_save_onboarding_channel_settings (writes)
+Sample prompt: "Which channel sends each Onboarding event now?"
+
+#Duncit #Onboarding #APIsIntegrations #eventchannels #AiSensy #OpenWA

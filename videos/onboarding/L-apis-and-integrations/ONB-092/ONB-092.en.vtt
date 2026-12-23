@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:05.847 --> 00:00:09.865
+Event channels is the map of how each
+applicant event is sent:
+
+2
+00:00:09.885 --> 00:00:14.510
+by email, and through OpenWA on WhatsApp
+when its switch is on.
+
+3
+00:00:15.302 --> 00:00:19.557
+Applicant messages should go through the
+right sender, with the right number,
+
+4
+00:00:19.577 --> 00:00:20.890
+and never twice.
+
+5
+00:00:21.685 --> 00:00:25.673
+Onboarding managers, together with the
+Communications team.
+
+6
+00:00:26.463 --> 00:00:31.556
+At the top, the OpenWA number is the
+connected number that onboarding messages
+
+7
+00:00:31.576 --> 00:00:32.638
+go out from.
+
+8
+00:00:33.301 --> 00:00:38.163
+Each row is one event, such as Application
+created or Meeting booked.
+
+9
+00:00:38.813 --> 00:00:43.488
+Email always goes; the OpenWA switch adds
+a WhatsApp message.
+
+10
+00:00:44.138 --> 00:00:46.313
+The email code is email only.
+
+11
+00:00:47.108 --> 00:00:52.250
+Where OpenWA replaces AiSensy,
+the AiSensy message stops,
+
+12
+00:00:52.271 --> 00:00:54.196
+so nobody gets it twice.
+
+13
+00:00:54.858 --> 00:01:00.033
+Changing a switch and pressing Save moves
+real applicant messages to another sender,
+
+14
+00:01:00.083 --> 00:01:02.433
+so check with Communications first.
+
+15
+00:01:03.096 --> 00:01:05.758
+I only read the screen and do not save.
+
+16
+00:01:06.558 --> 00:01:10.871
+The assistant reads the map with
+onboarding onboarding channel settings.
+
+17
+00:01:11.533 --> 00:01:16.088
+Saving a change with onboarding save
+onboarding channel settings moves real
+
+18
+00:01:16.108 --> 00:01:19.921
+applicant messages, so it stops and asks
+for your yes.
+
+19
+00:01:21.728 --> 00:01:23.166
+Thanks for watching.

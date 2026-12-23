@@ -1,0 +1,17 @@
+वेरिफिकेशन लॉग
+
+Verification Logs हर vendor check, हर एक रुपये के bank check, हर admin review और हर settings बदलाव का साझा record है, सबसे नया पहले।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:27 किस काम आता है
+0:30 आप क्या कर सकते हैं
+0:59 MCP से कैसे करें
+1:17 समापन
+
+MCP tools: users_verification_logs_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show failed verifications in the last 7 days without any ID numbers."
+
+#Duncit #Onboarding #Verification #logs #KYC #bankcheck

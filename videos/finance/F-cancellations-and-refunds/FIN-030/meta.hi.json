@@ -1,0 +1,159 @@
+{
+  "id": "FIN-030",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "कैंसलेशन और रिफंड"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Cancel and Refunds डैशबोर्ड हर रद्द pod गिनता है: कुल, hosts द्वारा, venues द्वारा, club admins द्वारा, और कुल refund रकम, और फिर हर रद्द pod की लिस्ट देता है: किसने रद्द किया, क्यों, कितने attendee को रिफंड हुआ, और venue का कितना पैसा जुड़ा।",
+  "covers": [
+    {
+      "topic": "डैशबोर्ड क्या गिनता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "कैंसलेशन का अलग व्यू क्यों",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "इसे कौन देखता है",
+      "start": 27.2,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "पाँच कार्ड और टेबल",
+      "start": 35.1,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_pod_cancellation_stats",
+      "start": 86.8,
+      "time": "1:26",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 110.63,
+  "title": "Cancellation Dashboard",
+  "description": "Cancel and Refunds डैशबोर्ड हर रद्द pod गिनता है: कुल, hosts द्वारा, venues द्वारा, club admins द्वारा, और कुल refund रकम, और फिर हर रद्द pod की लिस्ट देता है: किसने रद्द किया, क्यों, कितने attendee को रिफंड हुआ, और venue का कितना पैसा जुड़ा।",
+  "labels": [
+    "Finance",
+    "cancellations",
+    "refunds",
+    "dashboard",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.44,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.9,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.82,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 86.47,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 104.11,
+      "time": "1:44",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_pod_cancellation_stats",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_cancellations",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "How many pods were cancelled this month and how many attendee refunds are still unrefunded?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-030.hi.1080p.mp4",
+    "FIN-030.hi.720p.mp4",
+    "FIN-030.hi.480p.mp4",
+    "FIN-030.hi.360p.mp4",
+    "FIN-030.hi.srt",
+    "FIN-030.hi.vtt",
+    "FIN-030.hi.transcript.txt",
+    "FIN-030.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-030.hi.1080p.mp4",
+      "bytes": 13291818
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-030.hi.720p.mp4",
+      "bytes": 6385742
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-030.hi.480p.mp4",
+      "bytes": 3664978
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-030.hi.360p.mp4",
+      "bytes": 2406920
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:29:18.330Z",
+  "playlist_dir": "F-cancellations-and-refunds"
+}

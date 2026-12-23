@@ -1,6 +1,6 @@
 {
  "portal": "admin",
- "recorded": 5,
+ "recorded": 18,
  "planned": 74,
  "playlists": [
   {
@@ -12,19 +12,19 @@
   {
    "letter": "B",
    "name": "Getting started tools",
-   "recorded": 0,
+   "recorded": 4,
    "planned": 4
   },
   {
    "letter": "C",
    "name": "Dashboards and analytics",
-   "recorded": 0,
+   "recorded": 8,
    "planned": 8
   },
   {
    "letter": "D",
    "name": "Users (list, create, 17 user tabs)",
-   "recorded": 0,
+   "recorded": 1,
    "planned": 23
   },
   {
@@ -1129,6 +1129,2679 @@
       "topic": "MCP: users_user, users_roles, users_add_user_role",
       "start": 72.4,
       "time": "1:12",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-006",
+   "playlist": "B",
+   "order": 1,
+   "path": "B-getting-started-tools/ADM-006",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Header tools: search, dark mode, Apps and Jump to portal",
+    "hi": "हेडर टूल्स: सर्च, डार्क मोड, Apps और Jump to portal"
+   },
+   "duration_seconds": {
+    "en": 95.33,
+    "hi": 100.1
+   },
+   "summary": {
+    "en": "The top bar that every Duncit console shares. You see the global search, the light and dark switch, the Apps drawer, the Jump to portal list of every console you can open, and the chat with a coworker.",
+    "hi": "ऊपर की वह bar जो हर Duncit console में एक जैसी है। आप global search, light और dark स्विच, Apps drawer, उन सभी consoles की Jump to portal सूची जिन्हें आप खोल सकते हैं, और coworker के साथ chat देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "header",
+    "search",
+    "dark mode",
+    "apps",
+    "jump to portal",
+    "getting started"
+   ],
+   "mcp_tools": [],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.69,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.24,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.84,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.24,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 90.42,
+      "time": "1:30",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.93,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.14,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.03,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 78.66,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 95.19,
+      "time": "1:35",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The shared top bar",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Same tools in the same place",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses the header",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Global search and the light and dark switch",
+      "start": 34.1,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Apps drawer and Jump to portal",
+      "start": 47.6,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "Chat with a coworker",
+      "start": 67.3,
+      "time": "1:07",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: no tool for this feature",
+      "start": 74.5,
+      "time": "1:14",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The shared top bar",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Same tools in the same place",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses the header",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Global search and the light and dark switch",
+      "start": 34.3,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Apps drawer and Jump to portal",
+      "start": 48.5,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "Chat with a coworker",
+      "start": 71,
+      "time": "1:11",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 79,
+      "time": "1:18",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-007",
+   "playlist": "B",
+   "order": 2,
+   "path": "B-getting-started-tools/ADM-007",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Your profile and security: password, authenticator, devices",
+    "hi": "आपकी प्रोफ़ाइल और सिक्योरिटी: पासवर्ड, authenticator, डिवाइस"
+   },
+   "duration_seconds": {
+    "en": 90.5,
+    "hi": 99.17
+   },
+   "summary": {
+    "en": "Your own account page: photo, name, bio, language, and the Security tab with change password, authenticator app and sign out of all devices, plus the login activity and notification choices. Security buttons are pointed at, never pressed.",
+    "hi": "आपका अपना अकाउंट पेज: फ़ोटो, नाम, bio, भाषा, और Security tab जिसमें change password, authenticator app और सभी devices से sign out है, साथ में login activity और notification की पसंद। Security के बटन सिर्फ़ दिखाए जाते हैं, दबाए कभी नहीं।"
+   },
+   "tags": [
+    "Admin",
+    "profile",
+    "security",
+    "password",
+    "authenticator",
+    "login activity"
+   ],
+   "mcp_tools": [
+    {
+     "name": "account_update_my_profile",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.18,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.38,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.34,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 64.38,
+      "time": "1:04",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 85.59,
+      "time": "1:25",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.91,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.99,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 32,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.13,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 94.27,
+      "time": "1:34",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The profile page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: keep a powerful seat safe",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who should visit and when",
+      "start": 24.7,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Profile and Security tabs",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Login activity and notification choices",
+      "start": 52.6,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: account_update_my_profile",
+      "start": 64.7,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The profile page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: keep a powerful seat safe",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who should visit and when",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Profile and Security tabs",
+      "start": 32.3,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Login activity and notification choices",
+      "start": 56.4,
+      "time": "0:56",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: account_update_my_profile",
+      "start": 70.4,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-008",
+   "playlist": "B",
+   "order": 3,
+   "path": "B-getting-started-tools/ADM-008",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Rearranging dashboards: edit mode, resize, reset",
+    "hi": "डैशबोर्ड सजाएँ: edit mode, resize, reset"
+   },
+   "duration_seconds": {
+    "en": 76.03,
+    "hi": 83.37
+   },
+   "summary": {
+    "en": "Every dashboard is a grid of widgets you can move and resize, saved per user. You see Customise layout, the move and resize handles, the Cancel, Reset to default and Save layout buttons, and the MCP tools that read, save and reset your layout.",
+    "hi": "हर dashboard widgets का एक grid है जिसे आप हिला और resize कर सकते हैं, और वह हर user के लिए अलग सेव होता है। आप Customise layout, move और resize handles, Cancel, Reset to default और Save layout बटन, और वे MCP tools देखेंगे जो आपका layout पढ़ते, सेव करते और reset करते हैं।"
+   },
+   "tags": [
+    "Admin",
+    "dashboard",
+    "layout",
+    "edit mode",
+    "widgets",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "platform_my_dashboard_layout",
+     "mode": "R"
+    },
+    {
+     "name": "platform_save_dashboard_layout",
+     "mode": "W"
+    },
+    {
+     "name": "platform_reset_dashboard_layout",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.36,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.67,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.35,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 50.14,
+      "time": "0:50",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 71.14,
+      "time": "1:11",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.13,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.38,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.67,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 54.85,
+      "time": "0:54",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 78.47,
+      "time": "1:18",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "A dashboard is a grid of widgets",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: your numbers first, saved per user",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who it helps",
+      "start": 26,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Edit mode: move, resize, cancel, save, reset",
+      "start": 30.7,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: platform_my_dashboard_layout, platform_save_dashboard_layout, platform_reset_dashboard_layout",
+      "start": 50.4,
+      "time": "0:50",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "A dashboard is a grid of widgets",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: your numbers first, saved per user",
+      "start": 16.4,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who it helps",
+      "start": 29.7,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Edit mode: move, resize, cancel, save, reset",
+      "start": 35,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: platform_my_dashboard_layout, platform_save_dashboard_layout, platform_reset_dashboard_layout",
+      "start": 55.1,
+      "time": "0:55",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-009",
+   "playlist": "B",
+   "order": 4,
+   "path": "B-getting-started-tools/ADM-009",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Working with tables: search, filters, columns, download",
+    "hi": "टेबल के साथ काम: सर्च, फ़िल्टर, कॉलम, डाउनलोड"
+   },
+   "duration_seconds": {
+    "en": 93.7,
+    "hi": 96.03
+   },
+   "summary": {
+    "en": "The shared table that every Admin list uses. You see the search box, the filter on each column, sorting, the column chooser, the density switch and the Download menu on All Users. The GET API button is pointed at and never opened.",
+    "hi": "वह साझा table जो Admin की हर list इस्तेमाल करती है। All Users पर आप search box, हर column का filter, sorting, column chooser, density स्विच और Download menu देखेंगे। GET API बटन सिर्फ़ दिखाया जाता है, खोला नहीं जाता।"
+   },
+   "tags": [
+    "Admin",
+    "table",
+    "search",
+    "filters",
+    "columns",
+    "download",
+    "getting started"
+   ],
+   "mcp_tools": [],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.2,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.12,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.1,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.43,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 88.79,
+      "time": "1:28",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.3,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.55,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.47,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.38,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91.13,
+      "time": "1:31",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The shared table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one table everywhere",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who reads lists",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Search, column filter and sort",
+      "start": 34.4,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Columns, density, Download and GET API",
+      "start": 50.9,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: no tool for this feature",
+      "start": 69.7,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The shared table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one table everywhere",
+      "start": 18.6,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who reads lists",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Search, column filter and sort",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Columns, density, Download and GET API",
+      "start": 51.9,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 70.7,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-010",
+   "playlist": "C",
+   "order": 1,
+   "path": "C-dashboards-and-analytics/ADM-010",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Dashboard: summary tiles and super-category filter",
+    "hi": "डैशबोर्ड: समरी टाइल्स और super-category फ़िल्टर"
+   },
+   "duration_seconds": {
+    "en": 85.77,
+    "hi": 90.9
+   },
+   "summary": {
+    "en": "The landing numbers of Duncit: users, pods, clubs, venues, hosts and support tickets. You see the six summary tiles, the Super Category filter, and the Pods and Clubs by super category doughnuts. The Pods and Clubs tiles are only pointed at, never opened.",
+    "hi": "Duncit के landing numbers: users, pods, clubs, venues, hosts और support tickets। आप छह summary tiles, Super Category filter, और super category के हिसाब से Pods और Clubs के doughnuts देखेंगे। Pods और Clubs tiles सिर्फ़ दिखाए जाते हैं, खोले नहीं जाते।"
+   },
+   "tags": [
+    "Admin",
+    "dashboard",
+    "summary tiles",
+    "super category",
+    "analytics"
+   ],
+   "mcp_tools": [
+    {
+     "name": "analytics_dashboard_totals",
+     "mode": "R"
+    },
+    {
+     "name": "pods_categories",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.81,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.81,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.59,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 62.25,
+      "time": "1:02",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 80.88,
+      "time": "1:20",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.81,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.37,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 32.82,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 66.15,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Six summary tiles",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a ten second health check",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who starts here",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Super Category filter",
+      "start": 30.9,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Doughnuts by super category",
+      "start": 45.8,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_dashboard_totals, pods_categories",
+      "start": 62.5,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Six summary tiles",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a ten second health check",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who starts here",
+      "start": 29.7,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Super Category filter",
+      "start": 33.1,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "Doughnuts by super category",
+      "start": 48,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_dashboard_totals, pods_categories",
+      "start": 66.4,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-011",
+   "playlist": "C",
+   "order": 2,
+   "path": "C-dashboards-and-analytics/ADM-011",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Users Dashboard: periods, calendar and compare",
+    "hi": "Users Dashboard: पीरियड, कैलेंडर और कम्पेयर"
+   },
+   "duration_seconds": {
+    "en": 101,
+    "hi": 102.67
+   },
+   "summary": {
+    "en": "Member growth and activity for the period you choose. You see the 7 day, 30 day, 90 day and 12 month buttons, This month and Last month, the Month and Custom calendar choices, the Compare with menu, and the More details link.",
+    "hi": "आपके चुने हुए period के लिए member growth और activity। आप 7 day, 30 day, 90 day और 12 month बटन, This month और Last month, Month और Custom calendar के विकल्प, Compare with menu और More details link देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "Users Dashboard",
+    "analytics",
+    "period",
+    "compare"
+   ],
+   "mcp_tools": [
+    {
+     "name": "analytics_entity_analytics",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.71,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.68,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.07,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.86,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 96.12,
+      "time": "1:36",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.45,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.49,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.76,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.24,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 97.78,
+      "time": "1:37",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Users Dashboard",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: are we growing?",
+      "start": 18,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who reviews growth",
+      "start": 27,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Period buttons: 7, 30, 90 days, 12 months",
+      "start": 31.4,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "This month, Last month, Custom, Compare with",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_entity_analytics",
+      "start": 75.2,
+      "time": "1:15",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Users Dashboard",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: are we growing?",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who reviews growth",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Period buttons: 7, 30, 90 days, 12 months",
+      "start": 32.1,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "This month, Last month, Custom, Compare with",
+      "start": 51,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_entity_analytics",
+      "start": 75.5,
+      "time": "1:15",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-012",
+   "playlist": "C",
+   "order": 3,
+   "path": "C-dashboards-and-analytics/ADM-012",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Users Dashboard: KPI targets, charts and leaderboard",
+    "hi": "Users Dashboard: KPI टारगेट, चार्ट और लीडरबोर्ड"
+   },
+   "duration_seconds": {
+    "en": 95.5,
+    "hi": 108
+   },
+   "summary": {
+    "en": "The widgets under the period bar: KPI tiles with a Set a goal flag, trend charts, breakdowns by city, age, gender and language, and the ranking table of members with a search box. The goal dialog is opened and closed without saving.",
+    "hi": "Period bar के नीचे के widgets: Set a goal flag वाले KPI tiles, trend charts, city, age, gender और language के breakdowns, और search box वाली members की ranking table। Goal dialog खोला और बिना सेव किए बंद किया जाता है।"
+   },
+   "tags": [
+    "Admin",
+    "Users Dashboard",
+    "KPI",
+    "targets",
+    "charts",
+    "leaderboard"
+   ],
+   "mcp_tools": [
+    {
+     "name": "analytics_entity_analytics",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.77,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.89,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.57,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.11,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 90.59,
+      "time": "1:30",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.52,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.31,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.93,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 79.94,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 103.1,
+      "time": "1:43",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "KPI tiles, charts and ranking",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: what moved, then who",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who follows targets",
+      "start": 22.2,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Set a goal on a KPI tile",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Trend charts and breakdowns",
+      "start": 41.7,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "Search the ranking table",
+      "start": 58.1,
+      "time": "0:58",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: analytics_entity_analytics",
+      "start": 69.4,
+      "time": "1:09",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "KPI tiles, charts and ranking",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: what moved, then who",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who follows targets",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Set a goal on a KPI tile",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Trend charts and breakdowns",
+      "start": 47.2,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "Search the ranking table",
+      "start": 65.8,
+      "time": "1:05",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: analytics_entity_analytics",
+      "start": 80.2,
+      "time": "1:20",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-013",
+   "playlist": "C",
+   "order": 4,
+   "path": "C-dashboards-and-analytics/ADM-013",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Real-Time Dashboard: live board and filters",
+    "hi": "Real-Time Dashboard: लाइव बोर्ड और फ़िल्टर"
+   },
+   "duration_seconds": {
+    "en": 96.27,
+    "hi": 98.57
+   },
+   "summary": {
+    "en": "A live board of sign-ups, active members and store downloads. You see the Live chip and the last synced time, the Country, State, City, Platform and Time range filters, the KPI tiles, and the Refresh button.",
+    "hi": "Sign-ups, active members और store downloads का live board। आप Live chip और last synced समय, Country, State, City, Platform और Time range filters, KPI tiles और Refresh बटन देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "Real-Time Dashboard",
+    "live",
+    "filters",
+    "analytics"
+   ],
+   "mcp_tools": [
+    {
+     "name": "analytics_live_users_dashboard",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.73,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.88,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 28.93,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 71.81,
+      "time": "1:11",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 91.37,
+      "time": "1:31",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.49,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.79,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.84,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 73.02,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 93.66,
+      "time": "1:33",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "A live board with a synced time",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: watch a launch land",
+      "start": 17,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it on launch days",
+      "start": 25.2,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Live chip and KPI tiles",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Filters, time range and refresh",
+      "start": 48.6,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_live_users_dashboard",
+      "start": 72.1,
+      "time": "1:12",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "A live board with a synced time",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: watch a launch land",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it on launch days",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Live chip and KPI tiles",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Filters, time range and refresh",
+      "start": 49.5,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_live_users_dashboard",
+      "start": 73.3,
+      "time": "1:13",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-014",
+   "playlist": "C",
+   "order": 5,
+   "path": "C-dashboards-and-analytics/ADM-014",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Real-Time Dashboard: growth, platform, map and downloads",
+    "hi": "Real-Time Dashboard: ग्रोथ, प्लेटफ़ॉर्म, मैप और डाउनलोड"
+   },
+   "duration_seconds": {
+    "en": 82.43,
+    "hi": 87.43
+   },
+   "summary": {
+    "en": "The panels under the KPI tiles of the Real-Time Dashboard: the registration growth chart, the sign-ups by platform donut, the members by city map, the store downloads panel, and the cities table with its filters and download.",
+    "hi": "Real-Time Dashboard के KPI tiles के नीचे के panels: registration growth chart, platform के हिसाब से sign-ups का donut, city के हिसाब से members का map, store downloads panel, और filters और download वाली cities table।"
+   },
+   "tags": [
+    "Admin",
+    "Real-Time Dashboard",
+    "growth",
+    "platform",
+    "map",
+    "downloads"
+   ],
+   "mcp_tools": [
+    {
+     "name": "analytics_live_users_dashboard",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.53,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.17,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 58.53,
+      "time": "0:58",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 77.55,
+      "time": "1:17",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.82,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.81,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.58,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 61.63,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 82.54,
+      "time": "1:22",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Growth chart and platform donut",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: where, on what, how fast",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who reads the panels",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Platform donut, map and store downloads",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Cities table: filter, columns",
+      "start": 45.1,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_live_users_dashboard",
+      "start": 58.8,
+      "time": "0:58",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Growth chart and platform donut",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: where, on what, how fast",
+      "start": 18.1,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who reads the panels",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Platform donut, map and store downloads",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Cities table: filter, columns",
+      "start": 48.5,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_live_users_dashboard",
+      "start": 61.9,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-015",
+   "playlist": "C",
+   "order": 6,
+   "path": "C-dashboards-and-analytics/ADM-015",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Real-Time Dashboard: share links and access modes",
+    "hi": "Real-Time Dashboard: शेयर लिंक और एक्सेस मोड"
+   },
+   "duration_seconds": {
+    "en": 80.43,
+    "hi": 87.3
+   },
+   "summary": {
+    "en": "A link that opens the live board for someone else. You see the Share live dashboard dialog: the name, the three access modes, the expiry, and the list of links with views. The Create link and Revoke buttons are pointed at, never pressed.",
+    "hi": "एक link जो किसी और के लिए live board खोलता है। आप Share live dashboard dialog देखेंगे: नाम, तीन access modes, expiry, और views के साथ links की सूची। Create link और Revoke बटन सिर्फ़ दिखाए जाते हैं, दबाए कभी नहीं।"
+   },
+   "tags": [
+    "Admin",
+    "Real-Time Dashboard",
+    "share link",
+    "access mode",
+    "expiry"
+   ],
+   "mcp_tools": [
+    {
+     "name": "analytics_live_dashboard_links",
+     "mode": "R"
+    },
+    {
+     "name": "analytics_create_live_dashboard_link",
+     "mode": "W"
+    },
+    {
+     "name": "analytics_revoke_live_dashboard_link",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.68,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.47,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 24.81,
+      "time": "0:24",
+      "title": "What you can do"
+     },
+     {
+      "start": 56.3,
+      "time": "0:56",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 75.53,
+      "time": "1:15",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.07,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.04,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.45,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 60.23,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 82.39,
+      "time": "1:22",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What a share link is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: show numbers without an account",
+      "start": 13,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who creates links",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "The Share live dashboard dialog",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Link list, copy and revoke",
+      "start": 42.9,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_live_dashboard_links, analytics_create_live_dashboard_link, analytics_revoke_live_dashboard_link",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What a share link is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: show numbers without an account",
+      "start": 13.4,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who creates links",
+      "start": 21.3,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "The Share live dashboard dialog",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Link list, copy and revoke",
+      "start": 45.3,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_live_dashboard_links, analytics_create_live_dashboard_link, analytics_revoke_live_dashboard_link",
+      "start": 60.5,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-016",
+   "playlist": "C",
+   "order": 7,
+   "path": "C-dashboards-and-analytics/ADM-016",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Real-Time Dashboard: TV mode and the shared page",
+    "hi": "Real-Time Dashboard: TV मोड और शेयर्ड पेज"
+   },
+   "duration_seconds": {
+    "en": 83.77,
+    "hi": 85.33
+   },
+   "summary": {
+    "en": "A one-screen board for a TV, and the page a share link opens. You see the Open in new tab button, which opens TV mode, and the full-screen board, then the link list with its views and expiry. The public shared page is described, not opened, so no real link is used.",
+    "hi": "TV के लिए एक-स्क्रीन board, और वह पेज जो share link खोलता है। आप Open in new tab बटन, जो TV mode खोलता है, और full-screen board देखेंगे, फिर views और expiry के साथ link की सूची। Public shared page बताया जाता है, खोला नहीं जाता, ताकि कोई असली link इस्तेमाल न हो।"
+   },
+   "tags": [
+    "Admin",
+    "Real-Time Dashboard",
+    "TV mode",
+    "shared page"
+   ],
+   "mcp_tools": [
+    {
+     "name": "analytics_live_dashboard_links",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.55,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.69,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.29,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.9,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 78.88,
+      "time": "1:18",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.98,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.48,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.93,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 61.18,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.45,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "TV mode and the shared view",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: wall display and guests",
+      "start": 14.9,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Open in new tab opens TV mode",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "The shared page and expired notices",
+      "start": 44.4,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_live_dashboard_links",
+      "start": 60.2,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "TV mode and the shared view",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: wall display and guests",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Open in new tab opens TV mode",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "The shared page and expired notices",
+      "start": 45.2,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_live_dashboard_links",
+      "start": 61.5,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-017",
+   "playlist": "C",
+   "order": 8,
+   "path": "C-dashboards-and-analytics/ADM-017",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Email Validations dashboard",
+    "hi": "Email Validations डैशबोर्ड"
+   },
+   "duration_seconds": {
+    "en": 84.47,
+    "hi": 112.83
+   },
+   "summary": {
+    "en": "Trends of how many emails were valid, risky or invalid. You see the period buttons, the Compare with menu, the tiles, the results over time chart, the checks by console, the checks that failed, and the consoles that validate the most.",
+    "hi": "कितने ईमेल valid, risky या invalid थे, इसके trends। आप period बटन, Compare with menu, tiles, results over time chart, console के हिसाब से checks, जो checks fail हुए, और सबसे ज़्यादा validate करने वाले consoles देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "Email Validations",
+    "dashboard",
+    "valid",
+    "risky",
+    "invalid"
+   ],
+   "mcp_tools": [
+    {
+     "name": "analytics_entity_analytics",
+     "mode": "R"
+    },
+    {
+     "name": "platform_email_validations_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.06,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.1,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.37,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.29,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 79.58,
+      "time": "1:19",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.35,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.67,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.13,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 86.97,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 107.94,
+      "time": "1:47",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Email validation trends",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: protect sending reputation",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who reads it",
+      "start": 23.4,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Period, compare and the validation tiles",
+      "start": 26.7,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Checks by console, failed checks and ranking",
+      "start": 45.4,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_entity_analytics, platform_email_validations_table",
+      "start": 60.6,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Email validation trends",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: protect sending reputation",
+      "start": 14.7,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who reads it",
+      "start": 24,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Period, compare and the validation tiles",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Checks by console, failed checks and ranking",
+      "start": 70.8,
+      "time": "1:10",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: analytics_entity_analytics, platform_email_validations_table",
+      "start": 87.3,
+      "time": "1:27",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-018",
+   "playlist": "D",
+   "order": 1,
+   "path": "D-users-list-create-17-user-tabs/ADM-018",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "All Users: find anyone with the table",
+    "hi": "All Users: टेबल से किसी को भी खोजें"
+   },
+   "duration_seconds": {
+    "en": 81.67,
+    "hi": 89.17
+   },
+   "summary": {
+    "en": "The list of every account on Duncit. You see the search box, the User, Contact, Roles, Login Method, Status, Platforms and Last Activity columns, how a row opens the person, and the Download menu.",
+    "hi": "Duncit के हर अकाउंट की list। आप search box, User, Contact, Roles, Login Method, Status, Platforms और Last Activity columns, row से व्यक्ति का पेज खुलना, और Download menu देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "All Users",
+    "table",
+    "search",
+    "users"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_users_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.71,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.5,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.68,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.9,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.76,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.62,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.47,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.23,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.31,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 84.27,
+      "time": "1:24",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The list of every account",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one searchable place",
+      "start": 15,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Search and read the columns",
+      "start": 27,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Open a person, go back, download",
+      "start": 43.7,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_users_table",
+      "start": 60.2,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The list of every account",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one searchable place",
+      "start": 14.9,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Search and read the columns",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Open a person, go back, download",
+      "start": 49,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_users_table",
+      "start": 65.6,
+      "time": "1:05",
       "seg": "s06"
      }
     ]

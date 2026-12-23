@@ -1,0 +1,84 @@
+WEBVTT
+
+1
+00:00:05.849 --> 00:00:11.167
+Verification Logs is the shared trail of
+every vendor check, every one rupee bank
+
+2
+00:00:11.187 --> 00:00:16.049
+check, every admin review and every
+settings change, newest first.
+
+3
+00:00:16.845 --> 00:00:20.650
+Staff can see which checks passed,
+failed or were attempted,
+
+4
+00:00:20.670 --> 00:00:21.570
+and when.
+
+5
+00:00:22.233 --> 00:00:25.220
+Numbers show only their last four digits.
+
+6
+00:00:26.017 --> 00:00:28.754
+Onboarding managers and support staff.
+
+7
+00:00:29.556 --> 00:00:33.686
+The table has the time,
+the person, the check, the document,
+
+8
+00:00:33.706 --> 00:00:38.269
+the vendor, the outcome,
+the mode, the details and who did it.
+
+9
+00:00:38.894 --> 00:00:42.656
+The search box finds a message or the last
+four digits.
+
+10
+00:00:43.319 --> 00:00:47.444
+On production no check has run yet,
+so the table says so.
+
+11
+00:00:48.223 --> 00:00:52.553
+Each column has a filter:
+When, Check, Document, Vendor,
+
+12
+00:00:52.573 --> 00:00:53.998
+Outcome and Mode.
+
+13
+00:00:54.661 --> 00:00:56.973
+Use Outcome to find failures.
+
+14
+00:00:57.772 --> 00:01:01.335
+Ask for failed verifications in the last
+seven days.
+
+15
+00:01:01.997 --> 00:01:06.215
+The assistant reads the log with users
+verification logs table,
+
+16
+00:01:06.235 --> 00:01:07.635
+which only reads.
+
+17
+00:01:08.285 --> 00:01:13.085
+Numbers come as the last four digits,
+so no full ID leaves the system.
+
+18
+00:01:14.881 --> 00:01:16.319
+Thanks for watching.

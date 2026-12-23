@@ -1,0 +1,100 @@
+# ONBOARDING playlist C: Host onboarding
+
+2 of 13 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+
+| ID | Title (EN) | Title (HI) | EN | HI | Summary |
+|---|---|---|---|---|---|
+| ONB-009 | Host additional requests: list, search and statuses | होस्ट अतिरिक्त अनुरोध: सूची, खोज और स्टेटस | 1:31 | 1:33 | Host Requests is the list of hosts who ask for extra access or extra categories after they are already onboarded. Each row is one request, with its request number, the host, the category path and the status. |
+| ONB-010 | Acknowledge a host request | होस्ट अनुरोध को एकनॉलेज करें | 1:28 | 1:32 | Acknowledge is the first step on a host request. Staff confirm they have seen it and note who spoke to the host. |
+
+## What is covered where
+
+| Feature or topic | Video | At |
+|---|---|---|
+| The Host Requests list | ONB-009 | 0:05 |
+| Why: each request needs a decision | ONB-009 | 0:21 |
+| Who uses it | ONB-009 | 0:30 |
+| Columns and search | ONB-009 | 0:34 |
+| Four statuses and the row menu | ONB-009 | 0:53 |
+| MCP: hosts_host_requests_table, hosts_host_requests | ONB-009 | 1:10 |
+| What Acknowledge is | ONB-010 | 0:05 |
+| Why: host and team both know | ONB-010 | 0:14 |
+| Who uses it | ONB-010 | 0:22 |
+| Open Acknowledge from the row menu | ONB-010 | 0:26 |
+| Fill the contact, stop before saving | ONB-010 | 0:54 |
+| MCP: hosts_acknowledge_host_request, hosts_host_requests_table | ONB-010 | 1:08 |
+
+## Videos
+
+### ONB-009: Host additional requests: list, search and statuses
+
+Hindi title: होस्ट अतिरिक्त अनुरोध: सूची, खोज और स्टेटस
+
+Length: EN 1:31, HI 1:33. Tags: Onboarding, host requests, table, search, status.
+
+Host Requests is the list of hosts who ask for extra access or extra categories after they are already onboarded. Each row is one request, with its request number, the host, the category path and the status.
+
+MCP tools: hosts_host_requests_table (R), hosts_host_requests (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:21 Why it exists
+- 0:29 What it is used for
+- 0:34 What you can do
+- 1:10 Do it with MCP
+- 1:26 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:19 यह क्यों है
+- 0:29 किस काम आता है
+- 0:34 आप क्या कर सकते हैं
+- 1:10 MCP से कैसे करें
+- 1:28 समापन
+
+Shown where (EN):
+- 0:05 The Host Requests list
+- 0:21 Why: each request needs a decision
+- 0:30 Who uses it
+- 0:34 Columns and search
+- 0:53 Four statuses and the row menu
+- 1:10 MCP: hosts_host_requests_table, hosts_host_requests
+
+### ONB-010: Acknowledge a host request
+
+Hindi title: होस्ट अनुरोध को एकनॉलेज करें
+
+Length: EN 1:28, HI 1:32. Tags: Onboarding, host requests, acknowledge, contact.
+
+Acknowledge is the first step on a host request. Staff confirm they have seen it and note who spoke to the host.
+
+MCP tools: hosts_acknowledge_host_request (W), hosts_host_requests_table (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:14 Why it exists
+- 0:22 What it is used for
+- 0:26 What you can do
+- 1:07 Do it with MCP
+- 1:24 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:15 यह क्यों है
+- 0:24 किस काम आता है
+- 0:28 आप क्या कर सकते हैं
+- 1:10 MCP से कैसे करें
+- 1:27 समापन
+
+Shown where (EN):
+- 0:05 What Acknowledge is
+- 0:14 Why: host and team both know
+- 0:22 Who uses it
+- 0:26 Open Acknowledge from the row menu
+- 0:54 Fill the contact, stop before saving
+- 1:08 MCP: hosts_acknowledge_host_request, hosts_host_requests_table
+

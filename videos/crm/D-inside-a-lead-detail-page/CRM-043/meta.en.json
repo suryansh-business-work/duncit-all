@@ -1,0 +1,158 @@
+{
+  "id": "CRM-043",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Inside a lead (detail page)"
+  },
+  "order": 30,
+  "language": "en",
+  "summary": "Linked hosts and custom fields of a lead, with MCP tools.",
+  "covers": [
+    {
+      "topic": "Linked hosts",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Linked hosts tab",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Custom fields tab",
+      "start": 37,
+      "time": "0:37",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: custom fields",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 66.8,
+  "title": "Linked hosts and Custom fields tabs",
+  "description": "Host leads tied to a venue, and the extra fields an admin defined in Dynamic Fields. Both are shown without values for this lead.",
+  "labels": [
+    "CRM",
+    "Linked hosts",
+    "Custom fields",
+    "Dynamic Fields",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.87,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.36,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.84,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 48.84,
+      "time": "0:48",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 61.3,
+      "time": "1:01",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_dynamic_fields",
+      "mode": "R"
+    },
+    {
+      "name": "crm_venue_lead",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the custom field values for this lead.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-043.en.1080p.mp4",
+    "CRM-043.en.720p.mp4",
+    "CRM-043.en.480p.mp4",
+    "CRM-043.en.360p.mp4",
+    "CRM-043.en.srt",
+    "CRM-043.en.vtt",
+    "CRM-043.en.transcript.txt",
+    "CRM-043.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-043.en.1080p.mp4",
+      "bytes": 9393345
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-043.en.720p.mp4",
+      "bytes": 4235237
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-043.en.480p.mp4",
+      "bytes": 2341413
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-043.en.360p.mp4",
+      "bytes": 1512491
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 12
+    },
+    "step_warnings": [
+      "s01#0: anchor \"lead\" not found in the en narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:27:41.602Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

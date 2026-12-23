@@ -1,0 +1,160 @@
+{
+  "id": "FIN-053",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "खर्चे"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Expense Dashboard कंपनी के सभी खर्चों का सार देता है: कुल ख़र्च, जिन लोगों ने अपनी जेब से दिया उन्हें अभी कितना देना है, इस महीने बनाम पिछले महीने, compensation की स्थितियाँ, और category, related entity और compensation method के हिसाब से बँटवारा। सात फ़िल्टर हर टाइल को साथ में चलाते हैं।",
+  "covers": [
+    {
+      "topic": "कंपनी के खर्चों का सार",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Finance इसे क्यों देखता है",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance टीम",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "फ़िल्टर, टाइल और बँटवारा",
+      "start": 35.6,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_expense_dashboard",
+      "start": 82.1,
+      "time": "1:22",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 108.83,
+  "title": "Expense Dashboard और फ़िल्टर",
+  "description": "Expense Dashboard कंपनी के सभी खर्चों का सार देता है: कुल ख़र्च, जिन लोगों ने अपनी जेब से दिया उन्हें अभी कितना देना है, इस महीने बनाम पिछले महीने, compensation की स्थितियाँ, और category, related entity और compensation method के हिसाब से बँटवारा। सात फ़िल्टर हर टाइल को साथ में चलाते हैं।",
+  "labels": [
+    "Finance",
+    "expenses",
+    "dashboard",
+    "filters",
+    "compensation",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.35,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.11,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 35.26,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 81.8,
+      "time": "1:21",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 101.06,
+      "time": "1:41",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_expense_dashboard",
+      "mode": "R"
+    },
+    {
+      "name": "finance_expense_summary",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Summarise expenses this month by category and how much compensation is still owed.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-053.hi.1080p.mp4",
+    "FIN-053.hi.720p.mp4",
+    "FIN-053.hi.480p.mp4",
+    "FIN-053.hi.360p.mp4",
+    "FIN-053.hi.srt",
+    "FIN-053.hi.vtt",
+    "FIN-053.hi.transcript.txt",
+    "FIN-053.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-053.hi.1080p.mp4",
+      "bytes": 13406469
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-053.hi.720p.mp4",
+      "bytes": 6355268
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-053.hi.480p.mp4",
+      "bytes": 3640163
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-053.hi.360p.mp4",
+      "bytes": 2344947
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:48:41.995Z",
+  "playlist_dir": "K-expenses"
+}

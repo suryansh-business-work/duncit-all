@@ -1,0 +1,21 @@
+Pod promotions: the promotions list and funnel
+MKT-036 · EN
+
+[0:05] What it is
+Pod promotions are automatic posts for upcoming pods: a banner made from the pod's own details, posted ahead of it with a short tracking link.
+
+[0:15] Why it exists
+Why? Every pod gets promoted without anyone writing a post by hand, and the tracking link shows what each promotion brought in.
+
+[0:25] Who uses it
+The marketing and city teams watch it.
+
+[0:28] What you can do
+The counters follow a promotion from start to money: planned, scheduled, published and failed, then link clicks, bookings, payments and revenue.
+The Promotions table has one row per pod, soonest first, with its status, banner, clicks, bookings and revenue. Opening a row shows the banner, the caption, the tracking link to copy, and the funnel. A promotion can be cancelled after a confirm. No pods have been promoted yet.
+
+[1:00] Do it with MCP
+With MCP, ask: which pod promotions failed this week and why? The assistant reads marketing_pod_promo_summary, marketing_pod_promos_table and marketing_pod_promo. marketing_cancel_pod_promo asks you to confirm.
+
+[1:19] Outro
+Next, Pod promotions: preview a pod, make banners and schedule. Thanks for watching.

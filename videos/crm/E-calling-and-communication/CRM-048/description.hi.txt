@@ -1,0 +1,17 @@
+AI कॉल: प्रॉम्प्ट, आवाज़ और लाइव AI कॉल
+
+Call मेनू से AI Call डायलॉग: Static Content prompt चुनें, carrier और Real-time मोड, आवाज़ और AI मॉडल, उसकी क़ीमत और बंद होने की चेतावनी। Start AI call पर सिर्फ़ इशारा किया गया है; कोई AI कॉल नहीं लगाई गई।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:19 MCP से कैसे करें
+1:39 समापन
+
+MCP tools: crm_crm_ai_call_options (सिर्फ़ पढ़ना), crm_crm_call_prompts (सिर्फ़ पढ़ना), crm_start_crm_ai_call (बदलाव)
+सैंपल प्रॉम्प्ट: "Start an AI call to this lead using the intro prompt."
+
+#Duncit #CRM #AIcall #voiceagent #staticcontent #Vobiz #MCP

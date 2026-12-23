@@ -1,6 +1,6 @@
 # CRM playlist M: Email templates
 
-6 of 7 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+7 of 7 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -10,6 +10,7 @@
 | CRM-108 | Send test, attachments, images and Active | टेस्ट भेजें, अटैचमेंट, इमेज और एक्टिव | 2:00 | 2:10 | Test, attach and switch on a CRM email template. |
 | CRM-109 | Email settings: Assets | ईमेल सेटिंग: असेट्स | 1:57 | 2:07 | Keep the logos, banners and images your CRM emails use. |
 | CRM-110 | Email settings: Theme | ईमेल सेटिंग: थीम | 2:28 | 2:32 | Set the colours, fonts and shape of every CRM email in one place. |
+| CRM-111 | Email settings: AI prompts | ईमेल सेटिंग: AI प्रॉम्प्ट | 2:03 | 2:06 | Control how the AI writes CRM emails. |
 
 ## What is covered where
 
@@ -51,6 +52,11 @@
 | Light and dark mode | CRM-110 | 1:29 |
 | Save theme and Use Duncit defaults | CRM-110 | 1:43 |
 | MCP: read, preview, update, reset the theme | CRM-110 | 1:58 |
+| Email settings, Prompt Injection tab | CRM-111 | 0:05 |
+| Instructions for the AI | CRM-111 | 0:42 |
+| Reset to default and Save prompt | CRM-111 | 1:03 |
+| Request format and placeholders | CRM-111 | 1:17 |
+| MCP: read, update, reset the AI prompts | CRM-111 | 1:35 |
 
 ## Videos
 
@@ -269,4 +275,39 @@ Shown where (EN):
 - 1:29 Light and dark mode
 - 1:43 Save theme and Use Duncit defaults
 - 1:58 MCP: read, preview, update, reset the theme
+
+### CRM-111: Email settings: AI prompts
+
+Hindi title: ईमेल सेटिंग: AI प्रॉम्प्ट
+
+Length: EN 2:03, HI 2:06. Tags: CRM, email templates, email settings, AI prompts, MCP.
+
+Control how the AI writes CRM emails.
+
+MCP tools: crm_crm_email_ai_prompts (R), crm_update_crm_email_ai_prompt (W), crm_reset_crm_email_ai_prompt (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:21 Why it exists
+- 0:37 Who uses it
+- 0:42 What you can do
+- 1:35 Do it with MCP
+- 1:56 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:21 यह क्यों है
+- 0:38 कौन इस्तेमाल करता है
+- 0:44 आप क्या कर सकते हैं
+- 1:39 MCP से कैसे करें
+- 2:00 समापन
+
+Shown where (EN):
+- 0:05 Email settings, Prompt Injection tab
+- 0:42 Instructions for the AI
+- 1:03 Reset to default and Save prompt
+- 1:17 Request format and placeholders
+- 1:35 MCP: read, update, reset the AI prompts
 

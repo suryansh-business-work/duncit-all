@@ -1,0 +1,17 @@
+इवेंट चैनल
+
+Event channels यह map है कि हर applicant event कैसे भेजा जाता है: email से, और OpenWA की switch चालू हो तो WhatsApp पर OpenWA से भी।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:23 किस काम आता है
+0:27 आप क्या कर सकते हैं
+1:11 MCP से कैसे करें
+1:28 समापन
+
+MCP tools: onboarding_onboarding_channel_settings (सिर्फ़ पढ़ना), onboarding_save_onboarding_channel_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "Which channel sends each Onboarding event now?"
+
+#Duncit #Onboarding #APIsIntegrations #eventchannels #AiSensy #OpenWA

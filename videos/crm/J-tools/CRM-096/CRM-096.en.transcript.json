@@ -1,0 +1,63 @@
+{
+  "id": "CRM-096",
+  "lang": "en",
+  "duration": 121.26,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 11.8,
+      "text": "Email Verifier checks whether an email address really exists, before you write to it."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.45,
+      "end": 21.72,
+      "text": "A wrong address bounces, and bounces hurt your sender reputation. A check takes a few seconds, and every result is kept."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.37,
+      "end": 27.14,
+      "text": "Anyone who types an address by hand, before sending an email to a lead."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.8,
+      "end": 48.65,
+      "text": "In Check one email, type the address in the Email box. It is required. Verify asks the mail server directly, which takes a few seconds, and up to a minute for slow servers. We type a demo address and only point at Verify, because a check reaches a real mail server."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.31,
+      "end": 66.99,
+      "text": "Every check lands in the Verification history below, and the latest result shows beside that email across the CRM. Each row has the address, a status badge, whether it was a single check, who checked it, and when. Search finds an address checked before."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 67.65,
+      "end": 88.41,
+      "text": "There are four statuses: Verified, Risky, Invalid and Unknown. Risky is an address that answers but cannot be fully trusted, for example when the domain accepts every address. Unknown means the mail server could not be reached to confirm. The Status filter lists all four."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 89.05,
+      "end": 113.86,
+      "text": "With MCP, ask: verify this email. crm_crm_verify_email checks one address the same way, and needs only the address. It tells you the status, and whether the address is disposable, a role address like info, or a catch-all, with a spelling suggestion if it looks mistyped. It reaches a real mail server, so it is not run here."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 115.51,
+      "end": 120.36,
+      "text": "Next, bulk upload and history. Thanks for watching."
+    }
+  ]
+}

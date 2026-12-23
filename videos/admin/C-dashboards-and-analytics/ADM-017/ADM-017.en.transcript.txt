@@ -1,0 +1,21 @@
+Email Validations dashboard
+ADM-017 · EN
+
+[0:05] What it is
+This dashboard shows trends for email validation: how many addresses were valid, how many were risky, and how many were invalid.
+
+[0:15] Why it exists
+Why? Bad email data hurts the sending reputation, and this page shows bad data early.
+
+[0:23] Who uses it
+Marketing and support teams read it.
+
+[0:26] What you can do
+Choose a period at the top, and a Compare with option. The tiles show checks run, different addresses, the valid rate, and how many were valid, risky or invalid. Risky means the mail could be delivered but the address looks doubtful.
+Further down, Checks by console shows which console ran each check, such as CRM and Admin. Checks that failed lists the failing checks, and the ranking table shows the consoles that validate the most.
+
+[1:00] Do it with MCP
+Do it with MCP. Ask what share of email validations this month were valid, risky or invalid, and which check failed most. The assistant calls analytics entity analytics, and platform email validations table. Both only read.
+
+[1:19] Outro
+Thanks for watching.

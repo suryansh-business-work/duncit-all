@@ -1,0 +1,17 @@
+रिमाइंडर: जोड़ें, एडिट, डन, डिलीट
+
+Add से reminder जोड़िए, किसी भी reminder को उसके drawer में खोलिए, उसकी lead पर जाइए, edit कीजिए, done कीजिए, या delete कीजिए। New reminder form में title और due date व time चाहिए, notes optional हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:36 MCP से कैसे करें
+2:02 समापन
+
+MCP tools: crm_create_crm_reminder (बदलाव), crm_update_crm_reminder (बदलाव), crm_toggle_crm_reminder_done (बदलाव), crm_delete_crm_reminder (बदलाव)
+सैंपल प्रॉम्प्ट: "Mark my call with Dimple done."
+
+#Duncit #CRM #reminders #add #edit #MCP

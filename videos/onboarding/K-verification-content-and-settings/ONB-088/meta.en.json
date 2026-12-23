@@ -1,0 +1,165 @@
+{
+  "id": "ONB-088",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "Verification, content and settings"
+  },
+  "order": 7,
+  "language": "en",
+  "summary": "Settings holds the rich-text intro shown first on each onboarding flow: Host, Venue, Product and Club Admin. It also holds the website address.",
+  "covers": [
+    {
+      "topic": "The intro text per role and the website",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: explain the journey",
+      "start": 17.7,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "Editors and Improve with AI",
+      "start": 29.5,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "The website address and Save",
+      "start": 47.8,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_onboarding_intro, onboarding_update_onboarding_intro",
+      "start": 62.9,
+      "time": "1:02",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 81.23,
+  "title": "Settings: intro text per role and website",
+  "description": "Settings holds the rich-text intro shown first on each onboarding flow: Host, Venue, Product and Club Admin. It also holds the website address.",
+  "labels": [
+    "Onboarding",
+    "Settings",
+    "intro text",
+    "rich text",
+    "website"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.37,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26.78,
+      "time": "0:26",
+      "title": "What it is used for"
+    },
+    {
+      "start": 29.25,
+      "time": "0:29",
+      "title": "What you can do"
+    },
+    {
+      "start": 62.56,
+      "time": "1:02",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 76.35,
+      "time": "1:16",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_onboarding_intro",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_update_onboarding_intro",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the current Host onboarding intro text.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-088.en.1080p.mp4",
+    "ONB-088.en.720p.mp4",
+    "ONB-088.en.480p.mp4",
+    "ONB-088.en.360p.mp4",
+    "ONB-088.en.srt",
+    "ONB-088.en.vtt",
+    "ONB-088.en.transcript.txt",
+    "ONB-088.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-088.en.1080p.mp4",
+      "bytes": 19380671
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-088.en.720p.mp4",
+      "bytes": 7802085
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-088.en.480p.mp4",
+      "bytes": 4032134
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-088.en.360p.mp4",
+      "bytes": 2394790
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:12:05.167Z",
+  "playlist_dir": "K-verification-content-and-settings",
+  "needs_decision": "Save was not pressed: the intro text is the first screen every new applicant sees."
+}

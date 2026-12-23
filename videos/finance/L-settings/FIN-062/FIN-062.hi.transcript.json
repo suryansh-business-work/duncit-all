@@ -1,0 +1,49 @@
+{
+  "id": "FIN-062",
+  "lang": "hi",
+  "duration": 122.2,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.41,
+      "text": "यह है Slack alerts। हर मनी इवेंट के लिए आप वह Slack चैनल चुनते हैं जहाँ वह पोस्ट होगा, अपने ब्योरे के साथ और एक बटन के साथ जो उसे इस पोर्टल में खोलता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.07,
+      "end": 29.11,
+      "text": "यह क्यों है? सही लोगों को रिफंड, फ़ेल पेआउट या पेमेंट क्लेम की ख़बर तुरंत, उसी चैनल में मिलनी चाहिए जो वे पहले से देखते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.77,
+      "end": 37.94,
+      "text": "Super admin, communications manager और finance manager इसे बदल सकते हैं। बाकी सब इसे देख सकते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.6,
+      "end": 92.5,
+      "text": "पेज तेरह इवेंट लिस्ट करता है, हर एक का सरल विवरण। Withdrawal requested, Withdrawal failed, Send Money failed, Payout reversed, Payment release requested, Payroll approved, Payroll payout failed, Refund needs reconciling, Refund refused, Payment claim, Booking failed after payment, Backout refund due और Expense claim। हर पंक्ति में Slack channel का चुनाव है। आप चैनल चुनते हैं, या Off, और Off का मतलब है कि इवेंट पोस्ट नहीं होगा। रिकॉर्ड हमेशा पहले यहीं सेव होते हैं, इसलिए दोनों तरह कुछ खोता नहीं। Send test चुने हुए चैनल पर एक नमूना मैसेज भेजता है, इसलिए निजी चैनल इस्तेमाल कीजिए। Save routes को सेव करता है। आज हर इवेंट Off है, और हम Send test या Save नहीं दबाते।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 93.16,
+      "end": 114,
+      "text": "MCP से करने का तरीका: Claude से पूछिए कि हर Finance अलर्ट किस Slack चैनल पर जाता है। यह communications_slack_alert_settings चलाता है, सिर्फ़ पढ़ने के लिए। routes बदलने के लिए communications_update_slack_alert_routes है, जिसे आपकी हाँ चाहिए, और test tool Slack पर पोस्ट करता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 115.68,
+      "end": 121.3,
+      "text": "अगले वीडियो में Pod Profit Calculator: सिंगल pod। धन्यवाद।"
+    }
+  ]
+}

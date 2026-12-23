@@ -1,0 +1,21 @@
+Real-Time Dashboard: लाइव बोर्ड और फ़िल्टर
+ADM-013 · HI
+
+[0:05] यह क्या है
+यह Real-Time Dashboard है। यह registered members, अभी active लोगों और store downloads का live board है, जो होते ही अपडेट होता है।
+
+[0:16] यह क्यों है
+क्यों? आप launch या campaign का असर होते हुए देख सकते हैं, कल की report का इंतज़ार किए बिना।
+
+[0:24] कौन इस्तेमाल करता है
+Growth और marketing teams इसे launch वाले दिनों में इस्तेमाल करती हैं।
+
+[0:29] आप क्या कर सकते हैं
+हरा Live chip दिखाता है कि board जुड़ा है, और आख़िरी sync का समय भी। उसके नीचे KPI tiles हैं: total registered, new registrations, new today, पिछले पाँच मिनट में active now, और growth। फिर हर platform के registrations और downloads।
+ऊपर के filters इस्तेमाल कीजिए: country, state, city और platform, और time range। Numbers उनके साथ बदलते हैं, और आपकी पसंद web address में बनी रहती है, इसलिए आप ठीक वही view शेयर कर सकते हैं। Refresh now ताज़ा numbers लाता है।
+
+[1:13] MCP से कैसे करें
+MCP से करें। पूछिए कि आज Lucknow में कितने members ने sign up किया, Android, iOS और mWeb में बँटा हुआ, और कितने अभी active हैं। असिस्टेंट analytics live users dashboard चलाता है, जो सिर्फ़ पढ़ता है, board जैसे ही filters के साथ।
+
+[1:33] समापन
+देखने के लिए धन्यवाद।

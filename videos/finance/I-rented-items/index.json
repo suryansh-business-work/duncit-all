@@ -1,0 +1,895 @@
+{
+ "portal": "finance",
+ "playlist": {
+  "letter": "I",
+  "name": "Rented items"
+ },
+ "videos": [
+  {
+   "id": "FIN-048",
+   "playlist": "I",
+   "order": 1,
+   "path": "I-rented-items/FIN-048",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Rentals board and booking detail drawer",
+    "hi": "Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर"
+   },
+   "duration_seconds": {
+    "en": 114.6,
+    "hi": 123.5
+   },
+   "summary": {
+    "en": "Rented Items lists every item guests rented for a pod: what was paid, how the rental closed, what the guest is owed and what the venue earns. This video explains the columns and the detail drawer with its sections: rental, who rented it, the pod, where to return it, money, refund, payment and activity.",
+    "hi": "Rented Items हर उस चीज़ की लिस्ट है जो मेहमानों ने pod के लिए किराये पर ली: क्या चुकाया गया, किराया कैसे बंद हुआ, मेहमान का क्या बकाया है और venue क्या कमाता है। इस वीडियो में कॉलम और डिटेल ड्रॉअर के सेक्शन समझाए गए हैं: rental, किसने किराये पर लिया, pod, कहाँ लौटाना है, पैसा, refund, payment और activity।"
+   },
+   "tags": [
+    "Finance",
+    "rentals",
+    "rented items",
+    "booking detail",
+    "refund status",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_rental_bookings_table",
+     "mode": "R"
+    },
+    {
+     "name": "venues_rental_booking_detail",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.13,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.48,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.5,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 92.01,
+      "time": "1:32",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 107.2,
+      "time": "1:47",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.13,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.51,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.8,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 99.5,
+      "time": "1:39",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 116.13,
+      "time": "1:56",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Every rented item on the platform",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why finance follows rentals",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "The finance team",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns and the detail drawer",
+      "start": 36.8,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: venues_rental_bookings_table",
+      "start": 92.3,
+      "time": "1:32",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "प्लेटफ़ॉर्म की हर किराये की चीज़",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Finance rentals क्यों देखता है",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance टीम",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "कॉलम और डिटेल ड्रॉअर",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: venues_rental_bookings_table",
+      "start": 99.8,
+      "time": "1:39",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-049",
+   "playlist": "I",
+   "order": 2,
+   "path": "I-rented-items/FIN-049",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Rental refunds: why a refund needs review",
+    "hi": "Rental refunds: रिफंड को रिव्यू क्यों चाहिए"
+   },
+   "duration_seconds": {
+    "en": 111.13,
+    "hi": 118.7
+   },
+   "summary": {
+    "en": "A rental refund is paid through Razorpay and never marked paid by hand. This video opens a rental whose refund needs Finance review and reads its Refund section: eligible, pending, refunded and outstanding amounts, why it needs review, the Razorpay refunds list and the Send refund via Razorpay button. The button was never pressed.",
+    "hi": "rental का रिफंड Razorpay से चुकाया जाता है और हाथ से paid नहीं माना जाता। इस वीडियो में ऐसी rental खोली गई है जिसका रिफंड Finance रिव्यू माँगता है, और उसका Refund सेक्शन पढ़ा गया है: eligible, pending, refunded और बकाया रकम, रिव्यू क्यों चाहिए, Razorpay refunds की लिस्ट और Send refund via Razorpay बटन। बटन कभी दबाया नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "rentals",
+    "refund",
+    "Razorpay",
+    "review",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_send_rental_refund",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.68,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.35,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.95,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 87.18,
+      "time": "1:27",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 105.59,
+      "time": "1:45",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.79,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.45,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 92.5,
+      "time": "1:32",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 113.41,
+      "time": "1:53",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The refund on a rental",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Razorpay is the proof",
+      "start": 17,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read the amounts and the reason",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: venues_send_rental_refund",
+      "start": 87.5,
+      "time": "1:27",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "rental का रिफंड",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Razorpay ही सबूत है",
+      "start": 18.1,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "रकम और कारण पढ़िए",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: venues_send_rental_refund",
+      "start": 92.8,
+      "time": "1:32",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-050",
+   "playlist": "I",
+   "order": 3,
+   "path": "I-rented-items/FIN-050",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Rental Settings",
+    "hi": "Rental Settings"
+   },
+   "duration_seconds": {
+    "en": 126.87,
+    "hi": 134.5
+   },
+   "summary": {
+    "en": "Rental Settings holds the rules every rented item runs under: whether rentals are on, the terms guests agree to, Duncit’s commission on rent, what is refunded when a guest leaves the pod, whether deposits are refundable, when renting closes and when deposits are released. A change applies to the next rental that closes. Nothing was saved.",
+    "hi": "Rental Settings में वे नियम हैं जिनके तहत हर rented item चलता है: rentals चालू हैं या नहीं, मेहमान किन terms पर सहमत होते हैं, किराये पर Duncit की commission, मेहमान के pod छोड़ने पर क्या लौटाया जाता है, डिपॉज़िट लौटाने योग्य हैं या नहीं, renting कब बंद होती है और डिपॉज़िट कब छूटते हैं। बदलाव अगली बंद होने वाली rental पर लागू होता है। कुछ सेव नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "rental settings",
+    "commission",
+    "deposit",
+    "rules",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_rental_settings",
+     "mode": "R"
+    },
+    {
+     "name": "venues_update_rental_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.85,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.29,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.27,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 103.97,
+      "time": "1:43",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 119.51,
+      "time": "1:59",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.66,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.01,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.04,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 110.76,
+      "time": "1:50",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 127.48,
+      "time": "2:07",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The rules for every rental",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Decide the rules once",
+      "start": 17.2,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Each setting",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: venues_rental_settings",
+      "start": 104.3,
+      "time": "1:44",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हर rental के नियम",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "नियम एक बार तय करें",
+      "start": 19,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 33.3,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "हर सेटिंग",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: venues_rental_settings",
+      "start": 111.1,
+      "time": "1:51",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Every rented item on the platform",
+   "language": "en",
+   "video": "FIN-048",
+   "title": "Rentals board and booking detail drawer",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Why finance follows rentals",
+   "language": "en",
+   "video": "FIN-048",
+   "title": "Rentals board and booking detail drawer",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "The finance team",
+   "language": "en",
+   "video": "FIN-048",
+   "title": "Rentals board and booking detail drawer",
+   "start": 30.8,
+   "time": "0:30",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Columns and the detail drawer",
+   "language": "en",
+   "video": "FIN-048",
+   "title": "Rentals board and booking detail drawer",
+   "start": 36.8,
+   "time": "0:36",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "MCP: venues_rental_bookings_table",
+   "language": "en",
+   "video": "FIN-048",
+   "title": "Rentals board and booking detail drawer",
+   "start": 92.3,
+   "time": "1:32",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "प्लेटफ़ॉर्म की हर किराये की चीज़",
+   "language": "hi",
+   "video": "FIN-048",
+   "title": "Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Finance rentals क्यों देखता है",
+   "language": "hi",
+   "video": "FIN-048",
+   "title": "Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Finance टीम",
+   "language": "hi",
+   "video": "FIN-048",
+   "title": "Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर",
+   "start": 32.8,
+   "time": "0:32",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "कॉलम और डिटेल ड्रॉअर",
+   "language": "hi",
+   "video": "FIN-048",
+   "title": "Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर",
+   "start": 39.1,
+   "time": "0:39",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "MCP: venues_rental_bookings_table",
+   "language": "hi",
+   "video": "FIN-048",
+   "title": "Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर",
+   "start": 99.8,
+   "time": "1:39",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "The refund on a rental",
+   "language": "en",
+   "video": "FIN-049",
+   "title": "Rental refunds: why a refund needs review",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Razorpay is the proof",
+   "language": "en",
+   "video": "FIN-049",
+   "title": "Rental refunds: why a refund needs review",
+   "start": 17,
+   "time": "0:16",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-049",
+   "title": "Rental refunds: why a refund needs review",
+   "start": 28.7,
+   "time": "0:28",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Read the amounts and the reason",
+   "language": "en",
+   "video": "FIN-049",
+   "title": "Rental refunds: why a refund needs review",
+   "start": 35.2,
+   "time": "0:35",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "MCP: venues_send_rental_refund",
+   "language": "en",
+   "video": "FIN-049",
+   "title": "Rental refunds: why a refund needs review",
+   "start": 87.5,
+   "time": "1:27",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "rental का रिफंड",
+   "language": "hi",
+   "video": "FIN-049",
+   "title": "Rental refunds: रिफंड को रिव्यू क्यों चाहिए",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Razorpay ही सबूत है",
+   "language": "hi",
+   "video": "FIN-049",
+   "title": "Rental refunds: रिफंड को रिव्यू क्यों चाहिए",
+   "start": 18.1,
+   "time": "0:18",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-049",
+   "title": "Rental refunds: रिफंड को रिव्यू क्यों चाहिए",
+   "start": 29.3,
+   "time": "0:29",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "रकम और कारण पढ़िए",
+   "language": "hi",
+   "video": "FIN-049",
+   "title": "Rental refunds: रिफंड को रिव्यू क्यों चाहिए",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "MCP: venues_send_rental_refund",
+   "language": "hi",
+   "video": "FIN-049",
+   "title": "Rental refunds: रिफंड को रिव्यू क्यों चाहिए",
+   "start": 92.8,
+   "time": "1:32",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "The rules for every rental",
+   "language": "en",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Decide the rules once",
+   "language": "en",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 17.2,
+   "time": "0:17",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Each setting",
+   "language": "en",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 36.6,
+   "time": "0:36",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "MCP: venues_rental_settings",
+   "language": "en",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 104.3,
+   "time": "1:44",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "हर rental के नियम",
+   "language": "hi",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "नियम एक बार तय करें",
+   "language": "hi",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 19,
+   "time": "0:18",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 33.3,
+   "time": "0:33",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "हर सेटिंग",
+   "language": "hi",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 39.3,
+   "time": "0:39",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  },
+  {
+   "topic": "MCP: venues_rental_settings",
+   "language": "hi",
+   "video": "FIN-050",
+   "title": "Rental Settings",
+   "start": 111.1,
+   "time": "1:51",
+   "playlist": "I",
+   "playlist_name": "Rented items"
+  }
+ ]
+}

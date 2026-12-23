@@ -1,0 +1,17 @@
+Users Dashboard: KPI targets, charts and leaderboard
+
+The widgets under the period bar: KPI tiles with a Set a goal flag, trend charts, breakdowns by city, age, gender and language, and the ranking table of members with a search box. The goal dialog is opened and closed without saving.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:21 Who uses it
+0:26 What you can do
+1:09 Do it with MCP
+1:30 Outro
+
+MCP tools: analytics_entity_analytics (read-only)
+Sample prompt: "Which KPIs on the users dashboard are below target this month?"
+
+#Duncit #Admin #UsersDashboard #KPI #targets #charts #leaderboard

@@ -1,0 +1,21 @@
+Calendar settings: labels, weekly goals and best times
+MKT-035 · EN
+
+[0:05] What it is
+Calendar settings are the team-wide rules of the calendar.
+
+[0:10] Why it exists
+Why? Everyone uses the same labels, goals and posting times, so the calendar stays consistent.
+
+[0:19] Who uses it
+Managers set them.
+
+[0:21] What you can do
+First the quality parameters and the target score, and whether to check a post each time it is saved, which is one AI call each. Then posting times: when posts go out in a week. Add my best times fills them from your own results, and the composer offers the next free one.
+Labels are offered in every post and narrow the calendar: Event, Community story, Tips, Promotion, Behind the scenes, Festival. Hashtag groups put a set of hashtags into a post at once. Weekly goals set how many posts each network should get in a week. Save settings stores them; we close without saving.
+
+[1:06] Do it with MCP
+With MCP, ask: set a goal of five Instagram posts a week. The assistant reads marketing_social_calendar_settings and saves with marketing_save_social_calendar_settings, keeping everything else as it is.
+
+[1:22] Outro
+Next, Pod promotions: the promotions list and funnel. Thanks for watching.

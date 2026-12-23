@@ -1,0 +1,161 @@
+{
+  "id": "ADM-016",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Dashboards and analytics"
+  },
+  "order": 7,
+  "language": "en",
+  "summary": "A one-screen board for a TV, and the page a share link opens. You see the Open in new tab button, which opens TV mode, and the full-screen board, then the link list with its views and expiry. The public shared page is described, not opened, so no real link is used.",
+  "covers": [
+    {
+      "topic": "TV mode and the shared view",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: wall display and guests",
+      "start": 14.9,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 23,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Open in new tab opens TV mode",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "The shared page and expired notices",
+      "start": 44.4,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: analytics_live_dashboard_links",
+      "start": 60.2,
+      "time": "1:00",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 83.77,
+  "title": "Real-Time Dashboard: TV mode and the shared page",
+  "description": "A one-screen board for a TV, and the page a share link opens. You see the Open in new tab button, which opens TV mode, and the full-screen board, then the link list with its views and expiry. The public shared page is described, not opened, so no real link is used.",
+  "labels": [
+    "Admin",
+    "Real-Time Dashboard",
+    "TV mode",
+    "shared page"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.55,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.69,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.29,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 59.9,
+      "time": "0:59",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 78.88,
+      "time": "1:18",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "analytics_live_dashboard_links",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which live dashboard links are active, and how many views has each had?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-016.en.1080p.mp4",
+    "ADM-016.en.720p.mp4",
+    "ADM-016.en.480p.mp4",
+    "ADM-016.en.360p.mp4",
+    "ADM-016.en.srt",
+    "ADM-016.en.vtt",
+    "ADM-016.en.transcript.txt",
+    "ADM-016.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-016.en.1080p.mp4",
+      "bytes": 9599370
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-016.en.720p.mp4",
+      "bytes": 4691282
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-016.en.480p.mp4",
+      "bytes": 2680475
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-016.en.360p.mp4",
+      "bytes": 1758297
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:24:56.647Z",
+  "playlist_dir": "C-dashboards-and-analytics",
+  "needs_decision": "The public shared page (/live/<token>) is not opened: it needs a real link token, and opening one adds a view to a live link. Decision for the owner: create a Demo link for filming the shared page, expired and password states."
+}

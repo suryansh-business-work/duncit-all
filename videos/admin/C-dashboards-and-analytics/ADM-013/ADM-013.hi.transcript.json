@@ -1,0 +1,56 @@
+{
+  "id": "ADM-013",
+  "lang": "hi",
+  "duration": 98.56,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.13,
+      "text": "यह Real-Time Dashboard है। यह registered members, अभी active लोगों और store downloads का live board है, जो होते ही अपडेट होता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.79,
+      "end": 24.43,
+      "text": "क्यों? आप launch या campaign का असर होते हुए देख सकते हैं, कल की report का इंतज़ार किए बिना।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.09,
+      "end": 29.49,
+      "text": "Growth और marketing teams इसे launch वाले दिनों में इस्तेमाल करती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.14,
+      "end": 48.8,
+      "text": "हरा Live chip दिखाता है कि board जुड़ा है, और आख़िरी sync का समय भी। उसके नीचे KPI tiles हैं: total registered, new registrations, new today, पिछले पाँच मिनट में active now, और growth। फिर हर platform के registrations और downloads।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.46,
+      "end": 68.08,
+      "text": "ऊपर के filters इस्तेमाल कीजिए: country, state, city और platform, और time range। Numbers उनके साथ बदलते हैं, और आपकी पसंद web address में बनी रहती है, इसलिए आप ठीक वही view शेयर कर सकते हैं। Refresh now ताज़ा numbers लाता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 73.32,
+      "end": 92.28,
+      "text": "MCP से करें। पूछिए कि आज Lucknow में कितने members ने sign up किया, Android, iOS और mWeb में बँटा हुआ, और कितने अभी active हैं। असिस्टेंट analytics live users dashboard चलाता है, जो सिर्फ़ पढ़ता है, board जैसे ही filters के साथ।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 93.96,
+      "end": 96.06,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

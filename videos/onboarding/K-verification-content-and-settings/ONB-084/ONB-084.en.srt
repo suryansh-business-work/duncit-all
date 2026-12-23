@@ -1,0 +1,80 @@
+1
+00:00:05,845 --> 00:00:10,450
+Onboarding Questions is the table of what
+venues, hosts, club admins,
+
+2
+00:00:10,470 --> 00:00:15,333
+brands and freelancers ask before they
+join, and what Duncit answers.
+
+3
+00:00:16,127 --> 00:00:20,507
+Staff and the Ask bot answer applicants
+the same way every time,
+
+4
+00:00:20,527 --> 00:00:23,015
+so nobody improvises on a call.
+
+5
+00:00:23,808 --> 00:00:26,521
+Onboarding managers and the support team.
+
+6
+00:00:27,312 --> 00:00:31,705
+Each row has the question with its answer
+and tags, the audience chip,
+
+7
+00:00:31,725 --> 00:00:35,325
+the sort order, and a status of Active or
+Hidden.
+
+8
+00:00:36,012 --> 00:00:39,012
+Only Active entries are used by the bot.
+
+9
+00:00:39,675 --> 00:00:41,962
+Filters sit on every column.
+
+10
+00:00:42,758 --> 00:00:47,563
+Search looks inside questions,
+answers and tags, which is handy during a
+
+11
+00:00:47,583 --> 00:00:48,483
+call.
+
+12
+00:00:48,908 --> 00:00:51,808
+Type a word and the table narrows at once.
+
+13
+00:00:52,495 --> 00:00:55,720
+The row actions let you edit or delete an
+entry.
+
+14
+00:00:56,525 --> 00:00:59,788
+Ask for the questions about police
+verification.
+
+15
+00:01:00,463 --> 00:01:04,543
+The assistant searches with onboarding
+onboarding questions table,
+
+16
+00:01:04,563 --> 00:01:05,950
+which only reads.
+
+17
+00:01:06,600 --> 00:01:08,638
+Nothing in the table changes.
+
+18
+00:01:10,447 --> 00:01:11,885
+Thanks for watching.

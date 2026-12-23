@@ -1,0 +1,17 @@
+Email settings: AI prompts
+
+The Prompt Injection tab holds the instructions the AI follows when it writes a CRM email, and the request format that carries a manager's request, the audience, the brand images and the current template to the AI.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:21 Why it exists
+0:37 Who uses it
+0:42 What you can do
+1:35 Do it with MCP
+1:56 Outro
+
+MCP tools: crm_crm_email_ai_prompts (read-only), crm_update_crm_email_ai_prompt (writes), crm_reset_crm_email_ai_prompt (writes)
+Sample prompt: "Show the email AI prompts."
+
+#Duncit #CRM #emailtemplates #emailsettings #AIprompts #MCP

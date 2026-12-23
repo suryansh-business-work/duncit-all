@@ -1,0 +1,56 @@
+{
+  "id": "ADM-018",
+  "lang": "hi",
+  "duration": 89.17,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.27,
+      "text": "All Users, Duncit के हर अकाउंट की list है। Members, hosts, venue owners और staff सब यहाँ दिखते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.92,
+      "end": 23.11,
+      "text": "क्यों? एक ही searchable जगह किसी व्यक्ति के बारे में support, city और finance के सवालों का जवाब देती है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.77,
+      "end": 27.88,
+      "text": "Support और city admins इसे दिन में कई बार इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.53,
+      "end": 48.3,
+      "text": "नाम, ईमेल या फ़ोन नंबर से खोजिए। Columns अकाउंट की कहानी बताते हैं: व्यक्ति कौन है, उनसे कैसे संपर्क करें, उनके पास कौन से roles हैं, वे कैसे sign in करते हैं, उनका status, वे कौन से platforms इस्तेमाल करते हैं, और वे आख़िरी बार कब active थे।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.95,
+      "end": 64.61,
+      "text": "किसी row पर क्लिक करके व्यक्ति को खोलिए। उनका पूरा पेज खुलता है, सभी details और tabs के साथ। Back तीर आपको फिर list पर लाता है, और Download उन rows को file में export करता है जो आप देख रहे हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 65.61,
+      "end": 82.91,
+      "text": "MCP से करें। पूछिए कि Lucknow में Priya नाम के कौन से users ने Google से sign in किया, सबसे नए पहले। असिस्टेंट users users table चलाता है, जो सिर्फ़ पढ़ता है, इसी table वाले search, filters और sort के साथ।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84.57,
+      "end": 86.67,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

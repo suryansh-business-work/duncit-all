@@ -1,6 +1,6 @@
 # PARTNERS-APP playlist B: Shared: account, wallet, gigs and help
 
-6 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+9 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -10,6 +10,9 @@
 | PAR-013 | Wallet: statement, withdrawals and transactions | Wallet: statement, withdrawals और transactions | 1:17 | 1:22 | The money trail in the partner Wallet: the Withdrawals list with status chips, the Transactions list of payouts and withdrawals, and the statement download for a date range. |
 | PAR-014 | Verification 1: identity, address, e-mail, phone | Verification 1: identity, address, e-mail, phone | 1:25 | 1:28 | The first cards of the Verification page: Identity document upload, Address, Email, Phone and WhatsApp codes, the status chips and why admin approval matters before payouts. |
 | PAR-015 | Verification 2: Aadhaar, PAN and bank or UPI | Verification 2: Aadhaar, PAN और bank या UPI | 1:22 | 1:27 | The KYC cards of the Verification page: Aadhaar, PAN, and the bank account or UPI check with one rupee, and why payouts need them. |
+| PAR-016 | Help: FAQs and Policies | Help: FAQs और Policies | 1:12 | 1:14 | The Help pages of the Partners console: FAQs with search and topic chips, and Policies with every partner policy in one list. |
+| PAR-017 | Help: send a support request | Help: support request भेजें | 1:16 | 1:20 | The Support page of the Partners console: your name and email prefilled, a category, a subject and a message, and the Send to support button. |
+| PAR-018 | Gig Jobs: browse and show interest | Gig Jobs: browse करें और interest दिखाएँ | 1:28 | 1:29 | The Gig Jobs board: search, category and city filters, a gig's detail page, and how freelancers express interest and see contact details. |
 
 ## What is covered where
 
@@ -57,6 +60,24 @@
 | PAN | PAR-015 | 0:43 |
 | Bank or UPI and the one-rupee check | PAR-015 | 0:48 |
 | MCP: no tool for this feature | PAR-015 | 1:06 |
+| What the Help pages are | PAR-016 | 0:05 |
+| Why: answers without waiting | PAR-016 | 0:15 |
+| Who: any partner | PAR-016 | 0:24 |
+| Search, topic chips and answers | PAR-016 | 0:28 |
+| Policies list and reading a policy | PAR-016 | 0:38 |
+| MCP: support_public_partner_faqs, legal_public_policies, legal_policy_by_slug | PAR-016 | 0:50 |
+| What the Support page is | PAR-017 | 0:05 |
+| Why: a tracked route to the team | PAR-017 | 0:11 |
+| Who: any partner with a problem | PAR-017 | 0:19 |
+| Name, email and category | PAR-017 | 0:29 |
+| Subject, message and Send | PAR-017 | 0:38 |
+| MCP: website_submit_contact_form | PAR-017 | 0:53 |
+| What Gig Jobs is | PAR-018 | 0:05 |
+| Why: help and work in one board | PAR-018 | 0:16 |
+| Who posts and who joins | PAR-018 | 0:25 |
+| Search, filters and gig cards | PAR-018 | 0:37 |
+| A gig's detail and expressing interest | PAR-018 | 0:50 |
+| MCP: gig_jobs_gig_jobs, gig_jobs_gig_job, gig_jobs_express_gig_interest | PAR-018 | 1:06 |
 
 ## Videos
 
@@ -275,4 +296,112 @@ Shown where (EN):
 - 0:43 PAN
 - 0:48 Bank or UPI and the one-rupee check
 - 1:06 MCP: no tool for this feature
+
+### PAR-016: Help: FAQs and Policies
+
+Hindi title: Help: FAQs और Policies
+
+Length: EN 1:12, HI 1:14. Tags: Partners App, help, FAQs, policies.
+
+The Help pages of the Partners console: FAQs with search and topic chips, and Policies with every partner policy in one list.
+
+MCP tools: support_public_partner_faqs (R), legal_public_policies (R), legal_policy_by_slug (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:15 Why it exists
+- 0:24 Who uses it
+- 0:27 What you can do
+- 0:50 Do it with MCP
+- 1:07 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:16 यह क्यों है
+- 0:25 कौन इस्तेमाल करता है
+- 0:30 आप क्या कर सकते हैं
+- 0:52 MCP से कैसे करें
+- 1:09 समापन
+
+Shown where (EN):
+- 0:05 What the Help pages are
+- 0:15 Why: answers without waiting
+- 0:24 Who: any partner
+- 0:28 Search, topic chips and answers
+- 0:38 Policies list and reading a policy
+- 0:50 MCP: support_public_partner_faqs, legal_public_policies, legal_policy_by_slug
+
+### PAR-017: Help: send a support request
+
+Hindi title: Help: support request भेजें
+
+Length: EN 1:16, HI 1:20. Tags: Partners App, support, help, contact.
+
+The Support page of the Partners console: your name and email prefilled, a category, a subject and a message, and the Send to support button.
+
+MCP tools: website_submit_contact_form (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:11 Why it exists
+- 0:19 Who uses it
+- 0:29 What you can do
+- 0:53 Do it with MCP
+- 1:11 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:11 यह क्यों है
+- 0:20 कौन इस्तेमाल करता है
+- 0:29 आप क्या कर सकते हैं
+- 0:56 MCP से कैसे करें
+- 1:15 समापन
+
+Shown where (EN):
+- 0:05 What the Support page is
+- 0:11 Why: a tracked route to the team
+- 0:19 Who: any partner with a problem
+- 0:29 Name, email and category
+- 0:38 Subject, message and Send
+- 0:53 MCP: website_submit_contact_form
+
+### PAR-018: Gig Jobs: browse and show interest
+
+Hindi title: Gig Jobs: browse करें और interest दिखाएँ
+
+Length: EN 1:28, HI 1:29. Tags: Partners App, gig jobs, freelancer, events.
+
+The Gig Jobs board: search, category and city filters, a gig's detail page, and how freelancers express interest and see contact details.
+
+MCP tools: gig_jobs_gig_jobs (R), gig_jobs_gig_job (R), gig_jobs_express_gig_interest (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:16 Why it exists
+- 0:24 Who uses it
+- 0:37 What you can do
+- 1:05 Do it with MCP
+- 1:23 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:17 यह क्यों है
+- 0:25 कौन इस्तेमाल करता है
+- 0:37 आप क्या कर सकते हैं
+- 1:05 MCP से कैसे करें
+- 1:24 समापन
+
+Shown where (EN):
+- 0:05 What Gig Jobs is
+- 0:16 Why: help and work in one board
+- 0:25 Who posts and who joins
+- 0:37 Search, filters and gig cards
+- 0:50 A gig's detail and expressing interest
+- 1:06 MCP: gig_jobs_gig_jobs, gig_jobs_gig_job, gig_jobs_express_gig_interest
 

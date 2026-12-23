@@ -1,0 +1,169 @@
+{
+  "id": "CRM-047",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Calling and communication"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Live call controls and the call record that follows.",
+  "covers": [
+    {
+      "topic": "Live call controls",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Mute, Hold, End call",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Minimise and the close warning",
+      "start": 48.3,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "The finished call in Communications",
+      "start": 61.7,
+      "time": "1:01",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: hold a live call",
+      "start": 74.8,
+      "time": "1:14",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 102.2,
+  "title": "During and after a call: mute, hold, hang up, log",
+  "description": "What the call window offers once a call is live (Mute, Hold, End call, the timer, and a warning before you close a live call), and where a finished call lands: the Communications tab with its status, cost, billed seconds and why it ended.",
+  "labels": [
+    "CRM",
+    "calling",
+    "mute",
+    "hold",
+    "end call",
+    "call log",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.97,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.83,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 28.4,
+      "time": "0:28",
+      "title": "What you can do"
+    },
+    {
+      "start": 74.52,
+      "time": "1:14",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 96.63,
+      "time": "1:36",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_my_active_crm_call",
+      "mode": "R"
+    },
+    {
+      "name": "crm_control_crm_call",
+      "mode": "W"
+    },
+    {
+      "name": "crm_reconcile_crm_call",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Is there a call in progress for me? Put it on hold.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-047.en.1080p.mp4",
+    "CRM-047.en.720p.mp4",
+    "CRM-047.en.480p.mp4",
+    "CRM-047.en.360p.mp4",
+    "CRM-047.en.srt",
+    "CRM-047.en.vtt",
+    "CRM-047.en.transcript.txt",
+    "CRM-047.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-047.en.1080p.mp4",
+      "bytes": 15765505
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-047.en.720p.mp4",
+      "bytes": 7329373
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-047.en.480p.mp4",
+      "bytes": 4010690
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-047.en.360p.mp4",
+      "bytes": 2555852
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "needs_decision: no live call was placed (it would ring a real venue), so Mute, Hold and End call are explained over the ready window. Record them on a test number if they must be seen live."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:33:00.824Z",
+  "playlist_dir": "E-calling-and-communication"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-084",
+  "lang": "hi",
+  "duration": 76.21,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.73,
+      "text": "Onboarding Questions वह table है जिसमें venues, hosts, club admins, brands और freelancers के जुड़ने से पहले के सवाल और Duncit के जवाब हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.39,
+      "end": 24.41,
+      "text": "Staff और Ask bot applicants को हर बार एक ही तरह जवाब देते हैं, इसलिए call पर कोई अंदाज़े से नहीं बोलता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.07,
+      "end": 27.75,
+      "text": "Onboarding managers और support team।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.41,
+      "end": 41.69,
+      "text": "हर row में सवाल अपने जवाब और tags के साथ, audience chip, sort order, और Active या Hidden status है। सिर्फ़ Active entries bot इस्तेमाल करता है। हर column पर filter है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.35,
+      "end": 56.84,
+      "text": "Search सवालों, जवाबों और tags के अंदर खोजता है, जो call के दौरान काम आता है। एक शब्द टाइप कीजिए और table तुरंत छोटी हो जाती है। Row actions से entry edit या delete होती है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 57.49,
+      "end": 69.92,
+      "text": "पूछिए कि police verification के बारे में कौन से सवाल हैं। असिस्टेंट onboarding onboarding questions table से खोजता है, जो सिर्फ़ पढ़ता है। Table में कुछ नहीं बदलता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 71.61,
+      "end": 73.7,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

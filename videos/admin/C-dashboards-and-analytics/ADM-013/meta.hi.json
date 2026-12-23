@@ -1,0 +1,162 @@
+{
+  "id": "ADM-013",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "डैशबोर्ड और एनालिटिक्स"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Sign-ups, active members और store downloads का live board। आप Live chip और last synced समय, Country, State, City, Platform और Time range filters, KPI tiles और Refresh बटन देखेंगे।",
+  "covers": [
+    {
+      "topic": "A live board with a synced time",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: watch a launch land",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it on launch days",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Live chip and KPI tiles",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Filters, time range and refresh",
+      "start": 49.5,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: analytics_live_users_dashboard",
+      "start": 73.3,
+      "time": "1:13",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 98.57,
+  "title": "Real-Time Dashboard: लाइव बोर्ड और फ़िल्टर",
+  "description": "Sign-ups, active members और store downloads का live board। आप Live chip और last synced समय, Country, State, City, Platform और Time range filters, KPI tiles और Refresh बटन देखेंगे।",
+  "labels": [
+    "Admin",
+    "Real-Time Dashboard",
+    "live",
+    "filters",
+    "analytics"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.49,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.79,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.84,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 73.02,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 93.66,
+      "time": "1:33",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "analytics_live_users_dashboard",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "How many members signed up today in Lucknow, split by Android, iOS and mWeb, and how many are active now?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-013.hi.1080p.mp4",
+    "ADM-013.hi.720p.mp4",
+    "ADM-013.hi.480p.mp4",
+    "ADM-013.hi.360p.mp4",
+    "ADM-013.hi.srt",
+    "ADM-013.hi.vtt",
+    "ADM-013.hi.transcript.txt",
+    "ADM-013.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-013.hi.1080p.mp4",
+      "bytes": 13814614
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-013.hi.720p.mp4",
+      "bytes": 6502643
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-013.hi.480p.mp4",
+      "bytes": 3620040
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-013.hi.360p.mp4",
+      "bytes": 2336927
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:22:38.432Z",
+  "playlist_dir": "C-dashboards-and-analytics",
+  "needs_decision": "Filters are changed on the screen only and put back: nothing is saved. The Real-Time board says 121 total registered while the main Dashboard tile and All Users say 141: logged as a bug for the owner to look at (see BUGS.md)."
+}

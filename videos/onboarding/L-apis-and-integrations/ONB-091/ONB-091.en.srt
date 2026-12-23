@@ -1,0 +1,93 @@
+1
+00:00:05,845 --> 00:00:10,595
+Callback hooks post applicant events to a
+partner's own web address.
+
+2
+00:00:11,258 --> 00:00:15,745
+The deliveries table shows what was sent
+and lets you retry failures.
+
+3
+00:00:16,550 --> 00:00:21,055
+Partners need the events in their own
+systems, and a way to recover when a
+
+4
+00:00:21,075 --> 00:00:22,313
+delivery fails.
+
+5
+00:00:23,103 --> 00:00:26,066
+Onboarding managers and partner
+developers.
+
+6
+00:00:26,867 --> 00:00:29,230
+Add callback hook opens the form.
+
+7
+00:00:29,892 --> 00:00:34,847
+Give the hook a name and a public https
+address, tick the events it should
+
+8
+00:00:34,867 --> 00:00:39,822
+receive, such as Meeting booked or
+Application approved, then switch it on
+
+9
+00:00:39,842 --> 00:00:40,780
+and Save.
+
+10
+00:00:41,430 --> 00:00:47,092
+I cancel here, because a saved hook posts
+real applicant events to that address.
+
+11
+00:00:47,887 --> 00:00:52,754
+Each post is signed, and a retry carries
+the same key, so the partner never
+
+12
+00:00:52,774 --> 00:00:54,725
+processes an event twice.
+
+13
+00:00:55,387 --> 00:01:00,549
+Below, the Deliveries table lists every
+post with its status and attempts.
+
+14
+00:01:01,212 --> 00:01:04,187
+Nothing has been sent yet,
+so it is empty.
+
+15
+00:01:04,849 --> 00:01:09,287
+Failed rows can be filtered and retried,
+and a hook can be deleted.
+
+16
+00:01:10,084 --> 00:01:14,439
+The assistant lists hooks and failed
+deliveries with onboarding onboarding
+
+17
+00:01:14,459 --> 00:01:18,184
+callback hooks and deliveries table,
+which only read.
+
+18
+00:01:18,872 --> 00:01:24,202
+Saving, testing and retrying post to a
+real address, so each one asks for your
+
+19
+00:01:24,221 --> 00:01:25,221
+yes first.
+
+20
+00:01:27,028 --> 00:01:28,466
+Thanks for watching.

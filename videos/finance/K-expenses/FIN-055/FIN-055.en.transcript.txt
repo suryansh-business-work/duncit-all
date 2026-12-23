@@ -1,0 +1,20 @@
+Duncit Expenses: compensation, vendor refunds and the timeline
+FIN-055 · EN
+
+[0:05] What it is
+Open an expense, and you meet two ideas. Compensation, which is repaying the person who paid out of pocket. And vendor refunds, money that the vendor gave back.
+
+[0:18] Why it exists
+Why does it exist? Finance can see what is still owed to the person who paid, and what the vendor returned, so the net cost is true.
+
+[0:28] Who uses it
+The finance team uses it. Managers record compensation and refunds.
+
+[0:34] What you can do
+The Compensation block holds the Compensation method, the Compensated amount, the Compensation date and a reference or transaction id. There is no status to set. It follows the compensated amount, so there is nothing to keep in step: pending, partial, full. And a switch at the bottom rejects the expense, which means nobody pays it back. Below is Refunds and timeline. It shows Gross, Refunded and Net, and a time-ordered list that starts with Expense recorded. To record that a vendor gave money back, you fill the Refund date, the Amount, with the maximum shown, and a Note, and press Add refund. We do not press it. Cancel closes the drawer without saving.
+
+[1:24] Do it with MCP
+The MCP way: ask Claude to mark an expense as fully compensated, with the date and the reference. It uses finance_update_expense, which needs a reason. Adding or removing a vendor refund, and deleting an expense, are finance_add_expense_refund, finance_remove_expense_refund and finance_delete_expense, and they need your clear yes.
+
+[1:50] Outro
+Next, Pod Expenses and missing bills. Thanks for watching.

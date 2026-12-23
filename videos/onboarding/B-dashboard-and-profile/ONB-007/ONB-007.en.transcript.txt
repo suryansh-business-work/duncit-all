@@ -1,0 +1,21 @@
+Dashboard: status cards, trend chart and widget layout
+ONB-007 · EN
+
+[0:05] What it is
+The lower half of the Dashboard has a card for Hosts by status, one for Venues, and one for brands when e-commerce is on, then the onboarding trend of the last six months, and an account summary.
+
+[0:18] Why it exists
+It shows how the pipeline is moving, and lets each manager arrange the screen the way they work.
+
+[0:25] What it is used for
+Managers who review progress each week.
+
+[0:28] What you can do
+Each card splits Draft, Submitted, Approved and Rejected. Click a part, or the card, to open the list. The trend chart counts hosts, venues, brands and club admins by month of submission.
+The widgets can be dragged and resized, and the layout is yours alone. When e-commerce is switched off, the brand tile, card and trend line disappear.
+
+[0:55] Do it with MCP
+The assistant reads the same breakdown with hosts hosts table, venues venues table and partner brand ecomm brands table. They only read. The widget layout is a screen setting, and has no MCP tool.
+
+[1:12] Outro
+Thanks for watching.

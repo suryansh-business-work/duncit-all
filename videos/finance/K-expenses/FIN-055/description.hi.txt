@@ -1,0 +1,17 @@
+Duncit Expenses: compensation, vendor refunds और timeline
+
+कोई भी expense खोलिए तो दो और बातें दिखती हैं: compensation, जो अपनी जेब से देने वाले व्यक्ति को पैसा लौटाता है, और vendor refunds, जो वेंडर से लौटे पैसे को दर्ज करते हैं। इस वीडियो में compensation ब्लॉक, उसका स्टेटस कैसे निकलता है, और Refunds व timeline पैनल समझाया गया है। कुछ बदला नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:37 आप क्या कर सकते हैं
+1:30 MCP से कैसे करें
+1:57 समापन
+
+MCP tools: finance_update_expense (बदलाव), finance_add_expense_refund (बदलाव), finance_remove_expense_refund (बदलाव), finance_delete_expense (बदलाव)
+सैंपल प्रॉम्प्ट: "Mark expense <id> as fully compensated on today’s date by bank transfer reference <ref>."
+
+#Duncit #Finance #expenses #compensation #vendorrefund #timeline #MCP

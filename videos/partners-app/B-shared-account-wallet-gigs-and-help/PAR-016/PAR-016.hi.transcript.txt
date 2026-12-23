@@ -1,0 +1,21 @@
+Help: FAQs और Policies
+PAR-016 · HI
+
+[0:05] यह क्या है
+Help में पढ़ने के दो पेज हैं। FAQs आम partner सवालों के जवाब देता है, और Policies में वे नियम हैं जिन पर partners सहमत होते हैं।
+
+[0:16] यह क्यों है
+क्यों? ज़्यादातर सवालों का जवाब पहले से है। यहाँ ढूँढना support का इंतज़ार करने से तेज़ है।
+
+[0:25] कौन इस्तेमाल करता है
+कोई भी partner जिसके मन में सवाल है, किसी भी studio से।
+
+[0:30] आप क्या कर सकते हैं
+Search FAQs में लिखिए, या topic chip चुनिए: All, Venue, Host या Products। किसी सवाल पर click करके उसका जवाब खोलिए।
+Policies बाईं तरफ हर policy की list दिखाता है, age restriction policy से लेकर refund and cancellation और terms and conditions तक। किसी पर click करके पूरा पढ़िए।
+
+[0:52] MCP से कैसे करें
+पूछिए: partners के लिए refund and cancellation policy क्या है? Assistant legal public policies और legal policy by slug चलाता है, और FAQs के लिए support public partner faqs। तीनों सिर्फ़ पढ़ते हैं।
+
+[1:09] समापन
+देखने के लिए धन्यवाद।

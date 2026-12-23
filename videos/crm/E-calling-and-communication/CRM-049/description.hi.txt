@@ -1,0 +1,17 @@
+CRM से लीड को ईमेल करें
+
+लीड पर Email बटन एक compose window खोलता है: भेजने वाला provider, To पता और उसकी deliverability जाँच, Template, Simple Text और Rich Text मोड, subject और message। ईमेल जाँचा और लिखा गया, फिर cancel किया गया; कुछ भी भेजा नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:21 MCP से कैसे करें
+1:40 समापन
+
+MCP tools: crm_crm_email_templates (सिर्फ़ पढ़ना), crm_email_venue_lead_contact (बदलाव), crm_crm_email_statuses (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Email this lead the intro template."
+
+#Duncit #CRM #email #compose #templates #emailverification #MCP

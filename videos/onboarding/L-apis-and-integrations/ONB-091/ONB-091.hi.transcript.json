@@ -1,0 +1,56 @@
+{
+  "id": "ONB-091",
+  "lang": "hi",
+  "duration": 97.61,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 16.81,
+      "text": "Callback hooks applicant events को partner के अपने web address पर भेजते हैं। Deliveries table दिखाती है कि क्या भेजा गया और failures को retry करने देती है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.47,
+      "end": 24.19,
+      "text": "Partners को events अपने systems में चाहिए, और delivery फ़ेल होने पर उसे वापस पाने का तरीका भी।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.85,
+      "end": 28.01,
+      "text": "Onboarding managers और partner developers।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.67,
+      "end": 50.87,
+      "text": "Add callback hook फ़ॉर्म खोलता है। Hook को नाम और public https address दीजिए, वे events चुनिए जो उसे मिलने चाहिए, जैसे Meeting booked या Application approved, फिर उसे चालू करके Save कीजिए। मैं यहाँ cancel करता हूँ, क्योंकि सेव किया हुआ hook असली applicant events उस address पर भेजता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.52,
+      "end": 74.7,
+      "text": "हर post signed होता है, और retry में वही key जाती है, इसलिए partner कोई event दो बार process नहीं करता। नीचे Deliveries table हर post को उसके status और attempts के साथ list करती है। अभी कुछ भेजा नहीं गया, इसलिए वह खाली है। Failed rows को filter करके retry किया जा सकता है, और hook delete भी हो सकता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 75.35,
+      "end": 91.33,
+      "text": "असिस्टेंट hooks और failed deliveries को onboarding onboarding callback hooks और deliveries table से list करता है, जो सिर्फ़ पढ़ते हैं। Save, test और retry असली address पर post करते हैं, इसलिए हर एक पहले आपकी हाँ माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 93.01,
+      "end": 95.11,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

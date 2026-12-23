@@ -1,0 +1,49 @@
+{
+  "id": "ONB-008",
+  "lang": "en",
+  "duration": 61.41,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.85,
+      "text": "The Profile page is the same in every Duncit portal. It shows who you are signed in as, and the access roles on your account."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.51,
+      "end": 20.87,
+      "text": "It lets you check your own account details and see which roles let you into this portal."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.53,
+      "end": 27.17,
+      "text": "Every staff member, after the first sign in, or whenever a detail changes."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.82,
+      "end": 42.8,
+      "text": "Open it from your name at the top right. Read the account details and the access roles. Changing a phone number sends a code to that number, so I only look. When you are done, sign out from here."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 43.46,
+      "end": 55.13,
+      "text": "Ask the assistant to show your profile as Duncit MCP sees it. It calls mcp whoami. It only reads, so nothing about your account changes."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 56.81,
+      "end": 58.39,
+      "text": "Thanks for watching."
+    }
+  ]
+}

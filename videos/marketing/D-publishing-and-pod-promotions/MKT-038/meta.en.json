@@ -1,0 +1,165 @@
+{
+  "id": "MKT-038",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Publishing and Pod promotions"
+  },
+  "order": 11,
+  "language": "en",
+  "summary": "The Promotion settings card for managers: promote pods automatically, posts need approval, days before the pod, the hour, banner shape, accounts, call to action, campaign prefix, and which pods by city, club, category, price and start.",
+  "covers": [
+    {
+      "topic": "What Promotion settings are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: set once, runs daily",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: managers",
+      "start": 20.3,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "When and where it posts",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "Which pods",
+      "start": 43.2,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: read and update promotion settings",
+      "start": 62,
+      "time": "1:02",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 85,
+  "title": "Pod promotion settings: which pods, when, approval, audience",
+  "description": "The Promotion settings card for managers: promote pods automatically, posts need approval, days before the pod, the hour, banner shape, accounts, call to action, campaign prefix, and which pods by city, club, category, price and start.",
+  "labels": [
+    "Marketing",
+    "pod promotions",
+    "settings",
+    "approval",
+    "automation"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.58,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.95,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 22.91,
+      "time": "0:22",
+      "title": "What you can do"
+    },
+    {
+      "start": 61.72,
+      "time": "1:01",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 76.95,
+      "time": "1:16",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_pod_promo_settings",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_update_pod_promo_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show pod promotion settings.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-038.en.1080p.mp4",
+    "MKT-038.en.720p.mp4",
+    "MKT-038.en.480p.mp4",
+    "MKT-038.en.360p.mp4",
+    "MKT-038.en.srt",
+    "MKT-038.en.vtt",
+    "MKT-038.en.transcript.txt",
+    "MKT-038.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-038.en.1080p.mp4",
+      "bytes": 16664365
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-038.en.720p.mp4",
+      "bytes": 7316229
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-038.en.480p.mp4",
+      "bytes": 3940980
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-038.en.360p.mp4",
+      "bytes": 2458630
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:55:34.335Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

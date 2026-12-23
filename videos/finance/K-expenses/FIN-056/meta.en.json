@@ -1,0 +1,171 @@
+{
+  "id": "FIN-056",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "Expenses"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "Pod Expenses records what Duncit spends to run each pod and helps find pods with no bill. This video explains the four KPI cards, the tabs All pods, With expenses and Bill missing, and the pods table. No pod has an expense recorded on production yet, so the figures are zero. Nothing was added.",
+  "covers": [
+    {
+      "topic": "What Duncit spends on each pod",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why bills matter",
+      "start": 15.6,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "The finance team",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "KPIs, tabs and the pods table",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_pod_expense_pods_table",
+      "start": 80.4,
+      "time": "1:20",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 110.7,
+  "title": "Pod Expenses and missing bills",
+  "description": "Pod Expenses records what Duncit spends to run each pod and helps find pods with no bill. This video explains the four KPI cards, the tabs All pods, With expenses and Bill missing, and the pods table. No pod has an expense recorded on production yet, so the figures are zero. Nothing was added.",
+  "labels": [
+    "Finance",
+    "pod expenses",
+    "missing bills",
+    "pod profit",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.3,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26.62,
+      "time": "0:26",
+      "title": "Who uses it"
+    },
+    {
+      "start": 33.88,
+      "time": "0:33",
+      "title": "What you can do"
+    },
+    {
+      "start": 80.11,
+      "time": "1:20",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 103.34,
+      "time": "1:43",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_pod_expense_pods_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_expense_summary",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_expenses_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_create_pod_expense",
+      "mode": "W"
+    },
+    {
+      "name": "finance_delete_pod_expense",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List completed pods that have no expense bill recorded.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-056.en.1080p.mp4",
+    "FIN-056.en.720p.mp4",
+    "FIN-056.en.480p.mp4",
+    "FIN-056.en.360p.mp4",
+    "FIN-056.en.srt",
+    "FIN-056.en.vtt",
+    "FIN-056.en.transcript.txt",
+    "FIN-056.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-056.en.1080p.mp4",
+      "bytes": 13103763
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-056.en.720p.mp4",
+      "bytes": 6370501
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-056.en.480p.mp4",
+      "bytes": 3639956
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-056.en.360p.mp4",
+      "bytes": 2370194
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No pod has an expense entry on production, so the entry drawer, adding, editing and deleting an entry are explained by voice and not shown. Record on staging with test entries if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:25:38.419Z",
+  "playlist_dir": "K-expenses"
+}

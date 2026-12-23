@@ -1,0 +1,22 @@
+Transcript, AI summary and follow-up reminder
+CRM-052 · EN
+
+[0:05] What it is
+When a call is recorded, the recording is turned into text, and AI writes short notes from that text: what was said, the outcome and what to do next.
+
+[0:16] Why it exists
+After a busy day nobody has to listen to a call again to remember the next step.
+
+[0:22] Who uses it
+Sales people right after a call, and managers checking what was promised.
+
+[0:27] What you can do
+Under the recording is the transcript. The AI summary card has the sentiment chip, here Positive, a short summary, the outcome, the key points and the follow-ups.
+Retry summary writes the notes again from the transcript, for example after a failed attempt. On a call that has a recording but no text yet, Get transcript puts it in the queue. We only point here, so the stored notes stay as they are.
+When the summary finds a follow-up with a date, it creates one reminder on the lead and the card says Follow-up reminder created. The reminder then shows in the lead Reminders tab and on the dashboard calendar.
+
+[1:12] Do it with MCP
+With MCP, ask: summarise the last call with this lead and add a follow-up reminder. crm_request_communication_transcript queues the text, crm_summarize_communication_log writes the notes, and crm_create_crm_reminder adds the reminder.
+
+[1:31] Outro
+Next, Ask AI about a lead. Thanks for watching.

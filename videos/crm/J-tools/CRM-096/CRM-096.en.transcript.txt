@@ -1,0 +1,22 @@
+Email Verifier: single check
+CRM-096 · EN
+
+[0:05] What it is
+Email Verifier checks whether an email address really exists, before you write to it.
+
+[0:12] Why it exists
+A wrong address bounces, and bounces hurt your sender reputation. A check takes a few seconds, and every result is kept.
+
+[0:22] Who uses it
+Anyone who types an address by hand, before sending an email to a lead.
+
+[0:27] What you can do
+In Check one email, type the address in the Email box. It is required. Verify asks the mail server directly, which takes a few seconds, and up to a minute for slow servers. We type a demo address and only point at Verify, because a check reaches a real mail server.
+Every check lands in the Verification history below, and the latest result shows beside that email across the CRM. Each row has the address, a status badge, whether it was a single check, who checked it, and when. Search finds an address checked before.
+There are four statuses: Verified, Risky, Invalid and Unknown. Risky is an address that answers but cannot be fully trusted, for example when the domain accepts every address. Unknown means the mail server could not be reached to confirm. The Status filter lists all four.
+
+[1:28] Do it with MCP
+With MCP, ask: verify this email. crm_crm_verify_email checks one address the same way, and needs only the address. It tells you the status, and whether the address is disposable, a role address like info, or a catch-all, with a spelling suggestion if it looks mistyped. It reaches a real mail server, so it is not run here.
+
+[1:55] Outro
+Next, bulk upload and history. Thanks for watching.

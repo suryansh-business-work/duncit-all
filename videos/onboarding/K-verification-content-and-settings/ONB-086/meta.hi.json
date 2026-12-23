@@ -1,0 +1,159 @@
+{
+  "id": "ONB-086",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "वेरिफिकेशन, कंटेंट और सेटिंग"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Onboarding AI panel table के बगल में है। यह onboarding questions से जवाब देता है, इसलिए staff को हाथ से खोजना नहीं पड़ता।",
+  "covers": [
+    {
+      "topic": "The Onboarding AI panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: an instant approved answer",
+      "start": 16,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Ask a question and read the answer",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Questions not covered, Start over",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: ai_ask_bot_chat",
+      "start": 62.8,
+      "time": "1:02",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 83.1,
+  "title": "ऑनबोर्डिंग Ask बॉट",
+  "description": "Onboarding AI panel table के बगल में है। यह onboarding questions से जवाब देता है, इसलिए staff को हाथ से खोजना नहीं पड़ता।",
+  "labels": [
+    "Onboarding",
+    "Onboarding Questions",
+    "Ask bot",
+    "AI"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.72,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.58,
+      "time": "0:22",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 28.94,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 62.48,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 78.19,
+      "time": "1:18",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "ai_ask_bot_chat",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Ask the onboarding bot: what proof does a host need besides PAN?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-086.hi.1080p.mp4",
+    "ONB-086.hi.720p.mp4",
+    "ONB-086.hi.480p.mp4",
+    "ONB-086.hi.360p.mp4",
+    "ONB-086.hi.srt",
+    "ONB-086.hi.vtt",
+    "ONB-086.hi.transcript.txt",
+    "ONB-086.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-086.hi.1080p.mp4",
+      "bytes": 13382217
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-086.hi.720p.mp4",
+      "bytes": 6109175
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-086.hi.480p.mp4",
+      "bytes": 3285867
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-086.hi.360p.mp4",
+      "bytes": 2043722
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:57:25.072Z",
+  "playlist_dir": "K-verification-content-and-settings"
+}

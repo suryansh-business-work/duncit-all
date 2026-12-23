@@ -1,0 +1,21 @@
+Nearby tab on a lead
+CRM-044 · EN
+
+[0:05] What it is
+The Nearby tab shows hosts, venues, creators and communities Duncit already has near this lead. It uses only existing CRM leads and partners, and adds nothing new.
+
+[0:19] Why it exists
+You can plan introductions between this lead and Duncit partners who are close by.
+
+[0:25] Who uses it
+Onboarding people planning introductions near a lead.
+
+[0:29] What you can do
+The tab asks you to pick an address and a radius. Search runs only when you press it, and we do not press it here.
+Along the top are Import PDF, to check a list of people against Duncit, and Shortlists, to keep the ones you like.
+
+[0:46] Do it with MCP
+With MCP, onboarding_strategic_nearby_for_lead reads the nearby list and onboarding_strategic_nearby_matches_table filters it. onboarding_find_strategic_nearby builds a new list and writes.
+
+[1:01] Outro
+Next, the Strategic Network tab. Thanks for watching.

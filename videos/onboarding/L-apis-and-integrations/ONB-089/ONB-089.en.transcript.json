@@ -1,0 +1,56 @@
+{
+  "id": "ONB-089",
+  "lang": "en",
+  "duration": 83.6,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.02,
+      "text": "The API and Test tab lists the Onboarding endpoints partners can call, grouped as Configuration, Availability, Applicant and Meetings, with a tester for each."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.67,
+      "end": 28.4,
+      "text": "Partners connect faster when the endpoints are listed and testable. All of them sit under one base path, and a partner key goes in the x-api-key header."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.06,
+      "end": 32.16,
+      "text": "Onboarding managers and partner developers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.82,
+      "end": 43.96,
+      "text": "Each card shows the method, the path and what it does. Open a card, here GET types, to see the scope it needs, its parameters and an example response."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.61,
+      "end": 59.74,
+      "text": "Press Test API to run that endpoint with the sample parameters, then read the response. The tester runs one read-only endpoint exactly as a partner's request would, so nothing is booked, changed or emailed."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.4,
+      "end": 77.33,
+      "text": "The assistant lists the endpoints with onboarding onboarding api catalogue, which only reads. Onboarding test onboarding api runs one read-only endpoint exactly as a partner's request would, so nothing is booked, changed or emailed."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 79,
+      "end": 80.57,
+      "text": "Thanks for watching."
+    }
+  ]
+}

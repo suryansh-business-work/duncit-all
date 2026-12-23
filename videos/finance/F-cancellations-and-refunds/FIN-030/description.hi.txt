@@ -1,0 +1,17 @@
+Cancellation Dashboard
+
+Cancel and Refunds डैशबोर्ड हर रद्द pod गिनता है: कुल, hosts द्वारा, venues द्वारा, club admins द्वारा, और कुल refund रकम, और फिर हर रद्द pod की लिस्ट देता है: किसने रद्द किया, क्यों, कितने attendee को रिफंड हुआ, और venue का कितना पैसा जुड़ा।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:26 MCP से कैसे करें
+1:44 समापन
+
+MCP tools: finance_pod_cancellation_stats (सिर्फ़ पढ़ना), finance_pod_cancellations (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "How many pods were cancelled this month and how many attendee refunds are still unrefunded?"
+
+#Duncit #Finance #cancellations #refunds #dashboard #MCP

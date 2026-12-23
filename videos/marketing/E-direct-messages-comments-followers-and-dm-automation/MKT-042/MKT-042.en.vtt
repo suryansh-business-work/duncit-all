@@ -1,0 +1,107 @@
+WEBVTT
+
+1
+00:00:05.853 --> 00:00:10.671
+Under the message box sit the composer's
+helpers: attach, location,
+
+2
+00:00:10.691 --> 00:00:13.190
+Suggest reply and tracked links.
+
+3
+00:00:13.993 --> 00:00:14.893
+Why?
+
+4
+00:00:15.368 --> 00:00:20.368
+Replies go faster, and the checks stop a
+message the network would refuse.
+
+5
+00:00:21.166 --> 00:00:25.429
+Anyone replying with a picture,
+a place or a link uses them.
+
+6
+00:00:26.226 --> 00:00:30.744
+Attach checks the file against the
+network: which types it takes and how
+
+7
+00:00:30.764 --> 00:00:31.664
+large.
+
+8
+00:00:32.139 --> 00:00:34.114
+Location sends a place.
+
+9
+00:00:34.776 --> 00:00:39.869
+Any duncit.com link you type becomes a
+tracked link, so you later see who clicked
+
+10
+00:00:39.889 --> 00:00:40.789
+it.
+
+11
+00:00:41.039 --> 00:00:44.364
+The overview card lists what each network
+allows.
+
+12
+00:00:45.155 --> 00:00:50.722
+Suggest reply asks the AI for a draft
+based on the chat, which you edit before
+
+13
+00:00:50.742 --> 00:00:51.642
+sending.
+
+14
+00:00:52.180 --> 00:00:56.405
+If a draft still has missing parts,
+such as a date or a link,
+
+15
+00:00:56.455 --> 00:01:00.443
+a fill-in-the-blanks dialog asks for them
+before it can go.
+
+16
+00:01:01.080 --> 00:01:04.280
+These show only while the chat's window is
+open.
+
+17
+00:01:05.076 --> 00:01:11.276
+With MCP, ask: suggest a reply in Hindi,
+and tell me which blanks are left.
+
+18
+00:01:11.938 --> 00:01:14.201
+The assistant drafts with
+marketing_suggest_social_message,
+
+19
+00:01:15.713 --> 00:01:17.301
+which uses AI.
+
+20
+00:01:17.988 --> 00:01:23.468
+marketing_send_social_chat_message asks
+you to confirm, and sends placeholders
+
+21
+00:01:23.488 --> 00:01:25.151
+only if you say so.
+
+22
+00:01:26.954 --> 00:01:32.017
+Next, AI pause banners,
+the auto-reply switch and reply options.
+
+23
+00:01:32.679 --> 00:01:34.117
+Thanks for watching.

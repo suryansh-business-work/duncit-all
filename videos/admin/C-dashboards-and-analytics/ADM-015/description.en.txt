@@ -1,0 +1,17 @@
+Real-Time Dashboard: share links and access modes
+
+A link that opens the live board for someone else. You see the Share live dashboard dialog: the name, the three access modes, the expiry, and the list of links with views. The Create link and Revoke buttons are pointed at, never pressed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:20 Who uses it
+0:24 What you can do
+0:56 Do it with MCP
+1:15 Outro
+
+MCP tools: analytics_live_dashboard_links (read-only), analytics_create_live_dashboard_link (writes), analytics_revoke_live_dashboard_link (writes)
+Sample prompt: "Create a live dashboard link called 'Board review', signed-in only, expiring in 7 days."
+
+#Duncit #Admin #RealTimeDashboard #sharelink #accessmode #expiry

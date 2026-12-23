@@ -1,0 +1,63 @@
+{
+  "id": "CRM-051",
+  "lang": "hi",
+  "duration": 96.59,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.06,
+      "text": "Communications टैब एक लीड का पूरा संपर्क इतिहास है। CRM से की गई हर कॉल और हर ईमेल यहाँ आती है, सबसे नई सबसे ऊपर।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.72,
+      "end": 24.93,
+      "text": "टीम का कोई भी देख सकता है कि किसने कब कॉल किया, कितनी देर, कितना खर्च हुआ, और सबूत के तौर पर recording।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.58,
+      "end": 31.21,
+      "text": "सेल्स के लोग follow-up से पहले, और मैनेजर जो संपर्क की गुणवत्ता देखते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.87,
+      "end": 43.11,
+      "text": "चिप सूची को छाँटते हैं: All, Email या Call, हर एक की गिनती के साथ। सर्च बॉक्स नंबर, नाम या subject से कॉल या ईमेल ढूँढता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.76,
+      "end": 59.89,
+      "text": "हर कॉल में मिलाया गया नंबर, status और carrier दिखता है, यहाँ Vobiz। नीचे कॉल करने वाला नंबर, cost, billed seconds और कॉल क्यों ख़त्म हुई, दिखता है। Player recording चलाता है, और उसके नीचे transcript है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 60.54,
+      "end": 69.46,
+      "text": "अपने फ़ोन से की गई कॉल का carrier bill नहीं होता, और जब तक CRM app से recording sync न हो, वह No recording yet दिखाती है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 70.12,
+      "end": 88.81,
+      "text": "MCP में पूछिए: पिछले 7 दिनों में इस लीड को की गई कॉलें दिखाओ। crm_communication_logs लीड, type और तारीख़ से छाँटता है, और crm_communication_log एक entry उसके transcript और सारांश के साथ खोलता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 90.47,
+      "end": 95.69,
+      "text": "अगले वीडियो में transcript और AI सारांश। धन्यवाद।"
+    }
+  ]
+}

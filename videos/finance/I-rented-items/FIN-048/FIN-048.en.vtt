@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:05.851 --> 00:00:08.751
+This is Rented Items, the Rentals board.
+
+2
+00:00:09.414 --> 00:00:14.001
+Guests can rent items for a pod,
+such as a card game or a board.
+
+3
+00:00:14.676 --> 00:00:16.676
+Each rental is one row here.
+
+4
+00:00:17.473 --> 00:00:19.060
+Why does it exist?
+
+5
+00:00:19.723 --> 00:00:23.935
+A rental has rent and a deposit,
+and it can end in a refund.
+
+6
+00:00:24.623 --> 00:00:29.341
+Finance needs to see what was paid,
+what the guest is owed and what the venue
+
+7
+00:00:29.361 --> 00:00:30.261
+earns.
+
+8
+00:00:30.820 --> 00:00:32.958
+The finance team uses it.
+
+9
+00:00:33.558 --> 00:00:36.033
+Only managers can send a refund.
+
+10
+00:00:36.835 --> 00:00:41.390
+Each row shows when it was booked,
+the item, the pod, the guest,
+
+11
+00:00:41.410 --> 00:00:43.110
+the rent and the deposit.
+
+12
+00:00:43.773 --> 00:00:48.365
+Status says how it closed,
+for example returned, or guest left the
+
+13
+00:00:48.385 --> 00:00:49.285
+pod.
+
+14
+00:00:49.673 --> 00:00:52.798
+Damage kept is what the venue kept for
+damage.
+
+15
+00:00:53.448 --> 00:00:57.828
+Then the refund columns:
+Refund eligible, Refund outstanding,
+
+16
+00:00:57.848 --> 00:01:01.823
+Refunded and Refund status,
+and Venue earns and Commission.
+
+17
+00:01:02.498 --> 00:01:04.810
+Click a row, and a drawer opens.
+
+18
+00:01:05.473 --> 00:01:08.598
+It lists the rental, with the quantity and
+rate.
+
+19
+00:01:09.273 --> 00:01:12.223
+Who rented it and the pod,
+with a link to each.
+
+20
+00:01:12.885 --> 00:01:14.585
+Where to return the item.
+
+21
+00:01:15.248 --> 00:01:19.790
+The Money section, with rent,
+deposit, commission and what the venue
+
+22
+00:01:19.810 --> 00:01:20.710
+earns.
+
+23
+00:01:21.148 --> 00:01:24.885
+The Refund section, with the amounts and
+why it needs review.
+
+24
+00:01:25.548 --> 00:01:30.010
+The Payment section, and last,
+an Activity list in time order.
+
+25
+00:01:32.346 --> 00:01:37.471
+The MCP way: ask Claude for rental
+bookings with an outstanding refund.
+
+26
+00:01:38.134 --> 00:01:41.459
+It uses venues_rental_bookings_table and
+venues_rental_booking_detail,
+
+27
+00:01:42.696 --> 00:01:45.746
+read only, with guest details masked.
+
+28
+00:01:47.541 --> 00:01:51.491
+Next, Rental refunds: why a refund needs
+review.
+
+29
+00:01:52.154 --> 00:01:53.591
+Thanks for watching.

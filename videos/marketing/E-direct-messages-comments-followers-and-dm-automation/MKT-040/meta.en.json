@@ -1,0 +1,173 @@
+{
+  "id": "MKT-040",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "The Instagram DMs chat list: search by person or message, the All, Unread, Mine and Flagged tabs, chat score and lead tags, New message with Meta's wrote-first rule, and the sidebar menu with Show unread and Mark all as read.",
+  "covers": [
+    {
+      "topic": "What the chat list is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: find the right chat fast",
+      "start": 12.8,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: daily inbox work",
+      "start": 24.6,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Search and the four tabs",
+      "start": 29.5,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "New message and the wrote-first rule",
+      "start": 44.2,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: conversations, summary, read, new message",
+      "start": 66.6,
+      "time": "1:06",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 98.13,
+  "title": "The chat list: search, tabs, filters, new message and mark all read",
+  "description": "The Instagram DMs chat list: search by person or message, the All, Unread, Mine and Flagged tabs, chat score and lead tags, New message with Meta's wrote-first rule, and the sidebar menu with Show unread and Mark all as read.",
+  "labels": [
+    "Marketing",
+    "chat list",
+    "DMs",
+    "new message",
+    "unread"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.49,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 24.31,
+      "time": "0:24",
+      "title": "Who uses it"
+    },
+    {
+      "start": 29.2,
+      "time": "0:29",
+      "title": "What you can do"
+    },
+    {
+      "start": 66.29,
+      "time": "1:06",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 90.68,
+      "time": "1:30",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_conversations_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_dm_summary",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_mark_social_conversations_read",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_send_new_social_message",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List my unread Instagram chats, newest first.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-040.en.1080p.mp4",
+    "MKT-040.en.720p.mp4",
+    "MKT-040.en.480p.mp4",
+    "MKT-040.en.360p.mp4",
+    "MKT-040.en.srt",
+    "MKT-040.en.vtt",
+    "MKT-040.en.transcript.txt",
+    "MKT-040.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-040.en.1080p.mp4",
+      "bytes": 14358929
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-040.en.720p.mp4",
+      "bytes": 6586645
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-040.en.480p.mp4",
+      "bytes": 3644288
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-040.en.360p.mp4",
+      "bytes": 2353566
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:35:17.647Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

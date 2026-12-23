@@ -1,0 +1,63 @@
+{
+  "id": "CRM-051",
+  "lang": "en",
+  "duration": 92.41,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.05,
+      "text": "The Communications tab is the full contact history of one lead. Every call and every email made from the CRM lands here, newest first."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.71,
+      "end": 23.69,
+      "text": "Anyone on the team can see who called, when, for how long and what it cost, with the recording as proof."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.34,
+      "end": 29.34,
+      "text": "Sales people before a follow-up, and managers reviewing contact quality."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.99,
+      "end": 40.76,
+      "text": "The chips filter the list: All, Email or Call, each with its count. The search box finds a call or email by number, name or subject."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.41,
+      "end": 57.45,
+      "text": "Each call shows the number dialled, the status, and the carrier, here Vobiz. Below are the calling number, the cost, the billed seconds and why the call ended. The player plays the recording, and the transcript sits under it."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 58.1,
+      "end": 66.59,
+      "text": "A call made from your own phone has no carrier bill, and shows No recording yet until a recording is synced from the CRM app."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 67.26,
+      "end": 84.49,
+      "text": "With MCP, ask: show calls to this lead in the last 7 days. crm_communication_logs filters by lead, type and dates, and crm_communication_log opens one entry with its transcript and summary. Both only read."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 86.14,
+      "end": 91.51,
+      "text": "Next, transcripts and AI summaries. Thanks for watching."
+    }
+  ]
+}

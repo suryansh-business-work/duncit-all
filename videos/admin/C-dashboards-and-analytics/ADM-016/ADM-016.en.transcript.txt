@@ -1,0 +1,21 @@
+Real-Time Dashboard: TV mode and the shared page
+ADM-016 · EN
+
+[0:05] What it is
+TV mode is a one screen board for a wall display. And a shared link opens a public view of the same board for a guest.
+
+[0:14] Why it exists
+Why? It keeps the numbers on a wall display, or in front of a guest, with no account needed.
+
+[0:22] Who uses it
+Office TVs and review meetings use it.
+
+[0:26] What you can do
+Press Open in new tab, next to Share link. It opens TV mode: the live board on a page of its own, with the filters across the top, the tiles, the charts and the members map. There is nothing to click, because it is made to be looked at.
+A share link opens a public page like this one. Password links ask for the password first, and an expired or revoked link shows a notice instead of numbers. The list of links shows each one with its views.
+
+[0:59] Do it with MCP
+Do it with MCP. Ask which live dashboard links are active, and how many views each has had. The assistant calls analytics live dashboard links, which only reads. The shared page itself is read by the screen, not by a tool.
+
+[1:18] Outro
+Thanks for watching.

@@ -3142,6 +3142,1306 @@
    "playlist_name": "Inside a lead (detail page)"
   },
   {
+   "topic": "Social chats tab",
+   "language": "en",
+   "video": "CRM-042",
+   "title": "Social chats tab",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "How a chat is matched",
+   "language": "en",
+   "video": "CRM-042",
+   "title": "Social chats tab",
+   "start": 24.2,
+   "time": "0:24",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Communications tab",
+   "language": "en",
+   "video": "CRM-042",
+   "title": "Social chats tab",
+   "start": 36,
+   "time": "0:36",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: social chats",
+   "language": "en",
+   "video": "CRM-042",
+   "title": "Social chats tab",
+   "start": 44.6,
+   "time": "0:44",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Social chats टैब",
+   "language": "hi",
+   "video": "CRM-042",
+   "title": "सोशल चैट टैब",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "चैट कैसे मिलाई जाती है",
+   "language": "hi",
+   "video": "CRM-042",
+   "title": "सोशल चैट टैब",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Communications टैब",
+   "language": "hi",
+   "video": "CRM-042",
+   "title": "सोशल चैट टैब",
+   "start": 38.1,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: सोशल चैट",
+   "language": "hi",
+   "video": "CRM-042",
+   "title": "सोशल चैट टैब",
+   "start": 47.1,
+   "time": "0:47",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Linked hosts",
+   "language": "en",
+   "video": "CRM-043",
+   "title": "Linked hosts and Custom fields tabs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Linked hosts tab",
+   "language": "en",
+   "video": "CRM-043",
+   "title": "Linked hosts and Custom fields tabs",
+   "start": 27.1,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Custom fields tab",
+   "language": "en",
+   "video": "CRM-043",
+   "title": "Linked hosts and Custom fields tabs",
+   "start": 37,
+   "time": "0:37",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: custom fields",
+   "language": "en",
+   "video": "CRM-043",
+   "title": "Linked hosts and Custom fields tabs",
+   "start": 49.1,
+   "time": "0:49",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Linked hosts",
+   "language": "hi",
+   "video": "CRM-043",
+   "title": "लिंक्ड होस्ट और कस्टम फील्ड टैब",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Linked hosts टैब",
+   "language": "hi",
+   "video": "CRM-043",
+   "title": "लिंक्ड होस्ट और कस्टम फील्ड टैब",
+   "start": 30.4,
+   "time": "0:30",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Custom fields टैब",
+   "language": "hi",
+   "video": "CRM-043",
+   "title": "लिंक्ड होस्ट और कस्टम फील्ड टैब",
+   "start": 40.4,
+   "time": "0:40",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: custom fields",
+   "language": "hi",
+   "video": "CRM-043",
+   "title": "लिंक्ड होस्ट और कस्टम फील्ड टैब",
+   "start": 51.9,
+   "time": "0:51",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Nearby tab",
+   "language": "en",
+   "video": "CRM-044",
+   "title": "Nearby tab on a lead",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Pick an address and radius",
+   "language": "en",
+   "video": "CRM-044",
+   "title": "Nearby tab on a lead",
+   "start": 29.4,
+   "time": "0:29",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Shortlists and PDF",
+   "language": "en",
+   "video": "CRM-044",
+   "title": "Nearby tab on a lead",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: nearby partners",
+   "language": "en",
+   "video": "CRM-044",
+   "title": "Nearby tab on a lead",
+   "start": 46.7,
+   "time": "0:46",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Nearby टैब",
+   "language": "hi",
+   "video": "CRM-044",
+   "title": "लीड पर नियरबाय टैब",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "पता और radius चुनना",
+   "language": "hi",
+   "video": "CRM-044",
+   "title": "लीड पर नियरबाय टैब",
+   "start": 32.5,
+   "time": "0:32",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Shortlists और PDF",
+   "language": "hi",
+   "video": "CRM-044",
+   "title": "लीड पर नियरबाय टैब",
+   "start": 41.3,
+   "time": "0:41",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: पास के partners",
+   "language": "hi",
+   "video": "CRM-044",
+   "title": "लीड पर नियरबाय टैब",
+   "start": 50.6,
+   "time": "0:50",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Strategic Network tab",
+   "language": "en",
+   "video": "CRM-045",
+   "title": "Strategic Network tab",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Not researched yet",
+   "language": "en",
+   "video": "CRM-045",
+   "title": "Strategic Network tab",
+   "start": 25.8,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Location and Open in Strategic Onboarding",
+   "language": "en",
+   "video": "CRM-045",
+   "title": "Strategic Network tab",
+   "start": 37,
+   "time": "0:37",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: connections with evidence",
+   "language": "en",
+   "video": "CRM-045",
+   "title": "Strategic Network tab",
+   "start": 47.1,
+   "time": "0:47",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Strategic Network टैब",
+   "language": "hi",
+   "video": "CRM-045",
+   "title": "स्ट्रैटेजिक नेटवर्क टैब",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "अभी research नहीं हुई",
+   "language": "hi",
+   "video": "CRM-045",
+   "title": "स्ट्रैटेजिक नेटवर्क टैब",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Location और Open in Strategic Onboarding",
+   "language": "hi",
+   "video": "CRM-045",
+   "title": "स्ट्रैटेजिक नेटवर्क टैब",
+   "start": 41.1,
+   "time": "0:41",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: evidence के साथ connections",
+   "language": "hi",
+   "video": "CRM-045",
+   "title": "स्ट्रैटेजिक नेटवर्क टैब",
+   "start": 52.1,
+   "time": "0:52",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "The call window",
+   "language": "en",
+   "video": "CRM-046",
+   "title": "Start a call from the call window",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Open it from the Call button",
+   "language": "en",
+   "video": "CRM-046",
+   "title": "Start a call from the call window",
+   "start": 29.8,
+   "time": "0:29",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Talk from browser or phone",
+   "language": "en",
+   "video": "CRM-046",
+   "title": "Start a call from the call window",
+   "start": 53.7,
+   "time": "0:53",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Start Call and the window controls",
+   "language": "en",
+   "video": "CRM-046",
+   "title": "Start a call from the call window",
+   "start": 72.1,
+   "time": "1:12",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: call a lead",
+   "language": "en",
+   "video": "CRM-046",
+   "title": "Start a call from the call window",
+   "start": 90.2,
+   "time": "1:30",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Call window",
+   "language": "hi",
+   "video": "CRM-046",
+   "title": "कॉल विंडो से कॉल शुरू करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Call बटन से खोलें",
+   "language": "hi",
+   "video": "CRM-046",
+   "title": "कॉल विंडो से कॉल शुरू करें",
+   "start": 32.8,
+   "time": "0:32",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Browser या फ़ोन से बात",
+   "language": "hi",
+   "video": "CRM-046",
+   "title": "कॉल विंडो से कॉल शुरू करें",
+   "start": 44.6,
+   "time": "0:44",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Start Call और window के बटन",
+   "language": "hi",
+   "video": "CRM-046",
+   "title": "कॉल विंडो से कॉल शुरू करें",
+   "start": 65.9,
+   "time": "1:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: लीड को कॉल",
+   "language": "hi",
+   "video": "CRM-046",
+   "title": "कॉल विंडो से कॉल शुरू करें",
+   "start": 86.6,
+   "time": "1:26",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Live call controls",
+   "language": "en",
+   "video": "CRM-047",
+   "title": "During and after a call: mute, hold, hang up, log",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Mute, Hold, End call",
+   "language": "en",
+   "video": "CRM-047",
+   "title": "During and after a call: mute, hold, hang up, log",
+   "start": 28.7,
+   "time": "0:28",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Minimise and the close warning",
+   "language": "en",
+   "video": "CRM-047",
+   "title": "During and after a call: mute, hold, hang up, log",
+   "start": 48.3,
+   "time": "0:48",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "The finished call in Communications",
+   "language": "en",
+   "video": "CRM-047",
+   "title": "During and after a call: mute, hold, hang up, log",
+   "start": 61.7,
+   "time": "1:01",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: hold a live call",
+   "language": "en",
+   "video": "CRM-047",
+   "title": "During and after a call: mute, hold, hang up, log",
+   "start": 74.8,
+   "time": "1:14",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "चालू कॉल के बटन",
+   "language": "hi",
+   "video": "CRM-047",
+   "title": "कॉल के दौरान और बाद: म्यूट, होल्ड, हैंग अप, लॉग",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Mute, Hold, End call",
+   "language": "hi",
+   "video": "CRM-047",
+   "title": "कॉल के दौरान और बाद: म्यूट, होल्ड, हैंग अप, लॉग",
+   "start": 29.3,
+   "time": "0:29",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Minimise और बंद करने की चेतावनी",
+   "language": "hi",
+   "video": "CRM-047",
+   "title": "कॉल के दौरान और बाद: म्यूट, होल्ड, हैंग अप, लॉग",
+   "start": 50.3,
+   "time": "0:50",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Communications में ख़त्म हुई कॉल",
+   "language": "hi",
+   "video": "CRM-047",
+   "title": "कॉल के दौरान और बाद: म्यूट, होल्ड, हैंग अप, लॉग",
+   "start": 64.7,
+   "time": "1:04",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: चालू कॉल होल्ड",
+   "language": "hi",
+   "video": "CRM-047",
+   "title": "कॉल के दौरान और बाद: म्यूट, होल्ड, हैंग अप, लॉग",
+   "start": 77,
+   "time": "1:17",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "What an AI call is",
+   "language": "en",
+   "video": "CRM-048",
+   "title": "AI Call: prompt, voice and a live AI call",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Open AI Call and pick a prompt",
+   "language": "en",
+   "video": "CRM-048",
+   "title": "AI Call: prompt, voice and a live AI call",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Voice, model and price",
+   "language": "en",
+   "video": "CRM-048",
+   "title": "AI Call: prompt, voice and a live AI call",
+   "start": 40.6,
+   "time": "0:40",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Start AI call",
+   "language": "en",
+   "video": "CRM-048",
+   "title": "AI Call: prompt, voice and a live AI call",
+   "start": 60.8,
+   "time": "1:00",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: start an AI call",
+   "language": "en",
+   "video": "CRM-048",
+   "title": "AI Call: prompt, voice and a live AI call",
+   "start": 73.1,
+   "time": "1:13",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "AI कॉल क्या है",
+   "language": "hi",
+   "video": "CRM-048",
+   "title": "AI कॉल: प्रॉम्प्ट, आवाज़ और लाइव AI कॉल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "AI Call खोलें और prompt चुनें",
+   "language": "hi",
+   "video": "CRM-048",
+   "title": "AI कॉल: प्रॉम्प्ट, आवाज़ और लाइव AI कॉल",
+   "start": 30.4,
+   "time": "0:30",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "आवाज़, मॉडल और क़ीमत",
+   "language": "hi",
+   "video": "CRM-048",
+   "title": "AI कॉल: प्रॉम्प्ट, आवाज़ और लाइव AI कॉल",
+   "start": 44.1,
+   "time": "0:44",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Start AI call",
+   "language": "hi",
+   "video": "CRM-048",
+   "title": "AI कॉल: प्रॉम्प्ट, आवाज़ और लाइव AI कॉल",
+   "start": 66.4,
+   "time": "1:06",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: AI कॉल शुरू करें",
+   "language": "hi",
+   "video": "CRM-048",
+   "title": "AI कॉल: प्रॉम्प्ट, आवाज़ और लाइव AI कॉल",
+   "start": 80.3,
+   "time": "1:20",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "The compose window",
+   "language": "en",
+   "video": "CRM-049",
+   "title": "Email a lead from the CRM",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Provider, To and the email check",
+   "language": "en",
+   "video": "CRM-049",
+   "title": "Email a lead from the CRM",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Template, Simple Text, Rich Text",
+   "language": "en",
+   "video": "CRM-049",
+   "title": "Email a lead from the CRM",
+   "start": 56.6,
+   "time": "0:56",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Send and the status badge",
+   "language": "en",
+   "video": "CRM-049",
+   "title": "Email a lead from the CRM",
+   "start": 73.2,
+   "time": "1:13",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: email a lead",
+   "language": "en",
+   "video": "CRM-049",
+   "title": "Email a lead from the CRM",
+   "start": 84.8,
+   "time": "1:24",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Compose window",
+   "language": "hi",
+   "video": "CRM-049",
+   "title": "CRM से लीड को ईमेल करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Provider, To और ईमेल जाँच",
+   "language": "hi",
+   "video": "CRM-049",
+   "title": "CRM से लीड को ईमेल करें",
+   "start": 30.1,
+   "time": "0:30",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Template, Simple Text, Rich Text",
+   "language": "hi",
+   "video": "CRM-049",
+   "title": "CRM से लीड को ईमेल करें",
+   "start": 51.4,
+   "time": "0:51",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Send और status badge",
+   "language": "hi",
+   "video": "CRM-049",
+   "title": "CRM से लीड को ईमेल करें",
+   "start": 69.8,
+   "time": "1:09",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: लीड को ईमेल",
+   "language": "hi",
+   "video": "CRM-049",
+   "title": "CRM से लीड को ईमेल करें",
+   "start": 81.7,
+   "time": "1:21",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "WhatsApp from the lead header",
+   "language": "en",
+   "video": "CRM-050",
+   "title": "WhatsApp from a lead",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "The wa.me chat",
+   "language": "en",
+   "video": "CRM-050",
+   "title": "WhatsApp from a lead",
+   "start": 26.1,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Check on WhatsApp",
+   "language": "en",
+   "video": "CRM-050",
+   "title": "WhatsApp from a lead",
+   "start": 40.8,
+   "time": "0:40",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: check and send",
+   "language": "en",
+   "video": "CRM-050",
+   "title": "WhatsApp from a lead",
+   "start": 68.4,
+   "time": "1:08",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "लीड header से WhatsApp",
+   "language": "hi",
+   "video": "CRM-050",
+   "title": "लीड से WhatsApp",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "wa.me chat",
+   "language": "hi",
+   "video": "CRM-050",
+   "title": "लीड से WhatsApp",
+   "start": 27.8,
+   "time": "0:27",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Check on WhatsApp",
+   "language": "hi",
+   "video": "CRM-050",
+   "title": "लीड से WhatsApp",
+   "start": 43.3,
+   "time": "0:43",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: जाँच और भेजना",
+   "language": "hi",
+   "video": "CRM-050",
+   "title": "लीड से WhatsApp",
+   "start": 68.4,
+   "time": "1:08",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Communication Log",
+   "language": "en",
+   "video": "CRM-051",
+   "title": "Communications tab: call and email log, recordings",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Filters and search",
+   "language": "en",
+   "video": "CRM-051",
+   "title": "Communications tab: call and email log, recordings",
+   "start": 30,
+   "time": "0:29",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "One call: status, cost, recording",
+   "language": "en",
+   "video": "CRM-051",
+   "title": "Communications tab: call and email log, recordings",
+   "start": 41.4,
+   "time": "0:41",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Calls without a recording",
+   "language": "en",
+   "video": "CRM-051",
+   "title": "Communications tab: call and email log, recordings",
+   "start": 58.1,
+   "time": "0:58",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: recent calls",
+   "language": "en",
+   "video": "CRM-051",
+   "title": "Communications tab: call and email log, recordings",
+   "start": 67.3,
+   "time": "1:07",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Communication Log",
+   "language": "hi",
+   "video": "CRM-051",
+   "title": "कम्युनिकेशन टैब: कॉल और ईमेल लॉग, रिकॉर्डिंग",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "फ़िल्टर और सर्च",
+   "language": "hi",
+   "video": "CRM-051",
+   "title": "कम्युनिकेशन टैब: कॉल और ईमेल लॉग, रिकॉर्डिंग",
+   "start": 31.9,
+   "time": "0:31",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "एक कॉल: status, cost, recording",
+   "language": "hi",
+   "video": "CRM-051",
+   "title": "कम्युनिकेशन टैब: कॉल और ईमेल लॉग, रिकॉर्डिंग",
+   "start": 43.8,
+   "time": "0:43",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "बिना recording वाली कॉल",
+   "language": "hi",
+   "video": "CRM-051",
+   "title": "कम्युनिकेशन टैब: कॉल और ईमेल लॉग, रिकॉर्डिंग",
+   "start": 60.5,
+   "time": "1:00",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: हाल की कॉलें",
+   "language": "hi",
+   "video": "CRM-051",
+   "title": "कम्युनिकेशन टैब: कॉल और ईमेल लॉग, रिकॉर्डिंग",
+   "start": 70.1,
+   "time": "1:10",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Transcript and AI summary",
+   "language": "en",
+   "video": "CRM-052",
+   "title": "Transcript, AI summary and follow-up reminder",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Reading the summary",
+   "language": "en",
+   "video": "CRM-052",
+   "title": "Transcript, AI summary and follow-up reminder",
+   "start": 28,
+   "time": "0:28",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Retry summary and Get transcript",
+   "language": "en",
+   "video": "CRM-052",
+   "title": "Transcript, AI summary and follow-up reminder",
+   "start": 40.4,
+   "time": "0:40",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Follow-up reminder",
+   "language": "en",
+   "video": "CRM-052",
+   "title": "Transcript, AI summary and follow-up reminder",
+   "start": 58.1,
+   "time": "0:58",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: summarise and remind",
+   "language": "en",
+   "video": "CRM-052",
+   "title": "Transcript, AI summary and follow-up reminder",
+   "start": 72.5,
+   "time": "1:12",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Transcript और AI सारांश",
+   "language": "hi",
+   "video": "CRM-052",
+   "title": "ट्रांसक्रिप्ट, AI सारांश और फ़ॉलो-अप रिमाइंडर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "सारांश पढ़ना",
+   "language": "hi",
+   "video": "CRM-052",
+   "title": "ट्रांसक्रिप्ट, AI सारांश और फ़ॉलो-अप रिमाइंडर",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Retry summary और Get transcript",
+   "language": "hi",
+   "video": "CRM-052",
+   "title": "ट्रांसक्रिप्ट, AI सारांश और फ़ॉलो-अप रिमाइंडर",
+   "start": 42.7,
+   "time": "0:42",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Follow-up reminder",
+   "language": "hi",
+   "video": "CRM-052",
+   "title": "ट्रांसक्रिप्ट, AI सारांश और फ़ॉलो-अप रिमाइंडर",
+   "start": 61,
+   "time": "1:01",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: सारांश और रिमाइंडर",
+   "language": "hi",
+   "video": "CRM-052",
+   "title": "ट्रांसक्रिप्ट, AI सारांश और फ़ॉलो-अप रिमाइंडर",
+   "start": 76.1,
+   "time": "1:16",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "The Ask AI drawer",
+   "language": "en",
+   "video": "CRM-053",
+   "title": "Ask AI about a lead: chat with context",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "What the assistant knows",
+   "language": "en",
+   "video": "CRM-053",
+   "title": "Ask AI about a lead: chat with context",
+   "start": 24.1,
+   "time": "0:24",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Ask a question",
+   "language": "en",
+   "video": "CRM-053",
+   "title": "Ask AI about a lead: chat with context",
+   "start": 35.2,
+   "time": "0:35",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Voice typing and a new conversation",
+   "language": "en",
+   "video": "CRM-053",
+   "title": "Ask AI about a lead: chat with context",
+   "start": 59,
+   "time": "0:59",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: ask about a lead",
+   "language": "en",
+   "video": "CRM-053",
+   "title": "Ask AI about a lead: chat with context",
+   "start": 71.6,
+   "time": "1:11",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Ask AI ड्रॉअर",
+   "language": "hi",
+   "video": "CRM-053",
+   "title": "लीड के बारे में AI से पूछें: संदर्भ के साथ चैट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Assistant क्या जानता है",
+   "language": "hi",
+   "video": "CRM-053",
+   "title": "लीड के बारे में AI से पूछें: संदर्भ के साथ चैट",
+   "start": 25.1,
+   "time": "0:25",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "सवाल पूछें",
+   "language": "hi",
+   "video": "CRM-053",
+   "title": "लीड के बारे में AI से पूछें: संदर्भ के साथ चैट",
+   "start": 37.2,
+   "time": "0:37",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "बोलकर लिखना और नई बातचीत",
+   "language": "hi",
+   "video": "CRM-053",
+   "title": "लीड के बारे में AI से पूछें: संदर्भ के साथ चैट",
+   "start": 59.8,
+   "time": "0:59",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: लीड के बारे में पूछें",
+   "language": "hi",
+   "video": "CRM-053",
+   "title": "लीड के बारे में AI से पूछें: संदर्भ के साथ चैट",
+   "start": 73.4,
+   "time": "1:13",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "What Email Verifier does",
+   "language": "en",
+   "video": "CRM-096",
+   "title": "Email Verifier: single check",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Check one email and Verify",
+   "language": "en",
+   "video": "CRM-096",
+   "title": "Email Verifier: single check",
+   "start": 27.8,
+   "time": "0:27",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Verification history",
+   "language": "en",
+   "video": "CRM-096",
+   "title": "Email Verifier: single check",
+   "start": 49.3,
+   "time": "0:49",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "The four statuses",
+   "language": "en",
+   "video": "CRM-096",
+   "title": "Email Verifier: single check",
+   "start": 67.7,
+   "time": "1:07",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "MCP: verify one address",
+   "language": "en",
+   "video": "CRM-096",
+   "title": "Email Verifier: single check",
+   "start": 89.1,
+   "time": "1:29",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Email Verifier क्या करता है",
+   "language": "hi",
+   "video": "CRM-096",
+   "title": "ईमेल वेरिफायर: सिंगल चेक",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Check one email और Verify",
+   "language": "hi",
+   "video": "CRM-096",
+   "title": "ईमेल वेरिफायर: सिंगल चेक",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Verification history",
+   "language": "hi",
+   "video": "CRM-096",
+   "title": "ईमेल वेरिफायर: सिंगल चेक",
+   "start": 52.8,
+   "time": "0:52",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "चार statuses",
+   "language": "hi",
+   "video": "CRM-096",
+   "title": "ईमेल वेरिफायर: सिंगल चेक",
+   "start": 72.2,
+   "time": "1:12",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "MCP: एक address verify करना",
+   "language": "hi",
+   "video": "CRM-096",
+   "title": "ईमेल वेरिफायर: सिंगल चेक",
+   "start": 97.9,
+   "time": "1:37",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "What bulk check does",
+   "language": "en",
+   "video": "CRM-097",
+   "title": "Email Verifier: bulk upload and history",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Choose CSV file and the file rules",
+   "language": "en",
+   "video": "CRM-097",
+   "title": "Email Verifier: bulk upload and history",
+   "start": 26.2,
+   "time": "0:26",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "The history table and toolbar",
+   "language": "en",
+   "video": "CRM-097",
+   "title": "Email Verifier: bulk upload and history",
+   "start": 47,
+   "time": "0:46",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Filters: Status, Source, dates",
+   "language": "en",
+   "video": "CRM-097",
+   "title": "Email Verifier: bulk upload and history",
+   "start": 65.7,
+   "time": "1:05",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "MCP: bulk check and history",
+   "language": "en",
+   "video": "CRM-097",
+   "title": "Email Verifier: bulk upload and history",
+   "start": 79.5,
+   "time": "1:19",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Bulk check क्या करता है",
+   "language": "hi",
+   "video": "CRM-097",
+   "title": "ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Choose CSV file और file के नियम",
+   "language": "hi",
+   "video": "CRM-097",
+   "title": "ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "History table और toolbar",
+   "language": "hi",
+   "video": "CRM-097",
+   "title": "ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री",
+   "start": 48.2,
+   "time": "0:48",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Filters: Status, Source, dates",
+   "language": "hi",
+   "video": "CRM-097",
+   "title": "ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री",
+   "start": 66.8,
+   "time": "1:06",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "MCP: bulk check और history",
+   "language": "hi",
+   "video": "CRM-097",
+   "title": "ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री",
+   "start": 80.3,
+   "time": "1:20",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
    "topic": "Move leads",
    "language": "en",
    "video": "CRM-098",
@@ -3382,6 +4682,126 @@
    "playlist_name": "Reminders"
   },
   {
+   "topic": "Reminders you add yourself",
+   "language": "en",
+   "video": "CRM-100",
+   "title": "Reminders: add, edit, done, delete",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "The New reminder form",
+   "language": "en",
+   "video": "CRM-100",
+   "title": "Reminders: add, edit, done, delete",
+   "start": 27.7,
+   "time": "0:27",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "The reminder drawer and Open lead",
+   "language": "en",
+   "video": "CRM-100",
+   "title": "Reminders: add, edit, done, delete",
+   "start": 49.1,
+   "time": "0:49",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "Edit a reminder",
+   "language": "en",
+   "video": "CRM-100",
+   "title": "Reminders: add, edit, done, delete",
+   "start": 62.6,
+   "time": "1:02",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "Mark done and Delete",
+   "language": "en",
+   "video": "CRM-100",
+   "title": "Reminders: add, edit, done, delete",
+   "start": 76.7,
+   "time": "1:16",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "MCP: create, update, done, delete",
+   "language": "en",
+   "video": "CRM-100",
+   "title": "Reminders: add, edit, done, delete",
+   "start": 90.1,
+   "time": "1:30",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "आपके अपने reminders",
+   "language": "hi",
+   "video": "CRM-100",
+   "title": "रिमाइंडर: जोड़ें, एडिट, डन, डिलीट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "New reminder form",
+   "language": "hi",
+   "video": "CRM-100",
+   "title": "रिमाइंडर: जोड़ें, एडिट, डन, डिलीट",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "Reminder drawer और Open lead",
+   "language": "hi",
+   "video": "CRM-100",
+   "title": "रिमाइंडर: जोड़ें, एडिट, डन, डिलीट",
+   "start": 51.3,
+   "time": "0:51",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "Reminder edit करना",
+   "language": "hi",
+   "video": "CRM-100",
+   "title": "रिमाइंडर: जोड़ें, एडिट, डन, डिलीट",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "Mark done और Delete",
+   "language": "hi",
+   "video": "CRM-100",
+   "title": "रिमाइंडर: जोड़ें, एडिट, डन, डिलीट",
+   "start": 81.9,
+   "time": "1:21",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
+   "topic": "MCP: create, update, done, delete",
+   "language": "hi",
+   "video": "CRM-100",
+   "title": "रिमाइंडर: जोड़ें, एडिट, डन, डिलीट",
+   "start": 97,
+   "time": "1:36",
+   "playlist": "K",
+   "playlist_name": "Reminders"
+  },
+  {
    "topic": "The catalogue",
    "language": "en",
    "video": "CRM-101",
@@ -3498,6 +4918,126 @@
    "title": "सर्विसेज़ ऑफर्ड कैटलॉग",
    "start": 107.1,
    "time": "1:47",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Amenities and Event Suitability",
+   "language": "en",
+   "video": "CRM-102",
+   "title": "Venue amenities and event suitability options",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "The amenities list and search",
+   "language": "en",
+   "video": "CRM-102",
+   "title": "Venue amenities and event suitability options",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Add amenity row",
+   "language": "en",
+   "video": "CRM-102",
+   "title": "Venue amenities and event suitability options",
+   "start": 46.2,
+   "time": "0:46",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Active, edit and delete",
+   "language": "en",
+   "video": "CRM-102",
+   "title": "Venue amenities and event suitability options",
+   "start": 63.6,
+   "time": "1:03",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Event Suitability",
+   "language": "en",
+   "video": "CRM-102",
+   "title": "Venue amenities and event suitability options",
+   "start": 86.6,
+   "time": "1:26",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "MCP: list, create, update, delete",
+   "language": "en",
+   "video": "CRM-102",
+   "title": "Venue amenities and event suitability options",
+   "start": 101.7,
+   "time": "1:41",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Amenities और Event Suitability",
+   "language": "hi",
+   "video": "CRM-102",
+   "title": "वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Amenities list और search",
+   "language": "hi",
+   "video": "CRM-102",
+   "title": "वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी",
+   "start": 31.4,
+   "time": "0:31",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Add amenity row",
+   "language": "hi",
+   "video": "CRM-102",
+   "title": "वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी",
+   "start": 49,
+   "time": "0:49",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Active, edit और delete",
+   "language": "hi",
+   "video": "CRM-102",
+   "title": "वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Event Suitability",
+   "language": "hi",
+   "video": "CRM-102",
+   "title": "वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी",
+   "start": 89.4,
+   "time": "1:29",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "MCP: list, create, update, delete",
+   "language": "hi",
+   "video": "CRM-102",
+   "title": "वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी",
+   "start": 104.7,
+   "time": "1:44",
    "playlist": "L",
    "playlist_name": "Data and settings"
   },
@@ -4442,6 +5982,106 @@
    "playlist_name": "Email templates"
   },
   {
+   "topic": "Email settings, Prompt Injection tab",
+   "language": "en",
+   "video": "CRM-111",
+   "title": "Email settings: AI prompts",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Instructions for the AI",
+   "language": "en",
+   "video": "CRM-111",
+   "title": "Email settings: AI prompts",
+   "start": 42.7,
+   "time": "0:42",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Reset to default and Save prompt",
+   "language": "en",
+   "video": "CRM-111",
+   "title": "Email settings: AI prompts",
+   "start": 63.8,
+   "time": "1:03",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Request format and placeholders",
+   "language": "en",
+   "video": "CRM-111",
+   "title": "Email settings: AI prompts",
+   "start": 77.6,
+   "time": "1:17",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: read, update, reset the AI prompts",
+   "language": "en",
+   "video": "CRM-111",
+   "title": "Email settings: AI prompts",
+   "start": 95.9,
+   "time": "1:35",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Email settings, Prompt Injection tab",
+   "language": "hi",
+   "video": "CRM-111",
+   "title": "ईमेल सेटिंग: AI प्रॉम्प्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Instructions for the AI",
+   "language": "hi",
+   "video": "CRM-111",
+   "title": "ईमेल सेटिंग: AI प्रॉम्प्ट",
+   "start": 45,
+   "time": "0:45",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Reset to default और Save prompt",
+   "language": "hi",
+   "video": "CRM-111",
+   "title": "ईमेल सेटिंग: AI प्रॉम्प्ट",
+   "start": 66.5,
+   "time": "1:06",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Request format और placeholders",
+   "language": "hi",
+   "video": "CRM-111",
+   "title": "ईमेल सेटिंग: AI प्रॉम्प्ट",
+   "start": 81.4,
+   "time": "1:21",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: AI prompts पढ़ना, update, reset",
+   "language": "hi",
+   "video": "CRM-111",
+   "title": "ईमेल सेटिंग: AI प्रॉम्प्ट",
+   "start": 99.8,
+   "time": "1:39",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
    "topic": "Static Content list",
    "language": "en",
    "video": "CRM-112",
@@ -5000,6 +6640,106 @@
    "time": "1:36",
    "playlist": "N",
    "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Download CRM App page",
+   "language": "en",
+   "video": "CRM-117",
+   "title": "Download and install the CRM app",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Android build: APK, AAB and details",
+   "language": "en",
+   "video": "CRM-117",
+   "title": "Download and install the CRM app",
+   "start": 36,
+   "time": "0:36",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Copy link and install on Android",
+   "language": "en",
+   "video": "CRM-117",
+   "title": "Download and install the CRM app",
+   "start": 50.5,
+   "time": "0:50",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "iPhone build and TestFlight",
+   "language": "en",
+   "video": "CRM-117",
+   "title": "Download and install the CRM app",
+   "start": 67.6,
+   "time": "1:07",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "MCP: newest build",
+   "language": "en",
+   "video": "CRM-117",
+   "title": "Download and install the CRM app",
+   "start": 85.4,
+   "time": "1:25",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Download CRM App पेज",
+   "language": "hi",
+   "video": "CRM-117",
+   "title": "CRM ऐप डाउनलोड और इंस्टॉल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Android build: APK, AAB और जानकारी",
+   "language": "hi",
+   "video": "CRM-117",
+   "title": "CRM ऐप डाउनलोड और इंस्टॉल",
+   "start": 36,
+   "time": "0:36",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "Copy link और Android पर install",
+   "language": "hi",
+   "video": "CRM-117",
+   "title": "CRM ऐप डाउनलोड और इंस्टॉल",
+   "start": 50.8,
+   "time": "0:50",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "iPhone build और TestFlight",
+   "language": "hi",
+   "video": "CRM-117",
+   "title": "CRM ऐप डाउनलोड और इंस्टॉल",
+   "start": 69.1,
+   "time": "1:09",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
+  },
+  {
+   "topic": "MCP: सबसे नया build",
+   "language": "hi",
+   "video": "CRM-117",
+   "title": "CRM ऐप डाउनलोड और इंस्टॉल",
+   "start": 86.3,
+   "time": "1:26",
+   "playlist": "O",
+   "playlist_name": "CRM mobile app"
   },
   {
    "topic": "Sign-in security switch",

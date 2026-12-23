@@ -1,0 +1,171 @@
+{
+  "id": "ONB-085",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "Verification, content and settings"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "New question opens a dialog to add a question and its answer. The same dialog edits one that already exists.",
+  "covers": [
+    {
+      "topic": "The new question dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: good answers cut repeat questions",
+      "start": 15,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Kind, question, answer and tags",
+      "start": 23.7,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "Save, edit and delete",
+      "start": 45.7,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_create_onboarding_question, onboarding_update_onboarding_question, onboarding_delete_onboarding_question",
+      "start": 78,
+      "time": "1:18",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 102.4,
+  "title": "Adding and editing an onboarding question",
+  "description": "New question opens a dialog to add a question and its answer. The same dialog edits one that already exists.",
+  "labels": [
+    "Onboarding",
+    "Onboarding Questions",
+    "form",
+    "create",
+    "edit",
+    "delete"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.71,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.94,
+      "time": "0:20",
+      "title": "What it is used for"
+    },
+    {
+      "start": 23.39,
+      "time": "0:23",
+      "title": "What you can do"
+    },
+    {
+      "start": 77.71,
+      "time": "1:17",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 97.52,
+      "time": "1:37",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_create_onboarding_question",
+      "mode": "W"
+    },
+    {
+      "name": "onboarding_update_onboarding_question",
+      "mode": "W"
+    },
+    {
+      "name": "onboarding_delete_onboarding_question",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add a General question 'How long does host approval take' with the answer 'Usually 3 working days'.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ONB-085.en.1080p.mp4",
+    "ONB-085.en.720p.mp4",
+    "ONB-085.en.480p.mp4",
+    "ONB-085.en.360p.mp4",
+    "ONB-085.en.srt",
+    "ONB-085.en.vtt",
+    "ONB-085.en.transcript.txt",
+    "ONB-085.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-085.en.1080p.mp4",
+      "bytes": 13662266
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-085.en.720p.mp4",
+      "bytes": 6346820
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-085.en.480p.mp4",
+      "bytes": 3554264
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-085.en.360p.mp4",
+      "bytes": 2263260
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#0 hover: not found: {\"text\":\"Kind\",\"nth\":0,\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:11:32.367Z",
+  "playlist_dir": "K-verification-content-and-settings"
+}

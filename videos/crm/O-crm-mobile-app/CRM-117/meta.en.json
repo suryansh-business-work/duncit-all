@@ -1,0 +1,160 @@
+{
+  "id": "CRM-117",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "O",
+    "name": "CRM mobile app"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Find the newest CRM app build and install it on Android or iPhone.",
+  "covers": [
+    {
+      "topic": "Download CRM App page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Android build: APK, AAB and details",
+      "start": 36,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "Copy link and install on Android",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s05"
+    },
+    {
+      "topic": "iPhone build and TestFlight",
+      "start": 67.6,
+      "time": "1:07",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: newest build",
+      "start": 85.4,
+      "time": "1:25",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 105.33,
+  "title": "Download and install the CRM app",
+  "description": "The Download CRM App page gives the newest Duncit CRM builds: an APK and an AAB for Android and an IPA for iPhone, each with its version, build number, size and build date, a Copy link button, and the install steps for each phone.",
+  "labels": [
+    "CRM",
+    "CRM mobile app",
+    "download",
+    "APK",
+    "iPhone",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.5,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 29.3,
+      "time": "0:29",
+      "title": "Who uses it"
+    },
+    {
+      "start": 35.7,
+      "time": "0:35",
+      "title": "What you can do"
+    },
+    {
+      "start": 85.05,
+      "time": "1:25",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 97.92,
+      "time": "1:37",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "tech_crm_app_download",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "What is the newest CRM app build?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-117.en.1080p.mp4",
+    "CRM-117.en.720p.mp4",
+    "CRM-117.en.480p.mp4",
+    "CRM-117.en.360p.mp4",
+    "CRM-117.en.srt",
+    "CRM-117.en.vtt",
+    "CRM-117.en.transcript.txt",
+    "CRM-117.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-117.en.1080p.mp4",
+      "bytes": 16465308
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-117.en.720p.mp4",
+      "bytes": 7484431
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-117.en.480p.mp4",
+      "bytes": 4031095
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-117.en.360p.mp4",
+      "bytes": 2563471
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Nothing was downloaded: the Download buttons were only pointed at. Production has one Android build and one iPhone build (version 1.1.44); no staging build exists yet, so no staging card is shown."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:42:22.684Z",
+  "playlist_dir": "O-crm-mobile-app"
+}

@@ -1,0 +1,17 @@
+Dashboard: status cards, trend chart and widget layout
+
+The lower half of the Dashboard: the Hosts, Venues and Brands by status cards, the six month onboarding trend, and how widgets can be moved and resized. You also see the prompt that reads the same breakdown.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:25 What it is used for
+0:28 What you can do
+0:55 Do it with MCP
+1:12 Outro
+
+MCP tools: hosts_hosts_table (read-only), venues_venues_table (read-only), partner_brand_ecomm_brands_table (read-only)
+Sample prompt: "Show hosts and venues by status (draft, submitted, approved, rejected) and which month had the most new hosts."
+
+#Duncit #Onboarding #dashboard #status #trendchart #widgets

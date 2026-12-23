@@ -1,0 +1,17 @@
+Start a call from the call window
+
+The Call button on a lead opens a floating call window: the carrier, where you talk from (this browser or your phone), microphone and speaker, the number the lead sees, and the Recorded and Live transcript chips. Start Call is only pointed at; no call is placed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:23 Who uses it
+0:29 What you can do
+1:29 Do it with MCP
+1:49 Outro
+
+MCP tools: crm_crm_call_setup (read-only), crm_call_venue_lead_contact (writes), crm_start_crm_portal_call (writes)
+Sample prompt: "Call the owner of this venue lead."
+
+#Duncit #CRM #calling #callwindow #Vobiz #browsercalling #MCP

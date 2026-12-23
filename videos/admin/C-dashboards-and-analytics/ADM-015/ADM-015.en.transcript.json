@@ -1,0 +1,56 @@
+{
+  "id": "ADM-015",
+  "lang": "en",
+  "duration": 80.43,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.32,
+      "text": "A share link opens the live board for someone else. You make it from the Share link button."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.98,
+      "end": 20.12,
+      "text": "Why? You can show the numbers to a partner, or on a TV, without giving them an account."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.77,
+      "end": 24.46,
+      "text": "Super Admins and operations leads create these links."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.11,
+      "end": 42.26,
+      "text": "In the dialog, give the link a name, and choose who can open it. Anyone with the link needs nothing. Anyone with the password asks for a password. Signed in staff needs a normal login. Then set when it expires."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.91,
+      "end": 55.94,
+      "text": "Below, the list shows every link with its views, access mode and expiry. Copy link copies it, and Revoke ends it. We close the dialog without creating anything."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.6,
+      "end": 74.16,
+      "text": "Do it with MCP. Ask the assistant to create a live dashboard link called Board review, signed in only, for seven days. It lists the current links first, then waits for your yes before it creates one. Revoking a link works the same way."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 75.83,
+      "end": 77.4,
+      "text": "Thanks for watching."
+    }
+  ]
+}

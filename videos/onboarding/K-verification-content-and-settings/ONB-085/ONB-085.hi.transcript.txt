@@ -1,0 +1,21 @@
+ऑनबोर्डिंग प्रश्न जोड़ना और एडिट करना
+ONB-085 · HI
+
+[0:05] यह क्या है
+New question एक dialog खोलता है जिसमें सवाल और उसका जवाब जोड़ा जाता है। वही dialog मौजूदा सवाल को edit भी करता है।
+
+[0:15] यह क्यों है
+अच्छे जवाब बार-बार के support सवाल घटाते हैं, और एक entry staff और bot दोनों के काम आती है।
+
+[0:22] किस काम आता है
+Onboarding managers।
+
+[0:25] आप क्या कर सकते हैं
+Kind चुनिए: कोई audience जैसे Host या Venue, या General। सवाल और जवाब लिखिए, और tags जोड़िए। मैं साफ़ नाम वाली एक demo entry लिखता हूँ।
+Sort order तय कीजिए, और Active बंद कर दीजिए ताकि bot demo को इस्तेमाल न करे। Save entry को table में जोड़ता है। Edit और Delete row actions में हैं, और Delete confirm माँगता है। मैं अपनी demo हटा देता हूँ ताकि table साफ़ रहे।
+
+[1:18] MCP से कैसे करें
+असिस्टेंट entry को onboarding create onboarding question से बनाता है, form वाली ही जाँचों के साथ, और onboarding update onboarding question से बदलता है। दोनों reason सेव करते हैं। Onboarding delete onboarding question रुककर पहले आपकी हाँ माँगता है।
+
+[1:37] समापन
+देखने के लिए धन्यवाद।

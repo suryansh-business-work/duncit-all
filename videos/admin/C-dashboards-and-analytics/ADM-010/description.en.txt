@@ -1,0 +1,17 @@
+Dashboard: summary tiles and super-category filter
+
+The landing numbers of Duncit: users, pods, clubs, venues, hosts and support tickets. You see the six summary tiles, the Super Category filter, and the Pods and Clubs by super category doughnuts. The Pods and Clubs tiles are only pointed at, never opened.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:27 Who uses it
+0:30 What you can do
+1:02 Do it with MCP
+1:20 Outro
+
+MCP tools: analytics_dashboard_totals (read-only), pods_categories (read-only)
+Sample prompt: "Give me dashboard totals for the For You super category: users, pods, clubs, venues, hosts and support tickets."
+
+#Duncit #Admin #dashboard #summarytiles #supercategory #analytics

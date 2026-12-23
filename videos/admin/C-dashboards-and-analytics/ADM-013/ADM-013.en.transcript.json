@@ -1,0 +1,56 @@
+{
+  "id": "ADM-013",
+  "lang": "en",
+  "duration": 96.27,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.37,
+      "text": "This is the Real-Time Dashboard. It is a live board of registered members, people active right now, and store downloads, updating as it happens."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.03,
+      "end": 24.52,
+      "text": "Why? You can watch a launch or a campaign land as it happens, instead of waiting for tomorrow report."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.18,
+      "end": 28.58,
+      "text": "Growth and marketing teams use it on launch days."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.23,
+      "end": 47.98,
+      "text": "The green Live chip shows that the board is connected, with the time of the last sync. Below it are the KPI tiles: total registered, new registrations, new today, active now in the last five minutes, and growth. Then the registrations and downloads of each platform."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.64,
+      "end": 65.43,
+      "text": "Use the filters at the top: country, state, city and platform, and the time range. The numbers change with them, and the choices stay in the web address, so you can share the exact view. Refresh now pulls the latest numbers."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 72.11,
+      "end": 90,
+      "text": "Do it with MCP. Ask how many members signed up today in Lucknow, split by Android, iOS and mWeb, and how many are active now. The assistant calls analytics live users dashboard, which only reads, with the same filters as the board."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 91.67,
+      "end": 93.25,
+      "text": "Thanks for watching."
+    }
+  ]
+}

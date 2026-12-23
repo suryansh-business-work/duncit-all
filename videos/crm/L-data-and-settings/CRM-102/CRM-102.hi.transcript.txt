@@ -1,0 +1,23 @@
+वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी
+CRM-102 · HI
+
+[0:05] यह क्या है
+दो छोटी lists Venue lead form को भरती हैं। Amenities वे सुविधाएँ हैं जो venue दे सकता है, और Event Suitability वे events हैं जिनके लिए venue ठीक है।
+
+[0:17] यह क्यों है
+सब एक ही विकल्पों में से चुनते हैं, इसलिए हर venue form एक ही तरह भरा जाता है और data को filter करना आसान रहता है।
+
+[0:26] कौन इस्तेमाल करता है
+CRM managers, जो इन lists की देखभाल करते हैं।
+
+[0:31] आप क्या कर सकते हैं
+Amenities management में आज चौदह सुविधाएँ हैं, जैसे Parking, AC, Stage और Wi-Fi, हर एक के साथ order number। ये Venue lead form पर checkboxes की तरह दिखती हैं। Search box लिखते-लिखते list को छोटा करता जाता है।
+Add amenity सबसे ऊपर एक नई row खोलता है। उसमें अगला order number, name field, Active switch, और Save व Cancel होते हैं। हम एक नाम लिखकर cancel करते हैं, इसलिए कुछ नहीं जुड़ता।
+हर row पर Active switch किसी विकल्प को delete किए बिना form से छिपा देता है। Pencil order और name को वहीं edit करता है, और bin पूछकर विकल्प delete करता है। मौजूदा leads की entries बनी रहती हैं, सिर्फ़ यह list बदलती है। हम दोनों cancel करते हैं।
+Event Suitability management भी इसी तरह चलता है। इसमें वे event types हैं जिनके लिए venue ठीक है, जैसे Birthday Party, Workshop और Exhibition, और यह Venue lead form का suitability picker चलाता है।
+
+[1:44] MCP से कैसे करें
+MCP में पूछिए: Rooftop amenity जोड़ो। crm_crm_managed_options किसी भी group की list देता है। crm_create_crm_managed_option उनमें से एक में नाम जोड़ता है, crm_update_crm_managed_option नाम बदलता या क्रम बदलता है, और crm_delete_crm_managed_option आपकी पुष्टि के बाद एक को delete करता है।
+
+[2:09] समापन
+अगले वीडियो में: dynamic fields। धन्यवाद।

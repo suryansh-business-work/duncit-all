@@ -1,0 +1,17 @@
+Pod Profit Calculator: single pod
+
+The Pod Profit Calculator estimates the venue payout, host payout and Duncit revenue for a pod from ticket price and spots, using the same rules as the live finance engine. This video explains the inputs, the percentage settings, the expenses card, the results and the charts. Nothing was saved.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:29 Who uses it
+0:34 What you can do
+1:33 Do it with MCP
+1:47 Outro
+
+MCP tools: finance_finance_settings (read-only)
+Sample prompt: "No MCP tool runs this calculation. The defaults it starts from can be read with finance_finance_settings."
+
+#Duncit #Finance #calculator #podprofit #whatif #planning

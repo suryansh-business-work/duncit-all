@@ -1,0 +1,56 @@
+{
+  "id": "ONB-090",
+  "lang": "en",
+  "duration": 91.89,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.49,
+      "text": "The Integrations tab lists the built-in channels, which are Email, Duncit MCP, OpenWA and the website, and below them the partner API clients."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.15,
+      "end": 22.8,
+      "text": "Switching a channel off stops applicants on it at once, so it is tightly controlled."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.47,
+      "end": 25.27,
+      "text": "Onboarding managers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.92,
+      "end": 37.64,
+      "text": "Each built-in channel has an on and off switch, and shows its last success and last failure. Turning one off asks you to confirm. I only read the switches."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.29,
+      "end": 63.13,
+      "text": "Below, Partner API clients lists each partner with a key. Add API client opens the form: the partner's name, the scopes it may use and its requests per minute. The key is shown once when it is created, so it is never recorded here. A key can be rotated and a client revoked, each after a confirm. I cancel the form."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 63.78,
+      "end": 85.62,
+      "text": "The assistant reads channels and clients with onboarding onboarding integrations. Switching a channel with onboarding update onboarding integration, and revoking a client with onboarding revoke onboarding api client, both ask for your yes. Creating or rotating a key has no tool, because the key is shown only once."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 87.29,
+      "end": 88.87,
+      "text": "Thanks for watching."
+    }
+  ]
+}

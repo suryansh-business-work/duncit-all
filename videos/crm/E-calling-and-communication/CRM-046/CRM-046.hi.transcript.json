@@ -1,0 +1,63 @@
+{
+  "id": "CRM-046",
+  "lang": "hi",
+  "duration": 113.55,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.68,
+      "text": "Call window CRM के अंदर से लीड को कॉल करती है। Duncit आपकी टीम के set किए carrier से नंबर मिलाता है, और आप इसी browser से या अपने फ़ोन से बात करते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.33,
+      "end": 25.43,
+      "text": "यहाँ से की गई हर कॉल अपने-आप लीड पर दर्ज होती है, status, अवधि, cost और recording के साथ।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.08,
+      "end": 32.19,
+      "text": "सेल्स और ऑनबोर्डिंग स्टाफ़, जो हर दिन venues, hosts और creators को कॉल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.84,
+      "end": 43.94,
+      "text": "लीड के header में Call दबाइए। साइड में एक छोटी window खुलती है। वह carrier का नाम बताती है, यहाँ Vobiz, और Ready to call दिखाती है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.59,
+      "end": 65.23,
+      "text": "Talk from तय करता है कि आप कहाँ से बोलेंगे। This browser आपके headset और माइक का इस्तेमाल करता है। My phone पहले आपका फ़ोन बजाता है, फिर लीड को जोड़ता है। नीचे माइक और स्पीकर चुनने के बॉक्स हैं, वह नंबर जो लीड को दिखेगा, और जिस नंबर पर कॉल जाएगी।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 65.88,
+      "end": 85.95,
+      "text": "Recorded और Live transcript चिप बताते हैं कि क्या सहेजा जाएगा, और लीड को पहले recording की सूचना सुनाई देती है। Start Call असली कॉल लगाता है, इसलिए यहाँ हम सिर्फ़ उस पर इशारा करते हैं। अगर कोई carrier set नहीं है, तो इस बटन की जगह एक सूचना दिखती है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 86.61,
+      "end": 105.15,
+      "text": "MCP में पूछिए: इस venue lead के मालिक को कॉल करो। crm_crm_call_setup carrier पढ़ता है, फिर crm_call_venue_lead_contact या crm_start_crm_portal_call कॉल लगाता है। दोनों call tool नंबर मिलाने से पहले आपकी हाँ माँगते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 106.83,
+      "end": 112.65,
+      "text": "अगले वीडियो में, कॉल के दौरान और बाद में क्या होता है। धन्यवाद।"
+    }
+  ]
+}

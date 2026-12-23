@@ -1,0 +1,56 @@
+{
+  "id": "ADM-016",
+  "lang": "en",
+  "duration": 83.78,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.2,
+      "text": "TV mode is a one screen board for a wall display. And a shared link opens a public view of the same board for a guest."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.85,
+      "end": 22.33,
+      "text": "Why? It keeps the numbers on a wall display, or in front of a guest, with no account needed."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.99,
+      "end": 25.93,
+      "text": "Office TVs and review meetings use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.59,
+      "end": 43.77,
+      "text": "Press Open in new tab, next to Share link. It opens TV mode: the live board on a page of its own, with the filters across the top, the tiles, the charts and the members map. There is nothing to click, because it is made to be looked at."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.42,
+      "end": 59.54,
+      "text": "A share link opens a public page like this one. Password links ask for the password first, and an expired or revoked link shows a notice instead of numbers. The list of links shows each one with its views."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.2,
+      "end": 77.51,
+      "text": "Do it with MCP. Ask which live dashboard links are active, and how many views each has had. The assistant calls analytics live dashboard links, which only reads. The shared page itself is read by the screen, not by a tool."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 79.18,
+      "end": 80.76,
+      "text": "Thanks for watching."
+    }
+  ]
+}

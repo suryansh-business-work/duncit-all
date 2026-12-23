@@ -1,0 +1,165 @@
+{
+  "id": "MKT-038",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पब्लिशिंग और Pod प्रमोशन"
+  },
+  "order": 11,
+  "language": "hi",
+  "summary": "Managers के लिए Promotion settings card: pods को automatically promote करना, posts को approval चाहिए, pod से कितने दिन पहले, घंटा, banner shape, accounts, call to action, campaign prefix, और city, club, category, price और start के हिसाब से कौन से pods।",
+  "covers": [
+    {
+      "topic": "Promotion settings क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: एक बार सेट, रोज़ चलता है",
+      "start": 14.7,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: managers",
+      "start": 21.3,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "कब और कहाँ post होता है",
+      "start": 24.4,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "कौन से pods",
+      "start": 44.7,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: promotion settings पढ़ना और बदलना",
+      "start": 65.4,
+      "time": "1:05",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 88.4,
+  "title": "Pod promotion settings: कौन से pods, कब, approval, audience",
+  "description": "Managers के लिए Promotion settings card: pods को automatically promote करना, posts को approval चाहिए, pod से कितने दिन पहले, घंटा, banner shape, accounts, call to action, campaign prefix, और city, club, category, price और start के हिसाब से कौन से pods।",
+  "labels": [
+    "Marketing",
+    "pod promotions",
+    "settings",
+    "approval",
+    "automation"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.45,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.01,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 24.12,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 65.13,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 80.38,
+      "time": "1:20",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_pod_promo_settings",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_update_pod_promo_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show pod promotion settings.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-038.hi.1080p.mp4",
+    "MKT-038.hi.720p.mp4",
+    "MKT-038.hi.480p.mp4",
+    "MKT-038.hi.360p.mp4",
+    "MKT-038.hi.srt",
+    "MKT-038.hi.vtt",
+    "MKT-038.hi.transcript.txt",
+    "MKT-038.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-038.hi.1080p.mp4",
+      "bytes": 18181482
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-038.hi.720p.mp4",
+      "bytes": 7943579
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-038.hi.480p.mp4",
+      "bytes": 4243112
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-038.hi.360p.mp4",
+      "bytes": 2642517
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:57:13.855Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

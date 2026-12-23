@@ -1,0 +1,17 @@
+Transcript, AI summary and follow-up reminder
+
+How a recorded call becomes text and notes: the transcript under the recording, the AI summary card with sentiment, outcome, key points and follow-ups, Retry summary, Get transcript, and the follow-up reminder a summary can create.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:22 Who uses it
+0:27 What you can do
+1:12 Do it with MCP
+1:31 Outro
+
+MCP tools: crm_request_communication_transcript (writes), crm_summarize_communication_log (writes), crm_create_crm_reminder (writes)
+Sample prompt: "Summarise the last call with this lead and add a follow-up reminder."
+
+#Duncit #CRM #transcript #AIsummary #followup #reminder #MCP

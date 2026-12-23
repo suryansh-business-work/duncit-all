@@ -1,0 +1,21 @@
+सेटिंग: रोल-वार इंट्रो टेक्स्ट और वेबसाइट
+ONB-088 · HI
+
+[0:05] यह क्या है
+Settings में rich-text intro है जो हर onboarding flow में सबसे पहले दिखता है: Host, Venue, Product और Club Admin। इसमें website का address भी है।
+
+[0:17] यह क्यों है
+पहली screen को पूरा सफ़र समझाना चाहिए। खाली छोड़ा हुआ section छूट जाता है, और applicant सीधे category picker पर जाता है।
+
+[0:28] किस काम आता है
+Onboarding managers।
+
+[0:30] आप क्या कर सकते हैं
+हर role का अपना editor है जिसमें bold, italic, headings, lists, links, table और pictures हैं। Improve with AI आपके draft को सुधारता है। Host का intro यहाँ लिखिए, फिर Venue, Product और Club Admin के intro नीचे के sections में।
+नीचे website का address तय कीजिए। Social networks यहाँ नहीं हैं, वे Marketing में Profile Links के अंदर हैं। Save तभी दिखता है जब कुछ बदला हो। मैं सब कुछ जैसा है वैसा छोड़ता हूँ।
+
+[1:05] MCP से कैसे करें
+असिस्टेंट intro text को onboarding onboarding intro से पढ़ता है। बदलना onboarding update onboarding intro से होता है, जो reason सेव करता है और सिर्फ़ वही section बदलता है जिसका आप नाम लें।
+
+[1:20] समापन
+देखने के लिए धन्यवाद।

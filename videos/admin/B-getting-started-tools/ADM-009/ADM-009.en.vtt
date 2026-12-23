@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:05.857 --> 00:00:09.494
+This is the shared table that every Admin
+list uses.
+
+2
+00:00:10.157 --> 00:00:14.987
+We use All Users as the example,
+but Locations, Approvals and the other
+
+3
+00:00:15.007 --> 00:00:16.757
+lists work the same way.
+
+4
+00:00:17.537 --> 00:00:18.437
+Why?
+
+5
+00:00:18.912 --> 00:00:21.712
+There is one learning curve for every
+list.
+
+6
+00:00:22.375 --> 00:00:27.255
+The search and the sort run on the server,
+so they stay fast, even with many
+
+7
+00:00:27.275 --> 00:00:28.662
+thousands of rows.
+
+8
+00:00:29.461 --> 00:00:33.649
+Anyone who reads lists uses it,
+from support to finance.
+
+9
+00:00:34.442 --> 00:00:39.380
+Type in the search box to find a row,
+here by name, email or phone.
+
+10
+00:00:40.042 --> 00:00:44.735
+Every column header has its own filter
+icon, and a click on the header sorts by
+
+11
+00:00:44.755 --> 00:00:45.667
+that column.
+
+12
+00:00:50.978 --> 00:00:53.728
+Columns lets you show or hide columns.
+
+13
+00:00:54.390 --> 00:00:57.328
+The density icon makes rows compact.
+
+14
+00:00:57.991 --> 00:01:02.491
+Download offers the table as a CSV or a
+JSON file.
+
+15
+00:01:03.153 --> 00:01:08.196
+The GET API button gives developers the
+same data as a link, and we leave it
+
+16
+00:01:08.215 --> 00:01:09.116
+closed.
+
+17
+00:01:09.766 --> 00:01:14.996
+There is no MCP tool for the table chrome:
+the column chooser and the download are
+
+18
+00:01:15.016 --> 00:01:16.254
+part of the portal.
+
+19
+00:01:16.904 --> 00:01:21.059
+The read tools behind the tables take the
+same query, with search,
+
+20
+00:01:21.078 --> 00:01:26.596
+filters, sort, page and page size,
+so you can ask for the same slice in plain
+
+21
+00:01:26.616 --> 00:01:27.516
+words.
+
+22
+00:01:29.129 --> 00:01:30.567
+Thanks for watching.

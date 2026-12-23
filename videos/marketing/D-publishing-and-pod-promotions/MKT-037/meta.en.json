@@ -1,0 +1,187 @@
+{
+  "id": "MKT-037",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Publishing and Pod promotions"
+  },
+  "order": 10,
+  "language": "en",
+  "summary": "Building one Pod promotion by hand: Preview for a pod to check the banner and caption, Make banners with size, look and slides, regenerate a slide, then set the time and accounts and schedule or promote now.",
+  "covers": [
+    {
+      "topic": "What a manual promotion is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: check banner and caption first",
+      "start": 12.7,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: promoting a special pod",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Preview a pod",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Slides and caption",
+      "start": 38.8,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "Make banners, slides, schedule",
+      "start": 63.2,
+      "time": "1:03",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: candidates, preview, banners, schedule",
+      "start": 83,
+      "time": "1:22",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 117.87,
+  "title": "Pod promotions: preview a pod, make banners and schedule",
+  "description": "Building one Pod promotion by hand: Preview for a pod to check the banner and caption, Make banners with size, look and slides, regenerate a slide, then set the time and accounts and schedule or promote now.",
+  "labels": [
+    "Marketing",
+    "pod promotions",
+    "banners",
+    "preview",
+    "schedule"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.42,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.44,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 25.2,
+      "time": "0:25",
+      "title": "What you can do"
+    },
+    {
+      "start": 82.65,
+      "time": "1:22",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 108.81,
+      "time": "1:48",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_pod_promo_candidates",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_preview_pod_promo",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_generate_pod_banners",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_regenerate_pod_banner_slide",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_create_pod_promo",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_schedule_pod_promo",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Preview a promotion for the Saturday pod; do not schedule.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-037.en.1080p.mp4",
+    "MKT-037.en.720p.mp4",
+    "MKT-037.en.480p.mp4",
+    "MKT-037.en.360p.mp4",
+    "MKT-037.en.srt",
+    "MKT-037.en.vtt",
+    "MKT-037.en.transcript.txt",
+    "MKT-037.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-037.en.1080p.mp4",
+      "bytes": 17250330
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-037.en.720p.mp4",
+      "bytes": 8047513
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-037.en.480p.mp4",
+      "bytes": 4423468
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-037.en.360p.mp4",
+      "bytes": 2821958
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Promote now and Schedule post to the brand accounts, so they were not pressed on production: the video runs a real Preview for a pod (park Run; it makes slides and an AI caption but schedules nothing) and explains Make banners, slides and scheduling.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:35:31.084Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

@@ -1,0 +1,22 @@
+Email a lead from the CRM
+CRM-049 · EN
+
+[0:05] What it is
+Email on a lead opens a compose window at the side, already addressed to the lead contact, with a template picker and a plain or rich text editor.
+
+[0:15] Why it exists
+Every email sent from here is logged on the lead with a delivery status, so the team sees who was written to and when.
+
+[0:23] Who uses it
+Sales staff following up with a lead without leaving the CRM.
+
+[0:28] What you can do
+Provider is the mailbox the email goes from. To is the lead address. The chip next to it says Not checked: click it and the verifier checks whether the address can receive mail.
+Choose how to write. Template picks a saved email; here it says no active template yet, so one must be made under Email Templates first. Simple Text is a plain message, and Rich Text adds formatting.
+Send email sends it for real and logs it on the lead with a status badge, such as delivered or bounced. This is a real venue, so we cancel instead.
+
+[1:24] Do it with MCP
+With MCP, ask: email this lead the intro template. crm_crm_email_templates finds the template, crm_email_venue_lead_contact sends it after you confirm, and crm_crm_email_statuses reads the delivery status later.
+
+[1:43] Outro
+Next, WhatsApp from a lead. Thanks for watching.

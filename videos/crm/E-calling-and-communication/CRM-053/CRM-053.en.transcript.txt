@@ -1,0 +1,22 @@
+Ask AI about a lead: chat with context
+CRM-053 · EN
+
+[0:05] What it is
+Ask AI is a chat about one lead. It opens at the side of the lead page and answers with the lead data as its context.
+
+[0:15] Why it exists
+You get a short brief before a call without reading every tab.
+
+[0:20] Who uses it
+Sales staff preparing a call or an email.
+
+[0:23] What you can do
+What the assistant knows shows how much of the lead it reads, in tokens and sources. Open it to see exactly which details are shared with the AI.
+Type a question at the bottom and press Send. Here we ask for a short summary and where we stand. The answer arrives in the chat in a few seconds.
+The microphone lets you speak instead of typing. The circle arrow at the top starts a new conversation: it clears this one at once, so use it only when you are done.
+
+[1:11] Do it with MCP
+With MCP, ask: what should I say to this lead? crm_ask_crm_lead_ai asks the same assistant with the same lead context, and crm_crm_lead_ai_thread reads the conversation so far.
+
+[1:28] Outro
+Next, the action cards Ask AI can offer. Thanks for watching.

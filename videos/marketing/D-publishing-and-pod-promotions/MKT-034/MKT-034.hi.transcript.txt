@@ -1,0 +1,21 @@
+Post quality checks और quality report
+MKT-034 · HI
+
+[0:05] यह क्या है
+Quality check एक post को छोटी checklist पर सौ में से score करता है।
+
+[0:11] यह क्यों है
+क्यों? यह कमज़ोर post को जाने से पहले पकड़ता है, बाद में नहीं।
+
+[0:18] कौन इस्तेमाल करता है
+Editors अपने drafts check करते हैं, और reviewers report पढ़ते हैं।
+
+[0:23] आप क्या कर सकते हैं
+Quality view एक period दिखाता है: average quality, कुल में से कितने checked, कितने सत्तर से नीचे, और check के बाद कितने बदले। Check posts सब पर check चलाता है, हर एक पर एक AI call, इसलिए हम इसे नहीं दबाते। अभी कुछ checked नहीं है।
+Checklist, Calendar settings में है: आठ तक parameters, हर एक एक वाक्य कि अच्छा post क्या करता है, कुछ तैयार parameters, और target score जिसके नीचे post पर काम चाहिए। Composer में Check quality एक draft को score करता है, और fail होने वाले items बताते हैं क्या ठीक करना है।
+
+[1:03] MCP से कैसे करें
+MCP से पूछिए: सारे drafts पर quality check चलाओ और failures बताओ। असिस्टेंट marketing_social_quality_report और marketing_social_post_quality पढ़ता है, और marketing_check_social_posts_quality या marketing_check_social_draft_quality से check करता है, हर post पर एक AI call।
+
+[1:25] समापन
+अगले वीडियो में Calendar settings: labels, weekly goals और best times। धन्यवाद।

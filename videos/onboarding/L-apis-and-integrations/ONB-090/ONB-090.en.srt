@@ -1,0 +1,95 @@
+1
+00:00:05,848 --> 00:00:09,866
+The Integrations tab lists the built-in
+channels, which are Email,
+
+2
+00:00:09,886 --> 00:00:16,386
+Duncit MCP, OpenWA and the website,
+and below them the partner API clients.
+
+3
+00:00:17,190 --> 00:00:21,795
+Switching a channel off stops applicants
+on it at once, so it is tightly
+
+4
+00:00:21,815 --> 00:00:22,715
+controlled.
+
+5
+00:00:23,507 --> 00:00:25,170
+Onboarding managers.
+
+6
+00:00:25,960 --> 00:00:30,803
+Each built-in channel has an on and off
+switch, and shows its last success and
+
+7
+00:00:30,823 --> 00:00:31,898
+last failure.
+
+8
+00:00:32,573 --> 00:00:34,985
+Turning one off asks you to confirm.
+
+9
+00:00:35,648 --> 00:00:37,535
+I only read the switches.
+
+10
+00:00:38,332 --> 00:00:42,807
+Below, Partner API clients lists each
+partner with a key.
+
+11
+00:00:43,482 --> 00:00:48,674
+Add API client opens the form:
+the partner's name, the scopes it may use
+
+12
+00:00:48,694 --> 00:00:50,570
+and its requests per minute.
+
+13
+00:00:51,244 --> 00:00:55,807
+The key is shown once when it is created,
+so it is never recorded here.
+
+14
+00:00:56,482 --> 00:01:00,820
+A key can be rotated and a client revoked,
+each after a confirm.
+
+15
+00:01:01,494 --> 00:01:03,032
+I cancel the form.
+
+16
+00:01:03,823 --> 00:01:08,798
+The assistant reads channels and clients
+with onboarding onboarding integrations.
+
+17
+00:01:09,461 --> 00:01:13,316
+Switching a channel with onboarding update
+onboarding integration,
+
+18
+00:01:13,336 --> 00:01:17,728
+and revoking a client with onboarding
+revoke onboarding api client,
+
+19
+00:01:17,748 --> 00:01:19,523
+both ask for your yes.
+
+20
+00:01:20,185 --> 00:01:25,523
+Creating or rotating a key has no tool,
+because the key is shown only once.
+
+21
+00:01:27,332 --> 00:01:28,770
+Thanks for watching.

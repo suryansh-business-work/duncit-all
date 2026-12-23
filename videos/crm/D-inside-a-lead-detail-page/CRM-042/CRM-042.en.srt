@@ -1,0 +1,67 @@
+1
+00:00:05,845 --> 00:00:11,113
+The Social chats tab shows direct messages
+this person had with the connected social
+
+2
+00:00:11,133 --> 00:00:12,033
+accounts.
+
+3
+00:00:12,645 --> 00:00:13,983
+It is view only.
+
+4
+00:00:14,776 --> 00:00:19,664
+You see what the lead already told Duncit
+on Instagram before you reply.
+
+5
+00:00:20,456 --> 00:00:23,431
+Sales and marketing people before a
+follow-up.
+
+6
+00:00:24,231 --> 00:00:28,731
+A chat is matched by handle,
+by a phone or email written in the chat,
+
+7
+00:00:28,769 --> 00:00:30,394
+or through a Marketing lead.
+
+8
+00:00:31,031 --> 00:00:34,556
+This lead has no chats,
+and the tab says so.
+
+9
+00:00:36,065 --> 00:00:40,945
+Calls and emails sent from the CRM are in
+the Communications tab instead,
+
+10
+00:00:40,965 --> 00:00:43,890
+as a log you can filter by Email or Call.
+
+11
+00:00:44,683 --> 00:00:49,513
+With MCP, marketing_social_chat_history
+lists the chats of a lead and
+
+12
+00:00:49,533 --> 00:00:53,596
+marketing_social_chat_history_thread reads
+the messages of one.
+
+13
+00:00:54,258 --> 00:00:55,708
+Both only read.
+
+14
+00:00:57,524 --> 00:01:00,486
+Next, Linked hosts and Custom fields.
+
+15
+00:01:01,149 --> 00:01:02,586
+Thanks for watching.

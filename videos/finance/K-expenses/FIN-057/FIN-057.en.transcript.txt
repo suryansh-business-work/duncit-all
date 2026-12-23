@@ -1,0 +1,20 @@
+Employee Expenses: review and decide
+FIN-057 · EN
+
+[0:05] What it is
+This is Employee Expenses. It lists the claims that employees paid out of their own pocket, and asks finance for a decision. An approved claim is money Duncit owes the person.
+
+[0:19] Why it exists
+Why does it exist? Before Duncit pays a colleague back, a second person checks the amount, the bill and the reason.
+
+[0:28] Who uses it
+Finance managers decide. Analysts can read the claims.
+
+[0:33] What you can do
+The four cards show the amount Awaiting your decision, Approved, Rejected, and Claimed all time across how many employees. The tabs are Awaiting review, which opens first, Approved, Rejected and All claims. The columns are the Employee, the Status, what it was Spent on, the Amount, the Bill, and the Spend date. Click a claim, and a review dialog opens with its details and the bill. Approve and Reject appear only for a pending claim, and a note is required to reject, so the employee knows why. Today there are no claims, and the screen says so.
+
+[1:14] Do it with MCP
+The MCP way: ask Claude to list pending claims over five thousand rupees, and to approve none until you say so. It reads with employee_employee_expenses_table and the summary tool. The decision, employee_review_employee_expense, needs your yes.
+
+[1:34] Outro
+Next, Expense Settings: the options for every list. Thanks for watching.

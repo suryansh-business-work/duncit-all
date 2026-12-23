@@ -1,0 +1,63 @@
+{
+  "id": "CRM-047",
+  "lang": "en",
+  "duration": 102.2,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.61,
+      "text": "Once a call connects, the same window becomes the call: a running timer, Mute, Hold and End call. When it ends, the call is written to the lead."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.27,
+      "end": 22.46,
+      "text": "You handle the call and its record in one place, without switching to another app."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.13,
+      "end": 28.04,
+      "text": "Sales staff on a live call, and anyone checking the outcome afterwards."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.7,
+      "end": 47.69,
+      "text": "After Start Call, Mute turns your microphone off and on. Hold parks the lead and Resume brings them back. Both work once the call is connected. End call hangs up for both sides. We are not on a live call here, so this is the ready state."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.35,
+      "end": 61,
+      "text": "Minimise shrinks the window to a bar so you can keep working on the lead. If you try to close a window while a call is live, it asks first: continue the call, or end it and close."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 61.65,
+      "end": 74.17,
+      "text": "A finished call lands in the Communications tab: the number, the status such as Completed or No answer, the carrier, the cost, the billed seconds and why it ended, here a normal hangup."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 74.82,
+      "end": 95.27,
+      "text": "With MCP, ask: is there a call in progress for me, put it on hold. crm_my_active_crm_call finds your live call, crm_control_crm_call mutes, holds or ends it after you confirm, and crm_reconcile_crm_call re-checks a status the carrier never reported."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 96.93,
+      "end": 101.3,
+      "text": "Next, AI calls. Thanks for watching."
+    }
+  ]
+}

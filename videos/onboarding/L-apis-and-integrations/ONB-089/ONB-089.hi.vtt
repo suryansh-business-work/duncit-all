@@ -1,0 +1,88 @@
+WEBVTT
+
+1
+00:00:05.847 --> 00:00:11.371
+API & Test tab उन Onboarding endpoints की
+list है जिन्हें partners call कर सकते हैं,
+
+2
+00:00:11.391 --> 00:00:16.012
+Configuration, Availability,
+Applicant और Meetings में बँटी हुई,
+
+3
+00:00:16.032 --> 00:00:18.084
+हर एक के लिए tester के साथ।
+
+4
+00:00:18.876 --> 00:00:24.574
+Partners तेज़ी से जुड़ते हैं जब endpoints
+list में हों और test किए जा सकें।
+
+5
+00:00:25.157 --> 00:00:30.056
+सब एक ही base path के नीचे हैं,
+और partner key x-api-key header में जाती
+
+6
+00:00:30.076 --> 00:00:30.976
+है।
+
+7
+00:00:31.275 --> 00:00:34.299
+Onboarding managers और partner developers।
+
+8
+00:00:35.095 --> 00:00:38.550
+हर card में method, path और उसका काम दिखता
+है।
+
+9
+00:00:39.061 --> 00:00:44.678
+Card खोलिए, यहाँ GET types,
+उसका scope, parameters और example response
+
+10
+00:00:44.698 --> 00:00:45.801
+देखने के लिए।
+
+11
+00:00:46.605 --> 00:00:51.354
+Test API दबाकर उस endpoint को sample
+parameters के साथ चलाइए,
+
+12
+00:00:51.374 --> 00:00:52.916
+फिर response पढ़िए।
+
+13
+00:00:53.511 --> 00:00:59.197
+Tester एक read-only endpoint को ठीक वैसे
+चलाता है जैसे partner का request चलाता,
+
+14
+00:00:59.217 --> 00:01:02.507
+इसलिए कुछ book, change या email नहीं होता।
+
+15
+00:01:03.298 --> 00:01:08.162
+असिस्टेंट endpoints की list onboarding
+onboarding api catalogue से देता है,
+
+16
+00:01:08.182 --> 00:01:09.658
+जो सिर्फ़ पढ़ता है।
+
+17
+00:01:10.169 --> 00:01:15.311
+Onboarding test onboarding api एक
+read-only endpoint को ठीक वैसे चलाता है
+
+18
+00:01:15.331 --> 00:01:20.786
+जैसे partner का request चलाता,
+इसलिए कुछ book, change या email नहीं होता।
+
+19
+00:01:22.596 --> 00:01:24.555
+देखने के लिए धन्यवाद।

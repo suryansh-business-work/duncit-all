@@ -1,0 +1,22 @@
+Download and install the CRM app
+CRM-117 · EN
+
+[0:05] What it is
+The Download CRM App page, under CRM Mobile App, gives the newest Duncit CRM builds: Android as an APK and an AAB, and iPhone as an IPA.
+
+[0:18] Why it exists
+Staff work leads, reminders and calls from the phone. On Android the app also logs every call and shows caller ID from the CRM.
+
+[0:29] Who uses it
+Anyone on the CRM team installing the app, and testers who need a staging build.
+
+[0:35] What you can do
+The Android card shows the version, the build number, the size and when it was built. Download APK is the file a phone installs. Download AAB is only for publishing on Google Play.
+Copy link copies the APK address, to send to a phone. Then follow the four install steps: download, allow installs from the browser, sign in with your usual email and password, and allow phone, call log and notifications.
+On iPhone the same card holds the IPA, but an iPhone installs the app through TestFlight: ask Tech to add your Apple ID, install TestFlight, open the invitation. A staging card appears beside production once a staging build exists.
+
+[1:25] Do it with MCP
+With MCP, ask: what is the newest CRM app build? tech_crm_app_download returns the newest Android and iPhone builds, with their file links.
+
+[1:37] Outro
+Next, the app settings: Security Verification. Thanks for watching.

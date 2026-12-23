@@ -1,0 +1,17 @@
+Direct Messages overview: सारे networks एक नज़र में
+
+Direct Messages › All networks: हर network का एक card, unread और open counts के साथ, क्या account message कर सकता है, हर network क्या allow करता है (text length, media, location, tracked links, delete, edit), और Open chat या Connect।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+1:02 MCP से कैसे करें
+1:15 समापन
+
+MCP tools: marketing_social_chat_channels (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which networks can receive DMs right now and how many are unread?"
+
+#Duncit #Marketing #directmessages #inbox #networks #overview

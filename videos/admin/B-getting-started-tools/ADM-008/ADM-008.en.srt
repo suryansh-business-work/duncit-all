@@ -1,0 +1,79 @@
+1
+00:00:05,848 --> 00:00:09,711
+Every dashboard in the Admin portal is a
+grid of widgets.
+
+2
+00:00:10,373 --> 00:00:14,898
+You can move them, resize them,
+and put them in the order you like.
+
+3
+00:00:15,697 --> 00:00:16,597
+Why?
+
+4
+00:00:17,072 --> 00:00:19,734
+Put the numbers you check first at the
+top.
+
+5
+00:00:20,397 --> 00:00:25,210
+The arrangement is saved for you alone,
+so nobody else sees your changes.
+
+6
+00:00:26,011 --> 00:00:29,886
+Anyone who reads a dashboard every day
+will want this.
+
+7
+00:00:30,690 --> 00:00:33,715
+Press Customise layout to enter edit mode.
+
+8
+00:00:34,378 --> 00:00:38,790
+Each widget now shows a handle to move it
+and a corner to resize it.
+
+9
+00:00:39,403 --> 00:00:42,828
+Cancel leaves edit mode and throws the
+changes away.
+
+10
+00:00:43,503 --> 00:00:45,353
+Save layout keeps them.
+
+11
+00:00:46,015 --> 00:00:49,678
+Reset to default brings back the built in
+arrangement.
+
+12
+00:00:50,482 --> 00:00:51,745
+Do it with MCP.
+
+13
+00:00:51,995 --> 00:00:56,232
+Ask the assistant to reset your Admin Hub
+layout to the default.
+
+14
+00:00:56,895 --> 00:01:00,982
+It reads your saved layout with platform
+my dashboard layout.
+
+15
+00:01:01,645 --> 00:01:05,095
+Platform save dashboard layout stores a
+new one.
+
+16
+00:01:05,757 --> 00:01:09,670
+The reset tool is destructive,
+so it waits for your yes.
+
+17
+00:01:11,475 --> 00:01:12,913
+Thanks for watching.

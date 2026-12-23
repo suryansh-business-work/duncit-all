@@ -1,0 +1,17 @@
+Verification settings: KYC vendor and daily caps
+
+Verification Settings holds one choice and two numbers: which vendor checks PAN and Aadhaar, and how many checks one person may start in a day.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:23 What it is used for
+0:27 What you can do
+1:02 Do it with MCP
+1:17 Outro
+
+MCP tools: users_verification_settings (read-only), users_update_verification_settings (writes)
+Sample prompt: "What is the active KYC vendor and what are the daily caps? Do not change them."
+
+#Duncit #Onboarding #Verification #settings #KYCvendor #dailylimits

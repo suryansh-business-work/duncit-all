@@ -1,0 +1,17 @@
+कॉल के दौरान और बाद: म्यूट, होल्ड, हैंग अप, लॉग
+
+कॉल चालू होने पर call window क्या देती है (Mute, Hold, End call, टाइमर, और चालू कॉल बंद करने से पहले चेतावनी), और ख़त्म हुई कॉल कहाँ दिखती है: Communications टैब, status, cost, billed seconds और कॉल क्यों ख़त्म हुई।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:16 MCP से कैसे करें
+1:39 समापन
+
+MCP tools: crm_my_active_crm_call (सिर्फ़ पढ़ना), crm_control_crm_call (बदलाव), crm_reconcile_crm_call (बदलाव)
+सैंपल प्रॉम्प्ट: "Is there a call in progress for me? Put it on hold."
+
+#Duncit #CRM #calling #mute #hold #endcall #calllog #MCP

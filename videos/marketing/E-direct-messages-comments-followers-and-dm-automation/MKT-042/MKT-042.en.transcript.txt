@@ -1,0 +1,21 @@
+Composer extras: files, location, AI suggest reply and fill-in-the-blanks
+MKT-042 · EN
+
+[0:05] What it is
+Under the message box sit the composer's helpers: attach, location, Suggest reply and tracked links.
+
+[0:13] Why it exists
+Why? Replies go faster, and the checks stop a message the network would refuse.
+
+[0:20] Who uses it
+Anyone replying with a picture, a place or a link uses them.
+
+[0:25] What you can do
+Attach checks the file against the network: which types it takes and how large. Location sends a place. Any duncit.com link you type becomes a tracked link, so you later see who clicked it. The overview card lists what each network allows.
+Suggest reply asks the AI for a draft based on the chat, which you edit before sending. If a draft still has missing parts, such as a date or a link, a fill-in-the-blanks dialog asks for them before it can go. These show only while the chat's window is open.
+
+[1:04] Do it with MCP
+With MCP, ask: suggest a reply in Hindi, and tell me which blanks are left. The assistant drafts with marketing_suggest_social_message, which uses AI. marketing_send_social_chat_message asks you to confirm, and sends placeholders only if you say so.
+
+[1:26] Outro
+Next, AI pause banners, the auto-reply switch and reply options. Thanks for watching.

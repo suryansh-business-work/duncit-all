@@ -1,0 +1,63 @@
+{
+  "id": "CRM-117",
+  "lang": "en",
+  "duration": 105.34,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.14,
+      "text": "The Download CRM App page, under CRM Mobile App, gives the newest Duncit CRM builds: Android as an APK and an AAB, and iPhone as an IPA."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.8,
+      "end": 28.94,
+      "text": "Staff work leads, reminders and calls from the phone. On Android the app also logs every call and shows caller ID from the CRM."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.6,
+      "end": 35.34,
+      "text": "Anyone on the CRM team installing the app, and testers who need a staging build."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36,
+      "end": 49.81,
+      "text": "The Android card shows the version, the build number, the size and when it was built. Download APK is the file a phone installs. Download AAB is only for publishing on Google Play."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.48,
+      "end": 66.95,
+      "text": "Copy link copies the APK address, to send to a phone. Then follow the four install steps: download, allow installs from the browser, sign in with your usual email and password, and allow phone, call log and notifications."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 67.61,
+      "end": 84.7,
+      "text": "On iPhone the same card holds the IPA, but an iPhone installs the app through TestFlight: ask Tech to add your Apple ID, install TestFlight, open the invitation. A staging card appears beside production once a staging build exists."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 85.35,
+      "end": 96.55,
+      "text": "With MCP, ask: what is the newest CRM app build? tech_crm_app_download returns the newest Android and iPhone builds, with their file links."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 98.22,
+      "end": 104.44,
+      "text": "Next, the app settings: Security Verification. Thanks for watching."
+    }
+  ]
+}

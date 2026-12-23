@@ -1,0 +1,168 @@
+{
+  "id": "CRM-046",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "कॉलिंग और कम्युनिकेशन"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "लीड पर call window खोलें और कॉल के लिए तैयार करें।",
+  "covers": [
+    {
+      "topic": "Call window",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Call बटन से खोलें",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Browser या फ़ोन से बात",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "Start Call और window के बटन",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: लीड को कॉल",
+      "start": 86.6,
+      "time": "1:26",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 113.57,
+  "title": "कॉल विंडो से कॉल शुरू करें",
+  "description": "लीड पर Call बटन एक floating call window खोलता है: carrier, आप कहाँ से बात करेंगे (यह browser या आपका फ़ोन), माइक और स्पीकर, लीड को दिखने वाला नंबर, और Recorded व Live transcript चिप। Start Call पर सिर्फ़ इशारा किया गया है; कोई कॉल नहीं लगाई गई।",
+  "labels": [
+    "CRM",
+    "calling",
+    "call window",
+    "Vobiz",
+    "browser calling",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.03,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.78,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 32.54,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 86.31,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 106.53,
+      "time": "1:46",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_call_setup",
+      "mode": "R"
+    },
+    {
+      "name": "crm_call_venue_lead_contact",
+      "mode": "W"
+    },
+    {
+      "name": "crm_start_crm_portal_call",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Call the owner of this venue lead.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-046.hi.1080p.mp4",
+    "CRM-046.hi.720p.mp4",
+    "CRM-046.hi.480p.mp4",
+    "CRM-046.hi.360p.mp4",
+    "CRM-046.hi.srt",
+    "CRM-046.hi.vtt",
+    "CRM-046.hi.transcript.txt",
+    "CRM-046.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-046.hi.1080p.mp4",
+      "bytes": 17742497
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-046.hi.720p.mp4",
+      "bytes": 8078301
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-046.hi.480p.mp4",
+      "bytes": 4428687
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-046.hi.360p.mp4",
+      "bytes": 2800038
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "needs_decision: a real call was not placed (it would ring a real venue). The live controls are shown in CRM-047 by voice."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:40:07.279Z",
+  "playlist_dir": "E-calling-and-communication"
+}

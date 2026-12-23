@@ -1,0 +1,70 @@
+{
+  "id": "CRM-102",
+  "lang": "en",
+  "duration": 131.06,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 16.16,
+      "text": "Two small lists feed the Venue lead form. Amenities are the facilities a venue can offer, and Event Suitability is the kinds of event a venue suits."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.82,
+      "end": 24.66,
+      "text": "Everyone picks from the same choices, so every venue form is filled in the same way and the data stays easy to filter."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.32,
+      "end": 28.5,
+      "text": "CRM managers who look after the lists."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.16,
+      "end": 45.54,
+      "text": "Amenities management lists fourteen facilities today, such as Parking, AC, Stage and Wi-Fi, each with an order number. They show as checkboxes on the Venue lead form. The search box narrows the list as you type."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.19,
+      "end": 59.95,
+      "text": "Add amenity opens a new row at the top. It has the next order number, a name field, an Active switch, and Save and Cancel. We type a name and cancel, so nothing is added."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 63.56,
+      "end": 82.24,
+      "text": "On each row, the Active switch hides an option from the form without deleting it. The pencil edits the order and the name in place, and the bin deletes the option after asking. Existing leads keep their entries, only this list changes. We cancel both."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 86.64,
+      "end": 100.36,
+      "text": "Event Suitability management works the same way. It lists the event types a venue suits, such as Birthday Party, Workshop and Exhibition, and drives the suitability picker on the Venue lead form."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 101.66,
+      "end": 124.03,
+      "text": "With MCP, ask: add the amenity Rooftop. crm_crm_managed_options lists either group. crm_create_crm_managed_option adds a name to one of them, crm_update_crm_managed_option renames or reorders it, and crm_delete_crm_managed_option deletes one after you confirm."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 125.7,
+      "end": 130.16,
+      "text": "Next, dynamic fields. Thanks for watching."
+    }
+  ]
+}

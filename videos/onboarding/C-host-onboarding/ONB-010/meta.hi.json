@@ -1,0 +1,167 @@
+{
+  "id": "ONB-010",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "होस्ट ऑनबोर्डिंग"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Acknowledge host request का पहला कदम है। Staff मानते हैं कि उन्होंने request देखी और लिखते हैं कि host से किसने बात की।",
+  "covers": [
+    {
+      "topic": "What Acknowledge is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: host and team both know",
+      "start": 16.1,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Open Acknowledge from the row menu",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Fill the contact, stop before saving",
+      "start": 56.3,
+      "time": "0:56",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: hosts_acknowledge_host_request, hosts_host_requests_table",
+      "start": 71.3,
+      "time": "1:11",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 92.9,
+  "title": "होस्ट अनुरोध को एकनॉलेज करें",
+  "description": "Acknowledge host request का पहला कदम है। Staff मानते हैं कि उन्होंने request देखी और लिखते हैं कि host से किसने बात की।",
+  "labels": [
+    "Onboarding",
+    "host requests",
+    "acknowledge",
+    "contact"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.8,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.47,
+      "time": "0:24",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 28.36,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 70.98,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 88,
+      "time": "1:27",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "hosts_acknowledge_host_request",
+      "mode": "W"
+    },
+    {
+      "name": "hosts_host_requests_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Acknowledge the host request with request number HR-DEMO-1.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-010.hi.1080p.mp4",
+    "ONB-010.hi.720p.mp4",
+    "ONB-010.hi.480p.mp4",
+    "ONB-010.hi.360p.mp4",
+    "ONB-010.hi.srt",
+    "ONB-010.hi.vtt",
+    "ONB-010.hi.transcript.txt",
+    "ONB-010.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-010.hi.1080p.mp4",
+      "bytes": 8583328
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-010.hi.720p.mp4",
+      "bytes": 4296292
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-010.hi.480p.mp4",
+      "bytes": 2570864
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-010.hi.360p.mp4",
+      "bytes": 1685953
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#0 click: not found: {\"selector\":\"button[aria-label*=\\\"actions\\\" i]\",\"nth\":0,\"exact\":false}",
+      "s04#2 click: not found: {\"text\":\"Acknowledge\",\"nth\":0,\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:09:59.863Z",
+  "playlist_dir": "C-host-onboarding",
+  "needs_decision": "The Acknowledge dialog was opened and closed without saving: an acknowledge tells the real host that staff are on it, so no live request was changed."
+}

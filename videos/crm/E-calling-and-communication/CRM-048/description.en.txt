@@ -1,0 +1,17 @@
+AI Call: prompt, voice and a live AI call
+
+The AI Call dialog from the Call menu: pick a Static Content prompt, the carrier and Real-time mode, the voice and the AI model with its price and retirement warning. Start AI call is only pointed at; no AI call is placed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:20 Who uses it
+0:26 What you can do
+1:12 Do it with MCP
+1:33 Outro
+
+MCP tools: crm_crm_ai_call_options (read-only), crm_crm_call_prompts (read-only), crm_start_crm_ai_call (writes)
+Sample prompt: "Start an AI call to this lead using the intro prompt."
+
+#Duncit #CRM #AIcall #voiceagent #staticcontent #Vobiz #MCP

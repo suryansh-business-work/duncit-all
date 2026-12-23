@@ -1,0 +1,56 @@
+{
+  "id": "ONB-087",
+  "lang": "en",
+  "duration": 66.91,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.51,
+      "text": "Earn with Duncit holds one featured image for each card: Host, Venue, E-Commerce Brand, Club Admin and Freelancer."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.18,
+      "end": 22.35,
+      "text": "The cards on the Earn website and in the apps need good pictures, and staff can change them without a developer."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.01,
+      "end": 25.26,
+      "text": "Onboarding and marketing staff."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.91,
+      "end": 36.14,
+      "text": "Each card has a field for the image address, with a button to pick an image from the device or from Pexels, a link to open it, and a preview with the address below."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 36.8,
+      "end": 46.22,
+      "text": "Clear an image to go back to the Duncit default. Save stays grey until something changes. I look and change nothing."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 46.88,
+      "end": 60.63,
+      "text": "The assistant reads each card image with onboarding onboarding intro. Changing one uses onboarding update onboarding intro, which saves a reason. It only changes the image field you name."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 62.31,
+      "end": 63.88,
+      "text": "Thanks for watching."
+    }
+  ]
+}

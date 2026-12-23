@@ -1,0 +1,17 @@
+Post drawer: insights, edit, duplicate और drag करके दिन बदलें
+
+एक post के बारे में सब कुछ: synced insights वाला post drawer (network ने नए आँकड़े नहीं भेजे तो note बताता है), comments और AI analysis, और item actions Edit, Duplicate, Quality, drag करके Reschedule, और Delete।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+1:04 MCP से कैसे करें
+1:26 समापन
+
+MCP tools: marketing_social_post_insights (सिर्फ़ पढ़ना), marketing_social_post (सिर्फ़ पढ़ना), marketing_update_scheduled_social_post (बदलाव), marketing_delete_scheduled_social_post (बदलाव)
+सैंपल प्रॉम्प्ट: "How did last Friday's reel do on each account?"
+
+#Duncit #Marketing #postdrawer #insights #duplicate #draganddrop

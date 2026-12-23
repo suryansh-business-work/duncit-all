@@ -1,0 +1,56 @@
+{
+  "id": "MKT-038",
+  "lang": "en",
+  "duration": 85,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.23,
+      "text": "Promotion settings are the rules of the automatic planner. They apply to pods it has not promoted yet."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.88,
+      "end": 19.6,
+      "text": "Why? You set them once, and the planner runs every day on its own."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.25,
+      "end": 22.54,
+      "text": "Managers own these settings."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.21,
+      "end": 42.56,
+      "text": "Switch promotions on, and choose whether posts need approval. Then how many days before the pod the post goes out, the hour in Asia Kolkata, the banner shape, where portrait suits the Instagram feed, the accounts, the banner call to action and the campaign prefix for the tracking links."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.22,
+      "end": 61.36,
+      "text": "Which pods narrows it by cities, clubs and categories, where empty means all, by price, paid or free, and skips pods starting too soon. Save settings stores them, and the guide and Start tour at the top explain the flow. We do not save here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 62.02,
+      "end": 75.57,
+      "text": "With MCP, ask: show pod promotion settings. The assistant reads marketing_pod_promo_settings, and marketing_update_pod_promo_settings changes them with the same limits as this card."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 77.25,
+      "end": 84.1,
+      "text": "Next, Direct Messages overview: all networks at a glance. Thanks for watching."
+    }
+  ]
+}

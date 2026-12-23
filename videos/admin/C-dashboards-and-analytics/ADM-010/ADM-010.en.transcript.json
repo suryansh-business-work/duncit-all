@@ -1,0 +1,56 @@
+{
+  "id": "ADM-010",
+  "lang": "en",
+  "duration": 85.78,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 16.45,
+      "text": "This is the landing page of the Admin portal. Six tiles show the live totals: users, pods, clubs, venues, hosts and support tickets."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.11,
+      "end": 27.45,
+      "text": "Why? It is a ten second health check of the platform. And you can filter it by super category, so For You and For Your Pet are read apart."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.11,
+      "end": 30.23,
+      "text": "Admins start their day here."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.89,
+      "end": 42.26,
+      "text": "Use the Super Category filter at the top right to pick one category. The tiles and the charts follow your choice. Then clear it to see everything again."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.79,
+      "end": 61.88,
+      "text": "Scroll down to the doughnuts. Pods by super category and Clubs by super category show how the totals split. Hover a slice to read its number. You can also rearrange all of these widgets with Customise layout."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 62.55,
+      "end": 79.51,
+      "text": "Do it with MCP. Ask for the dashboard totals of the For You super category. The assistant calls analytics dashboard totals, and pods categories for the category names. Both only read, and the numbers match the tiles you just saw."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.18,
+      "end": 82.76,
+      "text": "Thanks for watching."
+    }
+  ]
+}

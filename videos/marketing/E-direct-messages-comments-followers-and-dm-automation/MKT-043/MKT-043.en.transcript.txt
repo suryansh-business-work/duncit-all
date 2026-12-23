@@ -1,0 +1,21 @@
+AI pause banners, the auto-reply switch and reply options
+MKT-043 · EN
+
+[0:05] What it is
+Each chat has its own AI auto-reply switch: when it is on, the AI answers that chat by itself.
+
+[0:13] Why it exists
+Why? Automation is useful only with brakes. The AI stops by itself when a chat needs a person.
+
+[0:23] Who uses it
+Managers allow it; anyone working the chats can see it and take over.
+
+[0:28] What you can do
+When the AI pauses a chat, a banner says why: the person asked for a person, someone tried to change its rules, the message was sensitive or unsafe, the AI was unsure, or the chat reached its limit. The chat is marked unread and Flagged, and Resume hands it back to the AI.
+The reply options set what the AI bases its answer on, the chat history or your own prompt, and the language. The defaults for every chat live on DM Automation, where the master switch is.
+
+[1:03] Do it with MCP
+With MCP, ask: show which chats have AI auto-reply on. The assistant reads marketing_social_dm_automation. marketing_set_social_auto_reply switches one chat, and asks you to confirm.
+
+[1:21] Outro
+Next, Chat details: assignee, status, chat score and sentiment. Thanks for watching.

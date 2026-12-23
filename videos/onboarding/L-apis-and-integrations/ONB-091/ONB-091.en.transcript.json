@@ -1,0 +1,56 @@
+{
+  "id": "ONB-091",
+  "lang": "en",
+  "duration": 91.59,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.84,
+      "text": "Callback hooks post applicant events to a partner's own web address. The deliveries table shows what was sent and lets you retry failures."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.51,
+      "end": 22.41,
+      "text": "Partners need the events in their own systems, and a way to recover when a delivery fails."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.06,
+      "end": 26.17,
+      "text": "Onboarding managers and partner developers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.83,
+      "end": 47.19,
+      "text": "Add callback hook opens the form. Give the hook a name and a public https address, tick the events it should receive, such as Meeting booked or Application approved, then switch it on and Save. I cancel here, because a saved hook posts real applicant events to that address."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.85,
+      "end": 69.39,
+      "text": "Each post is signed, and a retry carries the same key, so the partner never processes an event twice. Below, the Deliveries table lists every post with its status and attempts. Nothing has been sent yet, so it is empty. Failed rows can be filtered and retried, and a hook can be deleted."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 70.04,
+      "end": 85.32,
+      "text": "The assistant lists hooks and failed deliveries with onboarding onboarding callback hooks and deliveries table, which only read. Saving, testing and retrying post to a real address, so each one asks for your yes first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 86.99,
+      "end": 88.57,
+      "text": "Thanks for watching."
+    }
+  ]
+}

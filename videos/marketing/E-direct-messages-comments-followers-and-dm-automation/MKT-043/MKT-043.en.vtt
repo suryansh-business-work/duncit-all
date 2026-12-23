@@ -1,0 +1,86 @@
+WEBVTT
+
+1
+00:00:05.852 --> 00:00:11.857
+Each chat has its own AI auto-reply
+switch: when it is on, the AI answers that
+
+2
+00:00:11.877 --> 00:00:13.240
+chat by itself.
+
+3
+00:00:14.034 --> 00:00:14.934
+Why?
+
+4
+00:00:15.409 --> 00:00:18.247
+Automation is useful only with brakes.
+
+5
+00:00:18.909 --> 00:00:22.747
+The AI stops by itself when a chat needs a
+person.
+
+6
+00:00:23.538 --> 00:00:28.363
+Managers allow it; anyone working the
+chats can see it and take over.
+
+7
+00:00:29.164 --> 00:00:34.157
+When the AI pauses a chat,
+a banner says why: the person asked for a
+
+8
+00:00:34.177 --> 00:00:39.544
+person, someone tried to change its rules,
+the message was sensitive or unsafe,
+
+9
+00:00:39.564 --> 00:00:43.389
+the AI was unsure, or the chat reached its
+limit.
+
+10
+00:00:44.039 --> 00:00:49.102
+The chat is marked unread and Flagged,
+and Resume hands it back to the AI.
+
+11
+00:00:49.900 --> 00:00:55.530
+The reply options set what the AI bases
+its answer on, the chat history or your
+
+12
+00:00:55.550 --> 00:00:57.750
+own prompt, and the language.
+
+13
+00:00:58.413 --> 00:01:03.525
+The defaults for every chat live on DM
+Automation, where the master switch is.
+
+14
+00:01:04.307 --> 00:01:09.507
+With MCP, ask: show which chats have AI
+auto-reply on.
+
+15
+00:01:10.170 --> 00:01:12.095
+The assistant reads
+marketing_social_dm_automation.
+
+16
+00:01:14.457 --> 00:01:20.045
+marketing_set_social_auto_reply switches
+one chat, and asks you to confirm.
+
+17
+00:01:21.854 --> 00:01:27.267
+Next, Chat details: assignee,
+status, chat score and sentiment.
+
+18
+00:01:27.929 --> 00:01:29.367
+Thanks for watching.

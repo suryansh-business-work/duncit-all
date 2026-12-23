@@ -1,0 +1,17 @@
+Help: FAQs and Policies
+
+The Help pages of the Partners console: FAQs with search and topic chips, and Policies with every partner policy in one list.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:24 Who uses it
+0:27 What you can do
+0:50 Do it with MCP
+1:07 Outro
+
+MCP tools: support_public_partner_faqs (read-only), legal_public_policies (read-only), legal_policy_by_slug (read-only)
+Sample prompt: "What is the refund and cancellation policy for partners?"
+
+#Duncit #PartnersApp #help #FAQs #policies

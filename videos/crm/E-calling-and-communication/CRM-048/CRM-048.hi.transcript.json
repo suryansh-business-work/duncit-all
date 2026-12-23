@@ -1,0 +1,63 @@
+{
+  "id": "CRM-048",
+  "lang": "hi",
+  "duration": 104.63,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.43,
+      "text": "AI कॉल में एक voice agent आपकी जगह लीड को कॉल करता है। वह AI Call Prompts में लिखे prompt के हिसाब से चलता है और real time में बात करता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.09,
+      "end": 22.26,
+      "text": "पहली बार वाली कॉलें स्टाफ़ का समय लिए बिना कई लीड तक पहुँच सकती हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.91,
+      "end": 29.72,
+      "text": "सेल्स ऑपरेशन्स टीम, जो AI caller आज़माती है, आमतौर पर पहले किसी test नंबर पर।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.38,
+      "end": 41.11,
+      "text": "Call के पास वाला छोटा तीर खोलिए और AI Call चुनिए। डायलॉग एक Static Content prompt माँगता है। यहाँ एक है, Normal Call।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.07,
+      "end": 65.76,
+      "text": "कॉल Vobiz से Real-time मोड में जाती है: लीड के बोलते ही agent सुनता और जवाब देता है। वह आवाज़ चुनिए जिसमें agent बोलेगा, और वह AI मॉडल जिससे वह सोचेगा। हर दस लाख tokens की क़ीमत दिखती है, और पीली पट्टी बताती है कि OpenAI यह default मॉडल 14 जनवरी को बंद कर रहा है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 66.41,
+      "end": 79.63,
+      "text": "Start AI call लीड को सच में कॉल करता है, इसलिए यहाँ हम सिर्फ़ उस पर इशारा करते हैं और Cancel करते हैं। फिर वह कॉल बाकी कॉलों की तरह Communications में transcript के साथ दिखती है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 80.28,
+      "end": 97.86,
+      "text": "MCP में पूछिए: intro prompt से इस लीड को AI कॉल करो। crm_crm_call_prompts और crm_crm_ai_call_options prompts, आवाज़ें और मॉडल पढ़ते हैं, और crm_start_crm_ai_call आपकी हाँ के बाद ही कॉल लगाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 99.53,
+      "end": 103.73,
+      "text": "अगले वीडियो में लीड को ईमेल। धन्यवाद।"
+    }
+  ]
+}

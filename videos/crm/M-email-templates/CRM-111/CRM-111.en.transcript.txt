@@ -1,0 +1,22 @@
+Email settings: AI prompts
+CRM-111 · EN
+
+[0:05] What it is
+The third tab of Email settings, Prompt Injection, holds the instructions the AI follows when it writes a CRM email. They run behind Seed MJML with AI and Create with AI in the template editor.
+
+[0:21] Why it exists
+Writing the rules once keeps every AI email on brand: one card, your theme colours, only approved images, and no extra header or footer. Communications and Marketing have their own, separate instructions.
+
+[0:37] Who uses it
+CRM managers who look after how the AI writes the emails.
+
+[0:42] What you can do
+Instructions for the AI is the main prompt, up to eight thousand characters, with a counter underneath. It tells the AI to return strict JSON, keep the single six hundred pixel card, use only colours already in the template and only approved brand images, and never add a logo, header or footer.
+Reset to default brings back the standard instructions. Save prompt stays grey until you change the text. We press neither here, because the live prompt still matches the default.
+Request format is the second box. It is the message the AI gets with each request, and four placeholders are filled in every time: the instruction a manager types, the audience, the brand images, and the template being edited.
+
+[1:35] Do it with MCP
+With MCP, ask: show the email AI prompts. crm_crm_email_ai_prompts reads both. crm_update_crm_email_ai_prompt changes one, and crm_reset_crm_email_ai_prompt puts the default back, after you confirm.
+
+[1:56] Outro
+Next, the AI call prompts. Thanks for watching.

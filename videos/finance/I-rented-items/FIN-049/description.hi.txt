@@ -1,0 +1,17 @@
+Rental refunds: रिफंड को रिव्यू क्यों चाहिए
+
+rental का रिफंड Razorpay से चुकाया जाता है और हाथ से paid नहीं माना जाता। इस वीडियो में ऐसी rental खोली गई है जिसका रिफंड Finance रिव्यू माँगता है, और उसका Refund सेक्शन पढ़ा गया है: eligible, pending, refunded और बकाया रकम, रिव्यू क्यों चाहिए, Razorpay refunds की लिस्ट और Send refund via Razorpay बटन। बटन कभी दबाया नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:35 आप क्या कर सकते हैं
+1:32 MCP से कैसे करें
+1:53 समापन
+
+MCP tools: venues_send_rental_refund (बदलाव)
+सैंपल प्रॉम्प्ट: "Send the rental refund for booking <id> with the note "venue cancelled". Wait for my yes."
+
+#Duncit #Finance #rentals #refund #Razorpay #review #MCP

@@ -1,0 +1,17 @@
+ऑनबोर्डिंग Ask बॉट
+
+Onboarding AI panel table के बगल में है। यह onboarding questions से जवाब देता है, इसलिए staff को हाथ से खोजना नहीं पड़ता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:22 किस काम आता है
+0:28 आप क्या कर सकते हैं
+1:02 MCP से कैसे करें
+1:18 समापन
+
+MCP tools: ai_ask_bot_chat (बदलाव)
+सैंपल प्रॉम्प्ट: "Ask the onboarding bot: what proof does a host need besides PAN?"
+
+#Duncit #Onboarding #OnboardingQuestions #Askbot #AI

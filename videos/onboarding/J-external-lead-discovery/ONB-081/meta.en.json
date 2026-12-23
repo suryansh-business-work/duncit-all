@@ -1,0 +1,164 @@
+{
+  "id": "ONB-081",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "J",
+    "name": "External Lead Discovery"
+  },
+  "order": 8,
+  "language": "en",
+  "summary": "The Compatibility weights drawer holds six weights: category and interests, distance, past events, price and budget, capacity, and contact and booking. They must add up to one hundred.",
+  "covers": [
+    {
+      "topic": "The weights drawer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: the team decides what matters",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "The six weights",
+      "start": 31.2,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "The total must be one hundred",
+      "start": 42,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_strategic_settings, onboarding_update_strategic_settings",
+      "start": 52.8,
+      "time": "0:52",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 72.97,
+  "title": "Score weights",
+  "description": "The Compatibility weights drawer holds six weights: category and interests, distance, past events, price and budget, capacity, and contact and booking. They must add up to one hundred.",
+  "labels": [
+    "Onboarding",
+    "External Lead Discovery",
+    "weights",
+    "compatibility"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.41,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26.77,
+      "time": "0:26",
+      "title": "What it is used for"
+    },
+    {
+      "start": 30.85,
+      "time": "0:30",
+      "title": "What you can do"
+    },
+    {
+      "start": 52.54,
+      "time": "0:52",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 68.06,
+      "time": "1:08",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_strategic_settings",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_update_strategic_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the six compatibility weights and raise proximity to 30 while lowering pricing so the total stays 100.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ONB-081.en.1080p.mp4",
+    "ONB-081.en.720p.mp4",
+    "ONB-081.en.480p.mp4",
+    "ONB-081.en.360p.mp4",
+    "ONB-081.en.srt",
+    "ONB-081.en.vtt",
+    "ONB-081.en.transcript.txt",
+    "ONB-081.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-081.en.1080p.mp4",
+      "bytes": 9002113
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-081.en.720p.mp4",
+      "bytes": 4182861
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-081.en.480p.mp4",
+      "bytes": 2369642
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-081.en.360p.mp4",
+      "bytes": 1558568
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:10:09.401Z",
+  "playlist_dir": "J-external-lead-discovery",
+  "needs_decision": "Save weights was not pressed: new weights change every compatibility score afterwards."
+}

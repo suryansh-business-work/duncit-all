@@ -1,0 +1,56 @@
+{
+  "id": "CRM-045",
+  "lang": "hi",
+  "duration": 74.59,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.87,
+      "text": "Strategic Network टैब इस लीड से जुड़े partners दिखाता है। इसे खोलने से कोई research शुरू नहीं होती। इस लीड के लिए लिखा है Not researched।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.52,
+      "end": 22.76,
+      "text": "आप समझते हैं कि दो रिकॉर्ड क्यों मेल खाते हैं और कितने दूर हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.41,
+      "end": 27.55,
+      "text": "ऑनबोर्डिंग के लोग जो तय करते हैं किसे किससे मिलवाना है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.2,
+      "end": 40.43,
+      "text": "टैब को पहले एक verified जगह चाहिए, इसलिए लिखता है कि अभी verified location नहीं है और कुछ नहीं खोजा जाता। Check location again सिर्फ़ जगह दोबारा जाँचता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.08,
+      "end": 51.41,
+      "text": "Open in Strategic Onboarding आपको पूरे टूल पर ले जाता है, जहाँ research शुरू होती है। वहाँ हर connection का स्कोर evidence के साथ और मैप है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 52.07,
+      "end": 64.56,
+      "text": "MCP में onboarding_strategic_lead_network network पढ़ता है और strategic_get_score_evidence evidence दिखाता है। onboarding_sync_strategic_crm लिखता है, इसलिए confirm माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 66.24,
+      "end": 73.69,
+      "text": "लीड डिटेल पेज पूरा हुआ। अगले हिस्से में कॉलिंग और कम्युनिकेशन। धन्यवाद।"
+    }
+  ]
+}

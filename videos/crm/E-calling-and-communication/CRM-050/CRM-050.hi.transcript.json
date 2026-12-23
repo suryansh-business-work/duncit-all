@@ -1,0 +1,63 @@
+{
+  "id": "CRM-050",
+  "lang": "hi",
+  "duration": 90.45,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.48,
+      "text": "WhatsApp बटन हर लीड header में Call के पास है। एक क्लिक से WhatsApp में, वेब पर या ऐप में, लीड के नंबर के साथ chat खुल जाती है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.14,
+      "end": 21.69,
+      "text": "बहुत से venues और hosts कॉल या ईमेल से ज़्यादा जल्दी WhatsApp पर जवाब देते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.35,
+      "end": 27.16,
+      "text": "सेल्स स्टाफ़, जो लीड तक उसके पसंदीदा channel पर पहुँचते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.81,
+      "end": 42.65,
+      "text": "यह बटन लीड के फ़ोन से एक wa.me link बनाता है, ताकि आप अपने WhatsApp से लिखें और भेजें। वह ख़ुद कुछ नहीं भेजता, और portal के बाहर खुलता है, इसलिए यहाँ हम सिर्फ़ इशारा करते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.3,
+      "end": 56.13,
+      "text": "पहले यह जानने के लिए कि नंबर WhatsApp पर है या नहीं, WhatsApp Leads में कोई व्यक्ति खोलिए। Check on WhatsApp जुड़े हुए WhatsApp नंबर से पूछता है और जवाब लीड पर सहेज देता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 59.96,
+      "end": 67.77,
+      "text": "एक साथ कई लोगों को संदेश WhatsApp Leads से safety limits के साथ भेजे जाते हैं, जो WhatsApp Leads playlist में है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 68.42,
+      "end": 83.68,
+      "text": "MCP में पूछिए: क्या इस लीड का नंबर WhatsApp पर है? crm_wa_check_number हाँ या ना बताता है। crm_wa_send_message जुड़े हुए नंबर से एक संदेश भेजता है, और पहले पुष्टि माँगता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 85.34,
+      "end": 89.55,
+      "text": "अगले वीडियो में Communications टैब। धन्यवाद।"
+    }
+  ]
+}

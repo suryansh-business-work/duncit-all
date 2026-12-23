@@ -1,0 +1,17 @@
+इंटीग्रेशन: बिल्ट-इन चैनल और पार्टनर API क्लाइंट
+
+Integrations tab में built-in channels की list है, यानी Email, Duncit MCP, OpenWA और website, और उनके नीचे partner API clients।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:24 किस काम आता है
+0:26 आप क्या कर सकते हैं
+1:08 MCP से कैसे करें
+1:32 समापन
+
+MCP tools: onboarding_onboarding_integrations (सिर्फ़ पढ़ना), onboarding_update_onboarding_integration (बदलाव), onboarding_revoke_onboarding_api_client (बदलाव)
+सैंपल प्रॉम्प्ट: "Which Onboarding channels are on and which API clients exist?"
+
+#Duncit #Onboarding #APIsIntegrations #channels #APIclients #keys

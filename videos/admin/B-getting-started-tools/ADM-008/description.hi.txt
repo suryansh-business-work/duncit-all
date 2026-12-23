@@ -1,0 +1,17 @@
+डैशबोर्ड सजाएँ: edit mode, resize, reset
+
+हर dashboard widgets का एक grid है जिसे आप हिला और resize कर सकते हैं, और वह हर user के लिए अलग सेव होता है। आप Customise layout, move और resize handles, Cancel, Reset to default और Save layout बटन, और वे MCP tools देखेंगे जो आपका layout पढ़ते, सेव करते और reset करते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+0:54 MCP से कैसे करें
+1:18 समापन
+
+MCP tools: platform_my_dashboard_layout (सिर्फ़ पढ़ना), platform_save_dashboard_layout (बदलाव), platform_reset_dashboard_layout (बदलाव)
+सैंपल प्रॉम्प्ट: "Reset my Admin Hub layout to the default."
+
+#Duncit #Admin #dashboard #layout #editmode #widgets #gettingstarted

@@ -1,0 +1,21 @@
+Verification settings: KYC vendor and daily caps
+ONB-083 · EN
+
+[0:05] What it is
+Verification Settings holds one choice and two numbers: which vendor checks PAN and Aadhaar, and how many checks one person may start in a day.
+
+[0:15] Why it exists
+Only one vendor can be on at a time. The choice and the caps control cost and abuse in real KYC.
+
+[0:23] What it is used for
+Onboarding managers, with the agreement of the tech team.
+
+[0:27] What you can do
+The radio list has None, which means an admin reviews every card by hand, then Sandbox, Cashfree and Surepass. A vendor whose keys are missing is greyed out with a note: add the keys in Tech, Environment, KYC verification first. The keys themselves live in the Tech portal, never here.
+Below it are the daily caps for KYC and for the bank check. Save stays grey until something changes. I read the screen and leave everything as it is.
+
+[1:02] Do it with MCP
+The assistant reads the vendor and the caps with users verification settings. Changing them with users update verification settings stops and asks for your yes, because it changes real KYC.
+
+[1:17] Outro
+Thanks for watching.

@@ -1,0 +1,136 @@
+1
+00:00:05,844 --> 00:00:10,287
+Besides the automatic planner,
+you can build one promotion by hand,
+
+2
+00:00:10,307 --> 00:00:11,956
+for a pod of your choice.
+
+3
+00:00:12,758 --> 00:00:13,658
+Why?
+
+4
+00:00:14,133 --> 00:00:18,688
+You see the banner and the caption before
+anything posts, which matters for a
+
+5
+00:00:18,708 --> 00:00:19,871
+special pod.
+
+6
+00:00:20,778 --> 00:00:24,741
+The marketing team uses it for launches
+and special pods.
+
+7
+00:00:25,541 --> 00:00:28,479
+Preview for a pod lists the upcoming pods.
+
+8
+00:00:29,141 --> 00:00:31,379
+Here we pick the park Run pod.
+
+9
+00:00:32,054 --> 00:00:36,821
+The banner slides and the caption are made
+with AI, so the preview takes a few
+
+10
+00:00:36,841 --> 00:00:37,741
+seconds.
+
+11
+00:00:38,869 --> 00:00:42,649
+The preview shows the slides:
+the cover, what is included,
+
+12
+00:00:42,669 --> 00:00:45,132
+the host, the venue and book now.
+
+13
+00:00:45,794 --> 00:00:49,794
+Below is the caption written by AI,
+with its hashtags.
+
+14
+00:00:50,457 --> 00:00:55,357
+The yellow note says this pod starts
+within a day, so the planner skips it.
+
+15
+00:00:55,919 --> 00:00:57,432
+Nothing is scheduled.
+
+16
+00:00:58,094 --> 00:01:02,419
+Promote now would post it to the brand
+accounts, so we close the preview.
+
+17
+00:01:03,210 --> 00:01:07,235
+Make banners builds the banner set:
+choose the size and the look,
+
+18
+00:01:07,273 --> 00:01:12,078
+see the slides as a grid or a strip,
+and regenerate any one slide you do not
+
+19
+00:01:12,098 --> 00:01:12,998
+like.
+
+20
+00:01:13,360 --> 00:01:17,973
+Then set the time and the accounts,
+and Schedule it, or promote it now.
+
+21
+00:01:18,622 --> 00:01:22,197
+Both post to the brand,
+so we do not press them here.
+
+22
+00:01:22,991 --> 00:01:28,866
+With MCP, ask: preview a promotion for the
+Saturday pod, and do not schedule.
+
+23
+00:01:29,529 --> 00:01:32,896
+The assistant reads
+marketing_pod_promo_candidates and
+
+24
+00:01:32,916 --> 00:01:33,816
+marketing_preview_pod_promo.
+
+25
+00:01:35,466 --> 00:01:40,134
+marketing_generate_pod_banners and
+marketing_regenerate_pod_banner_slide make
+
+26
+00:01:40,154 --> 00:01:45,509
+images, and marketing_create_pod_promo and
+marketing_schedule_pod_promo post,
+
+27
+00:01:45,529 --> 00:01:47,329
+so they wait for your yes.
+
+28
+00:01:49,145 --> 00:01:53,813
+Next, Pod promotion settings:
+which pods, when, approval,
+
+29
+00:01:53,833 --> 00:01:54,770
+audience.
+
+30
+00:01:55,433 --> 00:01:56,870
+Thanks for watching.

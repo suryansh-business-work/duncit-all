@@ -1,0 +1,99 @@
+1
+00:00:05,847 --> 00:00:07,885
+This is your own account page.
+
+2
+00:00:08,547 --> 00:00:13,127
+It holds your photo, name,
+bio and language, and the security
+
+3
+00:00:13,147 --> 00:00:14,722
+settings of your seat.
+
+4
+00:00:15,523 --> 00:00:16,423
+Why?
+
+5
+00:00:16,898 --> 00:00:18,836
+An admin seat is powerful.
+
+6
+00:00:19,498 --> 00:00:23,986
+This page keeps it safe,
+and shows every sign in made with it.
+
+7
+00:00:24,719 --> 00:00:29,882
+Every admin should visit it after the
+first login, and again every few months.
+
+8
+00:00:30,677 --> 00:00:35,177
+The Profile tab edits your photo,
+name, bio and language.
+
+9
+00:00:35,840 --> 00:00:37,652
+Then open Security.
+
+10
+00:00:38,327 --> 00:00:40,807
+Change password sends a code to your
+email.
+
+11
+00:00:40,827 --> 00:00:44,927
+Set up authenticator app gives you ten
+recovery codes to save.
+
+12
+00:00:45,590 --> 00:00:48,902
+Sign out of all devices ends every
+session.
+
+13
+00:00:49,565 --> 00:00:51,802
+We only point at these buttons.
+
+14
+00:00:52,594 --> 00:00:56,999
+Login activity lists every sign in,
+with the device and the time,
+
+15
+00:00:57,019 --> 00:00:59,632
+so you can spot one that is not yours.
+
+16
+00:01:00,294 --> 00:01:03,969
+Notifications lets you choose which
+messages reach you.
+
+17
+00:01:04,718 --> 00:01:05,968
+Do it with MCP.
+
+18
+00:01:06,206 --> 00:01:09,343
+Ask the assistant to update your profile
+bio.
+
+19
+00:01:10,006 --> 00:01:15,118
+It calls account update my profile,
+which is a write, so it needs a reason.
+
+20
+00:01:15,780 --> 00:01:18,306
+Only profile fields work this way.
+
+21
+00:01:18,943 --> 00:01:24,118
+Passwords, codes, two factor and sessions
+are never available to the assistant.
+
+22
+00:01:25,931 --> 00:01:27,369
+Thanks for watching.

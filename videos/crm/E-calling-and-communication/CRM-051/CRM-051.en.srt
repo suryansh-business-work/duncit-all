@@ -1,0 +1,93 @@
+1
+00:00:05,841 --> 00:00:09,966
+The Communications tab is the full contact
+history of one lead.
+
+2
+00:00:10,616 --> 00:00:15,953
+Every call and every email made from the
+CRM lands here, newest first.
+
+3
+00:00:16,748 --> 00:00:21,753
+Anyone on the team can see who called,
+when, for how long and what it cost,
+
+4
+00:00:21,773 --> 00:00:23,586
+with the recording as proof.
+
+5
+00:00:24,380 --> 00:00:29,243
+Sales people before a follow-up,
+and managers reviewing contact quality.
+
+6
+00:00:30,033 --> 00:00:35,008
+The chips filter the list:
+All, Email or Call, each with its count.
+
+7
+00:00:35,696 --> 00:00:40,658
+The search box finds a call or email by
+number, name or subject.
+
+8
+00:00:41,452 --> 00:00:45,657
+Each call shows the number dialled,
+the status, and the carrier,
+
+9
+00:00:45,677 --> 00:00:46,740
+here Vobiz.
+
+10
+00:00:47,402 --> 00:00:51,532
+Below are the calling number,
+the cost, the billed seconds and why the
+
+11
+00:00:51,552 --> 00:00:52,640
+call ended.
+
+12
+00:00:53,314 --> 00:00:57,402
+The player plays the recording,
+and the transcript sits under it.
+
+13
+00:00:58,145 --> 00:01:03,238
+A call made from your own phone has no
+carrier bill, and shows No recording yet
+
+14
+00:01:03,258 --> 00:01:06,495
+until a recording is synced from the CRM
+app.
+
+15
+00:01:07,298 --> 00:01:12,361
+With MCP, ask: show calls to this lead in
+the last 7 days.
+
+16
+00:01:13,011 --> 00:01:18,123
+crm_communication_logs filters by lead,
+type and dates, and crm_communication_log
+
+17
+00:01:19,060 --> 00:01:22,248
+opens one entry with its transcript and
+summary.
+
+18
+00:01:22,935 --> 00:01:24,386
+Both only read.
+
+19
+00:01:26,176 --> 00:01:29,314
+Next, transcripts and AI summaries.
+
+20
+00:01:29,976 --> 00:01:31,414
+Thanks for watching.

@@ -1,0 +1,170 @@
+{
+  "id": "CRM-049",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "कॉलिंग और कम्युनिकेशन"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "CRM छोड़े बिना लीड को ईमेल लिखें।",
+  "covers": [
+    {
+      "topic": "Compose window",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Provider, To और ईमेल जाँच",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Template, Simple Text, Rich Text",
+      "start": 51.4,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "Send और status badge",
+      "start": 69.8,
+      "time": "1:09",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: लीड को ईमेल",
+      "start": 81.7,
+      "time": "1:21",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 106.17,
+  "title": "CRM से लीड को ईमेल करें",
+  "description": "लीड पर Email बटन एक compose window खोलता है: भेजने वाला provider, To पता और उसकी deliverability जाँच, Template, Simple Text और Rich Text मोड, subject और message। ईमेल जाँचा और लिखा गया, फिर cancel किया गया; कुछ भी भेजा नहीं गया।",
+  "labels": [
+    "CRM",
+    "email",
+    "compose",
+    "templates",
+    "email verification",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.36,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.46,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.84,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 81.37,
+      "time": "1:21",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 100.67,
+      "time": "1:40",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_email_templates",
+      "mode": "R"
+    },
+    {
+      "name": "crm_email_venue_lead_contact",
+      "mode": "W"
+    },
+    {
+      "name": "crm_crm_email_statuses",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Email this lead the intro template.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-049.hi.1080p.mp4",
+    "CRM-049.hi.720p.mp4",
+    "CRM-049.hi.480p.mp4",
+    "CRM-049.hi.360p.mp4",
+    "CRM-049.hi.srt",
+    "CRM-049.hi.vtt",
+    "CRM-049.hi.transcript.txt",
+    "CRM-049.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-049.hi.1080p.mp4",
+      "bytes": 15419803
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-049.hi.720p.mp4",
+      "bytes": 7153738
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-049.hi.480p.mp4",
+      "bytes": 3944167
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-049.hi.360p.mp4",
+      "bytes": 2515069
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 18
+    },
+    "step_warnings": [
+      "s04#2 click: not found: {\"text\":\"Not checked\",\"nth\":0,\"exact\":false}"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The To address was checked with the email verifier (a harmless check). needs_decision: production has no active email template, so the Template mode shows its empty state; Send email was not pressed (it would email a real venue)."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:59:26.221Z",
+  "playlist_dir": "E-calling-and-communication"
+}

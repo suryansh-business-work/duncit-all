@@ -1,0 +1,17 @@
+Nearby tab on a lead
+
+Hosts, venues, creators and communities Duncit already has near the lead. The panel is opened; no search is run and nothing is added.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:25 Who uses it
+0:29 What you can do
+0:46 Do it with MCP
+1:01 Outro
+
+MCP tools: onboarding_strategic_nearby_for_lead (read-only), onboarding_strategic_nearby_matches_table (read-only), onboarding_find_strategic_nearby (writes)
+Sample prompt: "Who does Duncit already have within 2 km of this venue lead?"
+
+#Duncit #CRM #Nearby #map #shortlists #MCP

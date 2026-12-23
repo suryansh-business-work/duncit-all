@@ -1,0 +1,17 @@
+Pod Expenses और missing bills
+
+Pod Expenses दर्ज करता है कि हर pod चलाने में Duncit क्या ख़र्च करता है, और बिना बिल वाले pods खोजने में मदद करता है। इस वीडियो में चार KPI कार्ड, टैब All pods, With expenses और Bill missing, और pods टेबल समझाई गई है। Production पर अभी किसी pod का कोई expense दर्ज नहीं है, इसलिए आँकड़े शून्य हैं। कुछ जोड़ा नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:36 आप क्या कर सकते हैं
+1:24 MCP से कैसे करें
+1:49 समापन
+
+MCP tools: finance_pod_expense_pods_table (सिर्फ़ पढ़ना), finance_pod_expense_summary (सिर्फ़ पढ़ना), finance_pod_expenses_table (सिर्फ़ पढ़ना), finance_create_pod_expense (बदलाव), finance_delete_pod_expense (बदलाव)
+सैंपल प्रॉम्प्ट: "List completed pods that have no expense bill recorded."
+
+#Duncit #Finance #podexpenses #missingbills #podprofit #MCP

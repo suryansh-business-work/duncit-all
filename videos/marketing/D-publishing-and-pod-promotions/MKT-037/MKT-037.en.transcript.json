@@ -1,0 +1,63 @@
+{
+  "id": "MKT-037",
+  "lang": "en",
+  "duration": 117.87,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 12.06,
+      "text": "Besides the automatic planner, you can build one promotion by hand, for a pod of your choice."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.72,
+      "end": 19.97,
+      "text": "Why? You see the banner and the caption before anything posts, which matters for a special pod."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.74,
+      "end": 24.84,
+      "text": "The marketing team uses it for launches and special pods."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.5,
+      "end": 37.78,
+      "text": "Preview for a pod lists the upcoming pods. Here we pick the park Run pod. The banner slides and the caption are made with AI, so the preview takes a few seconds."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.83,
+      "end": 62.52,
+      "text": "The preview shows the slides: the cover, what is included, the host, the venue and book now. Below is the caption written by AI, with its hashtags. The yellow note says this pod starts within a day, so the planner skips it. Nothing is scheduled. Promote now would post it to the brand accounts, so we close the preview."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 63.17,
+      "end": 82.3,
+      "text": "Make banners builds the banner set: choose the size and the look, see the slides as a grid or a strip, and regenerate any one slide you do not like. Then set the time and the accounts, and Schedule it, or promote it now. Both post to the brand, so we do not press them here."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 82.95,
+      "end": 107.43,
+      "text": "With MCP, ask: preview a promotion for the Saturday pod, and do not schedule. The assistant reads marketing_pod_promo_candidates and marketing_preview_pod_promo. marketing_generate_pod_banners and marketing_regenerate_pod_banner_slide make images, and marketing_create_pod_promo and marketing_schedule_pod_promo post, so they wait for your yes."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 109.11,
+      "end": 116.97,
+      "text": "Next, Pod promotion settings: which pods, when, approval, audience. Thanks for watching."
+    }
+  ]
+}

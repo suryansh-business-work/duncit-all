@@ -1262,6 +1262,205 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "CRM-111",
+   "playlist": "M",
+   "order": 9,
+   "path": "M-email-templates/CRM-111",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Email settings: AI prompts",
+    "hi": "ईमेल सेटिंग: AI प्रॉम्प्ट"
+   },
+   "duration_seconds": {
+    "en": 123.13,
+    "hi": 126.1
+   },
+   "summary": {
+    "en": "Control how the AI writes CRM emails.",
+    "hi": "AI CRM emails कैसे लिखे, यह नियंत्रित कीजिए।"
+   },
+   "tags": [
+    "CRM",
+    "email templates",
+    "email settings",
+    "AI prompts",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_email_ai_prompts",
+     "mode": "R"
+    },
+    {
+     "name": "crm_update_crm_email_ai_prompt",
+     "mode": "W"
+    },
+    {
+     "name": "crm_reset_crm_email_ai_prompt",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 21.21,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 37.02,
+      "time": "0:37",
+      "title": "Who uses it"
+     },
+     {
+      "start": 42.39,
+      "time": "0:42",
+      "title": "What you can do"
+     },
+     {
+      "start": 95.63,
+      "time": "1:35",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 116.93,
+      "time": "1:56",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.93,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 38.96,
+      "time": "0:38",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 44.75,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 99.52,
+      "time": "1:39",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 120.14,
+      "time": "2:00",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Email settings, Prompt Injection tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Instructions for the AI",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reset to default and Save prompt",
+      "start": 63.8,
+      "time": "1:03",
+      "seg": "s05"
+     },
+     {
+      "topic": "Request format and placeholders",
+      "start": 77.6,
+      "time": "1:17",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: read, update, reset the AI prompts",
+      "start": 95.9,
+      "time": "1:35",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Email settings, Prompt Injection tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Instructions for the AI",
+      "start": 45,
+      "time": "0:45",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reset to default और Save prompt",
+      "start": 66.5,
+      "time": "1:06",
+      "seg": "s05"
+     },
+     {
+      "topic": "Request format और placeholders",
+      "start": 81.4,
+      "time": "1:21",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: AI prompts पढ़ना, update, reset",
+      "start": 99.8,
+      "time": "1:39",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -1982,6 +2181,106 @@
    "title": "ईमेल सेटिंग: थीम",
    "start": 122.6,
    "time": "2:02",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Email settings, Prompt Injection tab",
+   "language": "en",
+   "video": "CRM-111",
+   "title": "Email settings: AI prompts",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Instructions for the AI",
+   "language": "en",
+   "video": "CRM-111",
+   "title": "Email settings: AI prompts",
+   "start": 42.7,
+   "time": "0:42",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Reset to default and Save prompt",
+   "language": "en",
+   "video": "CRM-111",
+   "title": "Email settings: AI prompts",
+   "start": 63.8,
+   "time": "1:03",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Request format and placeholders",
+   "language": "en",
+   "video": "CRM-111",
+   "title": "Email settings: AI prompts",
+   "start": 77.6,
+   "time": "1:17",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: read, update, reset the AI prompts",
+   "language": "en",
+   "video": "CRM-111",
+   "title": "Email settings: AI prompts",
+   "start": 95.9,
+   "time": "1:35",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Email settings, Prompt Injection tab",
+   "language": "hi",
+   "video": "CRM-111",
+   "title": "ईमेल सेटिंग: AI प्रॉम्प्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Instructions for the AI",
+   "language": "hi",
+   "video": "CRM-111",
+   "title": "ईमेल सेटिंग: AI प्रॉम्प्ट",
+   "start": 45,
+   "time": "0:45",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Reset to default और Save prompt",
+   "language": "hi",
+   "video": "CRM-111",
+   "title": "ईमेल सेटिंग: AI प्रॉम्प्ट",
+   "start": 66.5,
+   "time": "1:06",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Request format और placeholders",
+   "language": "hi",
+   "video": "CRM-111",
+   "title": "ईमेल सेटिंग: AI प्रॉम्प्ट",
+   "start": 81.4,
+   "time": "1:21",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: AI prompts पढ़ना, update, reset",
+   "language": "hi",
+   "video": "CRM-111",
+   "title": "ईमेल सेटिंग: AI प्रॉम्प्ट",
+   "start": 99.8,
+   "time": "1:39",
    "playlist": "M",
    "playlist_name": "Email templates"
   }

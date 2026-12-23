@@ -1,0 +1,103 @@
+1
+00:00:05,845 --> 00:00:09,507
+This is the top bar that every Duncit
+console shares.
+
+2
+00:00:10,170 --> 00:00:15,038
+Search, tasks, chat, the apps drawer,
+the light and dark switch,
+
+3
+00:00:15,058 --> 00:00:19,233
+your account menu and the info icon are
+all in the same place.
+
+4
+00:00:20,026 --> 00:00:20,926
+Why?
+
+5
+00:00:21,401 --> 00:00:26,669
+So the same tools sit in the same place in
+every console, and nobody has to learn a
+
+6
+00:00:26,689 --> 00:00:27,776
+new layout.
+
+7
+00:00:28,577 --> 00:00:33,390
+Every admin uses it, all day,
+from the first page after login.
+
+8
+00:00:34,178 --> 00:00:37,178
+The search box finds pages by keyword.
+
+9
+00:00:37,853 --> 00:00:40,591
+Type a word and pick a result to jump
+there.
+
+10
+00:00:41,265 --> 00:00:46,303
+The sun icon switches between light and
+dark mode, and the choice is remembered.
+
+11
+00:00:47,672 --> 00:00:52,352
+The apps icon opens a drawer with File
+Manager, Chat with a coworker,
+
+12
+00:00:52,372 --> 00:00:54,622
+Jump to Portal and Ask Bot.
+
+13
+00:00:55,297 --> 00:00:58,510
+Jump to Portal lists every console you may
+open.
+
+14
+00:00:59,172 --> 00:01:03,452
+If you open one you do not have,
+the portal sends an access request
+
+15
+00:01:03,472 --> 00:01:04,372
+instead.
+
+16
+00:01:04,872 --> 00:01:06,535
+Here we only look.
+
+17
+00:01:07,332 --> 00:01:12,112
+The chat icon opens a chat with a
+coworker, so you can ask a quick question
+
+18
+00:01:12,132 --> 00:01:13,782
+without leaving the page.
+
+19
+00:01:14,580 --> 00:01:17,218
+There is no MCP tool for the header.
+
+20
+00:01:17,893 --> 00:01:20,117
+It is part of the portal itself.
+
+21
+00:01:20,792 --> 00:01:25,997
+If you ask for portal access through Jump
+to portal, that request later shows up in
+
+22
+00:01:26,017 --> 00:01:28,967
+Portal Access, which a later video covers.
+
+23
+00:01:30,758 --> 00:01:32,196
+Thanks for watching.

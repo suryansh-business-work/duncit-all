@@ -1,0 +1,63 @@
+{
+  "id": "CRM-096",
+  "lang": "hi",
+  "duration": 132.11,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.1,
+      "text": "Email Verifier जाँचता है कि कोई email address सच में मौजूद है या नहीं, आपके उसे लिखने से पहले।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.75,
+      "end": 23.94,
+      "text": "ग़लत address bounce होता है, और bounces आपकी sender reputation बिगाड़ते हैं। एक check में कुछ सेकंड लगते हैं, और हर नतीजा रखा जाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.6,
+      "end": 29.98,
+      "text": "हर वह व्यक्ति जो lead को email भेजने से पहले कोई address हाथ से लिखता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.64,
+      "end": 52.11,
+      "text": "Check one email में Email box में address लिखिए। यह ज़रूरी है। Verify सीधे mail server से पूछता है, जिसमें कुछ सेकंड लगते हैं, और धीमे servers पर एक मिनट तक। हम एक demo address लिखते हैं और Verify की ओर सिर्फ़ इशारा करते हैं, क्योंकि check असली mail server तक जाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 52.77,
+      "end": 71.55,
+      "text": "हर check नीचे Verification history में आता है, और ताज़ा नतीजा पूरे CRM में उस email के पास दिखता है। हर row में address, status badge, यह single check था या नहीं, किसने जाँचा, और कब। Search पहले जाँचे गए address को ढूँढता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 72.2,
+      "end": 93.43,
+      "text": "चार statuses हैं: Verified, Risky, Invalid और Unknown। Risky वह address है जो जवाब देता है पर पूरी तरह भरोसेमंद नहीं, जैसे जब domain हर address ले लेता है। Unknown का मतलब है कि पुष्टि के लिए mail server तक पहुँचा नहीं जा सका। Status filter चारों दिखाता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 97.86,
+      "end": 124.53,
+      "text": "MCP में पूछिए: यह email verify करो। crm_crm_verify_email एक address को उसी तरह जाँचता है, और उसे सिर्फ़ address चाहिए। वह status बताता है, और यह भी कि address disposable है, info जैसा role address है, या catch-all है, और ग़लत लिखा लगे तो spelling का सुझाव। यह असली mail server तक जाता है, इसलिए यहाँ चलाया नहीं गया।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 126.21,
+      "end": 131.21,
+      "text": "अगले वीडियो में: bulk upload और history। धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+1
+00:00:05,845 --> 00:00:09,683
+The WhatsApp button sits next to Call in
+every lead header.
+
+2
+00:00:10,370 --> 00:00:15,125
+One click opens a chat with the lead
+number in WhatsApp, on the web or in the
+
+3
+00:00:15,145 --> 00:00:16,045
+app.
+
+4
+00:00:16,460 --> 00:00:21,235
+Many venues and hosts answer WhatsApp
+faster than a call or an email.
+
+5
+00:00:22,027 --> 00:00:25,377
+Sales staff reaching a lead on the channel
+they prefer.
+
+6
+00:00:26,179 --> 00:00:31,522
+The button builds a wa.me link from the
+lead phone, so you type and send from your
+
+7
+00:00:31,542 --> 00:00:32,604
+own WhatsApp.
+
+8
+00:00:33,267 --> 00:00:38,021
+It does not send anything by itself,
+and it opens outside the portal,
+
+9
+00:00:38,042 --> 00:00:40,054
+so we only point at it here.
+
+10
+00:00:40,839 --> 00:00:45,869
+To know first whether a number is on
+WhatsApp, open WhatsApp Leads and a person
+
+11
+00:00:45,889 --> 00:00:46,789
+in it.
+
+12
+00:00:47,264 --> 00:00:52,402
+Check on WhatsApp asks the linked WhatsApp
+number and saves the answer on the lead.
+
+13
+00:00:59,765 --> 00:01:04,970
+Messages to many people at once are sent
+from WhatsApp Leads with safety limits,
+
+14
+00:01:04,990 --> 00:01:07,640
+which the WhatsApp Leads playlist covers.
+
+15
+00:01:08,439 --> 00:01:12,614
+With MCP, ask: is this lead number on
+WhatsApp?
+
+16
+00:01:13,264 --> 00:01:16,456
+crm_wa_check_number answers yes or no.
+
+17
+00:01:16,476 --> 00:01:22,194
+crm_wa_send_message sends one message from
+the linked number, and asks you to confirm
+
+18
+00:01:22,214 --> 00:01:23,114
+first.
+
+19
+00:01:24,718 --> 00:01:27,118
+Next, the Communications tab.
+
+20
+00:01:27,781 --> 00:01:29,218
+Thanks for watching.

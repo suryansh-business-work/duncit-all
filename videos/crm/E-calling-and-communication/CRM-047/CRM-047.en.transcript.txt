@@ -1,0 +1,22 @@
+During and after a call: mute, hold, hang up, log
+CRM-047 · EN
+
+[0:05] What it is
+Once a call connects, the same window becomes the call: a running timer, Mute, Hold and End call. When it ends, the call is written to the lead.
+
+[0:16] Why it exists
+You handle the call and its record in one place, without switching to another app.
+
+[0:22] Who uses it
+Sales staff on a live call, and anyone checking the outcome afterwards.
+
+[0:28] What you can do
+After Start Call, Mute turns your microphone off and on. Hold parks the lead and Resume brings them back. Both work once the call is connected. End call hangs up for both sides. We are not on a live call here, so this is the ready state.
+Minimise shrinks the window to a bar so you can keep working on the lead. If you try to close a window while a call is live, it asks first: continue the call, or end it and close.
+A finished call lands in the Communications tab: the number, the status such as Completed or No answer, the carrier, the cost, the billed seconds and why it ended, here a normal hangup.
+
+[1:14] Do it with MCP
+With MCP, ask: is there a call in progress for me, put it on hold. crm_my_active_crm_call finds your live call, crm_control_crm_call mutes, holds or ends it after you confirm, and crm_reconcile_crm_call re-checks a status the carrier never reported.
+
+[1:36] Outro
+Next, AI calls. Thanks for watching.

@@ -1,0 +1,21 @@
+All Users: find anyone with the table
+ADM-018 · EN
+
+[0:05] What it is
+All Users is the list of every account on Duncit. Members, hosts, venue owners and staff all appear here.
+
+[0:14] Why it exists
+Why? One searchable place answers support, city and finance questions about a person.
+
+[0:22] Who uses it
+Support and city admins use it many times a day.
+
+[0:26] What you can do
+Search by name, email or phone number. The columns tell the story of an account: who the person is, how to reach them, which roles they hold, how they sign in, their status, the platforms they use, and when they were last active.
+Click a row to open the person. Their whole page opens, with all the details and tabs. The back arrow brings you to the list again, and Download exports the rows you see as a file.
+
+[0:59] Do it with MCP
+Do it with MCP. Ask for users named Priya in Lucknow who signed in with Google, newest first. The assistant calls users users table, which only reads, with the same search, filters and sort as this table.
+
+[1:16] Outro
+Thanks for watching.

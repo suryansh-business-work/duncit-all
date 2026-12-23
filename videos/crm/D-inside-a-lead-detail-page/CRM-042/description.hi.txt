@@ -1,0 +1,17 @@
+सोशल चैट टैब
+
+कनेक्टेड सोशल अकाउंट के साथ direct मैसेज, handle, फ़ोन या ईमेल से लीड से मिलाए गए। सिर्फ़ देखने के लिए; इस लीड की कोई चैट नहीं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+0:46 MCP से कैसे करें
+0:59 समापन
+
+MCP tools: marketing_social_chat_history (सिर्फ़ पढ़ना), marketing_social_chat_history_thread (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show the social chats of this lead."
+
+#Duncit #CRM #Socialchats #Instagram #messages #MCP

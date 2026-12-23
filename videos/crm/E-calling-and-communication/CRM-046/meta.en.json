@@ -1,0 +1,170 @@
+{
+  "id": "CRM-046",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Calling and communication"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Open the call window on a lead and get it ready to call.",
+  "covers": [
+    {
+      "topic": "The call window",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Open it from the Call button",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Talk from browser or phone",
+      "start": 53.7,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "Start Call and the window controls",
+      "start": 72.1,
+      "time": "1:12",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: call a lead",
+      "start": 90.2,
+      "time": "1:30",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 116.6,
+  "title": "Start a call from the call window",
+  "description": "The Call button on a lead opens a floating call window: the carrier, where you talk from (this browser or your phone), microphone and speaker, the number the lead sees, and the Recorded and Live transcript chips. Start Call is only pointed at; no call is placed.",
+  "labels": [
+    "CRM",
+    "calling",
+    "call window",
+    "Vobiz",
+    "browser calling",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.32,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.73,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 29.45,
+      "time": "0:29",
+      "title": "What you can do"
+    },
+    {
+      "start": 89.92,
+      "time": "1:29",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 109.98,
+      "time": "1:49",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_call_setup",
+      "mode": "R"
+    },
+    {
+      "name": "crm_call_venue_lead_contact",
+      "mode": "W"
+    },
+    {
+      "name": "crm_start_crm_portal_call",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Call the owner of this venue lead.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-046.en.1080p.mp4",
+    "CRM-046.en.720p.mp4",
+    "CRM-046.en.480p.mp4",
+    "CRM-046.en.360p.mp4",
+    "CRM-046.en.srt",
+    "CRM-046.en.vtt",
+    "CRM-046.en.transcript.txt",
+    "CRM-046.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-046.en.1080p.mp4",
+      "bytes": 17445713
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-046.en.720p.mp4",
+      "bytes": 8026282
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-046.en.480p.mp4",
+      "bytes": 4428009
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-046.en.360p.mp4",
+      "bytes": 2818096
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "ready after click {\"text\":\"Call\",\"nth\":0,\"exact\":true}: page not ready after 20000 ms {\"inflight\":0,\"sk\":0,\"cp\":1,\"lp\":1,\"busy\":0,\"fonts\":\"loaded\",\"rs\":\"complete\",\"url\":\"https://crm.duncit.com/venue-leads/6b2b0db4a00aa97f6b247d80/view\"}"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "needs_decision: a real call was not placed (it would ring a real venue). The live controls are shown in CRM-047 by voice."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:11:41.751Z",
+  "playlist_dir": "E-calling-and-communication"
+}

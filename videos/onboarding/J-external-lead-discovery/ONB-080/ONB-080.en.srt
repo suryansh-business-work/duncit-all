@@ -1,0 +1,75 @@
+1
+00:00:05,845 --> 00:00:10,550
+The Repeating research drawer lists the
+researches that run again on their own,
+
+2
+00:00:10,570 --> 00:00:13,695
+so you can see every schedule in one
+place.
+
+3
+00:00:14,496 --> 00:00:19,534
+Regular research keeps the pipeline fresh
+without anyone starting it by hand.
+
+4
+00:00:20,325 --> 00:00:21,988
+Onboarding managers.
+
+5
+00:00:22,784 --> 00:00:27,514
+Each schedule shows its anchor,
+how often it runs, when it runs next and
+
+6
+00:00:27,534 --> 00:00:32,484
+the last error, if there was one,
+so a failing schedule is easy to spot.
+
+7
+00:00:33,134 --> 00:00:37,784
+Right now nothing repeats,
+so the drawer says no repeating research.
+
+8
+00:00:38,582 --> 00:00:43,662
+To make one, open Start AI research on an
+anchor and pick how often it should
+
+9
+00:00:43,682 --> 00:00:44,582
+repeat.
+
+10
+00:00:45,095 --> 00:00:48,257
+Stopping a schedule asks you to confirm
+first.
+
+11
+00:00:48,919 --> 00:00:51,820
+I leave the form without starting
+anything.
+
+12
+00:00:52,609 --> 00:00:56,739
+The assistant lists schedules with
+onboarding strategic schedules,
+
+13
+00:00:56,759 --> 00:01:00,122
+then creates one with strategic schedule
+research.
+
+14
+00:01:00,809 --> 00:01:06,039
+Creating and deleting a schedule both ask
+for your yes first, because every run
+
+15
+00:01:06,059 --> 00:01:08,884
+spends web searches and AI tokens.
+
+16
+00:01:10,679 --> 00:01:12,117
+Thanks for watching.

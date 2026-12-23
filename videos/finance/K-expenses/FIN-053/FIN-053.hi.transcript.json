@@ -1,0 +1,49 @@
+{
+  "id": "FIN-053",
+  "lang": "hi",
+  "duration": 108.82,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16,
+      "text": "यह है Expense Dashboard। यह कंपनी के सभी खर्चों का जोड़ देता है, और दिखाता है कि जिन्होंने अपनी जेब से दिया उन्हें क्या वापस मिला।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.65,
+      "end": 27.75,
+      "text": "यह क्यों है? आप देखते हैं कि कितना ख़र्च हुआ, जिन्होंने अपनी जेब से दिया उन्हें अभी कितना देना है, और category के हिसाब से पैसा कहाँ जाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.41,
+      "end": 34.9,
+      "text": "Finance टीम इसे इस्तेमाल करती है। Manager और analyst दोनों इसे पढ़ सकते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.56,
+      "end": 81.44,
+      "text": "ऊपर फ़िल्टर हैं: From और To तारीख़ें, Category, Expense Related From और Related entity, Compensation status और method, और Paid by। Clear filters सबको रीसेट करता है, और हर टाइल और हर बँटवारा एक ही फ़िल्टर को मानता है। Total expenses रकम और गिनती दिखाता है। Total compensation वह है जो वापस चुकाया गया। Pending compensation वह है जो अभी नहीं चुकाया गया और रिजेक्ट भी नहीं हुआ। This month बगल में last month के साथ है। फिर चार स्थितियाँ: pending, partially compensated, fully compensated और rejected। नीचे category, related entity type और compensation method के हिसाब से बँटवारा।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 82.1,
+      "end": 99.68,
+      "text": "MCP से करने का तरीका: Claude से इस महीने के खर्चों का category के हिसाब से सार और बाकी compensation माँगिए। यह finance_expense_dashboard और finance_expense_summary इस्तेमाल करता है, दोनों सिर्फ़ पढ़ने वाले, स्क्रीन जैसे ही फ़िल्टर के साथ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 101.36,
+      "end": 107.92,
+      "text": "अगले वीडियो में Duncit Expenses: लिस्ट और नया expense जोड़ना। धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "MKT-041",
+  "lang": "en",
+  "duration": 93.82,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.85,
+      "text": "Pick a chat and its conversation opens in the middle, with the details on the right."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13,
+      "end": 19.31,
+      "text": "Why? You read and reply in the same place, with the person's history beside it."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.98,
+      "end": 23,
+      "text": "Support and sales staff reply from here."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.66,
+      "end": 39.33,
+      "text": "Each message has a time and a three-dot menu: copy the text, or delete it where the network allows; Instagram does not, X does. Editing is shown as not supported. Shared posts show as attachments."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.99,
+      "end": 63.38,
+      "text": "At the bottom, the window state. Meta lets a business reply only for twenty-four hours after the person's last message, or seven days for a human agent reply when that is switched on. This chat is closed, so it says when the person last wrote. When open, the composer has a character limit and emoji, and Enter sends."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 64.04,
+      "end": 82.23,
+      "text": "With MCP, ask: summarise this chat and draft a reply, do not send. The assistant reads marketing_social_conversation. marketing_send_social_chat_message and marketing_delete_social_message, for X only, each ask you to confirm."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.9,
+      "end": 92.92,
+      "text": "Next, Composer extras: files, location, AI suggest reply and fill-in-the-blanks. Thanks for watching."
+    }
+  ]
+}

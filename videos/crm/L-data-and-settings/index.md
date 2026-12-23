@@ -1,10 +1,11 @@
 # CRM playlist L: Data and settings
 
-3 of 4 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+4 of 4 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
 | CRM-101 | Services Offered catalogue | सर्विसेज़ ऑफर्ड कैटलॉग | 2:17 | 2:20 | Keep one tidy list of services for every lead form. |
+| CRM-102 | Venue amenities and event suitability options | वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी | 2:11 | 2:15 | Keep the venue form choices consistent. |
 | CRM-103 | Dynamic Fields: add a custom field | डायनामिक फ़ील्ड: कस्टम फ़ील्ड जोड़ें | 1:47 | 1:50 | Add your own question to the CRM lead forms. |
 | CRM-104 | Dynamic Fields: order, active and where they show | डायनामिक फ़ील्ड: क्रम, एक्टिव और कहाँ दिखें | 2:02 | 2:12 | Order, switch off and edit your custom CRM fields. |
 
@@ -18,6 +19,12 @@
 | Titles and the lead types switches | CRM-101 | 1:12 |
 | Edit, switch off and delete | CRM-101 | 1:35 |
 | MCP: list, add, update, delete | CRM-101 | 1:46 |
+| Amenities and Event Suitability | CRM-102 | 0:05 |
+| The amenities list and search | CRM-102 | 0:29 |
+| Add amenity row | CRM-102 | 0:46 |
+| Active, edit and delete | CRM-102 | 1:03 |
+| Event Suitability | CRM-102 | 1:26 |
+| MCP: list, create, update, delete | CRM-102 | 1:41 |
 | New field | CRM-103 | 0:05 |
 | Label, type, placeholder, default, hint | CRM-103 | 0:29 |
 | Applies to, Required, Active | CRM-103 | 0:51 |
@@ -67,6 +74,42 @@ Shown where (EN):
 - 1:12 Titles and the lead types switches
 - 1:35 Edit, switch off and delete
 - 1:46 MCP: list, add, update, delete
+
+### CRM-102: Venue amenities and event suitability options
+
+Hindi title: वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी
+
+Length: EN 2:11, HI 2:15. Tags: CRM, venues, amenities, event suitability, MCP.
+
+Keep the venue form choices consistent.
+
+MCP tools: crm_crm_managed_options (R), crm_create_crm_managed_option (W), crm_update_crm_managed_option (W), crm_delete_crm_managed_option (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:16 Why it exists
+- 0:25 Who uses it
+- 0:28 What you can do
+- 1:41 Do it with MCP
+- 2:05 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:17 यह क्यों है
+- 0:26 कौन इस्तेमाल करता है
+- 0:31 आप क्या कर सकते हैं
+- 1:44 MCP से कैसे करें
+- 2:09 समापन
+
+Shown where (EN):
+- 0:05 Amenities and Event Suitability
+- 0:29 The amenities list and search
+- 0:46 Add amenity row
+- 1:03 Active, edit and delete
+- 1:26 Event Suitability
+- 1:41 MCP: list, create, update, delete
 
 ### CRM-103: Dynamic Fields: add a custom field
 

@@ -1,0 +1,159 @@
+{
+  "id": "PAR-017",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "B",
+    "name": "साझा: अकाउंट, wallet, gigs और help"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "Partners console का Support पेज: आपका नाम और email पहले से भरा, category, subject और message, और Send to support button।",
+  "covers": [
+    {
+      "topic": "What the Support page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: a tracked route to the team",
+      "start": 11.9,
+      "time": "0:11",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: any partner with a problem",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Name, email and category",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Subject, message and Send",
+      "start": 40.2,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: website_submit_contact_form",
+      "start": 56.8,
+      "time": "0:56",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 80.27,
+  "title": "Help: support request भेजें",
+  "description": "Partners console का Support पेज: आपका नाम और email पहले से भरा, category, subject और message, और Send to support button।",
+  "labels": [
+    "Partners App",
+    "support",
+    "help",
+    "contact"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 11.6,
+      "time": "0:11",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.86,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.85,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 56.5,
+      "time": "0:56",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 75.36,
+      "time": "1:15",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "website_submit_contact_form",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Send a support message about a payout question.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-017.hi.1080p.mp4",
+    "PAR-017.hi.720p.mp4",
+    "PAR-017.hi.480p.mp4",
+    "PAR-017.hi.360p.mp4",
+    "PAR-017.hi.srt",
+    "PAR-017.hi.vtt",
+    "PAR-017.hi.transcript.txt",
+    "PAR-017.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-017.hi.1080p.mp4",
+      "bytes": 9114196
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-017.hi.720p.mp4",
+      "bytes": 4352102
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-017.hi.480p.mp4",
+      "bytes": 2502929
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-017.hi.360p.mp4",
+      "bytes": 1632919
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:38:30.548Z",
+  "playlist_dir": "B-shared-account-wallet-gigs-and-help"
+}

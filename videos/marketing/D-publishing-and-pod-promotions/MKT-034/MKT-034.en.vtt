@@ -1,0 +1,96 @@
+WEBVTT
+
+1
+00:00:05.849 --> 00:00:10.837
+A quality check scores a post against a
+short checklist, out of a hundred.
+
+2
+00:00:12.418 --> 00:00:13.318
+Why?
+
+3
+00:00:13.793 --> 00:00:17.693
+It catches a weak post before it goes out,
+not after.
+
+4
+00:00:18.488 --> 00:00:22.075
+Editors check their drafts,
+and reviewers read the report.
+
+5
+00:00:22.875 --> 00:00:27.993
+The Quality view covers a period:
+average quality, posts checked out of all,
+
+6
+00:00:28.013 --> 00:00:32.400
+how many are below seventy,
+and how many changed since their check.
+
+7
+00:00:33.075 --> 00:00:39.488
+Check posts runs the check on all of them,
+one AI call each, so we do not press it.
+
+8
+00:00:40.050 --> 00:00:41.588
+Nothing is checked yet.
+
+9
+00:00:42.384 --> 00:00:46.659
+The checklist lives in Calendar settings:
+up to eight parameters,
+
+10
+00:00:46.696 --> 00:00:51.601
+each one sentence about what a good post
+does, a set of ready-made ones,
+
+11
+00:00:51.622 --> 00:00:54.784
+and the target score below which a post
+needs work.
+
+12
+00:00:55.446 --> 00:01:00.726
+In the composer, Check quality scores one
+draft, and the failing items say what to
+
+13
+00:01:00.747 --> 00:01:01.646
+fix.
+
+14
+00:01:02.201 --> 00:01:07.839
+With MCP, ask: run a quality check on all
+drafts and list failures.
+
+15
+00:01:08.514 --> 00:01:11.931
+The assistant reads
+marketing_social_quality_report and
+
+16
+00:01:11.951 --> 00:01:15.093
+marketing_social_post_quality,
+and checks with
+
+17
+00:01:15.113 --> 00:01:18.389
+marketing_check_social_posts_quality or
+marketing_check_social_draft_quality,
+
+18
+00:01:20.051 --> 00:01:22.189
+one AI call per post.
+
+19
+00:01:23.994 --> 00:01:29.082
+Next, Calendar settings:
+labels, weekly goals and best times.
+
+20
+00:01:29.819 --> 00:01:31.257
+Thanks for watching.

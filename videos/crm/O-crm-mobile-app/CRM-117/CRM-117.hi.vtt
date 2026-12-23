@@ -1,0 +1,110 @@
+WEBVTT
+
+1
+00:00:05.846 --> 00:00:12.346
+CRM Mobile App के नीचे Download CRM App
+पेज Duncit CRM के सबसे नए builds देता है:
+
+2
+00:00:12.999 --> 00:00:17.539
+Android के लिए APK और AAB,
+और iPhone के लिए IPA।
+
+3
+00:00:18.339 --> 00:00:22.338
+स्टाफ़ फ़ोन से leads, reminders और calls
+सँभालता है।
+
+4
+00:00:22.861 --> 00:00:28.307
+Android पर app हर call log भी करता है और
+CRM से caller ID दिखाता है।
+
+5
+00:00:29.001 --> 00:00:34.525
+CRM टीम का हर व्यक्ति जो app install करता
+है, और testers जिन्हें staging build
+
+6
+00:00:34.545 --> 00:00:35.445
+चाहिए।
+
+7
+00:00:36.087 --> 00:00:40.835
+Android card में version,
+build number, size और build की तारीख दिखती
+
+8
+00:00:40.856 --> 00:00:41.756
+है।
+
+9
+00:00:41.882 --> 00:00:45.881
+Download APK वह file है जो फ़ोन में
+install होती है।
+
+10
+00:00:46.361 --> 00:00:50.117
+Download AAB सिर्फ़ Google Play पर publish
+करने के लिए है।
+
+11
+00:00:50.828 --> 00:00:55.345
+Copy link APK का पता copy करता है,
+फ़ोन पर भेजने के लिए।
+
+12
+00:00:55.940 --> 00:01:01.395
+फिर चार install steps चलिए:
+download, browser से installs की अनुमति,
+
+13
+00:01:01.449 --> 00:01:07.540
+अपने सामान्य email और password से sign in,
+और phone, call log और notifications की
+
+14
+00:01:07.560 --> 00:01:08.460
+अनुमति।
+
+15
+00:01:09.106 --> 00:01:14.167
+iPhone पर उसी card में IPA है,
+लेकिन iPhone app को TestFlight से install
+
+16
+00:01:14.187 --> 00:01:19.202
+करता है: Tech से अपनी Apple ID जुड़वाइए,
+TestFlight install कीजिए,
+
+17
+00:01:19.222 --> 00:01:20.683
+invitation खोलिए।
+
+18
+00:01:21.278 --> 00:01:25.624
+Staging build बनने पर staging card
+production के बग़ल में दिखता है।
+
+19
+00:01:26.338 --> 00:01:31.217
+MCP में पूछिए: CRM app का सबसे नया build
+कौन सा है?
+
+20
+00:01:31.728 --> 00:01:37.865
+tech_crm_app_download सबसे नए Android और
+iPhone builds, उनके file links के साथ देता
+
+21
+00:01:37.885 --> 00:01:38.785
+है।
+
+22
+00:01:40.150 --> 00:01:43.984
+अगले वीडियो में app settings:
+Security Verification।
+
+23
+00:01:44.579 --> 00:01:45.740
+धन्यवाद।

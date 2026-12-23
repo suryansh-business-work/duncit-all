@@ -1,0 +1,63 @@
+{
+  "id": "ADM-006",
+  "lang": "hi",
+  "duration": 100.09,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.57,
+      "text": "यह ऊपर की वह bar है जो हर Duncit console में एक जैसी है। Search, tasks, chat, apps drawer, light और dark स्विच, आपका account menu और info आइकन सब एक ही जगह हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.23,
+      "end": 27.77,
+      "text": "क्यों? ताकि हर console में वही tools उसी जगह मिलें, और किसी को नया layout न सीखना पड़े।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.44,
+      "end": 33.68,
+      "text": "हर admin इसे दिनभर इस्तेमाल करता है, login के बाद के पहले पेज से ही।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.33,
+      "end": 47.85,
+      "text": "Search box keyword से पेज खोजता है। कोई शब्द लिखिए और result चुनकर वहाँ पहुँचिए। सूरज वाला आइकन light और dark mode बदलता है, और आपकी पसंद याद रखी जाती है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.51,
+      "end": 70.35,
+      "text": "Apps आइकन एक drawer खोलता है जिसमें File Manager, Chat with a coworker, Jump to Portal और Ask Bot हैं। Jump to Portal उन सब consoles की सूची दिखाता है जिन्हें आप खोल सकते हैं। जो console आपके पास नहीं है उसे खोलें तो पोर्टल access request भेजता है। यहाँ हम सिर्फ़ देखते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 71.01,
+      "end": 78.3,
+      "text": "Chat आइकन coworker के साथ chat खोलता है, ताकि आप पेज छोड़े बिना कोई छोटा सवाल पूछ सकें।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 78.96,
+      "end": 93.82,
+      "text": "हेडर के लिए कोई MCP tool नहीं है। यह पोर्टल का ही हिस्सा है। Jump to portal से आपने portal access माँगा हो तो वह request बाद में Portal Access में दिखती है, जिसे एक आगे का वीडियो बताता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 95.49,
+      "end": 97.58,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

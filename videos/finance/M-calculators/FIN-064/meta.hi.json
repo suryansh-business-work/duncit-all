@@ -1,0 +1,174 @@
+{
+  "id": "FIN-064",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "कैलकुलेटर"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Multiple pods टैब कई pods की साथ-साथ तुलना करता है और तुलना को पूरी finance टीम के लिए सेव करता है। इस वीडियो में सेव की गई तुलनाओं की टेबल दिखाई गई है, एक को खोलकर उसके pod कार्ड, grand total और चार्ट दिखाए गए हैं, और report actions समझाए गए हैं: Download PDF, Email report, Save और Delete। कुछ सेव, ईमेल या डिलीट नहीं हुआ।",
+  "covers": [
+    {
+      "topic": "कई pods की तुलना और उसे सहेजना",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "एक महीने के pods की योजना",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance और city टीमें",
+      "start": 31,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "सेव की गई तुलनाएँ, एडिटर और report actions",
+      "start": 35,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_pod_calculators",
+      "start": 97.2,
+      "time": "1:37",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 131.03,
+  "title": "Pod Profit Calculator: multiple pods, saved comparisons और reports",
+  "description": "Multiple pods टैब कई pods की साथ-साथ तुलना करता है और तुलना को पूरी finance टीम के लिए सेव करता है। इस वीडियो में सेव की गई तुलनाओं की टेबल दिखाई गई है, एक को खोलकर उसके pod कार्ड, grand total और चार्ट दिखाए गए हैं, और report actions समझाए गए हैं: Download PDF, Email report, Save और Delete। कुछ सेव, ईमेल या डिलीट नहीं हुआ।",
+  "labels": [
+    "Finance",
+    "calculator",
+    "multiple pods",
+    "saved comparisons",
+    "reports",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.28,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.66,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.68,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 96.91,
+      "time": "1:36",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 124.65,
+      "time": "2:04",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_pod_calculators",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_calculator",
+      "mode": "R"
+    },
+    {
+      "name": "finance_create_pod_calculator",
+      "mode": "W"
+    },
+    {
+      "name": "finance_delete_pod_calculator",
+      "mode": "W"
+    },
+    {
+      "name": "finance_email_pod_calculator",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show my saved pod calculators and the total profit across them.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-064.hi.1080p.mp4",
+    "FIN-064.hi.720p.mp4",
+    "FIN-064.hi.480p.mp4",
+    "FIN-064.hi.360p.mp4",
+    "FIN-064.hi.srt",
+    "FIN-064.hi.vtt",
+    "FIN-064.hi.transcript.txt",
+    "FIN-064.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-064.hi.1080p.mp4",
+      "bytes": 15236258
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-064.hi.720p.mp4",
+      "bytes": 7526562
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-064.hi.480p.mp4",
+      "bytes": 4318706
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-064.hi.360p.mp4",
+      "bytes": 2807843
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#0: anchor \"कॉलम\" not found in the hi narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "Email report sends a real email and Download PDF saves a file, so only their buttons were pointed at and the email dialog was never opened; New comparison, Save and Delete were not pressed either. The email dialog is explained by voice. Record on staging with an internal test inbox if it must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:48:29.850Z",
+  "playlist_dir": "M-calculators"
+}

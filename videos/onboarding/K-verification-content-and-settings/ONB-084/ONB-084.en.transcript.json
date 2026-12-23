@@ -1,0 +1,56 @@
+{
+  "id": "ONB-084",
+  "lang": "en",
+  "duration": 75.01,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.43,
+      "text": "Onboarding Questions is the table of what venues, hosts, club admins, brands and freelancers ask before they join, and what Duncit answers."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.09,
+      "end": 23.11,
+      "text": "Staff and the Ask bot answer applicants the same way every time, so nobody improvises on a call."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.77,
+      "end": 26.62,
+      "text": "Onboarding managers and the support team."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.27,
+      "end": 42.06,
+      "text": "Each row has the question with its answer and tags, the audience chip, the sort order, and a status of Active or Hidden. Only Active entries are used by the bot. Filters sit on every column."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.72,
+      "end": 55.82,
+      "text": "Search looks inside questions, answers and tags, which is handy during a call. Type a word and the table narrows at once. The row actions let you edit or delete an entry."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.48,
+      "end": 68.74,
+      "text": "Ask for the questions about police verification. The assistant searches with onboarding onboarding questions table, which only reads. Nothing in the table changes."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 70.41,
+      "end": 71.98,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+1
+00:00:05,851 --> 00:00:10,794
+Verification Settings holds one choice and
+two numbers: which vendor checks PAN and
+
+2
+00:00:10,814 --> 00:00:14,776
+Aadhaar, and how many checks one person
+may start in a day.
+
+3
+00:00:15,534 --> 00:00:18,134
+Only one vendor can be on at a time.
+
+4
+00:00:18,797 --> 00:00:22,984
+The choice and the caps control cost and
+abuse in real KYC.
+
+5
+00:00:23,780 --> 00:00:27,305
+Onboarding managers, with the agreement of
+the tech team.
+
+6
+00:00:28,099 --> 00:00:32,591
+The radio list has None,
+which means an admin reviews every card by
+
+7
+00:00:32,612 --> 00:00:36,399
+hand, then Sandbox, Cashfree and Surepass.
+
+8
+00:00:37,049 --> 00:00:41,942
+A vendor whose keys are missing is greyed
+out with a note: add the keys in Tech,
+
+9
+00:00:41,962 --> 00:00:45,174
+Environment, KYC verification first.
+
+10
+00:00:45,837 --> 00:00:49,412
+The keys themselves live in the Tech
+portal, never here.
+
+11
+00:00:50,214 --> 00:00:54,189
+Below it are the daily caps for KYC and
+for the bank check.
+
+12
+00:00:54,877 --> 00:00:57,839
+Save stays grey until something changes.
+
+13
+00:00:58,502 --> 00:01:01,577
+I read the screen and leave everything as
+it is.
+
+14
+00:01:02,343 --> 00:01:07,168
+The assistant reads the vendor and the
+caps with users verification settings.
+
+15
+00:01:07,831 --> 00:01:12,511
+Changing them with users update
+verification settings stops and asks for
+
+16
+00:01:12,530 --> 00:01:15,831
+your yes, because it changes real KYC.
+
+17
+00:01:17,636 --> 00:01:19,074
+Thanks for watching.

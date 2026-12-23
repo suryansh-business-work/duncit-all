@@ -1,0 +1,21 @@
+AI pause banners, auto-reply switch और reply options
+MKT-043 · HI
+
+[0:05] यह क्या है
+हर chat का अपना AI auto-reply switch है: चालू होने पर AI उस chat का जवाब खुद देता है।
+
+[0:12] यह क्यों है
+क्यों? Automation तभी काम का है जब उसमें brakes हों। जब chat को इंसान चाहिए, AI खुद रुक जाता है।
+
+[0:22] कौन इस्तेमाल करता है
+Managers इसे allow करते हैं; chats पर काम करने वाला कोई भी इसे देख और संभाल सकता है।
+
+[0:29] आप क्या कर सकते हैं
+जब AI किसी chat को रोकता है, एक banner वजह बताता है: व्यक्ति ने इंसान माँगा, किसी ने उसके नियम बदलने की कोशिश की, message sensitive या unsafe था, AI अनिश्चित था, या chat अपनी limit पर पहुँच गई। Chat unread और Flagged हो जाती है, और Resume उसे वापस AI को देता है।
+Reply options तय करते हैं कि AI जवाब किस पर आधारित करे, chat history या आपका अपना prompt, और भाषा। हर chat के defaults DM Automation पर हैं, जहाँ master switch है।
+
+[1:05] MCP से कैसे करें
+MCP से पूछिए: किन chats में AI auto-reply चालू है? असिस्टेंट marketing_social_dm_automation पढ़ता है। marketing_set_social_auto_reply एक chat का switch बदलता है, और confirm माँगता है।
+
+[1:22] समापन
+अगले वीडियो में Chat details: assignee, status, chat score और sentiment। धन्यवाद।

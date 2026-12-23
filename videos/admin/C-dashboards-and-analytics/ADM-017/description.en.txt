@@ -1,0 +1,17 @@
+Email Validations dashboard
+
+Trends of how many emails were valid, risky or invalid. You see the period buttons, the Compare with menu, the tiles, the results over time chart, the checks by console, the checks that failed, and the consoles that validate the most.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:23 Who uses it
+0:26 What you can do
+1:00 Do it with MCP
+1:19 Outro
+
+MCP tools: analytics_entity_analytics (read-only), platform_email_validations_table (read-only)
+Sample prompt: "What share of email validations this month were valid, risky or invalid, and which check failed most?"
+
+#Duncit #Admin #EmailValidations #dashboard #valid #risky #invalid

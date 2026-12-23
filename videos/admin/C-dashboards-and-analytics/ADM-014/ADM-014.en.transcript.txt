@@ -1,0 +1,21 @@
+Real-Time Dashboard: growth, platform, map and downloads
+ADM-014 · EN
+
+[0:05] What it is
+Under the KPI tiles are the panels of the board: registration growth, sign-ups by platform, members by city, store downloads, and a cities table.
+
+[0:16] Why it exists
+Why? They show where, on what device, and how fast members arrive.
+
+[0:23] Who uses it
+Marketing and city teams read these panels.
+
+[0:27] What you can do
+The donut splits sign-ups by Android, iOS and mWeb. An older account may have no recorded platform, and a note says how many. The map shows members by city, and the store downloads panel shows downloads from the app stores.
+The cities table lists each city with its registered members, platforms, new members in the period, growth, and active now. It has column filters, a column chooser, and a download.
+
+[0:58] Do it with MCP
+Do it with MCP. Ask which five cities had the most sign ups in the last seven days, and what share came from iOS. The assistant calls analytics live users dashboard, which only reads, and ranks the cities from the same data as the table.
+
+[1:17] Outro
+Thanks for watching.

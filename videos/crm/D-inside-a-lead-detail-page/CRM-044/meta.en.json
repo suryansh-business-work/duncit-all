@@ -1,0 +1,162 @@
+{
+  "id": "CRM-044",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Inside a lead (detail page)"
+  },
+  "order": 31,
+  "language": "en",
+  "summary": "Finding who Duncit already has near a lead, with MCP tools.",
+  "covers": [
+    {
+      "topic": "Nearby tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Pick an address and radius",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Shortlists and PDF",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: nearby partners",
+      "start": 46.7,
+      "time": "0:46",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 67.4,
+  "title": "Nearby tab on a lead",
+  "description": "Hosts, venues, creators and communities Duncit already has near the lead. The panel is opened; no search is run and nothing is added.",
+  "labels": [
+    "CRM",
+    "Nearby",
+    "map",
+    "shortlists",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.08,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.03,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 29.08,
+      "time": "0:29",
+      "title": "What you can do"
+    },
+    {
+      "start": 46.38,
+      "time": "0:46",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 61.26,
+      "time": "1:01",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_strategic_nearby_for_lead",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_strategic_nearby_matches_table",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_find_strategic_nearby",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Who does Duncit already have within 2 km of this venue lead?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-044.en.1080p.mp4",
+    "CRM-044.en.720p.mp4",
+    "CRM-044.en.480p.mp4",
+    "CRM-044.en.360p.mp4",
+    "CRM-044.en.srt",
+    "CRM-044.en.vtt",
+    "CRM-044.en.transcript.txt",
+    "CRM-044.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-044.en.1080p.mp4",
+      "bytes": 10278729
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-044.en.720p.mp4",
+      "bytes": 4646853
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-044.en.480p.mp4",
+      "bytes": 2525914
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-044.en.360p.mp4",
+      "bytes": 1607810
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s04#0: anchor \"Nearby\" not found in the en narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:33:27.387Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

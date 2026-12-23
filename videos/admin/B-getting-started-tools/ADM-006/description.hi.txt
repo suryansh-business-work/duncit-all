@@ -1,0 +1,17 @@
+हेडर टूल्स: सर्च, डार्क मोड, Apps और Jump to portal
+
+ऊपर की वह bar जो हर Duncit console में एक जैसी है। आप global search, light और dark स्विच, Apps drawer, उन सभी consoles की Jump to portal सूची जिन्हें आप खोल सकते हैं, और coworker के साथ chat देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:18 MCP से कैसे करें
+1:35 समापन
+
+MCP tools: 
+सैंपल प्रॉम्प्ट: "इस फीचर के लिए कोई MCP tool नहीं"
+
+#Duncit #Admin #header #search #darkmode #apps #jumptoportal #gettingstarted

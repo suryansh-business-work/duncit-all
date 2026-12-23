@@ -1,0 +1,21 @@
+Research schedules
+ONB-080 · EN
+
+[0:05] What it is
+The Repeating research drawer lists the researches that run again on their own, so you can see every schedule in one place.
+
+[0:14] Why it exists
+Regular research keeps the pipeline fresh without anyone starting it by hand.
+
+[0:19] What it is used for
+Onboarding managers.
+
+[0:22] What you can do
+Each schedule shows its anchor, how often it runs, when it runs next and the last error, if there was one, so a failing schedule is easy to spot. Right now nothing repeats, so the drawer says no repeating research.
+To make one, open Start AI research on an anchor and pick how often it should repeat. Stopping a schedule asks you to confirm first. I leave the form without starting anything.
+
+[0:52] Do it with MCP
+The assistant lists schedules with onboarding strategic schedules, then creates one with strategic schedule research. Creating and deleting a schedule both ask for your yes first, because every run spends web searches and AI tokens.
+
+[1:10] Outro
+Thanks for watching.

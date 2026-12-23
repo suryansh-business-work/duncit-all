@@ -1,0 +1,162 @@
+{
+  "id": "FIN-048",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "I",
+    "name": "किराये के आइटम"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Rented Items हर उस चीज़ की लिस्ट है जो मेहमानों ने pod के लिए किराये पर ली: क्या चुकाया गया, किराया कैसे बंद हुआ, मेहमान का क्या बकाया है और venue क्या कमाता है। इस वीडियो में कॉलम और डिटेल ड्रॉअर के सेक्शन समझाए गए हैं: rental, किसने किराये पर लिया, pod, कहाँ लौटाना है, पैसा, refund, payment और activity।",
+  "covers": [
+    {
+      "topic": "प्लेटफ़ॉर्म की हर किराये की चीज़",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Finance rentals क्यों देखता है",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance टीम",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "कॉलम और डिटेल ड्रॉअर",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: venues_rental_bookings_table",
+      "start": 99.8,
+      "time": "1:39",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 123.5,
+  "title": "Rentals बोर्ड और बुकिंग डिटेल ड्रॉअर",
+  "description": "Rented Items हर उस चीज़ की लिस्ट है जो मेहमानों ने pod के लिए किराये पर ली: क्या चुकाया गया, किराया कैसे बंद हुआ, मेहमान का क्या बकाया है और venue क्या कमाता है। इस वीडियो में कॉलम और डिटेल ड्रॉअर के सेक्शन समझाए गए हैं: rental, किसने किराये पर लिया, pod, कहाँ लौटाना है, पैसा, refund, payment और activity।",
+  "labels": [
+    "Finance",
+    "rentals",
+    "rented items",
+    "booking detail",
+    "refund status",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.13,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 32.51,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.8,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 99.5,
+      "time": "1:39",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 116.13,
+      "time": "1:56",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_rental_bookings_table",
+      "mode": "R"
+    },
+    {
+      "name": "venues_rental_booking_detail",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show rental bookings with an outstanding refund.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-048.hi.1080p.mp4",
+    "FIN-048.hi.720p.mp4",
+    "FIN-048.hi.480p.mp4",
+    "FIN-048.hi.360p.mp4",
+    "FIN-048.hi.srt",
+    "FIN-048.hi.vtt",
+    "FIN-048.hi.transcript.txt",
+    "FIN-048.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-048.hi.1080p.mp4",
+      "bytes": 12403757
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-048.hi.720p.mp4",
+      "bytes": 6202770
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-048.hi.480p.mp4",
+      "bytes": 3623875
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-048.hi.360p.mp4",
+      "bytes": 2399899
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#8: anchor \"किसने लिया\" not found in the hi narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:45:35.672Z",
+  "playlist_dir": "I-rented-items"
+}

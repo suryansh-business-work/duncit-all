@@ -1,0 +1,21 @@
+इंटीग्रेशन: बिल्ट-इन चैनल और पार्टनर API क्लाइंट
+ONB-090 · HI
+
+[0:05] यह क्या है
+Integrations tab में built-in channels की list है, यानी Email, Duncit MCP, OpenWA और website, और उनके नीचे partner API clients।
+
+[0:16] यह क्यों है
+किसी channel को बंद करने से उस पर मौजूद applicants तुरंत रुक जाते हैं, इसलिए इस पर कड़ा नियंत्रण है।
+
+[0:24] किस काम आता है
+Onboarding managers।
+
+[0:26] आप क्या कर सकते हैं
+हर built-in channel की on और off switch है, और वह अपना last success और last failure दिखाता है। किसी को बंद करना confirm माँगता है। मैं सिर्फ़ switches पढ़ता हूँ।
+नीचे Partner API clients हर partner को उसकी key के साथ list करता है। Add API client फ़ॉर्म खोलता है: partner का नाम, scopes जो वह इस्तेमाल कर सकता है, और requests per minute। Key बनते समय सिर्फ़ एक बार दिखती है, इसलिए यहाँ कभी record नहीं होती। Key rotate की जा सकती है और client revoke किया जा सकता है, हर एक confirm के बाद। मैं फ़ॉर्म cancel करता हूँ।
+
+[1:08] MCP से कैसे करें
+असिस्टेंट channels और clients को onboarding onboarding integrations से पढ़ता है। Channel बदलना onboarding update onboarding integration से, और client revoke करना onboarding revoke onboarding api client से, दोनों आपकी हाँ माँगते हैं। Key बनाने या rotate करने का tool नहीं है, क्योंकि key सिर्फ़ एक बार दिखती है।
+
+[1:32] समापन
+देखने के लिए धन्यवाद।

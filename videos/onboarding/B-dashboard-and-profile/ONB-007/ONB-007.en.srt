@@ -1,0 +1,82 @@
+1
+00:00:05,853 --> 00:00:10,921
+The lower half of the Dashboard has a card
+for Hosts by status, one for Venues,
+
+2
+00:00:10,941 --> 00:00:15,971
+and one for brands when e-commerce is on,
+then the onboarding trend of the last six
+
+3
+00:00:15,991 --> 00:00:18,116
+months, and an account summary.
+
+4
+00:00:18,908 --> 00:00:23,601
+It shows how the pipeline is moving,
+and lets each manager arrange the screen
+
+5
+00:00:23,621 --> 00:00:24,733
+the way they work.
+
+6
+00:00:25,534 --> 00:00:28,334
+Managers who review progress each week.
+
+7
+00:00:29,130 --> 00:00:33,518
+Each card splits Draft,
+Submitted, Approved and Rejected.
+
+8
+00:00:34,193 --> 00:00:37,343
+Click a part, or the card,
+to open the list.
+
+9
+00:00:38,018 --> 00:00:42,910
+The trend chart counts hosts,
+venues, brands and club admins by month of
+
+10
+00:00:42,930 --> 00:00:43,830
+submission.
+
+11
+00:00:44,571 --> 00:00:49,034
+The widgets can be dragged and resized,
+and the layout is yours alone.
+
+12
+00:00:49,709 --> 00:00:53,763
+When e-commerce is switched off,
+the brand tile, card and trend line
+
+13
+00:00:53,784 --> 00:00:54,683
+disappear.
+
+14
+00:00:55,436 --> 00:00:59,428
+The assistant reads the same breakdown
+with hosts hosts table,
+
+15
+00:00:59,448 --> 00:01:03,674
+venues venues table and partner brand
+ecomm brands table.
+
+16
+00:01:04,336 --> 00:01:05,624
+They only read.
+
+17
+00:01:06,274 --> 00:01:10,624
+The widget layout is a screen setting,
+and has no MCP tool.
+
+18
+00:01:12,430 --> 00:01:13,868
+Thanks for watching.

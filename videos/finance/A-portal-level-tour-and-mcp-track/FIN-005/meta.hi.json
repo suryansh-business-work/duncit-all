@@ -136,25 +136,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "FIN-005.hi.1080p.mp4",
-      "bytes": 15490323
+      "bytes": 15552744
     },
     {
       "label": "720p",
       "height": 720,
       "file": "FIN-005.hi.720p.mp4",
-      "bytes": 7538657
+      "bytes": 7558041
     },
     {
       "label": "480p",
       "height": 480,
       "file": "FIN-005.hi.480p.mp4",
-      "bytes": 4178791
+      "bytes": 4188163
     },
     {
       "label": "360p",
       "height": 360,
       "file": "FIN-005.hi.360p.mp4",
-      "bytes": 2674704
+      "bytes": 2680937
     }
   ],
   "fps": 30,
@@ -171,6 +171,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-23T17:36:03.087Z",
+  "generated_at": "2026-12-23T19:08:09.930Z",
   "playlist_dir": "A-portal-level-tour-and-mcp-track"
 }

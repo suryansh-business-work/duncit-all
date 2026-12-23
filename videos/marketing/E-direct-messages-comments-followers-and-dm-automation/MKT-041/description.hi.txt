@@ -1,0 +1,17 @@
+Chat पर काम: thread और composer basics
+
+एक chat पर काम: हर message के menu वाला thread (copy, जहाँ network allow करे वहाँ delete), chat header, messaging window की स्थिति और बंद window क्यों reply रोकती है, और composer basics।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:19 कौन इस्तेमाल करता है
+0:23 आप क्या कर सकते हैं
+1:05 MCP से कैसे करें
+1:25 समापन
+
+MCP tools: marketing_social_conversation (सिर्फ़ पढ़ना), marketing_send_social_chat_message (बदलाव), marketing_delete_social_message (बदलाव)
+सैंपल प्रॉम्प्ट: "Summarise this chat and draft a reply; do not send."
+
+#Duncit #Marketing #chatthread #composer #messagingwindow #DMs

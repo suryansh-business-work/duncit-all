@@ -1,0 +1,56 @@
+{
+  "id": "ONB-082",
+  "lang": "en",
+  "duration": 79.44,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.15,
+      "text": "Verification Logs is the shared trail of every vendor check, every one rupee bank check, every admin review and every settings change, newest first."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.81,
+      "end": 25.32,
+      "text": "Staff can see which checks passed, failed or were attempted, and when. Numbers show only their last four digits."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.98,
+      "end": 28.85,
+      "text": "Onboarding managers and support staff."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.52,
+      "end": 47.53,
+      "text": "The table has the time, the person, the check, the document, the vendor, the outcome, the mode, the details and who did it. The search box finds a message or the last four digits. On production no check has run yet, so the table says so."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.18,
+      "end": 57.07,
+      "text": "Each column has a filter: When, Check, Document, Vendor, Outcome and Mode. Use Outcome to find failures."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 57.73,
+      "end": 73.19,
+      "text": "Ask for failed verifications in the last seven days. The assistant reads the log with users verification logs table, which only reads. Numbers come as the last four digits, so no full ID leaves the system."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 74.84,
+      "end": 76.42,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+ "portal": "admin",
+ "playlist": {
+  "letter": "D",
+  "name": "Users (list, create, 17 user tabs)"
+ },
+ "videos": [
+  {
+   "id": "ADM-018",
+   "playlist": "D",
+   "order": 1,
+   "path": "D-users-list-create-17-user-tabs/ADM-018",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "All Users: find anyone with the table",
+    "hi": "All Users: टेबल से किसी को भी खोजें"
+   },
+   "duration_seconds": {
+    "en": 81.67,
+    "hi": 89.17
+   },
+   "summary": {
+    "en": "The list of every account on Duncit. You see the search box, the User, Contact, Roles, Login Method, Status, Platforms and Last Activity columns, how a row opens the person, and the Download menu.",
+    "hi": "Duncit के हर अकाउंट की list। आप search box, User, Contact, Roles, Login Method, Status, Platforms और Last Activity columns, row से व्यक्ति का पेज खुलना, और Download menu देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "All Users",
+    "table",
+    "search",
+    "users"
+   ],
+   "mcp_tools": [
+    {
+     "name": "users_users_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.71,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.5,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.68,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.9,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.76,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.62,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.47,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.23,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.31,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 84.27,
+      "time": "1:24",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The list of every account",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one searchable place",
+      "start": 15,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Search and read the columns",
+      "start": 27,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Open a person, go back, download",
+      "start": 43.7,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_users_table",
+      "start": 60.2,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The list of every account",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one searchable place",
+      "start": 14.9,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Search and read the columns",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Open a person, go back, download",
+      "start": 49,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: users_users_table",
+      "start": 65.6,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The list of every account",
+   "language": "en",
+   "video": "ADM-018",
+   "title": "All Users: find anyone with the table",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why one searchable place",
+   "language": "en",
+   "video": "ADM-018",
+   "title": "All Users: find anyone with the table",
+   "start": 15,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-018",
+   "title": "All Users: find anyone with the table",
+   "start": 22.8,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Search and read the columns",
+   "language": "en",
+   "video": "ADM-018",
+   "title": "All Users: find anyone with the table",
+   "start": 27,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Open a person, go back, download",
+   "language": "en",
+   "video": "ADM-018",
+   "title": "All Users: find anyone with the table",
+   "start": 43.7,
+   "time": "0:43",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: users_users_table",
+   "language": "en",
+   "video": "ADM-018",
+   "title": "All Users: find anyone with the table",
+   "start": 60.2,
+   "time": "1:00",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The list of every account",
+   "language": "hi",
+   "video": "ADM-018",
+   "title": "All Users: टेबल से किसी को भी खोजें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why one searchable place",
+   "language": "hi",
+   "video": "ADM-018",
+   "title": "All Users: टेबल से किसी को भी खोजें",
+   "start": 14.9,
+   "time": "0:14",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-018",
+   "title": "All Users: टेबल से किसी को भी खोजें",
+   "start": 23.8,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Search and read the columns",
+   "language": "hi",
+   "video": "ADM-018",
+   "title": "All Users: टेबल से किसी को भी खोजें",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Open a person, go back, download",
+   "language": "hi",
+   "video": "ADM-018",
+   "title": "All Users: टेबल से किसी को भी खोजें",
+   "start": 49,
+   "time": "0:48",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: users_users_table",
+   "language": "hi",
+   "video": "ADM-018",
+   "title": "All Users: टेबल से किसी को भी खोजें",
+   "start": 65.6,
+   "time": "1:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  }
+ ]
+}

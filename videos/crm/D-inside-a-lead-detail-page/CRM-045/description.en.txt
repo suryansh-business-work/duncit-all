@@ -1,0 +1,17 @@
+Strategic Network tab
+
+Partners connected to a venue, host or community, with score evidence and a map. Opening the tab starts no research; this lead is not researched yet.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:21 Who uses it
+0:25 What you can do
+0:46 Do it with MCP
+1:01 Outro
+
+MCP tools: onboarding_strategic_lead_network (read-only), strategic_get_connections (read-only), strategic_get_score_evidence (read-only), onboarding_sync_strategic_crm (writes)
+Sample prompt: "Show strategic connections for this lead with evidence."
+
+#Duncit #CRM #StrategicNetwork #connections #evidence #MCP

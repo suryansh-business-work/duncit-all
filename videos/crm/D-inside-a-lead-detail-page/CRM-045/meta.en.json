@@ -1,0 +1,166 @@
+{
+  "id": "CRM-045",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Inside a lead (detail page)"
+  },
+  "order": 32,
+  "language": "en",
+  "summary": "Reading the strategic network of a lead, with MCP tools.",
+  "covers": [
+    {
+      "topic": "Strategic Network tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Not researched yet",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Location and Open in Strategic Onboarding",
+      "start": 37,
+      "time": "0:37",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: connections with evidence",
+      "start": 47.1,
+      "time": "0:47",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 70.93,
+  "title": "Strategic Network tab",
+  "description": "Partners connected to a venue, host or community, with score evidence and a map. Opening the tab starts no research; this lead is not researched yet.",
+  "labels": [
+    "CRM",
+    "Strategic Network",
+    "connections",
+    "evidence",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.74,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.3,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 25.45,
+      "time": "0:25",
+      "title": "What you can do"
+    },
+    {
+      "start": 46.82,
+      "time": "0:46",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 61.63,
+      "time": "1:01",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_strategic_lead_network",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_get_connections",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_get_score_evidence",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_sync_strategic_crm",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show strategic connections for this lead with evidence.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-045.en.1080p.mp4",
+    "CRM-045.en.720p.mp4",
+    "CRM-045.en.480p.mp4",
+    "CRM-045.en.360p.mp4",
+    "CRM-045.en.srt",
+    "CRM-045.en.vtt",
+    "CRM-045.en.transcript.txt",
+    "CRM-045.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-045.en.1080p.mp4",
+      "bytes": 10246516
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-045.en.720p.mp4",
+      "bytes": 4660687
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-045.en.480p.mp4",
+      "bytes": 2581639
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-045.en.360p.mp4",
+      "bytes": 1645563
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s04#0: anchor \"Strategic Network\" not found in the en narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:51:13.965Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

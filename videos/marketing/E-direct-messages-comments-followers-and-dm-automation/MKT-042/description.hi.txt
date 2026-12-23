@@ -1,0 +1,17 @@
+Composer extras: files, location, AI suggest reply और fill-in-the-blanks
+
+Composer के helpers: हर network के type और size checks के साथ file attach, location भेजना, AI Suggest reply, जब message में हिस्से खाली हों तो fill-in-the-blanks dialog, और tracked duncit.com links।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:28 आप क्या कर सकते हैं
+1:10 MCP से कैसे करें
+1:32 समापन
+
+MCP tools: marketing_suggest_social_message (बदलाव), marketing_send_social_chat_message (बदलाव)
+सैंपल प्रॉम्प्ट: "Suggest a reply in Hindi, tell me which blanks are left."
+
+#Duncit #Marketing #composer #attachments #AIreply #trackedlinks

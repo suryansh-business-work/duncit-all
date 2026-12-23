@@ -1,0 +1,17 @@
+कॉलबैक हुक और डिलीवरी
+
+Callback hooks applicant events को partner के अपने web address पर भेजते हैं। Deliveries table दिखाती है कि क्या भेजा गया और failures को retry करने देती है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:24 किस काम आता है
+0:28 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:32 समापन
+
+MCP tools: onboarding_onboarding_callback_hooks (सिर्फ़ पढ़ना), onboarding_onboarding_deliveries_table (सिर्फ़ पढ़ना), onboarding_save_onboarding_callback_hook (बदलाव), onboarding_test_onboarding_callback_hook (बदलाव), onboarding_retry_onboarding_delivery (बदलाव)
+सैंपल प्रॉम्प्ट: "Show failed hook deliveries in the last 24 hours."
+
+#Duncit #Onboarding #APIsIntegrations #callbackhooks #deliveries

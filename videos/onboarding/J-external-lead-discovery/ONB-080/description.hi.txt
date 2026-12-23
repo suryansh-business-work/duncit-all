@@ -1,0 +1,17 @@
+रिसर्च शेड्यूल
+
+Repeating research drawer उन researches को दिखाता है जो अपने आप दोबारा चलती हैं, ताकि हर schedule एक जगह दिखे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:20 किस काम आता है
+0:22 आप क्या कर सकते हैं
+0:56 MCP से कैसे करें
+1:14 समापन
+
+MCP tools: onboarding_strategic_schedules (सिर्फ़ पढ़ना), strategic_schedule_research (बदलाव), onboarding_delete_strategic_schedule (बदलाव)
+सैंपल प्रॉम्प्ट: "Schedule research for ANCHOR-DEMO-1 every 14 days."
+
+#Duncit #Onboarding #ExternalLeadDiscovery #schedules #repeatingresearch

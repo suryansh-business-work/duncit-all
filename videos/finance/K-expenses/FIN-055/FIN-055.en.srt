@@ -1,0 +1,130 @@
+1
+00:00:05,853 --> 00:00:08,691
+Open an expense, and you meet two ideas.
+
+2
+00:00:09,353 --> 00:00:13,553
+Compensation, which is repaying the person
+who paid out of pocket.
+
+3
+00:00:14,215 --> 00:00:17,578
+And vendor refunds, money that the vendor
+gave back.
+
+4
+00:00:18,382 --> 00:00:19,970
+Why does it exist?
+
+5
+00:00:20,632 --> 00:00:25,062
+Finance can see what is still owed to the
+person who paid, and what the vendor
+
+6
+00:00:25,082 --> 00:00:27,570
+returned, so the net cost is true.
+
+7
+00:00:28,365 --> 00:00:30,503
+The finance team uses it.
+
+8
+00:00:31,103 --> 00:00:34,153
+Managers record compensation and refunds.
+
+9
+00:00:34,950 --> 00:00:39,305
+The Compensation block holds the
+Compensation method, the Compensated
+
+10
+00:00:39,325 --> 00:00:43,825
+amount, the Compensation date and a
+reference or transaction id.
+
+11
+00:00:44,500 --> 00:00:46,550
+There is no status to set.
+
+12
+00:00:47,213 --> 00:00:51,663
+It follows the compensated amount,
+so there is nothing to keep in step:
+
+13
+00:00:51,688 --> 00:00:53,650
+pending, partial, full.
+
+14
+00:00:54,313 --> 00:00:59,300
+And a switch at the bottom rejects the
+expense, which means nobody pays it back.
+
+15
+00:00:59,963 --> 00:01:02,250
+Below is Refunds and timeline.
+
+16
+00:01:02,912 --> 00:01:07,655
+It shows Gross, Refunded and Net,
+and a time-ordered list that starts with
+
+17
+00:01:07,675 --> 00:01:09,000
+Expense recorded.
+
+18
+00:01:09,663 --> 00:01:13,867
+To record that a vendor gave money back,
+you fill the Refund date,
+
+19
+00:01:13,887 --> 00:01:18,738
+the Amount, with the maximum shown,
+and a Note, and press Add refund.
+
+20
+00:01:19,387 --> 00:01:20,913
+We do not press it.
+
+21
+00:01:21,500 --> 00:01:24,375
+Cancel closes the drawer without saving.
+
+22
+00:01:25,173 --> 00:01:31,128
+The MCP way: ask Claude to mark an expense
+as fully compensated, with the date and
+
+23
+00:01:31,148 --> 00:01:32,123
+the reference.
+
+24
+00:01:32,786 --> 00:01:36,698
+It uses finance_update_expense,
+which needs a reason.
+
+25
+00:01:37,361 --> 00:01:41,316
+Adding or removing a vendor refund,
+and deleting an expense,
+
+26
+00:01:41,336 --> 00:01:45,716
+are finance_add_expense_refund,
+finance_remove_expense_refund and
+
+27
+00:01:45,736 --> 00:01:49,373
+finance_delete_expense,
+and they need your clear yes.
+
+28
+00:01:51,181 --> 00:01:54,406
+Next, Pod Expenses and missing bills.
+
+29
+00:01:55,081 --> 00:01:56,519
+Thanks for watching.

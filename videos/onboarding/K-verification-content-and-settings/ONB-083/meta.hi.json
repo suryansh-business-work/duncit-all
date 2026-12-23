@@ -1,0 +1,165 @@
+{
+  "id": "ONB-083",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "वेरिफिकेशन, कंटेंट और सेटिंग"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Verification Settings में एक चुनाव और दो नंबर हैं: PAN और Aadhaar कौन सा vendor जाँचेगा, और एक व्यक्ति दिन में कितने checks शुरू कर सकता है।",
+  "covers": [
+    {
+      "topic": "The KYC vendor and the daily limits",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: cost and abuse control",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "The vendor radio list",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "The daily caps",
+      "start": 52.3,
+      "time": "0:52",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_verification_settings, users_update_verification_settings",
+      "start": 66.6,
+      "time": "1:06",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 86.33,
+  "title": "वेरिफिकेशन सेटिंग: KYC वेंडर और डेली कैप",
+  "description": "Verification Settings में एक चुनाव और दो नंबर हैं: PAN और Aadhaar कौन सा vendor जाँचेगा, और एक व्यक्ति दिन में कितने checks शुरू कर सकता है।",
+  "labels": [
+    "Onboarding",
+    "Verification",
+    "settings",
+    "KYC vendor",
+    "daily limits"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.89,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.44,
+      "time": "0:25",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 29.8,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 66.31,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 81.43,
+      "time": "1:21",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_verification_settings",
+      "mode": "R"
+    },
+    {
+      "name": "users_update_verification_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "What is the active KYC vendor and what are the daily caps? Do not change them.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ONB-083.hi.1080p.mp4",
+    "ONB-083.hi.720p.mp4",
+    "ONB-083.hi.480p.mp4",
+    "ONB-083.hi.360p.mp4",
+    "ONB-083.hi.srt",
+    "ONB-083.hi.vtt",
+    "ONB-083.hi.transcript.txt",
+    "ONB-083.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-083.hi.1080p.mp4",
+      "bytes": 13259214
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-083.hi.720p.mp4",
+      "bytes": 5797989
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-083.hi.480p.mp4",
+      "bytes": 3167305
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-083.hi.360p.mp4",
+      "bytes": 1997639
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:51:51.482Z",
+  "playlist_dir": "K-verification-content-and-settings",
+  "needs_decision": "Save was not pressed: switching the vendor or the caps changes real KYC for every applicant."
+}

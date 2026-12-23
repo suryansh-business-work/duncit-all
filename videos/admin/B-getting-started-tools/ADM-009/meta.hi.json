@@ -1,0 +1,159 @@
+{
+  "id": "ADM-009",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "शुरुआती टूल्स"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "वह साझा table जो Admin की हर list इस्तेमाल करती है। All Users पर आप search box, हर column का filter, sorting, column chooser, density स्विच और Download menu देखेंगे। GET API बटन सिर्फ़ दिखाया जाता है, खोला नहीं जाता।",
+  "covers": [
+    {
+      "topic": "The shared table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one table everywhere",
+      "start": 18.6,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who reads lists",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Search, column filter and sort",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "Columns, density, Download and GET API",
+      "start": 51.9,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 70.7,
+      "time": "1:10",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 96.03,
+  "title": "टेबल के साथ काम: सर्च, फ़िल्टर, कॉलम, डाउनलोड",
+  "description": "वह साझा table जो Admin की हर list इस्तेमाल करती है। All Users पर आप search box, हर column का filter, sorting, column chooser, density स्विच और Download menu देखेंगे। GET API बटन सिर्फ़ दिखाया जाता है, खोला नहीं जाता।",
+  "labels": [
+    "Admin",
+    "table",
+    "search",
+    "filters",
+    "columns",
+    "download",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.3,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29.55,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 35.47,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 70.38,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 91.13,
+      "time": "1:31",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [],
+  "mcp_sample_prompt": "इस फीचर के लिए कोई MCP tool नहीं",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-009.hi.1080p.mp4",
+    "ADM-009.hi.720p.mp4",
+    "ADM-009.hi.480p.mp4",
+    "ADM-009.hi.360p.mp4",
+    "ADM-009.hi.srt",
+    "ADM-009.hi.vtt",
+    "ADM-009.hi.transcript.txt",
+    "ADM-009.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-009.hi.1080p.mp4",
+      "bytes": 15889781
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-009.hi.720p.mp4",
+      "bytes": 7302654
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-009.hi.480p.mp4",
+      "bytes": 3972898
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-009.hi.360p.mp4",
+      "bytes": 2498414
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:17:07.915Z",
+  "playlist_dir": "B-getting-started-tools",
+  "needs_decision": "Download is opened to show the CSV and JSON choices and is never pressed, and the GET API button (which would show an API token) is only hovered. No MCP tool exists for the table chrome: table-backed read tools take the same query object instead."
+}

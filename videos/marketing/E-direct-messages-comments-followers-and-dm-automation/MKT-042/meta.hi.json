@@ -1,0 +1,165 @@
+{
+  "id": "MKT-042",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Composer के helpers: हर network के type और size checks के साथ file attach, location भेजना, AI Suggest reply, जब message में हिस्से खाली हों तो fill-in-the-blanks dialog, और tracked duncit.com links।",
+  "covers": [
+    {
+      "topic": "Composer helpers क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: तेज़ और सुरक्षित replies",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: media या links वाले replies",
+      "start": 22,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Attach, location और tracked links",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Suggest reply और blanks dialog",
+      "start": 49.9,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: suggest और send",
+      "start": 70.7,
+      "time": "1:10",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 100.27,
+  "title": "Composer extras: files, location, AI suggest reply और fill-in-the-blanks",
+  "description": "Composer के helpers: हर network के type और size checks के साथ file attach, location भेजना, AI Suggest reply, जब message में हिस्से खाली हों तो fill-in-the-blanks dialog, और tracked duncit.com links।",
+  "labels": [
+    "Marketing",
+    "composer",
+    "attachments",
+    "AI reply",
+    "tracked links"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.6,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.67,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.02,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 70.38,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 92.08,
+      "time": "1:32",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_suggest_social_message",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_send_social_chat_message",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Suggest a reply in Hindi, tell me which blanks are left.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-042.hi.1080p.mp4",
+    "MKT-042.hi.720p.mp4",
+    "MKT-042.hi.480p.mp4",
+    "MKT-042.hi.360p.mp4",
+    "MKT-042.hi.srt",
+    "MKT-042.hi.vtt",
+    "MKT-042.hi.transcript.txt",
+    "MKT-042.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-042.hi.1080p.mp4",
+      "bytes": 19720762
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-042.hi.720p.mp4",
+      "bytes": 8746491
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-042.hi.480p.mp4",
+      "bytes": 4687610
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-042.hi.360p.mp4",
+      "bytes": 2965382
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The composer helpers (attach, location, Suggest reply, fill-in-the-blanks) only appear in a chat whose messaging window is open, and every open chat on production is a real person; Suggest reply also spends AI. The video explains them over the DM overview capabilities and a closed chat. Record on a test account if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:15:16.450Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

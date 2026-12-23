@@ -1,0 +1,161 @@
+{
+  "id": "MKT-039",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Direct Messages › All networks: हर network का एक card, unread और open counts के साथ, क्या account message कर सकता है, हर network क्या allow करता है (text length, media, location, tracked links, delete, edit), और Open chat या Connect।",
+  "covers": [
+    {
+      "topic": "Overview क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: कौन सा inbox तैयार है",
+      "start": 15.6,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: हर सुबह team lead",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Can message, और network क्या allow करता है",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "No messages, not connected, Open chat",
+      "start": 46.7,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: marketing_social_chat_channels",
+      "start": 63,
+      "time": "1:03",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 85.4,
+  "title": "Direct Messages overview: सारे networks एक नज़र में",
+  "description": "Direct Messages › All networks: हर network का एक card, unread और open counts के साथ, क्या account message कर सकता है, हर network क्या allow करता है (text length, media, location, tracked links, delete, edit), और Open chat या Connect।",
+  "labels": [
+    "Marketing",
+    "direct messages",
+    "inbox",
+    "networks",
+    "overview"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.31,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.75,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 27.99,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 62.74,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 75.97,
+      "time": "1:15",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_chat_channels",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which networks can receive DMs right now and how many are unread?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-039.hi.1080p.mp4",
+    "MKT-039.hi.720p.mp4",
+    "MKT-039.hi.480p.mp4",
+    "MKT-039.hi.360p.mp4",
+    "MKT-039.hi.srt",
+    "MKT-039.hi.vtt",
+    "MKT-039.hi.transcript.txt",
+    "MKT-039.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-039.hi.1080p.mp4",
+      "bytes": 18815042
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-039.hi.720p.mp4",
+      "bytes": 8136440
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-039.hi.480p.mp4",
+      "bytes": 4314669
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-039.hi.360p.mp4",
+      "bytes": 2705569
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:53:56.861Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

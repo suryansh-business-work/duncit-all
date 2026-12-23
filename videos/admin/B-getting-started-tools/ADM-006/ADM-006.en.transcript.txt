@@ -1,0 +1,22 @@
+Header tools: search, dark mode, Apps and Jump to portal
+ADM-006 · EN
+
+[0:05] What it is
+This is the top bar that every Duncit console shares. Search, tasks, chat, the apps drawer, the light and dark switch, your account menu and the info icon are all in the same place.
+
+[0:19] Why it exists
+Why? So the same tools sit in the same place in every console, and nobody has to learn a new layout.
+
+[0:28] Who uses it
+Every admin uses it, all day, from the first page after login.
+
+[0:33] What you can do
+The search box finds pages by keyword. Type a word and pick a result to jump there. The sun icon switches between light and dark mode, and the choice is remembered.
+The apps icon opens a drawer with File Manager, Chat with a coworker, Jump to Portal and Ask Bot. Jump to Portal lists every console you may open. If you open one you do not have, the portal sends an access request instead. Here we only look.
+The chat icon opens a chat with a coworker, so you can ask a quick question without leaving the page.
+
+[1:14] Do it with MCP
+There is no MCP tool for the header. It is part of the portal itself. If you ask for portal access through Jump to portal, that request later shows up in Portal Access, which a later video covers.
+
+[1:30] Outro
+Thanks for watching.

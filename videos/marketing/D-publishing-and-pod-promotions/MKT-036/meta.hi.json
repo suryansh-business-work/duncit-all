@@ -1,0 +1,173 @@
+{
+  "id": "MKT-036",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पब्लिशिंग और Pod प्रमोशन"
+  },
+  "order": 9,
+  "language": "hi",
+  "summary": "Publishing › Pod promotions: हर आने वाले pod से बने banners, tracking link के साथ उससे पहले post होते हैं। Planned से revenue तक के counters, हर pod की एक row वाली promotions table, funnel वाला drawer, और cancel।",
+  "covers": [
+    {
+      "topic": "Pod promotions क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: हर pod promote, बिना हाथ के काम",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: marketing और city teams",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Counters: planned से revenue तक",
+      "start": 30.4,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Table और promotion drawer",
+      "start": 41.6,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: summary, table, promotion, cancel",
+      "start": 65.3,
+      "time": "1:05",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 91.07,
+  "title": "Pod promotions: promotions list और funnel",
+  "description": "Publishing › Pod promotions: हर आने वाले pod से बने banners, tracking link के साथ उससे पहले post होते हैं। Planned से revenue तक के counters, हर pod की एक row वाली promotions table, funnel वाला drawer, और cancel।",
+  "labels": [
+    "Marketing",
+    "pod promotions",
+    "banners",
+    "tracking link",
+    "funnel"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.78,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.54,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 30.14,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 64.96,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 83.26,
+      "time": "1:23",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_pod_promo_summary",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_pod_promos_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_pod_promo",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_cancel_pod_promo",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Which pod promotions failed this week and why?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-036.hi.1080p.mp4",
+    "MKT-036.hi.720p.mp4",
+    "MKT-036.hi.480p.mp4",
+    "MKT-036.hi.360p.mp4",
+    "MKT-036.hi.srt",
+    "MKT-036.hi.vtt",
+    "MKT-036.hi.transcript.txt",
+    "MKT-036.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-036.hi.1080p.mp4",
+      "bytes": 17909043
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-036.hi.720p.mp4",
+      "bytes": 7791614
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-036.hi.480p.mp4",
+      "bytes": 4146428
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-036.hi.360p.mp4",
+      "bytes": 2565663
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No pod has been promoted on production yet (all counters 0, table empty), so the promotion drawer with banner, caption, tracking link and funnel cannot be shown; cancelling is a delete. The video explains them over the empty page. Record after promotions exist if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:41:12.608Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

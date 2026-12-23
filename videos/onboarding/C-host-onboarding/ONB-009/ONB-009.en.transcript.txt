@@ -1,0 +1,21 @@
+Host additional requests: list, search and statuses
+ONB-009 · EN
+
+[0:05] What it is
+Host Requests is the list of hosts who ask for extra access or extra categories after they are already onboarded. Each row is one request, with its request number, the host, the category path and the status.
+
+[0:21] Why it exists
+Extra categories change what a host may run on Duncit, so staff must see every request and decide it on purpose.
+
+[0:29] What it is used for
+Onboarding managers who handle host support requests.
+
+[0:34] What you can do
+Read the table: request number, host name, category path, requested on, status and the action menu. The search box finds a request by number, name, email or phone.
+There are four statuses. Requested is new. Acknowledged means staff have called the host. Approved and Rejected are the final answers. The three dot menu on a row holds the actions for that status.
+
+[1:10] Do it with MCP
+Ask for the requests still in Requested, oldest first. The assistant reads them with hosts host requests table and hosts host requests. Both only read, so no request changes status.
+
+[1:26] Outro
+Thanks for watching.

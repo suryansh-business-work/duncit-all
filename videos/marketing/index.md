@@ -1,14 +1,14 @@
 # MARKETING portal: master video index
 
-32 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+43 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal and MCP track | 6 | 6 |
 | B | Overview: Dashboard, Tasks, Approvals, Activity | 6 | 6 |
 | C | Social accounts and integrations | 15 | 15 |
-| D | Publishing and Pod promotions | 5 | 11 |
-| E | Direct Messages, Comments, Followers and DM Automation | 0 | 18 |
+| D | Publishing and Pod promotions | 11 | 11 |
+| E | Direct Messages, Comments, Followers and DM Automation | 5 | 18 |
 | F | Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive | 0 | 22 |
 | G | Outreach and Automation | 0 | 4 |
 | H | Campaigns | 0 | 23 |
@@ -54,6 +54,17 @@
 | MKT-030 | D | Schedule, publish now, save a draft or send for approval | Schedule, अभी publish, draft या approval के लिए भेजें | 1:41 | 1:46 |
 | MKT-031 | D | Approval flow for editors and managers | Editors और managers का approval flow | 1:19 | 1:20 |
 | MKT-032 | D | Bulk actions: select posts, labels, reschedule, drafts, delete | Bulk actions: posts चुनें, labels, reschedule, drafts, delete | 1:36 | 1:41 |
+| MKT-033 | D | Post drawer: insights, edit, duplicate and drag to another day | Post drawer: insights, edit, duplicate और drag करके दिन बदलें | 1:29 | 1:33 |
+| MKT-034 | D | Post quality checks and the quality report | Post quality checks और quality report | 1:32 | 1:33 |
+| MKT-035 | D | Calendar settings: labels, weekly goals and best times | Calendar settings: labels, weekly goals और best times | 1:29 | 1:33 |
+| MKT-036 | D | Pod promotions: the promotions list and funnel | Pod promotions: promotions list और funnel | 1:27 | 1:31 |
+| MKT-037 | D | Pod promotions: preview a pod, make banners and schedule | Pod promotions: pod preview, banners और schedule | 1:57 | 2:05 |
+| MKT-038 | D | Pod promotion settings: which pods, when, approval, audience | Pod promotion settings: कौन से pods, कब, approval, audience | 1:25 | 1:28 |
+| MKT-039 | E | Direct Messages overview: all networks at a glance | Direct Messages overview: सारे networks एक नज़र में | 1:23 | 1:25 |
+| MKT-040 | E | The chat list: search, tabs, filters, new message and mark all read | Chat list: search, tabs, filters, new message और mark all read | 1:38 | 1:36 |
+| MKT-041 | E | Working a chat: thread and composer basics | Chat पर काम: thread और composer basics | 1:33 | 1:35 |
+| MKT-042 | E | Composer extras: files, location, AI suggest reply and fill-in-the-blanks | Composer extras: files, location, AI suggest reply और fill-in-the-blanks | 1:35 | 1:40 |
+| MKT-043 | E | AI pause banners, the auto-reply switch and reply options | AI pause banners, auto-reply switch और reply options | 1:30 | 1:30 |
 
 ## What is covered where (all playlists)
 
@@ -256,3 +267,70 @@
 | Pick posts, the bulk bar appears | MKT-032 | 0:28 |
 | Labels, reschedule, drafts, quality, delete | MKT-032 | 0:39 |
 | MCP: bulk tools | MKT-032 | 1:01 |
+| What the post drawer is | MKT-033 | 0:05 |
+| Why: results beside the post | MKT-033 | 0:13 |
+| Who: after publishing | MKT-033 | 0:22 |
+| Synced insights and comments | MKT-033 | 0:26 |
+| Duplicate, Quality, Delete and drag | MKT-033 | 0:43 |
+| MCP: insights, post, update, delete | MKT-033 | 1:00 |
+| What a quality check is | MKT-034 | 0:05 |
+| Why: catch weak posts first | MKT-034 | 0:12 |
+| Who: editors and reviewers | MKT-034 | 0:18 |
+| The Quality view | MKT-034 | 0:22 |
+| Where the parameters come from | MKT-034 | 0:42 |
+| MCP: quality report and checks | MKT-034 | 1:02 |
+| What Calendar settings hold | MKT-035 | 0:05 |
+| Why: same labels and goals for everyone | MKT-035 | 0:10 |
+| Who: managers | MKT-035 | 0:19 |
+| Parameters, target score, posting times | MKT-035 | 0:21 |
+| Labels, hashtag groups, weekly goals | MKT-035 | 0:41 |
+| MCP: read and save calendar settings | MKT-035 | 1:06 |
+| What Pod promotions are | MKT-036 | 0:05 |
+| Why: every pod promoted, no manual work | MKT-036 | 0:15 |
+| Who: marketing and city teams | MKT-036 | 0:25 |
+| The counters: planned to revenue | MKT-036 | 0:28 |
+| The table and the promotion drawer | MKT-036 | 0:39 |
+| MCP: summary, table, promotion, cancel | MKT-036 | 1:01 |
+| What a manual promotion is | MKT-037 | 0:05 |
+| Why: check banner and caption first | MKT-037 | 0:12 |
+| Who: promoting a special pod | MKT-037 | 0:20 |
+| Preview a pod | MKT-037 | 0:25 |
+| Slides and caption | MKT-037 | 0:38 |
+| Make banners, slides, schedule | MKT-037 | 1:03 |
+| MCP: candidates, preview, banners, schedule | MKT-037 | 1:22 |
+| What Promotion settings are | MKT-038 | 0:05 |
+| Why: set once, runs daily | MKT-038 | 0:13 |
+| Who: managers | MKT-038 | 0:20 |
+| When and where it posts | MKT-038 | 0:23 |
+| Which pods | MKT-038 | 0:43 |
+| MCP: read and update promotion settings | MKT-038 | 1:02 |
+| What the overview is | MKT-039 | 0:05 |
+| Why: see which inbox is ready | MKT-039 | 0:15 |
+| Who: the team lead each morning | MKT-039 | 0:23 |
+| Can message, and what the network allows | MKT-039 | 0:27 |
+| No messages, not connected, Open chat | MKT-039 | 0:44 |
+| MCP: marketing_social_chat_channels | MKT-039 | 1:00 |
+| What the chat list is | MKT-040 | 0:05 |
+| Why: find the right chat fast | MKT-040 | 0:12 |
+| Who: daily inbox work | MKT-040 | 0:24 |
+| Search and the four tabs | MKT-040 | 0:29 |
+| New message and the wrote-first rule | MKT-040 | 0:44 |
+| MCP: conversations, summary, read, new message | MKT-040 | 1:06 |
+| What the conversation view is | MKT-041 | 0:05 |
+| Why: reply where you read | MKT-041 | 0:12 |
+| Who: support and sales replies | MKT-041 | 0:19 |
+| Messages and their menu | MKT-041 | 0:23 |
+| The messaging window and the composer | MKT-041 | 0:39 |
+| MCP: read, send, delete | MKT-041 | 1:04 |
+| What the composer helpers are | MKT-042 | 0:05 |
+| Why: faster, safer replies | MKT-042 | 0:13 |
+| Who: replies with media or links | MKT-042 | 0:21 |
+| Attach, location and tracked links | MKT-042 | 0:26 |
+| Suggest reply and the blanks dialog | MKT-042 | 0:45 |
+| MCP: suggest and send | MKT-042 | 1:05 |
+| What AI auto-reply in a chat is | MKT-043 | 0:05 |
+| Why: automation with brakes | MKT-043 | 0:13 |
+| Who: managers turn it on | MKT-043 | 0:23 |
+| Pause reasons and Resume | MKT-043 | 0:29 |
+| Reply options and the automation page | MKT-043 | 0:49 |
+| MCP: automation and the chat switch | MKT-043 | 1:04 |

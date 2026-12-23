@@ -1,0 +1,159 @@
+{
+  "id": "ONB-084",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "Verification, content and settings"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Onboarding Questions is the table of what venues, hosts, club admins, brands and freelancers ask before they join, and what Duncit answers.",
+  "covers": [
+    {
+      "topic": "The onboarding questions table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: the same answer every time",
+      "start": 16.1,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Question, audience, sort order and status",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Search and the row actions",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_onboarding_questions_table",
+      "start": 56.5,
+      "time": "0:56",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 75,
+  "title": "Onboarding questions table",
+  "description": "Onboarding Questions is the table of what venues, hosts, club admins, brands and freelancers ask before they join, and what Duncit answers.",
+  "labels": [
+    "Onboarding",
+    "Onboarding Questions",
+    "table",
+    "search"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.79,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.47,
+      "time": "0:23",
+      "title": "What it is used for"
+    },
+    {
+      "start": 26.97,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 56.19,
+      "time": "0:56",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 70.11,
+      "time": "1:10",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_onboarding_questions_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Search onboarding questions about 'police verification'.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-084.en.1080p.mp4",
+    "ONB-084.en.720p.mp4",
+    "ONB-084.en.480p.mp4",
+    "ONB-084.en.360p.mp4",
+    "ONB-084.en.srt",
+    "ONB-084.en.vtt",
+    "ONB-084.en.transcript.txt",
+    "ONB-084.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-084.en.1080p.mp4",
+      "bytes": 12589272
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-084.en.720p.mp4",
+      "bytes": 5641980
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-084.en.480p.mp4",
+      "bytes": 2999210
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-084.en.360p.mp4",
+      "bytes": 1852048
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:28:29.852Z",
+  "playlist_dir": "K-verification-content-and-settings"
+}

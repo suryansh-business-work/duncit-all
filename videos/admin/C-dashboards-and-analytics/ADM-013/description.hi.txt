@@ -1,0 +1,17 @@
+Real-Time Dashboard: लाइव बोर्ड और फ़िल्टर
+
+Sign-ups, active members और store downloads का live board। आप Live chip और last synced समय, Country, State, City, Platform और Time range filters, KPI tiles और Refresh बटन देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:13 MCP से कैसे करें
+1:33 समापन
+
+MCP tools: analytics_live_users_dashboard (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "How many members signed up today in Lucknow, split by Android, iOS and mWeb, and how many are active now?"
+
+#Duncit #Admin #RealTimeDashboard #live #filters #analytics

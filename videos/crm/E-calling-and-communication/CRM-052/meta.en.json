@@ -1,0 +1,168 @@
+{
+  "id": "CRM-052",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Calling and communication"
+  },
+  "order": 7,
+  "language": "en",
+  "summary": "Turn a call into a transcript, a summary and a next step.",
+  "covers": [
+    {
+      "topic": "Transcript and AI summary",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Reading the summary",
+      "start": 28,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Retry summary and Get transcript",
+      "start": 40.4,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "Follow-up reminder",
+      "start": 58.1,
+      "time": "0:58",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: summarise and remind",
+      "start": 72.5,
+      "time": "1:12",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 97.97,
+  "title": "Transcript, AI summary and follow-up reminder",
+  "description": "How a recorded call becomes text and notes: the transcript under the recording, the AI summary card with sentiment, outcome, key points and follow-ups, Retry summary, Get transcript, and the follow-up reminder a summary can create.",
+  "labels": [
+    "CRM",
+    "transcript",
+    "AI summary",
+    "follow-up",
+    "reminder",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.46,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.25,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.71,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 72.16,
+      "time": "1:12",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 91.81,
+      "time": "1:31",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_request_communication_transcript",
+      "mode": "W"
+    },
+    {
+      "name": "crm_summarize_communication_log",
+      "mode": "W"
+    },
+    {
+      "name": "crm_create_crm_reminder",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Summarise the last call with this lead and add a follow-up reminder.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-052.en.1080p.mp4",
+    "CRM-052.en.720p.mp4",
+    "CRM-052.en.480p.mp4",
+    "CRM-052.en.360p.mp4",
+    "CRM-052.en.srt",
+    "CRM-052.en.vtt",
+    "CRM-052.en.transcript.txt",
+    "CRM-052.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-052.en.1080p.mp4",
+      "bytes": 14292651
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-052.en.720p.mp4",
+      "bytes": 6419773
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-052.en.480p.mp4",
+      "bytes": 3517506
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-052.en.360p.mp4",
+      "bytes": 2243921
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Retry summary was not pressed: it would replace the stored summary of a real call."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:18:49.288Z",
+  "playlist_dir": "E-calling-and-communication"
+}

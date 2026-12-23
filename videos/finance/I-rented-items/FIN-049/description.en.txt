@@ -1,0 +1,17 @@
+Rental refunds: why a refund needs review
+
+A rental refund is paid through Razorpay and never marked paid by hand. This video opens a rental whose refund needs Finance review and reads its Refund section: eligible, pending, refunded and outstanding amounts, why it needs review, the Razorpay refunds list and the Send refund via Razorpay button. The button was never pressed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:28 Who uses it
+0:34 What you can do
+1:27 Do it with MCP
+1:45 Outro
+
+MCP tools: venues_send_rental_refund (writes)
+Sample prompt: "Send the rental refund for booking <id> with the note "venue cancelled". Wait for my yes."
+
+#Duncit #Finance #rentals #refund #Razorpay #review #MCP

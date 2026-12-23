@@ -1,24 +1,24 @@
 # CRM portal: master video index
 
-51 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+69 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal and MCP track | 4 | 6 |
 | B | Getting started: dashboard and tables | 6 | 6 |
 | C | Lead lists and records | 10 | 15 |
-| D | Inside a lead (detail page) | 13 | 18 |
-| E | Calling and communication | 0 | 9 |
+| D | Inside a lead (detail page) | 17 | 18 |
+| E | Calling and communication | 8 | 9 |
 | F | Lead quality | 0 | 9 |
 | G | Lead Research | 0 | 5 |
 | H | Pipeline analytics | 0 | 8 |
 | I | WhatsApp Leads | 0 | 12 |
-| J | Tools | 1 | 10 |
-| K | Reminders | 1 | 2 |
-| L | Data and settings | 3 | 4 |
-| M | Email templates | 6 | 7 |
+| J | Tools | 3 | 10 |
+| K | Reminders | 2 | 2 |
+| L | Data and settings | 4 | 4 |
+| M | Email templates | 7 | 7 |
 | N | AI call content | 5 | 5 |
-| O | CRM mobile app | 2 | 3 |
+| O | CRM mobile app | 3 | 3 |
 
 ## All videos
 
@@ -57,9 +57,25 @@
 | CRM-039 | D | Reminders tab on a lead | लीड का रिमाइंडर टैब | 0:59 | 1:02 |
 | CRM-040 | D | Manual logs with @mentions | @मेंशन के साथ मैन्युअल लॉग | 1:12 | 1:15 |
 | CRM-041 | D | Campaigns tab | कैंपेन टैब | 0:59 | 1:01 |
+| CRM-042 | D | Social chats tab | सोशल चैट टैब | 1:03 | 1:05 |
+| CRM-043 | D | Linked hosts and Custom fields tabs | लिंक्ड होस्ट और कस्टम फील्ड टैब | 1:06 | 1:08 |
+| CRM-044 | D | Nearby tab on a lead | लीड पर नियरबाय टैब | 1:07 | 1:11 |
+| CRM-045 | D | Strategic Network tab | स्ट्रैटेजिक नेटवर्क टैब | 1:10 | 1:14 |
+| CRM-046 | E | Start a call from the call window | कॉल विंडो से कॉल शुरू करें | 1:56 | 1:53 |
+| CRM-047 | E | During and after a call: mute, hold, hang up, log | कॉल के दौरान और बाद: म्यूट, होल्ड, हैंग अप, लॉग | 1:42 | 1:44 |
+| CRM-048 | E | AI Call: prompt, voice and a live AI call | AI कॉल: प्रॉम्प्ट, आवाज़ और लाइव AI कॉल | 1:39 | 1:44 |
+| CRM-049 | E | Email a lead from the CRM | CRM से लीड को ईमेल करें | 1:49 | 1:46 |
+| CRM-050 | E | WhatsApp from a lead | लीड से WhatsApp | 1:30 | 1:30 |
+| CRM-051 | E | Communications tab: call and email log, recordings | कम्युनिकेशन टैब: कॉल और ईमेल लॉग, रिकॉर्डिंग | 1:32 | 1:36 |
+| CRM-052 | E | Transcript, AI summary and follow-up reminder | ट्रांसक्रिप्ट, AI सारांश और फ़ॉलो-अप रिमाइंडर | 1:37 | 1:41 |
+| CRM-053 | E | Ask AI about a lead: chat with context | लीड के बारे में AI से पूछें: संदर्भ के साथ चैट | 1:35 | 1:35 |
+| CRM-096 | J | Email Verifier: single check | ईमेल वेरिफायर: सिंगल चेक | 2:01 | 2:12 |
+| CRM-097 | J | Email Verifier: bulk upload and history | ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री | 1:46 | 1:48 |
 | CRM-098 | J | Move leads between types | लीड एक टाइप से दूसरे में मूव करें | 1:54 | 2:02 |
 | CRM-099 | K | Reminders calendar: views and filters | रिमाइंडर कैलेंडर: व्यू और फ़िल्टर | 2:09 | 2:14 |
+| CRM-100 | K | Reminders: add, edit, done, delete | रिमाइंडर: जोड़ें, एडिट, डन, डिलीट | 2:01 | 2:09 |
 | CRM-101 | L | Services Offered catalogue | सर्विसेज़ ऑफर्ड कैटलॉग | 2:17 | 2:20 |
+| CRM-102 | L | Venue amenities and event suitability options | वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी | 2:11 | 2:15 |
 | CRM-103 | L | Dynamic Fields: add a custom field | डायनामिक फ़ील्ड: कस्टम फ़ील्ड जोड़ें | 1:47 | 1:50 |
 | CRM-104 | L | Dynamic Fields: order, active and where they show | डायनामिक फ़ील्ड: क्रम, एक्टिव और कहाँ दिखें | 2:02 | 2:12 |
 | CRM-105 | M | Email templates: list and create | ईमेल टेम्पलेट: लिस्ट और क्रिएट | 2:05 | 2:13 |
@@ -68,11 +84,13 @@
 | CRM-108 | M | Send test, attachments, images and Active | टेस्ट भेजें, अटैचमेंट, इमेज और एक्टिव | 2:00 | 2:10 |
 | CRM-109 | M | Email settings: Assets | ईमेल सेटिंग: असेट्स | 1:57 | 2:07 |
 | CRM-110 | M | Email settings: Theme | ईमेल सेटिंग: थीम | 2:28 | 2:32 |
+| CRM-111 | M | Email settings: AI prompts | ईमेल सेटिंग: AI प्रॉम्प्ट | 2:03 | 2:06 |
 | CRM-112 | N | AI Call Prompts: static content | AI कॉल प्रॉम्प्ट: स्टैटिक कंटेंट | 2:10 | 2:10 |
 | CRM-113 | N | AI call workflows: list and active toggle | AI कॉल वर्कफ़्लो: लिस्ट और एक्टिव | 2:13 | 2:18 |
 | CRM-114 | N | Workflow builder (1/2): nodes and palette | वर्कफ़्लो बिल्डर (1/2): नोड और पैलेट | 2:25 | 2:35 |
 | CRM-115 | N | Workflow builder (2/2): arrows, entry conditions, fix errors | वर्कफ़्लो बिल्डर (2/2): एरो, एंट्री कंडीशन, फिक्स एरर | 2:14 | 2:23 |
 | CRM-116 | N | Test a workflow with a real lead (preview) | असली लीड के साथ वर्कफ़्लो टेस्ट | 1:53 | 2:01 |
+| CRM-117 | O | Download and install the CRM app | CRM ऐप डाउनलोड और इंस्टॉल | 1:45 | 1:46 |
 | CRM-118 | O | App settings: Security Verification | ऐप सेटिंग: सिक्योरिटी वेरिफिकेशन | 1:31 | 1:31 |
 | CRM-119 | O | App settings: Slack channels per build | ऐप सेटिंग: बिल्ड के लिए Slack चैनल | 2:03 | 2:10 |
 
@@ -237,6 +255,71 @@
 | Summary figures | CRM-041 | 0:22 |
 | Open a campaign | CRM-041 | 0:33 |
 | MCP: lead campaigns | CRM-041 | 0:41 |
+| Social chats tab | CRM-042 | 0:05 |
+| How a chat is matched | CRM-042 | 0:24 |
+| Communications tab | CRM-042 | 0:36 |
+| MCP: social chats | CRM-042 | 0:44 |
+| Linked hosts | CRM-043 | 0:05 |
+| Linked hosts tab | CRM-043 | 0:27 |
+| Custom fields tab | CRM-043 | 0:37 |
+| MCP: custom fields | CRM-043 | 0:49 |
+| Nearby tab | CRM-044 | 0:05 |
+| Pick an address and radius | CRM-044 | 0:29 |
+| Shortlists and PDF | CRM-044 | 0:38 |
+| MCP: nearby partners | CRM-044 | 0:46 |
+| Strategic Network tab | CRM-045 | 0:05 |
+| Not researched yet | CRM-045 | 0:25 |
+| Location and Open in Strategic Onboarding | CRM-045 | 0:37 |
+| MCP: connections with evidence | CRM-045 | 0:47 |
+| The call window | CRM-046 | 0:05 |
+| Open it from the Call button | CRM-046 | 0:29 |
+| Talk from browser or phone | CRM-046 | 0:53 |
+| Start Call and the window controls | CRM-046 | 1:12 |
+| MCP: call a lead | CRM-046 | 1:30 |
+| Live call controls | CRM-047 | 0:05 |
+| Mute, Hold, End call | CRM-047 | 0:28 |
+| Minimise and the close warning | CRM-047 | 0:48 |
+| The finished call in Communications | CRM-047 | 1:01 |
+| MCP: hold a live call | CRM-047 | 1:14 |
+| What an AI call is | CRM-048 | 0:05 |
+| Open AI Call and pick a prompt | CRM-048 | 0:26 |
+| Voice, model and price | CRM-048 | 0:40 |
+| Start AI call | CRM-048 | 1:00 |
+| MCP: start an AI call | CRM-048 | 1:13 |
+| The compose window | CRM-049 | 0:05 |
+| Provider, To and the email check | CRM-049 | 0:29 |
+| Template, Simple Text, Rich Text | CRM-049 | 0:56 |
+| Send and the status badge | CRM-049 | 1:13 |
+| MCP: email a lead | CRM-049 | 1:24 |
+| WhatsApp from the lead header | CRM-050 | 0:05 |
+| The wa.me chat | CRM-050 | 0:26 |
+| Check on WhatsApp | CRM-050 | 0:40 |
+| MCP: check and send | CRM-050 | 1:08 |
+| Communication Log | CRM-051 | 0:05 |
+| Filters and search | CRM-051 | 0:29 |
+| One call: status, cost, recording | CRM-051 | 0:41 |
+| Calls without a recording | CRM-051 | 0:58 |
+| MCP: recent calls | CRM-051 | 1:07 |
+| Transcript and AI summary | CRM-052 | 0:05 |
+| Reading the summary | CRM-052 | 0:28 |
+| Retry summary and Get transcript | CRM-052 | 0:40 |
+| Follow-up reminder | CRM-052 | 0:58 |
+| MCP: summarise and remind | CRM-052 | 1:12 |
+| The Ask AI drawer | CRM-053 | 0:05 |
+| What the assistant knows | CRM-053 | 0:24 |
+| Ask a question | CRM-053 | 0:35 |
+| Voice typing and a new conversation | CRM-053 | 0:59 |
+| MCP: ask about a lead | CRM-053 | 1:11 |
+| What Email Verifier does | CRM-096 | 0:05 |
+| Check one email and Verify | CRM-096 | 0:27 |
+| Verification history | CRM-096 | 0:49 |
+| The four statuses | CRM-096 | 1:07 |
+| MCP: verify one address | CRM-096 | 1:29 |
+| What bulk check does | CRM-097 | 0:05 |
+| Choose CSV file and the file rules | CRM-097 | 0:26 |
+| The history table and toolbar | CRM-097 | 0:46 |
+| Filters: Status, Source, dates | CRM-097 | 1:05 |
+| MCP: bulk check and history | CRM-097 | 1:19 |
 | Move leads | CRM-098 | 0:05 |
 | How this works and the tour | CRM-098 | 0:32 |
 | Move from, Move to and Reason | CRM-098 | 0:47 |
@@ -249,12 +332,24 @@
 | Previous, Next and Today | CRM-099 | 1:09 |
 | Type and Status filters | CRM-099 | 1:28 |
 | MCP: list reminders | CRM-099 | 1:45 |
+| Reminders you add yourself | CRM-100 | 0:05 |
+| The New reminder form | CRM-100 | 0:27 |
+| The reminder drawer and Open lead | CRM-100 | 0:49 |
+| Edit a reminder | CRM-100 | 1:02 |
+| Mark done and Delete | CRM-100 | 1:16 |
+| MCP: create, update, done, delete | CRM-100 | 1:30 |
 | The catalogue | CRM-101 | 0:05 |
 | Search, toolbar and columns | CRM-101 | 0:30 |
 | Super Category, Category, Sub Category | CRM-101 | 0:54 |
 | Titles and the lead types switches | CRM-101 | 1:12 |
 | Edit, switch off and delete | CRM-101 | 1:35 |
 | MCP: list, add, update, delete | CRM-101 | 1:46 |
+| Amenities and Event Suitability | CRM-102 | 0:05 |
+| The amenities list and search | CRM-102 | 0:29 |
+| Add amenity row | CRM-102 | 0:46 |
+| Active, edit and delete | CRM-102 | 1:03 |
+| Event Suitability | CRM-102 | 1:26 |
+| MCP: list, create, update, delete | CRM-102 | 1:41 |
 | New field | CRM-103 | 0:05 |
 | Label, type, placeholder, default, hint | CRM-103 | 0:29 |
 | Applies to, Required, Active | CRM-103 | 0:51 |
@@ -302,6 +397,11 @@
 | Light and dark mode | CRM-110 | 1:29 |
 | Save theme and Use Duncit defaults | CRM-110 | 1:43 |
 | MCP: read, preview, update, reset the theme | CRM-110 | 1:58 |
+| Email settings, Prompt Injection tab | CRM-111 | 0:05 |
+| Instructions for the AI | CRM-111 | 0:42 |
+| Reset to default and Save prompt | CRM-111 | 1:03 |
+| Request format and placeholders | CRM-111 | 1:17 |
+| MCP: read, update, reset the AI prompts | CRM-111 | 1:35 |
 | Static Content list | CRM-112 | 0:05 |
 | Table and search | CRM-112 | 0:35 |
 | Edit form: name, language, script | CRM-112 | 0:52 |
@@ -330,6 +430,11 @@
 | Live data the workflow reads | CRM-116 | 1:01 |
 | Instructions the AI gets | CRM-116 | 1:14 |
 | MCP: preview a workflow for a lead | CRM-116 | 1:29 |
+| Download CRM App page | CRM-117 | 0:05 |
+| Android build: APK, AAB and details | CRM-117 | 0:36 |
+| Copy link and install on Android | CRM-117 | 0:50 |
+| iPhone build and TestFlight | CRM-117 | 1:07 |
+| MCP: newest build | CRM-117 | 1:25 |
 | Sign-in security switch | CRM-118 | 0:05 |
 | What On and Off mean | CRM-118 | 0:31 |
 | Turning it off asks first | CRM-118 | 0:47 |

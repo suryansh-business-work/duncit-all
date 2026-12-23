@@ -1,0 +1,20 @@
+Rental Settings
+FIN-050 · EN
+
+[0:05] What it is
+This is Rental Settings. It holds the rules every rented item runs under: the terms guests agree to, Duncit’s commission and what is refunded when.
+
+[0:16] Why it exists
+Why does it exist? You decide commission, refund and deposit rules once, and every rental follows them. A rental that is already closed keeps the rules it closed with.
+
+[0:30] Who uses it
+Finance managers change these rules. Analysts can read them.
+
+[0:36] What you can do
+Rentals are on is the main switch. Off hides Pod Rent everywhere and refuses new rentals, while rentals already paid for carry on. Terms and conditions is rich text that every guest agrees to before renting, and Improve with AI can help word it. Duncit commission on rent is a percent, taken from the rent only, never from a deposit. Refund rent when a guest leaves the pod applies when their spot is filled, and a cancelled pod always refunds rent and deposits. Deposits are refundable decides if the guest gets the deposit back. When it is on, Duncit refunds the deposit, less any damage claim, through Razorpay once the item is back. When it is off, the whole deposit goes to the venue in its payout. Renting closes sets the hours before the pod. And Auto-release deposits after sets the days after the pod when an unmarked item counts as returned. Save is only pointed at.
+
+[1:43] Do it with MCP
+The MCP way: ask Claude for the rental settings right now. It runs venues_rental_settings, read only. A change uses venues_update_rental_settings, which needs a reason.
+
+[1:59] Outro
+Next, Business Identity and the live invoice preview. Thanks for watching.

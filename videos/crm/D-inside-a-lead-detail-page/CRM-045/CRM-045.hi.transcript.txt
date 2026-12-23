@@ -1,0 +1,21 @@
+स्ट्रैटेजिक नेटवर्क टैब
+CRM-045 · HI
+
+[0:05] यह क्या है
+Strategic Network टैब इस लीड से जुड़े partners दिखाता है। इसे खोलने से कोई research शुरू नहीं होती। इस लीड के लिए लिखा है Not researched।
+
+[0:17] यह क्यों है
+आप समझते हैं कि दो रिकॉर्ड क्यों मेल खाते हैं और कितने दूर हैं।
+
+[0:23] कौन इस्तेमाल करता है
+ऑनबोर्डिंग के लोग जो तय करते हैं किसे किससे मिलवाना है।
+
+[0:27] आप क्या कर सकते हैं
+टैब को पहले एक verified जगह चाहिए, इसलिए लिखता है कि अभी verified location नहीं है और कुछ नहीं खोजा जाता। Check location again सिर्फ़ जगह दोबारा जाँचता है।
+Open in Strategic Onboarding आपको पूरे टूल पर ले जाता है, जहाँ research शुरू होती है। वहाँ हर connection का स्कोर evidence के साथ और मैप है।
+
+[0:51] MCP से कैसे करें
+MCP में onboarding_strategic_lead_network network पढ़ता है और strategic_get_score_evidence evidence दिखाता है। onboarding_sync_strategic_crm लिखता है, इसलिए confirm माँगता है।
+
+[1:05] समापन
+लीड डिटेल पेज पूरा हुआ। अगले हिस्से में कॉलिंग और कम्युनिकेशन। धन्यवाद।

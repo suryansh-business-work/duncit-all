@@ -1,0 +1,63 @@
+{
+  "id": "CRM-046",
+  "lang": "en",
+  "duration": 116.6,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.96,
+      "text": "The call window rings a lead from inside the CRM. Duncit dials through the carrier your team has set up, and you talk from this browser or from your own phone."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.62,
+      "end": 23.38,
+      "text": "Every call made here is logged on the lead by itself, with its status, length, cost and recording."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.03,
+      "end": 29.1,
+      "text": "Sales and onboarding staff who call venues, hosts and creators every day."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.75,
+      "end": 39.68,
+      "text": "Click Call in the lead header. A small window opens at the side. It names the carrier, here Vobiz, and says Ready to call."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53.69,
+      "end": 71.42,
+      "text": "Talk from decides where you speak. This browser uses your headset and microphone. My phone rings your own phone first, then connects the lead. Below are the microphone and speaker pickers, the number the lead will see, and the number being called."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 72.08,
+      "end": 89.57,
+      "text": "The Recorded and Live transcript chips tell you what is kept, and the lead hears a recording notice first. Start Call places a real call, so here we only point at it. If no carrier is set up, the window shows a notice instead of this button."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 90.22,
+      "end": 108.6,
+      "text": "With MCP, ask: call the owner of this venue lead. crm_crm_call_setup reads the carrier, then crm_call_venue_lead_contact or crm_start_crm_portal_call places the call. Both call tools ask for your yes before they dial."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 110.28,
+      "end": 115.7,
+      "text": "Next, what happens during and after a call. Thanks for watching."
+    }
+  ]
+}

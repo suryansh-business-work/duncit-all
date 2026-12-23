@@ -1,0 +1,174 @@
+{
+  "id": "FIN-054",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "Expenses"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Duncit Expenses is the ledger of what the company spent, with summary chips and a table. This video explains the Gross, Refund and Net chips, the category totals, the table columns, and the New expense drawer with its fields: date, category, amount, related-from, vendor, paid by, payment method, reference, receipt and description. Nothing was added.",
+  "covers": [
+    {
+      "topic": "The ledger of company spending",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Receipt, payer and category for every rupee",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "The finance team",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Chips, table and the New expense drawer",
+      "start": 34.4,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_create_expense",
+      "start": 95.9,
+      "time": "1:35",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 132.9,
+  "title": "Duncit Expenses: the list and adding an expense",
+  "description": "Duncit Expenses is the ledger of what the company spent, with summary chips and a table. This video explains the Gross, Refund and Net chips, the category totals, the table columns, and the New expense drawer with its fields: date, category, amount, related-from, vendor, paid by, payment method, reference, receipt and description. Nothing was added.",
+  "labels": [
+    "Finance",
+    "expenses",
+    "ledger",
+    "new expense",
+    "receipt",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.48,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26.54,
+      "time": "0:26",
+      "title": "Who uses it"
+    },
+    {
+      "start": 34.08,
+      "time": "0:34",
+      "title": "What you can do"
+    },
+    {
+      "start": 95.56,
+      "time": "1:35",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 124.04,
+      "time": "2:04",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_expenses_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_expense_summary",
+      "mode": "R"
+    },
+    {
+      "name": "finance_expense_related_entities",
+      "mode": "R"
+    },
+    {
+      "name": "finance_create_expense",
+      "mode": "W"
+    },
+    {
+      "name": "finance_update_expense",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add an expense of Rs 1,200 for \"venue deposit\" in category Venue, paid by card, dated today. Ask me for anything missing.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-054.en.1080p.mp4",
+    "FIN-054.en.720p.mp4",
+    "FIN-054.en.480p.mp4",
+    "FIN-054.en.360p.mp4",
+    "FIN-054.en.srt",
+    "FIN-054.en.vtt",
+    "FIN-054.en.transcript.txt",
+    "FIN-054.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-054.en.1080p.mp4",
+      "bytes": 17013160
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-054.en.720p.mp4",
+      "bytes": 8151004
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-054.en.480p.mp4",
+      "bytes": 4567958
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-054.en.360p.mp4",
+      "bytes": 2993051
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#2: anchor \"table columns\" not found in the en narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "Add expense and Save were only pointed at, never pressed: an expense is a permanent accounting entry on the live ledger. Record on staging with a dummy vendor and a dummy receipt if a saved entry must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:50:31.813Z",
+  "playlist_dir": "K-expenses"
+}

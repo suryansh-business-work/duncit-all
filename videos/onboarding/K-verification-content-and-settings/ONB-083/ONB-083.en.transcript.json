@@ -1,0 +1,56 @@
+{
+  "id": "ONB-083",
+  "lang": "en",
+  "duration": 82.2,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.84,
+      "text": "Verification Settings holds one choice and two numbers: which vendor checks PAN and Aadhaar, and how many checks one person may start in a day."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.49,
+      "end": 23.08,
+      "text": "Only one vendor can be on at a time. The choice and the caps control cost and abuse in real KYC."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.74,
+      "end": 27.41,
+      "text": "Onboarding managers, with the agreement of the tech team."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.06,
+      "end": 49.51,
+      "text": "The radio list has None, which means an admin reviews every card by hand, then Sandbox, Cashfree and Surepass. A vendor whose keys are missing is greyed out with a note: add the keys in Tech, Environment, KYC verification first. The keys themselves live in the Tech portal, never here."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.17,
+      "end": 61.65,
+      "text": "Below it are the daily caps for KYC and for the bank check. Save stays grey until something changes. I read the screen and leave everything as it is."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 62.3,
+      "end": 75.93,
+      "text": "The assistant reads the vendor and the caps with users verification settings. Changing them with users update verification settings stops and asks for your yes, because it changes real KYC."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 77.6,
+      "end": 79.17,
+      "text": "Thanks for watching."
+    }
+  ]
+}

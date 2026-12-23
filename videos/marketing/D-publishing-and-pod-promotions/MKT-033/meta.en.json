@@ -1,0 +1,173 @@
+{
+  "id": "MKT-033",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Publishing and Pod promotions"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "Everything about one post: the post drawer with synced insights (a note says when the network has not reported newer figures), comments and AI analysis, and the item actions Edit, Duplicate, Quality, Reschedule by dragging, and Delete.",
+  "covers": [
+    {
+      "topic": "What the post drawer is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: results beside the post",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: after publishing",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Synced insights and comments",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Duplicate, Quality, Delete and drag",
+      "start": 43,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: insights, post, update, delete",
+      "start": 60.4,
+      "time": "1:00",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 89.37,
+  "title": "Post drawer: insights, edit, duplicate and drag to another day",
+  "description": "Everything about one post: the post drawer with synced insights (a note says when the network has not reported newer figures), comments and AI analysis, and the item actions Edit, Duplicate, Quality, Reschedule by dragging, and Delete.",
+  "labels": [
+    "Marketing",
+    "post drawer",
+    "insights",
+    "duplicate",
+    "drag and drop"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.82,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.5,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.26,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 60.13,
+      "time": "1:00",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 82.26,
+      "time": "1:22",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_post_insights",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_post",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_update_scheduled_social_post",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_scheduled_social_post",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "How did last Friday's reel do on each account?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-033.en.1080p.mp4",
+    "MKT-033.en.720p.mp4",
+    "MKT-033.en.480p.mp4",
+    "MKT-033.en.360p.mp4",
+    "MKT-033.en.srt",
+    "MKT-033.en.vtt",
+    "MKT-033.en.transcript.txt",
+    "MKT-033.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-033.en.1080p.mp4",
+      "bytes": 15043443
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-033.en.720p.mp4",
+      "bytes": 6636275
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-033.en.480p.mp4",
+      "bytes": 3641682
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-033.en.360p.mp4",
+      "bytes": 2315407
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:29:38.965Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

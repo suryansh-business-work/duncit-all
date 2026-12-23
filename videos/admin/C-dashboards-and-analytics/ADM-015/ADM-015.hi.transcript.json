@@ -1,0 +1,56 @@
+{
+  "id": "ADM-015",
+  "lang": "hi",
+  "duration": 87.29,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.72,
+      "text": "Share link, किसी और के लिए live board खोलता है। आप इसे Share link बटन से बनाते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.37,
+      "end": 20.68,
+      "text": "क्यों? आप numbers किसी partner को, या TV पर, बिना उन्हें अकाउंट दिए दिखा सकते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.34,
+      "end": 25.08,
+      "text": "Super Admins और operations leads ये links बनाते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.75,
+      "end": 44.68,
+      "text": "Dialog में link को एक नाम दीजिए, और चुनिए कि उसे कौन खोल सकता है। Anyone with the link को कुछ नहीं चाहिए। Anyone with the password पासवर्ड माँगता है। Signed in staff को सामान्य login चाहिए। फिर तय कीजिए कि वह कब expire होगा।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.34,
+      "end": 59.88,
+      "text": "नीचे की सूची हर link को उसके views, access mode और expiry के साथ दिखाती है। Copy link उसे copy करता है, और Revoke उसे खत्म करता है। हम dialog को बिना कुछ बनाए बंद कर देते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.53,
+      "end": 81.04,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि Board review नाम का live dashboard link बनाए, सिर्फ़ signed in staff के लिए, सात दिन का। वह पहले मौजूदा links की सूची पढ़ता है, फिर link बनाने से पहले आपकी हाँ का इंतज़ार करता है। Link revoke करना भी इसी तरह चलता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 82.69,
+      "end": 84.79,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

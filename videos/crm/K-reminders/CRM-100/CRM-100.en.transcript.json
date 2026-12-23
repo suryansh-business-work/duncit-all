@@ -1,0 +1,70 @@
+{
+  "id": "CRM-100",
+  "lang": "en",
+  "duration": 121.35,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.97,
+      "text": "Besides lead follow-ups, you can add reminders of your own, and each one opens in a drawer where you can finish it, edit it or delete it."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.62,
+      "end": 22.79,
+      "text": "A reminder keeps a call or a task from being forgotten, and it sits on the same calendar as your follow-ups."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.45,
+      "end": 27,
+      "text": "Anyone who works leads and wants a nudge on the day."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.66,
+      "end": 45.93,
+      "text": "Add opens the New reminder form. It needs a title and a due date and time, which starts at now, and notes are optional. Save stays off until there is a title. We type a title and a note, point at Save, and cancel, so nothing is added."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.15,
+      "end": 61.96,
+      "text": "Click any reminder on the calendar and its drawer opens, with the title, the due time, the lead type, the status, the lead it comes from, and your notes. Open lead jumps to that lead."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 62.63,
+      "end": 75.58,
+      "text": "Edit opens the same form with the title, date and notes already filled in. Change what you need and Save updates the reminder. We cancel, so this one stays as it was."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 76.69,
+      "end": 89.43,
+      "text": "Mark done finishes the reminder, and it turns grey and struck through on the calendar. Delete removes it. These are real reminders, so we only point at both buttons."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 90.08,
+      "end": 113.64,
+      "text": "With MCP, ask: mark my call with Dimple done. crm_create_crm_reminder adds one, and needs a title and a due time. crm_update_crm_reminder edits one. crm_toggle_crm_reminder_done flips pending and done. Deleting a reminder asks for your confirmation first."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 115.31,
+      "end": 120.45,
+      "text": "Next, the Services Offered catalogue. Thanks for watching."
+    }
+  ]
+}

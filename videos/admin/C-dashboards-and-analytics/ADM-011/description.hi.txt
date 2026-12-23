@@ -1,0 +1,17 @@
+Users Dashboard: पीरियड, कैलेंडर और कम्पेयर
+
+आपके चुने हुए period के लिए member growth और activity। आप 7 day, 30 day, 90 day और 12 month बटन, This month और Last month, Month और Custom calendar के विकल्प, Compare with menu और More details link देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:37 समापन
+
+MCP tools: analytics_entity_analytics (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Compare new members this month with last month and tell me the biggest movers."
+
+#Duncit #Admin #UsersDashboard #analytics #period #compare

@@ -1,0 +1,63 @@
+{
+  "id": "CRM-097",
+  "lang": "hi",
+  "duration": 108.26,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.25,
+      "text": "Bulk check email addresses की पूरी file एक बार में verify करता है। email नाम के column वाली CSV या Excel file upload कीजिए।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.9,
+      "end": 20.87,
+      "text": "Campaign से पहले list साफ़ कीजिए, ताकि पूरा send bounce न हो।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.54,
+      "end": 26.17,
+      "text": "Sales ops, कई leads को एक साथ email भेजने से पहले।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.83,
+      "end": 47.51,
+      "text": "Choose CSV file आपका file picker खोलता है। File में email नाम का column चाहिए, और पाँच हज़ार तक addresses। Check background में चलता है, और progress आप header से देखते हैं। हम button की ओर सिर्फ़ इशारा करते हैं, क्योंकि bulk check हर address के लिए mail server तक जाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.16,
+      "end": 64.31,
+      "text": "नीचे history में single और bulk checks साथ रखे जाते हैं। Source column बताता है Single या Bulk CSV। Toolbar में Columns है कि क्या दिखे, density switch, change log, Download, Get API और Refresh।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 66.75,
+      "end": 79.01,
+      "text": "Funnel icons email, status, source या check की तारीख़ से filter करते हैं। Source में Single और Bulk CSV हैं, इसलिए आप सिर्फ़ file से आई rows देख सकते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 80.25,
+      "end": 99.63,
+      "text": "MCP में पूछिए: ये emails verify करो। crm_crm_verify_emails_bulk file लेकर background check शुरू करता है। crm_crm_email_verifications_table यही history पढ़ता है, search, filters, sort और pages के साथ, और सिर्फ़ पढ़ता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 101.29,
+      "end": 107.36,
+      "text": "अगले वीडियो में: leads को एक type से दूसरे में move करना। धन्यवाद।"
+    }
+  ]
+}

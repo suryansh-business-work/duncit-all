@@ -1,0 +1,169 @@
+{
+  "id": "CRM-047",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "कॉलिंग और कम्युनिकेशन"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "चालू कॉल के बटन और उसके बाद बनने वाला रिकॉर्ड।",
+  "covers": [
+    {
+      "topic": "चालू कॉल के बटन",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Mute, Hold, End call",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Minimise और बंद करने की चेतावनी",
+      "start": 50.3,
+      "time": "0:50",
+      "seg": "s05"
+    },
+    {
+      "topic": "Communications में ख़त्म हुई कॉल",
+      "start": 64.7,
+      "time": "1:04",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: चालू कॉल होल्ड",
+      "start": 77,
+      "time": "1:17",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 104.83,
+  "title": "कॉल के दौरान और बाद: म्यूट, होल्ड, हैंग अप, लॉग",
+  "description": "कॉल चालू होने पर call window क्या देती है (Mute, Hold, End call, टाइमर, और चालू कॉल बंद करने से पहले चेतावनी), और ख़त्म हुई कॉल कहाँ दिखती है: Communications टैब, status, cost, billed seconds और कॉल क्यों ख़त्म हुई।",
+  "labels": [
+    "CRM",
+    "calling",
+    "mute",
+    "hold",
+    "end call",
+    "call log",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.73,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.34,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.02,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 76.74,
+      "time": "1:16",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 99.61,
+      "time": "1:39",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_my_active_crm_call",
+      "mode": "R"
+    },
+    {
+      "name": "crm_control_crm_call",
+      "mode": "W"
+    },
+    {
+      "name": "crm_reconcile_crm_call",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Is there a call in progress for me? Put it on hold.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-047.hi.1080p.mp4",
+    "CRM-047.hi.720p.mp4",
+    "CRM-047.hi.480p.mp4",
+    "CRM-047.hi.360p.mp4",
+    "CRM-047.hi.srt",
+    "CRM-047.hi.vtt",
+    "CRM-047.hi.transcript.txt",
+    "CRM-047.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-047.hi.1080p.mp4",
+      "bytes": 16028502
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-047.hi.720p.mp4",
+      "bytes": 7417404
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-047.hi.480p.mp4",
+      "bytes": 4060395
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-047.hi.360p.mp4",
+      "bytes": 2575091
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "needs_decision: no live call was placed (it would ring a real venue), so Mute, Hold and End call are explained over the ready window. Record them on a test number if they must be seen live."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T20:33:11.390Z",
+  "playlist_dir": "E-calling-and-communication"
+}

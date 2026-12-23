@@ -1,0 +1,17 @@
+Earn with Duncit कार्ड इमेज
+
+Earn with Duncit में हर card के लिए एक featured image है: Host, Venue, E-Commerce Brand, Club Admin और Freelancer।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:22 किस काम आता है
+0:25 आप क्या कर सकते हैं
+0:48 MCP से कैसे करें
+1:05 समापन
+
+MCP tools: onboarding_onboarding_intro (सिर्फ़ पढ़ना), onboarding_update_onboarding_intro (बदलाव)
+सैंपल प्रॉम्प्ट: "Show which image each Earn with Duncit card uses now."
+
+#Duncit #Onboarding #EarnwithDuncit #images #Pexels

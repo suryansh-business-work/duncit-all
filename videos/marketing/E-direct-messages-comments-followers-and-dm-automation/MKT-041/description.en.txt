@@ -1,0 +1,17 @@
+Working a chat: thread and composer basics
+
+Working one chat: the thread with each message's menu (copy, delete where the network allows), the chat header, the messaging window state and why a closed window stops replies, and the composer basics.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:19 Who uses it
+0:23 What you can do
+1:03 Do it with MCP
+1:23 Outro
+
+MCP tools: marketing_social_conversation (read-only), marketing_send_social_chat_message (writes), marketing_delete_social_message (writes)
+Sample prompt: "Summarise this chat and draft a reply; do not send."
+
+#Duncit #Marketing #chatthread #composer #messagingwindow #DMs

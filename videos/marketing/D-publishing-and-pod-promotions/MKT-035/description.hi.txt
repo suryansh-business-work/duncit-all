@@ -1,0 +1,17 @@
+Calendar settings: labels, weekly goals और best times
+
+Managers के लिए Calendar settings: quality parameters और target score, posting times और best times, labels, hashtag groups और हर network के weekly goals।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:10 यह क्यों है
+0:19 कौन इस्तेमाल करता है
+0:22 आप क्या कर सकते हैं
+1:08 MCP से कैसे करें
+1:26 समापन
+
+MCP tools: marketing_social_calendar_settings (सिर्फ़ पढ़ना), marketing_save_social_calendar_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "Set a goal of 5 Instagram posts a week."
+
+#Duncit #Marketing #calendarsettings #weeklygoals #labels #postingtimes

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-080",
+  "lang": "hi",
+  "duration": 78.91,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.04,
+      "text": "Repeating research drawer उन researches को दिखाता है जो अपने आप दोबारा चलती हैं, ताकि हर schedule एक जगह दिखे।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.7,
+      "end": 20.2,
+      "text": "नियमित research pipeline को ताज़ा रखती है, बिना किसी के हाथ से शुरू किए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.85,
+      "end": 22.63,
+      "text": "Onboarding managers।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.28,
+      "end": 41.12,
+      "text": "हर schedule अपना anchor, कितनी बार चलता है, अगला run कब है और आख़िरी error, अगर हुई, दिखाता है, इसलिए फ़ेल होता schedule आसानी से दिख जाता है। अभी कुछ दोहराया नहीं जा रहा, इसलिए drawer कहता है कि कोई repeating research नहीं है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.77,
+      "end": 55.91,
+      "text": "बनाने के लिए किसी anchor पर Start AI research खोलिए और चुनिए कि वह कितनी बार दोहराए। Schedule रोकने से पहले confirm पूछा जाता है। मैं बिना कुछ शुरू किए form छोड़ देता हूँ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.56,
+      "end": 72.64,
+      "text": "असिस्टेंट onboarding strategic schedules से schedules की list देता है, फिर strategic schedule research से एक बनाता है। Schedule बनाना और हटाना दोनों पहले आपकी हाँ माँगते हैं, क्योंकि हर run में web searches और AI tokens खर्च होते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 74.31,
+      "end": 76.41,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

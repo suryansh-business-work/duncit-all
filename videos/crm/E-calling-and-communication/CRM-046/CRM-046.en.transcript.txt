@@ -1,0 +1,22 @@
+Start a call from the call window
+CRM-046 · EN
+
+[0:05] What it is
+The call window rings a lead from inside the CRM. Duncit dials through the carrier your team has set up, and you talk from this browser or from your own phone.
+
+[0:16] Why it exists
+Every call made here is logged on the lead by itself, with its status, length, cost and recording.
+
+[0:23] Who uses it
+Sales and onboarding staff who call venues, hosts and creators every day.
+
+[0:29] What you can do
+Click Call in the lead header. A small window opens at the side. It names the carrier, here Vobiz, and says Ready to call.
+Talk from decides where you speak. This browser uses your headset and microphone. My phone rings your own phone first, then connects the lead. Below are the microphone and speaker pickers, the number the lead will see, and the number being called.
+The Recorded and Live transcript chips tell you what is kept, and the lead hears a recording notice first. Start Call places a real call, so here we only point at it. If no carrier is set up, the window shows a notice instead of this button.
+
+[1:29] Do it with MCP
+With MCP, ask: call the owner of this venue lead. crm_crm_call_setup reads the carrier, then crm_call_venue_lead_contact or crm_start_crm_portal_call places the call. Both call tools ask for your yes before they dial.
+
+[1:49] Outro
+Next, what happens during and after a call. Thanks for watching.

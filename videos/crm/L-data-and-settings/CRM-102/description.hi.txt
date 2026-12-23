@@ -1,0 +1,17 @@
+वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी
+
+दो छोटी lists Venue lead form को भरती हैं: Amenities, यानी venue की सुविधाएँ, और Event Suitability, यानी venue किन events के लिए ठीक है। यह वीडियो search, add row, inline edit, Active switch और delete दिखाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:44 MCP से कैसे करें
+2:09 समापन
+
+MCP tools: crm_crm_managed_options (सिर्फ़ पढ़ना), crm_create_crm_managed_option (बदलाव), crm_update_crm_managed_option (बदलाव), crm_delete_crm_managed_option (बदलाव)
+सैंपल प्रॉम्प्ट: "Add amenity Rooftop."
+
+#Duncit #CRM #venues #amenities #eventsuitability #MCP

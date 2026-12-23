@@ -1,0 +1,17 @@
+Slack alerts: हर मनी इवेंट का एक चैनल
+
+Slack alerts हर Finance इवेंट को एक Slack चैनल पर भेजता है: withdrawals, फ़ेल पेआउट, payroll, refunds, payment claims, फ़ेल बुकिंग, backout refunds और expense claims। इस वीडियो में तेरह इवेंट, चैनल चुनना, Send test और Off का मतलब समझाया गया है। कुछ सेव नहीं किया गया और कोई टेस्ट मैसेज नहीं भेजा गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:38 आप क्या कर सकते हैं
+1:32 MCP से कैसे करें
+1:55 समापन
+
+MCP tools: communications_slack_alert_settings (सिर्फ़ पढ़ना), communications_update_slack_alert_routes (बदलाव), communications_send_slack_alert_test (बदलाव)
+सैंपल प्रॉम्प्ट: "Which Slack channel gets each Finance alert? Do not change anything."
+
+#Duncit #Finance #Slack #alerts #notifications #settings #MCP

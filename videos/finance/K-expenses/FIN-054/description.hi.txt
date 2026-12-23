@@ -1,0 +1,17 @@
+Duncit Expenses: लिस्ट और नया expense जोड़ना
+
+Duncit Expenses कंपनी के ख़र्च का बही-खाता है, सार चिप्स और टेबल के साथ। इस वीडियो में Gross, Refund और Net चिप्स, category के कुल, टेबल के कॉलम, और New expense ड्रॉअर के फ़ील्ड समझाए गए हैं: तारीख़, category, रकम, related-from, vendor, paid by, payment method, reference, रसीद और विवरण। कुछ जोड़ा नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:35 आप क्या कर सकते हैं
+1:38 MCP से कैसे करें
+2:08 समापन
+
+MCP tools: finance_expenses_table (सिर्फ़ पढ़ना), finance_expense_summary (सिर्फ़ पढ़ना), finance_expense_related_entities (सिर्फ़ पढ़ना), finance_create_expense (बदलाव), finance_update_expense (बदलाव)
+सैंपल प्रॉम्प्ट: "Add an expense of Rs 1,200 for "venue deposit" in category Venue, paid by card, dated today. Ask me for anything missing."
+
+#Duncit #Finance #expenses #ledger #newexpense #receipt #MCP

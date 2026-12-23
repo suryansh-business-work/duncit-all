@@ -1,0 +1,17 @@
+वेरिफिकेशन सेटिंग: KYC वेंडर और डेली कैप
+
+Verification Settings में एक चुनाव और दो नंबर हैं: PAN और Aadhaar कौन सा vendor जाँचेगा, और एक व्यक्ति दिन में कितने checks शुरू कर सकता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:25 किस काम आता है
+0:29 आप क्या कर सकते हैं
+1:06 MCP से कैसे करें
+1:21 समापन
+
+MCP tools: users_verification_settings (सिर्फ़ पढ़ना), users_update_verification_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "What is the active KYC vendor and what are the daily caps? Do not change them."
+
+#Duncit #Onboarding #Verification #settings #KYCvendor #dailylimits

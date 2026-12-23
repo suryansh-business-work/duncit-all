@@ -1,0 +1,56 @@
+{
+  "id": "CRM-042",
+  "lang": "hi",
+  "duration": 65.45,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.29,
+      "text": "Social chats टैब कनेक्टेड सोशल अकाउंट के साथ इस व्यक्ति के direct मैसेज दिखाता है। यह सिर्फ़ देखने के लिए है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.95,
+      "end": 21.53,
+      "text": "जवाब देने से पहले आप देख लेते हैं कि लीड ने Instagram पर Duncit को पहले क्या बताया।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.19,
+      "end": 25.86,
+      "text": "सेल्स और मार्केटिंग के लोग, follow-up से पहले।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.51,
+      "end": 37.42,
+      "text": "चैट handle से, चैट में लिखे फ़ोन या ईमेल से, या Marketing लीड के ज़रिए मिलाई जाती है। इस लीड की कोई चैट नहीं, और टैब यही बताता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.07,
+      "end": 46.44,
+      "text": "CRM से की गई कॉल और भेजे ईमेल Communications टैब में हैं, एक लॉग की तरह जिसे Email या Call से फ़िल्टर कर सकते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 47.1,
+      "end": 57.89,
+      "text": "MCP में marketing_social_chat_history लीड की चैट दिखाता है और marketing_social_chat_history_thread एक चैट के मैसेज पढ़ता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 59.56,
+      "end": 64.55,
+      "text": "अगले वीडियो में Linked hosts और Custom fields। धन्यवाद।"
+    }
+  ]
+}

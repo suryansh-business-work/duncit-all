@@ -1,0 +1,162 @@
+{
+  "id": "ADM-011",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Dashboards and analytics"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Member growth and activity for the period you choose. You see the 7 day, 30 day, 90 day and 12 month buttons, This month and Last month, the Month and Custom calendar choices, the Compare with menu, and the More details link.",
+  "covers": [
+    {
+      "topic": "The Users Dashboard",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: are we growing?",
+      "start": 18,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who reviews growth",
+      "start": 27,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Period buttons: 7, 30, 90 days, 12 months",
+      "start": 31.4,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "This month, Last month, Custom, Compare with",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: analytics_entity_analytics",
+      "start": 75.2,
+      "time": "1:15",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 101,
+  "title": "Users Dashboard: periods, calendar and compare",
+  "description": "Member growth and activity for the period you choose. You see the 7 day, 30 day, 90 day and 12 month buttons, This month and Last month, the Month and Custom calendar choices, the Compare with menu, and the More details link.",
+  "labels": [
+    "Admin",
+    "Users Dashboard",
+    "analytics",
+    "period",
+    "compare"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.71,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26.68,
+      "time": "0:26",
+      "title": "Who uses it"
+    },
+    {
+      "start": 31.07,
+      "time": "0:31",
+      "title": "What you can do"
+    },
+    {
+      "start": 74.86,
+      "time": "1:14",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 96.12,
+      "time": "1:36",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "analytics_entity_analytics",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Compare new members this month with last month and tell me the biggest movers.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-011.en.1080p.mp4",
+    "ADM-011.en.720p.mp4",
+    "ADM-011.en.480p.mp4",
+    "ADM-011.en.360p.mp4",
+    "ADM-011.en.srt",
+    "ADM-011.en.vtt",
+    "ADM-011.en.transcript.txt",
+    "ADM-011.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-011.en.1080p.mp4",
+      "bytes": 14675838
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-011.en.720p.mp4",
+      "bytes": 6960901
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-011.en.480p.mp4",
+      "bytes": 3830954
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-011.en.360p.mp4",
+      "bytes": 2461500
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:55:22.619Z",
+  "playlist_dir": "C-dashboards-and-analytics",
+  "needs_decision": "The period buttons and Compare with only change what the page shows. The MCP tool analytics_entity_analytics is served on the Analytics connector and the gateway but not on the Admin connector, although the Admin Users Dashboard page uses the same query. Logged as a suggestion."
+}

@@ -1,0 +1,112 @@
+1
+00:00:05,852 --> 00:00:07,790
+This is Expense Settings.
+
+2
+00:00:08,452 --> 00:00:13,427
+Every dropdown that the expense screens
+show comes from the lists on this page.
+
+3
+00:00:14,227 --> 00:00:15,815
+Why does it exist?
+
+4
+00:00:16,477 --> 00:00:19,440
+Categories and methods must stay
+consistent.
+
+5
+00:00:20,115 --> 00:00:24,652
+Changing a list here changes it on every
+screen, with no release.
+
+6
+00:00:25,457 --> 00:00:27,970
+Finance managers edit the lists.
+
+7
+00:00:28,632 --> 00:00:30,370
+Analysts can read them.
+
+8
+00:00:31,160 --> 00:00:36,828
+Four tabs: Expense Related From,
+Expense Categories, Payment Methods and
+
+9
+00:00:36,848 --> 00:00:38,573
+Compensation Methods.
+
+10
+00:00:39,235 --> 00:00:44,003
+In each tab a table lists the options with
+the Option name, its Entity list on the
+
+11
+00:00:44,023 --> 00:00:49,453
+first tab, its Status, how many expenses
+it is Used by, and its Origin,
+
+12
+00:00:49,473 --> 00:00:51,848
+which says Built-in or added by you.
+
+13
+00:00:52,460 --> 00:00:55,335
+Actions let you edit or delete an option.
+
+14
+00:00:55,998 --> 00:00:58,123
+A note explains the safe way.
+
+15
+00:00:58,760 --> 00:01:03,303
+Switching an option off removes it from
+the form, and it keeps labelling every
+
+16
+00:01:03,323 --> 00:01:07,935
+expense already filed under it,
+so switch off instead of deleting.
+
+17
+00:01:08,598 --> 00:01:10,685
+Add option creates a new one.
+
+18
+00:01:11,348 --> 00:01:16,173
+Here the first tab shows Club,
+Club Admin, Host, Pod and Venue.
+
+19
+00:01:16,835 --> 00:01:19,860
+We do not press Add option or any action.
+
+20
+00:01:20,653 --> 00:01:26,266
+The MCP way: ask Claude to list the
+expense categories and which are disabled.
+
+21
+00:01:26,941 --> 00:01:30,153
+It uses finance_expense_options and
+finance_expense_options_table,
+
+22
+00:01:31,641 --> 00:01:32,691
+read only.
+
+23
+00:01:33,366 --> 00:01:38,053
+Adding an option is a write with a reason,
+and deleting one needs your yes.
+
+24
+00:01:39,854 --> 00:01:44,129
+Next, Default Deductions:
+platform fee and commissions.
+
+25
+00:01:44,792 --> 00:01:46,229
+Thanks for watching.

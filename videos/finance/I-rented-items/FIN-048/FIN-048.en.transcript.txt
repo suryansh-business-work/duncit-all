@@ -1,0 +1,20 @@
+Rentals board and booking detail drawer
+FIN-048 · EN
+
+[0:05] What it is
+This is Rented Items, the Rentals board. Guests can rent items for a pod, such as a card game or a board. Each rental is one row here.
+
+[0:17] Why it exists
+Why does it exist? A rental has rent and a deposit, and it can end in a refund. Finance needs to see what was paid, what the guest is owed and what the venue earns.
+
+[0:30] Who uses it
+The finance team uses it. Only managers can send a refund.
+
+[0:36] What you can do
+Each row shows when it was booked, the item, the pod, the guest, the rent and the deposit. Status says how it closed, for example returned, or guest left the pod. Damage kept is what the venue kept for damage. Then the refund columns: Refund eligible, Refund outstanding, Refunded and Refund status, and Venue earns and Commission. Click a row, and a drawer opens. It lists the rental, with the quantity and rate. Who rented it and the pod, with a link to each. Where to return the item. The Money section, with rent, deposit, commission and what the venue earns. The Refund section, with the amounts and why it needs review. The Payment section, and last, an Activity list in time order.
+
+[1:32] Do it with MCP
+The MCP way: ask Claude for rental bookings with an outstanding refund. It uses venues_rental_bookings_table and venues_rental_booking_detail, read only, with guest details masked.
+
+[1:47] Outro
+Next, Rental refunds: why a refund needs review. Thanks for watching.

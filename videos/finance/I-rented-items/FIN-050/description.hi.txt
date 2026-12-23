@@ -1,0 +1,17 @@
+Rental Settings
+
+Rental Settings में वे नियम हैं जिनके तहत हर rented item चलता है: rentals चालू हैं या नहीं, मेहमान किन terms पर सहमत होते हैं, किराये पर Duncit की commission, मेहमान के pod छोड़ने पर क्या लौटाया जाता है, डिपॉज़िट लौटाने योग्य हैं या नहीं, renting कब बंद होती है और डिपॉज़िट कब छूटते हैं। बदलाव अगली बंद होने वाली rental पर लागू होता है। कुछ सेव नहीं किया गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:33 कौन इस्तेमाल करता है
+0:39 आप क्या कर सकते हैं
+1:50 MCP से कैसे करें
+2:07 समापन
+
+MCP tools: venues_rental_settings (सिर्फ़ पढ़ना), venues_update_rental_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "What are the rental settings right now (commission, cutoff hours, deposit days)?"
+
+#Duncit #Finance #rentalsettings #commission #deposit #rules #MCP

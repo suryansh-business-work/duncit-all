@@ -1,0 +1,56 @@
+{
+  "id": "ONB-009",
+  "lang": "en",
+  "duration": 91.57,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 21.02,
+      "text": "Host Requests is the list of hosts who ask for extra access or extra categories after they are already onboarded. Each row is one request, with its request number, the host, the category path and the status."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21.67,
+      "end": 29.57,
+      "text": "Extra categories change what a host may run on Duncit, so staff must see every request and decide it on purpose."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.24,
+      "end": 34.06,
+      "text": "Onboarding managers who handle host support requests."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.72,
+      "end": 48.27,
+      "text": "Read the table: request number, host name, category path, requested on, status and the action menu. The search box finds a request by number, name, email or phone."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53.52,
+      "end": 69.71,
+      "text": "There are four statuses. Requested is new. Acknowledged means staff have called the host. Approved and Rejected are the final answers. The three dot menu on a row holds the actions for that status."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 70.37,
+      "end": 85.3,
+      "text": "Ask for the requests still in Requested, oldest first. The assistant reads them with hosts host requests table and hosts host requests. Both only read, so no request changes status."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 86.97,
+      "end": 88.55,
+      "text": "Thanks for watching."
+    }
+  ]
+}

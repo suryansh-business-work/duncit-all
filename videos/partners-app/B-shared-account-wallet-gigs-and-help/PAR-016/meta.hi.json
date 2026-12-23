@@ -1,0 +1,167 @@
+{
+  "id": "PAR-016",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "B",
+    "name": "साझा: अकाउंट, wallet, gigs और help"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "Partners console के Help पेज: search और topic chips वाले FAQs, और Policies जिनमें हर partner policy एक list में है।",
+  "covers": [
+    {
+      "topic": "What the Help pages are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: answers without waiting",
+      "start": 16.6,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: any partner",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Search, topic chips and answers",
+      "start": 30.5,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Policies list and reading a policy",
+      "start": 41,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_public_partner_faqs, legal_public_policies, legal_policy_by_slug",
+      "start": 53.2,
+      "time": "0:53",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 74.73,
+  "title": "Help: FAQs और Policies",
+  "description": "Partners console के Help पेज: search और topic chips वाले FAQs, और Policies जिनमें हर partner policy एक list में है।",
+  "labels": [
+    "Partners App",
+    "help",
+    "FAQs",
+    "policies"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.29,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.08,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 30.17,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 52.9,
+      "time": "0:52",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 69.83,
+      "time": "1:09",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_public_partner_faqs",
+      "mode": "R"
+    },
+    {
+      "name": "legal_public_policies",
+      "mode": "R"
+    },
+    {
+      "name": "legal_policy_by_slug",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "What is the refund and cancellation policy for partners?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-016.hi.1080p.mp4",
+    "PAR-016.hi.720p.mp4",
+    "PAR-016.hi.480p.mp4",
+    "PAR-016.hi.360p.mp4",
+    "PAR-016.hi.srt",
+    "PAR-016.hi.vtt",
+    "PAR-016.hi.transcript.txt",
+    "PAR-016.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-016.hi.1080p.mp4",
+      "bytes": 10033415
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-016.hi.720p.mp4",
+      "bytes": 4561956
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-016.hi.480p.mp4",
+      "bytes": 2532070
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-016.hi.360p.mp4",
+      "bytes": 1637416
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:58:38.509Z",
+  "playlist_dir": "B-shared-account-wallet-gigs-and-help"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-088",
+  "lang": "hi",
+  "duration": 85.86,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.29,
+      "text": "Settings में rich-text intro है जो हर onboarding flow में सबसे पहले दिखता है: Host, Venue, Product और Club Admin। इसमें website का address भी है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.95,
+      "end": 27.67,
+      "text": "पहली screen को पूरा सफ़र समझाना चाहिए। खाली छोड़ा हुआ section छूट जाता है, और applicant सीधे category picker पर जाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.33,
+      "end": 30.1,
+      "text": "Onboarding managers।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.77,
+      "end": 48.74,
+      "text": "हर role का अपना editor है जिसमें bold, italic, headings, lists, links, table और pictures हैं। Improve with AI आपके draft को सुधारता है। Host का intro यहाँ लिखिए, फिर Venue, Product और Club Admin के intro नीचे के sections में।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.39,
+      "end": 65.27,
+      "text": "नीचे website का address तय कीजिए। Social networks यहाँ नहीं हैं, वे Marketing में Profile Links के अंदर हैं। Save तभी दिखता है जब कुछ बदला हो। मैं सब कुछ जैसा है वैसा छोड़ता हूँ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 65.93,
+      "end": 79.6,
+      "text": "असिस्टेंट intro text को onboarding onboarding intro से पढ़ता है। बदलना onboarding update onboarding intro से होता है, जो reason सेव करता है और सिर्फ़ वही section बदलता है जिसका आप नाम लें।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.26,
+      "end": 83.36,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

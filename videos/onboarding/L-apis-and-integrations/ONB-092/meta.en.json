@@ -1,0 +1,165 @@
+{
+  "id": "ONB-092",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "L",
+    "name": "APIs and integrations"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "Event channels is the map of how each applicant event is sent: by email, and through OpenWA on WhatsApp when its switch is on.",
+  "covers": [
+    {
+      "topic": "The event channel map",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: the right sender",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 21.6,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Reading the event rows",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Change a switch and Save",
+      "start": 47.1,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_onboarding_channel_settings, onboarding_save_onboarding_channel_settings",
+      "start": 66.5,
+      "time": "1:06",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 86.3,
+  "title": "Event channels",
+  "description": "Event channels is the map of how each applicant event is sent: by email, and through OpenWA on WhatsApp when its switch is on.",
+  "labels": [
+    "Onboarding",
+    "APIs & Integrations",
+    "event channels",
+    "AiSensy",
+    "OpenWA"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.96,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.34,
+      "time": "0:21",
+      "title": "What it is used for"
+    },
+    {
+      "start": 26.12,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 66.22,
+      "time": "1:06",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 81.39,
+      "time": "1:21",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_onboarding_channel_settings",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_save_onboarding_channel_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Which channel sends each Onboarding event now?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ONB-092.en.1080p.mp4",
+    "ONB-092.en.720p.mp4",
+    "ONB-092.en.480p.mp4",
+    "ONB-092.en.360p.mp4",
+    "ONB-092.en.srt",
+    "ONB-092.en.vtt",
+    "ONB-092.en.transcript.txt",
+    "ONB-092.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-092.en.1080p.mp4",
+      "bytes": 12331217
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-092.en.720p.mp4",
+      "bytes": 5561569
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-092.en.480p.mp4",
+      "bytes": 3066221
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-092.en.360p.mp4",
+      "bytes": 1942553
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:33:05.196Z",
+  "playlist_dir": "L-apis-and-integrations",
+  "needs_decision": "Save was not pressed: changing a switch moves real applicant messages to another sender."
+}

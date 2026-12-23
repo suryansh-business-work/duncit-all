@@ -1,0 +1,91 @@
+1
+00:00:05,848 --> 00:00:10,611
+Settings holds the rich-text intro shown
+first on each onboarding flow:
+
+2
+00:00:10,648 --> 00:00:13,685
+Host, Venue, Product and Club Admin.
+
+3
+00:00:14,361 --> 00:00:16,911
+It also holds the website address.
+
+4
+00:00:17,708 --> 00:00:20,308
+The first screen should explain the
+journey.
+
+5
+00:00:20,996 --> 00:00:25,113
+A section left blank is skipped,
+and the applicant goes straight to the
+
+6
+00:00:25,133 --> 00:00:26,321
+category picker.
+
+7
+00:00:27,121 --> 00:00:28,784
+Onboarding managers.
+
+8
+00:00:29,589 --> 00:00:34,419
+Each role has its own editor with bold,
+italic, headings, lists,
+
+9
+00:00:34,439 --> 00:00:36,839
+links, a table and pictures.
+
+10
+00:00:37,502 --> 00:00:40,189
+Improve with AI rewrites your draft.
+
+11
+00:00:40,864 --> 00:00:45,056
+Write the Host intro here,
+then the Venue, Product and Club Admin
+
+12
+00:00:45,076 --> 00:00:47,027
+intros in the sections below.
+
+13
+00:00:47,822 --> 00:00:50,460
+Set the website address at the bottom.
+
+14
+00:00:51,122 --> 00:00:55,227
+Social networks are not here,
+they live in Marketing under Profile
+
+15
+00:00:55,247 --> 00:00:56,147
+Links.
+
+16
+00:00:56,585 --> 00:00:59,347
+Save appears only when something changed.
+
+17
+00:01:00,034 --> 00:01:02,097
+I leave everything as it is.
+
+18
+00:01:02,896 --> 00:01:07,184
+The assistant reads the intro text with
+onboarding onboarding intro.
+
+19
+00:01:07,846 --> 00:01:12,676
+Changing it uses onboarding update
+onboarding intro, which saves a reason and
+
+20
+00:01:12,696 --> 00:01:14,871
+changes only the section you name.
+
+21
+00:01:16,685 --> 00:01:18,123
+Thanks for watching.

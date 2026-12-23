@@ -1,0 +1,21 @@
+इवेंट चैनल
+ONB-092 · HI
+
+[0:05] यह क्या है
+Event channels यह map है कि हर applicant event कैसे भेजा जाता है: email से, और OpenWA की switch चालू हो तो WhatsApp पर OpenWA से भी।
+
+[0:16] यह क्यों है
+Applicant के messages सही sender से, सही number से जाने चाहिए, और कभी दो बार नहीं।
+
+[0:23] किस काम आता है
+Onboarding managers, Communications team के साथ।
+
+[0:27] आप क्या कर सकते हैं
+सबसे ऊपर OpenWA number वह जुड़ा हुआ number है जिससे onboarding messages जाते हैं। हर row एक event है, जैसे Application created या Meeting booked। Email हमेशा जाता है; OpenWA की switch WhatsApp message भी जोड़ देती है। Email code सिर्फ़ email से जाता है।
+जहाँ OpenWA, AiSensy की जगह लेता है, वहाँ AiSensy का message रुक जाता है, ताकि किसी को दो बार न मिले। Switch बदलकर Save दबाना असली applicant messages को दूसरे sender पर ले जाता है, इसलिए पहले Communications से पूछ लीजिए। मैं सिर्फ़ screen पढ़ता हूँ और save नहीं करता।
+
+[1:11] MCP से कैसे करें
+असिस्टेंट map को onboarding onboarding channel settings से पढ़ता है। बदलाव को onboarding save onboarding channel settings से सेव करना असली applicant messages को दूसरे sender पर ले जाता है, इसलिए वह रुककर आपकी हाँ माँगता है।
+
+[1:28] समापन
+देखने के लिए धन्यवाद।

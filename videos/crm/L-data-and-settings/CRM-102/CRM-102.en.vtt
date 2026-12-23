@@ -1,0 +1,139 @@
+WEBVTT
+
+1
+00:00:05.857 --> 00:00:08.582
+Two small lists feed the Venue lead form.
+
+2
+00:00:09.245 --> 00:00:14.225
+Amenities are the facilities a venue can
+offer, and Event Suitability is the kinds
+
+3
+00:00:14.245 --> 00:00:16.057
+of event a venue suits.
+
+4
+00:00:16.862 --> 00:00:21.729
+Everyone picks from the same choices,
+so every venue form is filled in the same
+
+5
+00:00:21.749 --> 00:00:24.562
+way and the data stays easy to filter.
+
+6
+00:00:25.363 --> 00:00:28.400
+CRM managers who look after the lists.
+
+7
+00:00:29.202 --> 00:00:34.019
+Amenities management lists fourteen
+facilities today, such as Parking,
+
+8
+00:00:34.040 --> 00:00:37.865
+AC, Stage and Wi-Fi, each with an order
+number.
+
+9
+00:00:38.540 --> 00:00:41.727
+They show as checkboxes on the Venue lead
+form.
+
+10
+00:00:42.390 --> 00:00:45.440
+The search box narrows the list as you
+type.
+
+11
+00:00:46.233 --> 00:00:49.083
+Add amenity opens a new row at the top.
+
+12
+00:00:49.733 --> 00:00:53.988
+It has the next order number,
+a name field, an Active switch,
+
+13
+00:00:54.008 --> 00:00:55.821
+and Save and Cancel.
+
+14
+00:00:56.483 --> 00:00:59.846
+We type a name and cancel,
+so nothing is added.
+
+15
+00:01:03.601 --> 00:01:09.151
+On each row, the Active switch hides an
+option from the form without deleting it.
+
+16
+00:01:09.739 --> 00:01:14.156
+The pencil edits the order and the name in
+place, and the bin deletes the option
+
+17
+00:01:14.176 --> 00:01:15.314
+after asking.
+
+18
+00:01:15.989 --> 00:01:20.126
+Existing leads keep their entries,
+only this list changes.
+
+19
+00:01:20.789 --> 00:01:22.139
+We cancel both.
+
+20
+00:01:26.681 --> 00:01:29.981
+Event Suitability management works the
+same way.
+
+21
+00:01:30.643 --> 00:01:35.086
+It lists the event types a venue suits,
+such as Birthday Party,
+
+22
+00:01:35.106 --> 00:01:38.986
+Workshop and Exhibition,
+and drives the suitability picker on the
+
+23
+00:01:39.006 --> 00:01:40.256
+Venue lead form.
+
+24
+00:01:41.696 --> 00:01:45.583
+With MCP, ask: add the amenity Rooftop.
+
+25
+00:01:46.233 --> 00:01:49.858
+crm_crm_managed_options lists either
+group.
+
+26
+00:01:50.521 --> 00:01:54.801
+crm_create_crm_managed_option adds a name
+to one of them,
+
+27
+00:01:54.821 --> 00:01:59.351
+crm_update_crm_managed_option renames or
+reorders it, and
+
+28
+00:01:59.371 --> 00:02:03.934
+crm_delete_crm_managed_option deletes one
+after you confirm.
+
+29
+00:02:05.739 --> 00:02:07.964
+Next, dynamic fields.
+
+30
+00:02:08.627 --> 00:02:10.064
+Thanks for watching.

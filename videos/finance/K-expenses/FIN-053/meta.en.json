@@ -1,0 +1,160 @@
+{
+  "id": "FIN-053",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "Expenses"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "The Expense Dashboard summarises all company expenses: total spend, what is still owed to the people who paid, this month against last month, the compensation states, and breakdowns by category, related entity and compensation method. Seven filters drive every tile together.",
+  "covers": [
+    {
+      "topic": "A summary of company expenses",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why finance watches it",
+      "start": 15,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "The finance team",
+      "start": 25.2,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Filters, tiles and breakdowns",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_expense_dashboard",
+      "start": 78.5,
+      "time": "1:18",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 104.97,
+  "title": "Expense Dashboard and filters",
+  "description": "The Expense Dashboard summarises all company expenses: total spend, what is still owed to the people who paid, this month against last month, the compensation states, and breakdowns by category, related entity and compensation method. Seven filters drive every tile together.",
+  "labels": [
+    "Finance",
+    "expenses",
+    "dashboard",
+    "filters",
+    "compensation",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.71,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 24.91,
+      "time": "0:24",
+      "title": "Who uses it"
+    },
+    {
+      "start": 31.22,
+      "time": "0:31",
+      "title": "What you can do"
+    },
+    {
+      "start": 78.25,
+      "time": "1:18",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 97.08,
+      "time": "1:37",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_expense_dashboard",
+      "mode": "R"
+    },
+    {
+      "name": "finance_expense_summary",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Summarise expenses this month by category and how much compensation is still owed.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-053.en.1080p.mp4",
+    "FIN-053.en.720p.mp4",
+    "FIN-053.en.480p.mp4",
+    "FIN-053.en.360p.mp4",
+    "FIN-053.en.srt",
+    "FIN-053.en.vtt",
+    "FIN-053.en.transcript.txt",
+    "FIN-053.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-053.en.1080p.mp4",
+      "bytes": 12935140
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-053.en.720p.mp4",
+      "bytes": 6141727
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-053.en.480p.mp4",
+      "bytes": 3525793
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-053.en.360p.mp4",
+      "bytes": 2273086
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:48:10.746Z",
+  "playlist_dir": "K-expenses"
+}

@@ -1,0 +1,157 @@
+{
+  "id": "CRM-050",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "कॉलिंग और कम्युनिकेशन"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "लीड तक WhatsApp पर पहुँचें और पहले नंबर जाँचें।",
+  "covers": [
+    {
+      "topic": "लीड header से WhatsApp",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "wa.me chat",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Check on WhatsApp",
+      "start": 43.3,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: जाँच और भेजना",
+      "start": 68.4,
+      "time": "1:08",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 90.47,
+  "title": "लीड से WhatsApp",
+  "description": "लीड header का WhatsApp बटन लीड के नंबर के साथ WhatsApp में wa.me chat खोलता है। WhatsApp Leads में Check on WhatsApp जुड़े हुए WhatsApp नंबर से पूछता है कि कोई फ़ोन WhatsApp पर है या नहीं। कोई संदेश नहीं भेजा गया।",
+  "labels": [
+    "CRM",
+    "WhatsApp",
+    "wa.me",
+    "check number",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.85,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.05,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 27.51,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 68.12,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 85.04,
+      "time": "1:25",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_wa_check_number",
+      "mode": "W"
+    },
+    {
+      "name": "crm_wa_send_message",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Is this lead number on WhatsApp?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-050.hi.1080p.mp4",
+    "CRM-050.hi.720p.mp4",
+    "CRM-050.hi.480p.mp4",
+    "CRM-050.hi.360p.mp4",
+    "CRM-050.hi.srt",
+    "CRM-050.hi.vtt",
+    "CRM-050.hi.transcript.txt",
+    "CRM-050.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-050.hi.1080p.mp4",
+      "bytes": 12949081
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-050.hi.720p.mp4",
+      "bytes": 6055708
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-050.hi.480p.mp4",
+      "bytes": 3347012
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-050.hi.360p.mp4",
+      "bytes": 2154157
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 18
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The wa.me button was only pointed at (it opens WhatsApp outside the portal). Check on WhatsApp was pressed on one WhatsApp lead: it only asks whether the number is registered."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:06:29.425Z",
+  "playlist_dir": "E-calling-and-communication"
+}

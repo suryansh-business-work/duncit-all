@@ -1,0 +1,21 @@
+Social chats tab
+CRM-042 · EN
+
+[0:05] What it is
+The Social chats tab shows direct messages this person had with the connected social accounts. It is view only.
+
+[0:14] Why it exists
+You see what the lead already told Duncit on Instagram before you reply.
+
+[0:20] Who uses it
+Sales and marketing people before a follow-up.
+
+[0:23] What you can do
+A chat is matched by handle, by a phone or email written in the chat, or through a Marketing lead. This lead has no chats, and the tab says so.
+Calls and emails sent from the CRM are in the Communications tab instead, as a log you can filter by Email or Call.
+
+[0:44] Do it with MCP
+With MCP, marketing_social_chat_history lists the chats of a lead and marketing_social_chat_history_thread reads the messages of one. Both only read.
+
+[0:57] Outro
+Next, Linked hosts and Custom fields. Thanks for watching.

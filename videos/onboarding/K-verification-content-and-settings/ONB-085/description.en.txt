@@ -1,0 +1,17 @@
+Adding and editing an onboarding question
+
+New question opens a dialog to add a question and its answer. The same dialog edits one that already exists.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:20 What it is used for
+0:23 What you can do
+1:17 Do it with MCP
+1:37 Outro
+
+MCP tools: onboarding_create_onboarding_question (writes), onboarding_update_onboarding_question (writes), onboarding_delete_onboarding_question (writes)
+Sample prompt: "Add a General question 'How long does host approval take' with the answer 'Usually 3 working days'."
+
+#Duncit #Onboarding #OnboardingQuestions #form #create #edit #delete

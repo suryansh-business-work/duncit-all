@@ -1,0 +1,93 @@
+1
+00:00:05,847 --> 00:00:09,497
+An AI call lets a voice agent ring the
+lead for you.
+
+2
+00:00:10,097 --> 00:00:14,897
+It follows a prompt you wrote in AI Call
+Prompts and talks in real time.
+
+3
+00:00:15,698 --> 00:00:19,923
+First-touch calls can reach many leads
+without taking staff time.
+
+4
+00:00:20,725 --> 00:00:26,062
+Sales operations trying an AI caller,
+usually on a test number first.
+
+5
+00:00:26,867 --> 00:00:30,805
+Open the small arrow next to Call and
+choose AI Call.
+
+6
+00:00:31,480 --> 00:00:34,705
+The dialog asks for a Static Content
+prompt.
+
+7
+00:00:35,367 --> 00:00:37,830
+Here there is one, Normal Call.
+
+8
+00:00:40,591 --> 00:00:45,621
+The call goes through Vobiz in Real-time
+mode: the agent listens and answers as the
+
+9
+00:00:45,641 --> 00:00:46,766
+lead speaks.
+
+10
+00:00:47,428 --> 00:00:51,316
+Pick the voice it speaks in and the AI
+model it thinks with.
+
+11
+00:00:51,953 --> 00:00:56,708
+The price per million tokens is shown,
+and a yellow note warns that OpenAI
+
+12
+00:00:56,729 --> 00:01:00,078
+retires this default model on 14 January.
+
+13
+00:01:00,870 --> 00:01:06,683
+Start AI call dials the lead for real,
+so here we only point at it and cancel.
+
+14
+00:01:07,345 --> 00:01:12,395
+The call then shows up in Communications
+like any other, with its transcript.
+
+15
+00:01:13,189 --> 00:01:18,914
+With MCP, ask: start an AI call to this
+lead using the intro prompt.
+
+16
+00:01:19,577 --> 00:01:25,244
+crm_crm_call_prompts and
+crm_crm_ai_call_options read the prompts,
+
+17
+00:01:25,264 --> 00:01:30,757
+voices and models, and
+crm_start_crm_ai_call places the call only
+
+18
+00:01:30,777 --> 00:01:32,439
+after you say yes.
+
+19
+00:01:34,246 --> 00:01:36,171
+Next, emailing a lead.
+
+20
+00:01:36,821 --> 00:01:38,259
+Thanks for watching.

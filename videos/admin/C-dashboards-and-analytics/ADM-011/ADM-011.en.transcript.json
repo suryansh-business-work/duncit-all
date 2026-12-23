@@ -1,0 +1,56 @@
+{
+  "id": "ADM-011",
+  "lang": "en",
+  "duration": 101.02,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.35,
+      "text": "This is the Users Dashboard. It shows how many members Duncit has, how many are new, how many are active, and how that compares with an earlier period."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.01,
+      "end": 26.31,
+      "text": "Why? It answers the question: are we growing? And you do not need to export anything to find out."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.98,
+      "end": 30.72,
+      "text": "City leads and founders use it in their weekly reviews."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.38,
+      "end": 45.78,
+      "text": "Pick a period with the buttons at the top: seven days, thirty days, ninety days, or twelve months. Every tile and chart follows the period you choose, and each tile shows the change against the period before."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.26,
+      "end": 68.3,
+      "text": "For calendar periods, choose This month, Last month, a single Month, or Custom to pick two dates. Compare with lets you set what to compare against, for example the period before. More details opens the full analytics page."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 75.16,
+      "end": 94.75,
+      "text": "Do it with MCP. Ask the assistant to compare new members this month with last month and name the biggest movers. It calls analytics entity analytics, which only reads, for each period and compares the tiles. This tool lives on the analytics connector and on the gateway."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 96.42,
+      "end": 97.99,
+      "text": "Thanks for watching."
+    }
+  ]
+}

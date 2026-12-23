@@ -1,0 +1,21 @@
+कॉलबैक हुक और डिलीवरी
+ONB-091 · HI
+
+[0:05] यह क्या है
+Callback hooks applicant events को partner के अपने web address पर भेजते हैं। Deliveries table दिखाती है कि क्या भेजा गया और failures को retry करने देती है।
+
+[0:17] यह क्यों है
+Partners को events अपने systems में चाहिए, और delivery फ़ेल होने पर उसे वापस पाने का तरीका भी।
+
+[0:24] किस काम आता है
+Onboarding managers और partner developers।
+
+[0:28] आप क्या कर सकते हैं
+Add callback hook फ़ॉर्म खोलता है। Hook को नाम और public https address दीजिए, वे events चुनिए जो उसे मिलने चाहिए, जैसे Meeting booked या Application approved, फिर उसे चालू करके Save कीजिए। मैं यहाँ cancel करता हूँ, क्योंकि सेव किया हुआ hook असली applicant events उस address पर भेजता है।
+हर post signed होता है, और retry में वही key जाती है, इसलिए partner कोई event दो बार process नहीं करता। नीचे Deliveries table हर post को उसके status और attempts के साथ list करती है। अभी कुछ भेजा नहीं गया, इसलिए वह खाली है। Failed rows को filter करके retry किया जा सकता है, और hook delete भी हो सकता है।
+
+[1:15] MCP से कैसे करें
+असिस्टेंट hooks और failed deliveries को onboarding onboarding callback hooks और deliveries table से list करता है, जो सिर्फ़ पढ़ते हैं। Save, test और retry असली address पर post करते हैं, इसलिए हर एक पहले आपकी हाँ माँगता है।
+
+[1:32] समापन
+देखने के लिए धन्यवाद।

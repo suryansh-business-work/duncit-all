@@ -1,0 +1,20 @@
+Slack alerts: one channel per money event
+FIN-062 · EN
+
+[0:05] What it is
+This is Slack alerts. For each money event, you pick the Slack channel where it is posted, with its details and a button that opens it in this portal.
+
+[0:16] Why it exists
+Why does it exist? The right people should hear about a refund, a failed payout or a payment claim at once, in the channel they already watch.
+
+[0:27] Who uses it
+Super admins, communications managers and finance managers can edit it. Everyone else can see it.
+
+[0:35] What you can do
+The page lists thirteen events, each with a plain description. Withdrawal requested, Withdrawal failed, Send Money failed, Payout reversed, Payment release requested, Payroll approved, Payroll payout failed, Refund needs reconciling, Refund refused, Payment claim, Booking failed after payment, Backout refund due, and Expense claim. Each row has a Slack channel picker. You choose a channel, or Off, and Off means the event is not posted. Records are always saved here first, so nothing is lost either way. Send test posts a sample message to the chosen channel, so use a private channel. Save stores the routes. Today every event is Off, and we do not press Send test or Save.
+
+[1:28] Do it with MCP
+The MCP way: ask Claude which Slack channel gets each Finance alert. It runs communications_slack_alert_settings, read only. Changing routes uses communications_update_slack_alert_routes, which needs your yes, and the test tool posts to Slack.
+
+[1:49] Outro
+Next, Pod Profit Calculator: single pod. Thanks for watching.

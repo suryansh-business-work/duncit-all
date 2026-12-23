@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:05.846 --> 00:00:08.646
+Ask AI is a chat about one lead.
+
+2
+00:00:09.284 --> 00:00:14.683
+It opens at the side of the lead page and
+answers with the lead data as its context.
+
+3
+00:00:15.485 --> 00:00:19.548
+You get a short brief before a call
+without reading every tab.
+
+4
+00:00:20.346 --> 00:00:23.334
+Sales staff preparing a call or an email.
+
+5
+00:00:24.130 --> 00:00:29.592
+What the assistant knows shows how much of
+the lead it reads, in tokens and sources.
+
+6
+00:00:30.255 --> 00:00:34.430
+Open it to see exactly which details are
+shared with the AI.
+
+7
+00:00:35.228 --> 00:00:38.066
+Type a question at the bottom and press
+Send.
+
+8
+00:00:38.766 --> 00:00:42.353
+Here we ask for a short summary and where
+we stand.
+
+9
+00:00:43.041 --> 00:00:46.291
+The answer arrives in the chat in a few
+seconds.
+
+10
+00:00:59.051 --> 00:01:02.226
+The microphone lets you speak instead of
+typing.
+
+11
+00:01:02.888 --> 00:01:08.431
+The circle arrow at the top starts a new
+conversation: it clears this one at once,
+
+12
+00:01:08.451 --> 00:01:10.826
+so use it only when you are done.
+
+13
+00:01:11.618 --> 00:01:15.631
+With MCP, ask: what should I say to this
+lead?
+
+14
+00:01:16.268 --> 00:01:21.986
+crm_ask_crm_lead_ai asks the same
+assistant with the same lead context,
+
+15
+00:01:22.006 --> 00:01:26.668
+and crm_crm_lead_ai_thread reads the
+conversation so far.
+
+16
+00:01:28.476 --> 00:01:32.014
+Next, the action cards Ask AI can offer.
+
+17
+00:01:32.689 --> 00:01:34.126
+Thanks for watching.

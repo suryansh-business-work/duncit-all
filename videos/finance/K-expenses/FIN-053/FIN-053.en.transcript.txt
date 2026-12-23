@@ -1,0 +1,20 @@
+Expense Dashboard and filters
+FIN-053 · EN
+
+[0:05] What it is
+This is the Expense Dashboard. It sums up all company expenses, and shows what has come back to the people who paid.
+
+[0:14] Why it exists
+Why does it exist? You see how much is spent, how much is still owed to the people who paid out of pocket, and where it goes by category.
+
+[0:24] Who uses it
+The finance team uses it. Managers and analysts can both read it.
+
+[0:31] What you can do
+At the top are the filters: From and To dates, Category, Expense Related From and Related entity, Compensation status and method, and Paid by. Clear filters resets all of them, and every tile and every breakdown follows the same filter. Total expenses shows the amount and the count. Total compensation is what was paid back. Pending compensation is what is not yet paid back and not rejected. This month sits next to last month. Then the four states: pending, partially compensated, fully compensated and rejected. Below, the breakdowns by category, by related entity type and by compensation method.
+
+[1:18] Do it with MCP
+The MCP way: ask Claude to summarise this month’s expenses by category and how much compensation is still owed. It uses finance_expense_dashboard and finance_expense_summary, both read only, with the same filters as the screen.
+
+[1:37] Outro
+Next, Duncit Expenses: the list and adding an expense. Thanks for watching.

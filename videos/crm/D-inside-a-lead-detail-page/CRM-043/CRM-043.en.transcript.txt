@@ -1,0 +1,21 @@
+Linked hosts and Custom fields tabs
+CRM-043 · EN
+
+[0:05] What it is
+Linked hosts lists host leads tied to a venue. Custom fields shows extra fields your admin defined in Settings, Dynamic Fields.
+
+[0:15] Why it exists
+You connect a venue with the hosts who run there, and read the extra data your team chose to keep.
+
+[0:22] Who uses it
+Onboarding people checking venue and host relationships.
+
+[0:26] What you can do
+Open Linked hosts. Hosts are linked from the lead Edit form, in its Linked Hosts step. This venue has none yet.
+Open Custom fields. Each field has a label and a value, and a dash means it is not filled. Examples here are Instagram channel and Reels.
+
+[0:48] Do it with MCP
+With MCP, crm_crm_dynamic_fields lists the field definitions and crm_venue_lead reads the values of a lead. Both only read.
+
+[1:01] Outro
+Next, the Nearby tab. Thanks for watching.

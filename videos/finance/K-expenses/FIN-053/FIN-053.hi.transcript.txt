@@ -1,0 +1,20 @@
+Expense Dashboard और फ़िल्टर
+FIN-053 · HI
+
+[0:05] यह क्या है
+यह है Expense Dashboard। यह कंपनी के सभी खर्चों का जोड़ देता है, और दिखाता है कि जिन्होंने अपनी जेब से दिया उन्हें क्या वापस मिला।
+
+[0:16] यह क्यों है
+यह क्यों है? आप देखते हैं कि कितना ख़र्च हुआ, जिन्होंने अपनी जेब से दिया उन्हें अभी कितना देना है, और category के हिसाब से पैसा कहाँ जाता है।
+
+[0:28] कौन इस्तेमाल करता है
+Finance टीम इसे इस्तेमाल करती है। Manager और analyst दोनों इसे पढ़ सकते हैं।
+
+[0:35] आप क्या कर सकते हैं
+ऊपर फ़िल्टर हैं: From और To तारीख़ें, Category, Expense Related From और Related entity, Compensation status और method, और Paid by। Clear filters सबको रीसेट करता है, और हर टाइल और हर बँटवारा एक ही फ़िल्टर को मानता है। Total expenses रकम और गिनती दिखाता है। Total compensation वह है जो वापस चुकाया गया। Pending compensation वह है जो अभी नहीं चुकाया गया और रिजेक्ट भी नहीं हुआ। This month बगल में last month के साथ है। फिर चार स्थितियाँ: pending, partially compensated, fully compensated और rejected। नीचे category, related entity type और compensation method के हिसाब से बँटवारा।
+
+[1:21] MCP से कैसे करें
+MCP से करने का तरीका: Claude से इस महीने के खर्चों का category के हिसाब से सार और बाकी compensation माँगिए। यह finance_expense_dashboard और finance_expense_summary इस्तेमाल करता है, दोनों सिर्फ़ पढ़ने वाले, स्क्रीन जैसे ही फ़िल्टर के साथ।
+
+[1:41] समापन
+अगले वीडियो में Duncit Expenses: लिस्ट और नया expense जोड़ना। धन्यवाद।

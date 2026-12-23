@@ -1,0 +1,21 @@
+Settings: intro text per role and website
+ONB-088 · EN
+
+[0:05] What it is
+Settings holds the rich-text intro shown first on each onboarding flow: Host, Venue, Product and Club Admin. It also holds the website address.
+
+[0:17] Why it exists
+The first screen should explain the journey. A section left blank is skipped, and the applicant goes straight to the category picker.
+
+[0:26] What it is used for
+Onboarding managers.
+
+[0:29] What you can do
+Each role has its own editor with bold, italic, headings, lists, links, a table and pictures. Improve with AI rewrites your draft. Write the Host intro here, then the Venue, Product and Club Admin intros in the sections below.
+Set the website address at the bottom. Social networks are not here, they live in Marketing under Profile Links. Save appears only when something changed. I leave everything as it is.
+
+[1:02] Do it with MCP
+The assistant reads the intro text with onboarding onboarding intro. Changing it uses onboarding update onboarding intro, which saves a reason and changes only the section you name.
+
+[1:16] Outro
+Thanks for watching.

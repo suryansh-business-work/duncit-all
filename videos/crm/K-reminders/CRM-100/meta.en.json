@@ -1,0 +1,177 @@
+{
+  "id": "CRM-100",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "Reminders"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Add, edit, finish and delete a reminder.",
+  "covers": [
+    {
+      "topic": "Reminders you add yourself",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "The New reminder form",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "The reminder drawer and Open lead",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "Edit a reminder",
+      "start": 62.6,
+      "time": "1:02",
+      "seg": "s06"
+    },
+    {
+      "topic": "Mark done and Delete",
+      "start": 76.7,
+      "time": "1:16",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: create, update, done, delete",
+      "start": 90.1,
+      "time": "1:30",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 121.33,
+  "title": "Reminders: add, edit, done, delete",
+  "description": "Add a reminder with Add, open any reminder in its drawer, jump to its lead, edit it, mark it done, or delete it. The New reminder form needs a title and a due date and time, and notes are optional.",
+  "labels": [
+    "CRM",
+    "reminders",
+    "add",
+    "edit",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.32,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.15,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.36,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 89.78,
+      "time": "1:29",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 115.01,
+      "time": "1:55",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_create_crm_reminder",
+      "mode": "W"
+    },
+    {
+      "name": "crm_update_crm_reminder",
+      "mode": "W"
+    },
+    {
+      "name": "crm_toggle_crm_reminder_done",
+      "mode": "W"
+    },
+    {
+      "name": "crm_delete_crm_reminder",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Mark my call with Dimple done.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-100.en.1080p.mp4",
+    "CRM-100.en.720p.mp4",
+    "CRM-100.en.480p.mp4",
+    "CRM-100.en.360p.mp4",
+    "CRM-100.en.srt",
+    "CRM-100.en.vtt",
+    "CRM-100.en.transcript.txt",
+    "CRM-100.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-100.en.1080p.mp4",
+      "bytes": 13763758
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-100.en.720p.mp4",
+      "bytes": 6498157
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-100.en.480p.mp4",
+      "bytes": 3754133
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-100.en.360p.mp4",
+      "bytes": 2461565
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "This is the real production calendar. The New reminder form and the Edit form were opened and typed into, then cancelled. Mark done and Delete were only pointed at. No reminder was added, edited, marked done or deleted."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:32:47.277Z",
+  "playlist_dir": "K-reminders"
+}

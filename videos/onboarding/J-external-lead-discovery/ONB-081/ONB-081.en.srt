@@ -1,0 +1,72 @@
+1
+00:00:05,851 --> 00:00:10,681
+The Compatibility weights drawer holds six
+weights: category and interests,
+
+2
+00:00:10,701 --> 00:00:16,301
+distance, past events, price and budget,
+capacity, and contact and booking.
+
+3
+00:00:16,976 --> 00:00:18,964
+They must add up to one hundred.
+
+4
+00:00:19,755 --> 00:00:24,435
+The team decides what matters most in a
+good match, so the score follows the
+
+5
+00:00:24,455 --> 00:00:26,305
+business and not a guess.
+
+6
+00:00:27,108 --> 00:00:30,396
+Onboarding managers, or the CRM lead.
+
+7
+00:00:31,193 --> 00:00:32,818
+Read the six weights.
+
+8
+00:00:33,481 --> 00:00:38,231
+A higher weight makes that part count for
+more in every compatibility score,
+
+9
+00:00:38,268 --> 00:00:41,206
+and the new weights apply from the next
+scoring.
+
+10
+00:00:42,002 --> 00:00:46,627
+Under the fields the drawer shows the
+total, here one hundred of one hundred.
+
+11
+00:00:47,302 --> 00:00:49,402
+Save weights stores a change.
+
+12
+00:00:50,064 --> 00:00:52,089
+I leave the weights as they are.
+
+13
+00:00:52,880 --> 00:00:56,942
+The assistant reads the weights with
+onboarding strategic settings.
+
+14
+00:00:57,605 --> 00:01:02,235
+Changing them with onboarding update
+strategic settings stops and asks for your
+
+15
+00:01:02,255 --> 00:01:06,593
+yes, and the total must stay one hundred
+or the server refuses.
+
+16
+00:01:08,399 --> 00:01:09,837
+Thanks for watching.

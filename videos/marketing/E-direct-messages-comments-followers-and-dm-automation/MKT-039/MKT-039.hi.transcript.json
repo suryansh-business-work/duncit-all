@@ -1,0 +1,56 @@
+{
+  "id": "MKT-039",
+  "lang": "hi",
+  "duration": 85.4,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.96,
+      "text": "Direct Messages हर network के एक card के साथ खुलता है: Instagram, Facebook, Threads, YouTube, LinkedIn और X।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.61,
+      "end": 24.4,
+      "text": "क्यों? एक नज़र में दिखता है कि कौन सा inbox तैयार है, किसमें unread chats हैं, और कौन message ही नहीं कर सकता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.05,
+      "end": 27.63,
+      "text": "Team lead इसे हर सुबह खोलता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.29,
+      "end": 46,
+      "text": "तैयार card पर Can message लिखा होता है, unread और open counts के साथ, और वह network क्या allow करता है: text की लंबाई, images, video, audio, files, emoji, location और tracked links, और क्या भेजा गया message delete या edit हो सकता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.66,
+      "end": 62.39,
+      "text": "Threads, YouTube और LinkedIn पर No messages है, वजह के साथ: उनकी APIs messages नहीं देतीं। X पर Not connected है, Connect के साथ। तैयार card पर Open chat है, जो उस inbox में ले जाता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 63.04,
+      "end": 74.6,
+      "text": "MCP से पूछिए: अभी कौन से networks DMs ले सकते हैं, और कितने unread हैं? असिस्टेंट marketing_social_chat_channels चलाता है, जो सिर्फ़ पढ़ता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.27,
+      "end": 84.5,
+      "text": "अगले वीडियो में Chat list: search, tabs, filters, new message और mark all read। धन्यवाद।"
+    }
+  ]
+}

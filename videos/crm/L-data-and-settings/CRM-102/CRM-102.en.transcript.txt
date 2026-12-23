@@ -1,0 +1,23 @@
+Venue amenities and event suitability options
+CRM-102 · EN
+
+[0:05] What it is
+Two small lists feed the Venue lead form. Amenities are the facilities a venue can offer, and Event Suitability is the kinds of event a venue suits.
+
+[0:16] Why it exists
+Everyone picks from the same choices, so every venue form is filled in the same way and the data stays easy to filter.
+
+[0:25] Who uses it
+CRM managers who look after the lists.
+
+[0:28] What you can do
+Amenities management lists fourteen facilities today, such as Parking, AC, Stage and Wi-Fi, each with an order number. They show as checkboxes on the Venue lead form. The search box narrows the list as you type.
+Add amenity opens a new row at the top. It has the next order number, a name field, an Active switch, and Save and Cancel. We type a name and cancel, so nothing is added.
+On each row, the Active switch hides an option from the form without deleting it. The pencil edits the order and the name in place, and the bin deletes the option after asking. Existing leads keep their entries, only this list changes. We cancel both.
+Event Suitability management works the same way. It lists the event types a venue suits, such as Birthday Party, Workshop and Exhibition, and drives the suitability picker on the Venue lead form.
+
+[1:41] Do it with MCP
+With MCP, ask: add the amenity Rooftop. crm_crm_managed_options lists either group. crm_create_crm_managed_option adds a name to one of them, crm_update_crm_managed_option renames or reorders it, and crm_delete_crm_managed_option deletes one after you confirm.
+
+[2:05] Outro
+Next, dynamic fields. Thanks for watching.

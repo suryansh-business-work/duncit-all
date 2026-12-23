@@ -1,0 +1,75 @@
+1
+00:00:05,843 --> 00:00:09,043
+Linked hosts lists host leads tied to a
+venue.
+
+2
+00:00:09,706 --> 00:00:13,955
+Custom fields shows extra fields your
+admin defined in Settings,
+
+3
+00:00:14,005 --> 00:00:15,406
+Dynamic Fields.
+
+4
+00:00:16,208 --> 00:00:20,838
+You connect a venue with the hosts who run
+there, and read the extra data your team
+
+5
+00:00:20,858 --> 00:00:21,896
+chose to keep.
+
+6
+00:00:22,695 --> 00:00:26,383
+Onboarding people checking venue and host
+relationships.
+
+7
+00:00:27,176 --> 00:00:28,726
+Open Linked hosts.
+
+8
+00:00:29,389 --> 00:00:33,689
+Hosts are linked from the lead Edit form,
+in its Linked Hosts step.
+
+9
+00:00:34,351 --> 00:00:36,276
+This venue has none yet.
+
+10
+00:00:37,077 --> 00:00:38,727
+Open Custom fields.
+
+11
+00:00:39,389 --> 00:00:44,239
+Each field has a label and a value,
+and a dash means it is not filled.
+
+12
+00:00:44,927 --> 00:00:48,390
+Examples here are Instagram channel and
+Reels.
+
+13
+00:00:49,184 --> 00:00:55,684
+With MCP, crm_crm_dynamic_fields lists the
+field definitions and crm_venue_lead reads
+
+14
+00:00:56,309 --> 00:00:57,722
+the values of a lead.
+
+15
+00:00:58,372 --> 00:00:59,822
+Both only read.
+
+16
+00:01:01,640 --> 00:01:03,703
+Next, the Nearby tab.
+
+17
+00:01:04,365 --> 00:01:05,803
+Thanks for watching.

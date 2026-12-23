@@ -1,0 +1,49 @@
+{
+  "id": "FIN-063",
+  "lang": "en",
+  "duration": 118.76,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.99,
+      "text": "This is the Pod Profit Calculator, on its Single pod tab. Enter a ticket price and a number of spots, and it shows what the venue, the host and Duncit would earn."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.64,
+      "end": 29.55,
+      "text": "Why does it exist? You can test a price before you run a pod, and see who gets what. It follows the live finance engine, so the answer is the real one."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.2,
+      "end": 33.84,
+      "text": "Finance and city teams use it when they plan pods."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.5,
+      "end": 93.1,
+      "text": "Pod pricing has the Ticket price per spot, with GST included, and the number of spots, including the host’s own seat. The host’s spot is free, so the maths runs on spots minus one. Total number of pods multiplies the totals. Then the percentages: GST, the platform fee, the venue fixed cost, and the venue, host and club admin commissions. They start from the live defaults, and you can change them here without saving anything. Expenses adds costs for one pod, and each cost comes off the side that carries it. Results show total Duncit revenue, the collection, the platform fee, the three commissions, what the venue and the host receive, the GST that goes to the government, and a check that it reconciles to the collection. Charts below show where the money goes, and gross against net by party."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 93.76,
+      "end": 105.73,
+      "text": "There is no MCP tool for this calculation. The defaults it starts from can be read with finance_finance_settings. Saved calculations are in the next video."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 107.39,
+      "end": 117.86,
+      "text": "This feature has no MCP tool, so there is nothing to ask Claude here. Next, the Multiple pods tab. Thanks for watching."
+    }
+  ]
+}

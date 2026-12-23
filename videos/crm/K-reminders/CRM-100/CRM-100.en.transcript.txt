@@ -1,0 +1,23 @@
+Reminders: add, edit, done, delete
+CRM-100 · EN
+
+[0:05] What it is
+Besides lead follow-ups, you can add reminders of your own, and each one opens in a drawer where you can finish it, edit it or delete it.
+
+[0:15] Why it exists
+A reminder keeps a call or a task from being forgotten, and it sits on the same calendar as your follow-ups.
+
+[0:23] Who uses it
+Anyone who works leads and wants a nudge on the day.
+
+[0:27] What you can do
+Add opens the New reminder form. It needs a title and a due date and time, which starts at now, and notes are optional. Save stays off until there is a title. We type a title and a note, point at Save, and cancel, so nothing is added.
+Click any reminder on the calendar and its drawer opens, with the title, the due time, the lead type, the status, the lead it comes from, and your notes. Open lead jumps to that lead.
+Edit opens the same form with the title, date and notes already filled in. Change what you need and Save updates the reminder. We cancel, so this one stays as it was.
+Mark done finishes the reminder, and it turns grey and struck through on the calendar. Delete removes it. These are real reminders, so we only point at both buttons.
+
+[1:29] Do it with MCP
+With MCP, ask: mark my call with Dimple done. crm_create_crm_reminder adds one, and needs a title and a due time. crm_update_crm_reminder edits one. crm_toggle_crm_reminder_done flips pending and done. Deleting a reminder asks for your confirmation first.
+
+[1:55] Outro
+Next, the Services Offered catalogue. Thanks for watching.

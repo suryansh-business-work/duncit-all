@@ -1,0 +1,92 @@
+1
+00:00:05,852 --> 00:00:11,318
+Pod promotions आने वाले pods के लिए
+automatic posts हैं: pod की अपनी जानकारी
+
+2
+00:00:11,338 --> 00:00:16,390
+से बना banner, उससे पहले एक छोटे tracking
+link के साथ post होता है।
+
+3
+00:00:17,118 --> 00:00:18,018
+क्यों?
+
+4
+00:00:18,445 --> 00:00:23,946
+हर pod बिना किसी के हाथ से post लिखे
+promote होता है, और tracking link बताता है
+
+5
+00:00:23,966 --> 00:00:26,087
+कि हर promotion से क्या आया।
+
+6
+00:00:26,882 --> 00:00:29,782
+Marketing और city teams इसे देखती हैं।
+
+7
+00:00:30,475 --> 00:00:35,802
+Counters एक promotion को शुरू से पैसे तक
+दिखाते हैं: planned, scheduled,
+
+8
+00:00:35,822 --> 00:00:40,872
+published और failed, फिर link clicks,
+bookings, payments और revenue।
+
+9
+00:00:41,669 --> 00:00:47,517
+Promotions table में हर pod की एक row है,
+सबसे पास वाला पहले, उसके status,
+
+10
+00:00:47,537 --> 00:00:50,804
+banner, clicks, bookings और revenue के
+साथ।
+
+11
+00:00:51,399 --> 00:00:55,766
+Row खोलने पर banner, caption,
+कॉपी करने के लिए tracking link,
+
+12
+00:00:55,786 --> 00:00:57,343
+और funnel दिखता है।
+
+13
+00:00:57,834 --> 00:01:01,405
+Promotion को confirm के बाद cancel किया जा
+सकता है।
+
+14
+00:01:01,920 --> 00:01:04,504
+अभी तक कोई pod promote नहीं हुआ।
+
+15
+00:01:05,296 --> 00:01:10,508
+MCP से पूछिए: इस हफ़्ते कौन से pod
+promotions fail हुए और क्यों?
+
+16
+00:01:11,103 --> 00:01:15,550
+असिस्टेंट marketing_pod_promo_summary,
+marketing_pod_promos_table और
+
+17
+00:01:15,570 --> 00:01:17,659
+marketing_pod_promo पढ़ता है।
+
+18
+00:01:18,186 --> 00:01:21,884
+marketing_cancel_pod_promo आपसे confirm
+माँगता है।
+
+19
+00:01:23,601 --> 00:01:28,315
+अगले वीडियो में Pod promotions:
+pod preview, banners और schedule।
+
+20
+00:01:28,910 --> 00:01:30,070
+धन्यवाद।

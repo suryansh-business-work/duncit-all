@@ -1,0 +1,159 @@
+{
+  "id": "ADM-009",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "Getting started tools"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "The shared table that every Admin list uses. You see the search box, the filter on each column, sorting, the column chooser, the density switch and the Download menu on All Users. The GET API button is pointed at and never opened.",
+  "covers": [
+    {
+      "topic": "The shared table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one table everywhere",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who reads lists",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Search, column filter and sort",
+      "start": 34.4,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Columns, density, Download and GET API",
+      "start": 50.9,
+      "time": "0:50",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: no tool for this feature",
+      "start": 69.7,
+      "time": "1:09",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 93.7,
+  "title": "Working with tables: search, filters, columns, download",
+  "description": "The shared table that every Admin list uses. You see the search box, the filter on each column, sorting, the column chooser, the density switch and the Download menu on All Users. The GET API button is pointed at and never opened.",
+  "labels": [
+    "Admin",
+    "table",
+    "search",
+    "filters",
+    "columns",
+    "download",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.2,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 29.12,
+      "time": "0:29",
+      "title": "Who uses it"
+    },
+    {
+      "start": 34.1,
+      "time": "0:34",
+      "title": "What you can do"
+    },
+    {
+      "start": 69.43,
+      "time": "1:09",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 88.79,
+      "time": "1:28",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [],
+  "mcp_sample_prompt": "No MCP tool for this feature",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-009.en.1080p.mp4",
+    "ADM-009.en.720p.mp4",
+    "ADM-009.en.480p.mp4",
+    "ADM-009.en.360p.mp4",
+    "ADM-009.en.srt",
+    "ADM-009.en.vtt",
+    "ADM-009.en.transcript.txt",
+    "ADM-009.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-009.en.1080p.mp4",
+      "bytes": 15533559
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-009.en.720p.mp4",
+      "bytes": 7112998
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-009.en.480p.mp4",
+      "bytes": 3853446
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-009.en.360p.mp4",
+      "bytes": 2446058
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T19:17:05.337Z",
+  "playlist_dir": "B-getting-started-tools",
+  "needs_decision": "Download is opened to show the CSV and JSON choices and is never pressed, and the GET API button (which would show an API token) is only hovered. No MCP tool exists for the table chrome: table-backed read tools take the same query object instead."
+}

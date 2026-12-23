@@ -1,0 +1,17 @@
+Host additional requests: list, search and statuses
+
+Host Requests is the list of hosts who ask for extra access or extra categories after they are already onboarded. Each row is one request, with its request number, the host, the category path and the status.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:21 Why it exists
+0:29 What it is used for
+0:34 What you can do
+1:10 Do it with MCP
+1:26 Outro
+
+MCP tools: hosts_host_requests_table (read-only), hosts_host_requests (read-only)
+Sample prompt: "Show host additional requests that are still REQUESTED, oldest first."
+
+#Duncit #Onboarding #hostrequests #table #search #status

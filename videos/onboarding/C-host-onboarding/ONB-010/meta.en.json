@@ -1,0 +1,167 @@
+{
+  "id": "ONB-010",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Host onboarding"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Acknowledge is the first step on a host request. Staff confirm they have seen it and note who spoke to the host.",
+  "covers": [
+    {
+      "topic": "What Acknowledge is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: host and team both know",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Open Acknowledge from the row menu",
+      "start": 26.7,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Fill the contact, stop before saving",
+      "start": 54.4,
+      "time": "0:54",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: hosts_acknowledge_host_request, hosts_host_requests_table",
+      "start": 68.1,
+      "time": "1:08",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 88.93,
+  "title": "Acknowledge a host request",
+  "description": "Acknowledge is the first step on a host request. Staff confirm they have seen it and note who spoke to the host.",
+  "labels": [
+    "Onboarding",
+    "host requests",
+    "acknowledge",
+    "contact"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.32,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.22,
+      "time": "0:22",
+      "title": "What it is used for"
+    },
+    {
+      "start": 26.37,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 67.8,
+      "time": "1:07",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 84.02,
+      "time": "1:24",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "hosts_acknowledge_host_request",
+      "mode": "W"
+    },
+    {
+      "name": "hosts_host_requests_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Acknowledge the host request with request number HR-DEMO-1.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-010.en.1080p.mp4",
+    "ONB-010.en.720p.mp4",
+    "ONB-010.en.480p.mp4",
+    "ONB-010.en.360p.mp4",
+    "ONB-010.en.srt",
+    "ONB-010.en.vtt",
+    "ONB-010.en.transcript.txt",
+    "ONB-010.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-010.en.1080p.mp4",
+      "bytes": 8291478
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-010.en.720p.mp4",
+      "bytes": 4139881
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-010.en.480p.mp4",
+      "bytes": 2466111
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-010.en.360p.mp4",
+      "bytes": 1645783
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#0 click: not found: {\"selector\":\"button[aria-label*=\\\"actions\\\" i]\",\"nth\":0,\"exact\":false}",
+      "s04#2 click: not found: {\"text\":\"Acknowledge\",\"nth\":0,\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:08:13.954Z",
+  "playlist_dir": "C-host-onboarding",
+  "needs_decision": "The Acknowledge dialog was opened and closed without saving: an acknowledge tells the real host that staff are on it, so no live request was changed."
+}

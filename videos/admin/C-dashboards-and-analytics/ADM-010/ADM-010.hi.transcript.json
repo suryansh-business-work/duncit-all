@@ -1,0 +1,56 @@
+{
+  "id": "ADM-010",
+  "lang": "hi",
+  "duration": 90.9,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.45,
+      "text": "यह Admin पोर्टल का landing पेज है। छह tiles live totals दिखाते हैं: users, pods, clubs, venues, hosts और support tickets।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.11,
+      "end": 29.01,
+      "text": "क्यों? यह प्लेटफ़ॉर्म की दस सेकंड की health check है। और आप इसे super category से filter कर सकते हैं, ताकि For You और For Your Pet अलग-अलग पढ़े जा सकें।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.67,
+      "end": 32.46,
+      "text": "Admins अपना दिन यहीं से शुरू करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.12,
+      "end": 45.16,
+      "text": "ऊपर दाईं तरफ़ के Super Category filter से एक category चुनिए। Tiles और charts आपकी पसंद के साथ बदलते हैं। फिर उसे हटाकर फिर से सब देखिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.97,
+      "end": 65.78,
+      "text": "नीचे doughnuts तक scroll कीजिए। Pods by super category और Clubs by super category दिखाते हैं कि totals कैसे बँटे हैं। किसी slice पर hover करके उसका number पढ़िए। इन सभी widgets को Customise layout से सजाया भी जा सकता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.45,
+      "end": 84.63,
+      "text": "MCP से करें। For You super category के dashboard totals माँगिए। असिस्टेंट analytics dashboard totals चलाता है, और category के नामों के लिए pods categories। दोनों सिर्फ़ पढ़ते हैं, और numbers वही हैं जो अभी tiles पर दिखे।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 86.3,
+      "end": 88.4,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

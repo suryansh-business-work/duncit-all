@@ -220,6 +220,221 @@
    }
   },
   {
+   "id": "CRM-102",
+   "playlist": "L",
+   "order": 2,
+   "path": "L-data-and-settings/CRM-102",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Venue amenities and event suitability options",
+    "hi": "वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी"
+   },
+   "duration_seconds": {
+    "en": 131.07,
+    "hi": 135.53
+   },
+   "summary": {
+    "en": "Keep the venue form choices consistent.",
+    "hi": "Venue form के विकल्प एक जैसे रखिए।"
+   },
+   "tags": [
+    "CRM",
+    "venues",
+    "amenities",
+    "event suitability",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_managed_options",
+     "mode": "R"
+    },
+    {
+     "name": "crm_create_crm_managed_option",
+     "mode": "W"
+    },
+    {
+     "name": "crm_update_crm_managed_option",
+     "mode": "W"
+    },
+    {
+     "name": "crm_delete_crm_managed_option",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.52,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.02,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 28.86,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 101.36,
+      "time": "1:41",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 125.4,
+      "time": "2:05",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.5,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.48,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.1,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 104.44,
+      "time": "1:44",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 129.74,
+      "time": "2:09",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Amenities and Event Suitability",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "The amenities list and search",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Add amenity row",
+      "start": 46.2,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "Active, edit and delete",
+      "start": 63.6,
+      "time": "1:03",
+      "seg": "s06"
+     },
+     {
+      "topic": "Event Suitability",
+      "start": 86.6,
+      "time": "1:26",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: list, create, update, delete",
+      "start": 101.7,
+      "time": "1:41",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Amenities और Event Suitability",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Amenities list और search",
+      "start": 31.4,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Add amenity row",
+      "start": 49,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "Active, edit और delete",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "Event Suitability",
+      "start": 89.4,
+      "time": "1:29",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: list, create, update, delete",
+      "start": 104.7,
+      "time": "1:44",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "CRM-103",
    "playlist": "L",
    "order": 3,
@@ -746,6 +961,126 @@
    "title": "सर्विसेज़ ऑफर्ड कैटलॉग",
    "start": 107.1,
    "time": "1:47",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Amenities and Event Suitability",
+   "language": "en",
+   "video": "CRM-102",
+   "title": "Venue amenities and event suitability options",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "The amenities list and search",
+   "language": "en",
+   "video": "CRM-102",
+   "title": "Venue amenities and event suitability options",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Add amenity row",
+   "language": "en",
+   "video": "CRM-102",
+   "title": "Venue amenities and event suitability options",
+   "start": 46.2,
+   "time": "0:46",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Active, edit and delete",
+   "language": "en",
+   "video": "CRM-102",
+   "title": "Venue amenities and event suitability options",
+   "start": 63.6,
+   "time": "1:03",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Event Suitability",
+   "language": "en",
+   "video": "CRM-102",
+   "title": "Venue amenities and event suitability options",
+   "start": 86.6,
+   "time": "1:26",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "MCP: list, create, update, delete",
+   "language": "en",
+   "video": "CRM-102",
+   "title": "Venue amenities and event suitability options",
+   "start": 101.7,
+   "time": "1:41",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Amenities और Event Suitability",
+   "language": "hi",
+   "video": "CRM-102",
+   "title": "वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Amenities list और search",
+   "language": "hi",
+   "video": "CRM-102",
+   "title": "वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी",
+   "start": 31.4,
+   "time": "0:31",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Add amenity row",
+   "language": "hi",
+   "video": "CRM-102",
+   "title": "वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी",
+   "start": 49,
+   "time": "0:49",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Active, edit और delete",
+   "language": "hi",
+   "video": "CRM-102",
+   "title": "वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "Event Suitability",
+   "language": "hi",
+   "video": "CRM-102",
+   "title": "वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी",
+   "start": 89.4,
+   "time": "1:29",
+   "playlist": "L",
+   "playlist_name": "Data and settings"
+  },
+  {
+   "topic": "MCP: list, create, update, delete",
+   "language": "hi",
+   "video": "CRM-102",
+   "title": "वेन्यू एमेनिटीज़ और इवेंट सूटेबिलिटी",
+   "start": 104.7,
+   "time": "1:44",
    "playlist": "L",
    "playlist_name": "Data and settings"
   },

@@ -1,0 +1,56 @@
+{
+  "id": "ADM-016",
+  "lang": "hi",
+  "duration": 85.34,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.62,
+      "text": "TV mode दीवार की display के लिए एक-स्क्रीन board है। और shared link किसी मेहमान के लिए उसी board का public view खोलता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.28,
+      "end": 23.13,
+      "text": "क्यों? यह numbers को दीवार की display पर, या किसी मेहमान के सामने रखता है, बिना अकाउंट के।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.78,
+      "end": 27.58,
+      "text": "Office के TVs और review meetings इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.23,
+      "end": 44.57,
+      "text": "Share link के पास का Open in new tab दबाइए। वह TV mode खोलता है: live board अपने अलग पेज पर, ऊपर filters, tiles, charts और members का map। क्लिक करने को कुछ नहीं है, क्योंकि यह देखने के लिए बना है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.22,
+      "end": 60.82,
+      "text": "Share link इसी तरह का public पेज खोलता है। Password वाले links पहले पासवर्ड माँगते हैं, और expired या revoked link numbers की जगह notice दिखाता है। Links की सूची हर link को उसके views के साथ दिखाती है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.48,
+      "end": 79.07,
+      "text": "MCP से करें। पूछिए कि कौन से live dashboard links active हैं, और हर एक के कितने views हुए। असिस्टेंट analytics live dashboard links चलाता है, जो सिर्फ़ पढ़ता है। Shared page खुद screen पढ़ती है, कोई tool नहीं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.75,
+      "end": 82.84,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

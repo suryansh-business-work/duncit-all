@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:05.847 --> 00:00:10.877
+The API and Test tab lists the Onboarding
+endpoints partners can call,
+
+2
+00:00:10.897 --> 00:00:15.327
+grouped as Configuration,
+Availability, Applicant and Meetings,
+
+3
+00:00:15.347 --> 00:00:16.922
+with a tester for each.
+
+4
+00:00:17.713 --> 00:00:22.038
+Partners connect faster when the endpoints
+are listed and testable.
+
+5
+00:00:22.688 --> 00:00:27.656
+All of them sit under one base path,
+and a partner key goes in the x-api-key
+
+6
+00:00:27.676 --> 00:00:28.575
+header.
+
+7
+00:00:29.099 --> 00:00:32.062
+Onboarding managers and partner
+developers.
+
+8
+00:00:32.860 --> 00:00:36.410
+Each card shows the method,
+the path and what it does.
+
+9
+00:00:37.072 --> 00:00:40.965
+Open a card, here GET types,
+to see the scope it needs,
+
+10
+00:00:40.985 --> 00:00:43.860
+its parameters and an example response.
+
+11
+00:00:44.653 --> 00:00:49.758
+Press Test API to run that endpoint with
+the sample parameters, then read the
+
+12
+00:00:49.778 --> 00:00:50.741
+response.
+
+13
+00:00:51.403 --> 00:00:56.683
+The tester runs one read-only endpoint
+exactly as a partner's request would,
+
+14
+00:00:56.703 --> 00:00:59.641
+so nothing is booked, changed or emailed.
+
+15
+00:01:00.438 --> 00:01:05.305
+The assistant lists the endpoints with
+onboarding onboarding api catalogue,
+
+16
+00:01:05.325 --> 00:01:06.701
+which only reads.
+
+17
+00:01:07.363 --> 00:01:13.318
+Onboarding test onboarding api runs one
+read-only endpoint exactly as a partner's
+
+18
+00:01:13.338 --> 00:01:17.226
+request would, so nothing is booked,
+changed or emailed.
+
+19
+00:01:19.037 --> 00:01:20.475
+Thanks for watching.

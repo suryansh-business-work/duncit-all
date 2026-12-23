@@ -1,0 +1,21 @@
+Event channels
+ONB-092 · EN
+
+[0:05] What it is
+Event channels is the map of how each applicant event is sent: by email, and through OpenWA on WhatsApp when its switch is on.
+
+[0:14] Why it exists
+Applicant messages should go through the right sender, with the right number, and never twice.
+
+[0:21] What it is used for
+Onboarding managers, together with the Communications team.
+
+[0:26] What you can do
+At the top, the OpenWA number is the connected number that onboarding messages go out from. Each row is one event, such as Application created or Meeting booked. Email always goes; the OpenWA switch adds a WhatsApp message. The email code is email only.
+Where OpenWA replaces AiSensy, the AiSensy message stops, so nobody gets it twice. Changing a switch and pressing Save moves real applicant messages to another sender, so check with Communications first. I only read the screen and do not save.
+
+[1:06] Do it with MCP
+The assistant reads the map with onboarding onboarding channel settings. Saving a change with onboarding save onboarding channel settings moves real applicant messages, so it stops and asks for your yes.
+
+[1:21] Outro
+Thanks for watching.

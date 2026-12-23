@@ -1,0 +1,20 @@
+Rearranging dashboards: edit mode, resize, reset
+ADM-008 · EN
+
+[0:05] What it is
+Every dashboard in the Admin portal is a grid of widgets. You can move them, resize them, and put them in the order you like.
+
+[0:15] Why it exists
+Why? Put the numbers you check first at the top. The arrangement is saved for you alone, so nobody else sees your changes.
+
+[0:25] Who uses it
+Anyone who reads a dashboard every day will want this.
+
+[0:30] What you can do
+Press Customise layout to enter edit mode. Each widget now shows a handle to move it and a corner to resize it. Cancel leaves edit mode and throws the changes away. Save layout keeps them. Reset to default brings back the built in arrangement.
+
+[0:50] Do it with MCP
+Do it with MCP. Ask the assistant to reset your Admin Hub layout to the default. It reads your saved layout with platform my dashboard layout. Platform save dashboard layout stores a new one. The reset tool is destructive, so it waits for your yes.
+
+[1:11] Outro
+Thanks for watching.

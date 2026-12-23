@@ -1,0 +1,170 @@
+{
+  "id": "ADM-015",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "डैशबोर्ड और एनालिटिक्स"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "एक link जो किसी और के लिए live board खोलता है। आप Share live dashboard dialog देखेंगे: नाम, तीन access modes, expiry, और views के साथ links की सूची। Create link और Revoke बटन सिर्फ़ दिखाए जाते हैं, दबाए कभी नहीं।",
+  "covers": [
+    {
+      "topic": "What a share link is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: show numbers without an account",
+      "start": 13.4,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who creates links",
+      "start": 21.3,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "The Share live dashboard dialog",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Link list, copy and revoke",
+      "start": 45.3,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: analytics_live_dashboard_links, analytics_create_live_dashboard_link, analytics_revoke_live_dashboard_link",
+      "start": 60.5,
+      "time": "1:00",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 87.3,
+  "title": "Real-Time Dashboard: शेयर लिंक और एक्सेस मोड",
+  "description": "एक link जो किसी और के लिए live board खोलता है। आप Share live dashboard dialog देखेंगे: नाम, तीन access modes, expiry, और views के साथ links की सूची। Create link और Revoke बटन सिर्फ़ दिखाए जाते हैं, दबाए कभी नहीं।",
+  "labels": [
+    "Admin",
+    "Real-Time Dashboard",
+    "share link",
+    "access mode",
+    "expiry"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.07,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.04,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.45,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 60.23,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 82.39,
+      "time": "1:22",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "analytics_live_dashboard_links",
+      "mode": "R"
+    },
+    {
+      "name": "analytics_create_live_dashboard_link",
+      "mode": "W"
+    },
+    {
+      "name": "analytics_revoke_live_dashboard_link",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Create a live dashboard link called 'Board review', signed-in only, expiring in 7 days.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-015.hi.1080p.mp4",
+    "ADM-015.hi.720p.mp4",
+    "ADM-015.hi.480p.mp4",
+    "ADM-015.hi.360p.mp4",
+    "ADM-015.hi.srt",
+    "ADM-015.hi.vtt",
+    "ADM-015.hi.transcript.txt",
+    "ADM-015.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-015.hi.1080p.mp4",
+      "bytes": 11448880
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-015.hi.720p.mp4",
+      "bytes": 5369958
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-015.hi.480p.mp4",
+      "bytes": 3053419
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-015.hi.360p.mp4",
+      "bytes": 1974613
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T21:03:21.787Z",
+  "playlist_dir": "C-dashboards-and-analytics",
+  "needs_decision": "A new live link is never created and no existing link is revoked: the list shows a real link that people may be using. The create form is filled only as far as the name and left unsaved. Both MCP writes (create and revoke a live dashboard link) ask for confirmation."
+}

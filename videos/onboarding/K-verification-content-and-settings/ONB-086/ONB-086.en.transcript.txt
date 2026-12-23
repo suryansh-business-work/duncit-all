@@ -1,0 +1,21 @@
+The onboarding Ask bot
+ONB-086 · EN
+
+[0:05] What it is
+The Onboarding AI panel sits next to the table. It answers from the onboarding questions, so staff do not search by hand.
+
+[0:15] Why it exists
+Staff get an instant answer in the middle of a call, and the answer comes from the approved entries.
+
+[0:22] What it is used for
+Onboarding and support staff. It needs the AI backend to be on.
+
+[0:28] What you can do
+Type a question in the box and press Send. The answer is built from the active entries. Read it, then compare it with the source entry in the table, so you know the answer is grounded.
+Ask something the entries do not cover and the bot should say it does not know, not invent an answer. Start over clears the chat. Voice typing is there for hands-free use.
+
+[1:00] Do it with MCP
+The assistant asks the bot with ai ask bot chat. It is listed as a write only because the chat is saved in your history. It reads the entries and changes nothing in the onboarding data.
+
+[1:16] Outro
+Thanks for watching.

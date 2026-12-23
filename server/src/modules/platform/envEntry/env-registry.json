@@ -1365,7 +1365,7 @@
         {
           "name": "url",
           "label": "Worker URL",
-          "hint": "http://meeting-worker:2070 (blank: what the staging deploy writes)",
+          "hint": "http://meeting-worker:2070 (blank: what the deploy writes)",
           "envKey": "MEETING_WORKER_URL",
           "description": "Where the meeting worker is. A private address only: the worker records meetings and must never be reachable from the internet.",
           "validation": {
@@ -1378,7 +1378,7 @@
         {
           "name": "secret",
           "label": "Worker key",
-          "hint": "Blank: the key the staging deploy derives and gives the worker too; set one only to rotate it on both sides",
+          "hint": "Blank: the key the deploy derives and gives the worker too; set one only to rotate it on both sides",
           "secret": true,
           "envKey": "MEETING_WORKER_SECRET",
           "description": "Authenticates the Duncit server to the meeting worker, so nobody else can send the bot into a meeting or download its audio.",

@@ -22,7 +22,7 @@ import {
 import { ConnectionRefusedError, mcpConnectionService, type VerifiedConnection } from '../../auth/connections.service';
 import { ConsentGrantError, mcpConsentService } from '../../auth/consent.service';
 import { McpClientModel } from '../../auth/oauth.models';
-import { clientsStore, createOAuthProvider, resolveResource, tokenVerifier } from '../../auth/oauth.provider';
+import { clientsStore, createOAuthProvider, resolveResource, STUDIO_CONSENT_PATH, tokenVerifier } from '../../auth/oauth.provider';
 import { mcpSettingsService } from '../../settings/settings.service';
 import { PODS_STAFF, settings } from './fixtures';
 
@@ -35,7 +35,7 @@ const findOne = McpClientModel.findOne as jest.Mock;
 const create = McpClientModel.create as jest.Mock;
 
 const BASE = 'https://mcp.duncit.test';
-const RESOURCES = [`${BASE}/mcp`, `${BASE}/pods/mcp`];
+const RESOURCES = [`${BASE}/mcp`, `${BASE}/pods/mcp`, `${BASE}/host-studio/mcp`];
 const provider: OAuthServerProvider = createOAuthProvider({ portalUrl: BASE, resources: RESOURCES });
 const CLIENT = { client_id: 'client-1', redirect_uris: ['https://claude.ai/api/mcp/auth_callback'] };
 const PAIR = { accessToken: 'dmcp_at_a', refreshToken: 'dmcp_rt_r', stored: {} };
@@ -142,6 +142,22 @@ describe('provider.authorize', () => {
       resource: `${BASE}/pods/mcp`,
     });
     expect(response.redirect).toHaveBeenCalledWith(302, `${BASE}/connect?request=req-42`);
+  });
+
+  it('sends a partner studio request to the partner consent page, which signs a partner in', async () => {
+    open.mockResolvedValue('req-7');
+    const response = res();
+    await provider.authorize(CLIENT, { ...params, resource: new URL(`${BASE}/host-studio/mcp`) }, response);
+    expect(open).toHaveBeenCalledWith(expect.objectContaining({ resource: `${BASE}/host-studio/mcp` }));
+    expect(response.redirect).toHaveBeenCalledWith(302, `${BASE}${STUDIO_CONSENT_PATH}?request=req-7`);
+    expect(STUDIO_CONSENT_PATH).toBe('/studio-connect');
+  });
+
+  it('sends the gateway, asked for by default, to the console consent page', async () => {
+    open.mockResolvedValue('req-8');
+    const response = res();
+    await provider.authorize(CLIENT, params, response);
+    expect(response.redirect).toHaveBeenCalledWith(302, `${BASE}/connect?request=req-8`);
   });
 
   it('refuses a scope the server does not support before opening anything', async () => {

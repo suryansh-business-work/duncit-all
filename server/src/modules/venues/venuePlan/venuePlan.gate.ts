@@ -11,6 +11,14 @@ export async function venuePlanIncludes(venueId: string, flag: string, now = new
   return planFeatures(runningTerm(held, now)?.plan ?? 'FREE').includes(flag);
 }
 
+/** Whether the plan of any of these venues covers a feature, in one read however many there are. No venue, no feature. */
+export async function anyVenuePlanIncludes(venueIds: readonly string[], flag: string, now = new Date()): Promise<boolean> {
+  if (venueIds.length === 0) return false;
+  if (!planForFeature(flag)) return true;
+  const held = await VenuePlanHoldingModel.find({ venue_id: { $in: venueIds } }).lean<IVenuePlanHolding[]>();
+  return held.some((each) => planFeatures(runningTerm(each, now)?.plan ?? 'FREE').includes(flag));
+}
+
 /** Refuse a feature outside the venue's plan, naming the plan that has it so the screen can offer it. */
 export async function assertVenuePlan(venueId: string, flag: string): Promise<void> {
   const plan = planForFeature(flag);

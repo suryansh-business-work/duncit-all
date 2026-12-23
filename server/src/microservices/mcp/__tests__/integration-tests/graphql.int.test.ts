@@ -2,6 +2,9 @@ import { randomUUID } from 'node:crypto';
 import { Types } from 'mongoose';
 import { resolvers, typeDefsByModule } from '@modules';
 import { UserModel } from '@modules/access/user/user.model';
+import { VENUE_SMART_FLAG } from '@modules/platform/settings/featureFlagKeys';
+import { VenueModel } from '@modules/venues/venue/venue.model';
+import { putOnPlan, setVenueSmartFlags } from '@modules/venues/venueDevice/__tests__/smartTestKit';
 import { signToken, startTestServer, type TestServer } from '@test/harness';
 import { mcpConnectionService } from '../../auth/connections.service';
 import { mcpConsentService } from '../../auth/consent.service';
@@ -115,6 +118,7 @@ describe('who may call what', () => {
     mcpToolCallsTable: { query: 'query { mcpToolCallsTable { total } }' },
     mcpToolCall: { query: 'query ($id: ID!) { mcpToolCall(id: $id) { id } }', variables: { id: unknownId } },
     myMcpConnections: { query: 'query { myMcpConnections { id } }' },
+    myPartnerMcpConnectors: { query: 'query { myPartnerMcpConnectors { key accessible } }' },
     mcpConnectionsTable: { query: 'query { mcpConnectionsTable { total } }' },
     mcpSettings: { query: 'query { mcpSettings { currency } }' },
     mcpAuthorizationRequest: {
@@ -148,6 +152,8 @@ describe('who may call what', () => {
     ['mcpToolCallsTable', 'UNAUTHENTICATED', 'FORBIDDEN', 'OK', 'OK'],
     ['mcpToolCall', 'UNAUTHENTICATED', 'FORBIDDEN', 'OK', 'OK'],
     ['myMcpConnections', 'UNAUTHENTICATED', 'FORBIDDEN', 'OK', 'OK'],
+    // The Partners app's AI connection page: a sign-in is enough, no MCP role.
+    ['myPartnerMcpConnectors', 'UNAUTHENTICATED', 'OK', 'OK', 'OK'],
     ['mcpConnectionsTable', 'UNAUTHENTICATED', 'FORBIDDEN', 'OK', 'OK'],
     ['mcpSettings', 'UNAUTHENTICATED', 'FORBIDDEN', 'FORBIDDEN', 'OK'],
     ['updateMcpSettings', 'UNAUTHENTICATED', 'FORBIDDEN', 'FORBIDDEN', 'OK'],
@@ -249,6 +255,93 @@ describe('mcpConnectors', () => {
     );
 
     expect(mcpConnectors.find((connector) => connector.key === 'pods')?.tool_count).toBe(mcpCatalog.total);
+  });
+});
+
+describe('myPartnerMcpConnectors', () => {
+  type Studio = {
+    key: string;
+    label: string;
+    url: string;
+    role: string;
+    categories: string[];
+    tool_count: number;
+    accessible: boolean;
+    locked_reason: string | null;
+  };
+  const STUDIOS = 'query { myPartnerMcpConnectors { key label url role categories tool_count accessible locked_reason } }';
+  const studiosOf = async (who: Person) => {
+    const { myPartnerMcpConnectors } = await read<{ myPartnerMcpConnectors: Studio[] }>(who, STUDIOS);
+    return Object.fromEntries(myPartnerMcpConnectors.map((studio) => [studio.key, studio]));
+  };
+
+  beforeEach(async () => {
+    await setVenueSmartFlags(true, [VENUE_SMART_FLAG.MCP]);
+  });
+
+  it('lists the four studios with their URLs, and opens only a host’s own to a host', async () => {
+    const { myPartnerMcpConnectors } = await read<{ myPartnerMcpConnectors: Studio[] }>(person(['HOST']), STUDIOS);
+
+    expect(myPartnerMcpConnectors.map((studio) => studio.key)).toEqual(['venue-studio', 'host-studio', 'club-studio', 'brand-studio']);
+    const byKey = Object.fromEntries(myPartnerMcpConnectors.map((studio) => [studio.key, studio]));
+    expect(byKey['host-studio']).toMatchObject({
+      label: 'Host Studio',
+      url: `${MCP_URL}/host-studio/mcp`,
+      role: 'HOST',
+      categories: ['hosts', 'pods'],
+      accessible: true,
+      locked_reason: null,
+    });
+    expect(byKey['host-studio'].tool_count).toBeGreaterThan(0);
+    for (const key of ['venue-studio', 'club-studio', 'brand-studio']) {
+      expect(byKey[key]).toMatchObject({ accessible: false, locked_reason: 'NO_ROLE', tool_count: 0 });
+    }
+    expect(byKey['brand-studio']).toMatchObject({ role: 'ECOMM_MANAGER', categories: ['partner-brand'] });
+  });
+
+  it('locks Venue Studio by plan for an owner with no AI Smart Plus venue, and by the switch when it is off', async () => {
+    const owner = person(['VENUE_OWNER']);
+    expect((await studiosOf(owner))['venue-studio']).toMatchObject({ accessible: false, locked_reason: 'PLAN' });
+    expect((await studiosOf(owner))['venue-studio'].tool_count).toBeGreaterThan(0);
+
+    await setVenueSmartFlags(false, [VENUE_SMART_FLAG.MCP]);
+    expect((await studiosOf(owner))['venue-studio']).toMatchObject({ accessible: false, locked_reason: 'FLAG' });
+  });
+
+  it('opens Venue Studio to an owner whose venue is on AI Smart Plus', async () => {
+    const owner = person(['VENUE_OWNER']);
+    const venue = await VenueModel.create({
+      owner_user_id: new Types.ObjectId(owner.id),
+      venue_name: 'Brew Lab',
+      status: 'APPROVED',
+      is_active: true,
+      address_line1: '12 MG Road',
+      locality: 'Hazratganj',
+      city: 'Lucknow',
+    });
+    await putOnPlan(venue._id, 'AI_SMART_PLUS');
+
+    expect((await studiosOf(owner))['venue-studio']).toMatchObject({ accessible: true, locked_reason: null });
+  });
+
+  it('opens every studio to a super admin, switch off and no venue', async () => {
+    await setVenueSmartFlags(false, [VENUE_SMART_FLAG.MCP]);
+    const studios = await studiosOf(person(['SUPER_ADMIN']));
+
+    expect(Object.values(studios).map((studio) => [studio.key, studio.accessible])).toEqual([
+      ['venue-studio', true],
+      ['host-studio', true],
+      ['club-studio', true],
+      ['brand-studio', true],
+    ]);
+  });
+
+  it('opens none to a plain member, and needs a sign-in', async () => {
+    const studios = await studiosOf(person(['USER']));
+    expect(Object.values(studios).every((studio) => !studio.accessible && studio.locked_reason === 'NO_ROLE')).toBe(true);
+
+    const anonymous = await ask(null, STUDIOS);
+    expect(anonymous.errors?.[0].extensions?.code).toBe('UNAUTHENTICATED');
   });
 });
 

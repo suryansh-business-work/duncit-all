@@ -28287,7 +28287,7 @@ export type McpAuthorizationDecision = {
 /** What the consent page shows before the person approves an AI app. */
 export type McpAuthorizationRequest = {
   __typename?: 'McpAuthorizationRequest';
-  /** False when this account has no MCP role — it may only decline. */
+  /** False when this account may not use the connector asked for (no MCP role, and not that studio's partner) — it may only decline. */
   can_approve: Scalars['Boolean']['output'];
   client_name: Scalars['String']['output'];
   client_uri?: Maybe<Scalars['String']['output']>;
@@ -47597,6 +47597,27 @@ export type PartnerIntegrationInput = {
   shiprocket?: InputMaybe<BrandShiprocketInput>;
 };
 
+/** A partner studio's own MCP connector, as the Partners app lists it. A partner connects an AI app to it without an MCP role. */
+export type PartnerMcpConnector = {
+  __typename?: 'PartnerMcpConnector';
+  /** Whether this person can connect an AI app to it now. */
+  accessible: Scalars['Boolean']['output'];
+  /** The tool categories it serves. */
+  categories: Array<Scalars['String']['output']>;
+  /** venue-studio, host-studio, club-studio or brand-studio. */
+  key: Scalars['String']['output'];
+  /** The studio's name, e.g. Venue Studio. */
+  label: Scalars['String']['output'];
+  /** Why not, when accessible is false: NO_ROLE (not this kind of partner), FLAG (switched off by Duncit) or PLAN (no venue of theirs on a plan that includes it). Null when accessible. */
+  locked_reason?: Maybe<Scalars['String']['output']>;
+  /** The partner role that opens it: VENUE_OWNER, HOST, CLUB_ADMIN or ECOMM_MANAGER. */
+  role: Scalars['String']['output'];
+  /** Tools this person would see on it with a read & write connection; 0 without the role. */
+  tool_count: Scalars['Int']['output'];
+  /** The connector URL to add to the AI app (Claude, ChatGPT…). */
+  url: Scalars['String']['output'];
+};
+
 /** One of the partner's products, as the E-Commerce Brand Dashboard's performance chart plots it. */
 export type PartnerProductPerformance = {
   __typename?: 'PartnerProductPerformance';
@@ -55950,6 +55971,8 @@ export type Query = {
   myOpenReport?: Maybe<ContentReportReceipt>;
   /** Partner: the Razorpay / ShipRocket connections they saved on the Integrations page, newest first. */
   myPartnerIntegrations: Array<PartnerIntegration>;
+  /** The four partner studio connectors (Venue, Host, Club Admin and Brand Studio) with their URLs, and for each whether the signed-in person can connect an AI app to it and why not. Needs a sign-in, not an MCP role. */
+  myPartnerMcpConnectors: Array<PartnerMcpConnector>;
   /** One of the caller's own payments. Null when it does not exist or is not theirs — the checkout confirmation poll reads this instead of the whole history. */
   myPayment?: Maybe<Payment>;
   myPayments: Array<Payment>;

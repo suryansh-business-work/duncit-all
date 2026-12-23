@@ -11,6 +11,7 @@ import { logs } from '@observability/log';
 import { watchClientPresence } from '@utils/clientPresence';
 import type { VerifiedConnection } from '../auth/connections.service';
 import { createOAuthProvider, tokenVerifier } from '../auth/oauth.provider';
+import { studioRefusalFor } from '../auth/studio-access';
 import type { CatalogSource } from '../catalog/build';
 import { getCatalog, registerCatalogSource } from '../catalog/catalog';
 import { MCP_ENDPOINTS } from '../catalog/endpoints';
@@ -57,7 +58,11 @@ const MCP_CORS = cors({
 
 const comparable = (url: string) => url.replace(/\/$/, '');
 
-/** A gateway token opens every connector; a connector's own token opens only that one. */
+/**
+ * A gateway token opens every connector; a connector's own token opens only
+ * that one. A partner's self-serve studio token is always a connector's own
+ * (only an MCP role is ever granted the gateway), so it opens its studio alone.
+ */
 export function tokenFits(tokenResource: string, endpointUrl: string, gatewayUrl: string): boolean {
   const resource = comparable(tokenResource);
   return resource === comparable(gatewayUrl) || resource === comparable(endpointUrl);
@@ -89,6 +94,12 @@ function connectorHandler(
     }
     if (!canOpenEndpoint(connector.key, connection.user)) {
       res.status(403).json({ error: 'insufficient_scope', error_description: 'Your account has no access to this console.' });
+      return;
+    }
+    // A partner studio may also be switched off, or not in the person's plan (Venue Studio).
+    const locked = await studioRefusalFor(connector.key, connection.user);
+    if (locked) {
+      res.status(403).json({ error: 'insufficient_scope', error_description: locked });
       return;
     }
     const session: CallSession = {

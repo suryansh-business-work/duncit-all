@@ -19,6 +19,7 @@ import {
   REEL_ENGINE_RULE,
   REEL_EXPORT_RULE,
   sessionOf,
+  STUDIO_RULE,
   UPLOADS_RULE,
 } from '../../server/mcp.server';
 import { findPrompt, MCP_PROMPTS } from '../../server/prompts';
@@ -176,6 +177,13 @@ describe('instructionsFor', () => {
     expect(HOST_OFFERS_RULE).toContain('pods_my_commission_offers');
     expect(HOST_OFFERS_RULE).toContain('there is nothing to apply');
     expect(HOST_OFFERS_RULE).toContain('Never promise an offer the tools did not return.');
+  });
+
+  it('tells each partner studio connector it works only on the partner’s own records, and no console connector', () => {
+    for (const endpoint of ['venue-studio', 'host-studio', 'club-studio', 'brand-studio']) expect(instructionsFor(endpoint)).toContain(STUDIO_RULE);
+    for (const endpoint of [GATEWAY_ENDPOINT, 'partners', 'pods', 'finance']) expect(instructionsFor(endpoint)).not.toContain(STUDIO_RULE);
+    expect(STUDIO_RULE).toContain('only on what the signed-in partner runs themselves');
+    expect(STUDIO_RULE).toContain("never try another way round it or act on someone else's record");
   });
 
   it('makes the commission offer rule draft first, publish on a yes and invent nothing', () => {

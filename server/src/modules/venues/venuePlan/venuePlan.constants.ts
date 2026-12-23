@@ -48,6 +48,7 @@ const PLAN_ADDS: Readonly<Record<VenuePlanKey, readonly string[]>> = {
     VENUE_SMART_FLAG.TABLE_MONITORING,
     VENUE_SMART_FLAG.REPUTATION,
     VENUE_SMART_FLAG.REPUTATION_AI,
+    VENUE_SMART_FLAG.MCP,
   ],
 };
 

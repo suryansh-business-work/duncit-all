@@ -535,7 +535,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'partners',
-    // A partner’s own wallet, earnings, ads, health and the lookups their screens read.
+    // A partner’s own wallet, earnings, ads, health and the lookups their screens read;
+    // the AI connection page: their studio connectors, and its how-to videos with captions.
     new Set([
       'QUERY:adPricing',
       'QUERY:hostInsights',
@@ -544,6 +545,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:myAccountHealth',
       'QUERY:myHostEarningsSummary',
       'QUERY:myHostPayouts',
+      'QUERY:myPartnerMcpConnectors',
       'QUERY:myPayoutAccounts',
       'QUERY:myVenueEarningsSummary',
       'QUERY:myVenuePayouts',
@@ -556,7 +558,11 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:publicPartnerFaqs',
       'QUERY:publicPolicies',
       'QUERY:publicUsersByIds',
+      'QUERY:tutorials',
+      'QUERY:videoCaptions',
+      'MUTATION:markTutorialWatched',
       'MUTATION:moderateProductContent',
+      'MUTATION:recordTutorialPlay',
       'MUTATION:requestWithdrawal',
       'MUTATION:setMyPayoutCycle',
       'MUTATION:submitAdRequest',

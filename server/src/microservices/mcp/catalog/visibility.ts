@@ -45,6 +45,13 @@ export function reachableCategories(user: AuthUser): ReadonlySet<string> {
   return new Set(accessibleEndpoints(user.roles).flatMap((endpoint) => endpoint.categories));
 }
 
+/**
+ * The meta tools every connection may use, MCP role or not (a partner on their
+ * own studio connector): who am I, what can I use here, and what have I used.
+ * The catalog audit and the self-test stay with the MCP console's people.
+ */
+const EVERY_CONNECTION: ReadonlySet<string> = new Set(['mcp_whoami', 'mcp_list_tools', 'mcp_search_tools', 'mcp_describe_tool', 'mcp_my_usage']);
+
 /** Why this person may not use the tool right now, or null when they may. */
 export function refusalFor(
   tool: McpTool,
@@ -60,6 +67,7 @@ export function refusalFor(
     if (!settings.write_tools_enabled) return 'WRITES_DISABLED';
   }
   if (categoriesOf(tool).some((category) => reachable.has(category))) return null;
+  if (tool.source === 'curated' && EVERY_CONNECTION.has(tool.name)) return null;
   // Not in a category of theirs, but a console they can open sends it itself.
   return tool.alsoOn?.some((endpoint) => canOpenEndpoint(endpoint, viewer.user)) ? null : 'NO_PORTAL_ACCESS';
 }

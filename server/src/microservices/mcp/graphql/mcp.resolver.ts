@@ -5,7 +5,7 @@ import type { TableQueryInput } from '@utils/table-query';
 import { mcpConnectionService } from '../auth/connections.service';
 import { mcpConsentService } from '../auth/consent.service';
 import { getCatalog } from '../catalog/catalog';
-import { catalogFor, connectorLabel, connectorsFor, type CatalogFilter } from '../catalog/console.service';
+import { catalogFor, connectorLabel, connectorsFor, partnerConnectorsFor, type CatalogFilter } from '../catalog/console.service';
 import { coverageReport } from '../catalog/coverage';
 import { requireMcpManager, requireMcpUser } from '../mcp.access';
 import { mcpSettingsService } from '../settings/settings.service';
@@ -16,7 +16,8 @@ import { mcpUsageService } from '../usage/usage.service';
  * The MCP console's API. Every read is scoped in the services (own data, or
  * everyone's for an MCP manager); settings are managers only. The consent
  * mutations need only a signed-in account — approving additionally needs an
- * MCP role, which the consent service checks. None of the four mutations is
+ * MCP role or, for a partner studio's connector, that studio's seat, which the
+ * consent service checks. myPartnerMcpConnectors is the Partners app's list. None of the four mutations is
  * ever offered as an MCP tool (catalog/denylist.ts).
  */
 
@@ -43,6 +44,12 @@ export const mcpResolvers = {
       const user = requireMcpUser(ctx);
       const [{ mcpUrl }, settings] = await Promise.all([getUrlConfigs(), mcpSettingsService.get()]);
       return connectorsFor(getCatalog(), user, settings, mcpUrl);
+    },
+    // A partner's own studio connectors: a sign-in is enough, no MCP role.
+    myPartnerMcpConnectors: async (_p: unknown, _a: unknown, ctx: GraphQLContext) => {
+      const user = requireAuth(ctx);
+      const [{ mcpUrl }, settings] = await Promise.all([getUrlConfigs(), mcpSettingsService.get()]);
+      return partnerConnectorsFor(getCatalog(), user, settings, mcpUrl);
     },
     mcpCatalog: async (_p: unknown, args: CatalogFilter, ctx: GraphQLContext) =>
       catalogFor(getCatalog(), requireMcpUser(ctx), await mcpSettingsService.get(), args),

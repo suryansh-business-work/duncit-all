@@ -38,6 +38,12 @@ vi.mock('../../src/pages/connect/ConnectPage', () => ({
 vi.mock('../../src/pages/connections/ConnectionsPage', () => page('connections'));
 vi.mock('../../src/pages/settings/SettingsPage', () => page('settings'));
 vi.mock('../../src/pages/guide/GuidePage', () => ({ default: () => <div data-testid="guide">guide</div> }));
+vi.mock('../../src/pages/studio-connect/StudioConnectRoutes', () => ({
+  default: () => {
+    const location = useLocation();
+    return <div data-testid="studio">{`${location.pathname}${location.search}`}</div>;
+  },
+}));
 
 import App from '../../src/App';
 
@@ -95,6 +101,17 @@ describe('App routes', () => {
     renderAt('/guide');
     expect(screen.getByTestId('chrome')).toHaveTextContent('guide');
   });
+
+  it.each(['/studio-connect?request=req-9', '/studio-connect/login?redirect=x'])(
+    'hands %s to the partner consent routes, outside the console chrome and its sign-in',
+    (path) => {
+      m.token = null;
+      renderAt(path);
+      expect(screen.getByTestId('studio')).toHaveTextContent(path);
+      expect(screen.queryByTestId('chrome')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('login')).not.toBeInTheDocument();
+    },
+  );
 
   it('lands an unknown path on the dashboard', () => {
     renderAt('/no-such-page');

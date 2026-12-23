@@ -9,7 +9,7 @@ import {
   type McpRequestContext,
 } from '@modelcontextprotocol/server';
 import { annotationsFor } from '../catalog/annotations';
-import { findEndpoint } from '../catalog/endpoints';
+import { findEndpoint, STUDIO_ENDPOINTS } from '../catalog/endpoints';
 import { listTools } from '../catalog/visibility';
 import { runToolCall, type CallSession } from '../execute/pipeline';
 import { GATEWAY_ENDPOINT, META_CONFIRM, META_REASON } from '../mcp.constants';
@@ -162,6 +162,13 @@ export const OPENAI_MODELS_RULE =
 export const INTEL_MODELS_RULE =
   "Duncit Intel's models: ai_intel_bootstrap says which models you may use (models, with price, efforts and warnings in details), which answers when none is named (default_model) and which is for hard questions (deep_think_model, null when none). Leave model out of ai_intel_send unless the user asks for one, and send an effort only from that model's details.efforts. When the model is high cost or the effort is high, xhigh or max, tell the user it costs more and wait for a yes. ai_intel_update_settings replaces a whole section: read ai_intel_settings first, change only what the user asked for, show them the section and save it only after they say yes.";
 
+/** A partner's own studio connector: it reaches only what that partner runs, as their Studio app does. */
+export const STUDIO_RULE =
+  "Partner studio: this connector works only on what the signed-in partner runs themselves (their own venues, pods, clubs or brand), exactly as their Studio app does. A tool that refuses means the account may not do it: report that, and never try another way round it or act on someone else's record.";
+
+/** Every partner studio's own connector (catalog/endpoints.ts). */
+const STUDIO_KEYS: readonly string[] = STUDIO_ENDPOINTS.map((studio) => studio.key);
+
 interface ConnectorRule {
   rule: string;
   /** The connectors it is told on, the gateway included where it is. */
@@ -205,6 +212,7 @@ const RULES: readonly ConnectorRule[] = [
   { rule: WORKFLOWS_RULE, endpoints: [GATEWAY_ENDPOINT, 'workflows'] },
   { rule: MY_AI_USAGE_RULE, endpoints: ['app'] },
   { rule: POD_PAGE_RULE, endpoints: POD_PAGE_LISTING },
+  { rule: STUDIO_RULE, endpoints: STUDIO_KEYS },
 ];
 
 export function createMcpServer(session: CallSession): Server {

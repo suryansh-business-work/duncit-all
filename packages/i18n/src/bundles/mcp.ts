@@ -277,6 +277,9 @@ export const MCP_BUNDLE: NestedCatalogue = {
       approve: 'Approve',
       deny: 'Deny',
       cannotApprove: 'Your account has no MCP access, so you can only decline. Ask an admin for the MCP User role.',
+      cannotApproveStudio:
+        'This account cannot connect an AI app to this studio, so you can only decline. The AI connection page in your Partners app shows why.',
+      studioSignIn: 'Sign in with your partner account to connect an AI app to your studio.',
       expired: 'This connection request has expired. Start connecting again from your AI app.',
       answered: 'This connection request was already answered. Start again from your AI app if you need to.',
       failed: 'We could not finish connecting. Please try again.',

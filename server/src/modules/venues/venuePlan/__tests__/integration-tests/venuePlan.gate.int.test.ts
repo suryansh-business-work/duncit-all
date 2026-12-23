@@ -12,6 +12,7 @@ import { VENUE_POS_FLAG_FIELDS, VENUE_POS_PLAN_FIELDS, venuePosResolvers } from 
 import { VenueTableModel } from '@modules/venues/venueTable/venueTable.model';
 import { VENUE_TABLE_FLAG_FIELDS, VENUE_TABLE_PLAN_FIELDS, venueTableResolvers } from '@modules/venues/venueTable/venueTable.resolver';
 import { planForFeature } from '../../venuePlan.constants';
+import { anyVenuePlanIncludes } from '../../venuePlan.gate';
 
 type Call = (parent: unknown, args: Record<string, unknown>, ctx: unknown) => Promise<unknown>;
 
@@ -174,6 +175,30 @@ describe('a plan that ends in the middle of a service', () => {
     await expect(venueTableResolvers.Mutation.deleteVenueTable({}, { id: table.id }, owner)).resolves.toBe(true);
     await expect(venueCameraResolvers.Mutation.deleteVenueCameraSource({}, { id: camera.id }, owner)).resolves.toBe(true);
     await expect(venueDeviceResolvers.Mutation.revokeVenueDevice({}, { device_id: phone.deviceId }, owner)).resolves.toBeTruthy();
+  });
+});
+
+describe('any of an owner’s venues (anyVenuePlanIncludes)', () => {
+  it('holds a feature when one of the venues runs a plan that has it', async () => {
+    const basic = await makeVenue('Corner Café', 'BASIC');
+    const plus = await makeVenue('Brew Lab', 'AI_SMART_PLUS');
+    expect(await anyVenuePlanIncludes([basic.venueId, plus.venueId], VENUE_SMART_FLAG.MCP)).toBe(true);
+    expect(await anyVenuePlanIncludes([basic.venueId], VENUE_SMART_FLAG.MCP)).toBe(false);
+    expect(await anyVenuePlanIncludes([basic.venueId], VENUE_SMART_FLAG.TABLES)).toBe(true);
+  });
+
+  it('counts neither a plan that has ended nor a venue on Free', async () => {
+    const ended = await makeVenue('Old Café', 'AI_SMART_PLUS');
+    await putOnPlan(ended.venueId, 'AI_SMART_PLUS', -1);
+    const free = await makeVenue('Free Café', 'FREE');
+    expect(await anyVenuePlanIncludes([ended.venueId, free.venueId], VENUE_SMART_FLAG.MCP)).toBe(false);
+  });
+
+  it('is nothing without a venue, and never locks a feature no plan sells', async () => {
+    const free = await makeVenue('Free Café', 'FREE');
+    expect(await anyVenuePlanIncludes([], VENUE_SMART_FLAG.MCP)).toBe(false);
+    expect(await anyVenuePlanIncludes([], 'studio_venue_pods')).toBe(false);
+    expect(await anyVenuePlanIncludes([free.venueId], 'studio_venue_pods')).toBe(true);
   });
 });
 

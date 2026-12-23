@@ -3,6 +3,9 @@ import { Types } from 'mongoose';
 import type { AuthUser } from '@context';
 import { UserModel } from '@modules/access/user/user.model';
 import { lockAccount, unlockAccount } from '@modules/access/accountDeletion/accountDeletion.lock';
+import { VENUE_SMART_FLAG } from '@modules/platform/settings/featureFlagKeys';
+import { VenueModel } from '@modules/venues/venue/venue.model';
+import { putOnPlan, setVenueSmartFlags } from '@modules/venues/venueDevice/__tests__/smartTestKit';
 import { mcpConnectionService } from '../../auth/connections.service';
 import { ConsentGrantError, mcpConsentService, type OpenRequestInput } from '../../auth/consent.service';
 import { McpAuthRequestModel, McpClientModel, McpConnectionModel } from '../../auth/oauth.models';
@@ -477,5 +480,93 @@ describe('mcpConsentService.consume — the one-time code exchange', () => {
       unlockAccount(user.id);
     }
     expect(await McpConnectionModel.countDocuments()).toBe(0);
+  });
+});
+
+describe('a partner connecting their own studio, without an MCP role', () => {
+  const studio = (key: string) => `https://mcp.test.duncit.com/${key}/mcp`;
+
+  async function ownPlusVenue(user: AuthUser) {
+    const venue = await VenueModel.create({
+      owner_user_id: new Types.ObjectId(user.id),
+      venue_name: 'Brew Lab',
+      status: 'APPROVED',
+      is_active: true,
+      address_line1: '12 MG Road',
+      locality: 'Hazratganj',
+      city: 'Lucknow',
+    });
+    await putOnPlan(venue._id, 'AI_SMART_PLUS');
+  }
+
+  beforeEach(async () => {
+    await setVenueSmartFlags(true, [VENUE_SMART_FLAG.MCP]);
+  });
+
+  it('lets a host approve and exchange a code for Host Studio, bound to that connector', async () => {
+    const host = await seedUser(['HOST']);
+    const clientId = await seedClient();
+    const requestId = await open(clientId, { resource: studio('host-studio') });
+
+    expect((await mcpConsentService.describe(requestId, host, label)).can_approve).toBe(true);
+    const { redirect_url } = await mcpConsentService.approve(requestId, host, true, ISSUER);
+    const code = new URL(redirect_url).searchParams.get('code') ?? '';
+    const { pair } = await mcpConsentService.consume({ code, clientId, resource: studio('host-studio') });
+
+    await expect(mcpConnectionService.verify(pair.accessToken)).resolves.toMatchObject({ resource: studio('host-studio'), user: { id: host.id } });
+  });
+
+  it.each([PODS, GATEWAY, 'https://mcp.test.duncit.com/partners/mcp', 'https://mcp.test.duncit.com/venue-studio/mcp'])(
+    'refuses a host on %s (FORBIDDEN, the request stays open, and the page offers only decline)',
+    async (resource) => {
+      const host = await seedUser(['HOST']);
+      const requestId = await open(await seedClient(), { resource });
+
+      expect((await mcpConsentService.describe(requestId, host, label)).can_approve).toBe(false);
+      await expect(mcpConsentService.approve(requestId, host, true, ISSUER)).rejects.toMatchObject({ extensions: { code: 'FORBIDDEN' } });
+      expect((await requestDoc(requestId)).status).toBe('PENDING');
+    }
+  );
+
+  it('refuses a plain member at once, before looking the request up', async () => {
+    await expect(mcpConsentService.approve('no-such-request', await seedUser(['USER']), true, ISSUER)).rejects.toMatchObject({
+      extensions: { code: 'FORBIDDEN' },
+    });
+  });
+
+  it('lets a venue owner connect Venue Studio only with an AI Smart Plus venue and the switch on', async () => {
+    const owner = await seedUser(['VENUE_OWNER']);
+    const clientId = await seedClient();
+    const noPlan = await open(clientId, { resource: studio('venue-studio') });
+    await expect(mcpConsentService.approve(noPlan, owner, true, ISSUER)).rejects.toMatchObject({ extensions: { code: 'FORBIDDEN' } });
+
+    await ownPlusVenue(owner);
+    await setVenueSmartFlags(false, [VENUE_SMART_FLAG.MCP]);
+    const switchedOff = await open(clientId, { resource: studio('venue-studio') });
+    expect((await mcpConsentService.describe(switchedOff, owner, label)).can_approve).toBe(false);
+    await expect(mcpConsentService.approve(switchedOff, owner, true, ISSUER)).rejects.toMatchObject({ extensions: { code: 'FORBIDDEN' } });
+
+    await setVenueSmartFlags(true, [VENUE_SMART_FLAG.MCP]);
+    await expect(mcpConsentService.approve(switchedOff, owner, true, ISSUER)).resolves.toMatchObject({ redirect_url: expect.stringContaining('code=') });
+  });
+
+  it('refuses the exchange when Venue Studio was switched off after approving', async () => {
+    const owner = await seedUser(['VENUE_OWNER']);
+    await ownPlusVenue(owner);
+    const clientId = await seedClient();
+    const { code } = await approvedCode(owner, clientId, { resource: studio('venue-studio') });
+    await setVenueSmartFlags(false, [VENUE_SMART_FLAG.MCP]);
+
+    await expect(mcpConsentService.consume({ code, clientId })).rejects.toThrow(new ConsentGrantError('This account can no longer use MCP'));
+    expect(await McpConnectionModel.countDocuments()).toBe(0);
+  });
+
+  it('refuses the exchange when the host lost the HOST role after approving', async () => {
+    const host = await seedUser(['HOST']);
+    const clientId = await seedClient();
+    const { code } = await approvedCode(host, clientId, { resource: studio('host-studio') });
+    await UserModel.updateOne({ _id: host.id }, { $set: { 'metadata.role_keys': ['USER'] } });
+
+    await expect(mcpConsentService.consume({ code, clientId })).rejects.toThrow(new ConsentGrantError('This account can no longer use MCP'));
   });
 });

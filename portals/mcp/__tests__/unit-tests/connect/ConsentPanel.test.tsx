@@ -105,6 +105,24 @@ describe('ConsentPanel', () => {
     expect(screen.getByRole('button', { name: 'Deny' })).toBeEnabled();
   });
 
+  it('tells a partner who may not connect this studio why, in studio terms, and lets them only decline', async () => {
+    renderWithProviders(<ConsentPanel requestId="req-1" studio />, { mocks: [requestMock({ can_approve: false })] });
+    await heading();
+    expect(screen.getByText(/This account cannot connect an AI app to this studio, so you can only decline/)).toBeInTheDocument();
+    expect(screen.queryByText(/Ask an admin for the MCP User role/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Approve' })).not.toBeInTheDocument();
+  });
+
+  it('lets a partner who may connect their studio approve, with no refusal shown', async () => {
+    renderWithProviders(<ConsentPanel requestId="req-1" studio />, {
+      mocks: [requestMock(), approveMock(false, approved)],
+    });
+    await heading();
+    expect(screen.queryByText(/so you can only decline/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Approve' }));
+    await waitFor(() => expect(assign).toHaveBeenCalledWith(APPROVED_URL));
+  });
+
   it('warns before approving an app that sends people to a host Duncit does not trust', async () => {
     renderPanel([requestMock({ trusted: false, redirect_host: 'evil.example' })]);
     await heading();

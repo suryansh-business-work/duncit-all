@@ -2,12 +2,12 @@ import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import type { AuthUser } from '@context';
 import { identityForToken } from '@modules/access/auth/token-identity';
-import { hasPortalAccess } from '@modules/portals/portal.gate';
 import { logs } from '@observability/log';
 import { runTableQuery, type TableEntityConfig, type TableQueryInput } from '@utils/table-query';
 import { isMcpManager } from '../mcp.access';
-import { LAST_USED_WRITE_INTERVAL_MS, MCP_PORTAL_KEY } from '../mcp.constants';
+import { LAST_USED_WRITE_INTERVAL_MS } from '../mcp.constants';
 import { McpConnectionModel, type IMcpConnection } from './oauth.models';
+import { mayUseMcpFor } from './studio-access';
 import { issueTokenPair, sha256, type TokenPair } from './tokens';
 
 /**
@@ -19,7 +19,8 @@ import { issueTokenPair, sha256, type TokenPair } from './tokens';
  * A token stops working the moment any of these is true: it expired, the
  * connection was revoked, the account was locked or deleted, the password was
  * reset after the connection was approved, or the person no longer holds an
- * MCP role. Roles are read fresh on every call.
+ * MCP role (for a partner's studio connection: that studio's seat). Roles are
+ * read fresh on every call.
  */
 
 export interface ConnectionMeta {
@@ -85,10 +86,15 @@ export function toConnectionPub(doc: IMcpConnection) {
   };
 }
 
-/** The account, if it may still use MCP at all. */
-async function allowedUser(userId: string, issuedAt: number): Promise<AuthUser | null> {
-  const user = await identityForToken(userId, issuedAt);
-  return user && hasPortalAccess(MCP_PORTAL_KEY, user.roles) ? user : null;
+/**
+ * The account, if it may still hold this connection: an MCP role, or — for a
+ * partner's own studio connector — that studio's seat (auth/studio-access.ts).
+ * Role-only, so it is cheap on every call; Venue Studio's plan is checked where
+ * the connector opens (http/mcp.router.ts).
+ */
+async function allowedUser(doc: IMcpConnection): Promise<AuthUser | null> {
+  const user = await identityForToken(String(doc.user_id), doc.issued_at);
+  return user && mayUseMcpFor(user.roles, doc.resource) ? user : null;
 }
 
 export const mcpConnectionService = {
@@ -137,7 +143,7 @@ export const mcpConnectionService = {
     }
     if (doc.client_id !== clientId) throw new ConnectionRefusedError('Refresh token was issued to another client');
     if (statusOf(doc) !== 'ACTIVE') throw new ConnectionRefusedError('This connection has ended — connect again');
-    if (!(await allowedUser(String(doc.user_id), doc.issued_at))) {
+    if (!(await allowedUser(doc))) {
       throw new ConnectionRefusedError('This account can no longer use MCP');
     }
     const pair = issueTokenPair();
@@ -154,7 +160,7 @@ export const mcpConnectionService = {
   async verify(accessToken: string, meta: ConnectionMeta = {}): Promise<VerifiedConnection | null> {
     const doc = await McpConnectionModel.findOne({ access_hash: sha256(accessToken), revoked_at: null });
     if (!doc || doc.access_expires_at.getTime() <= Date.now()) return null;
-    const user = await allowedUser(String(doc.user_id), doc.issued_at);
+    const user = await allowedUser(doc);
     if (!user) return null;
     if (!doc.last_used_at || Date.now() - doc.last_used_at.getTime() > LAST_USED_WRITE_INTERVAL_MS) {
       McpConnectionModel.updateOne(

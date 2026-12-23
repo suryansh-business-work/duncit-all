@@ -21,8 +21,10 @@ import {
  * `?request=<id>`. They see which app is asking and where it sends them back,
  * choose read-only or read & write (off unless they turn it on), and approve or
  * deny — after which the browser goes back to the app with the answer.
+ * `studio` is a partner connecting their own studio (/studio-connect), who is
+ * told why they cannot approve in their terms, not the MCP role's.
  */
-export default function ConsentPanel({ requestId }: Readonly<{ requestId: string }>) {
+export default function ConsentPanel({ requestId, studio = false }: Readonly<{ requestId: string; studio?: boolean }>) {
   const { t } = useTranslation();
   const [allowWrite, setAllowWrite] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
@@ -96,7 +98,9 @@ export default function ConsentPanel({ requestId }: Readonly<{ requestId: string
               </Typography>
             </Stack>
           ) : null}
-          {request.can_approve ? null : <Alert severity="info">{t('mcp.consent.cannotApprove')}</Alert>}
+          {request.can_approve ? null : (
+            <Alert severity="info">{t(studio ? 'mcp.consent.cannotApproveStudio' : 'mcp.consent.cannotApprove')}</Alert>
+          )}
           {failure ? <Alert severity="error">{failure}</Alert> : null}
           {leaving ? (
             <Alert severity="success" role="status">

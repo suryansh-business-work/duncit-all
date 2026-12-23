@@ -43,6 +43,7 @@ exports:
   - 'widgets/earnings-calculator'
   - 'widgets/campaign-calculator'
   - 'widgets/contact-form'
+  - 'widgets/plan-request'
   - 'widgets/faq'
   - 'widgets/help-center'
   - 'widgets/grievance-form'
@@ -165,7 +166,17 @@ phone). `AppPhone` plays them as a carousel:
 
 It advances every 3.5s, pauses on hover, focus or a hidden tab, swipes, has a dot per
 screen (24px targets), and stays still under `prefers-reduced-motion`. One screenshot
-renders on its own, and none draws the illustrated screen as before. The query is its own
+renders on its own. With none, the phone plays a short recording of the real app
+(`video` / `poster`; by default the member app's home feed, bundled in `src/assets`):
+muted, only while on screen, with a pause button, and the still frame under
+`prefers-reduced-motion`. `AppDownload` puts it in an `AppTour`: three step cards
+(find a plan, see who is going, book) beside the phone, each playing its own recording
+and moving on to the next when one ends.
+
+Given `mainSiteUrl` (Product Domains `main_site_url`), `AppDownload` points the Google
+Play and App Store buttons at that site's `/android` and `/ios` short links
+(`appStoreHref` in `@duncit/brand/app-store-links`), so every install is counted by the
+short-link service before it reaches the store. The query is its own
 request, never part of `SITE_BRANDING_QUERY`: a build against an API without the field
 loses only the slider, not the logos and store links.
 
@@ -749,6 +760,7 @@ Every string a widget shows comes from them — the modules carry no copy.
 | `campaign-calculator` | the calculator `<section>` | `data-graphql-url`; `data-config` `{ initial: RateCard, defaultPick }`; `data-copy` `{ perDaySuffix, note, emptyNote, failedNote, dayOne, daysMany }` | `form[data-ads-form]` with `[data-placements]` (`input[name="placement"]` chips) and `input[name="days"]`; `[data-days-out]`, `[data-total]`, `[data-rows]`, `[data-note]`; phone slots `[data-zone="<position>"]` (get `is-live`). Page-level, optional: `[data-rate-rows][data-rate-empty]` + `[data-placement-notes]` |
 | `contact-form` | the `<form>` | `data-graphql-url`; `data-copy` `{ sending, sent, send, failed, failedRetry }` | fields `name`, `email`, `subject`, `message`; the captcha widget; error line `[data-form-error]` |
 | `careers-apply` | the `<dialog>` (`CareersApply.astro`) | `data-graphql-url`; `data-copy` `{ sending, sent, send, failed, failedRetry }` | a `<form>` with `name`, `email`, `phone`, `resume_url`, `portfolio_url`, `cover_note`; `[data-apply-role-title]`; `[data-apply-close]` outside the form; error line `[data-form-error]`. Opened by any `[data-apply-role]` on the page (`ApplyButton.astro`), which carries `data-role-title` and `data-role-id`; submits `submitJobApplication` into the Job Applications inbox. |
+| `plan-request` | the `<dialog>` (main site `PlanRequestDialog.astro`) | `data-graphql-url`; `data-copy` `{ sending, sent, send, failed, failedRetry }` | a `<form>` with `plan` (select), `name`, `email`, `phone_extension`, `phone_number`, `description` and the captcha; error line `[data-form-error]`; thank-you panel `[data-plan-request-done]` and `[data-plan-request-close]` buttons outside the form. Opened by any `[data-plan-request="<plan key>"]` on the page with that plan chosen; submits `submitVenuePlanRequest` (Venues portal > Plan requests, a Slack alert and a copy emailed to the visitor). |
 | `faq` | the FAQ list element **or** the ask `<form>` (two roots) | both: `data-graphql-url`. List: `data-copy` `{ empty, error }`. Form: `data-copy` `{ ask, sending, gotIt, tooShort, needEmail, failed, failedRetry }` | form: fields `question`, `email`, the captcha widget, `[data-form-error]` |
 | `help-center` | the topic grid | `data-graphql-url`; `data-copy` `{ empty, error, general, one, many }` | page-level `input[data-help-search]` |
 | `grievance-form` | the `<form>` | `data-graphql-url`; `data-source` (e.g. `WEBSITE`); `data-failed`; `data-sending` | fields `support_ticket_ref`, `name`, `email`, `phone`, `address`, `subject`, `description`; captcha; `[data-form-error]`. Page-level: `[data-grievance-done]`, `[data-grievance-ref]`, `[data-grievance-ladder]` |

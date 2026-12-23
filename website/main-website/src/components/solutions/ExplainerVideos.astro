@@ -1,0 +1,80 @@
+---
+// An app's explainer videos (Apps portal > Learnings) on a solutions page: the
+// site's common player on the left, the playlist on the right, the playing
+// video's title and description under the player. The videos are read at build
+// time; scripts/apps/explainer-videos.ts starts the player. Left out when the
+// app has no published video or the build could not read them.
+import { formatTutorialDuration } from '@duncit/utils';
+import type { AppVideo } from '../../scripts/apps/queries';
+import { urlConfigs } from '../../config/url-configs';
+import { appPageCopy } from '../../lib/apps-copy';
+import { appDetailPath } from '../../lib/apps-page';
+import { scriptJson } from '../../lib/apps-route';
+import { getTranslator } from '../../lib/i18n';
+
+interface Props {
+  videos: readonly AppVideo[];
+  /** The app whose page lists every video. */
+  appId: string;
+}
+
+const { videos, appId } = Astro.props;
+const { t } = await getTranslator();
+const [first] = videos;
+---
+
+{
+  first && (
+    <div data-explainers data-graphql-url={urlConfigs.graphqlUrl} class="grid items-start gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div>
+        <div data-explainer-player class="overflow-hidden rounded-panel border border-line bg-frame shadow-lift">
+          <video controls preload="none" playsinline poster={first.thumbnail_url || undefined} src={first.video_url} class="block aspect-video w-full" aria-label={first.title} />
+        </div>
+        <h3 data-explainer-title class="mt-5 font-head text-xl font-extrabold tracking-tight text-ink">
+          {first.title}
+        </h3>
+        <p data-explainer-text class="mt-1 max-w-2xl text-[0.95rem] leading-relaxed text-ink-soft">
+          {first.description}
+        </p>
+      </div>
+
+      <div class="rounded-card border border-line bg-surface p-3 shadow-soft">
+        <h3 class="px-2 pt-1 pb-2 font-head text-sm font-extrabold tracking-wide text-ink-soft uppercase">{t('website.main.solutions.videos.list')}</h3>
+        <ol class="flex flex-col gap-1">
+          {videos.map((video, index) => (
+            <li>
+              <button
+                type="button"
+                data-explainer-video={video.id}
+                aria-current={index === 0 ? 'true' : undefined}
+                class="explainer-entry flex w-full items-center gap-3 rounded-2xl p-2 text-left transition-colors hover:bg-cream focus-visible:outline-3 focus-visible:outline-primary"
+              >
+                <span class="relative block w-28 shrink-0 overflow-hidden rounded-xl bg-frame">
+                  {video.thumbnail_url && <img src={video.thumbnail_url} alt="" width="160" height="90" loading="lazy" decoding="async" class="block aspect-video w-full object-cover" />}
+                  <span class="absolute right-1 bottom-1 rounded-md bg-ink px-1.5 py-0.5 text-[0.7rem] font-bold text-cream">{formatTutorialDuration(video.duration_sec)}</span>
+                </span>
+                <span class="min-w-0 text-[0.95rem] leading-snug font-bold text-ink">{video.title}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <a href={appDetailPath(appId)} class="mt-2 flex items-center justify-between gap-2 rounded-2xl px-2 py-2.5 text-sm font-bold text-primary-ink hover:bg-cream">
+          {t('website.main.solutions.videos.all')}
+          <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
+        </a>
+      </div>
+      <script type="application/json" data-explainers-data is:inline set:html={scriptJson({ videos, copy: appPageCopy(t).player })} />
+    </div>
+  )
+}
+
+<style>
+  .explainer-entry[aria-current='true'] {
+    background: var(--color-primary-light);
+  }
+</style>
+
+<script>
+  import { bootExplainers } from '../../scripts/apps/explainer-videos';
+  bootExplainers();
+</script>

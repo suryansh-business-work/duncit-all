@@ -1,0 +1,36 @@
+---
+// "Your day at a glance": the Venue insights screen of Venue Studio, drawn as
+// an illustration, with four plain lines on what it tells a venue owner.
+import { VENUE_INSIGHTS } from '../../lib/solution-scene';
+import { getTranslator } from '../../lib/i18n';
+
+const { t } = await getTranslator();
+const points = [
+  { icon: 'fa-person-walking', title: t('website.main.solutions.insights.points.visitors.title'), text: t('website.main.solutions.insights.points.visitors.text') },
+  { icon: 'fa-chair', title: t('website.main.solutions.insights.points.tables.title'), text: t('website.main.solutions.insights.points.tables.text') },
+  { icon: 'fa-indian-rupee-sign', title: t('website.main.solutions.insights.points.sales.title'), text: t('website.main.solutions.insights.points.sales.text') },
+  { icon: 'fa-receipt', title: t('website.main.solutions.insights.points.orders.title'), text: t('website.main.solutions.insights.points.orders.text') },
+];
+---
+
+<div class="grid items-center gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+  <figure data-reveal class="overflow-hidden rounded-panel border border-line bg-surface shadow-lift">
+    <img src={VENUE_INSIGHTS.src} width={VENUE_INSIGHTS.width} height={VENUE_INSIGHTS.height} alt={t('website.main.solutions.insights.alt')} loading="lazy" decoding="async" class="block h-auto w-full" />
+    <figcaption class="border-t border-line px-5 py-3 text-sm text-ink-soft">{t('website.main.solutions.insights.note')}</figcaption>
+  </figure>
+  <ul data-reveal-group class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+    {
+      points.map((point) => (
+        <li data-reveal class="flex gap-4 rounded-card border border-line bg-surface p-4 shadow-soft">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary-ink" aria-hidden="true">
+            <i class:list={['fa-solid', point.icon]} />
+          </span>
+          <div>
+            <h3 class="font-head text-lg font-extrabold tracking-tight text-ink">{point.title}</h3>
+            <p class="mt-0.5 text-[0.95rem] leading-relaxed text-ink-soft">{point.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</div>

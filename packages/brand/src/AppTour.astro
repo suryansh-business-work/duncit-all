@@ -1,0 +1,125 @@
+---
+/**
+ * The Duncit app in three steps, played in the phone: find a plan, see who is
+ * going, book a spot. Each step is a short recording of the real app with a
+ * demo account. A step is a button: pressing one plays it, and when a clip ends
+ * the next one starts, with a bar under the step showing how far it has got.
+ *
+ * When Tech > Store Listing > Websites has real screens (`slides`) or a site
+ * hands in one screenshot (`src`), the phone shows those instead and the steps
+ * stay out of the way.
+ */
+import AppPhone from './AppPhone.astro';
+import { siteT, type SiteTranslate } from './site-i18n';
+import discoverVideo from './assets/app-tour-discover.mp4?url';
+import discoverPoster from './assets/app-tour-discover.webp?url';
+import podVideo from './assets/app-tour-pod.mp4?url';
+import podPoster from './assets/app-tour-pod.webp?url';
+import bookVideo from './assets/app-tour-book.mp4?url';
+import bookPoster from './assets/app-tour-book.webp?url';
+
+interface Props {
+  src?: string | null;
+  slides?: readonly string[];
+  t?: SiteTranslate;
+}
+
+const { src = null, slides = [], t = siteT } = Astro.props;
+// Whole keys, so the translation-key check can see each one is shown.
+const steps = [
+  { key: 'discover', video: discoverVideo, poster: discoverPoster, title: t('website.brand.appTour.steps.discover.title'), text: t('website.brand.appTour.steps.discover.text') },
+  { key: 'pod', video: podVideo, poster: podPoster, title: t('website.brand.appTour.steps.pod.title'), text: t('website.brand.appTour.steps.pod.text') },
+  { key: 'book', video: bookVideo, poster: bookPoster, title: t('website.brand.appTour.steps.book.title'), text: t('website.brand.appTour.steps.book.text') },
+];
+const realScreens = slides.length > 0 || Boolean(src);
+---
+
+{
+  realScreens ? (
+    <AppPhone src={src} slides={slides} t={t} />
+  ) : (
+    <div class="app-tour" data-app-tour>
+      <AppPhone video={steps[0].video} poster={steps[0].poster} loop={false} t={t} />
+      <ol class="app-tour-steps" aria-label={t('website.brand.appTour.label')}>
+        {steps.map((step, index) => (
+          <li>
+            <button
+              type="button"
+              class="app-tour-step"
+              data-app-tour-step
+              data-video={step.video}
+              data-poster={step.poster}
+              aria-current={index === 0 ? 'step' : undefined}
+            >
+              <span class="app-tour-number" aria-hidden="true">{index + 1}</span>
+              <span class="app-tour-words">
+                <span class="app-tour-title">{step.title}</span>
+                <span class="app-tour-text">{step.text}</span>
+              </span>
+              <span class="app-tour-bar" aria-hidden="true"><span data-app-tour-bar></span></span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+<script>
+  // A step swaps the clip in the phone. The phone's own script decides when it
+  // plays (on screen, not paused, motion allowed); this only follows along.
+  for (const tour of document.querySelectorAll<HTMLElement>('[data-app-tour]')) {
+    const box = tour.querySelector<HTMLElement>('[data-app-phone-video]');
+    const video = box?.querySelector('video');
+    const buttons = [...tour.querySelectorAll<HTMLButtonElement>('[data-app-tour-step]')];
+    if (!box || !video || buttons.length === 0) continue;
+    let current = 0;
+    const bar = (index: number) => buttons[index].querySelector<HTMLElement>('[data-app-tour-bar]');
+
+    const show = (index: number) => {
+      bar(current)?.style.setProperty('width', '0%');
+      current = (index + buttons.length) % buttons.length;
+      buttons.forEach((button, i) => (i === current ? button.setAttribute('aria-current', 'step') : button.removeAttribute('aria-current')));
+      const step = buttons[current].dataset;
+      video.poster = step.poster ?? '';
+      video.src = step.video ?? '';
+      // Paused by the visitor, or less motion asked for: the step's still frame shows until they press play.
+      if (box.dataset.playing === 'true') video.play().catch(() => undefined);
+    };
+
+    buttons.forEach((button, index) => button.addEventListener('click', () => show(index)));
+    video.addEventListener('ended', () => show(current + 1));
+    video.addEventListener('timeupdate', () => {
+      if (video.duration > 0) bar(current)?.style.setProperty('width', `${(video.currentTime / video.duration) * 100}%`);
+    });
+  }
+</script>
+
+<style>
+  /* Plain CSS: this package is outside every site's Tailwind scan. */
+  .app-tour { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+  @media (min-width: 640px) { .app-tour { flex-direction: row-reverse; align-items: center; } }
+
+  .app-tour-steps { display: flex; flex-direction: column; gap: .625rem; width: 100%; max-width: 20rem; margin: 0; padding: 0; list-style: none; }
+  .app-tour-step {
+    position: relative; display: flex; align-items: flex-start; gap: .75rem; width: 100%; overflow: hidden;
+    padding: .875rem 1rem 1.125rem; border: 2px solid var(--color-line, rgba(22,19,26,.08)); border-radius: 1rem;
+    background: var(--color-surface, #fff); color: var(--color-ink, #16131a); text-align: start; cursor: pointer;
+    transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+  }
+  .app-tour-step:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -16px rgba(22,19,26,.4); }
+  .app-tour-step:focus-visible { outline: 3px solid var(--color-primary, #ff5757); outline-offset: 3px; }
+  .app-tour-step[aria-current='step'] { border-color: var(--color-ink, #16131a); }
+  .app-tour-number {
+    display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 999px;
+    background: var(--color-cream, #faf6f0); font-family: var(--font-head, system-ui, sans-serif); font-weight: 800; color: var(--color-ink, #16131a);
+  }
+  .app-tour-step[aria-current='step'] .app-tour-number { background: var(--color-primary, #ff5757); color: var(--color-on-accent, #16131a); }
+  .app-tour-words { display: flex; flex-direction: column; gap: .125rem; }
+  .app-tour-title { font-family: var(--font-head, system-ui, sans-serif); font-size: 1rem; font-weight: 800; line-height: 1.25; }
+  .app-tour-text { font-size: .875rem; line-height: 1.45; color: var(--color-ink-soft, #4b4651); }
+  .app-tour-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: transparent; }
+  .app-tour-bar span { display: block; width: 0; height: 100%; background: var(--color-primary, #ff5757); }
+  .app-tour-step:not([aria-current='step']) .app-tour-bar span { width: 0 !important; }
+  @media (prefers-reduced-motion: reduce) { .app-tour-step { transition: none; } .app-tour-step:hover { transform: none; } }
+</style>

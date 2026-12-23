@@ -2,13 +2,16 @@
 /**
  * The Duncit app, in a phone.
  *
- * `src` takes a real screenshot the moment there is one to point at — put it in
- * `public/media/` or hand it in from Admin branding and it fills the frame.
- * Until then the frame draws the app's own layout rather than a stock photo of
- * someone else's phone: the header, a pod card, a chat row and the tab bar, in
- * Duncit's own colours. Nothing here claims to be a photograph.
+ * What fills the screen, first that is there: the real screens kept in Tech >
+ * Store Listing > Websites (`slides`), then one screenshot (`src`), then a
+ * short recording of the real app (`video`, by default the member app moving
+ * through its home feed). The video waits until it scrolls
+ * into view, plays muted, has a pause button, and never moves for a visitor
+ * who asked for less motion: the still frame shows instead.
  */
 import { siteT, type SiteTranslate } from './site-i18n';
+import appVideo from './assets/app-tour-discover.mp4?url';
+import appPoster from './assets/app-tour-discover.webp?url';
 
 interface Props {
   src?: string | null;
@@ -17,11 +20,19 @@ interface Props {
    * played as a carousel. Wins over `src`.
    */
   slides?: readonly string[];
+  /** A recording of the real app for the screen, when there are no screenshots. */
+  video?: string;
+  /** Its still frame, shown before it plays and for reduced motion. */
+  poster?: string;
+  /** Play it again and again (the default). Off for a tour that moves on when a clip ends. */
+  loop?: boolean;
   alt?: string;
   /** The site's build-time translator. Omit it and the shipped copy renders. */
   t?: SiteTranslate;
 }
-const { src = null, slides = [], alt, t = siteT } = Astro.props;
+const { src = null, slides = [], video, poster, loop = true, alt, t = siteT } = Astro.props;
+const videoSrc = video ?? appVideo;
+const posterSrc = poster ?? (video ? undefined : appPoster);
 const altText = alt ?? t('website.brand.appPhone.alt');
 const fromSrc = src ? [src] : [];
 const shots = slides.length > 0 ? [...slides] : fromSrc;
@@ -56,52 +67,20 @@ const total = shots.length;
     )}
     {total === 1 && <img class="app-phone-shot" src={shots[0]} alt={altText} loading="lazy" />}
     {total === 0 && (
-      <div class="app-phone-screen">
-        <div class="app-phone-head">
-          <div>
-            <p class="app-phone-title">{t('website.brand.appPhone.tonight')}</p>
-            <p class="app-phone-sub">{t('website.brand.appPhone.nearYou')}</p>
-          </div>
-          <span class="app-phone-avatar"></span>
-        </div>
-
-        <div class="app-phone-card">
-          <div class="app-phone-cover"></div>
-          <div class="app-phone-card-body">
-            <p class="app-phone-card-title">{t('website.brand.appPhone.podTitle')}</p>
-            <p class="app-phone-sub">{t('website.brand.appPhone.podMeta')}</p>
-            <div class="app-phone-card-foot">
-              <div class="app-phone-faces">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="app-phone-join">{t('website.brand.appPhone.join')}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="app-phone-row">
-          <span class="app-phone-thumb is-blue"></span>
-          <div class="app-phone-row-body">
-            <p class="app-phone-row-title">{t('website.brand.appPhone.chatOne')}</p>
-            <p class="app-phone-sub">{t('website.brand.appPhone.chatOneMessage')}</p>
-          </div>
-          <span class="app-phone-badge">2</span>
-        </div>
-
-        <div class="app-phone-row">
-          <span class="app-phone-thumb is-gold"></span>
-          <div class="app-phone-row-body">
-            <p class="app-phone-row-title">{t('website.brand.appPhone.chatTwo')}</p>
-            <p class="app-phone-sub">{t('website.brand.appPhone.chatTwoMessage')}</p>
-          </div>
-        </div>
-
-        <div class="app-phone-tabs">
-          <i class="fa-solid fa-house is-on" aria-hidden="true"></i>
-          <i class="fa-solid fa-compass" aria-hidden="true"></i>
-          <i class="fa-solid fa-comments" aria-hidden="true"></i>
-          <i class="fa-solid fa-user" aria-hidden="true"></i>
-        </div>
+      <div class="app-phone-video" data-app-phone-video>
+        <video
+          class="app-phone-shot"
+          src={videoSrc}
+          poster={posterSrc}
+          muted
+          loop={loop}
+          playsinline
+          preload="none"
+          aria-label={altText}
+        ></video>
+        <button type="button" class="app-phone-play" data-app-phone-play data-pause={t('website.brand.appPhone.pauseVideo')} data-play={t('website.brand.appPhone.playVideo')} aria-label={t('website.brand.appPhone.pauseVideo')}>
+          <i class="fa-solid fa-pause" aria-hidden="true"></i>
+        </button>
       </div>
     )}
   </div>
@@ -163,6 +142,44 @@ const total = shots.length;
       }, INTERVAL_MS);
     }
   }
+
+  // The app's recording plays only while it is on screen. A visitor who asked
+  // for less motion sees its still frame until they press play themselves.
+  for (const box of document.querySelectorAll<HTMLElement>('[data-app-phone-video]')) {
+    const video = box.querySelector('video');
+    const button = box.querySelector<HTMLButtonElement>('[data-app-phone-play]');
+    if (!video || !button) continue;
+    let wanted = !still;
+    let visible = false;
+    const label = () => {
+      // The tour beside the phone reads this to start the next clip only when the visitor wants it playing.
+      box.dataset.playing = String(wanted);
+      button.setAttribute('aria-label', (wanted ? button.dataset.pause : button.dataset.play) ?? '');
+      button.querySelector('i')?.setAttribute('class', `fa-solid ${wanted ? 'fa-pause' : 'fa-play'}`);
+    };
+    const sync = () => {
+      if (wanted && visible) {
+        // A browser that refuses to start it keeps the still frame and shows a play button.
+        video.play().catch(() => {
+          wanted = false;
+          label();
+        });
+      } else video.pause();
+    };
+    label();
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.35 },
+    ).observe(box);
+    button.addEventListener('click', () => {
+      wanted = !wanted;
+      label();
+      sync();
+    });
+  }
 </script>
 
 <style>
@@ -175,35 +192,11 @@ const total = shots.length;
   .app-phone-notch { position: absolute; left: 50%; top: 0; z-index: 2; width: 6rem; height: 1.25rem; transform: translateX(-50%); border-radius: 0 0 1rem 1rem; background: #0f0d13; }
   .app-phone-shot { height: 500px; width: 100%; object-fit: cover; border-radius: 1.7rem; display: block; }
 
-  .app-phone-screen { display: flex; flex-direction: column; gap: .625rem; height: 500px; overflow: hidden; padding: 1.75rem .75rem .75rem; border-radius: 1.7rem; background: var(--color-cream, #faf6f0); }
-  .app-phone-head { display: flex; align-items: center; justify-content: space-between; }
-  .app-phone-title { margin: 0; font-family: var(--font-head, system-ui, sans-serif); font-size: 13px; font-weight: 800; color: var(--color-ink, #16131a); }
-  .app-phone-sub { margin: .1rem 0 0; font-size: 9px; color: var(--color-ink-soft, #4b4651); }
-  .app-phone-avatar { width: 1.75rem; height: 1.75rem; border-radius: 999px; background: color-mix(in srgb, var(--color-primary, #ff5757) 15%, transparent); }
-
-  .app-phone-card { overflow: hidden; border-radius: 1rem; background: var(--color-surface, #fff); box-shadow: 0 1px 3px rgba(22,19,26,.08); }
-  .app-phone-cover { height: 6rem; background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary, #ff5757) 70%, transparent), color-mix(in srgb, var(--color-secondary, #5865f2) 60%, transparent)); }
-  .app-phone-card-body { padding: .625rem; }
-  .app-phone-card-title { margin: 0; font-family: var(--font-head, system-ui, sans-serif); font-size: 11px; font-weight: 800; color: var(--color-ink, #16131a); }
-  .app-phone-card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: .5rem; }
-  .app-phone-faces { display: flex; }
-  .app-phone-faces span { width: 1.25rem; height: 1.25rem; border: 2px solid var(--color-surface, #fff); border-radius: 999px; margin-right: -.375rem; }
-  .app-phone-faces span:nth-child(1) { background: var(--color-tertiary, #ffd166); }
-  .app-phone-faces span:nth-child(2) { background: var(--color-secondary, #5865f2); }
-  .app-phone-faces span:nth-child(3) { background: var(--color-primary, #ff5757); }
-  .app-phone-join { padding: .25rem .625rem; border-radius: 999px; background: var(--color-primary, #ff5757); font-size: 9px; font-weight: 700; color: #fff; }
-
-  .app-phone-row { display: flex; align-items: center; gap: .5rem; padding: .625rem; border-radius: 1rem; background: var(--color-surface, #fff); box-shadow: 0 1px 3px rgba(22,19,26,.08); }
-  .app-phone-thumb { width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 999px; }
-  .app-phone-thumb.is-blue { background: color-mix(in srgb, var(--color-secondary, #5865f2) 25%, transparent); }
-  .app-phone-thumb.is-gold { background: color-mix(in srgb, var(--color-tertiary, #ffd166) 40%, transparent); }
-  .app-phone-row-body { min-width: 0; flex: 1; }
-  .app-phone-row-title { margin: 0; font-family: var(--font-head, system-ui, sans-serif); font-size: 10px; font-weight: 800; color: var(--color-ink, #16131a); }
-  .app-phone-badge { width: 1rem; height: 1rem; border-radius: 999px; background: var(--color-primary, #ff5757); font-size: 8px; font-weight: 700; line-height: 1rem; text-align: center; color: #fff; }
-
-  .app-phone-tabs { display: flex; align-items: center; justify-content: space-around; margin-top: auto; padding: .5rem 0; border-radius: 1rem; background: var(--color-surface, #fff); box-shadow: 0 1px 3px rgba(22,19,26,.08); }
-  .app-phone-tabs i { font-size: 11px; color: var(--color-ink-soft, #4b4651); }
-  .app-phone-tabs i.is-on { color: var(--color-primary, #ff5757); }
+  .app-phone-video { position: relative; }
+  .app-phone-video .app-phone-shot { background: #0f0d13; }
+  .app-phone-play { position: absolute; right: .625rem; bottom: .625rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 999px; background: rgba(15,13,19,.72); color: #fff; font-size: 12px; cursor: pointer; }
+  .app-phone-play:hover { background: rgba(15,13,19,.9); }
+  .app-phone-play:focus-visible { outline: 2px solid var(--color-primary, #ff5757); outline-offset: 2px; }
 
   .app-phone-slider { overflow: hidden; border-radius: 1.7rem; touch-action: pan-y; }
   .app-phone-track { display: flex; transition: transform .5s ease; }

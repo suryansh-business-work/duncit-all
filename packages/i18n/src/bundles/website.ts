@@ -870,6 +870,83 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
           creator: { title: 'For creators', text: 'Creators who bring their audience together in person.' },
           community: { title: 'For communities', text: 'Groups and communities that meet offline.' },
         },
+        /** The café picture on /solutions with a numbered pin on each part of Venue Smart. */
+        scene: {
+          alt: 'A café using Duncit: an AI camera at the door and over the floor, a tablet at the counter, a QR code on a table and orders on the kitchen screen.',
+          hint: 'Tap a number to see what that part does. Each part works on its own, so you can start with one.',
+          // {number}: its number in the picture; {title}: the offering.
+          pin: '{number}: {title}',
+          open: 'See how it works',
+        },
+        /** The Venue Studio explainer videos (Apps portal > Learnings). */
+        videos: {
+          kicker: 'Watch',
+          title: 'See it working in a café',
+          text: 'Short videos from the Venue Studio app. Press play, then pick the next one from the list.',
+          list: 'Videos',
+          all: 'All Venue Studio videos',
+        },
+        /** The Venue insights screen, shown as an illustration. */
+        insights: {
+          kicker: 'Your numbers',
+          title: 'Know how your day is going',
+          text: 'What the counter, the tables and the cameras see comes together on one screen.',
+          alt: 'The Venue insights screen in Duncit Partners: people inside, visitors today, tables in use, sales today, a live camera view, the table plan and the orders waiting.',
+          note: 'An illustration of the Venue insights screen. Your own venue shows your own numbers.',
+          points: {
+            visitors: { title: 'Who came in', text: 'How many people walked in today and how many are inside right now.' },
+            tables: { title: 'Which tables are free', text: 'Every table on one plan: taken in red, free in grey.' },
+            sales: { title: 'What you sold', text: "Today's sales so far and how the day compares with yesterday." },
+            orders: { title: 'Orders waiting', text: 'Which table is waiting and for how long, so nobody is forgotten.' },
+          },
+        },
+        /** How a venue gets started, above the plans and features cards. */
+        start: {
+          kicker: 'Getting started',
+          title: 'Start in four steps',
+          text: 'Sign up free, pick the plan that fits, and switch on what you need.',
+        },
+        /** One offering's own page. */
+        detail: {
+          howTitle: 'How it works',
+          howText: 'Step by step, the way it happens in your venue.',
+          // {title}: the offering.
+          screenAlt: '{title} in the Venue Studio app',
+          screenNote: 'The real Venue Studio app, recorded with a demo café.',
+          sceneTitle: 'Where it fits in your café',
+          sceneText: 'The same café as on the solutions page, closer up.',
+          // {title}: the offering.
+          sceneCaption: '{title} works right here.',
+          sceneLink: 'See the whole café',
+          planKicker: 'Comes with the plan',
+          // {plan}: the plan's name.
+          planText: 'Part of the {plan} plan and every plan above it. Buy it in the Venue Studio app, or ask us and we will set it up with you.',
+          seePlans: 'See all plans',
+          relatedTitle: 'Goes well with',
+          relatedText: 'Other parts of Venue Smart that work together with this one.',
+        },
+      },
+      /** "Contact for purchase" on the venue plans: the dialog and its form. */
+      planRequest: {
+        open: 'Contact for purchase',
+        kicker: 'Buy a plan',
+        title: 'Talk to our venues team',
+        intro: 'Tell us a little about your venue. We will call or email you to set up your plan.',
+        plan: 'Plan',
+        name: 'Your name',
+        phone: 'Mobile number',
+        phoneHint: 'A 10-digit Indian mobile number',
+        email: 'Email',
+        description: 'What do you need?',
+        descriptionHint: 'For example: one café, 12 tables, we want billing and table QR.',
+        send: 'Send request',
+        sending: 'Sending…',
+        sent: 'Sent',
+        failed: 'We could not send your request.',
+        failedRetry: 'We could not send your request. Please try again.',
+        doneTitle: 'Thank you, we have your request',
+        doneText: 'We have emailed you a copy. Our venues team will get in touch soon.',
+        close: 'Close',
       },
       /** duncit.com/solutions — the studio apps, one card each, with the stores each one is live on. */
       studioApps: {
@@ -1746,25 +1823,24 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         failedRetry: 'Network hiccup — please try again.',
       },
       /**
-       * The illustrated phone on the marketing heroes.
-       *
-       * It draws the app's own layout rather than a screenshot, so the sample
-       * pod and the sample chat are copy a visitor reads — in a Hindi build
-       * they should be Hindi, like everything around them.
+       * The phone on the marketing heroes: the app's real screens, or a short
+       * recording of the real app with a button to pause it.
        */
       appPhone: {
         alt: 'The Duncit app',
-        tonight: 'Tonight',
-        nearYou: '3 pods near you',
-        podTitle: 'Sunset football, 6pm',
-        podMeta: 'Turf 9 · 4 spots left',
-        join: 'Join',
-        chatOne: 'Weekend crew',
-        chatOneMessage: 'See you at 6! 🔥',
-        chatTwo: 'Board game night',
-        chatTwoMessage: 'Anyone bringing snacks?',
+        pauseVideo: 'Pause the app video',
+        playVideo: 'Play the app video',
         slideAlt: 'Duncit app screen {index} of {total}',
         goToSlide: 'Show app screen {index} of {total}',
+      },
+      /** The three steps beside the phone, each playing a short clip of the real app. */
+      appTour: {
+        label: 'The Duncit app in three steps',
+        steps: {
+          discover: { title: 'Find a plan near you', text: 'Workshops, games and meetups around you, every day.' },
+          pod: { title: 'See who is going', text: 'The place, the time, the people and the price, before you book.' },
+          book: { title: 'Book your spot', text: 'Pay in the app and your ticket is ready.' },
+        },
       },
       newsletter: {
         placeholder: 'you@example.com',

@@ -6,9 +6,11 @@ import PhotoCard from './PhotoCard.astro';
 
 interface Props {
   item: SolutionItem;
+  /** Its numbered pin in the café picture, on /solutions. */
+  scene?: { number: number; slug: string };
 }
 
-const { item } = Astro.props;
+const { item, scene } = Astro.props;
 ---
 
-<PhotoCard href={solutionPath(item)} title={item.title} text={item.summary} image={item.image_url} comingSoon={item.coming_soon} />
+<PhotoCard href={solutionPath(item)} title={item.title} text={item.summary} image={item.image_url} comingSoon={item.coming_soon} scene={scene} />

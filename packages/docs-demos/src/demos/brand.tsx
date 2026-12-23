@@ -28,9 +28,17 @@ export default defineDemos('brand', [
         },
         {
           name: 'AppDownload.astro',
-          renders: 'The store badges, pointed at the live listings (blank = "Coming soon"), plus an optional webUrl door to the mWeb app.',
+          renders:
+            'The store badges, pointed at the live listings (blank = "Coming soon") or, given mainSiteUrl, at its /android and /ios short links (appStoreHref in app-store-links), plus an optional webUrl door to the mWeb app and the AppTour beside them.',
         },
-        { name: 'AppPhone.astro', renders: 'The phone mockup used on landing hero sections.' },
+        {
+          name: 'AppPhone.astro',
+          renders: 'The phone: the real screens from Tech > Store Listing > Websites as a carousel, else one screenshot, else a muted recording of the real app (video/poster props) with a pause button that plays only while on screen.',
+        },
+        {
+          name: 'AppTour.astro',
+          renders: 'The Duncit app in three steps (find a plan, see who is going, book): three step cards beside the phone; each plays its real recording, then moves on to the next.',
+        },
         {
           name: 'EarnShowcase.astro',
           renders:
@@ -75,6 +83,11 @@ export default defineDemos('brand', [
           name: 'cms-block',
           renders:
             'cmsBlockProps / CMS_BLOCKS — the data-cms-block + data-cms-props markers on Newsletter, ReelSlider, EarnShowcase, AppDownload, SocialLinks and PolicyStrip.',
+        },
+        {
+          name: 'widgets/plan-request',
+          renders:
+            '"Contact for purchase" on the venue plans: any [data-plan-request="<plan>"] opens the one dialog with that plan chosen; submitVenuePlanRequest lands in Venues portal > Plan requests, alerts Slack and emails the visitor a copy.',
         },
         {
           name: 'CareersApply.astro + ApplyButton.astro',

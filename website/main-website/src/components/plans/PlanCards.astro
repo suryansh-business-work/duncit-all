@@ -2,12 +2,15 @@
 // The four venue plans side by side: the yearly price, what each adds to the
 // plan before it, a look at that, and the way in. A feature still switched off carries a
 // "Coming soon" mark, which the site's server takes out the minute it is on.
+// A paid plan can also be bought by talking to the venues team: its "Contact
+// for purchase" opens the page's PlanRequestDialog.
 import { VENUE_PLAN_KEYS, VENUE_SMART_FLAGS, planOwnFeatures, venuePlanRank, venuePlanRupees, type VenuePlanOffer } from '@duncit/utils';
 import PillLink from '../page/PillLink.astro';
 import { urlConfigs } from '../../config/url-configs';
 import { PLAN_THUMB_SIZE, planThumb } from '../../lib/venue-features';
 import { getTranslator } from '../../lib/i18n';
 import ComingSoon from './ComingSoon.astro';
+import PlanRequestButton from './PlanRequestButton.astro';
 
 interface Props {
   offers: VenuePlanOffer[];
@@ -57,6 +60,7 @@ const studioPlans = `${urlConfigs.partnersAppUrl}/venues/plans`;
             label={offer.plan === 'FREE' ? t('venuePlans.page.register') : t('venuePlans.actions.buy', { vars: { plan: name(offer.plan) } })}
             variant={offer.plan === featured ? 'primary' : 'ink'}
           />
+          {offer.plan !== 'FREE' && <PlanRequestButton plan={offer.plan} class="-mt-2" />}
           <div>
             {below && <p class="mb-3 font-head text-sm font-extrabold text-ink">{t('venuePlans.everythingIn', { vars: { plan: name(below) } })}</p>}
             <ul class="flex flex-col gap-2.5">

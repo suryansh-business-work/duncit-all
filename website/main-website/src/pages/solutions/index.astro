@@ -1,28 +1,42 @@
 ---
 // duncit.com/solutions — every offering from the Website portal (content type
-// SOLUTIONS), listed by who it is for: venues, hosts, club admins, creators
-// and communities. Audiences with nothing yet share one short "on the way"
-// list, so the page stays brief and still says who is next.
+// SOLUTIONS), listed by who it is for. Venues come first and get the most: the
+// café picture with a numbered pin on each part of Venue Smart, the Venue Studio
+// explainer videos (Apps portal > Learnings), the insights screen, and the four
+// steps to start with a plan. Audiences with nothing yet share one short
+// "on the way" list, so the page stays brief and still says who is next.
 import { PARTNER_MCP_PAGE_PATH, VENUE_KIT_SOLUTION_SLUG, VENUE_PLANS_PATH, groupSolutions } from '@duncit/utils';
 import PageLayout from '../../layouts/PageLayout.astro';
 import Block from '../../components/page/Block.astro';
 import CtaBand from '../../components/page/CtaBand.astro';
 import PillLink from '../../components/page/PillLink.astro';
+import PlanSteps from '../../components/plans/PlanSteps.astro';
+import CafeScene from '../../components/solutions/CafeScene.astro';
+import ExplainerVideos from '../../components/solutions/ExplainerVideos.astro';
+import InsightsShowcase from '../../components/solutions/InsightsShowcase.astro';
 import PhotoCard from '../../components/solutions/PhotoCard.astro';
 import SolutionCard from '../../components/solutions/SolutionCard.astro';
 import StudioApps from '../../components/solutions/StudioApps.astro';
 import { VENUE_FEATURES_PATH } from '../../lib/venue-features';
-import { fetchSolutions, fetchStudioApps } from '../../lib/site-data';
+import { scenePins } from '../../lib/solution-scene';
+import { fetchAppVideos, fetchSolutions, fetchStudioApps } from '../../lib/site-data';
 import { getTranslator } from '../../lib/i18n';
 
 const { t } = await getTranslator();
 const s = (key: string) => t(`website.main.solutions.${key}`);
 // The Venue Kit is part of the Smart plan, so the plans card stands in for it.
-const groups = groupSolutions((await fetchSolutions()).filter((item) => item.slug !== VENUE_KIT_SOLUTION_SLUG));
+const solutions = (await fetchSolutions()).filter((item) => item.slug !== VENUE_KIT_SOLUTION_SLUG);
+const groups = groupSolutions(solutions);
 // Venues always have the plans; any other audience waits for its first offering.
 const open = groups.filter((group) => group.audience === 'VENUE' || group.categories.length > 0);
 const waiting = groups.filter((group) => !open.includes(group));
-const studioApps = await fetchStudioApps();
+const [studioApps, venueVideos] = await Promise.all([fetchStudioApps(), fetchAppVideos('venue')]);
+// The number each offering wears in the café picture, for its card.
+const sceneNumbers = new Map(scenePins(solutions).map((pin) => [pin.item.slug, pin.number]));
+const sceneOf = (slug: string) => {
+  const number = sceneNumbers.get(slug);
+  return number ? { number, slug } : undefined;
+};
 ---
 
 <PageLayout
@@ -35,23 +49,41 @@ const studioApps = await fetchStudioApps();
 >
   {
     open.map((group) => (
-      <Block id={group.key} title={s(`audiences.${group.key}.title`)} text={s(`audiences.${group.key}.text`)}>
-        {group.audience === 'VENUE' && (
-          <ul data-reveal-group class="grid gap-5 sm:grid-cols-2">
-            <PhotoCard as="h3" href={VENUE_PLANS_PATH} title={t('venuePlans.page.heading')} text={t('venuePlans.page.intro')} image="/venue-plans/counter.webp" />
-            <PhotoCard as="h3" href={VENUE_FEATURES_PATH} title={t('venuePlans.featuresPage.heading')} text={t('venuePlans.featuresPage.intro')} image="/venue-plans/tables.webp" />
-            <PhotoCard as="h3" href={PARTNER_MCP_PAGE_PATH} title={t('website.mcp.heading')} text={t('website.mcp.intro')} image="/venue-plans/ai.webp" />
-          </ul>
+      <>
+        <Block id={group.key} title={s(`audiences.${group.key}.title`)} text={s(`audiences.${group.key}.text`)}>
+          {group.audience === 'VENUE' && <CafeScene items={solutions} />}
+          {group.categories.map((category) => (
+            <div class="mt-12 first:mt-0">
+              <h3 data-reveal class="mb-5 font-head text-2xl font-extrabold tracking-tight text-ink">{category.name}</h3>
+              <ul data-reveal-group class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {category.items.map((item) => <SolutionCard item={item} scene={sceneOf(item.slug)} />)}
+              </ul>
+            </div>
+          ))}
+        </Block>
+
+        {group.audience === 'VENUE' && venueVideos.length > 0 && (
+          <Block id="videos" kicker={t('website.main.solutions.videos.kicker')} title={t('website.main.solutions.videos.title')} text={t('website.main.solutions.videos.text')}>
+            <ExplainerVideos videos={venueVideos} appId="venue" />
+          </Block>
         )}
-        {group.categories.map((category) => (
-          <div class="mt-10 first:mt-0">
-            <h3 data-reveal class="mb-5 font-head text-2xl font-extrabold tracking-tight text-ink">{category.name}</h3>
-            <ul data-reveal-group class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {category.items.map((item) => <SolutionCard item={item} />)}
-            </ul>
-          </div>
-        ))}
-      </Block>
+
+        {group.audience === 'VENUE' && (
+          <>
+            <Block id="insights" kicker={t('website.main.solutions.insights.kicker')} title={t('website.main.solutions.insights.title')} text={t('website.main.solutions.insights.text')}>
+              <InsightsShowcase />
+            </Block>
+            <Block id="start" kicker={t('website.main.solutions.start.kicker')} title={t('website.main.solutions.start.title')} text={t('website.main.solutions.start.text')}>
+              <PlanSteps />
+              <ul data-reveal-group class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <PhotoCard as="h3" href={VENUE_PLANS_PATH} title={t('venuePlans.page.heading')} text={t('venuePlans.page.intro')} image="/venue-plans/counter.webp" />
+                <PhotoCard as="h3" href={VENUE_FEATURES_PATH} title={t('venuePlans.featuresPage.heading')} text={t('venuePlans.featuresPage.intro')} image="/venue-plans/tables.webp" />
+                <PhotoCard as="h3" href={PARTNER_MCP_PAGE_PATH} title={t('website.mcp.heading')} text={t('website.mcp.intro')} image="/venue-plans/ai.webp" />
+              </ul>
+            </Block>
+          </>
+        )}
+      </>
     ))
   }
 

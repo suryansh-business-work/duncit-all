@@ -255,6 +255,27 @@ describe('fetchSolutions', () => {
   });
 });
 
+describe('fetchAppVideos', () => {
+  const video = { id: 'v1', title: 'Venue Studio: table QR', video_url: 'https://cdn.test/v1.mp4', audio_versions: [] };
+
+  it('asks for the first page of one app\'s Learning videos and serves their rows', async () => {
+    fetchMock.mockResolvedValue(ok({ publicAppVideos: { rows: [video] } }));
+    expect(await siteData.fetchAppVideos('venue')).toEqual([video]);
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.query).toContain('publicAppVideos(app_id: $app_id');
+    expect(body.variables).toEqual({ app_id: 'venue', page: 1, page_size: 6 });
+  });
+
+  it('is empty when the API cannot be reached, answers with errors, or has no list', async () => {
+    fetchMock.mockRejectedValueOnce(new Error('offline'));
+    expect(await siteData.fetchAppVideos('venue')).toEqual([]);
+    fetchMock.mockResolvedValueOnce(ok(null, [{ message: 'boom' }]));
+    expect(await siteData.fetchAppVideos('host')).toEqual([]);
+    fetchMock.mockResolvedValueOnce(ok({ publicAppVideos: null }));
+    expect(await siteData.fetchAppVideos('club')).toEqual([]);
+  });
+});
+
 describe('fetchStudioApps', () => {
   const VENUE = {
     studio: 'venue',

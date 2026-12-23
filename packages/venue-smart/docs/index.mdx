@@ -1,6 +1,6 @@
 ---
 name: '@duncit/venue-smart'
-summary: 'Venue Smart on the web as a venue owner works it — tables and table QR, paired devices, cameras, insights, the counter POS, the kitchen board and POS settings — as one MUI set the Partners console and mWeb both mount.'
+summary: 'Venue Smart on the web as a venue owner works it — tables and table QR, paired devices, cameras, insights, the counter POS, the kitchen board, POS settings and reviews and ratings — as one MUI set the Partners console and mWeb both mount.'
 category: 'domain'
 zeroDeps: false
 frameworkFree: false
@@ -16,7 +16,7 @@ exports: []
 # @duncit/venue-smart
 
 Venue Smart's web screens. Each area is its own subpath export so a page loads only what it shows:
-`/tables`, `/devices`, `/cameras`, `/insights`, `/live-desk`, `/pos`, `/kitchen`, `/pos-settings`, `/plans`, and `/common` for the frame they share.
+`/tables`, `/devices`, `/cameras`, `/insights`, `/live-desk`, `/pos`, `/kitchen`, `/pos-settings`, `/plans`, `/reputation`, and `/common` for the frame they share.
 The native twins (Tamagui) live in the Venue Studio app; both read the same server operations, flags (`VENUE_SMART_FLAGS`), rules (`@duncit/forms/schemas`, `@duncit/regex`) and copy keys.
 
 The floor plan counts its tables by status and says how long each has been so. A table's page shows its open bill; View order is the place `{ to: 'bill', id, venueId }`, which `venueSmartPath` maps to `/venues/smart/pos?venue=…&bill=…`. The counter's host reads it back with `venueSmartBillOf(params, venueId)` and passes it as `VenueSmartPos`'s `openBillId`.
@@ -37,3 +37,5 @@ The connection card under the cameras (Automatic, Only our Wi-Fi, Off) is the sa
 On a camera's page the owner renames it, changes a network camera's address (`CameraAddressForm`: the add form's address rules; its line, zones and counts stay) or deletes it.
 A door camera can be made the main one of its door; a table's "taken" and "free" waiting times are set next to its box.
 A network camera's stream is picked by maker and quality (`@duncit/utils` venue-smart-streams) or typed, and several channels of one recorder are added in one go, skipping those already there.
+
+`/reputation` holds Reviews & ratings (`VenueSmartReputation`, at `/venues/smart/reputation` on the Partners console and mWeb). Its tabs follow the URL (`selectedtab`): Overview (the Duncit rating and the Google rating side by side, never added together, with QR scans, complaints and AI improvement ideas), Google reviews (read live from Google, filtered by stars or unanswered; a reply, written or drafted with AI, waits in Approvals), Approvals (only the venue posts a reply on Google; Duncit staff are refused), Duncit feedback (20 a page, complaints with status, assignee and internal notes), Review QR (one QR per placement that offers both Google and Duncit feedback, with Download, Print and Copy link) and Settings (place ID, AI switch, brand voice, default tone, complaints). Google numbers show only while `showsGoogleNumbers(state)` is true. The Partners page passes `googleReturn` from the `?google=` the Google sign-in sends back to, and the toast says how it went. The calls send no device session; the AI parts need both the `REPUTATION_AI` flag and the venue's own AI switch.

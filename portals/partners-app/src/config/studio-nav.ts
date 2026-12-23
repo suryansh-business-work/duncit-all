@@ -59,6 +59,7 @@ const OPTION_NAV_ICON: Readonly<Record<StudioOptionIcon, string>> = {
   tables: 'menuBook',
   devices: 'installMobile',
   cameras: 'movie',
+  reviews: 'feedback',
 };
 
 /** Each menu group's glyph in the sidebar. */

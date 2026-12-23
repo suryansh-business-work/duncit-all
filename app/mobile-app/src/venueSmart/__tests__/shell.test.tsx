@@ -8,6 +8,7 @@ import { CamerasScreen } from '../cameras/CamerasScreen';
 import { DevicesScreen } from '../devices/DevicesScreen';
 import { InsightsScreen } from '../insights/InsightsScreen';
 import { PosSettingsScreen } from '../pos/PosSettingsScreen';
+import { ReputationScreen } from '../reputation/ReputationScreen';
 import {
   VenueSmartFloorScreen,
   VenueSmartKitchenScreen,
@@ -28,6 +29,7 @@ import { ORDERS_SCREENS } from '../orders/routes';
 import { PLANS_SCREENS } from '../plans/routes';
 import { VenuePlansScreen } from '../plans/VenuePlansScreen';
 import { POS_SCREENS } from '../pos/routes';
+import { REPUTATION_SCREENS } from '../reputation/routes';
 import { TABLES_SCREENS } from '../tables/routes';
 
 let mockFlags: { key: string; enabled: boolean }[] | undefined;
@@ -79,6 +81,12 @@ const ENTRY_SCREENS: readonly [string, ComponentType, string, string][] = [
   ['Phones and tablets', DevicesScreen, VENUE_SMART_FLAGS.DEVICES, 'venue-smart-devices-screen'],
   ['Cameras', CamerasScreen, VENUE_SMART_FLAGS.PHONE_CAMERAS, 'venue-smart-cameras-screen'],
   ['Reports', InsightsScreen, VENUE_SMART_FLAGS.REPORTS, 'venue-smart-insights-screen'],
+  [
+    'Reviews & ratings',
+    ReputationScreen,
+    VENUE_SMART_FLAGS.REPUTATION,
+    'venue-smart-reputation-screen',
+  ],
   ['POS settings', PosSettingsScreen, VENUE_SMART_FLAGS.POS, 'venue-smart-pos-settings-screen'],
 ];
 
@@ -163,6 +171,7 @@ it('registers the stack screens of every feature folder once, with no route name
     DEVICES_SCREENS,
     CAMERAS_SCREENS,
     INSIGHTS_SCREENS,
+    REPUTATION_SCREENS,
     PLANS_SCREENS,
   ];
   const names = folders.flatMap((screens) => Object.keys(screens));
@@ -180,6 +189,7 @@ it('registers the stack screens of every feature folder once, with no route name
       'VenueSmartCameras',
       'VenueSmartDevices',
       'VenueSmartInsights',
+      'VenueSmartReputation',
       'VenueSmartPosSettings',
       'VenuePlans',
     ]),

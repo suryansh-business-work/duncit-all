@@ -52,4 +52,6 @@ export const STUDIO_OPTION_ICON: Readonly<Record<StudioOptionIcon, ProfileIconKe
   tables: 'menu',
   devices: 'settings',
   cameras: 'monitoring',
+  // Reputation: the badge's star, the nearest the drawer has.
+  reviews: 'badges',
 };

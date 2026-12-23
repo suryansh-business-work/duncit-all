@@ -3,7 +3,9 @@ import { useFloorCopy } from '@duncit/venue-smart/common';
 import { VenueSmartCamera, VenueSmartCameras } from '@duncit/venue-smart/cameras';
 import { VenueSmartDevices } from '@duncit/venue-smart/devices';
 import { VenueSmartInsights } from '@duncit/venue-smart/insights';
+import { useReputationCopy, VenueSmartReputation } from '@duncit/venue-smart/reputation';
 import { VenueSmartTable, VenueSmartTables } from '@duncit/venue-smart/tables';
+import { useTabParamValue } from '@duncit/tabs';
 import DateField from '../../components/DateField';
 import DetailFrame from './DetailFrame';
 import SmartFrame from './SmartFrame';
@@ -74,6 +76,18 @@ export function VenueSmartInsightsPage() {
   return (
     <SmartFrame option="smart-insights" info={t('venueSmartWebFloor.nav.insightsHint')}>
       {(venueId) => <VenueSmartInsights venueId={venueId} DateField={DateField} {...host} />}
+    </SmartFrame>
+  );
+}
+
+/** /venues/smart/reputation: Reviews & ratings for the picked venue (@duncit/venue-smart/reputation); its section lives in the URL. */
+export function VenueSmartReputationPage() {
+  const { t } = useReputationCopy();
+  const host = useVenueSmartHost();
+  const sectionTab = useTabParamValue();
+  return (
+    <SmartFrame option="smart-reputation" info={t('venueReputation.hint')}>
+      {(venueId) => <VenueSmartReputation venueId={venueId} {...host} sectionTab={sectionTab} />}
     </SmartFrame>
   );
 }

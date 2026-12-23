@@ -39,6 +39,7 @@ const ALL = on(
   VENUE_SMART_FLAGS.TABLES,
   VENUE_SMART_FLAGS.TABLE_QR,
   VENUE_SMART_FLAGS.PHONE_CAMERAS,
+  VENUE_SMART_FLAGS.REPUTATION,
 );
 const HOME = {
   venueTodaySummary: {
@@ -152,6 +153,7 @@ describe('VenueSmartHome', () => {
     expect(screen.queryByTestId('venue-smart-home-tableQr')).toBeNull();
     expect(screen.queryByTestId('venue-smart-home-cameras')).toBeNull();
     expect(screen.queryByTestId('venue-smart-home-reports')).toBeNull();
+    expect(screen.queryByTestId('venue-smart-home-reputation')).toBeNull();
   });
 
   it('opens each quick link’s own screen', () => {
@@ -161,11 +163,13 @@ describe('VenueSmartHome', () => {
     fireEvent.press(screen.getByLabelText('Table QR'));
     fireEvent.press(screen.getByLabelText('Cameras'));
     fireEvent.press(screen.getByLabelText('Reports'));
+    fireEvent.press(screen.getByLabelText('Reviews & ratings'));
     expect(mockNavigate.mock.calls).toEqual([
       ['VenueFoodMenu'],
       ['VenueSmartFloor'],
       ['VenueSmartCameras'],
       ['VenueSmartInsights'],
+      ['VenueSmartReputation'],
     ]);
   });
 

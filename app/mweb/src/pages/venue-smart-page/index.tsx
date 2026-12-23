@@ -6,12 +6,13 @@ import {
   VenueSmartCamerasPage,
   VenueSmartDevicesPage,
   VenueSmartInsightsPage,
+  VenueSmartReputationPage,
   VenueSmartTablePage,
   VenueSmartTablesPage,
 } from './floorPages';
 
 /** The Venue Smart pages mWeb draws — the Studio catalogue's `smart` group, plus one table's and one camera's own page, and the plans. */
-export type VenueSmartTool = 'plans' | 'pos' | 'kitchen' | 'pos-settings' | 'tables' | 'table' | 'devices' | 'cameras' | 'camera' | 'insights';
+export type VenueSmartTool = 'plans' | 'pos' | 'kitchen' | 'pos-settings' | 'tables' | 'table' | 'devices' | 'cameras' | 'camera' | 'insights' | 'reputation';
 
 const PAGES: Readonly<Record<VenueSmartTool, ComponentType>> = {
   plans: VenuePlansPage,
@@ -24,11 +25,12 @@ const PAGES: Readonly<Record<VenueSmartTool, ComponentType>> = {
   cameras: VenueSmartCamerasPage,
   camera: VenueSmartCameraPage,
   insights: VenueSmartInsightsPage,
+  reputation: VenueSmartReputationPage,
 };
 
 /**
  * Venue Options → Venue Smart: the counter POS, kitchen board, POS settings,
- * tables, devices, cameras and insights for the selected venue — the same
+ * tables, devices, cameras, insights and reviews & ratings for the selected venue — the same
  * tools the Partners console mounts (@duncit/venue-smart). Each tool gates its
  * own Venue Smart flag, so a switched-off feature shows its off state.
  */

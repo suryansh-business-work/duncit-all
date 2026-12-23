@@ -11,6 +11,7 @@ export type MoreTarget =
         | 'VenueSmartCameras'
         | 'VenueSmartDevices'
         | 'VenueSmartInsights'
+        | 'VenueSmartReputation'
         | 'VenueSmartPosSettings'
         | 'VenuePlans';
     }
@@ -54,6 +55,14 @@ export const MORE_ROWS: readonly MoreRow[] = [
     icon: 'insights',
     target: { stack: 'VenueSmartInsights' },
     shown: (isOn) => isOn(VENUE_SMART_FLAGS.REPORTS),
+  },
+  {
+    key: 'reputation',
+    labelKey: 'venueReputation.title',
+    hintKey: 'venueReputation.hint',
+    icon: 'reviews',
+    target: { stack: 'VenueSmartReputation' },
+    shown: (isOn) => isOn(VENUE_SMART_FLAGS.REPUTATION),
   },
   {
     key: 'pos-settings',

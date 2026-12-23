@@ -35,6 +35,7 @@ import WorkOutlineOutlined from '@mui/icons-material/WorkOutlineOutlined';
 import VolunteerActivismOutlined from '@mui/icons-material/VolunteerActivismOutlined';
 import PointOfSaleOutlined from '@mui/icons-material/PointOfSaleOutlined';
 import TableRestaurantOutlined from '@mui/icons-material/TableRestaurantOutlined';
+import ReviewsOutlined from '@mui/icons-material/ReviewsOutlined';
 import VideocamOutlined from '@mui/icons-material/VideocamOutlined';
 import type { StudioOptionIcon } from '@duncit/utils';
 
@@ -77,4 +78,5 @@ export const STUDIO_OPTION_ICONS: Readonly<Record<StudioOptionIcon, SvgIconCompo
   tables: TableRestaurantOutlined,
   devices: DevicesOutlined,
   cameras: VideocamOutlined,
+  reviews: ReviewsOutlined,
 };

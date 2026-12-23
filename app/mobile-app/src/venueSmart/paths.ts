@@ -24,5 +24,6 @@ export const VENUE_SMART_PATHS: Readonly<Record<keyof VenueSmartStackParamList, 
   VenueSmartCameraLine: 'venues/smart/cameras/:id/line',
   VenueSmartTableZones: 'venues/smart/cameras/:id/zones',
   VenueSmartInsights: 'venues/smart/insights',
+  VenueSmartReputation: 'venues/smart/reputation',
   VenuePlans: 'venues/plans',
 };

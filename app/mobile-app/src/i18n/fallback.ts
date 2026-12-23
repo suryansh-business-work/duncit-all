@@ -39,11 +39,13 @@ import {
   NATIVE_BRAND_STUDIO_SLICE,
   STUDIO_APP_BUNDLE,
   VENUE_PLANS_BUNDLE,
+  VENUE_FEEDBACK_BUNDLE,
   VENUE_SMART_BUNDLE,
   VENUE_SMART_CAMERAS_BUNDLE,
   VENUE_SMART_FLOOR_BUNDLE,
   VENUE_SMART_ORDERS_BUNDLE,
   VENUE_SMART_POS_BUNDLE,
+  VENUE_REPUTATION_BUNDLE,
   type NestedCatalogue,
   type Translator,
 } from '@duncit/i18n';
@@ -132,8 +134,13 @@ export const NATIVE_FALLBACK: NestedCatalogue = {
   ...VENUE_SMART_ORDERS_BUNDLE,
   ...VENUE_SMART_FLOOR_BUNDLE,
   ...VENUE_SMART_CAMERAS_BUNDLE,
+  // venueReputation.*: Reviews & ratings, the same keys the Partners console and mWeb pages read.
+  ...VENUE_REPUTATION_BUNDLE,
   // venuePlans.*: what each venue plan is called and gives, as the web pages say it.
   ...VENUE_PLANS_BUNDLE,
+  // venueFeedback.*: a guest's review landing, Duncit feedback form, Duncit
+  // rating and feedback history — the same keys mWeb renders.
+  ...VENUE_FEEDBACK_BUNDLE,
 };
 
 /**

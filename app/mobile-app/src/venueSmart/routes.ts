@@ -7,6 +7,7 @@ import { TABLES_SCREENS, type TablesStackParamList } from './tables/routes';
 import { DEVICES_SCREENS, type DevicesStackParamList } from './devices/routes';
 import { CAMERAS_SCREENS, type CamerasStackParamList } from './cameras/routes';
 import { INSIGHTS_SCREENS, type InsightsStackParamList } from './insights/routes';
+import { REPUTATION_SCREENS, type ReputationStackParamList } from './reputation/routes';
 import { withVenuePlan } from './plans/PlanGate';
 import { PLANS_SCREENS, type PlansStackParamList } from './plans/routes';
 import { withVenuePick } from './shared/VenuePick';
@@ -18,6 +19,7 @@ export type VenueSmartStackParamList = OrdersStackParamList &
   DevicesStackParamList &
   CamerasStackParamList &
   InsightsStackParamList &
+  ReputationStackParamList &
   PlansStackParamList;
 
 /** Every Venue Smart stack screen, by route name. Each screen checks its own feature flag. */
@@ -29,6 +31,7 @@ export const VENUE_SMART_SCREENS: Readonly<Record<keyof VenueSmartStackParamList
     ...DEVICES_SCREENS,
     ...CAMERAS_SCREENS,
     ...INSIGHTS_SCREENS,
+    ...REPUTATION_SCREENS,
     ...PLANS_SCREENS,
   };
 

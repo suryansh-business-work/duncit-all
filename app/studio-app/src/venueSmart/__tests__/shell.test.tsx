@@ -41,6 +41,7 @@ describe('More', () => {
       VENUE_SMART_FLAGS.NETWORK_CAMERAS,
       VENUE_SMART_FLAGS.DEVICES,
       VENUE_SMART_FLAGS.REPORTS,
+      VENUE_SMART_FLAGS.REPUTATION,
       VENUE_SMART_FLAGS.POS,
     );
     renderWithProviders(<MoreTabScreen />);
@@ -51,6 +52,13 @@ describe('More', () => {
     expect(mockNavigate).toHaveBeenLastCalledWith('VenueSmartDevices');
     fireEvent.press(screen.getByTestId('venue-smart-more-insights'));
     expect(mockNavigate).toHaveBeenLastCalledWith('VenueSmartInsights');
+    expect(
+      screen.getByText(
+        'Duncit feedback, your Google reviews, review QR codes and complaints in one place',
+      ),
+    ).toBeTruthy();
+    fireEvent.press(screen.getByTestId('venue-smart-more-reputation'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('VenueSmartReputation');
     fireEvent.press(screen.getByTestId('venue-smart-more-pos-settings'));
     expect(mockNavigate).toHaveBeenLastCalledWith('VenueSmartPosSettings');
   });
@@ -63,6 +71,7 @@ describe('More', () => {
       'cameras',
       'devices',
       'insights',
+      'reputation',
       'pos-settings',
     ]);
   });
@@ -80,6 +89,7 @@ describe('More', () => {
       'cameras',
       'devices',
       'insights',
+      'reputation',
       'pos-settings',
       'plans',
       'studio',

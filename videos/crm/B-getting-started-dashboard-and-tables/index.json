@@ -1,0 +1,1953 @@
+{
+ "portal": "crm",
+ "playlist": {
+  "letter": "B",
+  "name": "Getting started: dashboard and tables"
+ },
+ "videos": [
+  {
+   "id": "CRM-007",
+   "playlist": "B",
+   "order": 1,
+   "path": "B-getting-started-dashboard-and-tables/CRM-007",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Dashboard: Your recent activity card",
+    "hi": "डैशबोर्ड: आपकी हाल की गतिविधि"
+   },
+   "duration_seconds": {
+    "en": 101.33,
+    "hi": 106.87
+   },
+   "summary": {
+    "en": "Your own calls, stage moves and manual logs for Today, a day, a month, three months, a year or custom dates, plus the MCP prompt for the same numbers.",
+    "hi": "आपकी अपनी कॉल, stage बदलाव और मैनुअल लॉग: Today, एक दिन, महीना, तीन महीने, साल या custom तारीख़ें, और वही आँकड़े देने वाला MCP प्रॉम्प्ट।"
+   },
+   "tags": [
+    "CRM",
+    "dashboard",
+    "recent activity",
+    "calls",
+    "stage changes",
+    "manual logs",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_my_activity",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.07,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.24,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.65,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 79,
+      "time": "1:18",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 94.52,
+      "time": "1:34",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.02,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.58,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.56,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.96,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 100.36,
+      "time": "1:40",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Your recent activity card: what it counts",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why the card exists: see your own work without asking a manager",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Calls made, Lead status changes, Manual logs and Day by day",
+      "start": 38,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Period tabs: Today, Date, Month, Last 3 months, Year, Custom",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: how many calls and stage moves did I do (crm_crm_my_activity)",
+      "start": 79.3,
+      "time": "1:19",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Your recent activity कार्ड: क्या गिनता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कार्ड क्यों है: अपना काम बिना मैनेजर से पूछे देखना",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Calls made, Lead status changes, Manual logs और Day by day",
+      "start": 39.9,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "समय के टैब: Today, Date, Month, Last 3 months, Year, Custom",
+      "start": 65.2,
+      "time": "1:05",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: मैंने कितनी कॉल और stage बदलाव किए (crm_crm_my_activity)",
+      "start": 85.3,
+      "time": "1:25",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-008",
+   "playlist": "B",
+   "order": 3,
+   "path": "B-getting-started-dashboard-and-tables/CRM-008",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Dashboard: range filter and KPI tiles",
+    "hi": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल"
+   },
+   "duration_seconds": {
+    "en": 121.03,
+    "hi": 129.97
+   },
+   "summary": {
+    "en": "The CRM Dashboard: choose a date range, read the venue and host KPI tiles and the stage and priority charts, and get the same numbers with an MCP prompt.",
+    "hi": "CRM Dashboard: तारीख़ की रेंज चुनिए, venue और host KPI tiles व stage और priority चार्ट पढ़िए, और वही आँकड़े MCP प्रॉम्प्ट से पाइए।"
+   },
+   "tags": [
+    "CRM",
+    "dashboard",
+    "KPI tiles",
+    "range filter",
+    "conversion",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_venue_leads",
+     "mode": "R"
+    },
+    {
+     "name": "crm_host_leads",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_leads_dashboard",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.16,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.52,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.1,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 95.46,
+      "time": "1:35",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 115.47,
+      "time": "1:55",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.92,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.87,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.38,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 104.68,
+      "time": "1:44",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 123.99,
+      "time": "2:03",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "CRM Dashboard: what it shows",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why the dashboard exists",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Range filter: Today, This week, This month, This year, All time",
+      "start": 36.4,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "KPI tiles: Venue leads, Host leads, Total leads, Won percent",
+      "start": 51.5,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "Charts: Leads by Stage and Leads by Priority",
+      "start": 69.8,
+      "time": "1:09",
+      "seg": "s06"
+     },
+     {
+      "topic": "Download and Customise layout buttons",
+      "start": 86.2,
+      "time": "1:26",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: lead counts and won rate (crm_venue_leads, crm_host_leads, crm_crm_leads_dashboard)",
+      "start": 95.8,
+      "time": "1:35",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "CRM Dashboard क्या दिखाता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Dashboard क्यों है",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "रेंज फ़िल्टर: Today, This week, This month, This year, All time",
+      "start": 40.7,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "KPI tiles: Venue leads, Host leads, Total leads, Won percent",
+      "start": 57.3,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "चार्ट: Leads by Stage और Leads by Priority",
+      "start": 77,
+      "time": "1:16",
+      "seg": "s06"
+     },
+     {
+      "topic": "Download और Customise layout बटन",
+      "start": 94.2,
+      "time": "1:34",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: lead गिनती और won दर",
+      "start": 105,
+      "time": "1:44",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-009",
+   "playlist": "B",
+   "order": 4,
+   "path": "B-getting-started-dashboard-and-tables/CRM-009",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Dashboard: charts and rearranging widgets",
+    "hi": "डैशबोर्ड: चार्ट और विजेट सजाना"
+   },
+   "duration_seconds": {
+    "en": 104.6,
+    "hi": 112.6
+   },
+   "summary": {
+    "en": "The four dashboard charts (stage, priority, services mix, super category), the Customise layout button, and the MCP prompt that returns the same breakdowns.",
+    "hi": "डैशबोर्ड के चार चार्ट (stage, priority, services mix, super category), Customise layout बटन, और वही breakdown देने वाला MCP प्रॉम्प्ट।"
+   },
+   "tags": [
+    "CRM",
+    "dashboard",
+    "charts",
+    "widgets",
+    "layout",
+    "Leads by Stage",
+    "Leads by Priority",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_leads_dashboard",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.05,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.83,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.46,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 77.39,
+      "time": "1:17",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 97.01,
+      "time": "1:37",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.94,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.51,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.04,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 85.08,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 104.85,
+      "time": "1:44",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Dashboard charts and layout: what they are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Chart: Leads by Stage (Venue vs Host)",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Chart: Leads by Priority (Low, Medium, High)",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "Charts: Services Mix and Leads by Super Category",
+      "start": 54.5,
+      "time": "0:54",
+      "seg": "s06"
+     },
+     {
+      "topic": "Customise layout: drag, resize, saved per user",
+      "start": 66.1,
+      "time": "1:06",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: lead breakdown by stage and priority (crm_crm_leads_dashboard)",
+      "start": 77.7,
+      "time": "1:17",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "डैशबोर्ड के चार्ट और layout: क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "चार्ट: Leads by Stage (Venue बनाम Host)",
+      "start": 34.3,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "चार्ट: Leads by Priority (Low, Medium, High)",
+      "start": 46.9,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "चार्ट: Services Mix और Leads by Super Category",
+      "start": 58.3,
+      "time": "0:58",
+      "seg": "s06"
+     },
+     {
+      "topic": "Customise layout: खींचना, छोटा-बड़ा करना, हर यूज़र के लिए सेव",
+      "start": 69.7,
+      "time": "1:09",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: stage और priority के हिसाब से lead breakdown (crm_crm_leads_dashboard)",
+      "start": 85.4,
+      "time": "1:25",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-010",
+   "playlist": "B",
+   "order": 7,
+   "path": "B-getting-started-dashboard-and-tables/CRM-010",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Tables: search, column filters and sort",
+    "hi": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट"
+   },
+   "duration_seconds": {
+    "en": 115.87,
+    "hi": 125.27
+   },
+   "summary": {
+    "en": "Search, per-column filters, the filter chip with Clear all, sorting by a column title, and the MCP prompt for a filtered venue list.",
+    "hi": "सर्च, कॉलम के हिसाब से फ़िल्टर, फ़िल्टर चिप और Clear all, कॉलम टाइटल से सॉर्ट, और फ़िल्टर की हुई venue लिस्ट के लिए MCP प्रॉम्प्ट।"
+   },
+   "tags": [
+    "CRM",
+    "tables",
+    "search",
+    "filters",
+    "sort",
+    "Venue Leads",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_venue_leads",
+     "mode": "R"
+    },
+    {
+     "name": "search_crm_leads",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.84,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.21,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.34,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 90.47,
+      "time": "1:30",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 107.15,
+      "time": "1:47",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.21,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.14,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.09,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 100.02,
+      "time": "1:40",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 116.81,
+      "time": "1:56",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Shared table: what it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Table search box",
+      "start": 37.6,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Column filter (condition and value) and the filter chip",
+      "start": 52,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "Clear all filters",
+      "start": 66,
+      "time": "1:05",
+      "seg": "s06"
+     },
+     {
+      "topic": "Sort by clicking a column title",
+      "start": 77.8,
+      "time": "1:17",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: filtered venue list (crm_venue_leads, search_crm_leads)",
+      "start": 90.8,
+      "time": "1:30",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "शेयर्ड टेबल: क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "टेबल का सर्च बॉक्स",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "कॉलम फ़िल्टर (condition और value) और फ़िल्टर चिप",
+      "start": 56.9,
+      "time": "0:56",
+      "seg": "s05"
+     },
+     {
+      "topic": "सारे फ़िल्टर हटाना (Clear all)",
+      "start": 71.4,
+      "time": "1:11",
+      "seg": "s06"
+     },
+     {
+      "topic": "कॉलम टाइटल पर क्लिक करके सॉर्ट",
+      "start": 85.3,
+      "time": "1:25",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: फ़िल्टर की हुई venue लिस्ट (crm_venue_leads, search_crm_leads)",
+      "start": 100.3,
+      "time": "1:40",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-011",
+   "playlist": "B",
+   "order": 8,
+   "path": "B-getting-started-dashboard-and-tables/CRM-011",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Tables: column picker, density, download, refresh and pager",
+    "hi": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर"
+   },
+   "duration_seconds": {
+    "en": 127.67,
+    "hi": 136.83
+   },
+   "summary": {
+    "en": "Column picker, compact and standard density, the other toolbar icons, refresh, and the pager with rows per page; plus the MCP Excel export that is closest to Download.",
+    "hi": "कॉलम पिकर, compact और standard डेंसिटी, बाक़ी टूलबार आइकन, रिफ्रेश, और rows per page वाला पेजर; साथ में Download के सबसे नज़दीकी MCP Excel export।"
+   },
+   "tags": [
+    "CRM",
+    "tables",
+    "columns",
+    "density",
+    "download",
+    "refresh",
+    "pager",
+    "Venue Leads",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_excel_export",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.36,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.14,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 39.04,
+      "time": "0:39",
+      "title": "What you can do"
+     },
+     {
+      "start": 101.95,
+      "time": "1:41",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 118.17,
+      "time": "1:58",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 22.86,
+      "time": "0:22",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 35.21,
+      "time": "0:35",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 44.47,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 109.82,
+      "time": "1:49",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 126.11,
+      "time": "2:06",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Table toolbar icons: what they are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Column picker: show or hide columns",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Density: compact and standard rows",
+      "start": 50.7,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "Download, change log and refresh icons",
+      "start": 62.1,
+      "time": "1:02",
+      "seg": "s06"
+     },
+     {
+      "topic": "Pager and rows per page",
+      "start": 78.4,
+      "time": "1:18",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: closest tool is the Excel export (crm_crm_excel_export)",
+      "start": 102.3,
+      "time": "1:42",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "टेबल टूलबार के आइकन: क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कॉलम पिकर: कॉलम दिखाना या छिपाना",
+      "start": 44.8,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "डेंसिटी: compact और standard rows",
+      "start": 58.2,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "Download, चेंज लॉग और रिफ्रेश आइकन",
+      "start": 71.3,
+      "time": "1:11",
+      "seg": "s06"
+     },
+     {
+      "topic": "पेजर और rows per page",
+      "start": 90,
+      "time": "1:30",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: सबसे नज़दीकी tool Excel export (crm_crm_excel_export)",
+      "start": 110.1,
+      "time": "1:50",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-012",
+   "playlist": "B",
+   "order": 9,
+   "path": "B-getting-started-dashboard-and-tables/CRM-012",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Red rows, duplicate chips and the quality ring",
+    "hi": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग"
+   },
+   "duration_seconds": {
+    "en": 96.7,
+    "hi": 108.1
+   },
+   "summary": {
+    "en": "Red rows for scores under 50, the Duplicate chip, the quality ring, and the MCP prompt for low-score and duplicate leads.",
+    "hi": "50 से कम score के लिए लाल rows, Duplicate चिप, क्वालिटी रिंग, और कम score व duplicate leads के लिए MCP प्रॉम्प्ट।"
+   },
+   "tags": [
+    "CRM",
+    "tables",
+    "quality score",
+    "red rows",
+    "duplicates",
+    "Venue Leads",
+    "MCP",
+    "getting started"
+   ],
+   "mcp_tools": [
+    {
+     "name": "search_crm_leads",
+     "mode": "R"
+    },
+    {
+     "name": "check_lead_duplicates",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.88,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.06,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.7,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.64,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 89.51,
+      "time": "1:29",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.27,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.32,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.82,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 86.13,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 101.37,
+      "time": "1:41",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Row colour and chips: what they flag",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Red rows: quality score under 50",
+      "start": 37,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Duplicate chip",
+      "start": 50.1,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "Quality ring and what it shows",
+      "start": 62.5,
+      "time": "1:02",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: low-score leads and duplicates (search_crm_leads, check_lead_duplicates)",
+      "start": 74.9,
+      "time": "1:14",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Row का रंग और चिप: क्या बताते हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "लाल rows: quality score 50 से कम",
+      "start": 43.1,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "Duplicate चिप",
+      "start": 58.9,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "क्वालिटी रिंग और वह क्या दिखाती है",
+      "start": 73.2,
+      "time": "1:13",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: कम score की leads और duplicates (search_crm_leads, check_lead_duplicates)",
+      "start": 86.4,
+      "time": "1:26",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Your recent activity card: what it counts",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Why the card exists: see your own work without asking a manager",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Calls made, Lead status changes, Manual logs and Day by day",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 38,
+   "time": "0:37",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Period tabs: Today, Date, Month, Last 3 months, Year, Custom",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 60.8,
+   "time": "1:00",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: how many calls and stage moves did I do (crm_crm_my_activity)",
+   "language": "en",
+   "video": "CRM-007",
+   "title": "Dashboard: Your recent activity card",
+   "start": 79.3,
+   "time": "1:19",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Your recent activity कार्ड: क्या गिनता है",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "कार्ड क्यों है: अपना काम बिना मैनेजर से पूछे देखना",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Calls made, Lead status changes, Manual logs और Day by day",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 39.9,
+   "time": "0:39",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "समय के टैब: Today, Date, Month, Last 3 months, Year, Custom",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 65.2,
+   "time": "1:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: मैंने कितनी कॉल और stage बदलाव किए (crm_crm_my_activity)",
+   "language": "hi",
+   "video": "CRM-007",
+   "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+   "start": 85.3,
+   "time": "1:25",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "CRM Dashboard: what it shows",
+   "language": "en",
+   "video": "CRM-008",
+   "title": "Dashboard: range filter and KPI tiles",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Why the dashboard exists",
+   "language": "en",
+   "video": "CRM-008",
+   "title": "Dashboard: range filter and KPI tiles",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Range filter: Today, This week, This month, This year, All time",
+   "language": "en",
+   "video": "CRM-008",
+   "title": "Dashboard: range filter and KPI tiles",
+   "start": 36.4,
+   "time": "0:36",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "KPI tiles: Venue leads, Host leads, Total leads, Won percent",
+   "language": "en",
+   "video": "CRM-008",
+   "title": "Dashboard: range filter and KPI tiles",
+   "start": 51.5,
+   "time": "0:51",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Charts: Leads by Stage and Leads by Priority",
+   "language": "en",
+   "video": "CRM-008",
+   "title": "Dashboard: range filter and KPI tiles",
+   "start": 69.8,
+   "time": "1:09",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Download and Customise layout buttons",
+   "language": "en",
+   "video": "CRM-008",
+   "title": "Dashboard: range filter and KPI tiles",
+   "start": 86.2,
+   "time": "1:26",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: lead counts and won rate (crm_venue_leads, crm_host_leads, crm_crm_leads_dashboard)",
+   "language": "en",
+   "video": "CRM-008",
+   "title": "Dashboard: range filter and KPI tiles",
+   "start": 95.8,
+   "time": "1:35",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "CRM Dashboard क्या दिखाता है",
+   "language": "hi",
+   "video": "CRM-008",
+   "title": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Dashboard क्यों है",
+   "language": "hi",
+   "video": "CRM-008",
+   "title": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल",
+   "start": 18.2,
+   "time": "0:18",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "रेंज फ़िल्टर: Today, This week, This month, This year, All time",
+   "language": "hi",
+   "video": "CRM-008",
+   "title": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल",
+   "start": 40.7,
+   "time": "0:40",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "KPI tiles: Venue leads, Host leads, Total leads, Won percent",
+   "language": "hi",
+   "video": "CRM-008",
+   "title": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल",
+   "start": 57.3,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "चार्ट: Leads by Stage और Leads by Priority",
+   "language": "hi",
+   "video": "CRM-008",
+   "title": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल",
+   "start": 77,
+   "time": "1:16",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Download और Customise layout बटन",
+   "language": "hi",
+   "video": "CRM-008",
+   "title": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल",
+   "start": 94.2,
+   "time": "1:34",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: lead गिनती और won दर",
+   "language": "hi",
+   "video": "CRM-008",
+   "title": "डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल",
+   "start": 105,
+   "time": "1:44",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Dashboard charts and layout: what they are",
+   "language": "en",
+   "video": "CRM-009",
+   "title": "Dashboard: charts and rearranging widgets",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Chart: Leads by Stage (Venue vs Host)",
+   "language": "en",
+   "video": "CRM-009",
+   "title": "Dashboard: charts and rearranging widgets",
+   "start": 32.8,
+   "time": "0:32",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Chart: Leads by Priority (Low, Medium, High)",
+   "language": "en",
+   "video": "CRM-009",
+   "title": "Dashboard: charts and rearranging widgets",
+   "start": 44.3,
+   "time": "0:44",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Charts: Services Mix and Leads by Super Category",
+   "language": "en",
+   "video": "CRM-009",
+   "title": "Dashboard: charts and rearranging widgets",
+   "start": 54.5,
+   "time": "0:54",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Customise layout: drag, resize, saved per user",
+   "language": "en",
+   "video": "CRM-009",
+   "title": "Dashboard: charts and rearranging widgets",
+   "start": 66.1,
+   "time": "1:06",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: lead breakdown by stage and priority (crm_crm_leads_dashboard)",
+   "language": "en",
+   "video": "CRM-009",
+   "title": "Dashboard: charts and rearranging widgets",
+   "start": 77.7,
+   "time": "1:17",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "डैशबोर्ड के चार्ट और layout: क्या हैं",
+   "language": "hi",
+   "video": "CRM-009",
+   "title": "डैशबोर्ड: चार्ट और विजेट सजाना",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "चार्ट: Leads by Stage (Venue बनाम Host)",
+   "language": "hi",
+   "video": "CRM-009",
+   "title": "डैशबोर्ड: चार्ट और विजेट सजाना",
+   "start": 34.3,
+   "time": "0:34",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "चार्ट: Leads by Priority (Low, Medium, High)",
+   "language": "hi",
+   "video": "CRM-009",
+   "title": "डैशबोर्ड: चार्ट और विजेट सजाना",
+   "start": 46.9,
+   "time": "0:46",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "चार्ट: Services Mix और Leads by Super Category",
+   "language": "hi",
+   "video": "CRM-009",
+   "title": "डैशबोर्ड: चार्ट और विजेट सजाना",
+   "start": 58.3,
+   "time": "0:58",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Customise layout: खींचना, छोटा-बड़ा करना, हर यूज़र के लिए सेव",
+   "language": "hi",
+   "video": "CRM-009",
+   "title": "डैशबोर्ड: चार्ट और विजेट सजाना",
+   "start": 69.7,
+   "time": "1:09",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: stage और priority के हिसाब से lead breakdown (crm_crm_leads_dashboard)",
+   "language": "hi",
+   "video": "CRM-009",
+   "title": "डैशबोर्ड: चार्ट और विजेट सजाना",
+   "start": 85.4,
+   "time": "1:25",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Shared table: what it is",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Table search box",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 37.6,
+   "time": "0:37",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Column filter (condition and value) and the filter chip",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 52,
+   "time": "0:52",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Clear all filters",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 66,
+   "time": "1:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Sort by clicking a column title",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 77.8,
+   "time": "1:17",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: filtered venue list (crm_venue_leads, search_crm_leads)",
+   "language": "en",
+   "video": "CRM-010",
+   "title": "Tables: search, column filters and sort",
+   "start": 90.8,
+   "time": "1:30",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "शेयर्ड टेबल: क्या है",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "टेबल का सर्च बॉक्स",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 41.4,
+   "time": "0:41",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "कॉलम फ़िल्टर (condition और value) और फ़िल्टर चिप",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 56.9,
+   "time": "0:56",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "सारे फ़िल्टर हटाना (Clear all)",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 71.4,
+   "time": "1:11",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "कॉलम टाइटल पर क्लिक करके सॉर्ट",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 85.3,
+   "time": "1:25",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: फ़िल्टर की हुई venue लिस्ट (crm_venue_leads, search_crm_leads)",
+   "language": "hi",
+   "video": "CRM-010",
+   "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+   "start": 100.3,
+   "time": "1:40",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Table toolbar icons: what they are",
+   "language": "en",
+   "video": "CRM-011",
+   "title": "Tables: column picker, density, download, refresh and pager",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Column picker: show or hide columns",
+   "language": "en",
+   "video": "CRM-011",
+   "title": "Tables: column picker, density, download, refresh and pager",
+   "start": 39.3,
+   "time": "0:39",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Density: compact and standard rows",
+   "language": "en",
+   "video": "CRM-011",
+   "title": "Tables: column picker, density, download, refresh and pager",
+   "start": 50.7,
+   "time": "0:50",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Download, change log and refresh icons",
+   "language": "en",
+   "video": "CRM-011",
+   "title": "Tables: column picker, density, download, refresh and pager",
+   "start": 62.1,
+   "time": "1:02",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Pager and rows per page",
+   "language": "en",
+   "video": "CRM-011",
+   "title": "Tables: column picker, density, download, refresh and pager",
+   "start": 78.4,
+   "time": "1:18",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: closest tool is the Excel export (crm_crm_excel_export)",
+   "language": "en",
+   "video": "CRM-011",
+   "title": "Tables: column picker, density, download, refresh and pager",
+   "start": 102.3,
+   "time": "1:42",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "टेबल टूलबार के आइकन: क्या हैं",
+   "language": "hi",
+   "video": "CRM-011",
+   "title": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "कॉलम पिकर: कॉलम दिखाना या छिपाना",
+   "language": "hi",
+   "video": "CRM-011",
+   "title": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर",
+   "start": 44.8,
+   "time": "0:44",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "डेंसिटी: compact और standard rows",
+   "language": "hi",
+   "video": "CRM-011",
+   "title": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर",
+   "start": 58.2,
+   "time": "0:58",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Download, चेंज लॉग और रिफ्रेश आइकन",
+   "language": "hi",
+   "video": "CRM-011",
+   "title": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर",
+   "start": 71.3,
+   "time": "1:11",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "पेजर और rows per page",
+   "language": "hi",
+   "video": "CRM-011",
+   "title": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर",
+   "start": 90,
+   "time": "1:30",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: सबसे नज़दीकी tool Excel export (crm_crm_excel_export)",
+   "language": "hi",
+   "video": "CRM-011",
+   "title": "टेबल: कॉलम पिकर, डेंसिटी, डाउनलोड, रिफ्रेश और पेजर",
+   "start": 110.1,
+   "time": "1:50",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Row colour and chips: what they flag",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Red rows: quality score under 50",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 37,
+   "time": "0:37",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Duplicate chip",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 50.1,
+   "time": "0:50",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Quality ring and what it shows",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 62.5,
+   "time": "1:02",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: low-score leads and duplicates (search_crm_leads, check_lead_duplicates)",
+   "language": "en",
+   "video": "CRM-012",
+   "title": "Red rows, duplicate chips and the quality ring",
+   "start": 74.9,
+   "time": "1:14",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Row का रंग और चिप: क्या बताते हैं",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "लाल rows: quality score 50 से कम",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 43.1,
+   "time": "0:43",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "Duplicate चिप",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 58.9,
+   "time": "0:58",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "क्वालिटी रिंग और वह क्या दिखाती है",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 73.2,
+   "time": "1:13",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  },
+  {
+   "topic": "MCP: कम score की leads और duplicates (search_crm_leads, check_lead_duplicates)",
+   "language": "hi",
+   "video": "CRM-012",
+   "title": "लाल पंक्तियाँ, डुप्लीकेट चिप और क्वालिटी रिंग",
+   "start": 86.4,
+   "time": "1:26",
+   "playlist": "B",
+   "playlist_name": "Getting started: dashboard and tables"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+फाइनेंस डैशबोर्ड: KPI और लेआउट
+
+Finance Dashboard, Finance Portal की होम स्क्रीन है। इस वीडियो में छह मनी कार्ड (कुल कलेक्शन, Duncit रेवेन्यू, GST, पेंडिंग पेआउट, पूरे हुए पेआउट और pod खर्चे), पिछले महीने से तुलना पढ़ने का तरीका, और पेज डाउनलोड या लेआउट बदलना समझाया गया है। अंत में वह MCP प्रॉम्प्ट है जो यही KPI लौटाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:41 आप क्या कर सकते हैं
+1:27 MCP से कैसे करें
+1:50 समापन
+
+MCP tools: finance_finance_dashboard_stats (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show this month's Finance KPIs against last month and flag anything that got worse."
+
+#Duncit #Finance #dashboard #KPI #GMV #GST #payouts #MCP

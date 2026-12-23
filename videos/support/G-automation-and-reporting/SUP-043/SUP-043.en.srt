@@ -1,0 +1,105 @@
+1
+00:00:05,853 --> 00:00:10,721
+Configure Report a Problem is the settings
+page behind the form that members fill in
+
+2
+00:00:10,741 --> 00:00:12,853
+the app when something goes wrong.
+
+3
+00:00:13,528 --> 00:00:18,953
+It has four cards: Categories,
+The prompt, Screenshots and Slack alerts.
+
+4
+00:00:19,753 --> 00:00:23,608
+You can change the categories and the
+wording without waiting for an app
+
+5
+00:00:23,628 --> 00:00:24,528
+release.
+
+6
+00:00:25,016 --> 00:00:27,628
+The change shows on the next app open.
+
+7
+00:00:28,425 --> 00:00:30,788
+The Support manager changes them.
+
+8
+00:00:31,463 --> 00:00:34,575
+Agents read the reports that come from
+this form.
+
+9
+00:00:35,367 --> 00:00:41,092
+Each category is a chip the reporter picks
+from: Bug, Idea, Question and Other.
+
+10
+00:00:41,780 --> 00:00:46,434
+The Shown switch hides a category from the
+app without touching the reports already
+
+11
+00:00:46,454 --> 00:00:47,767
+filed under it.
+
+12
+00:00:48,355 --> 00:00:52,605
+The bin removes one, and the box at the
+bottom adds a new one.
+
+13
+00:00:53,396 --> 00:00:57,476
+The prompt has the question,
+a helper line, and the minimum number of
+
+14
+00:00:57,496 --> 00:00:59,296
+characters, here ten.
+
+15
+00:00:59,958 --> 00:01:04,076
+Screenshots has a switch for letting
+reporters attach pictures,
+
+16
+00:01:04,096 --> 00:01:06,096
+and a limit, here five.
+
+17
+00:01:06,759 --> 00:01:12,021
+Save is the only button that applies it,
+and it is disabled with zero categories.
+
+18
+00:01:12,684 --> 00:01:17,539
+Under it the Slack card routes new reports
+to a channel, and Send test posts a
+
+19
+00:01:17,559 --> 00:01:18,459
+sample.
+
+20
+00:01:19,149 --> 00:01:24,324
+With MCP, pods report problem config reads
+the categories and the limits.
+
+21
+00:01:24,986 --> 00:01:30,154
+Pods update report problem config changes
+them for every member, so it needs a
+
+22
+00:01:30,174 --> 00:01:33,687
+reason and the assistant asks you in the
+chat first.
+
+23
+00:01:35,487 --> 00:01:36,925
+Thanks for watching.

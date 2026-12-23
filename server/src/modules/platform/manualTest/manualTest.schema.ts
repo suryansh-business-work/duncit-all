@@ -126,6 +126,8 @@ export const manualTestTypeDefs = gql`
     expected_result: String!
     actual_result: String!
     steps: [ManualTestStep!]!
+    "Uploaded pictures and videos (http or https URLs), in the order added; empty when none."
+    attachments: [String!]!
     e2e_flow: ManualTestLinkedFlow
     e2e_sub_flow: ManualTestLinkedFlow
     due_date: String
@@ -245,6 +247,8 @@ export const manualTestTypeDefs = gql`
     expected_result: String
     actual_result: String
     steps: [ManualTestStepInput!]
+    "Uploaded pictures and videos (http or https URLs), at most 10. The whole list is replaced; null or [] clears it."
+    attachments: [String!]
     e2e_flow_id: ID
     e2e_sub_flow_id: ID
     "Calendar day, yyyy-MM-dd."
@@ -297,7 +301,7 @@ export const manualTestTypeDefs = gql`
     column, is refused (CONFLICT) so the board reloads.
     """
     moveManualCase(id: ID!, column_id: ID!, before_id: ID, after_id: ID, expected_updated_at: String): ManualTestCard!
-    "Delete a case with its comments."
+    "Delete a case with its comments and the pictures and videos uploaded to it (a file another case still shows stays)."
     deleteManualCase(id: ID!): Boolean!
     addManualCaseComment(case_id: ID!, body: String!): ManualTestComment!
     "The author only."

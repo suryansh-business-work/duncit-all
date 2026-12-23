@@ -24,9 +24,13 @@ const COMMUNICATIONS_READER = 'COMMUNICATIONS_MANAGER';
 /** The Marketing console's staff: the Contacts page is also Marketing > Contacts. */
 const MARKETING_READER = 'MARKETING_MANAGER';
 
+/** The Support console's staff: the Support page is also that console's Dashboard. */
+const SUPPORT_READERS = ['SUPPORT_MANAGER', 'SUPPORT_USER'];
+
 /** Who may read one page: a dashboard another console mounts too is read by that console's staff as well. */
 export const entityReaders = (entity: AnalyticsEntity) => {
   if (entity === 'LOGS') return [...ANALYTICS_ROLES, LOGS_READER];
+  if (entity === 'SUPPORT') return [...ANALYTICS_ROLES, ...SUPPORT_READERS];
   if (entity === 'USERS') return [...ANALYTICS_ROLES, ...USER_MANAGERS];
   if (entity === 'SONARQUBE') return [...ANALYTICS_ROLES, TECH_READER, TESTS_MANAGER];
   if (entity === 'COMMUNICATIONS') return [...ANALYTICS_ROLES, COMMUNICATIONS_READER];

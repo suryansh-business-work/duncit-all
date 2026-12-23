@@ -1,0 +1,170 @@
+{
+  "id": "PAR-006",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal tour and MCP track"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "What the Partners MCP connector is, the address to add in Claude or ChatGPT, signing in with your normal Duncit login, read-only or read and write, and the first three tools to try: mcp whoami, mcp list tools and mcp search tools.",
+  "covers": [
+    {
+      "topic": "What the Partners MCP connector is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: ask in words instead of clicking",
+      "start": 21.1,
+      "time": "0:21",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: any partner, acting with their own roles",
+      "start": 30.7,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Add the connector and sign in",
+      "start": 46.8,
+      "time": "0:46",
+      "seg": "s04"
+    },
+    {
+      "topic": "AI usage and the first three tools",
+      "start": 64.1,
+      "time": "1:04",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools",
+      "start": 80.6,
+      "time": "1:20",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 104.07,
+  "title": "Connect the Partners MCP to Claude or ChatGPT",
+  "description": "What the Partners MCP connector is, the address to add in Claude or ChatGPT, signing in with your normal Duncit login, read-only or read and write, and the first three tools to try: mcp whoami, mcp list tools and mcp search tools.",
+  "labels": [
+    "Partners App",
+    "MCP",
+    "Claude",
+    "ChatGPT",
+    "connector",
+    "AI"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 20.81,
+      "time": "0:20",
+      "title": "Why it exists"
+    },
+    {
+      "start": 30.38,
+      "time": "0:30",
+      "title": "Who uses it"
+    },
+    {
+      "start": 46.52,
+      "time": "0:46",
+      "title": "What you can do"
+    },
+    {
+      "start": 80.28,
+      "time": "1:20",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 99.18,
+      "time": "1:39",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_list_tools",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_search_tools",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Who am I here, and what can I do?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-006.en.1080p.mp4",
+    "PAR-006.en.720p.mp4",
+    "PAR-006.en.480p.mp4",
+    "PAR-006.en.360p.mp4",
+    "PAR-006.en.srt",
+    "PAR-006.en.vtt",
+    "PAR-006.en.transcript.txt",
+    "PAR-006.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-006.en.1080p.mp4",
+      "bytes": 10576898
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-006.en.720p.mp4",
+      "bytes": 5186901
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-006.en.480p.mp4",
+      "bytes": 3058348
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-006.en.360p.mp4",
+      "bytes": 2006316
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T09:50:59.802Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track",
+  "needs_decision": "The Claude and ChatGPT connector screens are outside the Partners app and were not recorded on production; the video shows the Partners profile (roles) and the MCP overlay. Connecting also needs the MCP_USER role (plan decision D1)."
+}

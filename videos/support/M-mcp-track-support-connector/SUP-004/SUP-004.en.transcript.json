@@ -1,0 +1,56 @@
+{
+  "id": "SUP-004",
+  "lang": "en",
+  "duration": 104.86,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.72,
+      "text": "The MCP portal Tools page lists every tool an AI app can call, with what it does, its category, its risk, whether it needs your confirmation, and whether you can use it."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.38,
+      "end": 30.34,
+      "text": "An AI must never do more than the person signed in, and never invent values. The server enforces this, not the screen, so hiding a button is never the only protection."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31,
+      "end": 37.87,
+      "text": "Every agent should know this before the first write. Managers review it in the activity log."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.53,
+      "end": 59.72,
+      "text": "There are four rules. Permissions are checked on the server for the signed in person. Every write needs a reason, saved in the log. Some tools also need an explicit confirmation, and the assistant must ask you first. And if a value is missing, the assistant asks, it never guesses."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 60.37,
+      "end": 78.31,
+      "text": "Settings holds the kill switches. Allow write tools can stop every write at once, while reading keeps working. The injection guard blocks arguments that look like hidden instructions. The Activity page then shows each call with the reason given."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 78.97,
+      "end": 98.59,
+      "text": "Try it with MCP. Ask the assistant to describe support delete faq. It calls mcp describe tool, and tells you it is destructive and needs a reason and a confirmation. Mcp my usage shows your own calls, and mcp audit tools checks the tool descriptions."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 100.26,
+      "end": 101.83,
+      "text": "Thanks for watching."
+    }
+  ]
+}

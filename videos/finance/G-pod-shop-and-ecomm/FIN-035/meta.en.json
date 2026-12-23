@@ -1,0 +1,159 @@
+{
+  "id": "FIN-035",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Pod Shop and Ecomm"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Pod Shop is the product store inside Duncit pods. This video shows its Payment Logs (totals, checkout type, coins used, cash paid, refund state) and its Order Refunds (refunded to the original payment, coins refunded, manual payout needed). Pet-store payments are never listed here. Names and IDs are blurred.",
+  "covers": [
+    {
+      "topic": "What Pod Shop money looks like",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why the shop is separate",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance and operations",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "Payment logs, then order refunds",
+      "start": 38.4,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_shop_order_refunds_table",
+      "start": 83.6,
+      "time": "1:23",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 106.9,
+  "title": "Pod Shop: payment logs and order refunds",
+  "description": "Pod Shop is the product store inside Duncit pods. This video shows its Payment Logs (totals, checkout type, coins used, cash paid, refund state) and its Order Refunds (refunded to the original payment, coins refunded, manual payout needed). Pet-store payments are never listed here. Names and IDs are blurred.",
+  "labels": [
+    "Finance",
+    "pod shop",
+    "payment logs",
+    "order refunds",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.66,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 32.63,
+      "time": "0:32",
+      "title": "Who uses it"
+    },
+    {
+      "start": 38.07,
+      "time": "0:38",
+      "title": "What you can do"
+    },
+    {
+      "start": 83.25,
+      "time": "1:23",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 99.32,
+      "time": "1:39",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_shop_payments_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_shop_order_refunds_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show Pod Shop order refunds this month and the cash versus coins split.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-035.en.1080p.mp4",
+    "FIN-035.en.720p.mp4",
+    "FIN-035.en.480p.mp4",
+    "FIN-035.en.360p.mp4",
+    "FIN-035.en.srt",
+    "FIN-035.en.vtt",
+    "FIN-035.en.transcript.txt",
+    "FIN-035.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-035.en.1080p.mp4",
+      "bytes": 13745218
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-035.en.720p.mp4",
+      "bytes": 6567702
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-035.en.480p.mp4",
+      "bytes": 3645163
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-035.en.360p.mp4",
+      "bytes": 2376740
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:17:44.946Z",
+  "playlist_dir": "G-pod-shop-and-ecomm"
+}

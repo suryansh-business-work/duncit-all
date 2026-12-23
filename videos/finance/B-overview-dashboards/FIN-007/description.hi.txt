@@ -1,0 +1,17 @@
+Startup Dashboard: फाउंडर KPI और डेट रेंज
+
+Startup Dashboard में Duncit के फाउंडर मेट्रिक सेक्शन में दिखते हैं: रेवेन्यू, कस्टमर, ऑर्डर, पेमेंट, pods और बहुत कुछ, हर टाइल पर ट्रेंड लाइन के साथ। इस वीडियो में From और To डेट रेंज, Founder Overview सेक्शन, नीचे के बाकी सेक्शन और Download व Customise layout का इस्तेमाल दिखाया गया है। रिकॉर्डिंग में कंपनी के संवेदनशील पैसे वाले टाइल धुंधले किए गए हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:33 कौन इस्तेमाल करता है
+0:42 आप क्या कर सकते हैं
+1:38 MCP से कैसे करें
+1:55 समापन
+
+MCP tools: finance_founder_dashboard (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Give me the founder dashboard for the last 12 months and list the three metrics that moved most."
+
+#Duncit #Finance #startupdashboard #founderKPI #daterange #MRR #MCP

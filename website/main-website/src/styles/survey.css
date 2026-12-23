@@ -20,8 +20,7 @@
   width: 28rem;
   height: 28rem;
   border-radius: 999px;
-  filter: blur(70px);
-  opacity: 0.55;
+  opacity: 0.25;
   pointer-events: none;
 }
 .sv-glow--a {
@@ -80,7 +79,7 @@
   width: 0;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  background: var(--color-primary);
   transition: width 500ms var(--ease-soft);
 }
 .sv-progress-label {
@@ -102,7 +101,8 @@
   width: 100%;
   max-width: 44rem;
   padding: 1.75rem 1.25rem;
-  border: 1px solid var(--color-line);
+  /* The ink outline every Duncit card and header pill now wears. */
+  border: 2px solid var(--color-ink);
   border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--shadow-lift);

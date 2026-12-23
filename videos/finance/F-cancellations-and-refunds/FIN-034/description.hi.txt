@@ -1,0 +1,17 @@
+User Refund Logs
+
+User Refund Logs हर वह refund दिखाता है जो ख़रीदार को लौटाया गया: एडमिन कंसोल से, रद्द pod से, या ऐसे backout से जिसकी जगह भर गई। इस वीडियो में कॉलम समझाए गए हैं: Refunded on, When, Customer, Description, Subtotal, Fee, GST, Total, Refund amount, Kind, Reason, Status, Razorpay refund और IDs। नाम और ID ब्लर हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:39 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:30 समापन
+
+MCP tools: finance_user_refunds_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show refunds paid in the last 7 days with the total refunded."
+
+#Duncit #Finance #refundlogs #refunds #razorpay #MCP

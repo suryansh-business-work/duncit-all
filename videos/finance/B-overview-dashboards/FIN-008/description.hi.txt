@@ -1,0 +1,17 @@
+Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर
+
+Startup Dashboard की हर टाइल में एक Info ड्रॉअर है जो मेट्रिक की परिभाषा और फ़ॉर्मूला बताता है और यह भी कि वह डेटा से निकली है या हाथ से डाली गई है, और एक Settings ड्रॉअर है जहाँ मैन्युअल वैल्यू बदली जा सकती है। इस वीडियो में दोनों ड्रॉअर खोले गए हैं। Save से पहले रुका गया है, क्योंकि रिकॉर्डिंग लाइव पोर्टल पर है और किसी वैल्यू को नहीं बदलना है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:38 आप क्या कर सकते हैं
+1:18 MCP से कैसे करें
+1:44 समापन
+
+MCP tools: finance_founder_dashboard (सिर्फ़ पढ़ना), finance_save_founder_setting (बदलाव)
+सैंपल प्रॉम्प्ट: "Show how the "Conversion Rate" metric is defined. Then, only after I confirm the value 120, save it as the manual value."
+
+#Duncit #Finance #startupdashboard #infodrawer #settingsdrawer #manualvalue #MCP

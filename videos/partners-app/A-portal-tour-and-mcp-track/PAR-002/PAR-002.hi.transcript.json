@@ -1,0 +1,63 @@
+{
+  "id": "PAR-002",
+  "lang": "hi",
+  "duration": 112.97,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.34,
+      "text": "यह Venue Studio है, Partners console में venue owner की जगह। इसका Options पेज आपके venue का हर tool सात groups में दिखाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.01,
+      "end": 28.14,
+      "text": "यह क्यों है? Venue से जुड़ी हर चीज़, listing से bookings, food orders और payouts तक, एक ही जगह है, इसलिए आपको अलग-अलग apps में ढूँढना नहीं पड़ता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.8,
+      "end": 40.78,
+      "text": "Venue owners और उनके managers इसे रोज़ इस्तेमाल करते हैं, अक्सर एक से ज़्यादा venue के साथ। ऊपर वाला Venue picker तय करता है कि हर option किस venue के लिए खुलेगा।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.44,
+      "end": 57.55,
+      "text": "Insights में Dashboard है। Venues में registration, plans, capacity, amenities, holidays, fees, price rules और आपका public page है। Pods में आपके venue के pods, calendar और venue chat हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 58.22,
+      "end": 77.98,
+      "text": "Requests में hosts और members के booking requests हैं, और कुछ बाकी हो तो लाल गिनती दिखती है। Food आपका menu और orders चलाता है। Venue Smart में tables, devices, cameras और counter POS हैं, जो plan से खुलते हैं। Finance में earnings और withdrawal हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 78.65,
+      "end": 87.5,
+      "text": "Sidebar में भी यही groups हैं। Expand all दबाकर सारे groups एक साथ खोलिए, या Search menu में लिखकर उन्हें छाँटिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 88.16,
+      "end": 106.67,
+      "text": "Partners MCP connector से अपने AI assistant से पूछिए कि आपके कौन से venues approved हैं और कितने booking requests बाकी हैं। वह venues my venues और venues venue slot request count चलाता है। दोनों सिर्फ़ पढ़ते हैं, इसलिए कुछ नहीं बदलता।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 108.37,
+      "end": 110.47,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

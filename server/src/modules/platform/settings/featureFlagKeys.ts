@@ -46,6 +46,9 @@ export const VENUE_SMART_FLAG = {
   FOOTFALL: "venue_smart_footfall",
   TABLE_MONITORING: "venue_smart_table_monitoring",
   REPORTS: "venue_smart_reports",
+  REPUTATION: "venue_smart_reputation",
+  REPUTATION_AI: "venue_smart_reputation_ai",
+  MCP: "venue_smart_mcp",
 } as const;
 
 /**

@@ -1,0 +1,56 @@
+{
+  "id": "PAR-008",
+  "lang": "en",
+  "duration": 83.74,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.01,
+      "text": "This is a one-sentence morning brief for venue owners. One prompt reads the same facts you would otherwise collect from four pages of Venue Studio."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.66,
+      "end": 27.35,
+      "text": "Why? Every morning an owner checks the dashboard, the requests, the pods and the earnings. That is five pages before the first coffee."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.01,
+      "end": 32.25,
+      "text": "Venue owners and managers with one or more venues use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.91,
+      "end": 42.95,
+      "text": "Here are the four sources. The dashboard shows bookings and earnings. Workshop and Event Requests shows what waits for an answer."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.61,
+      "end": 59.99,
+      "text": "Pods at Your Venue lists upcoming, current and past pods, and Venue Earnings shows what is pending and paid. The brief reads all four and answers in a few lines. If you then ask it to accept something, it waits for your yes."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.64,
+      "end": 77.47,
+      "text": "Ask: give me today's brief for my venues. The assistant calls venues venue slot request count, venues my venue upcoming bookings, venues venue pods summary and finance my venue earnings summary. All four only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 79.14,
+      "end": 80.72,
+      "text": "Thanks for watching."
+    }
+  ]
+}

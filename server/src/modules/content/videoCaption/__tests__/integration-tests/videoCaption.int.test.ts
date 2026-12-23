@@ -298,6 +298,24 @@ describe('reading captions', () => {
     expect(await Query.videoCaptions({}, { owner_kind: 'APP_PROMO', owner_id: 'club' }, makeContext())).toHaveLength(1);
     expect(await Query.videoCaptions({}, { owner_kind: 'TUTORIAL', owner_id: newId() }, makeContext())).toEqual([]);
   });
+
+  it('gives the finished tracks of a staff-only Learning to its portal staff alone', async () => {
+    const id = await learning({ audience: 'STAFF', portal: 'crm' });
+    await seed(id);
+    const read = (ctx: ReturnType<typeof makeContext>) => Query.videoCaptions({}, { owner_kind: 'TUTORIAL', owner_id: id }, ctx);
+    expect(await read(makeContext())).toEqual([]);
+    expect(await read(member())).toEqual([]);
+    expect(await read(makeContext({ id: newId(), roles: ['HOST', 'VENUE_OWNER'] }))).toEqual([]);
+    expect(await read(makeContext({ id: newId(), roles: ['FINANCE_MANAGER'] }))).toEqual([]);
+    expect(await read(makeContext({ id: newId(), roles: ['CRM_MANAGER'] }))).toEqual([
+      expect.objectContaining({ language: 'en', status: 'READY' }),
+    ]);
+    expect(await read(makeContext({ id: newId(), roles: ['LEARNING_MANAGER'] }))).toHaveLength(1);
+    // A draft one is nobody's but the writers'.
+    await TutorialModel.updateOne({ _id: id }, { $set: { status: 'DRAFT' } });
+    expect(await read(makeContext({ id: newId(), roles: ['CRM_MANAGER'] }))).toEqual([]);
+    expect(await read(support())).toHaveLength(2);
+  });
 });
 
 describe('correcting captions by hand', () => {

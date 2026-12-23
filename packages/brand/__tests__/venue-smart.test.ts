@@ -9,6 +9,7 @@ describe('VENUE_SMART_LINES', () => {
       { flag: 'venue_smart_table_qr', key: 'website.brand.venueSmart.tableQr' },
       { flag: 'venue_smart_footfall', key: 'website.brand.venueSmart.footfall' },
       { flag: 'venue_smart_table_monitoring', key: 'website.brand.venueSmart.tableMonitoring' },
+      { flag: 'venue_smart_reputation', key: 'website.brand.venueSmart.reputation' },
     ]);
   });
 

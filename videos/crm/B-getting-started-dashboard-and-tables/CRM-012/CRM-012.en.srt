@@ -1,0 +1,100 @@
+1
+00:00:05,849 --> 00:00:08,374
+Some rows in a lead list look different.
+
+2
+00:00:09,062 --> 00:00:13,379
+A red edge and a red tint,
+a Duplicate chip, and a ring with a number
+
+3
+00:00:13,399 --> 00:00:16,412
+are all quick warnings about the quality
+of a lead.
+
+4
+00:00:17,217 --> 00:00:18,805
+Why does it exist?
+
+5
+00:00:19,467 --> 00:00:23,685
+Calling a weak lead wastes a call,
+and a repeated lead gets two people
+
+6
+00:00:23,705 --> 00:00:25,267
+chasing the same venue.
+
+7
+00:00:25,942 --> 00:00:28,604
+The colours help you skip and merge early.
+
+8
+00:00:29,403 --> 00:00:30,703
+Who uses it?
+
+9
+00:00:31,290 --> 00:00:36,253
+Sales skipping leads under fifty,
+and data owners who merge duplicates.
+
+10
+00:00:37,045 --> 00:00:41,420
+To see them together, filter Quality Score
+to at most forty-nine.
+
+11
+00:00:42,095 --> 00:00:47,270
+Every row now has a red edge and a red
+tint, because its score is under fifty.
+
+12
+00:00:50,119 --> 00:00:55,487
+A Duplicate chip next to a name means the
+CRM found another lead that looks like
+
+13
+00:00:55,507 --> 00:00:56,407
+this one.
+
+14
+00:00:57,057 --> 00:01:01,782
+Hover over it, then merge or clear the
+repeat before anyone calls.
+
+15
+00:01:02,577 --> 00:01:07,607
+The ring shows the quality score from zero
+to one hundred, with a word like Low or
+
+16
+00:01:07,627 --> 00:01:08,877
+Good beside it.
+
+17
+00:01:09,502 --> 00:01:14,177
+Click Clear all, and a score of sixty or
+more reads as Qualified.
+
+18
+00:01:14,982 --> 00:01:20,870
+With MCP, ask for venue leads with a score
+under fifty and which ones are duplicates.
+
+19
+00:01:21,532 --> 00:01:24,957
+The assistant runs search_crm_leads and
+check_lead_duplicates.
+
+20
+00:01:26,595 --> 00:01:28,044
+Both only read.
+
+21
+00:01:29,850 --> 00:01:33,600
+Next playlist: working with lead lists and
+records.
+
+22
+00:01:34,263 --> 00:01:35,700
+Thanks for watching.

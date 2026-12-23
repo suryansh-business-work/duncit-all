@@ -1,0 +1,17 @@
+Manual Instagram tasks (Highlight में story जोड़ना)
+
+Social Accounts › Tasks: वे काम जो Instagram सिर्फ़ अपने app में करने देता है, जैसे Highlight में story जोड़ना। Task लिखें, phone पर करें, फिर done या skipped mark करें ताकि टीम जाने कि यह हो गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+1:01 MCP से कैसे करें
+1:22 समापन
+
+MCP tools: marketing_social_manual_tasks_table (सिर्फ़ पढ़ना), marketing_create_social_manual_task (बदलाव), marketing_set_social_manual_task_status (बदलाव), marketing_delete_social_manual_task (बदलाव)
+सैंपल प्रॉम्प्ट: "Create a task to add the Diwali story to the Highlight."
+
+#Duncit #Marketing #manualtasks #Instagram #Highlights #team

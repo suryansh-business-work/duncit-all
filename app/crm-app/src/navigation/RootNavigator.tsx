@@ -30,15 +30,15 @@ import { BackgroundJobsScreen } from '@/screens/background-jobs/BackgroundJobsSc
 import { EmailVerifierScreen } from '@/screens/email-verifier/EmailVerifierScreen';
 import { MoveLeadsScreen } from '@/screens/move-leads/MoveLeadsScreen';
 import { QualityAnalyticsScreen } from '@/screens/quality-analytics/QualityAnalyticsScreen';
+import { GlobalSearchScreen } from '@/screens/global-search/GlobalSearchScreen';
 import { LeadsDashboardScreen } from '@/screens/leads-dashboard/LeadsDashboardScreen';
 import { LeadsFunnelScreen } from '@/screens/leads-funnel/LeadsFunnelScreen';
 import { LeadStagesScreen } from '@/screens/lead-stages/LeadStagesScreen';
-import { LeadResearchScreen } from '@/screens/lead-research/LeadResearchScreen';
-import { CandidateScreen } from '@/screens/lead-research/CandidateScreen';
-import { LeadDiscoveryScreen } from '@/screens/lead-research/LeadDiscoveryScreen';
 import { accountScreens } from './accountScreens';
 import { useConsoleChrome } from './chrome';
+import { leadResearchScreens } from './leadResearchScreens';
 import { MainTabs } from './MainTabs';
+import { notetakerScreens } from './notetakerScreens';
 import { screenLayout, stackScreenLayout } from './screenLayout';
 import { SignInGate } from './SignInGate';
 import { Stack } from './stack';
@@ -105,22 +105,8 @@ export function RootNavigator() {
         />
         {whatsappScreens(t)}
         {accountScreens(t)}
-        <Stack.Screen
-          name="LeadResearch"
-          component={LeadResearchScreen}
-          options={{ title: t('shell.nav.leadResearch') }}
-        />
-        <Stack.Screen
-          name="Candidate"
-          component={CandidateScreen}
-          getId={({ params }) => params.id}
-          options={{ title: '' }}
-        />
-        <Stack.Screen
-          name="LeadDiscovery"
-          component={LeadDiscoveryScreen}
-          options={{ title: t('crm.leadResearch.discoverTitle') }}
-        />
+        {notetakerScreens(t)}
+        {leadResearchScreens(t)}
         <Stack.Screen
           name="QualityAnalytics"
           component={QualityAnalyticsScreen}
@@ -145,6 +131,11 @@ export function RootNavigator() {
           name="EmailVerifier"
           component={EmailVerifierScreen}
           options={{ title: t('shell.nav.emailVerifier') }}
+        />
+        <Stack.Screen
+          name="GlobalSearch"
+          component={GlobalSearchScreen}
+          options={{ title: t('shell.globalSearch.title') }}
         />
         <Stack.Screen
           name="AiUsage"

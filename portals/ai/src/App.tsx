@@ -16,6 +16,7 @@ import ReelStudioMovedPage from './pages/reels-moved';
 import { askDuncitRoutes } from './pages/ask-duncit/routes';
 import { limitsRoutes } from './pages/limits/routes';
 import { automationRoutes } from './pages/automation/routes';
+import { NotetakerConsole, NotetakerMeetingPage } from '@duncit/notetaker';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
 
@@ -39,6 +40,8 @@ export default function App() {
       <Route path="/openai/logs" element={authed(<OpenAiLogsPage />)} />
       <Route path="/monitoring" element={authed(<AiMonitoringLogsPage />)} />
       <Route path="/monitoring/settings" element={authed(<AiMonitoringSettingsPage />)} />
+      <Route path="/notetaker" element={authed(<NotetakerConsole source="AI" />)} />
+      <Route path="/notetaker/:id" element={authed(<NotetakerMeetingPage />)} />
       {limitsRoutes(authed)}
       {askDuncitRoutes(authed)}
       {automationRoutes(authed)}

@@ -1,0 +1,341 @@
+/**
+ * Duncit Meeting Notetaker: one engine behind the AI, CRM, Onboarding and
+ * Employee consoles (each sees only its own meetings) and the Tech console
+ * (the worker, the switches and the limits). A bot joins a Google Meet as a
+ * guest under its console's name, records only after it is admitted, and the
+ * self-hosted Whisper plus the AI notes prompt turn the audio into notes.
+ */
+export const notetakerTypeDefs = /* GraphQL */ `
+  "Which console a meeting belongs to. Each console sees only its own."
+  enum NotetakerSource {
+    AI
+    CRM
+    ONBOARDING
+    EMPLOYEE
+  }
+
+  "Where a meeting is. RECORDING starts only after the host admitted the bot."
+  enum NotetakerStatus {
+    SCHEDULED
+    QUEUED
+    JOINING
+    WAITING_ADMISSION
+    RECORDING
+    PROCESSING
+    COMPLETED
+    FAILED
+    CANCELLED
+  }
+
+  "The tabs of a meeting list: UPCOMING = scheduled or queued, LIVE = joining, waiting or recording, COMPLETED = processing or done, FAILED = failed or cancelled."
+  enum NotetakerBucket {
+    UPCOMING
+    LIVE
+    COMPLETED
+    FAILED
+  }
+
+  "What a meeting is about, when it is about one record."
+  enum NotetakerLinkKind {
+    CRM_LEAD
+    ONBOARDING_MEETING
+  }
+
+  "Where the AI notes are."
+  enum NotetakerNotesStatus {
+    NONE
+    GENERATING
+    READY
+    FAILED
+  }
+
+  enum NotetakerExportFormat {
+    MARKDOWN
+    TEXT
+  }
+
+  type NotetakerLink {
+    kind: NotetakerLinkKind!
+    "For CRM_LEAD the CrmEntityType (VENUE, HOST, ECOMM, PROSPECT…); empty for ONBOARDING_MEETING."
+    entity_type: String!
+    entity_id: ID!
+    "The record's name when the meeting was linked."
+    label: String!
+  }
+
+  type NotetakerActionItem {
+    text: String!
+    "Empty unless somebody in the meeting said who."
+    owner: String!
+    "Empty unless somebody in the meeting said when."
+    due: String!
+    done: Boolean!
+  }
+
+  "Structured notes. Every list is empty when nobody said such a thing; nothing is invented."
+  type NotetakerNotes {
+    summary: String!
+    decisions: [String!]!
+    action_items: [NotetakerActionItem!]!
+    blockers: [String!]!
+    requirements: [String!]!
+    objections: [String!]!
+    commitments: [String!]!
+    follow_ups: [String!]!
+    "Employee standups: work people said they finished."
+    completed_work: [String!]!
+    "Employee standups: measurable outputs people stated."
+    outputs: [String!]!
+  }
+
+  type NotetakerEvent {
+    at: String!
+    "SCHEDULED, CONSENT, JOIN, ADMITTED, LEFT, STOPPED, FAILED, RETRIED, NOTES_EDITED, REVIEWED, SAVED_TO_CRM, CANCELLED…"
+    action: String!
+    "The person's name, or 'system'."
+    by: String!
+    note: String!
+  }
+
+  type NotetakerMeeting {
+    id: ID!
+    source: NotetakerSource!
+    title: String!
+    meeting_url: String!
+    "The name the bot joined under."
+    bot_name: String!
+    status: NotetakerStatus!
+    "Why it failed, in plain words. Empty unless FAILED."
+    failure_reason: String!
+    auto_join: Boolean!
+    scheduled_at: String
+    started_at: String
+    admitted_at: String
+    ended_at: String
+    "Seconds the bot recorded."
+    duration_seconds: Int
+    "People in the call the last time the bot looked, itself not counted. Null when Meet did not show it."
+    participants: Int
+    "auto, mixed (Hindi + English), hi or en."
+    language: String!
+    link: NotetakerLink
+    owner_id: ID!
+    owner_name: String!
+    "Who confirmed the people in the meeting know it is recorded."
+    consent_confirmed_by: String!
+    consent_confirmed_at: String
+    notes: NotetakerNotes
+    notes_status: NotetakerNotesStatus!
+    notes_error: String!
+    reviewed_by: String!
+    reviewed_at: String
+    "The CRM activity the reviewed notes were saved as."
+    crm_activity_id: String!
+    segments_total: Int!
+    segments_done: Int!
+    transcript_ready: Boolean!
+    calendar_event_id: String!
+    created_at: String!
+    events: [NotetakerEvent!]!
+  }
+
+  type NotetakerMeetingPage {
+    rows: [NotetakerMeeting!]!
+    total: Int!
+    page: Int!
+    page_size: Int!
+  }
+
+  type NotetakerTranscriptLine {
+    start_ms: Int!
+    end_ms: Int!
+    "Empty when the speaker is not known; never guessed."
+    speaker: String!
+    text: String!
+  }
+
+  "What a console may do right now."
+  type NotetakerAvailability {
+    "The Notetaker switch in Tech and this console's switch are both on."
+    enabled: Boolean!
+    "Why not, in plain words, when it is off."
+    reason: String!
+    bot_name: String!
+    calendar_connected: Boolean!
+    calendar_email: String!
+    calendar_auto_join: Boolean!
+    "Whether the caller sees everyone's meetings in this console or only their own (and their team's)."
+    sees_all: Boolean!
+  }
+
+  type NotetakerSourceSetting {
+    source: NotetakerSource!
+    enabled: Boolean!
+    bot_name: String!
+  }
+
+  type NotetakerSettings {
+    enabled: Boolean!
+    sources: [NotetakerSourceSetting!]!
+    max_concurrent: Int!
+    max_minutes: Int!
+    segment_seconds: Int!
+    "Alone this long (or the meeting ended) and the bot leaves."
+    alone_minutes: Int!
+    "Audio is deleted this many hours after it is transcribed (0 = at once)."
+    audio_retention_hours: Int!
+    "Transcripts and notes are deleted after this many days (0 = kept)."
+    transcript_retention_days: Int!
+    pause_cpu_percent: Int!
+    pause_memory_percent: Int!
+    min_free_disk_gb: Int!
+    max_queue: Int!
+    default_language: String!
+    "The chat line the bot posts once admitted, so everyone knows it records."
+    consent_message: String!
+    updated_at: String
+  }
+
+  input NotetakerSourceSettingInput {
+    source: NotetakerSource!
+    enabled: Boolean!
+    bot_name: String!
+  }
+
+  input NotetakerSettingsInput {
+    enabled: Boolean!
+    sources: [NotetakerSourceSettingInput!]!
+    max_concurrent: Int!
+    max_minutes: Int!
+    segment_seconds: Int!
+    alone_minutes: Int!
+    audio_retention_hours: Int!
+    transcript_retention_days: Int!
+    pause_cpu_percent: Int!
+    pause_memory_percent: Int!
+    min_free_disk_gb: Int!
+    max_queue: Int!
+    default_language: String!
+    consent_message: String!
+  }
+
+  type NotetakerQueueCount {
+    status: NotetakerStatus!
+    count: Int!
+  }
+
+  "The Tech console's view of the engine."
+  type NotetakerHealth {
+    worker_configured: Boolean!
+    worker_reachable: Boolean!
+    worker_error: String!
+    worker_active: Int!
+    worker_max: Int!
+    worker_cpu_percent: Float
+    worker_memory_percent: Float
+    worker_disk_free_gb: Float
+    host_cpu_percent: Float!
+    host_memory_percent: Float!
+    host_disk_free_gb: Float!
+    "New joins wait while this is true."
+    paused: Boolean!
+    pause_reason: String!
+    queue: [NotetakerQueueCount!]!
+    meetings_today: Int!
+    failed_today: Int!
+    "AI notes spend today, in USD, from the OpenAI usage log (task notetaker.notes)."
+    ai_cost_today_usd: Float!
+    checked_at: String!
+  }
+
+  input NotetakerScheduleInput {
+    source: NotetakerSource!
+    title: String!
+    "A Google Meet link: https://meet.google.com/abc-defg-hij"
+    meeting_url: String!
+    "ISO 8601. Left out or in the past: join now."
+    scheduled_at: String
+    "Join on its own at scheduled_at. Off = it waits for Join now."
+    auto_join: Boolean
+    "auto, mixed, hi or en. Left out: the Tech default."
+    language: String
+    link_kind: NotetakerLinkKind
+    "CRM_LEAD: the CrmEntityType."
+    link_entity_type: String
+    link_entity_id: ID
+    "Must be true: the person confirms everyone in the meeting is told it is recorded."
+    consent_confirmed: Boolean!
+  }
+
+  input NotetakerActionItemInput {
+    text: String!
+    owner: String!
+    due: String!
+    done: Boolean!
+  }
+
+  input NotetakerNotesInput {
+    summary: String!
+    decisions: [String!]!
+    action_items: [NotetakerActionItemInput!]!
+    blockers: [String!]!
+    requirements: [String!]!
+    objections: [String!]!
+    commitments: [String!]!
+    follow_ups: [String!]!
+    completed_work: [String!]!
+    outputs: [String!]!
+  }
+
+  extend type Query {
+    """
+    One console's meetings, newest first. Searches title, link label and owner. Sorts by created_at, scheduled_at,
+    title, status or duration_seconds. The caller sees every meeting of the console only as its manager; otherwise
+    their own (and, in Employee, their direct reports').
+    """
+    notetakerMeetingsTable(source: NotetakerSource!, bucket: NotetakerBucket, link_entity_id: ID, query: TableQueryInput): NotetakerMeetingPage!
+    "One meeting with its status, link, notes, action items and activity. Only its owner, the console's managers and (Employee) supervisors may read it."
+    notetakerMeeting(id: ID!): NotetakerMeeting!
+    "The transcript, lines in order. search keeps only the lines that contain it (any case)."
+    notetakerTranscript(id: ID!, search: String): [NotetakerTranscriptLine!]!
+    "Notes, action items and transcript as one document."
+    notetakerExport(id: ID!, format: NotetakerExportFormat!): String!
+    "Whether the bot can be sent from this console now (switched on, worker reachable, queue not full), why not when it cannot, and the caller's calendar connection."
+    notetakerAvailability(source: NotetakerSource!): NotetakerAvailability!
+    "Tech/Super admin only."
+    notetakerSettings: NotetakerSettings!
+    "Tech/Super admin only."
+    notetakerHealth: NotetakerHealth!
+  }
+
+  extend type Mutation {
+    "Schedule the bot (or send it now when scheduled_at is left out). consent_confirmed must be true."
+    scheduleNotetakerMeeting(input: NotetakerScheduleInput!): NotetakerMeeting!
+    "Send the bot now to a scheduled meeting."
+    joinNotetakerNow(id: ID!): NotetakerMeeting!
+    "Make the bot leave; what it recorded is transcribed."
+    stopNotetakerMeeting(id: ID!): NotetakerMeeting!
+    "Cancel a meeting the bot has not joined."
+    cancelNotetakerMeeting(id: ID!): NotetakerMeeting!
+    "Try a failed meeting again: a failed join joins again, failed notes are made again."
+    retryNotetakerMeeting(id: ID!): NotetakerMeeting!
+    "Write the AI notes again from the finished transcript, replacing the current ones."
+    regenerateNotetakerNotes(id: ID!): NotetakerMeeting!
+    "Correct the notes by hand: summary, decisions, action items (with done), blockers and follow-ups."
+    updateNotetakerNotes(id: ID!, notes: NotetakerNotesInput!): NotetakerMeeting!
+    "Mark the notes reviewed. save_to_crm (CRM meetings linked to a lead) adds them to the lead's activity log."
+    reviewNotetakerNotes(id: ID!, save_to_crm: Boolean!): NotetakerMeeting!
+    "Delete the meeting with its audio, transcript and notes."
+    deleteNotetakerMeeting(id: ID!): Boolean!
+    "The Google consent link that lets the bot read the caller's calendar (read only)."
+    connectNotetakerCalendar(source: NotetakerSource!): String!
+    "Disconnect the caller's Google Calendar: the access is revoked at Google and auto-join stops in every console."
+    disconnectNotetakerCalendar: Boolean!
+    "Send the bot on its own to the caller's calendar meetings that have a Meet link, in this console."
+    setNotetakerCalendarAutoJoin(source: NotetakerSource!, enabled: Boolean!): NotetakerAvailability!
+    "Read the caller's calendar now. Returns how many meetings were added."
+    syncNotetakerCalendar(source: NotetakerSource!): Int!
+    "Tech/Super admin only."
+    updateNotetakerSettings(input: NotetakerSettingsInput!): NotetakerSettings!
+  }
+`;

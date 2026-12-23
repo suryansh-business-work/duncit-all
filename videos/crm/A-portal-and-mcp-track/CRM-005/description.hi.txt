@@ -1,0 +1,17 @@
+फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें
+
+AI असिस्टेंट को एक वाक्य कहिए, और वह आपकी मौजूदा leads में खोजता है, नई public leads ढूँढता है और उन्हें रिव्यू के लिए Lead Research में कतार में लगाता है। इस वीडियो में Lead Research पेज (Review queue और Discoveries), हर कॉलम का मतलब और प्रॉम्प्ट के पीछे के छह MCP tool हैं। आपके हाँ कहे बिना कुछ भी CRM में नहीं जाता। नाम और संपर्क धुंधले हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:22 यह क्यों है
+0:33 कौन इस्तेमाल करता है
+0:44 आप क्या कर सकते हैं
+1:28 MCP से कैसे करें
+1:51 समापन
+
+MCP tools: search_crm_leads (सिर्फ़ पढ़ना), discover_external_leads (बदलाव), get_lead_search_job_status (सिर्फ़ पढ़ना), save_lead_candidates (बदलाव), verify_lead_evidence (बदलाव), add_qualified_leads (बदलाव)
+सैंपल प्रॉम्प्ट: "Search 20 Venue Leads in Gomti Nagar above 60."
+
+#Duncit #CRM #MCP #LeadResearch #discovery #reviewqueue #qualityscore #flagshipprompt #addqualifiedleads

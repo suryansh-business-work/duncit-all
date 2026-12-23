@@ -1,0 +1,161 @@
+{
+  "id": "SUP-031",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "One recording can carry a second voice. You see why an audio version is attached to the same video, how its length is checked against the main video, and what happens when the main video is replaced.",
+  "covers": [
+    {
+      "topic": "Language column; a Learning can carry a second voice",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one recording, two voices",
+      "start": 16,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 24.9,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Audio upload with a length check",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Replacing the main video clears the audio",
+      "start": 45.8,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_update_tutorial",
+      "start": 54.8,
+      "time": "0:54",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 77.1,
+  "title": "Other-language audio: Hindi and English",
+  "description": "One recording can carry a second voice. You see why an audio version is attached to the same video, how its length is checked against the main video, and what happens when the main video is replaced.",
+  "labels": [
+    "Support",
+    "Learnings",
+    "audio version",
+    "Hindi",
+    "English"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.74,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 24.57,
+      "time": "0:24",
+      "title": "Who uses it"
+    },
+    {
+      "start": 29.6,
+      "time": "0:29",
+      "title": "What you can do"
+    },
+    {
+      "start": 54.48,
+      "time": "0:54",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 72.19,
+      "time": "1:12",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_update_tutorial",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Attach the Hindi audio file to Learning <id>. Ask me for the file.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-031.en.1080p.mp4",
+    "SUP-031.en.720p.mp4",
+    "SUP-031.en.480p.mp4",
+    "SUP-031.en.360p.mp4",
+    "SUP-031.en.srt",
+    "SUP-031.en.vtt",
+    "SUP-031.en.transcript.txt",
+    "SUP-031.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-031.en.1080p.mp4",
+      "bytes": 9327776
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-031.en.720p.mp4",
+      "bytes": 4499368
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-031.en.480p.mp4",
+      "bytes": 2580814
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-031.en.360p.mp4",
+      "bytes": 1689005
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:14:32.433Z",
+  "playlist_dir": "F-learnings-admin",
+  "needs_decision": "No audio was uploaded. Production has no suitable test video and an upload would change a real Learning. The Learnings list is shown with its Language column, and the audio flow is described in the narration."
+}

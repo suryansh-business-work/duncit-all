@@ -42,6 +42,9 @@ import { VenueFoodOrderScreen } from '@/screens/VenueFoodOrderScreen';
 import { VenueFoodItemScreen } from '@/screens/VenueFoodItemScreen';
 import { MyFoodOrdersScreen } from '@/screens/MyFoodOrdersScreen';
 import { MyRentedItemsScreen } from '@/screens/MyRentedItemsScreen';
+import { VenueFeedbackHistoryScreen } from '@/screens/VenueFeedbackHistoryScreen';
+import { VenueFeedbackScreen } from '@/screens/VenueFeedbackScreen';
+import { VenueReviewLandingScreen } from '@/screens/VenueReviewLandingScreen';
 import { FreelancerProfileScreen } from '@/screens/FreelancerProfileScreen';
 import { GigJobDetailScreen } from '@/screens/GigJobDetailScreen';
 import { GigJobFormScreen } from '@/screens/GigJobFormScreen';
@@ -135,6 +138,9 @@ export function renderDiscoveryScreens() {
       />
       <Stack.Screen name="MyFoodOrders" component={MyFoodOrdersScreen} />
       <Stack.Screen name="MyRentedItems" component={MyRentedItemsScreen} />
+      <Stack.Screen name="VenueReviewLanding" component={VenueReviewLandingScreen} />
+      <Stack.Screen name="VenueFeedback" component={VenueFeedbackScreen} />
+      <Stack.Screen name="VenueFeedbackHistory" component={VenueFeedbackHistoryScreen} />
       <Stack.Screen name="GigJobs" component={GigJobsScreen} />
       <Stack.Screen
         name="GigJobDetail"

@@ -1,0 +1,164 @@
+{
+  "id": "SUP-035",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 9,
+  "language": "hi",
+  "summary": "Cards के नीचे Learning insights में दिन-दर-दिन का chart, हर video की एक row वाली table, और topic तथा language के breakdowns हैं। आप देखेंगे कि हर एक को कैसे पढ़ें और Figure box chart कैसे बदलता है।",
+  "covers": [
+    {
+      "topic": "Day by day chart and the Figure box",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: trends show more than totals",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "By learning table: per video numbers",
+      "start": 34.6,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "By topic and By language cards",
+      "start": 53,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_tutorial_insights, support_tutorials_table",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 85.8,
+  "title": "Insights, part 2: chart, top table, breakdowns",
+  "description": "Cards के नीचे Learning insights में दिन-दर-दिन का chart, हर video की एक row वाली table, और topic तथा language के breakdowns हैं। आप देखेंगे कि हर एक को कैसे पढ़ें और Figure box chart कैसे बदलता है।",
+  "labels": [
+    "Support",
+    "Learnings",
+    "insights",
+    "chart",
+    "breakdown"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.56,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.53,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.33,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 65.37,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 80.89,
+      "time": "1:20",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_tutorial_insights",
+      "mode": "R"
+    },
+    {
+      "name": "support_tutorials_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which language and topic get the most views in the last 28 days?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-035.hi.1080p.mp4",
+    "SUP-035.hi.720p.mp4",
+    "SUP-035.hi.480p.mp4",
+    "SUP-035.hi.360p.mp4",
+    "SUP-035.hi.srt",
+    "SUP-035.hi.vtt",
+    "SUP-035.hi.transcript.txt",
+    "SUP-035.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-035.hi.1080p.mp4",
+      "bytes": 11185639
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-035.hi.720p.mp4",
+      "bytes": 5309258
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-035.hi.480p.mp4",
+      "bytes": 3023639
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-035.hi.360p.mp4",
+      "bytes": 1958547
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:59:51.324Z",
+  "playlist_dir": "F-learnings-admin"
+}

@@ -1,0 +1,17 @@
+Add an Ecomm lead
+
+The New Ecomm Lead form, section by section: 1. Basic Details, 2. Contact Details, 3. Products & Catalogue, 4. Tax & Online Presence, 5. Services Offered, 6. Photo, Tags & Custom Fields and 7. Internal Tracking. The form is shown empty; nothing is typed or created. This is the store seller form, not Partner Brand.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:21 Who uses it
+0:25 What you can do
+1:01 Do it with MCP
+1:19 Outro
+
+MCP tools: crm_create_ecomm_lead (writes), crm_update_ecomm_lead (writes)
+Sample prompt: "Create an ecomm lead for a handmade candle brand."
+
+#Duncit #CRM #EcommLeads #form #catalogue #tax #onlinepresence #MCP

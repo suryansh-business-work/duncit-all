@@ -1,0 +1,155 @@
+{
+  "id": "FIN-014",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "पॉड सेटलमेंट और पेआउट साइकल"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Approve all payouts एक ही क्रिया में pod के सभी pending पेआउट अप्रूव करता है। इस वीडियो में बटन की जगह दिखाई गई है, और समझाया गया है कि जब पेआउट pod की कलेक्शन से ज़्यादा हों तब funding note क्यों ज़रूरी है और कन्फर्मेशन कैसे होता है। रिकॉर्डिंग में बटन कभी दबाया नहीं गया।",
+  "covers": [
+    {
+      "topic": "Approve all क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "यह क्यों है",
+      "start": 17.2,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "इसे कौन इस्तेमाल करे",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "बटन, funding note और कन्फर्मेशन",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_approve_pod_payment_release",
+      "start": 85.6,
+      "time": "1:25",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 117.1,
+  "title": "फंडिंग नोट के साथ Approve All",
+  "description": "Approve all payouts एक ही क्रिया में pod के सभी pending पेआउट अप्रूव करता है। इस वीडियो में बटन की जगह दिखाई गई है, और समझाया गया है कि जब पेआउट pod की कलेक्शन से ज़्यादा हों तब funding note क्यों ज़रूरी है और कन्फर्मेशन कैसे होता है। रिकॉर्डिंग में बटन कभी दबाया नहीं गया।",
+  "labels": [
+    "Finance",
+    "approve all",
+    "funding note",
+    "payment release",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.86,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.84,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 43.21,
+      "time": "0:43",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 85.27,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 109.12,
+      "time": "1:49",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_approve_pod_payment_release",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Approve all payouts of release <id> with the funding note \"Duncit funds the shortfall\". Ask me first.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-014.hi.1080p.mp4",
+    "FIN-014.hi.720p.mp4",
+    "FIN-014.hi.480p.mp4",
+    "FIN-014.hi.360p.mp4",
+    "FIN-014.hi.srt",
+    "FIN-014.hi.vtt",
+    "FIN-014.hi.transcript.txt",
+    "FIN-014.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-014.hi.1080p.mp4",
+      "bytes": 11135291
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-014.hi.720p.mp4",
+      "bytes": 5594750
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-014.hi.480p.mp4",
+      "bytes": 3334590
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-014.hi.360p.mp4",
+      "bytes": 2208987
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Approve all payouts was not pressed on production because it really approves money. The funding-note box and the confirmation dialog are explained by voice, not shown. Record them on staging if they must appear on screen.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:57:03.028Z",
+  "playlist_dir": "C-pod-settlements-and-payout-cycles"
+}

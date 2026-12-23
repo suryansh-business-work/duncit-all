@@ -1,0 +1,17 @@
+Publishing Guard: limits और emergency stop
+
+Social Accounts › Guard, managers के लिए: reason के साथ emergency stop, और वे limits जिन पर हर post schedule या send होने से पहले जाँचा जाता है: हर account पर 24 घंटे में posts, posts के बीच minutes, copies देखने के दिन और caption की समानता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:21 यह क्यों है
+0:32 कौन इस्तेमाल करता है
+0:41 आप क्या कर सकते हैं
+1:26 MCP से कैसे करें
+1:47 समापन
+
+MCP tools: marketing_social_publish_guard (सिर्फ़ पढ़ना), marketing_save_social_publish_guard (बदलाव), marketing_set_social_publishing_stopped (बदलाव)
+सैंपल प्रॉम्प्ट: "Is publishing stopped? What are the limits?"
+
+#Duncit #Marketing #publishingguard #emergencystop #limits #duplicates

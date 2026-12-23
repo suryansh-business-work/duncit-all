@@ -33,14 +33,15 @@ const TRACKED_FIELDS = [
   'expected_result',
   'actual_result',
   'steps',
+  'attachments',
   'e2e_flow_id',
   'e2e_sub_flow_id',
   'due_date',
   'estimate_minutes',
 ];
 
-/** Long rich-text and step lists: the entry says THAT they changed, not the HTML. */
-const CONTENT_FIELDS = new Set(['description', 'preconditions', 'expected_result', 'actual_result', 'steps']);
+/** Long rich-text, step and attachment lists: the entry says THAT they changed, not the HTML or the links. */
+const CONTENT_FIELDS = new Set(['description', 'preconditions', 'expected_result', 'actual_result', 'steps', 'attachments']);
 const PERSON_FIELDS = new Set(['assignee_id', 'reporter_id']);
 const FLOW_FIELDS = new Set(['e2e_flow_id', 'e2e_sub_flow_id']);
 

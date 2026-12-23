@@ -1,0 +1,172 @@
+{
+  "id": "CRM-010",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "शुरुआत: डैशबोर्ड और टेबल"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "सर्च, कॉलम के हिसाब से फ़िल्टर, फ़िल्टर चिप और Clear all, कॉलम टाइटल से सॉर्ट, और फ़िल्टर की हुई venue लिस्ट के लिए MCP प्रॉम्प्ट।",
+  "covers": [
+    {
+      "topic": "शेयर्ड टेबल: क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "टेबल का सर्च बॉक्स",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "कॉलम फ़िल्टर (condition और value) और फ़िल्टर चिप",
+      "start": 56.9,
+      "time": "0:56",
+      "seg": "s05"
+    },
+    {
+      "topic": "सारे फ़िल्टर हटाना (Clear all)",
+      "start": 71.4,
+      "time": "1:11",
+      "seg": "s06"
+    },
+    {
+      "topic": "कॉलम टाइटल पर क्लिक करके सॉर्ट",
+      "start": 85.3,
+      "time": "1:25",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: फ़िल्टर की हुई venue लिस्ट (crm_venue_leads, search_crm_leads)",
+      "start": 100.3,
+      "time": "1:40",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 125.27,
+  "title": "टेबल: सर्च, कॉलम फ़िल्टर और सॉर्ट",
+  "description": "CRM Portal की हर लिस्ट एक ही टेबल इस्तेमाल करती है। इस वीडियो में इसे Venue Leads पर दिखाया गया है: सर्च बॉक्स, हर कॉलम हेडर का फ़नल आइकन, फ़िल्टर चिप और Clear all, और कॉलम टाइटल पर क्लिक करके सॉर्ट। फ़ोन नंबर, ईमेल और ओनर स्क्रीन पर धुंधले हैं। अंत में वह MCP प्रॉम्प्ट है जो वही फ़िल्टर की हुई लिस्ट माँगता है।",
+  "labels": [
+    "CRM",
+    "tables",
+    "search",
+    "filters",
+    "sort",
+    "Venue Leads",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.21,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 31.14,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 41.09,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 100.02,
+      "time": "1:40",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 116.81,
+      "time": "1:56",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_venue_leads",
+      "mode": "R"
+    },
+    {
+      "name": "search_crm_leads",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show high-priority venue leads in Lucknow with score above 60, next follow-up first.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-010.hi.1080p.mp4",
+    "CRM-010.hi.720p.mp4",
+    "CRM-010.hi.480p.mp4",
+    "CRM-010.hi.360p.mp4",
+    "CRM-010.hi.srt",
+    "CRM-010.hi.vtt",
+    "CRM-010.hi.transcript.txt",
+    "CRM-010.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-010.hi.1080p.mp4",
+      "bytes": 19675309
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-010.hi.720p.mp4",
+      "bytes": 9040086
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-010.hi.480p.mp4",
+      "bytes": 4979107
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-010.hi.360p.mp4",
+      "bytes": 3237336
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only; phone, email and owner columns are blurred at page level. Only filter, search and sort were used; no row was opened, edited or deleted.",
+    "The plan names the MCP tool crm_venue_leads_table; the connector exposes the venue list as crm_venue_leads, which this video uses."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:14:15.062Z",
+  "playlist_dir": "B-getting-started-dashboard-and-tables"
+}

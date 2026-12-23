@@ -1,0 +1,56 @@
+{
+  "id": "SUP-030",
+  "lang": "hi",
+  "duration": 87.98,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.23,
+      "text": "Dialog का दायाँ हिस्सा Details है: title, description, topic, language, status, order, और वे app pages जहाँ video दिखना चाहिए।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.89,
+      "end": 26.65,
+      "text": "साफ़ title, सही topic और ठीक क्रम से video आसानी से मिलता है। Language से हर member को video उसकी अपनी भाषा में दिखता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.31,
+      "end": 30.83,
+      "text": "Media चुनने के बाद Support manager इसे भरता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.49,
+      "end": 45.62,
+      "text": "Title की सीमा एक सौ बीस अक्षर है, और description की एक हज़ार। Settings description को ज़रूरी कर सकती हैं। Topic की list Topics page से आती है, और कोई न हो तो बनाने का link मिलता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.28,
+      "end": 66.53,
+      "text": "Language English या Hindi होती है। Status Draft या Published होता है, और Draft सुरक्षित शुरुआत है। कम order number पहले दिखता है। Show on app pages video को Duncit apps page पर दिखाता है। Save इसे बनाता है, और मैं उसकी जगह Cancel से बंद करता हूँ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 67.19,
+      "end": 81.72,
+      "text": "MCP में support tutorial topics topics की list देता है, और support create tutorial Learning को form जैसी ही सीमाओं के साथ सेव करता है। यह Draft से शुरू होता है, और जो कम हो वह वापस पूछा जाता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.38,
+      "end": 85.48,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

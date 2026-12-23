@@ -1,0 +1,20 @@
+Failed Payment Detail: evidence, verification and timeline
+FIN-028 · EN
+
+[0:05] What it is
+Below the AI card, the case page lists everything known about this failed payment, in blocks. We will read them from the top.
+
+[0:15] Why it exists
+Why does it exist? Refunding money is a decision. This page puts the facts, the gateway answer and the buyer proof next to each other, so the decision is evidence based.
+
+[0:29] Who uses it
+Finance managers use it. Analysts can read it, without the buttons.
+
+[0:35] What you can do
+Payment and booking says if a booking exists, and under which Razorpay payment. The user block holds the buyer, which is blurred here. Razorpay error response gives the code, the description, the source and the step. Retry info says how many times it failed, and if the app offered a retry. Evidence lists what the buyer sent, such as screenshots. Then AI verification reads those proofs against Razorpay: the result, the confidence, what it matched on, and the payment ID, UTR and amount it read. Next come the Refund, Review and Resolution blocks, and the Support ticket. At the very bottom, the Event timeline shows every event in order, with the details. Re-verify, at the top, asks Razorpay again. We only point at it.
+
+[1:33] Do it with MCP
+The MCP way: ask Claude for the event timeline of a failed payment and whether Razorpay agrees with the buyer. It runs finance_failed_payment_events and finance_failed_payment, both read only.
+
+[1:48] Outro
+Next, Failed Payments: refund, review and not refundable. Thanks for watching.

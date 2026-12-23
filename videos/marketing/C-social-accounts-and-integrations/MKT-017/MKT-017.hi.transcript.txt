@@ -1,0 +1,21 @@
+Social Settings: sync, AI triage, leads, opt-out keywords, messaging window
+MKT-017 · HI
+
+[0:05] यह क्या है
+Settings tab में वे नियम हैं जिनसे social inbox चलता है। सबसे ऊपर Meta के अपने नियम: किसी DM का जवाब व्यक्ति के आखिरी message के चौबीस घंटे के अंदर दिया जा सकता है, और पहले कभी नहीं भेजा जा सकता।
+
+[0:21] यह क्यों है
+क्यों? Sync, AI और opt-outs हर account के लिए एक जैसे चलने चाहिए, इसलिए इन्हें यहाँ एक बार सेट किया जाता है।
+
+[0:31] कौन इस्तेमाल करता है
+Managers ये settings बदलते हैं, और सब इन्हीं के अंदर काम करते हैं।
+
+[0:37] आप क्या कर सकते हैं
+Sync every तय करता है कि posts, comments और DMs कितनी बार दोबारा पढ़े जाएँ। DM history बताती है connect पर कितनी पुरानी conversations आएँ, और token reminder expiry से पहले owner को email करता है। AI में, हर नए comment और DM को rate करें, और वे reply guidelines लिखें जिन्हें AI draft करते समय मानता है।
+Link DMs to leads, lead को Replied करता है और उसकी sequence रोकता है। Assign new conversations चुनता है कि उन्हें कौन ले। Stop और Start keywords किसी व्यक्ति के लिए automated messages बंद या चालू करते हैं। Messaging window इंसानी replies को सात दिन तक allow कर सकती है, और Auto-replies में master switch, daily cap और Wait for approval हैं। Save settings managers के लिए है; हम इसे नहीं दबाते।
+
+[1:31] MCP से कैसे करें
+MCP से पूछिए: social settings दिखाओ और opt-out keywords बताओ। असिस्टेंट marketing_social_settings पढ़ता है। marketing_update_social_settings उन्हें बदलता है, इसी form जैसी limits के साथ और activity log में सेव reason के साथ।
+
+[1:51] समापन
+अगले वीडियो में Webhooks: callback URL और delivery log। धन्यवाद।

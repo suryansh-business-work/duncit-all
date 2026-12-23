@@ -21,6 +21,7 @@ import { LeadSocialTab } from './tabs/LeadSocialTab';
 import { LeadVerificationTab } from './tabs/LeadVerificationTab';
 import { ManualLogsTab } from './tabs/ManualLogsTab';
 import { MediaTab } from './tabs/MediaTab';
+import { MeetingsTab } from './tabs/MeetingsTab';
 import { NearbyTab } from './tabs/NearbyTab';
 import { StrategicNetworkTab } from './tabs/StrategicNetworkTab';
 import { SurveyTab } from './tabs/SurveyTab';
@@ -48,6 +49,7 @@ export type LeadPaneKey =
   | 'manual-logs'
   | 'campaigns'
   | 'communications'
+  | 'meetings'
   | 'chats'
   | 'ask-ai';
 export type LeadTabKey = 'overview' | LeadPaneKey;
@@ -67,6 +69,7 @@ const PROSPECT_TABS: readonly LeadTabKey[] = [
   'manual-logs',
   'campaigns',
   'communications',
+  'meetings',
   'chats',
   'ask-ai',
 ];
@@ -98,6 +101,7 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
     'manual-logs',
     'campaigns',
     'communications',
+    'meetings',
     'chats',
     'ask-ai',
   ],
@@ -120,6 +124,7 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
     'manual-logs',
     'campaigns',
     'communications',
+    'meetings',
     'chats',
     'ask-ai',
   ],
@@ -138,6 +143,7 @@ const LEAD_TABS: Record<LeadKind, readonly LeadTabKey[]> = {
     'manual-logs',
     'campaigns',
     'communications',
+    'meetings',
     'chats',
     'ask-ai',
   ],
@@ -173,6 +179,7 @@ const LABELS: Record<LeadTabKey, (t: Translate, lead: Lead) => string> = {
   'manual-logs': (t) => t('crm.common.manualLogs'),
   campaigns: (t) => t('crm.common.campaigns'),
   communications: (t) => t('crm.common.communications'),
+  meetings: (t) => t('notetaker.linked.tab'),
   chats: (t) => t('socialChats.tab'),
   'ask-ai': (t) => t('crm.components.askAi'),
 };
@@ -200,6 +207,7 @@ const PANES: Record<LeadPaneKey, ComponentType<LeadTabProps>> = {
   'manual-logs': ManualLogsTab,
   campaigns: CampaignsTab,
   communications: CommsTab,
+  meetings: MeetingsTab,
   chats: ChatsTab,
   'ask-ai': AskAiTab,
 };

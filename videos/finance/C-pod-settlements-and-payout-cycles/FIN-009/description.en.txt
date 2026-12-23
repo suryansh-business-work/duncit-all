@@ -1,0 +1,17 @@
+Pod Finance: pods with payment-release activity
+
+Pod Finance lists every pod that has money moving through the payment-release queue. This video explains the Pod, Releases, Requested and Release statuses columns, how to search a pod by title, and how a click opens the full financial waterfall of that pod. It ends with the MCP prompt that returns the same list.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:31 Who uses it
+0:40 What you can do
+1:12 Do it with MCP
+1:32 Outro
+
+MCP tools: finance_payment_release_requests (read-only), finance_payment_release_requests_table (read-only)
+Sample prompt: "Which pods have payment-release requests right now, and how much is requested for each?"
+
+#Duncit #Finance #podfinance #settlement #paymentrelease #MCP

@@ -1,0 +1,164 @@
+{
+  "id": "FIN-028",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "फेल पेमेंट"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "इस वीडियो में एक failed payment केस ऊपर से नीचे पढ़ा गया है: पेमेंट और बुकिंग के तथ्य, यूज़र, Razorpay का error response, retry जानकारी, ख़रीदार का सबूत, AI verification फ़ील्ड, refund, review और resolution ब्लॉक, support टिकट और event timeline। Re-verify बटन सिर्फ़ दिखाया गया।",
+  "covers": [
+    {
+      "topic": "केस ऊपर से नीचे",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "रिफंड से पहले सबूत",
+      "start": 14.5,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance manager",
+      "start": 27.5,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "हर ब्लॉक पढ़ें",
+      "start": 34.4,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_failed_payment_events",
+      "start": 90,
+      "time": "1:30",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 114.83,
+  "title": "Failed Payment Detail: एविडेंस, वेरिफिकेशन और टाइमलाइन",
+  "description": "इस वीडियो में एक failed payment केस ऊपर से नीचे पढ़ा गया है: पेमेंट और बुकिंग के तथ्य, यूज़र, Razorpay का error response, retry जानकारी, ख़रीदार का सबूत, AI verification फ़ील्ड, refund, review और resolution ब्लॉक, support टिकट और event timeline। Re-verify बटन सिर्फ़ दिखाया गया।",
+  "labels": [
+    "Finance",
+    "failed payment",
+    "evidence",
+    "verification",
+    "timeline",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.18,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.23,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.14,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 89.73,
+      "time": "1:29",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 106.95,
+      "time": "1:46",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_failed_payment",
+      "mode": "R"
+    },
+    {
+      "name": "finance_failed_payment_events",
+      "mode": "R"
+    },
+    {
+      "name": "finance_reverify_failed_payment",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the event timeline of failed payment <id> and whether Razorpay verification agrees with the buyer.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-028.hi.1080p.mp4",
+    "FIN-028.hi.720p.mp4",
+    "FIN-028.hi.480p.mp4",
+    "FIN-028.hi.360p.mp4",
+    "FIN-028.hi.srt",
+    "FIN-028.hi.vtt",
+    "FIN-028.hi.transcript.txt",
+    "FIN-028.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-028.hi.1080p.mp4",
+      "bytes": 13245650
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-028.hi.720p.mp4",
+      "bytes": 6355243
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-028.hi.480p.mp4",
+      "bytes": 3605658
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-028.hi.360p.mp4",
+      "bytes": 2348253
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Re-verify calls Razorpay and was not pressed on production. No case on production has buyer evidence or a completed verification, so those blocks are shown in their empty state and a filled verification is explained by voice.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:03:59.261Z",
+  "playlist_dir": "E-failed-payments"
+}

@@ -1,0 +1,21 @@
+App FAQs: read and add a FAQ
+SUP-023 · EN
+
+[0:05] What it is
+App FAQs holds the questions and answers that members see in the help centre of the app and the mobile web. They are grouped by super category, and General means no group.
+
+[0:17] Why it exists
+A good answer saves a ticket. Writing the answer once, in the right place, lets every member find it without asking a person.
+
+[0:27] Who uses it
+The Support manager keeps the list. Reading it is open to the team, and writing needs the FAQ permission on the server.
+
+[0:36] What you can do
+The search box finds a question or an answer. The New FAQ button opens the dialog: choose a super category or leave it empty for General, then write the question and the answer.
+Sort order decides the position, and the Active switch decides whether members see it. Empty fields show an error, and a saved FAQ appears at once with a message. I close the dialog with Cancel and add nothing.
+
+[1:06] Do it with MCP
+With MCP, support faqs table lists the FAQs and support create faq adds one. The same length limits apply on the server, and a reason is required for the write.
+
+[1:19] Outro
+Thanks for watching.

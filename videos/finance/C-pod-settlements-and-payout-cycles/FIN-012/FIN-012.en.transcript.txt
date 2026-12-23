@@ -1,0 +1,20 @@
+Payment Release Detail: bill, terms and funding shortfall
+FIN-012 · EN
+
+[0:05] What it is
+This is the detail page of one payment release. The header has the pod title, its status, the total requested, and the date. Below it come the venue bill, the payouts, and the settlement split.
+
+[0:20] Why it exists
+Why does it exist? Before approving, you compare what is asked against what the pod really collected. If payouts add up to more than the pod brought in, Duncit would be paying from its own pocket, and the page warns you about it.
+
+[0:37] Who uses it
+A finance manager opens this page before approving any payout. An analyst can open it to read, but cannot decide.
+
+[0:46] What you can do
+Start with Venue bill. It shows the agreed terms, for example a price per guest, the attendees, the guests the venue is paid for, the final bill that was uploaded, and the venue total. View bill opens the uploaded bill. Then Payouts. Each payout has a kind chip such as Host Payment, Venue Billing or Club Admin, a status chip, the beneficiary, a release ID, the amount, and the approved amount. Below that is the settlement split you saw before, and the pod media gallery. This pod has no media uploaded.
+
+[1:26] Do it with MCP
+The MCP way: ask Claude to open a payment release and tell you whether the payouts exceed what the pod collected. It runs finance_pod_payment_release, read only, and answers with the same bill, payouts and shortfall check.
+
+[1:43] Outro
+Next, Review one payout: approve, partial or reject. Thanks for watching.

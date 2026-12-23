@@ -47,6 +47,16 @@ describe('CODE_PROMPTS_BY_TASK', () => {
   });
 });
 
+describe('the venue reputation prompts', () => {
+  it.each(['venue_reputation.reply', 'venue_reputation.resolution', 'venue_reputation.improvements'])(
+    '%s runs on its own SYSTEM prompt of the same key, so the AI portal can edit it',
+    (task) => {
+      expect(codePromptsForTask(task).map((prompt) => [prompt.key, prompt.role])).toEqual([[task, 'SYSTEM']]);
+      expect(promptlessReason(task)).toBeNull();
+    },
+  );
+});
+
 describe('codePromptsForTask', () => {
   it('answers an empty list for an unknown or prompt-less feature', () => {
     expect(codePromptsForTask('not.a.feature')).toEqual([]);

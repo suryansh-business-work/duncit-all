@@ -1,0 +1,21 @@
+Flagship prompt: let Claude look at our Facebook and Instagram creatives
+MKT-006 · EN
+
+[0:05] What it is
+The second flagship prompt. The MCP image tools hand the assistant the real pictures of your posts, so it can look at them, not just read their captions.
+
+[0:17] Why it exists
+Why? A content lead gets a quick visual review of every creative, and Duncit pays no extra AI bill, because the pictures go to your own assistant.
+
+[0:29] Who uses it
+Content leads use it to check quality before planning the next posts.
+
+[0:34] What you can do
+Start from the Calendar, where every published post sits on its day. Name the posts you want, or simply say the last ten Instagram posts.
+A carousel comes back as every slide, a reel as one to ten still frames, and up to twenty posts can be read in one batch. Ask for a score per creative and one fix for each.
+
+[0:59] Do it with MCP
+Ask: review the last ten Instagram posts and score each creative on the rubric. The assistant runs marketing_social_posts_table, then marketing_get_social_posts_media_batch, and marketing_get_social_video_frames for reels. All read only, no confirmation.
+
+[1:20] Outro
+Next, The Marketing Dashboard: KPI cards and insights. Thanks for watching.

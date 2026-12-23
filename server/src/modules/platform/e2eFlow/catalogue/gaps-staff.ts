@@ -4021,7 +4021,7 @@ export const STAFF_GAP_FLOWS: readonly CatalogueFlow[] = [
       {
         name: 'CITY_ADMIN and MARKETING_MANAGER cannot read entity analytics',
         description:
-          'entityReaders returns ANALYTICS_ROLES for every entity except USERS (adds CITY_ADMIN, ZONAL_ADMIN, SUPPORT_USER), LOGS (adds LOGS_MANAGER) and SONARQUBE (adds TECH_MANAGER).',
+          'entityReaders returns ANALYTICS_ROLES for every entity except USERS (adds CITY_ADMIN, ZONAL_ADMIN, SUPPORT_USER), LOGS (adds LOGS_MANAGER), SUPPORT (adds SUPPORT_MANAGER, SUPPORT_USER) and SONARQUBE (adds TECH_MANAGER).',
         steps: [
           [
             'As CITY_ADMIN, query entityAnalytics(entity: PODS)',

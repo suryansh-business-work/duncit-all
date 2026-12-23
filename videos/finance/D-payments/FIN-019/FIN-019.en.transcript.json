@@ -1,0 +1,49 @@
+{
+  "id": "FIN-019",
+  "lang": "en",
+  "duration": 87.2,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.53,
+      "text": "Payment Logs can give you two files. A PDF of the list you are looking at, and an invoice for one payment."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.2,
+      "end": 26.85,
+      "text": "Why does it exist? Auditors want a file, and customers want an invoice. This gives either one in a single click, so nobody has to copy numbers into a spreadsheet."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.5,
+      "end": 36.49,
+      "text": "Finance and support staff use it. Because the files hold customer details, treat them like any other private document."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.16,
+      "end": 64.28,
+      "text": "First set the list the way you want it, the filter and the date. Then Export PDF saves exactly that list as a file. For one payment, the invoice is available once the payment has an invoice number. A payment that is still pending has none, and the detail page says so. We do not press the button here, because the file would contain real customer details and tax numbers."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 64.95,
+      "end": 79.05,
+      "text": "The MCP way: ask Claude for a download link for the invoice of a payment. It uses uploads_download_file, which only reads, and returns a private link that stops working after ten minutes."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 80.71,
+      "end": 86.3,
+      "text": "Next, Refund a payment from Payment Logs. Thanks for watching."
+    }
+  ]
+}

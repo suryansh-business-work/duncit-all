@@ -53,15 +53,23 @@ export function TableChangeLogDrawer({ api, table, tableId, variables, label, on
             <CloseIcon />
           </DuncitIconButton>
         </Stack>
-        <DuncitTable<TableChangeLogRow>
-          ariaLabel={title}
-          tableId={`${tableId}-change-logs`}
-          columns={columns}
-          fetchRows={fetchRows}
-          getRowId={rowId}
-          emptyText={t('shell.table.changeLogsEmpty')}
-          defaultSort={{ field: 'created_at', dir: 'desc' }}
-        />
+        {/*
+          The grid is auto-height and its Paper clips (overflow: hidden), so as a flex
+          child of this fixed-height column it was squeezed to the leftover height and
+          cut the pager off — next/previous out of reach. A block child that scrolls
+          keeps the whole table, pager included, at its natural height.
+        */}
+        <Box data-testid="change-log-scroll" sx={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
+          <DuncitTable<TableChangeLogRow>
+            ariaLabel={title}
+            tableId={`${tableId}-change-logs`}
+            columns={columns}
+            fetchRows={fetchRows}
+            getRowId={rowId}
+            emptyText={t('shell.table.changeLogsEmpty')}
+            defaultSort={{ field: 'created_at', dir: 'desc' }}
+          />
+        </Box>
       </Stack>
     </Drawer>
   );

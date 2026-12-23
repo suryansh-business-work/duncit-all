@@ -1,0 +1,56 @@
+{
+  "id": "SUP-040",
+  "lang": "en",
+  "duration": 87.62,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.54,
+      "text": "Step three is named Ticket and action time. It decides what kind of ticket the email opens, and what time the sender is told to expect."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.02,
+      "end": 27.76,
+      "text": "The ticket type sends the mail to the right queue. The promised time is a commitment, written into the acknowledgement, so the member knows when to expect an answer."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.42,
+      "end": 33.86,
+      "text": "The Support manager decides this, because it commits the team to a response time."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.52,
+      "end": 51.1,
+      "text": "Choose Support, Grievance or Report a problem. Then set the shortest and the longest hours, between one and seven hundred twenty. The shortest cannot be above the longest. The wizard writes the sentence the member will read."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.76,
+      "end": 61.23,
+      "text": "Save appears only here, on the last step, so a rule can never be saved half done. I press Close and leave the rule as it was."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 67.29,
+      "end": 81.36,
+      "text": "With MCP, communications update mail automation rule sets the ticket type and the hours. It changes how real mail is handled, so it needs a reason, and the assistant asks you in the chat first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.02,
+      "end": 84.59,
+      "text": "Thanks for watching."
+    }
+  ]
+}

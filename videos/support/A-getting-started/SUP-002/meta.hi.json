@@ -1,0 +1,157 @@
+{
+  "id": "SUP-002",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "शुरुआत"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Support Dashboard में छह लाइव गिनतियाँ हैं: Active SOS alerts, Pending callbacks, Open tickets, Open chats, New FAQ submissions और Learning views। आप देखेंगे कि हर card का मतलब क्या है, क्लिक से सीधे उसकी queue कैसे खुलती है, और widgets कैसे सजाए जाते हैं।",
+  "covers": [
+    {
+      "topic": "Dashboard: the six live count cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why the dashboard exists: what needs attention first",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it and live refresh",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s03"
+    },
+    {
+      "topic": "Click a card to jump to its queue",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s04"
+    },
+    {
+      "topic": "Download and Customise layout (drag and resize widgets)",
+      "start": 62,
+      "time": "1:01",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 92.6,
+  "title": "Dashboard: छह queue cards",
+  "description": "Support Dashboard में छह लाइव गिनतियाँ हैं: Active SOS alerts, Pending callbacks, Open tickets, Open chats, New FAQ submissions और Learning views। आप देखेंगे कि हर card का मतलब क्या है, क्लिक से सीधे उसकी queue कैसे खुलती है, और widgets कैसे सजाए जाते हैं।",
+  "labels": [
+    "Support",
+    "dashboard",
+    "queues",
+    "SOS",
+    "tickets",
+    "chats",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.08,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 34.2,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 47.93,
+      "time": "0:47",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.48,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 87.71,
+      "time": "1:27",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [],
+  "mcp_sample_prompt": "इस फीचर के लिए कोई MCP tool नहीं",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-002.hi.1080p.mp4",
+    "SUP-002.hi.720p.mp4",
+    "SUP-002.hi.480p.mp4",
+    "SUP-002.hi.360p.mp4",
+    "SUP-002.hi.srt",
+    "SUP-002.hi.vtt",
+    "SUP-002.hi.transcript.txt",
+    "SUP-002.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-002.hi.1080p.mp4",
+      "bytes": 8548618
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-002.hi.720p.mp4",
+      "bytes": 4242374
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-002.hi.480p.mp4",
+      "bytes": 2546178
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-002.hi.360p.mp4",
+      "bytes": 1707077
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T12:20:18.981Z",
+  "playlist_dir": "A-getting-started"
+}

@@ -1,0 +1,17 @@
+Withdrawal Payments: pods और रोल
+
+Withdrawal Payments में हर pod पर hosts, venue owners, e-commerce brands और club admins द्वारा किए गए विड्रॉअल request की लिस्ट है। इस वीडियो में role फ़िल्टर, pod लिस्ट और डिटेल टेबल (withdrawer, method, role, schedule, रकम, मास्क किया अकाउंट, decision और payment की स्थिति) दिखाई गई है। नाम और बैंक जानकारी ब्लर हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:33 कौन इस्तेमाल करता है
+0:41 आप क्या कर सकते हैं
+1:27 MCP से कैसे करें
+1:46 समापन
+
+MCP tools: finance_pod_withdrawal_groups_table (सिर्फ़ पढ़ना), finance_pod_withdrawal_summary (सिर्फ़ पढ़ना), finance_pod_withdrawals_table (सिर्फ़ पढ़ना), finance_withdrawal_requests (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which pods have pending withdrawals and from which roles?"
+
+#Duncit #Finance #withdrawals #moneyout #payouts #MCP

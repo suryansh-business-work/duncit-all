@@ -7,7 +7,8 @@
  */
 
 export type WxSite = 'MAIN' | 'EARNWITH' | 'ADS' | 'PARTNERS';
-export type WxKind = 'CAMPAIGN' | 'OCCASION';
+/** BANNER is Website portal › Banners: top strips and page banners. */
+export type WxKind = 'CAMPAIGN' | 'OCCASION' | 'BANNER';
 
 export type WxPlacement =
   | 'TOP_BAR'
@@ -20,7 +21,10 @@ export type WxPlacement =
   | 'POPUP'
   | 'OVERLAY'
   | 'STICKY_BOTTOM'
-  | 'PAGE';
+  | 'PAGE'
+  | 'PAGE_TOP'
+  | 'PAGE_MIDDLE'
+  | 'PAGE_BOTTOM';
 
 export type WxDevice = 'DESKTOP' | 'TABLET' | 'MOBILE';
 export type WxTrigger = 'IMMEDIATE' | 'DELAY' | 'SCROLL' | 'EXIT_INTENT';

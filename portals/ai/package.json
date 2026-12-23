@@ -31,6 +31,7 @@
     "@duncit/forms": "workspace:*",
     "@duncit/logs": "workspace:*",
     "@duncit/media-picker": "workspace:*",
+    "@duncit/notetaker": "workspace:*",
     "@duncit/shell": "workspace:*",
     "@duncit/table": "workspace:*",
     "@duncit/tabs": "workspace:*",

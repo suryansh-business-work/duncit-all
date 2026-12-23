@@ -1,0 +1,22 @@
+Venue Studio tour
+PAR-002 · EN
+
+[0:05] What it is
+This is Venue Studio, the venue owner's workspace in the Partners console. Its Options page lists every tool for your venue in seven groups.
+
+[0:16] Why it exists
+Why does it exist? Everything about a venue, from its listing to bookings, food orders and payouts, sits in one place, so you never hunt across apps.
+
+[0:28] Who uses it
+Venue owners and their managers use it every day, often with more than one venue. The Venue picker at the top decides which venue every option opens for.
+
+[0:39] What you can do
+Insights holds the Dashboard. Venues holds registration, plans, capacity, amenities, holidays, fees, price rules and your public page. Pods covers the pods at your venue, the calendar and venue chat.
+Requests holds booking requests from hosts and members, with a red count when something waits for you. Food runs your menu and orders. Venue Smart has tables, devices, cameras and the counter POS, which open by plan. Finance shows earnings and withdrawal.
+The sidebar shows the same groups. Click Expand all to open every group at once, or type in Search menu to filter it.
+
+[1:26] Do it with MCP
+With the Partners MCP connector, ask your AI assistant which of your venues are approved and how many booking requests wait. It calls venues my venues and venues venue slot request count. Both only read, so nothing changes.
+
+[1:45] Outro
+Thanks for watching.

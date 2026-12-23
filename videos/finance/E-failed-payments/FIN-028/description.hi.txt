@@ -1,0 +1,17 @@
+Failed Payment Detail: एविडेंस, वेरिफिकेशन और टाइमलाइन
+
+इस वीडियो में एक failed payment केस ऊपर से नीचे पढ़ा गया है: पेमेंट और बुकिंग के तथ्य, यूज़र, Razorpay का error response, retry जानकारी, ख़रीदार का सबूत, AI verification फ़ील्ड, refund, review और resolution ब्लॉक, support टिकट और event timeline। Re-verify बटन सिर्फ़ दिखाया गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:29 MCP से कैसे करें
+1:46 समापन
+
+MCP tools: finance_failed_payment (सिर्फ़ पढ़ना), finance_failed_payment_events (सिर्फ़ पढ़ना), finance_reverify_failed_payment (बदलाव)
+सैंपल प्रॉम्प्ट: "Show the event timeline of failed payment <id> and whether Razorpay verification agrees with the buyer."
+
+#Duncit #Finance #failedpayment #evidence #verification #timeline #MCP

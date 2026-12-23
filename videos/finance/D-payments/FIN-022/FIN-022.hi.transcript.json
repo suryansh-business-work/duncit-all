@@ -1,0 +1,49 @@
+{
+  "id": "FIN-022",
+  "lang": "hi",
+  "duration": 126.07,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 18.66,
+      "text": "डिटेल पेज में थोड़ा नीचे आपको दिखता है कि पैसा आने के बाद सिस्टम ने क्या किया। पहले The payment itself नाम की टेबल, फिर Pipeline steps, फिर चेकआउट ने क्या बनाया।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.32,
+      "end": 30.97,
+      "text": "यह क्यों है? जब कोई बुकिंग अटकी दिखे, तो finance देख सकता है कि कौन-सा step पूरा नहीं हुआ, और उसे ठीक कर सकता है, इंजीनियर का इंतज़ार किए बिना।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.63,
+      "end": 40.09,
+      "text": "Finance manager अटकी हुई बुकिंग ठीक करते हैं। Analyst हर step पढ़ सकते हैं, पर retry बटन managers के लिए हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.74,
+      "end": 97.25,
+      "text": "पहली टेबल, The payment itself, बताती है कि हर चेकआउट क्या बनाता है: पेमेंट रिकॉर्ड, इनवॉइस नंबर, कूपन, ख़र्च हुए और वापस मिले कॉइन, marketing attribution और रसीद। हर पंक्ति में Created, Skipped या Not applicable और एक रेफ़रेंस दिखता है। उसके नीचे Pipeline steps एक टाइमलाइन है जिसमें हर step पर समय है। Done, Skipped, और skip की वजह। फिर टैब Pod, Products और Gift card दिखाते हैं कि उस तरह की ख़रीद के लिए चेकआउट ने क्या बनाया। इस पेमेंट में प्रोडक्ट ख़रीदा गया था, इसलिए Products टैब में ऑर्डर है। अगर कोई step फ़ेल हो, तो उस पर error आइकन दिखता है, उस step के लिए Retry बटन आता है, और ऊपर Retry all होता है। retry के लिए एक reason चाहिए। इस पेमेंट में retry करने को कुछ नहीं था।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 97.91,
+      "end": 117.07,
+      "text": "MCP से करने का तरीका: Claude से पूछिए कि किसी पेमेंट पर कौन-से steps फ़ेल हुए, और कहिए कि अभी retry न करे। यह finance_payment_detail चलाता है, सिर्फ़ पढ़ने के लिए। retry के लिए finance_retry_payment_steps है, एक write जिसे reason चाहिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 118.72,
+      "end": 125.17,
+      "text": "अगले वीडियो में Payment Detail: रिफंड सेक्शन और Refund to Source। धन्यवाद।"
+    }
+  ]
+}

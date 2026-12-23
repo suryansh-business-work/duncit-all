@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import AdminPodDetailsPage from '../PodDetailsPage';
 
-type Pod = { id: string; pod_title: string; is_deleted?: boolean; is_hidden?: boolean };
+type Pod = { id: string; pod_title: string; is_deleted?: boolean; is_hidden?: boolean; is_test?: boolean };
 interface SharedProps {
   backTo?: string;
   backLabel?: string;
@@ -42,6 +42,12 @@ vi.mock('../PodVisibilityAction', () => ({
     <div data-testid="visibility">{`${podId}|${hidden}`}</div>
   ),
 }));
+vi.mock('../PodTestEvent', () => ({
+  PodTestEventAction: ({ podId, isTest }: { podId: string; isTest: boolean }) => (
+    <div data-testid="test-event">{`${podId}|${isTest}`}</div>
+  ),
+  PodTestEventBanner: ({ isTest }: { isTest: boolean }) => <div data-testid="test-banner">{String(isTest)}</div>,
+}));
 vi.mock('../../list/revoke-cancellation', () => ({
   default: ({ podId }: { podId: string }) => <div data-testid="revoke">{podId}</div>,
 }));
@@ -65,6 +71,19 @@ describe('AdminPodDetailsPage', () => {
     render(<>{view.banner({ id: 'p1', pod_title: 'Chess', is_deleted: true, is_hidden: true })}</>);
     expect(screen.getByText(/This pod is hidden from the app\./)).toBeInTheDocument();
     expect(screen.getByTestId('risk')).toHaveTextContent('p1|true');
+  });
+
+  it('tells the test-event banner and action which way the pod stands', () => {
+    const view = mountPage();
+    const marked = { id: 'p1', pod_title: 'Test Nook Pod', is_test: true };
+    const { unmount } = render(<>{view.banner(marked)}{view.actions(marked)}</>);
+    expect(screen.getByTestId('test-banner')).toHaveTextContent('true');
+    expect(screen.getByTestId('test-event')).toHaveTextContent('p1|true');
+    unmount();
+    const real = { id: 'p2', pod_title: 'Chess' };
+    render(<>{view.banner(real)}{view.actions(real)}</>);
+    expect(screen.getByTestId('test-banner')).toHaveTextContent('false');
+    expect(screen.getByTestId('test-event')).toHaveTextContent('p2|false');
   });
 
   it('omits the hidden banner for a visible pod', () => {

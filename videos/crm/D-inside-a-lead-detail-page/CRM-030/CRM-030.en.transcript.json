@@ -1,0 +1,56 @@
+{
+  "id": "CRM-030",
+  "lang": "en",
+  "duration": 71.49,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 20.98,
+      "text": "The summary tabs tell you the terms of a lead. For a venue, Commercial shows pricing models, expected charges, security deposit, GST and invoice. On this lead the values are still empty."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21.64,
+      "end": 25.63,
+      "text": "You should read the terms before dialling, not after the call."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.29,
+      "end": 29.54,
+      "text": "Sales people preparing a call or a proposal."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.21,
+      "end": 39.6,
+      "text": "Open Commercial. Each value has a label, and a dash means nothing is recorded yet. You fill these on the lead form."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.25,
+      "end": 49.64,
+      "text": "Then open Quality Score for the score summary, with the gates and what is still pending. Host leads show Plans and Timeline here instead."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 50.29,
+      "end": 64.51,
+      "text": "With MCP, ask for the expected charges and deposit of a venue. The assistant reads the lead with crm_venue_lead, or crm_host_lead for hosts, and quotes only the values that are recorded."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 66.16,
+      "end": 70.59,
+      "text": "Next, the Contacts tab. Thanks for watching."
+    }
+  ]
+}

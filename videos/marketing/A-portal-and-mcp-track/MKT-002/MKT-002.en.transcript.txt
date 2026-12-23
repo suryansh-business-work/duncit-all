@@ -1,0 +1,21 @@
+The Editor sidebar: what a Marketing Editor sees and cannot do
+MKT-002 · EN
+
+[0:05] What it is
+A Marketing Editor uses the same portal as a manager, with a shorter sidebar. Everything an editor cannot act on is left out, not greyed out.
+
+[0:16] Why it exists
+Why? Editors write the posts and answer people. Managers decide what goes out and hold the keys to every network, so a mistake or a lost password cannot reach Duncit's accounts.
+
+[0:31] Who uses it
+An editor's day: write posts on the calendar, work through messages and comments, then wait. A post from an editor shows Awaiting approval until a manager approves it.
+
+[0:43] What you can do
+Here is what disappears for an editor. Under Overview, Approvals. Under Settings, Integrations, where the app keys of each network live. Social accounts stays, so an editor can still see which accounts are connected.
+Campaigns shrinks too. A manager sees the dashboard, audiences, email, WhatsApp, app campaigns and settings. An editor sees only Socials Campaign and Website Campaigns. Buttons that only a manager may press are hidden inside pages as well.
+
+[1:21] Do it with MCP
+There is no separate MCP tool for this. When an editor connects Claude or ChatGPT, every tool runs as that editor, with the editor's roles, checked on the server. So the assistant is refused exactly where the editor is.
+
+[1:39] Outro
+Next, Connect the Marketing MCP connector in Claude and ChatGPT. Thanks for watching.

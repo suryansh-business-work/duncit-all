@@ -43,7 +43,7 @@ const copy = Object.fromEntries(SURVEY_COPY_KEYS.map((key) => [key, s(key)]));
         </div>
       </header>
 
-      <main class="sv-main">
+      <main id="main" tabindex="-1" class="sv-main">
         <section class="sv-card" id="surveyScreen" tabindex="-1" aria-live="polite">
           <div class="skeleton h-64 w-full" role="status" aria-label={s('loading')}></div>
         </section>

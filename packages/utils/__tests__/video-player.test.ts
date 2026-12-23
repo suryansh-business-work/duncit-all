@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  activeChapterIndex,
   activeCue,
   bufferedFraction,
   CAPTION_CUE_MAX_CHARS,
@@ -364,5 +365,26 @@ describe('playlistProgress', () => {
 
   it('is all zeros for an empty playlist', () => {
     expect(playlistProgress([], new Set(['a']), null)).toEqual({ index: -1, total: 0, done: 0, remaining: 0, nextId: null, prevId: null });
+  });
+});
+
+describe('activeChapterIndex', () => {
+  const chapters = [
+    { start_sec: 0, title: 'Open the studio' },
+    { start_sec: 30, title: 'Set the hours' },
+    { start_sec: 75, title: 'Save' },
+  ];
+
+  it('is the last chapter that has started by the playhead', () => {
+    expect(activeChapterIndex(chapters, 0)).toBe(0);
+    expect(activeChapterIndex(chapters, 29.9)).toBe(0);
+    expect(activeChapterIndex(chapters, 30)).toBe(1);
+    expect(activeChapterIndex(chapters, 400)).toBe(2);
+  });
+
+  it('is -1 before the first chapter starts, with no chapters, or with no position', () => {
+    expect(activeChapterIndex([{ start_sec: 10, title: 'Late start' }], 5)).toBe(-1);
+    expect(activeChapterIndex([], 12)).toBe(-1);
+    expect(activeChapterIndex(chapters, Number.NaN)).toBe(-1);
   });
 });

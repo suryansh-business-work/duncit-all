@@ -15,6 +15,7 @@ export const VENUE_SMART_ROUTES: ReadonlyArray<readonly [path: string, tool: Ven
   ['/venues/smart/cameras', 'cameras'],
   ['/venues/smart/cameras/:id', 'camera'],
   ['/venues/smart/insights', 'insights'],
+  ['/venues/smart/reputation', 'reputation'],
 ];
 
 /**

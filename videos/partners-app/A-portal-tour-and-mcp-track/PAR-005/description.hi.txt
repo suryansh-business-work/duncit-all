@@ -1,0 +1,17 @@
+Partner Brand Studio का टूर
+
+partners-app.duncit.com/ecomm-brand पर Brand Studio का टूर, जहाँ brand partners Duncit pods के ज़रिए बिकने वाले अपने products list, ship और settle करते हैं। यह Partner Brand वाला हिस्सा है, ecomm.duncit.com store नहीं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:22 यह क्यों है
+0:37 कौन इस्तेमाल करता है
+0:47 आप क्या कर सकते हैं
+1:13 MCP से कैसे करें
+1:31 समापन
+
+MCP tools: partner_brand_my_ecomm_brands (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show my brands and their go-live status."
+
+#Duncit #PartnersApp #PartnerBrand #BrandStudio #tour

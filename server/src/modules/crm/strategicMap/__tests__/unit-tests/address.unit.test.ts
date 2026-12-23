@@ -22,6 +22,11 @@ describe('addressesIn', () => {
     expect(addressesIn(text)).toEqual([]);
   });
 
+  it('drops the stray dots, colons, semicolons and dashes at either end of each part', () => {
+    expect(addressesIn('📍 : - Hill Road ; , Bandra - ')).toEqual(['Hill Road, Bandra']);
+    expect(addressesIn('📍 ;;; - . Hill Road –– , – Bandra :: ')).toEqual(['Hill Road, Bandra']);
+  });
+
   it('names an address once however often it is posted, and cuts an endless one', () => {
     expect(addressesIn('📍 Hill Road, Bandra\n📍 Hill Road, Bandra')).toEqual(['Hill Road, Bandra']);
     expect(addressesIn(`📍 ${'Long Street '.repeat(40)}`)[0]).toHaveLength(160);

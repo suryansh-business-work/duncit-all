@@ -1,0 +1,17 @@
+Partner FAQs by topic
+
+Partner FAQs are the answers shown to venues, hosts and product partners. You see the topic switch, why partners get their own list, and how it differs from the member FAQs.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:26 Who uses it
+0:33 What you can do
+0:57 Do it with MCP
+1:15 Outro
+
+MCP tools: support_faqs_table (read-only), support_public_partner_faqs (read-only), support_create_faq (writes)
+Sample prompt: "Show partner FAQs for topic Venue."
+
+#Duncit #Support #FAQs #partnerFAQs #topics

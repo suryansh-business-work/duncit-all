@@ -1,0 +1,21 @@
+Activity: find any automation or agent run
+MKT-011 · EN
+
+[0:05] What it is
+Activity is the record of everything Marketing ran, newest first: posts that went out, accounts that synced, leads that were searched and agents that worked.
+
+[0:16] Why it exists
+Why? It answers two questions quickly: who or what did this, and did it work. Nothing here is hidden from you.
+
+[0:26] Who uses it
+Managers and tech minded editors use it when something looks wrong.
+
+[0:31] What you can do
+Search runs by name, or narrow the list from the column menus: type, such as social post, sync, inbox reply, reel, lead search, outreach, agent, campaign or pod promotion; status; who ran it; and who started it, a person or the schedule.
+The legend explains each status. Failed and Partly done need a look, Needs approval waits on a person. The icons above the table switch between the table and a board, download the list and refresh it. Open any row to see its steps.
+
+[1:09] Do it with MCP
+With MCP, ask: show failed Marketing runs from this week grouped by type. The assistant reads marketing_marketing_runs_table with a status filter and marketing_marketing_run_summary for the counts. Both only read.
+
+[1:29] Outro
+Next, Activity run drawer: steps, cost, retry and cancel. Thanks for watching.

@@ -1,0 +1,21 @@
+Connect an account and use the account picker
+MKT-014 · EN
+
+[0:05] What it is
+The Accounts tab of Social Accounts has one card per network. Connect signs a brand account in through that network's own consent screen.
+
+[0:15] Why it exists
+Why? Without a connected account nothing can be published, no DM or comment comes in, and no numbers sync.
+
+[0:24] Who uses it
+A manager connects the accounts once. After that the whole team publishes and replies through them.
+
+[0:32] What you can do
+Connect another adds one more account. When two apps can bring it, for example the Instagram app or the Meta app that brings a Page with its Instagram, a menu asks which one, so the account posts and messages through that app. Picking one opens the network's consent screen, which is yours to do. We close the menu here.
+After the consent screen you come back to a picker: tick which Pages or accounts to add, and only those come in. A network with no app shows Not set up yet, with a link straight to Integrations.
+
+[1:10] Do it with MCP
+With MCP, ask: which networks are connected and which still need an account? The assistant reads marketing_social_providers and marketing_social_accounts. marketing_social_connect_url only returns a link that you open, marketing_social_pending_connection reads the picker, and marketing_complete_social_connection finishes it. The consent itself is always yours.
+
+[1:38] Outro
+Next, Account health, sync now, owner and disconnect. Thanks for watching.

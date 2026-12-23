@@ -76,6 +76,18 @@ export const OPENAI_TASKS = {
     description: 'Drafts email template markup for the Communications portal.',
     when_off: ADMIN_ERROR,
   },
+  'communications.warmup_compose': {
+    label: 'Email warm-up mail',
+    module: 'Communications',
+    description: 'Writes each new warm-up email (subject and body) a pool mailbox sends, in Communications › Email › Warm-up.',
+    when_off: 'No new warm-up mail is sent; each skipped send is logged with the reason in the warm-up logs.',
+  },
+  'communications.warmup_reply': {
+    label: 'Email warm-up reply',
+    module: 'Communications',
+    description: 'Writes the reply a pool mailbox sends back in the same thread, in Communications › Email › Warm-up.',
+    when_off: 'Warm-up mail is still opened and rescued from Spam, but no reply is sent; each skipped reply is logged.',
+  },
   'ai.rich_text': {
     label: 'Rich text improvement',
     module: 'Portal Tools',
@@ -507,6 +519,12 @@ export const OPENAI_TASKS = {
     description: 'Recordings an administrator chose, or allowed as a fallback, to send to OpenAI instead of the self-hosted engine.',
     when_off: 'OpenAI is not offered as a transcription provider; the self-hosted engine is unaffected.',
   },
+  'notetaker.notes': {
+    label: 'Meeting notes',
+    module: 'Meeting Notetaker',
+    description: 'Turns a recorded meeting transcript into a summary, decisions, action items, blockers and follow-ups for the AI, CRM, Onboarding and Employee consoles.',
+    when_off: 'Meetings are still recorded and transcribed; the notes say they are switched off and can be made later.',
+  },
   'speech.analyze': {
     label: 'Conversation analysis',
     module: 'Speech Intelligence',
@@ -607,6 +625,42 @@ export const OPENAI_TASKS = {
     description:
       'Translates the auto-made subtitles of a Learning or an app promo video into the other language (English ↔ Hindi) for duncit.com/apps and the apps’ Learnings players.',
     when_off: 'Only the spoken language gets subtitles; the other language’s track is marked failed and can be written by hand in the Website portal.',
+  },
+  'search.global_plan': {
+    label: 'Header search: understand the question',
+    module: 'Platform',
+    description: 'The AI mode of the header search turns a question in plain words (Hindi, Hinglish or English) into the searches to run across the consoles.',
+    when_off: 'The AI mode of the header search shows that AI is switched off; the normal search keeps working.',
+  },
+  'search.global_summary': {
+    label: 'Header search: short answer',
+    module: 'Platform',
+    description: 'Writes the one-paragraph answer above the results of an AI header search.',
+    when_off: 'The AI search shows its results without the written answer.',
+  },
+  'venue_reputation.reply': {
+    label: 'Venue review reply draft',
+    module: 'Venue Studio',
+    description: 'Drafts an owner reply to one Google review, when the venue asks, in the review\'s language. A person approves it before anything is posted.',
+    when_off: 'Venues write their review replies by hand; the rest of Reputation keeps working.',
+  },
+  'venue_reputation.resolution': {
+    label: 'Venue complaint next steps',
+    module: 'Venue Studio',
+    description: 'Suggests next steps for one low-rated Duncit feedback, for the venue\'s staff only.',
+    when_off: 'Complaints are handled without the suggestion.',
+  },
+  'venue_reputation.improvements': {
+    label: 'Venue improvement ideas',
+    module: 'Venue Studio',
+    description: 'Lists improvement ideas from a venue\'s last 90 days of Duncit feedback, when the venue asks. The same feedback answers from the saved result.',
+    when_off: 'The dashboard shows the categories to improve, worked out without AI.',
+  },
+  'table.ai_search': {
+    label: 'Table search: understand the words',
+    module: 'Platform',
+    description: "The AI option of a table's search box turns what a person types (Hindi, Hinglish or English) into the table's own column filters and a keyword.",
+    when_off: "The table's AI search says AI is switched off and searches the typed words as an ordinary keyword search.",
   },
 } as const satisfies Record<string, OpenAiTaskMeta>;
 

@@ -2,6 +2,7 @@ import type { Types } from 'mongoose';
 import { VenueModel, type VenueStatus } from '@modules/venues/venue/venue.model';
 import { VenueSlotModel } from '@modules/venues/venueSlot/venueSlot.model';
 import { PodModel } from '@modules/pods/pod/pod.model';
+import { NOT_TEST_EVENT } from '@modules/pods/pod/pod.events';
 import { PodAuditLogModel } from '@modules/pods/podAudit/podAudit.model';
 import { dayKeyExpr, inRange } from './window';
 import { average, distinctTally, pct, tally, total } from './shapes';
@@ -13,7 +14,8 @@ import type { DayRow } from './pods.data';
 /**
  * Everything the Venues analytics page reads. Venues number in the hundreds, so
  * the page groups them in memory the way the Clubs page groups clubs; slots,
- * pods and the audit trail are aggregated in Mongo.
+ * pods and the audit trail are aggregated in Mongo. Test events are no venue's
+ * business, so no pod figure here counts them.
  */
 
 export interface VenueRow {
@@ -84,7 +86,7 @@ export interface VenuePeriod {
 async function loadVenuePods(from: Date, to: Date): Promise<VenuePod[]> {
   const [held, atVenues] = await Promise.all([
     loadHeldPods(from, to),
-    PodModel.find({ pod_date_time: inRange(from, to), venue_id: { $ne: null } })
+    PodModel.find({ pod_date_time: inRange(from, to), venue_id: { $ne: null }, ...NOT_TEST_EVENT })
       .select('venue_id')
       .lean<Array<{ _id: Types.ObjectId; venue_id: Types.ObjectId }>>(),
   ]);
@@ -101,13 +103,13 @@ const ASKED_A_VENUE = ['PENDING', 'APPROVED', 'DECLINED'];
 // Cancelled pods are soft-deleted, and a request still counts once its pod is gone.
 const slotRequests = (from: Date, to: Date, zone: string) =>
   PodModel.aggregate<DayRow>([
-    { $match: { created_at: inRange(from, to), venue_approval_status: { $in: ASKED_A_VENUE } } },
+    { $match: { created_at: inRange(from, to), venue_approval_status: { $in: ASKED_A_VENUE }, ...NOT_TEST_EVENT } },
     { $group: { _id: dayKeyExpr('created_at', zone), value: { $sum: 1 } } },
   ]).option({ includeDeleted: true });
 
 const venueCancellations = (from: Date, to: Date, zone: string) =>
   PodModel.aggregate<DayRow>([
-    { $match: { venue_id: { $ne: null }, deleted_at: inRange(from, to) } },
+    { $match: { venue_id: { $ne: null }, deleted_at: inRange(from, to), ...NOT_TEST_EVENT } },
     { $group: { _id: dayKeyExpr('deleted_at', zone), value: { $sum: 1 } } },
   ]).option({ includeDeleted: true });
 

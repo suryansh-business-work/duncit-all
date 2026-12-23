@@ -1,0 +1,161 @@
+{
+  "id": "FIN-023",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पेमेंट्स"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Payment Detail का Refund सेक्शन पेमेंट से जुड़े हर रिफंड को kind के हिसाब से दिखाता है, और रंग बताता है कि पैसा अभी बाकी है या नहीं। इस वीडियो में पूरा हो चुका coin रिफंड और Pod Shop रिफंड खोला गया है, और states व Refund to source डायलॉग समझाया गया है। इस पूरी तरह refund हो चुके पेमेंट पर Refund to source एक्शन आया ही नहीं और कुछ भेजा नहीं गया।",
+  "covers": [
+    {
+      "topic": "पेमेंट पर हर रिफंड",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "पैसा लौटाने से पहले state देखें",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance manager",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "kinds खोलें और रंग पढ़ें",
+      "start": 33.6,
+      "time": "0:33",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_refund_payment_to_source",
+      "start": 84.1,
+      "time": "1:24",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 110.9,
+  "title": "Payment Detail: रिफंड सेक्शन और Refund to Source",
+  "description": "Payment Detail का Refund सेक्शन पेमेंट से जुड़े हर रिफंड को kind के हिसाब से दिखाता है, और रंग बताता है कि पैसा अभी बाकी है या नहीं। इस वीडियो में पूरा हो चुका coin रिफंड और Pod Shop रिफंड खोला गया है, और states व Refund to source डायलॉग समझाया गया है। इस पूरी तरह refund हो चुके पेमेंट पर Refund to source एक्शन आया ही नहीं और कुछ भेजा नहीं गया।",
+  "labels": [
+    "Finance",
+    "refund",
+    "refund to source",
+    "payment detail",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.96,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.51,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 33.3,
+      "time": "0:33",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 83.76,
+      "time": "1:23",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 105.87,
+      "time": "1:45",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payment_detail",
+      "mode": "R"
+    },
+    {
+      "name": "finance_refund_payment_to_source",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Refund payment <id> back to its source with the note \"gateway failure\". Ask me first.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-023.hi.1080p.mp4",
+    "FIN-023.hi.720p.mp4",
+    "FIN-023.hi.480p.mp4",
+    "FIN-023.hi.360p.mp4",
+    "FIN-023.hi.srt",
+    "FIN-023.hi.vtt",
+    "FIN-023.hi.transcript.txt",
+    "FIN-023.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-023.hi.1080p.mp4",
+      "bytes": 12471955
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-023.hi.720p.mp4",
+      "bytes": 6116111
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-023.hi.480p.mp4",
+      "bytes": 3485419
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-023.hi.360p.mp4",
+      "bytes": 2256936
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#1: anchor \"पंक्ति खोलिए\" not found in the hi narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "The Refund to source button only appears for pending or failed refund entries; this production payment is fully refunded, so the button and its note dialog could not be shown and are explained by voice. Record on staging with a payment that has a pending or failed refund if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:59:33.891Z",
+  "playlist_dir": "D-payments"
+}

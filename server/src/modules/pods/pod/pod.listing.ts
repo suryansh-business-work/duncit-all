@@ -8,6 +8,7 @@ import { Types } from 'mongoose';
 import { podLifecycleFilter, type PodLifecycle } from './pod.lifecycle';
 import { podRowStatusFilter, type PodRowStatus } from './pod.rowStatus';
 import { PodModel } from './pod.model';
+import { NOT_TEST_EVENT } from './pod.events';
 import { PodMemberModel } from '@modules/pods/podMember/podMember.model';
 import { ClubModel } from '@modules/clubs/club/club.model';
 import {
@@ -47,6 +48,7 @@ const POD_TABLE_CONFIG: TableEntityConfig = {
     no_of_spots: 'no_of_spots',
     is_active: 'is_active',
     is_hidden: 'is_hidden',
+    is_test: 'is_test',
     completed_at: 'completed_at',
     created_at: 'created_at',
     updated_at: 'updated_at',
@@ -76,6 +78,7 @@ const POD_TABLE_CONFIG: TableEntityConfig = {
     is_active: { type: 'boolean' },
     is_hidden: { type: 'boolean' },
     hidden_by_club: { type: 'boolean' },
+    is_test: { type: 'boolean' },
     products_enabled: { type: 'boolean' },
     pod_amount: { type: 'number' },
     pod_date_time: { type: 'date' },
@@ -127,6 +130,7 @@ export const podListingMethods = {
       is_active?: boolean;
       host_user_id?: string;
       has_reel?: boolean;
+      is_test?: boolean | null;
     },
     opts?: {
       includePendingApproval?: boolean;
@@ -146,6 +150,7 @@ export const podListingMethods = {
     if (filter?.is_active !== undefined) q.is_active = filter.is_active;
     // Explore reels: only pods that actually uploaded a reel video.
     if (filter?.has_reel) q.reel_url = { $nin: [null, ''] };
+    if (typeof filter?.is_test === 'boolean') Object.assign(q, filter.is_test ? { is_test: true } : NOT_TEST_EVENT);
     // ESCAPED: the raw string used to be compiled as a pattern, so a search of
     // ".*" listed every pod and a crafted one could pin the event loop.
     if (filter?.search) q.pod_title = escapedSearchRegex(filter.search);

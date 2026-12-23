@@ -1,0 +1,17 @@
+Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई
+
+पैसा आने के बाद सिस्टम कुछ steps चलाता है: पेमेंट रिकॉर्ड करना, इनवॉइस बनाना, कूपन गिनना, कॉइन ख़र्च करना, रसीद भेजना। इस वीडियो में artifacts टेबल, Pod, Products और Gift card टैब, pipeline steps टाइमलाइन और failed step को retry करने का तरीका दिखाया गया है। इस पेमेंट में किसी step को retry की ज़रूरत नहीं थी और कुछ retry नहीं किया गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:31 कौन इस्तेमाल करता है
+0:40 आप क्या कर सकते हैं
+1:37 MCP से कैसे करें
+1:58 समापन
+
+MCP tools: finance_payment_detail (सिर्फ़ पढ़ना), finance_retry_payment_steps (बदलाव)
+सैंपल प्रॉम्प्ट: "Which steps failed on payment <id>? Do not retry yet."
+
+#Duncit #Finance #paymentdetail #pipelinesteps #retry #artifacts #MCP

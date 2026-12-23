@@ -35,6 +35,8 @@ export interface StudioPod {
    * type renders both studios (and mWeb shows the same line). */
   owner_name: string;
   bucket: string;
+  /** Duncit staff marked it as a test: listed, but in no figure. */
+  is_test: boolean;
   /** Set when the pod was cancelled — the fact, where `bucket` is the clock. */
   cancelled_at?: string | null;
 }
@@ -51,6 +53,8 @@ export interface StudioPodFiguresData {
   ongoing: number;
   completed: number;
   cancelled: number;
+  /** Pods really completed — `completed` also holds ones merely past their end. */
+  events_conducted: number;
   /** Capacity across non-cancelled pods. */
   total_spots: number;
   /** Seats taken across non-cancelled pods. */
@@ -73,6 +77,7 @@ export const EMPTY_STUDIO_FIGURES: StudioPodFiguresData = {
   ongoing: 0,
   completed: 0,
   cancelled: 0,
+  events_conducted: 0,
   total_spots: 0,
   filled_spots: 0,
   total_attendees: 0,
@@ -155,6 +160,7 @@ export interface StudioPodSummaryResult {
   ongoing: number;
   completed: number;
   cancelled: number;
+  events_conducted: number;
   total_spots: number;
   filled_spots: number;
   total_attendees: number;

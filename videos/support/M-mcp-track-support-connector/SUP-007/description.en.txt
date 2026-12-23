@@ -1,0 +1,17 @@
+MCP only: reports and Learnings comments (moderation)
+
+The Support portal has no screen for reported content, so MCP is the only way to handle it from this connector. You see the Moderation tools in the MCP portal, which ones only read and which ones act, and why take down and mail need your confirmation.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:30 Who uses it
+0:40 What you can do
+1:11 Do it with MCP
+1:31 Outro
+
+MCP tools: moderation_content_reports_table (read-only), moderation_content_report (read-only), moderation_content_report_stats (read-only), moderation_mark_reported_content_ok (writes), moderation_take_down_reported_content (writes), moderation_send_content_report_mail (writes)
+Sample prompt: "Show open content reports on Learnings videos; do not take any action."
+
+#Duncit #Support #MCP #moderation #contentreports #takedown

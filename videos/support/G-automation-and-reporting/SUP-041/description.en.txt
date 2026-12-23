@@ -1,0 +1,17 @@
+Reported Problems: triage list
+
+Reported Problems lists what members send from the Report a Problem form in the app. You see the columns, the four statuses, the Slack column, and the filters you use to triage them.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:21 Why it exists
+0:29 Who uses it
+0:37 What you can do
+1:08 Do it with MCP
+1:25 Outro
+
+MCP tools: pods_reported_problems_table (read-only)
+Sample prompt: "List open reported problems from Android in the last 7 days."
+
+#Duncit #Support #reportedproblems #triage #bugs

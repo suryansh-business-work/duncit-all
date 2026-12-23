@@ -12,7 +12,26 @@ const demo = (id: string) => {
 describe('venue-smart demos', () => {
   it('registers under the package folder name', () => {
     expect(venueSmart.slug).toBe('venue-smart');
-    expect(venueSmart.demos.map((d) => d.id)).toEqual(['paths', 'errors']);
+    expect(venueSmart.demos.map((d) => d.id)).toEqual(['paths', 'reputation', 'errors']);
+  });
+
+  it('reputation reads 7, 30 or 90 days up to now and shows Google numbers only while connected or after a missed check', () => {
+    const { mock, compute } = demo('reputation');
+    expect(compute(mock)).toEqual({
+      Periods: {
+        '7 days': { from: '2026-12-10T06:30:00.000Z', to: '2026-12-17T06:30:00.000Z' },
+        '30 days': { from: '2026-11-17T06:30:00.000Z', to: '2026-12-17T06:30:00.000Z' },
+        '90 days': { from: '2026-09-18T06:30:00.000Z', to: '2026-12-17T06:30:00.000Z' },
+      },
+      'Google numbers': {
+        NOT_CONNECTED: false,
+        VERIFICATION_REQUIRED: false,
+        API_ACCESS_PENDING: false,
+        CONNECTED: true,
+        SYNC_FAILED: true,
+        AUTHORIZATION_EXPIRED: false,
+      },
+    });
   });
 
   it('paths gives every list its route and puts one table or camera under its list', () => {

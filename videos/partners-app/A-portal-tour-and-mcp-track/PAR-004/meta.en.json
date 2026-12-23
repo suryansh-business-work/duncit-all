@@ -1,0 +1,159 @@
+{
+  "id": "PAR-004",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal tour and MCP track"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "A tour of Club Admin Studio: Insights, Clubs, Requests and Finance, Your Clubs with its pods and hosts pages, Pod Monitoring (AI) and Auto Pods.",
+  "covers": [
+    {
+      "topic": "What Club Admin Studio is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: club, pods and hosts together",
+      "start": 17.9,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it: club admins",
+      "start": 30.3,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Your Clubs and the club pages",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "Monitoring, Auto Pods, Change Requests, Withdrawal",
+      "start": 55,
+      "time": "0:55",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: clubs_my_admin_clubs_table",
+      "start": 73,
+      "time": "1:13",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 92.4,
+  "title": "Club Admin Studio tour",
+  "description": "A tour of Club Admin Studio: Insights, Clubs, Requests and Finance, Your Clubs with its pods and hosts pages, Pod Monitoring (AI) and Auto Pods.",
+  "labels": [
+    "Partners App",
+    "Club Admin Studio",
+    "tour",
+    "club admin"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.63,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 30.01,
+      "time": "0:30",
+      "title": "Who uses it"
+    },
+    {
+      "start": 38.77,
+      "time": "0:38",
+      "title": "What you can do"
+    },
+    {
+      "start": 72.73,
+      "time": "1:12",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 87.49,
+      "time": "1:27",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "clubs_my_admin_clubs_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show my clubs with their followers and pods.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-004.en.1080p.mp4",
+    "PAR-004.en.720p.mp4",
+    "PAR-004.en.480p.mp4",
+    "PAR-004.en.360p.mp4",
+    "PAR-004.en.srt",
+    "PAR-004.en.vtt",
+    "PAR-004.en.transcript.txt",
+    "PAR-004.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-004.en.1080p.mp4",
+      "bytes": 10296967
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-004.en.720p.mp4",
+      "bytes": 4917891
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-004.en.480p.mp4",
+      "bytes": 2831119
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-004.en.360p.mp4",
+      "bytes": 1859424
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T09:12:06.379Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track"
+}

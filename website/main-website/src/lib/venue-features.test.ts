@@ -1,9 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { VENUE_PLAN_GROUPS, VENUE_PLAN_KEYS } from '@duncit/utils';
+import { PARTNER_MCP_PAGE_PATH, VENUE_PLAN_GROUPS, VENUE_PLAN_KEYS } from '@duncit/utils';
 import { describe, expect, it } from 'vitest';
 import { WEBSITE_FALLBACK_FLAT } from './i18n';
-import { PLAN_SHOT_SIZE, PLAN_SHOWCASE, PLAN_THUMB_SIZE, VENUE_FEATURES_PATH, planGroupShots, planOfGroup, planThumb } from './venue-features';
+import { PLAN_SHOT_SIZE, PLAN_SHOWCASE, PLAN_THUMB_SIZE, VENUE_FEATURES_PATH, planGroupShots, planOfGroup, planThumb, VENUE_SMART_SOLUTION_PICTURES, withSolutionPicture } from './venue-features';
 
 const site = join(__dirname, '..', '..');
 const fileOf = (src: string) => join(site, 'public', src);
@@ -52,10 +52,53 @@ describe('the features page', () => {
     for (const group of VENUE_PLAN_GROUPS) {
       expect(group.features.every((feature) => feature.from === planOfGroup(group)), group.key).toBe(true);
     }
-    expect(VENUE_PLAN_GROUPS.map(planOfGroup)).toEqual(['FREE', 'FREE', 'BASIC', 'SMART', 'SMART', 'AI_SMART_PLUS']);
+    expect(VENUE_PLAN_GROUPS.map(planOfGroup)).toEqual(['FREE', 'FREE', 'BASIC', 'SMART', 'SMART', 'AI_SMART_PLUS', 'AI_SMART_PLUS', 'AI_SMART_PLUS']);
+  });
+
+  it('shows the AI assistant (MCP) group with a frame of its connecting video, captioned with its row', () => {
+    expect(planGroupShots('ai')).toEqual([{ key: 'ai', src: '/venue-plans/ai.webp', altKey: 'venuePlans.shots.ai', captionKey: 'venuePlans.features.mcp.title' }]);
+    expect(WEBSITE_FALLBACK_FLAT['venuePlans.features.mcp.title']).toBe('MCP connections');
   });
 
   it('lives where its links say it does', () => {
     expect(existsSync(join(site, 'src', 'pages', `${VENUE_FEATURES_PATH}.astro`))).toBe(true);
+  });
+
+  it('has the AI assistant (MCP) page where the partner site and the plans page link to it', () => {
+    expect(existsSync(join(site, 'src', 'pages', `${PARTNER_MCP_PAGE_PATH}.astro`))).toBe(true);
+  });
+});
+
+describe('the pictures of the Venue Smart offerings on /solutions', () => {
+  it('has a real picture on disk, 16:9 and wide enough for its card, for every offering', () => {
+    const pictures = Object.entries(VENUE_SMART_SOLUTION_PICTURES);
+
+    expect(pictures.map(([slug]) => slug)).toHaveLength(7);
+    for (const [slug, src] of pictures) {
+      expect(existsSync(fileOf(src)), slug).toBe(true);
+      expect(webpSize(src), slug).toEqual({ width: 1280, height: 720 });
+    }
+  });
+
+  it('shows each offering a different picture', () => {
+    const sources = Object.values(VENUE_SMART_SOLUTION_PICTURES);
+
+    expect(new Set(sources).size).toBe(sources.length);
+  });
+
+  it('fills in a missing picture but keeps the one the Website portal set', () => {
+    const bare = { slug: 'ai-footfall-counting', image_url: '' };
+    const own = { slug: 'ai-footfall-counting', image_url: 'https://cdn.example/own.jpg' };
+
+    expect(withSolutionPicture(bare)).toEqual({ slug: 'ai-footfall-counting', image_url: '/solutions/ai-footfall-counting.webp' });
+    expect(withSolutionPicture(own)).toBe(own);
+  });
+
+  it('leaves an offering with no known picture empty, whatever its slug is called', () => {
+    const unknown = { slug: 'host-pass', image_url: '' };
+    const inherited = { slug: 'constructor', image_url: '' };
+
+    expect(withSolutionPicture(unknown)).toBe(unknown);
+    expect(withSolutionPicture(inherited)).toBe(inherited);
   });
 });

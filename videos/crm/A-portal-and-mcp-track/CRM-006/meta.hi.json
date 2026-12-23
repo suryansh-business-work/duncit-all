@@ -1,0 +1,179 @@
+{
+  "id": "CRM-006",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल और MCP ट्रैक"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "एक सवाल में सुबह की ब्रीफिंग: Leads Dashboard, Funnel bottleneck, Reminders और आपकी अपनी गतिविधि, चार सिर्फ़-पढ़ने वाले MCP tool के साथ।",
+  "covers": [
+    {
+      "topic": "सुबह की ब्रीफिंग: यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Leads Dashboard के कुल आँकड़े",
+      "start": 39.4,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "Funnel: bottleneck stage",
+      "start": 54,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "Reminders: बकाया और आज के",
+      "start": 69.4,
+      "time": "1:09",
+      "seg": "s06"
+    },
+    {
+      "topic": "आपकी अपनी गतिविधि",
+      "start": 82.5,
+      "time": "1:22",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: ब्रीफिंग के चार सिर्फ़-पढ़ने वाले tool",
+      "start": 93.5,
+      "time": "1:33",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 118.3,
+  "title": "फ्लैगशिप प्रॉम्प्ट 2: एक सवाल में सुबह की CRM ब्रीफिंग",
+  "description": "अपने AI असिस्टेंट से सुबह की CRM ब्रीफिंग माँगिए, और वह आपके लिए चार जगह पढ़ता है: Leads Dashboard के कुल आँकड़े, CRM Leads Funnel और उसका bottleneck stage, आज के और बकाया reminders, और आपकी अपनी गतिविधि। इस वीडियो में वे चारों स्क्रीन और प्रॉम्प्ट के पीछे के चार सिर्फ़-पढ़ने वाले MCP tool हैं। कुछ भी बदला नहीं जाता।",
+  "labels": [
+    "CRM",
+    "MCP",
+    "briefing",
+    "Leads Dashboard",
+    "funnel",
+    "reminders",
+    "flagship prompt",
+    "read-only"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 24.19,
+      "time": "0:24",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 32.52,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 39.1,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 93.22,
+      "time": "1:33",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 112.4,
+      "time": "1:52",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_my_activity",
+      "mode": "R"
+    },
+    {
+      "name": "crm_crm_leads_dashboard",
+      "mode": "R"
+    },
+    {
+      "name": "crm_crm_lead_funnel",
+      "mode": "R"
+    },
+    {
+      "name": "crm_crm_reminders",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Give me my CRM briefing for this week: my calls, overdue leads, funnel bottleneck and todays reminders.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-006.hi.1080p.mp4",
+    "CRM-006.hi.720p.mp4",
+    "CRM-006.hi.480p.mp4",
+    "CRM-006.hi.360p.mp4",
+    "CRM-006.hi.srt",
+    "CRM-006.hi.vtt",
+    "CRM-006.hi.transcript.txt",
+    "CRM-006.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-006.hi.1080p.mp4",
+      "bytes": 14370510
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-006.hi.720p.mp4",
+      "bytes": 6844997
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-006.hi.480p.mp4",
+      "bytes": 3974654
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-006.hi.360p.mp4",
+      "bytes": 2589211
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. Reminder titles carry lead names and are blurred. The MCP result is a labelled sample, no tool was called."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:57:27.708Z",
+  "playlist_dir": "A-portal-and-mcp-track"
+}

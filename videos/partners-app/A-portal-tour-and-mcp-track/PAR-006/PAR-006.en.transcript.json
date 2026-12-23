@@ -1,0 +1,56 @@
+{
+  "id": "PAR-006",
+  "lang": "en",
+  "duration": 104.08,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 20.45,
+      "text": "The Partners MCP connector lets an AI assistant like Claude or ChatGPT use the same tools as your Partners screens. Its address is mcp dot duncit dot com slash partners slash mcp."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21.11,
+      "end": 30.02,
+      "text": "Why use it? You can ask in plain words, like which booking requests are waiting, instead of clicking through five pages."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.68,
+      "end": 46.15,
+      "text": "Venue owners, hosts, club admins and brand managers who already use an AI app. The assistant acts as you, so it sees exactly what your roles allow. Your roles are listed here under Access roles."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 46.82,
+      "end": 63.42,
+      "text": "In Claude or ChatGPT, add a custom connector with that address. A Duncit sign-in page opens: use your normal login. Then choose read-only, or read and write if you want the assistant to change things after you say yes."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 64.08,
+      "end": 79.92,
+      "text": "Your AI usage tab shows how much the assistants used for you. Start with three tools: mcp whoami says who you are, mcp list tools lists every tool by category, and mcp search tools finds one by a word."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 80.58,
+      "end": 97.82,
+      "text": "Try it: ask who am I here and what can I do. The assistant calls mcp whoami, then mcp list tools. Both only read. Venue tools start with venues, host tools with hosts, and brand tools with partner brand."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 99.48,
+      "end": 101.06,
+      "text": "Thanks for watching."
+    }
+  ]
+}

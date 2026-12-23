@@ -41,6 +41,11 @@ export default function StudioPodsFigures({ summary, scopeLabel, testId }: Reado
     { key: 'scope', label: scopeLabel, value: String(summary.scope_count) },
     { key: 'total', label: t('mweb.studioPods.total'), value: String(summary.total) },
     {
+      key: 'conducted',
+      label: t('mweb.studioPods.eventsConducted'),
+      value: String(summary.events_conducted),
+    },
+    {
       key: 'upcoming',
       label: t('mweb.studioPods.bucketUpcoming'),
       value: String(summary.upcoming),

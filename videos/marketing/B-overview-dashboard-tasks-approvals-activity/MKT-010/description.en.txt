@@ -1,0 +1,17 @@
+Approvals: approve, reject or request changes on a run
+
+Approvals lists the runs that wait for a person: an editor's post or an agent step that its policy says a person must check. Managers approve, reject with a note, or ask for changes. Ad requests have their own queue.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:26 Who uses it
+0:34 What you can do
+1:06 Do it with MCP
+1:30 Outro
+
+MCP tools: marketing_marketing_runs_table (read-only), marketing_marketing_run (read-only), marketing_decide_marketing_run (writes)
+Sample prompt: "List runs waiting for approval and summarise each. Do not decide yet."
+
+#Duncit #Marketing #approvals #managers #runs #overview

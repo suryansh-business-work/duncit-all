@@ -1,10 +1,59 @@
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
-import { catalogFor, connectorLabel, connectorsFor } from '../../catalog/console.service';
+import { catalogFor, connectorLabel, connectorsFor, partnerConnectorsFor } from '../../catalog/console.service';
 import { MCP_ENDPOINTS } from '../../catalog/endpoints';
 import { REFUSAL_MESSAGES } from '../../catalog/visibility';
-import { buildFixtureCatalog, FINANCE_STAFF, MEMBER, PODS_STAFF, PUBLIC_URL, settings } from './fixtures';
+import { buildFixtureCatalog, FINANCE_STAFF, MEMBER, PODS_STAFF, PUBLIC_URL, settings, user } from './fixtures';
 
 const catalog = buildFixtureCatalog();
+
+// Host, Club Admin and Brand Studio carry no plan switch, so none of this reads the database.
+describe('partnerConnectorsFor', () => {
+  it('lists the four studios in order, opening only the host’s own to a host', async () => {
+    const studios = await partnerConnectorsFor(catalog, user(['HOST']), settings(), PUBLIC_URL);
+
+    expect(studios.map((studio) => studio.key)).toEqual(['venue-studio', 'host-studio', 'club-studio', 'brand-studio']);
+    const host = studios[1];
+    expect(host).toMatchObject({
+      label: 'Host Studio',
+      url: `${PUBLIC_URL}/host-studio/mcp`,
+      role: 'HOST',
+      categories: ['hosts', 'pods'],
+      accessible: true,
+      locked_reason: null,
+    });
+    // The pods tools of the fixture catalog, plus the meta tools every connection starts with.
+    expect(host.tool_count).toBeGreaterThan(5);
+    for (const locked of [studios[0], studios[2], studios[3]]) {
+      expect(locked).toMatchObject({ accessible: false, locked_reason: 'NO_ROLE', tool_count: 0 });
+    }
+    expect(studios[3]).toMatchObject({ role: 'ECOMM_MANAGER', categories: ['partner-brand'] });
+  });
+
+  it('counts fewer tools when writes are switched off, the way the connector would list them', async () => {
+    const on = await partnerConnectorsFor(catalog, user(['HOST']), settings(), PUBLIC_URL);
+    const off = await partnerConnectorsFor(catalog, user(['HOST']), settings({ write_tools_enabled: false }), PUBLIC_URL);
+
+    expect(off[1].tool_count).toBeLessThan(on[1].tool_count);
+    expect(off[1].accessible).toBe(true);
+  });
+
+  it('opens every studio to a super admin without asking about plans', async () => {
+    const studios = await partnerConnectorsFor(catalog, user(['SUPER_ADMIN']), settings(), PUBLIC_URL);
+
+    expect(studios.map((studio) => [studio.accessible, studio.locked_reason])).toEqual([
+      [true, null],
+      [true, null],
+      [true, null],
+      [true, null],
+    ]);
+  });
+
+  it('opens none to a plain MCP user, who is no partner', async () => {
+    const studios = await partnerConnectorsFor(catalog, MEMBER, settings(), PUBLIC_URL);
+
+    expect(studios.every((studio) => studio.locked_reason === 'NO_ROLE' && studio.tool_count === 0)).toBe(true);
+  });
+});
 
 describe('connectorsFor', () => {
   const connectors = connectorsFor(catalog, PODS_STAFF, settings(), PUBLIC_URL);
@@ -112,7 +161,7 @@ describe('catalogFor', () => {
       risk: 'DESTRUCTIVE',
       needs_confirmation: true,
       reaches_outside: false,
-      endpoints: ['admin', 'app', 'partners', 'pods', 'regional-club-admin'],
+      endpoints: ['admin', 'app', 'partners', 'venue-studio', 'host-studio', 'club-studio', 'pods', 'regional-club-admin'],
     });
     expect(JSON.parse(row.input_schema).required).toEqual(['id', 'mcp_reason', 'mcp_confirm']);
   });

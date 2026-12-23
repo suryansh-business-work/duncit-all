@@ -1,0 +1,63 @@
+{
+  "id": "MKT-007",
+  "lang": "en",
+  "duration": 108.06,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.88,
+      "text": "The Dashboard is the first page of the Marketing Portal: one board that shows the last thirty days of marketing at a glance."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.54,
+      "end": 24.41,
+      "text": "Why? Before you open any other page, it tells you what needs attention first, so the urgent things are never buried under the routine ones."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.07,
+      "end": 29.91,
+      "text": "Managers and editors open it at the start of the day, as their daily check."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.56,
+      "end": 49.87,
+      "text": "Seven KPI cards across the top. Link clicks with unique visitors, revenue from links, emails delivered, live ads with how many wait for approval, connected accounts and whether any need attention, engagement with posts and views, and posts published, scheduled and failed."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.53,
+      "end": 65.32,
+      "text": "Insights lists what is worth acting on, most urgent first. A yellow warning needs a look, a blue i is worth knowing, and green means going well. Each row has an arrow to the page where you deal with it."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 65.98,
+      "end": 81.59,
+      "text": "On the right, the Inbox card counts open, flagged, unassigned and your own messages, and the Publishing pipeline counts runs waiting for approval, scheduled, published and failed posts. Each line opens its filtered list."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 82.25,
+      "end": 98.88,
+      "text": "With MCP, ask: show my Marketing dashboard for thirty days and list the urgent insights. The assistant runs marketing_marketing_dashboard, and marketing_marketing_analytics_overview for more detail. Both only read."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 100.55,
+      "end": 107.16,
+      "text": "Next, Dashboard charts, breakdowns and your own layout. Thanks for watching."
+    }
+  ]
+}

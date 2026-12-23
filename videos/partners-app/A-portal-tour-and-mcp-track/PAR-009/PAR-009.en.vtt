@@ -1,0 +1,99 @@
+WEBVTT
+
+1
+00:00:05.850 --> 00:00:09.250
+This is an ops-desk prompt for Partner
+Brands.
+
+2
+00:00:09.925 --> 00:00:14.567
+It reads your Brand Orders and Product
+Returns in Brand Studio and tells you what
+
+3
+00:00:14.587 --> 00:00:15.625
+needs action.
+
+4
+00:00:16.420 --> 00:00:17.320
+Why?
+
+5
+00:00:17.795 --> 00:00:21.395
+Orders and returns sit on two pages with
+many filters.
+
+6
+00:00:22.070 --> 00:00:25.145
+One question gives you both lists at once.
+
+7
+00:00:25.948 --> 00:00:30.261
+Brand managers who ship from their own
+ShipRocket account use it.
+
+8
+00:00:30.873 --> 00:00:35.023
+This is Partner Brand on partners-app,
+not the Duncit store.
+
+9
+00:00:35.819 --> 00:00:40.274
+Brand Orders lists Pod Shop orders on your
+brands with buyer, total,
+
+10
+00:00:40.294 --> 00:00:43.607
+delivery, status, refund and AWB.
+
+11
+00:00:44.269 --> 00:00:47.144
+Buyer details stay hidden in this video.
+
+12
+00:00:47.807 --> 00:00:50.819
+An order with no shipment yet is the one
+to book.
+
+13
+00:00:51.620 --> 00:00:56.508
+Product Returns lists what buyers sent
+back, with value and status.
+
+14
+00:00:57.170 --> 00:01:01.095
+A requested return waits for you to
+approve or reject it.
+
+15
+00:01:01.707 --> 00:01:05.658
+Through MCP, approving needs a reason and
+your yes.
+
+16
+00:01:06.457 --> 00:01:10.457
+Ask: which orders need booking and which
+returns wait for me?
+
+17
+00:01:11.094 --> 00:01:15.962
+It calls partner brand brand product
+orders table and partner brand pod shop
+
+18
+00:01:15.982 --> 00:01:18.282
+returns table, both read-only.
+
+19
+00:01:18.957 --> 00:01:23.175
+To approve a return it uses partner brand
+approve pod shop return,
+
+20
+00:01:23.194 --> 00:01:25.782
+which needs a reason and your
+confirmation.
+
+21
+00:01:27.592 --> 00:01:29.030
+Thanks for watching.

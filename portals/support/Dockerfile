@@ -47,6 +47,7 @@ COPY portals/uploads/package.json ./portals/uploads/
 COPY portals/workflows/package.json ./portals/workflows/
 COPY portals/agents/package.json ./portals/agents/
 COPY portals/engagement/package.json ./portals/engagement/
+COPY portals/learning/package.json ./portals/learning/
 COPY portals/ecomm-portal/package.json ./portals/ecomm-portal/
 COPY website/ecomm-store/package.json ./website/ecomm-store/
 COPY website/status-website/package.json ./website/status-website/
@@ -88,6 +89,10 @@ RUN pnpm install --frozen-lockfile
 
 COPY packages ./packages
 COPY portals/support ./portals/support
+# The Dashboard at / is the Analytics console's Support page, mounted from that
+# console's source (as Communications mounts its own), so that src folder is
+# part of this build. Its package.json is copied above.
+COPY portals/analytics/src ./portals/analytics/src
 RUN pnpm --filter support build
 
 # --- runner ---

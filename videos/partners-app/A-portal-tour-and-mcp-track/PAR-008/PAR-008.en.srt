@@ -1,0 +1,90 @@
+1
+00:00:05,848 --> 00:00:09,336
+This is a one-sentence morning brief for
+venue owners.
+
+2
+00:00:10,023 --> 00:00:15,115
+One prompt reads the same facts you would
+otherwise collect from four pages of Venue
+
+3
+00:00:15,135 --> 00:00:16,035
+Studio.
+
+4
+00:00:16,701 --> 00:00:17,601
+Why?
+
+5
+00:00:18,076 --> 00:00:21,806
+Every morning an owner checks the
+dashboard, the requests,
+
+6
+00:00:21,826 --> 00:00:23,551
+the pods and the earnings.
+
+7
+00:00:24,226 --> 00:00:27,251
+That is five pages before the first
+coffee.
+
+8
+00:00:28,047 --> 00:00:32,197
+Venue owners and managers with one or more
+venues use it.
+
+9
+00:00:32,949 --> 00:00:34,787
+Here are the four sources.
+
+10
+00:00:35,462 --> 00:00:38,187
+The dashboard shows bookings and earnings.
+
+11
+00:00:38,849 --> 00:00:42,849
+Workshop and Event Requests shows what
+waits for an answer.
+
+12
+00:00:43,649 --> 00:00:48,604
+Pods at Your Venue lists upcoming,
+current and past pods, and Venue Earnings
+
+13
+00:00:48,624 --> 00:00:50,787
+shows what is pending and paid.
+
+14
+00:00:51,461 --> 00:00:54,999
+The brief reads all four and answers in a
+few lines.
+
+15
+00:00:55,662 --> 00:00:59,887
+If you then ask it to accept something,
+it waits for your yes.
+
+16
+00:01:00,680 --> 00:01:03,855
+Ask: give me today's brief for my venues.
+
+17
+00:01:04,518 --> 00:01:09,760
+The assistant calls venues venue slot
+request count, venues my venue upcoming
+
+18
+00:01:09,780 --> 00:01:14,880
+bookings, venues venue pods summary and
+finance my venue earnings summary.
+
+19
+00:01:15,643 --> 00:01:17,368
+All four only read.
+
+20
+00:01:19,183 --> 00:01:20,621
+Thanks for watching.

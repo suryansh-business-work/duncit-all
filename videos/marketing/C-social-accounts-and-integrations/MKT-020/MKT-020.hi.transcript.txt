@@ -1,0 +1,21 @@
+Publishing Guard: limits और emergency stop
+MKT-020 · HI
+
+[0:05] यह क्या है
+Publishing Guard, क्या post हो सकता है उस पर एक safety limit है। हर post schedule या send होने से पहले इससे जाँचा जाता है, चाहे लिखे कोई भी: इंसान, campaign, Pod promotion, agent या MCP।
+
+[0:21] यह क्यों है
+क्यों? ताकि एक गलती, या कोई बेकाबू automation, brand की feeds को repeats से न भर दे। Drafts कभी नहीं रुकते।
+
+[0:32] कौन इस्तेमाल करता है
+Guard सिर्फ़ managers को दिखता है। वे limits एक बार सेट करते हैं, और incident के समय stop इस्तेमाल करते हैं।
+
+[0:41] आप क्या कर सकते हैं
+Emergency stop बताता है कि publishing चल रहा है या नहीं। रोकने के लिए वजह लिखें, तीन सौ characters तक, और publishing रुके रहने तक टीम वह वजह देखती है। रुके रहने पर scheduled posts तब तक मना होते हैं जब तक कोई फिर से शुरू न करे। हम live portal पर हैं, इसलिए हम इसे नहीं दबाते।
+Limits: किसी भी चौबीस घंटे में हर account पर posts; दो posts के बीच minutes, जहाँ Pod promotion को zero चाहिए क्योंकि वह दिन के हर pod को एक ही समय post करता है; उसी तस्वीर या video की copies कितने दिन देखनी हैं; और दो captions कितने मिलते-जुलते हो सकते हैं। Save limits इन्हें सेव करता है।
+
+[1:26] MCP से कैसे करें
+MCP से पूछिए: क्या publishing रुका है, और limits क्या हैं? असिस्टेंट marketing_social_publish_guard पढ़ता है। marketing_save_social_publish_guard और marketing_set_social_publishing_stopped दोनों सबके लिए publishing बदलते हैं, इसलिए हर एक आपसे confirm माँगता है।
+
+[1:47] समापन
+अगले वीडियो में Social Intelligence: public profile की जानकारी। धन्यवाद।

@@ -1,0 +1,73 @@
+---
+// For café and venue owners: two tilted photos of a real counter and tables
+// with a Venue Smart sticker, and why listing on Duncit fills the place.
+// Links go to the Venue Smart features and the plans, both on this site.
+import { VENUE_PLANS_PATH } from '@duncit/utils';
+import { VENUE_FEATURES_PATH } from '../../lib/venue-features';
+import { getTranslator } from '../../lib/i18n';
+
+const { t } = await getTranslator();
+const c = (key: string) => t(`website.main.home.cafes.${key}`);
+
+const points = [
+  { icon: 'fa-people-group', text: c('point1') },
+  { icon: 'fa-cash-register', text: c('point2') },
+  { icon: 'fa-video', text: c('point3') },
+];
+---
+
+<section class="mt-3 overflow-hidden rounded-panel bg-secondary px-5 py-16 text-white sm:px-10 sm:py-20">
+  <div class="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2">
+    <div class="relative mx-auto h-[22rem] w-full max-w-md sm:h-[28rem]">
+      <img
+        src="/venue-plans/counter.webp"
+        alt={c('counterAlt')}
+        loading="lazy"
+        decoding="async"
+        class="absolute top-0 left-0 h-[78%] w-[66%] -rotate-[5deg] rounded-card border-8 border-white object-cover shadow-lift"
+      />
+      <img
+        src="/venue-plans/tables.webp"
+        alt={c('tablesAlt')}
+        loading="lazy"
+        decoding="async"
+        class="absolute right-0 bottom-0 h-[70%] w-[60%] rotate-[6deg] rounded-card border-8 border-white object-cover shadow-lift"
+      />
+      <span class="absolute top-[42%] left-[52%] -translate-x-1/2 -rotate-[8deg] rounded-full bg-tertiary px-5 py-2.5 font-head text-lg font-extrabold whitespace-nowrap text-on-accent shadow-lift">
+        <i class="fa-solid fa-bolt mr-1.5" aria-hidden="true"></i>{c('sticker')}
+      </span>
+    </div>
+
+    <div data-reveal-group>
+      <p data-reveal class="font-head text-sm font-extrabold tracking-[0.14em] uppercase opacity-90">{c('eyebrow')}</p>
+      <h2 data-reveal class="headline mt-3 text-5xl leading-[0.92] sm:text-6xl">{c('heading')}</h2>
+      <p data-reveal class="mt-5 max-w-lg text-lg leading-relaxed opacity-95">{c('text')}</p>
+      <ul data-reveal class="mt-7 space-y-3.5">
+        {
+          points.map((point) => (
+            <li class="flex items-center gap-3.5 font-semibold">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-secondary" aria-hidden="true">
+                <i class:list={['fa-solid', point.icon]} />
+              </span>
+              {point.text}
+            </li>
+          ))
+        }
+      </ul>
+      <div data-reveal class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a
+          href={VENUE_FEATURES_PATH}
+          class="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-tertiary px-8 font-head text-base font-bold text-on-accent shadow-lift transition duration-300 ease-soft hover:-translate-y-0.5"
+        >
+          {c('cta')} <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
+        </a>
+        <a
+          href={VENUE_PLANS_PATH}
+          class="inline-flex h-14 items-center justify-center rounded-full border-2 border-white/70 px-8 font-head text-base font-bold transition duration-300 ease-soft hover:-translate-y-0.5 hover:bg-white/15"
+        >
+          {c('plans')}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

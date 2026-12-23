@@ -21,7 +21,8 @@ type HomeRoute =
   | 'VenueSmartKitchen'
   | 'VenueSmartFloor'
   | 'VenueSmartCameras'
-  | 'VenueSmartInsights';
+  | 'VenueSmartInsights'
+  | 'VenueSmartReputation';
 
 interface OpenProps {
   open: (route: HomeRoute) => void;
@@ -66,22 +67,38 @@ function HomeShortcuts({ open }: Readonly<OpenProps>) {
   const links = [
     {
       key: 'menu',
+      labelKey: 'venueSmart.home.menu',
       icon: 'restaurant-menu',
       route: 'VenueFoodMenu',
       on: isOn(VENUE_SMART_FLAGS.POS),
     },
     {
       key: 'tableQr',
+      labelKey: 'venueSmart.home.tableQr',
       icon: 'qr-code-2',
       route: 'VenueSmartFloor',
       on: isOn(VENUE_SMART_FLAGS.TABLES) && isOn(VENUE_SMART_FLAGS.TABLE_QR),
     },
-    { key: 'cameras', icon: 'videocam', route: 'VenueSmartCameras', on: anyVenueCameraOn(isOn) },
+    {
+      key: 'cameras',
+      labelKey: 'venueSmart.home.cameras',
+      icon: 'videocam',
+      route: 'VenueSmartCameras',
+      on: anyVenueCameraOn(isOn),
+    },
     {
       key: 'reports',
+      labelKey: 'venueSmart.home.reports',
       icon: 'insights',
       route: 'VenueSmartInsights',
       on: isOn(VENUE_SMART_FLAGS.REPORTS),
+    },
+    {
+      key: 'reputation',
+      labelKey: 'venueReputation.title',
+      icon: 'reviews',
+      route: 'VenueSmartReputation',
+      on: isOn(VENUE_SMART_FLAGS.REPUTATION),
     },
   ] as const;
   const shown = links.filter((link) => link.on);
@@ -96,7 +113,7 @@ function HomeShortcuts({ open }: Readonly<OpenProps>) {
           key={link.key}
           icon={link.icon}
           testID={`venue-smart-home-${link.key}`}
-          text={t(`venueSmart.home.${link.key}`)}
+          text={t(link.labelKey)}
           onPress={() => open(link.route)}
         />
       ))}

@@ -222,6 +222,7 @@ export const slackAlertService = {
       support: count('SUPPORT', 'SENT') + count('SUPPORT', 'FAILED'),
       finance: count('FINANCE', 'SENT') + count('FINANCE', 'FAILED'),
       onboarding: count('ONBOARDING', 'SENT') + count('ONBOARDING', 'FAILED'),
+      venues: count('VENUES', 'SENT') + count('VENUES', 'FAILED'),
     };
   },
 };

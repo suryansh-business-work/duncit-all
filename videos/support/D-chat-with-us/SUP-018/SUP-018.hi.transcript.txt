@@ -1,0 +1,21 @@
+Chat console tour: inbox, tabs, search
+SUP-018 · HI
+
+[0:05] यह क्या है
+Chat with Us members की live chats का console है। बाईं तरफ़ inbox है, हर chat की एक row के साथ, और दाईं तरफ़ वह panel है जहाँ chat खुलती है।
+
+[0:17] यह क्यों है
+Live मदद के लिए live tools चाहिए। न पढ़ी chats पर गिनती दिखती है, नई chats पर New लिखा होता है, और जिस chat को किसी ने नहीं लिया उसके किनारे पर amber रंग होता है, ताकि जिन्हें किसी की ज़रूरत है वे अलग दिखें।
+
+[0:33] कौन इस्तेमाल करता है
+Agents दिनभर इसमें काम करते हैं। नई chat के Slack alert में एक बटन होता है जो console को उसी chat पर खोलता है।
+
+[0:43] आप क्या कर सकते हैं
+Open tab चल रही chats दिखाता है, और Resolved tab पूरी हो चुकी chats। उनके बीच बदलने पर list तुरंत बदल जाती है। इस video में नाम, फ़ोटो और messages blur किए गए हैं।
+Tabs के नीचे का search box थोड़ी देर बाद chat खोज देता है, और नीचे का paging प्रति page दस, पच्चीस या पचास chats दिखाता है। Open chat चुनने पर वह आपके नाम हो जाती है और पढ़ी हुई मानी जाती है, इसलिए मैं यहाँ कोई chat नहीं खोलता।
+
+[1:15] MCP से कैसे करें
+MCP में support support chat sessions chats की list देता है, और support support chat messages एक chat पढ़ता है। Support claim support chat और support mark support chat read छोटे writes हैं जो members को दिखते हैं, इसलिए उन्हें reason चाहिए।
+
+[1:34] समापन
+देखने के लिए धन्यवाद।

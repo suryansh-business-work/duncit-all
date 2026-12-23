@@ -79,6 +79,13 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['claimVenueCameraCounter', 'reported by a venue’s paired device on its own session'],
   ['releaseVenueCameraCounter', 'reported by a venue’s paired device on its own session'],
   ['recordVenueFootfall', 'reported by a venue’s paired device on its own session'],
+  // Venue reputation: the review page counts its own scans and button presses; feedback is the
+  // guest's own words; Google is connected, and a reply approved, by the venue's own people.
+  ['venueReviewLanding', 'counted by the review page as a guest scans a review QR or presses its buttons'],
+  ['recordVenueReviewClick', 'counted by the review page as a guest scans a review QR or presses its buttons'],
+  ['submitVenueFeedback', 'feedback is given by the guest themselves, about their own visit'],
+  ['venueGoogleConnectUrl', 'the venue owner connects Google in their own browser'],
+  ['approveVenueReviewReply', 'a reply goes on Google only when the venue approves it in Venue Studio'],
   ['reportVenueStreamGap', 'reported by a venue’s paired device on its own session'],
   ['reportVenueTableOccupancy', 'reported by a venue’s paired device on its own session'],
   ['venueTableByQr', 'sent by a guest’s phone from a table’s QR sticker'],
@@ -115,6 +122,9 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['syncVenuePosOfflineSales', 'reported by a venue’s paired device on its own session'],
   ['clickstreamClientConfig', 'what an app collects, asked by the app itself; clickstream_get_effective_config is the preview'],
   ['submitWebsiteCampaignLead', 'sent by a visitor who fills in a form on a website'],
+  // The Contact for purchase form on duncit.com/solutions/plans; staff work the requests
+  // with the venues_* plan request tools.
+  ['submitVenuePlanRequest', 'sent by a visitor who fills in a form on a website'],
   // Spends the code the visitor's own mailbox received; staff work the meeting
   // it books with the onboarding_* meeting tools.
   ['bookEarnMeeting', 'sent by a visitor who books a meeting on the Earn with Duncit website'],
@@ -154,6 +164,9 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   // "I opened the store's console and it is private" is a person's own word, and
   // what lets Duncit CRM out. An agent saving the setup must never also vouch for it.
   ['confirmMobileDistribution', 'only a person who checked the store console confirms that Duncit CRM is private'],
+  // Content rating, data safety and the Advertising ID answer are legal declarations the Play
+  // Console takes from a person; Play has no API to read them, so this is only the person's word.
+  ['recordStoreDeclaration', 'only a person who made the declaration in the Play Console records it'],
   ['requestDbBackupDownload', 'returns a link to a full database archive'],
   ['startE2eRun', 'hands the E2E workflow its test credentials; CI only'],
   // The unit-test reporter's writes: a CI run records what it ran, not a person.

@@ -1,0 +1,63 @@
+{
+  "id": "CRM-023",
+  "lang": "hi",
+  "duration": 107.97,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.53,
+      "text": "यह host फ़ॉर्म है। इसमें दर्ज होता है कि host क्या चला सकता है, किन तक पहुँचता है और कितना ख़र्च कर सकता है। इसमें बारह सेक्शन हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.19,
+      "end": 23.48,
+      "text": "बजट और टाइमलाइन पहले से पता होने पर ऑनबोर्डिंग host के साथ पहला इवेंट प्लान कर पाती है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.14,
+      "end": 28.71,
+      "text": "ऑनबोर्डिंग, जो बजट और तारीख़ के साथ नया host जोड़ रही है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.38,
+      "end": 43.62,
+      "text": "Basic Details में super category, host का नाम, host type, संस्था और शहर हैं; तारा ज़रूरी फ़ील्ड बताता है। Contact Details में नाम, भूमिका, मोबाइल, WhatsApp और ईमेल हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.28,
+      "end": 58.6,
+      "text": "Event Preferences बताता है कि host क्या चलाना चाहता है और कितने लोगों के लिए। Budget and Revenue में बजट रेंज और रेवेन्यू मॉडल है। Timeline में पसंदीदा तारीख़, दिन और टाइम स्लॉट हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 59.25,
+      "end": 79.63,
+      "text": "Social, Reach, Website और Services Offered दिखाते हैं कि host कहाँ मिलता है और क्या करता है। Photo and Tags और Custom Fields अतिरिक्त हैं। Internal Tracking में status, priority, source और ओनर हैं। Create and Continue सेव करके आपको उसी lead पर रखता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 80.28,
+      "end": 100.92,
+      "text": "MCP से Pune के योग इंस्ट्रक्टर के लिए पाँच हज़ार बजट वाली host lead माँगिए। असिस्टेंट crm_crm_lead_config से मान्य मान पढ़ता है, फिर crm_create_host_lead उसे बनाता है, और crm_update_host_lead बाद में बदलता है। दोनों लिखते हैं, इसलिए कारण माँगते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 102.58,
+      "end": 107.07,
+      "text": "अगले वीडियो में Ecomm Leads सूची। धन्यवाद।"
+    }
+  ]
+}

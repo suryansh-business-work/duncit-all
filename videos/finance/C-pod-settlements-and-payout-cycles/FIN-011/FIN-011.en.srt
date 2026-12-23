@@ -1,0 +1,118 @@
+1
+00:00:05,853 --> 00:00:07,603
+This is Payment Release.
+
+2
+00:00:08,266 --> 00:00:12,346
+Each row is a completed pod,
+with the payouts that are waiting for
+
+3
+00:00:12,366 --> 00:00:16,283
+approval: venue billing,
+host payment, club admin,
+
+4
+00:00:16,303 --> 00:00:17,728
+or rented items.
+
+5
+00:00:18,518 --> 00:00:20,106
+Why does it exist?
+
+6
+00:00:20,768 --> 00:00:25,773
+Nothing is paid out until a person checks
+the proof, such as the venue bill or the
+
+7
+00:00:25,793 --> 00:00:26,893
+pod media.
+
+8
+00:00:27,543 --> 00:00:29,556
+This queue is that checkpoint.
+
+9
+00:00:30,360 --> 00:00:32,623
+Finance managers can approve.
+
+10
+00:00:33,285 --> 00:00:38,015
+Finance analysts can only look,
+and the server refuses any approval from
+
+11
+00:00:38,035 --> 00:00:40,410
+them, even if they find a button.
+
+12
+00:00:41,201 --> 00:00:43,289
+Read a row from left to right.
+
+13
+00:00:43,963 --> 00:00:45,363
+Pod is the title.
+
+14
+00:00:46,026 --> 00:00:48,838
+Payouts are the kinds waiting,
+as chips.
+
+15
+00:00:49,501 --> 00:00:51,501
+Total requested is the sum.
+
+16
+00:00:52,163 --> 00:00:57,488
+Proof tells you if a bill was uploaded,
+or how many media files the pod has.
+
+17
+00:00:58,164 --> 00:01:00,439
+Status is pending or approved.
+
+18
+00:01:01,113 --> 00:01:03,389
+A pending row is waiting for you.
+
+19
+00:01:04,013 --> 00:01:06,563
+An approved row is already decided.
+
+20
+00:01:07,238 --> 00:01:10,651
+The Review button on the right opens the
+pod for checking.
+
+21
+00:01:11,313 --> 00:01:13,738
+Opening it does not approve anything.
+
+22
+00:01:14,541 --> 00:01:19,709
+The MCP way: ask Claude to show the
+payment release requests that are still
+
+23
+00:01:19,729 --> 00:01:22,216
+pending, grouped by payout kind.
+
+24
+00:01:22,916 --> 00:01:24,266
+It runs
+finance_pod_payment_releases_table,
+
+25
+00:01:26,003 --> 00:01:29,416
+read only, so asking never approves
+anything.
+
+26
+00:01:31,211 --> 00:01:35,874
+Next, Payment Release Detail:
+bill, terms and funding shortfall.
+
+27
+00:01:36,536 --> 00:01:37,974
+Thanks for watching.

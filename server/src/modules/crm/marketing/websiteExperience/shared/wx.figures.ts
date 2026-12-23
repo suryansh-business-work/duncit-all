@@ -4,7 +4,7 @@ import { badInput } from './wx.errors';
 import { liveSet, type LiveSet } from './wx.live';
 import { WX_COUNTERS, WxBatchModel, WxHealthModel, WxStatModel, type WxCounter, type WxStatDoc } from './wx.models';
 import { normalizePath, pageKeyOf } from './wx.sites';
-import type { CampaignContent, WxComponent, WxDevice, WxKind, WxPlacement, WxSite } from './wx.types';
+import type { CampaignContent, WxDevice, WxPlacement, WxSite, WxStatKind } from './wx.types';
 
 /**
  * What the websites showed, as counters: one row a day for each record,
@@ -15,7 +15,7 @@ import type { CampaignContent, WxComponent, WxDevice, WxKind, WxPlacement, WxSit
 export const dayOf = (moment: Date): string => appFormat(moment, 'yyyy-MM-dd');
 
 export interface Slice {
-  kind: WxKind;
+  kind: WxStatKind;
   entity_id: string;
   component_id: string;
   variant: string;
@@ -65,7 +65,7 @@ export type WxEventType = (typeof WX_EVENTS)[number];
 
 export interface WxEvent {
   type: WxEventType;
-  kind: WxKind;
+  kind: WxStatKind;
   entity_id: string;
   component_id: string;
   variant?: string | null;
@@ -111,7 +111,7 @@ function countersOf(event: WxEvent, goalIsClick: boolean): Counters {
 }
 
 interface Known {
-  components: readonly WxComponent[];
+  components: readonly { id: string }[];
   sites: readonly WxSite[];
   variants: readonly string[];
   goalIsClick: boolean;
@@ -125,6 +125,10 @@ function knownRecords(set: LiveSet): Map<string, Known> {
   }
   for (const { _id, live } of set.occasions) {
     known.set(`OCCASION:${String(_id)}`, { ...live, variants: [], goalIsClick: false });
+  }
+  // A banner has one component, named by its tracking id.
+  for (const { _id, track_id, sites } of set.banners) {
+    known.set(`BANNER:${String(_id)}`, { components: [{ id: track_id }], sites, variants: [], goalIsClick: false });
   }
   return known;
 }
@@ -185,7 +189,7 @@ export async function recordEvents(batch: WxEventBatch): Promise<true> {
 // ---- Reading
 
 export interface FigureFilter {
-  kind: WxKind;
+  kind: WxStatKind;
   id?: string | null;
   sites?: readonly WxSite[] | null;
   from: string;

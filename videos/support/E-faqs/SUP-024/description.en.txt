@@ -1,0 +1,17 @@
+Edit, hide and delete a FAQ
+
+Each FAQ row has an Edit pencil and a Delete bin. You see where they are, why hiding is safer than deleting, and what the confirm step looks like, without changing any real FAQ.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:24 Who uses it
+0:31 What you can do
+1:00 Do it with MCP
+1:17 Outro
+
+MCP tools: support_update_faq (writes), support_delete_faq (writes)
+Sample prompt: "Hide FAQ <id>. Then delete FAQ <id2> (ask me first)."
+
+#Duncit #Support #FAQs #editFAQ #hideFAQ #deleteFAQ

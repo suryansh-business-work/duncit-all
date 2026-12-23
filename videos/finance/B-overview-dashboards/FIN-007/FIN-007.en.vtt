@@ -1,0 +1,127 @@
+WEBVTT
+
+1
+00:00:05.849 --> 00:00:07.949
+This is the Startup Dashboard.
+
+2
+00:00:08.612 --> 00:00:13.842
+It shows the founder metrics of Duncit in
+draggable sections, and every tile carries
+
+3
+00:00:13.862 --> 00:00:17.812
+a number and, where there is history,
+a small trend line.
+
+4
+00:00:18.605 --> 00:00:20.193
+Why does it exist?
+
+5
+00:00:20.855 --> 00:00:25.160
+Investors and founders keep asking the
+same questions about revenue,
+
+6
+00:00:25.180 --> 00:00:27.693
+growth, customers and operations.
+
+7
+00:00:28.368 --> 00:00:32.193
+This page answers them in one place,
+from live data.
+
+8
+00:00:32.985 --> 00:00:34.285
+Who uses it?
+
+9
+00:00:34.872 --> 00:00:40.422
+Founders, and finance managers who prepare
+updates for the team or for investors.
+
+10
+00:00:41.217 --> 00:00:45.767
+At the top right, the From and To dates
+set the period for every tile.
+
+11
+00:00:46.430 --> 00:00:49.705
+Here it runs from the first of January to
+today.
+
+12
+00:00:50.392 --> 00:00:54.655
+Click a date to pick another period,
+and all tiles reload for it.
+
+13
+00:00:55.407 --> 00:01:01.137
+The Founder Overview section comes first:
+revenue, profit, cash, burn rate,
+
+14
+00:01:01.157 --> 00:01:06.670
+runway, users, customers,
+orders, conversion, venues and growth.
+
+15
+00:01:07.332 --> 00:01:12.750
+Tiles marked Manual hold a value a person
+types in, the others are computed from
+
+16
+00:01:12.770 --> 00:01:13.670
+data.
+
+17
+00:01:14.107 --> 00:01:17.907
+The sensitive company money tiles are
+blurred in this video.
+
+18
+00:01:18.711 --> 00:01:23.211
+Below, each category such as Revenue is a
+section of its own.
+
+19
+00:01:23.874 --> 00:01:25.724
+Scroll down to see them.
+
+20
+00:01:26.386 --> 00:01:30.503
+Download saves the page,
+and Customise layout lets you drag
+
+21
+00:01:30.523 --> 00:01:32.811
+sections into the order you prefer.
+
+22
+00:01:33.615 --> 00:01:39.595
+The MCP way: ask Claude or ChatGPT for the
+founder dashboard for the last twelve
+
+23
+00:01:39.615 --> 00:01:42.640
+months and the three metrics that moved
+most.
+
+24
+00:01:43.303 --> 00:01:45.190
+The assistant runs
+finance_founder_dashboard.
+
+25
+00:01:47.040 --> 00:01:48.340
+It only reads.
+
+26
+00:01:50.156 --> 00:01:54.881
+Next, Startup Dashboard:
+metric Info and Settings drawers.
+
+27
+00:01:55.544 --> 00:01:56.981
+Thanks for watching.

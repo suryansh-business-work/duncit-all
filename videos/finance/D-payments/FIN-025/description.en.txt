@@ -1,0 +1,17 @@
+Payment Trace: find any payment by ID
+
+Payment Trace follows one reference across the whole system. Paste a Duncit reference, an invoice number, or a Razorpay payment, order or refund ID, and it shows every payment the ID belongs to and every log it appears in. This video explains what to paste, the exact-match rule and how to read the result. All IDs and buyer details are blurred.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:23 Who uses it
+0:34 What you can do
+1:12 Do it with MCP
+1:27 Outro
+
+MCP tools: finance_payment_trace (read-only)
+Sample prompt: "Trace reference <Razorpay payment id> and summarise steps, webhooks and refunds."
+
+#Duncit #Finance #paymenttrace #search #razorpayid #support #MCP

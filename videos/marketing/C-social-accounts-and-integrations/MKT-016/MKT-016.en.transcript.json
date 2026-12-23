@@ -1,0 +1,56 @@
+{
+  "id": "MKT-016",
+  "lang": "en",
+  "duration": 96.14,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.53,
+      "text": "Every network card has a Setup guide: a ready-made prompt that lets Claude Cowork set the network's app up for you, in your own browser."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.2,
+      "end": 26.88,
+      "text": "Why? Developer consoles are long and their menus move. The prompt carries the exact URLs, permissions and field names, so fewer steps go wrong."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.53,
+      "end": 31.64,
+      "text": "It is for the first-time setup of a network, by a manager."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.31,
+      "end": 53.7,
+      "text": "Copy the prompt, open the Claude desktop app, switch to Cowork with Claude in Chrome, and paste it. Stay nearby: sign-ins, passwords, codes and consent screens are yours, and Claude stops and asks. Before you start, the Instagram account must be professional and linked to a Facebook Page."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 54.36,
+      "end": 70.79,
+      "text": "The prompt lists the developer console, the official guide, the Integrations page, the redirect URL, the permissions and the webhook fields. When Claude finishes, come back, press Test connection in Integrations, and connect the account."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 71.45,
+      "end": 84.19,
+      "text": "With MCP, ask: give me the setup steps for the YouTube app. The assistant runs marketing_social_setup_guide, which only reads. The guide holds no secrets."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 85.84,
+      "end": 95.24,
+      "text": "Next, Social Settings: sync, AI triage, leads, opt-out keywords, messaging window. Thanks for watching."
+    }
+  ]
+}

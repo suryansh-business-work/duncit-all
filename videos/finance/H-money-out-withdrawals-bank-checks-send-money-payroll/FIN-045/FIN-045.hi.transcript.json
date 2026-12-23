@@ -1,0 +1,49 @@
+{
+  "id": "FIN-045",
+  "lang": "hi",
+  "duration": 89.94,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 15.96,
+      "text": "यह है Send Money Logs। हर manual भुगतान यहाँ दिखता है: किसे मिला, कितना, क्यों, किसने भेजा और किसने अप्रूव किया।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.62,
+      "end": 26.25,
+      "text": "यह क्यों है? हाथ से किया भुगतान सबसे आसानी से भुला दिया जाता है। लॉग उसे उसके कारण और अप्रूवर के साथ रखता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.9,
+      "end": 30.8,
+      "text": "Finance manager, analyst और ऑडिटर इसे पढ़ते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.47,
+      "end": 68.04,
+      "text": "Date and time, Recipient, Amount, Payment category और Reason बताते हैं कि क्या चुकाया गया। Sent by और Approved by बताते हैं कि ज़िम्मेदार कौन है। Status दिखाता है कि बैंक में स्थिति क्या है, जैसे Processing, Paid या Failed। Razorpay payout और Bank reference रेफ़रेंस देते हैं। पंक्ति पर Review एक्शन उसका ब्योरा खोलता है, और फ़ेल भुगतान के लिए finance manager को retry करने देता है। आज लिस्ट ख़ाली है, क्योंकि Send Money से अभी तक कुछ भेजा नहीं गया, और स्क्रीन यह बताती है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 68.7,
+      "end": 81.1,
+      "text": "MCP से करने का तरीका: Claude से इस महीने भेजे गए manual भुगतान उनके बैंक स्टेटस के साथ माँगिए। यह finance_payout_audit_table से पढ़ता है, सिर्फ़ पढ़ने के लिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 82.76,
+      "end": 89.04,
+      "text": "अगले वीडियो में Payroll भाग 1: रन, टैब और रन डिटेल। धन्यवाद।"
+    }
+  ]
+}

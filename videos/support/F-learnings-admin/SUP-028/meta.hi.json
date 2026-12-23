@@ -1,0 +1,165 @@
+{
+  "id": "SUP-028",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "हर Learnings row के आखिर के तीन dots एक छोटा menu खोलते हैं: Watch, Insights, Copy share link और Publish या Unpublish। आप देखेंगे कि हर entry क्या करती है और Draft को share क्यों नहीं किया जा सकता।",
+  "covers": [
+    {
+      "topic": "Row menu: Watch, Insights, Copy share link, Publish",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: check first, publish last",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Watch and Insights entries",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Copy link only for Published; Publish and Unpublish",
+      "start": 47,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_set_tutorial_status, support_tutorials_table",
+      "start": 63.3,
+      "time": "1:03",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 85.27,
+  "title": "Learnings row menu: preview, link, publish",
+  "description": "हर Learnings row के आखिर के तीन dots एक छोटा menu खोलते हैं: Watch, Insights, Copy share link और Publish या Unpublish। आप देखेंगे कि हर entry क्या करती है और Draft को share क्यों नहीं किया जा सकता।",
+  "labels": [
+    "Support",
+    "Learnings",
+    "publish",
+    "preview",
+    "share link"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.19,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.97,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.5,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 62.95,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 80.38,
+      "time": "1:20",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_set_tutorial_status",
+      "mode": "W"
+    },
+    {
+      "name": "support_tutorials_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Publish Learning <id>. Reason: reviewed and approved.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-028.hi.1080p.mp4",
+    "SUP-028.hi.720p.mp4",
+    "SUP-028.hi.480p.mp4",
+    "SUP-028.hi.360p.mp4",
+    "SUP-028.hi.srt",
+    "SUP-028.hi.vtt",
+    "SUP-028.hi.transcript.txt",
+    "SUP-028.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-028.hi.1080p.mp4",
+      "bytes": 10284111
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-028.hi.720p.mp4",
+      "bytes": 4985747
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-028.hi.480p.mp4",
+      "bytes": 2847571
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-028.hi.360p.mp4",
+      "bytes": 1887440
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:34:29.901Z",
+  "playlist_dir": "F-learnings-admin",
+  "needs_decision": "Nothing was published, unpublished or copied: Publish is visible to every member. The menu is opened on a Draft internal test video and closed."
+}

@@ -1,0 +1,93 @@
+---
+name: '@duncit/notetaker'
+summary: "Duncit Meeting Notetaker for the portals: send the bot to a Google Meet, follow it live, then review, edit and export its notes. The Tech console holds its health and settings."
+category: 'ui'
+zeroDeps: false
+frameworkFree: false
+coverageGate: true
+consumers:
+  - 'portals/ai'
+  - 'portals/crm'
+  - 'portals/onboarding'
+  - 'portals/employee'
+  - 'portals/tech'
+exports:
+  - 'NotetakerConsole'
+  - 'NotetakerMeetingDetail'
+  - 'NotetakerMeetingPage'
+  - 'NotetakerTechPage'
+  - 'LeadMeetingsPanel'
+  - 'OnboardingMeetingNotetaker'
+  - 'LinkedMeetingsPanel'
+  - 'NotetakerScheduleForm'
+  - 'NotetakerNotesForm'
+  - 'NotetakerActionItemsForm'
+  - 'NotetakerSettingsForm'
+  - 'meetingActions'
+  - 'shouldPoll'
+  - 'isInCall'
+  - 'clockOf'
+  - 'durationText'
+  - 'exportFileOf'
+  - 'healthTiles'
+  - 'STATUS_COLORS'
+  - 'NOTES_STATUS_COLORS'
+  - 'notetakerFallbackT'
+  - 'useNotetakerTranslation'
+---
+
+## One engine, four consoles
+
+The bot joins a Google Meet under the console's own name. It records only after the host admits it,
+then transcribes the audio and writes the notes. Each console sees only its own meetings, and the
+server decides who sees all of them and who sees only their own.
+
+| Portal | Route | Mounts | `source` |
+| --- | --- | --- | --- |
+| AI | `/notetaker`, `/notetaker/:id` | `NotetakerConsole`, `NotetakerMeetingPage` | `AI` |
+| CRM | `/notetaker`, `/notetaker/:id` | `NotetakerConsole`, `NotetakerMeetingPage` | `CRM` |
+| CRM › a lead › Meetings | tab | `LeadMeetingsPanel` | `CRM` |
+| Onboarding | `/notetaker`, `/notetaker/:id` | `NotetakerConsole`, `NotetakerMeetingPage` | `ONBOARDING` |
+| Onboarding › a meeting | drawer section | `OnboardingMeetingNotetaker` | `ONBOARDING` |
+| Employee | `/notetaker`, `/notetaker/:id` | `NotetakerConsole`, `NotetakerMeetingPage` | `EMPLOYEE` |
+| Tech | `/notetaker` | `NotetakerTechPage` | — |
+
+```tsx
+<Route path="/notetaker" element={<NotetakerConsole source="CRM" />} />
+<Route path="/notetaker/:id" element={<NotetakerMeetingPage />} />
+```
+
+## The console page
+
+- **Join now / Schedule** open the same form: a title, the Meet link (`GOOGLE_MEET_URL` from
+  `@duncit/regex`), now or a future time, the language and the required consent box. Its rule is
+  `makeNotetakerScheduleSchema` in `@duncit/forms/schemas`.
+- **Google Calendar**: connect opens Google's consent page in a new tab (no `opener`); the page
+  re-reads the connection when the person comes back. The *Note Taker* switch sends the bot to
+  every calendar meeting with a Meet link. *Sync now* reads the calendar at once.
+- **Upcoming / Live / Completed / Failed** are `DuncitTable`s, paged and searched on the server. The
+  tab lives in the address (`selectedtab`). The Live tab re-reads every 5 seconds.
+- When Tech has turned the console off, the buttons are off and the page says why.
+
+## A meeting
+
+`NotetakerMeetingDetail` shows the status, the bot, admission, consent and how far the transcript
+got, with only the buttons the meeting allows (`meetingActions`): Join now, Stop, Cancel, Retry,
+Regenerate notes, Review (and save to the lead's activity for a CRM lead), Export Markdown or text,
+and Delete, which asks first. The page re-reads every 5 seconds while the bot is in the call or the
+notes are being written (`shouldPoll`).
+
+The tabs are Summary and Action items (both edit the same notes, saved whole), Transcript (searched
+on the server) and Activity.
+
+## Tech
+
+`NotetakerTechPage` shows the worker and the server, re-read every 15 seconds, and the settings: the
+engine switch, each console's switch and bot name, the limits (the server's own bounds, see
+`NOTETAKER_SETTINGS_BOUNDS`), the default language and the consent line posted in the chat. A figure
+the worker did not report reads *Not reported*, never 0.
+
+## Copy
+
+Every word is a `notetaker.*` key in `@duncit/i18n` (`NOTETAKER_BUNDLE`), layered over the host
+portal's copy, so no portal needs a fallback change. The nav labels are `shell.nav.*`.

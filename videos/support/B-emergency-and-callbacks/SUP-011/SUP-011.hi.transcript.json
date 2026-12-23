@@ -1,0 +1,56 @@
+{
+  "id": "SUP-011",
+  "lang": "hi",
+  "duration": 98.97,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.23,
+      "text": "Queue से कोई request खोलिए और आपको callback detail मिलता है: member, request ID और status, pod अगर कोई हो, और member का बताया कारण।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.89,
+      "end": 28.41,
+      "text": "Managers को रिकॉर्ड चाहिए कि कॉल कितनी लंबी थी और क्या तय हुआ। Outcome request पर सेव हो जाता है, इसलिए अगले agent को दोबारा पूछना नहीं पड़ता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.08,
+      "end": 42.01,
+      "text": "Agent member को कॉल करने के ठीक बाद इसे इस्तेमाल करता है। ऊपर का phone number tap-to-call लिंक है। यहाँ status chip में Closed लिखा है, क्योंकि यह request पूरी हो चुकी है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 42.66,
+      "end": 59.63,
+      "text": "जो request बंद नहीं है उस पर दो fields आते हैं। कॉल की लंबाई मिनटों में भरिए, जो सेकंड में सेव होती है, और छोटा conclusion लिखिए। फिर Mark contacted दबाइए, जो सिर्फ़ Pending request पर चलता है, या Close कीजिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 60.28,
+      "end": 73.57,
+      "text": "Request बंद होने के बाद Outcome की line में वही दिखता है जो agent ने लिखा था। उसे यहाँ पढ़िए, फिर Back दबाकर queue में लौट जाइए। बंद request दोबारा edit नहीं होती।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 74.22,
+      "end": 92.72,
+      "text": "MCP में pods bouncer callback request रिकॉर्ड पढ़ता है। pods mark bouncer callback contacted और pods close bouncer callback उसे बदलते हैं। इनके लिए reason चाहिए, और असिस्टेंट को duration और conclusion आपसे पूछना होगा, अंदाज़ा नहीं लगाना।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 94.37,
+      "end": 96.47,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

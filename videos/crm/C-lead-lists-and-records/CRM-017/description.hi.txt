@@ -1,0 +1,17 @@
+वेन्यू लीड जोड़ें (2/2): अवेलेबिलिटी से ट्रैकिंग तक
+
+New Venue Lead फ़ॉर्म का दूसरा हिस्सा: 5. Availability, 6. Commercial, 7. Amenities, 8. Media, 9. Website, 10. Social, 11. Services Offered, 12. Linked Host Leads, 13. Logo & Tags, 14. Custom Fields और 15. Internal Lead Tracking, और Create व Create & Continue बटन। फ़ॉर्म ख़ाली दिखाया गया है; कुछ टाइप या बनाया नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:13 MCP से कैसे करें
+1:32 समापन
+
+MCP tools: crm_create_venue_lead (बदलाव), crm_crm_dynamic_fields (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which extra fields can a venue lead have, and which are required?"
+
+#Duncit #CRM #VenueLeads #form #availability #commercial #amenities #media #tracking #MCP

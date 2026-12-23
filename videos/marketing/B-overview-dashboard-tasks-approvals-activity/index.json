@@ -1,0 +1,2086 @@
+{
+ "portal": "marketing",
+ "playlist": {
+  "letter": "B",
+  "name": "Overview: Dashboard, Tasks, Approvals, Activity"
+ },
+ "videos": [
+  {
+   "id": "MKT-007",
+   "playlist": "B",
+   "order": 1,
+   "path": "B-overview-dashboard-tasks-approvals-activity/MKT-007",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The Marketing Dashboard: KPI cards and insights",
+    "hi": "Marketing Dashboard: KPI cards और insights"
+   },
+   "duration_seconds": {
+    "en": 108.07,
+    "hi": 112.97
+   },
+   "summary": {
+    "en": "The top half of the Marketing Dashboard: seven KPI cards for the last 30 days, the ranked Insights list with its severity icons, and the Inbox and Publishing pipeline cards that jump to the right list.",
+    "hi": "Marketing Dashboard का ऊपरी हिस्सा: पिछले 30 दिनों के सात KPI cards, severity icons वाली Insights की लिस्ट, और Inbox व Publishing pipeline cards जो सही लिस्ट पर ले जाते हैं।"
+   },
+   "tags": [
+    "Marketing",
+    "dashboard",
+    "KPI",
+    "insights",
+    "overview"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_marketing_dashboard",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_marketing_analytics_overview",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.24,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.77,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.26,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 81.95,
+      "time": "1:21",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 100.25,
+      "time": "1:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.88,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.26,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.17,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 86.72,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 105.34,
+      "time": "1:45",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Dashboard is: a 30-day board",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: see what needs attention first",
+      "start": 14.5,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: everyone, at the start of the day",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "The seven KPI cards",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Insights ranked by severity",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "Inbox and Publishing pipeline cards",
+      "start": 66,
+      "time": "1:05",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_marketing_dashboard",
+      "start": 82.2,
+      "time": "1:22",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Dashboard क्या है: 30 दिन का बोर्ड",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: पहले वह देखें जिस पर ध्यान चाहिए",
+      "start": 14.2,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है: सभी, दिन की शुरुआत में",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "सात KPI cards",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Severity के हिसाब से Insights",
+      "start": 51.7,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "Inbox और Publishing pipeline cards",
+      "start": 69.9,
+      "time": "1:09",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_marketing_dashboard",
+      "start": 87,
+      "time": "1:27",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-008",
+   "playlist": "B",
+   "order": 2,
+   "path": "B-overview-dashboard-tasks-approvals-activity/MKT-008",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Dashboard charts, breakdowns and your own layout",
+    "hi": "Dashboard charts, breakdowns और अपना layout"
+   },
+   "duration_seconds": {
+    "en": 105.87,
+    "hi": 112.9
+   },
+   "summary": {
+    "en": "The lower half of the Marketing Dashboard: the daily engagement, leads and clicks chart, clicks over time, busiest links, recent campaigns, where clicks came from, countries, what is set up, engagement by network and automation. Plus Customise layout and Download.",
+    "hi": "Marketing Dashboard का निचला हिस्सा: रोज़ का engagement, leads और clicks chart, clicks over time, busiest links, recent campaigns, clicks कहाँ से आए, देश, क्या सेट है, नेटवर्क के हिसाब से engagement और automation। साथ में Customise layout और Download।"
+   },
+   "tags": [
+    "Marketing",
+    "dashboard",
+    "charts",
+    "breakdowns",
+    "layout"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_marketing_dashboard",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.63,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.22,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.28,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 77.93,
+      "time": "1:17",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 98.09,
+      "time": "1:38",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.94,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.54,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 33.81,
+      "time": "0:33",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.54,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 105.25,
+      "time": "1:45",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the lower half shows",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: find trends and sources",
+      "start": 14.9,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: the weekly review",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Daily chart and clicks over time",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Busiest links, recent campaigns, sources and countries",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "Engagement by network, automation, Customise layout and Download",
+      "start": 62,
+      "time": "1:02",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_marketing_dashboard with days 7, 30 or 90",
+      "start": 78.2,
+      "time": "1:18",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "निचला हिस्सा क्या दिखाता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: trend और source पहचानना",
+      "start": 15.2,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है: हफ़्ते का review",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "रोज़ का chart और clicks over time",
+      "start": 34.1,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Busiest links, recent campaigns, sources और देश",
+      "start": 46.3,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "Network engagement, automation, Customise layout और Download",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_marketing_dashboard, days 7, 30 या 90",
+      "start": 84.8,
+      "time": "1:24",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-009",
+   "playlist": "B",
+   "order": 3,
+   "path": "B-overview-dashboard-tasks-approvals-activity/MKT-009",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "My Tasks and the alert bell: what is waiting for me",
+    "hi": "My Tasks और alert bell: मेरे लिए क्या pending है"
+   },
+   "duration_seconds": {
+    "en": 97.8,
+    "hi": 101.67
+   },
+   "summary": {
+    "en": "My Tasks is your own queue: approvals that need you, runs you started that have not finished, and what failed this week, with a guided tour. The alert bell in the header lists what happened in the last seven days.",
+    "hi": "My Tasks आपकी अपनी queue है: आपकी ज़रूरत वाले approvals, आपके शुरू किए अधूरे runs, और इस हफ़्ते क्या failed हुआ, guided tour के साथ। Header की alert bell पिछले सात दिनों की घटनाएँ दिखाती है।"
+   },
+   "tags": [
+    "Marketing",
+    "tasks",
+    "alerts",
+    "runs",
+    "overview"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_marketing_runs_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_marketing_run_summary",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_marketing_alerts",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_mark_marketing_alerts_seen",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_save_marketing_alert_prefs",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.76,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.7,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 28.23,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.55,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 89.21,
+      "time": "1:29",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.23,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.17,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.56,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.44,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 93.35,
+      "time": "1:33",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What My Tasks is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: nothing waits unseen",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: editors and managers each morning",
+      "start": 23,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Three cards that jump to filtered lists",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Guided tour and opening your own run",
+      "start": 46.6,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "The alert bell: last seven days",
+      "start": 58.9,
+      "time": "0:58",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: runs table, run summary, alerts",
+      "start": 69.8,
+      "time": "1:09",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "My Tasks क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: कुछ भी बिना देखे न रुके",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है: editors और managers हर सुबह",
+      "start": 24.5,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "तीन cards जो फ़िल्टर की हुई लिस्ट पर ले जाते हैं",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Guided tour और अपना run खोलना",
+      "start": 48.9,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "Alert bell: पिछले सात दिन",
+      "start": 62,
+      "time": "1:01",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: runs table, run summary, alerts",
+      "start": 74.7,
+      "time": "1:14",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-010",
+   "playlist": "B",
+   "order": 4,
+   "path": "B-overview-dashboard-tasks-approvals-activity/MKT-010",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Approvals: approve, reject or request changes on a run",
+    "hi": "Approvals: run को approve, reject या changes माँगें"
+   },
+   "duration_seconds": {
+    "en": 98.03,
+    "hi": 105.8
+   },
+   "summary": {
+    "en": "Approvals lists the runs that wait for a person: an editor's post or an agent step that its policy says a person must check. Managers approve, reject with a note, or ask for changes. Ad requests have their own queue.",
+    "hi": "Approvals में वे runs हैं जो किसी इंसान का इंतज़ार कर रहे हैं: editor की post या agent का वह step जिसे policy के हिसाब से इंसान को जाँचना है। Manager approve करते हैं, note के साथ reject करते हैं, या changes माँगते हैं। Ad requests की अपनी queue है।"
+   },
+   "tags": [
+    "Marketing",
+    "approvals",
+    "managers",
+    "runs",
+    "overview"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_marketing_runs_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_marketing_run",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_decide_marketing_run",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.46,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.49,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.71,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 66,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 90.03,
+      "time": "1:30",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.41,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.99,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.28,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 72.75,
+      "time": "1:12",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 97.96,
+      "time": "1:37",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Approvals is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: editors and agents prepare, a manager decides",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: marketing managers and super admins only",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Cards, the runs table and Ad requests",
+      "start": 35,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Approve, reject with a note, or request changes",
+      "start": 50.6,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: runs table, run, decide run (confirm)",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Approvals क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: editor और agent तैयार करते हैं, manager तय करता है",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: सिर्फ़ marketing managers और super admins",
+      "start": 30.3,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Cards, runs table और Ad requests",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Approve, note के साथ reject, या changes माँगें",
+      "start": 56.8,
+      "time": "0:56",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: runs table, run, decide run (confirm)",
+      "start": 73,
+      "time": "1:13",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-011",
+   "playlist": "B",
+   "order": 5,
+   "path": "B-overview-dashboard-tasks-approvals-activity/MKT-011",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Activity: find any automation or agent run",
+    "hi": "Activity: कोई भी automation या agent run ढूँढें"
+   },
+   "duration_seconds": {
+    "en": 98.17,
+    "hi": 101.53
+   },
+   "summary": {
+    "en": "Activity is the record of every run in Marketing, newest first: posts that went out, accounts that synced, leads that were searched, agents that worked. Search, filter by type, status and who, switch between table and board, and read the status legend.",
+    "hi": "Activity, Marketing के हर run का record है, नए पहले: बाहर गई posts, sync हुए accounts, खोजी गई leads, काम करने वाले agents। Search कीजिए, type, status और who से filter कीजिए, table और board के बीच बदलिए, और status legend पढ़िए।"
+   },
+   "tags": [
+    "Marketing",
+    "activity",
+    "runs",
+    "automation",
+    "agents",
+    "overview"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_marketing_runs_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_marketing_run_summary",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.79,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.83,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.9,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.49,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 89.09,
+      "time": "1:29",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.11,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.9,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.06,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.23,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 92.79,
+      "time": "1:32",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Activity is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: who did what, and did it work",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: managers and tech-minded editors",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Search and the column filters: type, status, who",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Status legend, board and table",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_marketing_runs_table, run summary",
+      "start": 69.8,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Activity क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: किसने क्या किया, और क्या वह चला",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है: managers और tech समझने वाले editors",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Search और column filters: type, status, who",
+      "start": 35.4,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Status legend, board और table",
+      "start": 55.3,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_marketing_runs_table, run summary",
+      "start": 75.5,
+      "time": "1:15",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-012",
+   "playlist": "B",
+   "order": 6,
+   "path": "B-overview-dashboard-tasks-approvals-activity/MKT-012",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Activity run drawer: steps, cost, retry and cancel",
+    "hi": "Activity run drawer: steps, cost, retry और cancel"
+   },
+   "duration_seconds": {
+    "en": 104.73,
+    "hi": 107.97
+   },
+   "summary": {
+    "en": "Open one run from Activity to read its detail: every step with the tool it used, calls to other services, AI cost and tokens, errors and retries, and the parent run. Retry, Cancel and Approve or Reject sit in the drawer.",
+    "hi": "Activity से एक run खोलकर उसकी पूरी जानकारी पढ़िए: हर step और उसका tool, दूसरी services को calls, AI cost और tokens, errors और retries, और parent run। Retry, Cancel और Approve या Reject drawer में हैं।"
+   },
+   "tags": [
+    "Marketing",
+    "activity",
+    "run drawer",
+    "retry",
+    "debugging"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_marketing_run",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_retry_marketing_run",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_cancel_marketing_run",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 25.67,
+      "time": "0:25",
+      "title": "Why it exists"
+     },
+     {
+      "start": 35.5,
+      "time": "0:35",
+      "title": "Who uses it"
+     },
+     {
+      "start": 41.25,
+      "time": "0:41",
+      "title": "What you can do"
+     },
+     {
+      "start": 73.12,
+      "time": "1:13",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 96.71,
+      "time": "1:36",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 23.78,
+      "time": "0:23",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 34.47,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.68,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 76.13,
+      "time": "1:16",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 99.85,
+      "time": "1:39",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the run drawer is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: debug a failure without logs",
+      "start": 26,
+      "time": "0:25",
+      "seg": "s02"
+     },
+     {
+      "topic": "When: after a failed or stuck run",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s03"
+     },
+     {
+      "topic": "Steps, services called, cost and tokens",
+      "start": 41.5,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Errors, retries, parent run; Retry, Cancel, Approve",
+      "start": 57.2,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_marketing_run, retry (write), cancel (confirm)",
+      "start": 73.4,
+      "time": "1:13",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Run drawer क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: बिना logs के failure समझना",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s02"
+     },
+     {
+      "topic": "कब: failed या अटके run के बाद",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "Steps, services calls, cost और tokens",
+      "start": 42,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Errors, retries, parent run; Retry, Cancel, Approve",
+      "start": 57.4,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_marketing_run, retry (write), cancel (confirm)",
+      "start": 76.4,
+      "time": "1:16",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "What the Dashboard is: a 30-day board",
+   "language": "en",
+   "video": "MKT-007",
+   "title": "The Marketing Dashboard: KPI cards and insights",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Why: see what needs attention first",
+   "language": "en",
+   "video": "MKT-007",
+   "title": "The Marketing Dashboard: KPI cards and insights",
+   "start": 14.5,
+   "time": "0:14",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Who uses it: everyone, at the start of the day",
+   "language": "en",
+   "video": "MKT-007",
+   "title": "The Marketing Dashboard: KPI cards and insights",
+   "start": 25.1,
+   "time": "0:25",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "The seven KPI cards",
+   "language": "en",
+   "video": "MKT-007",
+   "title": "The Marketing Dashboard: KPI cards and insights",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Insights ranked by severity",
+   "language": "en",
+   "video": "MKT-007",
+   "title": "The Marketing Dashboard: KPI cards and insights",
+   "start": 50.5,
+   "time": "0:50",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Inbox and Publishing pipeline cards",
+   "language": "en",
+   "video": "MKT-007",
+   "title": "The Marketing Dashboard: KPI cards and insights",
+   "start": 66,
+   "time": "1:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_dashboard",
+   "language": "en",
+   "video": "MKT-007",
+   "title": "The Marketing Dashboard: KPI cards and insights",
+   "start": 82.2,
+   "time": "1:22",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Dashboard क्या है: 30 दिन का बोर्ड",
+   "language": "hi",
+   "video": "MKT-007",
+   "title": "Marketing Dashboard: KPI cards और insights",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "क्यों: पहले वह देखें जिस पर ध्यान चाहिए",
+   "language": "hi",
+   "video": "MKT-007",
+   "title": "Marketing Dashboard: KPI cards और insights",
+   "start": 14.2,
+   "time": "0:14",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "कौन इस्तेमाल करता है: सभी, दिन की शुरुआत में",
+   "language": "hi",
+   "video": "MKT-007",
+   "title": "Marketing Dashboard: KPI cards और insights",
+   "start": 25.6,
+   "time": "0:25",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "सात KPI cards",
+   "language": "hi",
+   "video": "MKT-007",
+   "title": "Marketing Dashboard: KPI cards और insights",
+   "start": 31.5,
+   "time": "0:31",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Severity के हिसाब से Insights",
+   "language": "hi",
+   "video": "MKT-007",
+   "title": "Marketing Dashboard: KPI cards और insights",
+   "start": 51.7,
+   "time": "0:51",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Inbox और Publishing pipeline cards",
+   "language": "hi",
+   "video": "MKT-007",
+   "title": "Marketing Dashboard: KPI cards और insights",
+   "start": 69.9,
+   "time": "1:09",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_dashboard",
+   "language": "hi",
+   "video": "MKT-007",
+   "title": "Marketing Dashboard: KPI cards और insights",
+   "start": 87,
+   "time": "1:27",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "What the lower half shows",
+   "language": "en",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns and your own layout",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Why: find trends and sources",
+   "language": "en",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns and your own layout",
+   "start": 14.9,
+   "time": "0:14",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Who uses it: the weekly review",
+   "language": "en",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns and your own layout",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Daily chart and clicks over time",
+   "language": "en",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns and your own layout",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Busiest links, recent campaigns, sources and countries",
+   "language": "en",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns and your own layout",
+   "start": 43.5,
+   "time": "0:43",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Engagement by network, automation, Customise layout and Download",
+   "language": "en",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns and your own layout",
+   "start": 62,
+   "time": "1:02",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_dashboard with days 7, 30 or 90",
+   "language": "en",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns and your own layout",
+   "start": 78.2,
+   "time": "1:18",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "निचला हिस्सा क्या दिखाता है",
+   "language": "hi",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns और अपना layout",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "क्यों: trend और source पहचानना",
+   "language": "hi",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns और अपना layout",
+   "start": 15.2,
+   "time": "0:15",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "कौन इस्तेमाल करता है: हफ़्ते का review",
+   "language": "hi",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns और अपना layout",
+   "start": 28.8,
+   "time": "0:28",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "रोज़ का chart और clicks over time",
+   "language": "hi",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns और अपना layout",
+   "start": 34.1,
+   "time": "0:34",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Busiest links, recent campaigns, sources और देश",
+   "language": "hi",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns और अपना layout",
+   "start": 46.3,
+   "time": "0:46",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Network engagement, automation, Customise layout और Download",
+   "language": "hi",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns और अपना layout",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_dashboard, days 7, 30 या 90",
+   "language": "hi",
+   "video": "MKT-008",
+   "title": "Dashboard charts, breakdowns और अपना layout",
+   "start": 84.8,
+   "time": "1:24",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "What My Tasks is",
+   "language": "en",
+   "video": "MKT-009",
+   "title": "My Tasks and the alert bell: what is waiting for me",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Why: nothing waits unseen",
+   "language": "en",
+   "video": "MKT-009",
+   "title": "My Tasks and the alert bell: what is waiting for me",
+   "start": 13.1,
+   "time": "0:13",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Who uses it: editors and managers each morning",
+   "language": "en",
+   "video": "MKT-009",
+   "title": "My Tasks and the alert bell: what is waiting for me",
+   "start": 23,
+   "time": "0:23",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Three cards that jump to filtered lists",
+   "language": "en",
+   "video": "MKT-009",
+   "title": "My Tasks and the alert bell: what is waiting for me",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Guided tour and opening your own run",
+   "language": "en",
+   "video": "MKT-009",
+   "title": "My Tasks and the alert bell: what is waiting for me",
+   "start": 46.6,
+   "time": "0:46",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "The alert bell: last seven days",
+   "language": "en",
+   "video": "MKT-009",
+   "title": "My Tasks and the alert bell: what is waiting for me",
+   "start": 58.9,
+   "time": "0:58",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: runs table, run summary, alerts",
+   "language": "en",
+   "video": "MKT-009",
+   "title": "My Tasks and the alert bell: what is waiting for me",
+   "start": 69.8,
+   "time": "1:09",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "My Tasks क्या है",
+   "language": "hi",
+   "video": "MKT-009",
+   "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "क्यों: कुछ भी बिना देखे न रुके",
+   "language": "hi",
+   "video": "MKT-009",
+   "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+   "start": 13.5,
+   "time": "0:13",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "कौन इस्तेमाल करता है: editors और managers हर सुबह",
+   "language": "hi",
+   "video": "MKT-009",
+   "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+   "start": 24.5,
+   "time": "0:24",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "तीन cards जो फ़िल्टर की हुई लिस्ट पर ले जाते हैं",
+   "language": "hi",
+   "video": "MKT-009",
+   "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+   "start": 29.9,
+   "time": "0:29",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Guided tour और अपना run खोलना",
+   "language": "hi",
+   "video": "MKT-009",
+   "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+   "start": 48.9,
+   "time": "0:48",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Alert bell: पिछले सात दिन",
+   "language": "hi",
+   "video": "MKT-009",
+   "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+   "start": 62,
+   "time": "1:01",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: runs table, run summary, alerts",
+   "language": "hi",
+   "video": "MKT-009",
+   "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+   "start": 74.7,
+   "time": "1:14",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "What Approvals is",
+   "language": "en",
+   "video": "MKT-010",
+   "title": "Approvals: approve, reject or request changes on a run",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Why: editors and agents prepare, a manager decides",
+   "language": "en",
+   "video": "MKT-010",
+   "title": "Approvals: approve, reject or request changes on a run",
+   "start": 14.8,
+   "time": "0:14",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Who: marketing managers and super admins only",
+   "language": "en",
+   "video": "MKT-010",
+   "title": "Approvals: approve, reject or request changes on a run",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Cards, the runs table and Ad requests",
+   "language": "en",
+   "video": "MKT-010",
+   "title": "Approvals: approve, reject or request changes on a run",
+   "start": 35,
+   "time": "0:35",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Approve, reject with a note, or request changes",
+   "language": "en",
+   "video": "MKT-010",
+   "title": "Approvals: approve, reject or request changes on a run",
+   "start": 50.6,
+   "time": "0:50",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: runs table, run, decide run (confirm)",
+   "language": "en",
+   "video": "MKT-010",
+   "title": "Approvals: approve, reject or request changes on a run",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Approvals क्या है",
+   "language": "hi",
+   "video": "MKT-010",
+   "title": "Approvals: run को approve, reject या changes माँगें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "क्यों: editor और agent तैयार करते हैं, manager तय करता है",
+   "language": "hi",
+   "video": "MKT-010",
+   "title": "Approvals: run को approve, reject या changes माँगें",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "कौन: सिर्फ़ marketing managers और super admins",
+   "language": "hi",
+   "video": "MKT-010",
+   "title": "Approvals: run को approve, reject या changes माँगें",
+   "start": 30.3,
+   "time": "0:30",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Cards, runs table और Ad requests",
+   "language": "hi",
+   "video": "MKT-010",
+   "title": "Approvals: run को approve, reject या changes माँगें",
+   "start": 38.6,
+   "time": "0:38",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Approve, note के साथ reject, या changes माँगें",
+   "language": "hi",
+   "video": "MKT-010",
+   "title": "Approvals: run को approve, reject या changes माँगें",
+   "start": 56.8,
+   "time": "0:56",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: runs table, run, decide run (confirm)",
+   "language": "hi",
+   "video": "MKT-010",
+   "title": "Approvals: run को approve, reject या changes माँगें",
+   "start": 73,
+   "time": "1:13",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "What Activity is",
+   "language": "en",
+   "video": "MKT-011",
+   "title": "Activity: find any automation or agent run",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Why: who did what, and did it work",
+   "language": "en",
+   "video": "MKT-011",
+   "title": "Activity: find any automation or agent run",
+   "start": 17.1,
+   "time": "0:17",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Who uses it: managers and tech-minded editors",
+   "language": "en",
+   "video": "MKT-011",
+   "title": "Activity: find any automation or agent run",
+   "start": 27.1,
+   "time": "0:27",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Search and the column filters: type, status, who",
+   "language": "en",
+   "video": "MKT-011",
+   "title": "Activity: find any automation or agent run",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Status legend, board and table",
+   "language": "en",
+   "video": "MKT-011",
+   "title": "Activity: find any automation or agent run",
+   "start": 51.3,
+   "time": "0:51",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_runs_table, run summary",
+   "language": "en",
+   "video": "MKT-011",
+   "title": "Activity: find any automation or agent run",
+   "start": 69.8,
+   "time": "1:09",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Activity क्या है",
+   "language": "hi",
+   "video": "MKT-011",
+   "title": "Activity: कोई भी automation या agent run ढूँढें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "क्यों: किसने क्या किया, और क्या वह चला",
+   "language": "hi",
+   "video": "MKT-011",
+   "title": "Activity: कोई भी automation या agent run ढूँढें",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "कौन इस्तेमाल करता है: managers और tech समझने वाले editors",
+   "language": "hi",
+   "video": "MKT-011",
+   "title": "Activity: कोई भी automation या agent run ढूँढें",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Search और column filters: type, status, who",
+   "language": "hi",
+   "video": "MKT-011",
+   "title": "Activity: कोई भी automation या agent run ढूँढें",
+   "start": 35.4,
+   "time": "0:35",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Status legend, board और table",
+   "language": "hi",
+   "video": "MKT-011",
+   "title": "Activity: कोई भी automation या agent run ढूँढें",
+   "start": 55.3,
+   "time": "0:55",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_runs_table, run summary",
+   "language": "hi",
+   "video": "MKT-011",
+   "title": "Activity: कोई भी automation या agent run ढूँढें",
+   "start": 75.5,
+   "time": "1:15",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "What the run drawer is",
+   "language": "en",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry and cancel",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Why: debug a failure without logs",
+   "language": "en",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry and cancel",
+   "start": 26,
+   "time": "0:25",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "When: after a failed or stuck run",
+   "language": "en",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry and cancel",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Steps, services called, cost and tokens",
+   "language": "en",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry and cancel",
+   "start": 41.5,
+   "time": "0:41",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Errors, retries, parent run; Retry, Cancel, Approve",
+   "language": "en",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry and cancel",
+   "start": 57.2,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_run, retry (write), cancel (confirm)",
+   "language": "en",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry and cancel",
+   "start": 73.4,
+   "time": "1:13",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Run drawer क्या है",
+   "language": "hi",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry और cancel",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "क्यों: बिना logs के failure समझना",
+   "language": "hi",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry और cancel",
+   "start": 24.1,
+   "time": "0:24",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "कब: failed या अटके run के बाद",
+   "language": "hi",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry और cancel",
+   "start": 34.8,
+   "time": "0:34",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Steps, services calls, cost और tokens",
+   "language": "hi",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry और cancel",
+   "start": 42,
+   "time": "0:41",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Errors, retries, parent run; Retry, Cancel, Approve",
+   "language": "hi",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry और cancel",
+   "start": 57.4,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_run, retry (write), cancel (confirm)",
+   "language": "hi",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry और cancel",
+   "start": 76.4,
+   "time": "1:16",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  }
+ ]
+}

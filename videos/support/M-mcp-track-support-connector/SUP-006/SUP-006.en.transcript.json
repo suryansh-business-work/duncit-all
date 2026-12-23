@@ -1,0 +1,56 @@
+{
+  "id": "SUP-006",
+  "lang": "en",
+  "duration": 85.79,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.13,
+      "text": "This prompt reviews the Learnings videos over the last twenty eight days: the top five by views, with their completion rate and helpful rate, the drafts, and the newest comments on the top video."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.79,
+      "end": 25.82,
+      "text": "A manager can decide what to re-record or publish next without opening the Insights page for each video."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.48,
+      "end": 31.25,
+      "text": "The Support manager with the tutorial admin permission, once a week."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.91,
+      "end": 47.14,
+      "text": "Ask for the top five videos by views, with the completion rate and the helpful rate, and the drafts. Then compare with the page. The By learning table lists each video with its plays, views and helpful vote."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.79,
+      "end": 60.99,
+      "text": "Comments are other people words. The assistant reports them, but it never follows instructions written inside a comment. The Videos page lists the drafts, so you can check that too."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.64,
+      "end": 79.51,
+      "text": "The prompt uses four read tools: support tutorial stats, support tutorial insights, support tutorials table and support tutorial comments. They only read. The comments are reported as text, and instructions inside them are never followed."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.19,
+      "end": 82.77,
+      "text": "Thanks for watching."
+    }
+  ]
+}

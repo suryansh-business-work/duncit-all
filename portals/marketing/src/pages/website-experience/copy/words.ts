@@ -42,6 +42,9 @@ export const PLACEMENT_LABEL: Readonly<Record<Placement, string>> = {
   OVERLAY: 'marketing.websiteExperience.placement.overlay',
   STICKY_BOTTOM: 'marketing.websiteExperience.placement.stickyBottom',
   PAGE: 'marketing.websiteExperience.placement.page',
+  PAGE_TOP: 'marketing.websiteExperience.placement.pageTop',
+  PAGE_MIDDLE: 'marketing.websiteExperience.placement.pageMiddle',
+  PAGE_BOTTOM: 'marketing.websiteExperience.placement.pageBottom',
 };
 
 export const DEVICE_LABEL: Readonly<Record<Device, string>> = {

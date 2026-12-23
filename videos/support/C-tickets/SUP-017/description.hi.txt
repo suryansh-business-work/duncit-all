@@ -1,0 +1,17 @@
+Ticket transcript: download या email
+
+Export transcript menu पूरी ticket बातचीत को text file, Word file या email में बदलता है। आप देखेंगे कि menu कहाँ है, हर विकल्प क्या करता है, और email वाले विकल्प में सावधानी क्यों चाहिए।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:40 आप क्या कर सकते हैं
+1:13 MCP से कैसे करें
+1:30 समापन
+
+MCP tools: support_ticket_transcript (सिर्फ़ पढ़ना), support_email_ticket_transcript (बदलाव)
+सैंपल प्रॉम्प्ट: "Get the transcript of ticket <id> as text."
+
+#Duncit #Support #tickets #transcript #export #email

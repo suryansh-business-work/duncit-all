@@ -1,3 +1,4 @@
+import { VENUE_SMART_FLAG } from '@modules/platform/settings/featureFlagKeys';
 import { hasPortalAccess } from '@modules/portals/portal.gate';
 import { GATEWAY_ENDPOINT, MCP_PORTAL_KEY } from '../mcp.constants';
 import type { McpCategoryKey } from './categories';
@@ -24,6 +25,32 @@ export interface McpEndpoint {
   categories: readonly McpCategoryKey[];
 }
 
+/** A partner studio's own connector: one partner seat opens it. */
+export interface StudioEndpoint extends McpEndpoint {
+  roles: readonly [string];
+  /** Venue Studio only: the venue feature flag, which must be on and in the plan of a venue the person owns. */
+  venuePlanFlag?: string;
+}
+
+/**
+ * The partner studios. A partner connects an AI app to their own studio without
+ * an MCP role (auth/studio-access.ts); every tool still runs as them, so the
+ * resolvers keep them to their own venues, pods, clubs and brand.
+ */
+export const STUDIO_ENDPOINTS: readonly StudioEndpoint[] = [
+  {
+    key: 'venue-studio',
+    label: 'Venue Studio',
+    portal: 'partners',
+    roles: ['VENUE_OWNER'],
+    categories: ['venues', 'pods'],
+    venuePlanFlag: VENUE_SMART_FLAG.MCP,
+  },
+  { key: 'host-studio', label: 'Host Studio', portal: 'partners', roles: ['HOST'], categories: ['hosts', 'pods'] },
+  { key: 'club-studio', label: 'Club Admin Studio', portal: 'partners', roles: ['CLUB_ADMIN'], categories: ['clubs', 'pods'] },
+  { key: 'brand-studio', label: 'Brand Studio', portal: 'partners', roles: ['ECOMM_MANAGER'], categories: ['partner-brand'] },
+];
+
 export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
   {
     key: 'admin',
@@ -33,6 +60,7 @@ export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
   },
   { key: 'app', label: 'Duncit app (member)', portal: 'mweb', categories: ['account', 'pods', 'clubs', 'engagement', 'chat', 'support', 'legal'] },
   { key: 'partners', label: 'Partners app', portal: 'partners', categories: ['venues', 'hosts', 'partner-brand', 'gig-jobs', 'pods', 'clubs'] },
+  ...STUDIO_ENDPOINTS,
   { key: 'pods', label: 'Pods console', portal: 'pods', categories: ['pods'] },
   { key: 'clubs', label: 'Clubs console', portal: 'clubs', categories: ['clubs'] },
   { key: 'club-admins', label: 'Club Admins console', portal: 'club-admins', categories: ['clubs'] },
@@ -51,6 +79,7 @@ export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
   { key: 'marketing', label: 'Marketing', portal: 'marketing', categories: ['marketing'] },
   { key: 'analytics', label: 'Analytics', portal: 'analytics', categories: ['analytics', 'clickstream'] },
   { key: 'targets', label: 'Targets', portal: 'targets', categories: ['targets'] },
+  { key: 'engagement', label: 'Engagement', portal: 'engagement', categories: ['partner-engagement'] },
   { key: 'logs', label: 'Logs', portal: 'logs', categories: ['logs'] },
   // A SIMULATOR_USER opens the Tech console for the simulator alone, so the Tech connector asks for the Tech seat itself.
   { key: 'tech', label: 'Tech', portal: 'tech', roles: ['TECH_MANAGER'], categories: ['tech', 'logs', 'platform', 'uploads', 'simulator', 'openwa'] },
@@ -68,6 +97,9 @@ export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
   { key: 'intel', label: 'Duncit Intel', portal: 'intel', categories: [] },
   // Duncit bots and automations; only the operations its screens send (connector-shared.ts).
   { key: 'agents', label: 'Agents', portal: 'agents', categories: [] },
+  // Staff-only Learnings (learning.duncit.com); only the operations its screens send (connector-shared.ts).
+  // The console opens to staff of every portal with training videos; its connector stays with its own seat.
+  { key: 'learning', label: 'Learning', portal: 'learning', roles: ['LEARNING_MANAGER'], categories: [] },
   // Builds and runs workflows; what a run does elsewhere is still the person's own consoles' tools.
   { key: 'workflows', label: 'Workflows', portal: 'workflows', categories: ['workflows'] },
   { key: 'localization', label: 'Localization', portal: 'localization', categories: ['localization'] },
@@ -85,10 +117,14 @@ export const MCP_ENDPOINTS: readonly McpEndpoint[] = [
 ];
 
 const BY_KEY: ReadonlyMap<string, McpEndpoint> = new Map(MCP_ENDPOINTS.map((e) => [e.key, e]));
+const STUDIO_BY_KEY: ReadonlyMap<string, StudioEndpoint> = new Map(STUDIO_ENDPOINTS.map((e) => [e.key, e]));
 
 export const findEndpoint = (key: string): McpEndpoint | undefined => BY_KEY.get(key);
 
-function opensEndpoint(endpoint: McpEndpoint, roles: readonly string[]): boolean {
+export const findStudioEndpoint = (key: string): StudioEndpoint | undefined => STUDIO_BY_KEY.get(key);
+
+/** Whether these roles open the endpoint: its console's door, then its own seats. */
+export function opensEndpoint(endpoint: McpEndpoint, roles: readonly string[]): boolean {
   if (!hasPortalAccess(endpoint.portal, roles)) return false;
   return !endpoint.roles || roles.includes('SUPER_ADMIN') || endpoint.roles.some((role) => roles.includes(role));
 }

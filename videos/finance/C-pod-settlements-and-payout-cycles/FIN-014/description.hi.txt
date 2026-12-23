@@ -1,0 +1,17 @@
+फंडिंग नोट के साथ Approve All
+
+Approve all payouts एक ही क्रिया में pod के सभी pending पेआउट अप्रूव करता है। इस वीडियो में बटन की जगह दिखाई गई है, और समझाया गया है कि जब पेआउट pod की कलेक्शन से ज़्यादा हों तब funding note क्यों ज़रूरी है और कन्फर्मेशन कैसे होता है। रिकॉर्डिंग में बटन कभी दबाया नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:43 आप क्या कर सकते हैं
+1:25 MCP से कैसे करें
+1:49 समापन
+
+MCP tools: finance_approve_pod_payment_release (बदलाव)
+सैंपल प्रॉम्प्ट: "Approve all payouts of release <id> with the funding note "Duncit funds the shortfall". Ask me first."
+
+#Duncit #Finance #approveall #fundingnote #paymentrelease #MCP

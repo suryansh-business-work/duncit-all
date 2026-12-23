@@ -2,12 +2,12 @@ import { GraphQLError } from 'graphql';
 import { Types } from 'mongoose';
 import type { AuthUser } from '@context';
 import { identityForToken } from '@modules/access/auth/token-identity';
-import { hasPortalAccess } from '@modules/portals/portal.gate';
 import { logs } from '@observability/log';
-import { AUTH_CODE_TTL_SECONDS, AUTH_REQUEST_TTL_SECONDS, MCP_PORTAL_KEY, SCOPE_READ, SCOPE_WRITE } from '../mcp.constants';
+import { AUTH_CODE_TTL_SECONDS, AUTH_REQUEST_TTL_SECONDS, SCOPE_READ, SCOPE_WRITE } from '../mcp.constants';
 import { mcpSettingsService } from '../settings/settings.service';
 import { mcpConnectionService } from './connections.service';
 import { McpAuthRequestModel, McpClientModel, type IMcpAuthRequest } from './oauth.models';
+import { mayConnectTo, mayUseMcpAnywhere } from './studio-access';
 import { randomToken, sha256, type TokenPair } from './tokens';
 
 /**
@@ -48,10 +48,18 @@ async function pendingRequest(id: string): Promise<IMcpAuthRequest> {
   return request;
 }
 
-function assertMayConnect(user: AuthUser): void {
-  if (!hasPortalAccess(MCP_PORTAL_KEY, user.roles)) {
-    fail('FORBIDDEN', 'Your account does not have MCP access. Ask an admin for the MCP User role.');
-  }
+const NO_MCP_ACCESS = 'Your account does not have MCP access. Ask an admin for the MCP User role.';
+
+/**
+ * An MCP role approves any request; a partner without one only a request for
+ * their own studio's connector (auth/studio-access.ts). An account that could
+ * approve nothing at all is refused before the request is even read.
+ */
+async function assertMayConnect(user: AuthUser, id: string): Promise<IMcpAuthRequest> {
+  if (!mayUseMcpAnywhere(user.roles)) fail('FORBIDDEN', NO_MCP_ACCESS);
+  const request = await pendingRequest(id);
+  if (!(await mayConnectTo(user, request.resource))) fail('FORBIDDEN', NO_MCP_ACCESS);
+  return request;
 }
 
 /**
@@ -94,7 +102,7 @@ export const mcpConsentService = {
 
   /**
    * What the consent page shows. Anyone signed in may see it — and decline —
-   * but only an account with MCP access may approve (`can_approve`).
+   * but only an account that may use this connector may approve (`can_approve`).
    */
   async describe(id: string, user: AuthUser, endpointLabel: (resource: string) => string) {
     const request = await pendingRequest(id);
@@ -114,13 +122,12 @@ export const mcpConsentService = {
       resource: request.resource,
       endpoint_label: endpointLabel(request.resource),
       expires_at: request.expires_at.toISOString(),
-      can_approve: hasPortalAccess(MCP_PORTAL_KEY, user.roles),
+      can_approve: await mayConnectTo(user, request.resource),
     };
   },
 
   async approve(id: string, user: AuthUser, allowWrite: boolean, issuer: string): Promise<{ redirect_url: string }> {
-    assertMayConnect(user);
-    const request = await pendingRequest(id);
+    const request = await assertMayConnect(user, id);
     const wantsWrite = request.scopes.length === 0 || request.scopes.includes(SCOPE_WRITE);
     const granted = allowWrite && wantsWrite ? [SCOPE_READ, SCOPE_WRITE] : [SCOPE_READ];
     const code = randomToken();
@@ -204,7 +211,7 @@ export const mcpConsentService = {
       throw new ConsentGrantError('resource does not match the authorization request');
     }
     const user = await identityForToken(String(request.user_id), Math.floor(Date.now() / 1000));
-    if (!user || !hasPortalAccess(MCP_PORTAL_KEY, user.roles)) {
+    if (!user || !(await mayConnectTo(user, request.resource))) {
       throw new ConsentGrantError('This account can no longer use MCP');
     }
     const client = await McpClientModel.findOne({ client_id: input.clientId }).lean();

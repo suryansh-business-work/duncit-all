@@ -9,6 +9,7 @@ import type { VideoRules } from '@duncit/media-picker';
 import type { TutorialSettings } from '@duncit/gql-types';
 import { useTutorialTranslation as useTranslation } from '../i18n';
 import TutorialAppsField from './TutorialAppsField';
+import TutorialAudioField from './TutorialAudioField';
 import TutorialFormActions from './TutorialFormActions';
 import TutorialThumbnailField from './TutorialThumbnailField';
 import TutorialVideoField from './TutorialVideoField';
@@ -61,6 +62,7 @@ export default function TutorialForm({
     mode: 'onTouched',
   });
   const durationSec = watch('duration_sec');
+  const language = watch('language');
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate data-testid="tutorial-form">
@@ -94,11 +96,28 @@ export default function TutorialForm({
                     value={field.value}
                     durationSec={durationSec}
                     error={fieldState.error?.message}
-                    onUploaded={field.onChange}
+                    onUploaded={(url) => {
+                      field.onChange(url);
+                      // The other language was made for the old recording.
+                      setValue('audio_versions', []);
+                    }}
                     onDuration={(seconds) => setValue('duration_sec', seconds)}
                     settings={settings}
                     videoRules={videoRules}
                     settingsHref={settingsHref}
+                  />
+                )}
+              />
+              <Controller
+                control={control}
+                name="audio_versions"
+                render={({ field, fieldState }) => (
+                  <TutorialAudioField
+                    mainLanguage={language}
+                    value={field.value}
+                    error={fieldState.error?.message}
+                    videoRules={videoRules}
+                    onChange={field.onChange}
                   />
                 )}
               />

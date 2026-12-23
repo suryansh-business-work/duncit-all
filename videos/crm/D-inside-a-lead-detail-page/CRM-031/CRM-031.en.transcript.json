@@ -1,0 +1,56 @@
+{
+  "id": "CRM-031",
+  "lang": "en",
+  "duration": 68.45,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 17.98,
+      "text": "The Contacts tab lists the people of a lead. Each card has a name, role, mobile number, WhatsApp and an email status. Numbers are hidden in this video."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.63,
+      "end": 22.61,
+      "text": "You know whom to call, in which role, and on which channel."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.26,
+      "end": 26.67,
+      "text": "Sales people picking the right person to speak to."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.33,
+      "end": 37.8,
+      "text": "Read the card. The one marked Primary is the main contact. The call and email icons start those actions, and we only read them here."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.46,
+      "end": 46.82,
+      "text": "To add or change a person, use Edit on the lead and open its contact step. This tab only shows the result."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 47.49,
+      "end": 60.88,
+      "text": "With MCP, crm_venue_lead reads the contacts. Adding a contact goes through crm_update_venue_lead, which writes, follows the same rules as the form and asks for a reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 62.56,
+      "end": 67.55,
+      "text": "Next, the Logos and Images tab. Thanks for watching."
+    }
+  ]
+}

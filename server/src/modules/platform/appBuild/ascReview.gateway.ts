@@ -1,4 +1,5 @@
-import { asc } from './appStoreConnect.gateway';
+import { asc, AscError } from './appStoreConnect.gateway';
+import { compact } from './ascListing.gateway';
 
 /**
  * Sending a version to App Review. A review submission is a basket: open one
@@ -50,5 +51,47 @@ export async function submitForReview(token: string, submissionId: string): Prom
     type: 'reviewSubmissions',
     id: submissionId,
     attributes: { submitted: true },
+  });
+}
+
+export interface AppleReviewContact {
+  contactFirstName: string;
+  contactLastName: string;
+  contactEmail: string;
+  contactPhone: string;
+  demoAccountName: string;
+  demoAccountPassword: string;
+  demoAccountRequired: boolean;
+  notes: string;
+}
+
+/** Who App Review contacts and how they sign in. One record per version. */
+export async function upsertReviewDetail(token: string, versionId: string, review: AppleReviewContact): Promise<void> {
+  // Apple answers 404, not an empty body, for a version with no review detail yet.
+  const current = await asc.get(token, `/appStoreVersions/${versionId}/appStoreReviewDetail`).catch((err) => {
+    if (err instanceof AscError && err.status === 404) return { data: null };
+    throw err;
+  });
+  const attributes = {
+    ...compact({
+      contactFirstName: review.contactFirstName,
+      contactLastName: review.contactLastName,
+      contactEmail: review.contactEmail,
+      contactPhone: review.contactPhone,
+      demoAccountName: review.demoAccountName,
+      demoAccountPassword: review.demoAccountPassword,
+      notes: review.notes,
+    }),
+    demoAccountRequired: review.demoAccountRequired,
+  };
+  const id = current.data?.id ? String(current.data.id) : '';
+  if (id) {
+    await asc.patch(token, `/appStoreReviewDetails/${id}`, { type: 'appStoreReviewDetails', id, attributes });
+    return;
+  }
+  await asc.post(token, '/appStoreReviewDetails', {
+    type: 'appStoreReviewDetails',
+    attributes,
+    relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: versionId } } },
   });
 }

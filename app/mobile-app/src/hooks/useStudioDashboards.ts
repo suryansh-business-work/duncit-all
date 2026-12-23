@@ -55,7 +55,7 @@ export function useVenueDashboard() {
     return () => {
       active = false;
     };
-  }, [venueId]);
+  }, [venueId, attempt]);
 
   return { venues, venue, venueId, selectVenue, podDates, isLoading };
 }

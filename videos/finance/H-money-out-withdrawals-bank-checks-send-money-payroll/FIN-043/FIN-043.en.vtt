@@ -1,0 +1,120 @@
+WEBVTT
+
+1
+00:00:05.844 --> 00:00:07.307
+This is Send Money.
+
+2
+00:00:07.969 --> 00:00:11.999
+It pays a person by hand:
+a salary, a manual refund,
+
+3
+00:00:12.019 --> 00:00:14.544
+a reimbursement, or an adjustment.
+
+4
+00:00:15.206 --> 00:00:20.787
+It sends to one of their verified bank
+accounts, or to an account or UPI ID that
+
+5
+00:00:20.807 --> 00:00:21.707
+you enter.
+
+6
+00:00:22.436 --> 00:00:24.024
+Why does it exist?
+
+7
+00:00:24.686 --> 00:00:27.436
+Not every payment comes out of a pod.
+
+8
+00:00:28.111 --> 00:00:33.274
+Sometimes finance has to pay someone
+directly, and it must leave a trail.
+
+9
+00:00:34.076 --> 00:00:39.664
+Only finance managers can send money,
+and the server checks it on every request.
+
+10
+00:00:40.458 --> 00:00:45.400
+At the top, a warning says that Send Money
+is switched off because payouts are not
+
+11
+00:00:45.421 --> 00:00:49.775
+set up, and where to fix it:
+in the Tech portal, open the Razorpay
+
+12
+00:00:49.796 --> 00:00:52.908
+entry and fill in the RazorpayX account
+number.
+
+13
+00:00:53.583 --> 00:00:55.446
+Below it starts the form.
+
+14
+00:00:56.108 --> 00:00:58.196
+The first field is Recipient.
+
+15
+00:00:58.883 --> 00:01:03.496
+You search by name, email or phone,
+and pick the person from the list.
+
+16
+00:01:04.158 --> 00:01:08.626
+Once you pick them, their verified payout
+accounts appear, masked,
+
+17
+00:01:08.646 --> 00:01:10.596
+and you choose which one to pay.
+
+18
+00:01:11.258 --> 00:01:15.358
+Or you can enter a bank account or a UPI
+ID by hand.
+
+19
+00:01:16.033 --> 00:01:19.996
+We do not search here, because the list
+holds real people.
+
+20
+00:01:20.788 --> 00:01:26.131
+The MCP way: ask Claude to find a
+recipient and list their verified payout
+
+21
+00:01:26.151 --> 00:01:27.638
+accounts, masked.
+
+22
+00:01:28.300 --> 00:01:32.968
+It uses finance_send_money_options,
+finance_send_money_recipients and
+
+23
+00:01:32.988 --> 00:01:36.263
+finance_send_money_recipient,
+all read only.
+
+24
+00:01:36.938 --> 00:01:38.213
+Nothing is sent.
+
+25
+00:01:40.020 --> 00:01:44.883
+Next, Send Money part 2:
+amount, reason and confirmation.
+
+26
+00:01:45.545 --> 00:01:46.983
+Thanks for watching.

@@ -4036,6 +4036,15 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       bucketLive: 'Live now',
       bucketPast: 'Past',
       bucketCancelled: 'Cancelled',
+      // Pods really completed (submitted or settled) — a part of "Past", which
+      // also holds the ones whose end time merely passed.
+      eventsConducted: 'Events conducted',
+      // One line under each event figure (the Partner console and Venue Studio).
+      eventsConductedHint: 'Events completed at your venue',
+      eventsUpcomingHint: 'Confirmed events that have not started',
+      eventsLiveHint: 'Confirmed events running right now',
+      // The chip on a pod Duncit staff marked as a test: listed, never counted.
+      testEvent: 'Test event',
       // One pod row.
       hosts: 'Hosts',
       hostsNone: 'No host assigned',
@@ -5946,6 +5955,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       priceRulesHint: 'Weekday surcharges, date overrides and date ranges',
       foodSettings: 'Food Settings',
       foodSettingsHint: 'Serving food, licences, online ordering, GST number and tables',
+      smartLiveDesk: 'Live Desk',
+      smartLiveDeskHint: 'Who is inside, which tables are busy and what is selling, right now',
       smartPos: 'POS counter',
       smartPosHint: 'Ring up bills and take UPI, cash or card at the counter',
       smartKitchen: 'Kitchen orders',
@@ -5960,6 +5971,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       smartInsightsHint: 'Sales, visitors and busy hours for any period',
       smartPosSettings: 'POS settings',
       smartPosSettingsHint: 'Counters, payment methods, discounts and bill printing',
+      smartReputation: 'Reviews & ratings',
+      smartReputationHint: 'Review QR, Duncit feedback, complaints and your Google reviews',
       venueSettings: 'Venue Settings',
       venueSettingsHint: 'Cancellation policy for bookings at your venue',
       venueEarnings: 'Venue Earnings',
@@ -6435,6 +6448,8 @@ export const MWEB_BUNDLE: NestedCatalogue = {
       // The player.
       // Subtitles (EN / HI / off), speed and full screen — the same controls on mWeb and native.
       captions: 'Subtitles',
+      audioState: 'Audio: {language}',
+      tapForSound: 'Tap for sound',
       captionsState: 'Subtitles: {language}',
       captionsOff: 'Off',
       captionsEn: 'English',

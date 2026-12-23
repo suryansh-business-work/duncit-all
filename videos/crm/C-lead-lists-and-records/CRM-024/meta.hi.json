@@ -1,0 +1,158 @@
+{
+  "id": "CRM-024",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "लीड लिस्ट और रिकॉर्ड"
+  },
+  "order": 12,
+  "language": "hi",
+  "summary": "Ecomm Leads के कॉलम, टूलबार और ख़ाली स्थिति, और किसी शहर की ब्रांड-वार ecomm leads के लिए MCP प्रॉम्प्ट।",
+  "covers": [
+    {
+      "topic": "Ecomm Leads: सूची क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "कॉलम और फ़िल्टर",
+      "start": 31,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "टूलबार और ख़ाली स्थिति",
+      "start": 47.4,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: ब्रांड-वार ecomm leads",
+      "start": 61.8,
+      "time": "1:01",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 82.3,
+  "title": "ईकॉम लीड सूची (स्टोर सेलर)",
+  "description": "प्रोडक्ट सेलर्स के लिए Ecomm Leads सूची (ecomm.duncit.com स्टोर), जो Partner Brand leads से अलग रखी जाती है। कॉलम: Seller, Quality Score, Devices, Last activity, Brand, Email, City, Status, Priority, Assigned To और Follow-up, साथ में Manage Services और New Ecomm Lead। प्रोडक्शन में अभी सूची ख़ाली है, इसलिए वीडियो में ख़ाली स्थिति दिखती है।",
+  "labels": [
+    "CRM",
+    "Ecomm Leads",
+    "sellers",
+    "brand",
+    "empty state",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.2,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.75,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 30.71,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 61.5,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 76.4,
+      "time": "1:16",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_ecomm_leads_table",
+      "mode": "R"
+    },
+    {
+      "name": "crm_ecomm_lead",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List ecomm leads by brand in Mumbai.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-024.hi.1080p.mp4",
+    "CRM-024.hi.720p.mp4",
+    "CRM-024.hi.480p.mp4",
+    "CRM-024.hi.360p.mp4",
+    "CRM-024.hi.srt",
+    "CRM-024.hi.vtt",
+    "CRM-024.hi.transcript.txt",
+    "CRM-024.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-024.hi.1080p.mp4",
+      "bytes": 8000075
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-024.hi.720p.mp4",
+      "bytes": 3971322
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-024.hi.480p.mp4",
+      "bytes": 2356660
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-024.hi.360p.mp4",
+      "bytes": 1564035
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. Toolbar and row buttons are only pointed at. MCP tool names were checked against the live tool list.",
+    "The Ecomm Leads list has no rows on production, so no lead data appears on screen. Ecomm (ecomm.duncit.com) is not Partner Brand (partners-app.duncit.com/ecomm-brand); this list is the store sellers only."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:12:30.917Z",
+  "playlist_dir": "C-lead-lists-and-records"
+}

@@ -1,0 +1,21 @@
+Nearby search: find leads near me or near a place
+CRM-014 · EN
+
+[0:05] What it is
+Nearby leads finds the leads around a spot and puts the nearest first. It is a button on the venue, host and ecomm lists.
+
+[0:15] Why it exists
+Field staff plan a visit around one area, and the nearest prospects save the most travel time.
+
+[0:22] Who uses it
+Sales and onboarding people planning a day of visits.
+
+[0:26] What you can do
+Click Nearby leads. The panel asks where to search around: My location, which asks your browser for permission and uses it for this search only, or A city or area, which you type.
+Then pick the radius with the slider, from one to fifty kilometres. Find leads runs the search. The list then gets a Distance column and sorts nearest first. Clear the chip to go back to the full list.
+
+[0:57] Do it with MCP
+With MCP, ask for venue leads within three kilometres of a place, nearest first. The assistant reads the list with crm_venue_leads and can narrow it with search_crm_leads. Both only read.
+
+[1:14] Outro
+Next, recalculating scores from the toolbar. Thanks for watching.

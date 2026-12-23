@@ -1,0 +1,165 @@
+{
+  "id": "SUP-023",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "FAQs"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "App FAQs वे सवाल-जवाब हैं जो members को app के help centre में दिखते हैं। आप देखेंगे कि table, उसे समझाने वाला banner, search box, और fields तथा Active switch वाला New FAQ dialog कैसे काम करते हैं।",
+  "covers": [
+    {
+      "topic": "App FAQs page and its banner",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: a good answer removes a ticket",
+      "start": 19.5,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "New FAQ dialog: super category, question, answer",
+      "start": 38.8,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Sort order, Active switch, validation, Cancel",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_faqs_table, support_create_faq",
+      "start": 69.6,
+      "time": "1:09",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 88.6,
+  "title": "App FAQs: पढ़ना और FAQ जोड़ना",
+  "description": "App FAQs वे सवाल-जवाब हैं जो members को app के help centre में दिखते हैं। आप देखेंगे कि table, उसे समझाने वाला banner, search box, और fields तथा Active switch वाला New FAQ dialog कैसे काम करते हैं।",
+  "labels": [
+    "Support",
+    "FAQs",
+    "app FAQs",
+    "new FAQ",
+    "help centre"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.22,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.51,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.46,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 69.34,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 83.7,
+      "time": "1:23",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_faqs_table",
+      "mode": "R"
+    },
+    {
+      "name": "support_create_faq",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add a FAQ to General: question ..., answer ..., Active. Ask for missing parts.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-023.hi.1080p.mp4",
+    "SUP-023.hi.720p.mp4",
+    "SUP-023.hi.480p.mp4",
+    "SUP-023.hi.360p.mp4",
+    "SUP-023.hi.srt",
+    "SUP-023.hi.vtt",
+    "SUP-023.hi.transcript.txt",
+    "SUP-023.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-023.hi.1080p.mp4",
+      "bytes": 10075754
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-023.hi.720p.mp4",
+      "bytes": 4787066
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-023.hi.480p.mp4",
+      "bytes": 2775900
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-023.hi.360p.mp4",
+      "bytes": 1810033
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:32:42.209Z",
+  "playlist_dir": "E-faqs",
+  "needs_decision": "No FAQ was added: Save publishes text to every member. The New FAQ dialog is opened, shown and closed with Cancel."
+}

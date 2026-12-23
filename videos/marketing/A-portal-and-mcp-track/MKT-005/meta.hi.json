@@ -1,0 +1,174 @@
+{
+  "id": "MKT-005",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल और MCP ट्रैक"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "एक प्रॉम्प्ट जो Marketing dashboard, analytics overview और campaigns dashboard पढ़कर सोमवार की रिपोर्ट लिखता है: KPIs, मुख्य insights, सबसे अच्छा नेटवर्क और हर campaign का हाल। उन तीन पोर्टल पेजों के साथ दिखाया गया है जिन्हें यह पढ़ता है।",
+  "covers": [
+    {
+      "topic": "Weekly report प्रॉम्प्ट क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: सोमवार की रिपोर्ट तीस सेकंड में",
+      "start": 16.1,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन इस्तेमाल करता है: managers और team leads",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "यह क्या पढ़ता है: analytics overview tiles",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "यह क्या पढ़ता है: campaigns dashboard funnel",
+      "start": 48.7,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: dashboard, analytics overview और social, campaign dashboard",
+      "start": 62.8,
+      "time": "1:02",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 96.33,
+  "title": "Flagship prompt: एक मैसेज में Weekly Marketing report",
+  "description": "एक प्रॉम्प्ट जो Marketing dashboard, analytics overview और campaigns dashboard पढ़कर सोमवार की रिपोर्ट लिखता है: KPIs, मुख्य insights, सबसे अच्छा नेटवर्क और हर campaign का हाल। उन तीन पोर्टल पेजों के साथ दिखाया गया है जिन्हें यह पढ़ता है।",
+  "labels": [
+    "Marketing",
+    "MCP",
+    "report",
+    "dashboard",
+    "analytics",
+    "campaigns"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.75,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.01,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 33.86,
+      "time": "0:33",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 62.45,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 87.02,
+      "time": "1:27",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_marketing_dashboard",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_marketing_analytics_overview",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_marketing_analytics_social",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_campaign_dashboard",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Give me last week's Marketing report: KPIs, top 3 insights, best network, and how each campaign did.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-005.hi.1080p.mp4",
+    "MKT-005.hi.720p.mp4",
+    "MKT-005.hi.480p.mp4",
+    "MKT-005.hi.360p.mp4",
+    "MKT-005.hi.srt",
+    "MKT-005.hi.vtt",
+    "MKT-005.hi.transcript.txt",
+    "MKT-005.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-005.hi.1080p.mp4",
+      "bytes": 17590040
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-005.hi.720p.mp4",
+      "bytes": 7839627
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-005.hi.480p.mp4",
+      "bytes": 4253871
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-005.hi.360p.mp4",
+      "bytes": 2687308
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The Claude / ChatGPT side (adding the connector, the OAuth consent screen, the chat itself) is outside the portal and was not recorded; the video shows the portal screens the tools read, and the MCP card shows a sample result. Record the chat side separately if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T16:35:59.957Z",
+  "playlist_dir": "A-portal-and-mcp-track"
+}

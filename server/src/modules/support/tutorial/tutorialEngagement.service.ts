@@ -14,6 +14,7 @@ import { countDown, countOf, countUp, requirePublished } from './tutorial.access
 import { clampPaging, isDuplicateKey, toObjectId, toTutorialPub, type ViewerFlags } from './tutorial.mappers';
 import { tutorialSettingsService } from './tutorialSettings.service';
 import { TUTORIAL_COMMENT_MAX } from './tutorial.validator';
+import { PUBLIC_AUDIENCE } from './tutorial.audience';
 
 const FEED_PAGE_SIZE = 10;
 const FEED_MAX_PAGE_SIZE = 30;
@@ -45,7 +46,7 @@ interface EngagementRow {
 const idSet = (rows: readonly EngagementRow[]) => new Set(rows.map((row) => String(row.tutorial_id)));
 
 /** Everything this member did with the tutorials of one page — one `$in` read per kind. */
-async function viewerFlags(userId: Types.ObjectId, ids: Types.ObjectId[]): Promise<ViewerFlags> {
+export async function viewerFlags(userId: Types.ObjectId, ids: Types.ObjectId[]): Promise<ViewerFlags> {
   const filter = { user_id: userId, tutorial_id: { $in: ids } };
   const [likes, views, saves, ratings] = await Promise.all([
     TutorialLikeModel.find(filter).select('tutorial_id').lean<EngagementRow[]>(),
@@ -73,7 +74,7 @@ async function idCondition(viewer: Types.ObjectId, args: TutorialFeedArgs): Prom
 async function withFocus(docs: ITutorial[], focus: string | null | undefined): Promise<ITutorial[]> {
   if (!focus || !Types.ObjectId.isValid(focus)) return docs;
   const listed = docs.find((doc) => String(doc._id) === focus);
-  const focused = listed ?? (await TutorialModel.findOne({ _id: focus, status: 'PUBLISHED' }));
+  const focused = listed ?? (await TutorialModel.findOne({ _id: focus, status: 'PUBLISHED', ...PUBLIC_AUDIENCE }));
   if (!focused) return docs;
   return [focused, ...docs.filter((doc) => String(doc._id) !== focus)];
 }
@@ -92,17 +93,21 @@ export const tutorialEngagementService = {
   async feed(viewerId: string, args: TutorialFeedArgs) {
     const { page, pageSize, skip } = clampPaging(args.page, args.page_size, FEED_PAGE_SIZE, FEED_MAX_PAGE_SIZE);
     const viewer = toObjectId(viewerId, 'user');
-    const filter: Record<string, unknown> = { status: 'PUBLISHED' };
+    // Members never see a staff-only video: those play in the Learning console alone.
+    const filter: Record<string, unknown> = { status: 'PUBLISHED', ...PUBLIC_AUDIENCE };
     const ids = await idCondition(viewer, args);
     if (ids) filter._id = ids;
-    if (args.language) filter.language = args.language;
     if (args.topic?.trim()) filter.topic = args.topic.trim();
     if (args.app?.trim()) filter.apps = args.app.trim();
+    const conditions: Record<string, unknown>[] = [];
+    // Spoken in it, or with a version that is.
+    if (args.language) conditions.push({ $or: [{ language: args.language }, { 'audio_versions.language': args.language }] });
     const search = args.search?.trim();
     if (search) {
       const regex = escapedSearchRegex(search);
-      filter.$or = [{ title: regex }, { description: regex }];
+      conditions.push({ $or: [{ title: regex }, { description: regex }] });
     }
+    if (conditions.length > 0) filter.$and = conditions;
     const [docs, total] = await Promise.all([
       TutorialModel.find(filter).sort({ sort_order: 1, created_at: -1, _id: 1 }).skip(skip).limit(pageSize),
       TutorialModel.countDocuments(filter),
@@ -126,7 +131,7 @@ export const tutorialEngagementService = {
    */
   async appVideos(viewerId: string | null, appId: string, pageArg?: number | null, pageSizeArg?: number | null) {
     const { pageSize, skip } = clampPaging(pageArg, pageSizeArg, APP_VIDEOS_PAGE_SIZE, APP_VIDEOS_MAX_PAGE_SIZE);
-    const filter = { status: 'PUBLISHED', apps: appId };
+    const filter = { status: 'PUBLISHED', apps: appId, ...PUBLIC_AUDIENCE };
     const [docs, total, [views]] = await Promise.all([
       TutorialModel.find(filter).sort({ sort_order: 1, created_at: -1, _id: 1 }).skip(skip).limit(pageSize),
       TutorialModel.countDocuments(filter),
@@ -141,8 +146,8 @@ export const tutorialEngagementService = {
    * row this call actually removed or inserted, so a double tap or a retry can
    * never drift it.
    */
-  async toggleLike(viewerId: string, tutorialId: string) {
-    const _id = await requirePublished(tutorialId);
+  async toggleLike(viewerId: string, tutorialId: string, roles: readonly string[] = []) {
+    const _id = await requirePublished(tutorialId, roles);
     const user_id = toObjectId(viewerId, 'user');
     const removed = await TutorialLikeModel.deleteOne({ tutorial_id: _id, user_id });
     if (removed.deletedCount > 0) {
@@ -164,8 +169,8 @@ export const tutorialEngagementService = {
    * calls count nothing. `manual` is the menu's "Mark as watched": it counts, but
    * as a view that was not played through — until the member does play it.
    */
-  async markWatched(viewerId: string, tutorialId: string, manual = false) {
-    const _id = await requirePublished(tutorialId);
+  async markWatched(viewerId: string, tutorialId: string, manual = false, roles: readonly string[] = []) {
+    const _id = await requirePublished(tutorialId, roles);
     const user_id = toObjectId(viewerId, 'user');
     try {
       const result = await TutorialViewModel.updateOne(
@@ -183,8 +188,14 @@ export const tutorialEngagementService = {
     return { tutorial_id: String(_id), watched: true, view_count: await countOf(_id, 'view_count') };
   },
 
-  async comments(viewerId: string, tutorialId: string, pageArg?: number | null, pageSizeArg?: number | null) {
-    const _id = await requirePublished(tutorialId);
+  async comments(
+    viewerId: string,
+    tutorialId: string,
+    pageArg?: number | null,
+    pageSizeArg?: number | null,
+    roles: readonly string[] = []
+  ) {
+    const _id = await requirePublished(tutorialId, roles);
     const { page, pageSize, skip } = clampPaging(pageArg, pageSizeArg, COMMENT_PAGE_SIZE, COMMENT_MAX_PAGE_SIZE);
     const filter = { tutorial_id: _id, deleted_at: null };
     const [docs, total] = await Promise.all([
@@ -200,7 +211,7 @@ export const tutorialEngagementService = {
     };
   },
 
-  async addComment(viewerId: string, tutorialId: string, rawText: string) {
+  async addComment(viewerId: string, tutorialId: string, rawText: string, roles: readonly string[] = []) {
     const text = (rawText ?? '').trim();
     if (!text) throw new GraphQLError('Write a comment first', { extensions: { code: 'BAD_USER_INPUT' } });
     if (text.length > TUTORIAL_COMMENT_MAX) {
@@ -209,7 +220,7 @@ export const tutorialEngagementService = {
       });
     }
     await tutorialSettingsService.assertAllowed('allow_comments');
-    const _id = await requirePublished(tutorialId);
+    const _id = await requirePublished(tutorialId, roles);
     const doc = await TutorialCommentModel.create({ tutorial_id: _id, user_id: toObjectId(viewerId, 'user'), text });
     await countUp(_id, 'comment_count');
     return toCommentPub(doc, viewerId);

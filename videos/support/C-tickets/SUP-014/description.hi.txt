@@ -1,0 +1,17 @@
+Ticket detail tour: info panel और user details
+
+Ticket page का टूर: priority और status वाला header, chips और info panel, Verified chips और View in Admin वाला Ticket raised by card, day separators और system notes वाला conversation thread, और member का feedback panel।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:39 आप क्या कर सकते हैं
+1:29 MCP से कैसे करें
+1:46 समापन
+
+MCP tools: support_ticket (सिर्फ़ पढ़ना), support_mark_ticket_read (बदलाव)
+सैंपल प्रॉम्प्ट: "Summarise ticket <id>: who raised it, status, last message, any payment id. Read only."
+
+#Duncit #Support #tickets #ticketdetail #userdetails #feedback

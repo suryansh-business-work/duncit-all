@@ -1,0 +1,17 @@
+Pod Finance: पेमेंट-रिलीज़ वाले pods
+
+Pod Finance उन सभी pods की लिस्ट है जिनका पैसा payment-release क्यू से गुज़र रहा है। इस वीडियो में Pod, Releases, Requested और Release statuses कॉलम, pod को टाइटल से खोजना और क्लिक करके उसका पूरा financial waterfall खोलना समझाया गया है। अंत में वही लिस्ट देने वाला MCP प्रॉम्प्ट है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:33 कौन इस्तेमाल करता है
+0:42 आप क्या कर सकते हैं
+1:18 MCP से कैसे करें
+1:39 समापन
+
+MCP tools: finance_payment_release_requests (सिर्फ़ पढ़ना), finance_payment_release_requests_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which pods have payment-release requests right now, and how much is requested for each?"
+
+#Duncit #Finance #podfinance #settlement #paymentrelease #MCP

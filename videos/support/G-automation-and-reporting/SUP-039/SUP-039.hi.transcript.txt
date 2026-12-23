@@ -1,0 +1,21 @@
+Mail Automation rule, part 1: mailbox और reply
+SUP-039 · HI
+
+[0:05] यह क्या है
+Configure तीन चरणों का wizard खोलता है: Mailbox, Reply message, और Ticket and action time। यह video पहले दो चरणों के बारे में है।
+
+[0:16] यह क्यों है
+Acknowledgement वह पहली चीज़ है जो member पढ़ता है। उसमें हमेशा ticket number होना चाहिए, ताकि दोबारा लिखते समय वे उसका हवाला दे सकें।
+
+[0:27] कौन इस्तेमाल करता है
+Support manager इसे configure करता है। बाहर क्लिक करने से dialog बंद नहीं होता, इसलिए आधा बना rule गलती से सेव नहीं होता।
+
+[0:38] आप क्या कर सकते हैं
+पहले चरण में mailbox और एक switch दिखता है: Automation paused का मतलब है कि mail पढ़ा जाता है पर जवाब कुछ नहीं जाता। बातचीत का सिर्फ़ पहला message ticket खोलता है और जवाब पाता है। उसी thread पर जो वापस आता है वह किसी इंसान के लिए छोड़ दिया जाता है।
+Next दूसरे चरण, reply message, पर ले जाता है। Template में ticket number placeholder होना ज़रूरी है। भेजने वाले का नाम, promised time, subject और mailbox के chips जोड़े जा सकते हैं। एक switch AI से reply लिखवाता है, और Preview नतीजा दिखाता है। मैं बिना सेव किए dialog बंद करता हूँ।
+
+[1:21] MCP से कैसे करें
+MCP में communications mail automation preview दिखाता है कि reply कैसा दिखेगा और कुछ नहीं बदलता। Communications update mail automation rule उसे सेव करता है, जिससे live replies बदलते हैं, इसलिए पहले चैट में हाँ कहिए।
+
+[1:39] समापन
+देखने के लिए धन्यवाद।

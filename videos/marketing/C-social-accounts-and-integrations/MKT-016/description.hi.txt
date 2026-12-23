@@ -1,0 +1,17 @@
+Network के लिए Claude Cowork setup guide
+
+हर Social Accounts card पर Setup guide: Claude Cowork के लिए तैयार prompt जो आपके browser में network का app सेट करता है, सही URLs, permissions और fields के साथ, और वह भी जो आपको खुद करना है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:33 आप क्या कर सकते हैं
+1:13 MCP से कैसे करें
+1:27 समापन
+
+MCP tools: marketing_social_setup_guide (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Give me the setup steps for the YouTube app."
+
+#Duncit #Marketing #setupguide #ClaudeCowork #Metaapp #prompt

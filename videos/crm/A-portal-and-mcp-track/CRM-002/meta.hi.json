@@ -1,0 +1,170 @@
+{
+  "id": "CRM-002",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल और MCP ट्रैक"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "हेडर सर्च, Apps ड्रॉअर, Appearance (लाइट, डार्क, रंग), स्टाफ चैट, अकाउंट मेन्यू, और साइन-इन पहचान के लिए mcp_whoami।",
+  "covers": [
+    {
+      "topic": "हेडर पट्टी: इसमें क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "हेडर सर्च: किसी भी पेज पर जाना",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Apps ड्रॉअर: File Manager, Chat, Jump to Portal, Ask Bot",
+      "start": 51.8,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "Appearance: लाइट, डार्क और रंग थीम",
+      "start": 66,
+      "time": "1:06",
+      "seg": "s06"
+    },
+    {
+      "topic": "स्टाफ चैट आइकन और अकाउंट मेन्यू (Profile, Logout)",
+      "start": 83.1,
+      "time": "1:23",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: मैं किस अकाउंट से साइन इन हूँ (mcp_whoami)",
+      "start": 98.1,
+      "time": "1:38",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 122.17,
+  "title": "CRM शेल टूल: सर्च, ऐप्स ड्रॉअर, थीम, स्टाफ चैट और अकाउंट मेन्यू",
+  "description": "हर CRM पेज के ऊपर की पट्टी: किसी भी पेज पर ले जाने वाला ग्लोबल सर्च, File Manager, स्टाफ चैट, Jump to Portal और Ask Bot वाला Apps ड्रॉअर, लाइट, डार्क और आठ रंगों वाला Appearance पैनल, स्टाफ चैट आइकन, और Profile व Logout वाला अकाउंट मेन्यू। आपका ईमेल धुंधला है। अंत में वह MCP tool है जो बताता है कि आप किस अकाउंट से साइन इन हैं।",
+  "labels": [
+    "CRM",
+    "shell",
+    "header",
+    "search",
+    "apps drawer",
+    "theme",
+    "appearance",
+    "staff chat",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.87,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 37.89,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 97.76,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 113.47,
+      "time": "1:53",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Who am I signed in as, and what can I do?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-002.hi.1080p.mp4",
+    "CRM-002.hi.720p.mp4",
+    "CRM-002.hi.480p.mp4",
+    "CRM-002.hi.360p.mp4",
+    "CRM-002.hi.srt",
+    "CRM-002.hi.vtt",
+    "CRM-002.hi.transcript.txt",
+    "CRM-002.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-002.hi.1080p.mp4",
+      "bytes": 12622985
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-002.hi.720p.mp4",
+      "bytes": 6366829
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-002.hi.480p.mp4",
+      "bytes": 3718694
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-002.hi.360p.mp4",
+      "bytes": 2453635
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only; the signed-in email is blurred. Only opening panels and choosing a theme were done; Logout is only pointed at, never clicked.",
+    "needs_decision: the plan lists a language switch in the header. On production the header and account menu have no language switch, so the video does not show one. See S-018."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:25:30.625Z",
+  "playlist_dir": "A-portal-and-mcp-track"
+}

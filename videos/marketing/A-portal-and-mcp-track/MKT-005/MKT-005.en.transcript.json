@@ -1,0 +1,56 @@
+{
+  "id": "MKT-005",
+  "lang": "en",
+  "duration": 96.12,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 6.25,
+      "end": 17.15,
+      "text": "This is the first flagship prompt: one message that reads the Marketing dashboard, the analytics overview and the campaigns dashboard, and writes the weekly report."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.81,
+      "end": 28.92,
+      "text": "Why? Collecting these numbers by hand every Monday takes half an hour. The prompt takes thirty seconds and quotes the same figures the portal shows."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.58,
+      "end": 34.02,
+      "text": "Marketing managers and team leads use it before the weekly review."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.68,
+      "end": 48.22,
+      "text": "Here is what it reads. The analytics overview for the window: followers, follower growth, engagement and its rate, posts published from Duncit, new leads, runs and their success rate."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.89,
+      "end": 62.81,
+      "text": "Then the campaigns dashboard: campaigns, sent, delivered, opened, clicked, failed and conversions. Ask a follow up such as why did clicks drop, and compare the answer with these pages."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 63.47,
+      "end": 85.62,
+      "text": "The sample prompt: give me last week's Marketing report, the KPIs, top three insights, best network, and how each campaign did. The assistant runs marketing_marketing_dashboard, the analytics overview and social tools and marketing_campaign_dashboard. All read only, so no confirmation is needed."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 87.29,
+      "end": 95.22,
+      "text": "Next, Flagship prompt: let Claude look at our Facebook and Instagram creatives. Thanks for watching."
+    }
+  ]
+}

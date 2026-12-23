@@ -1,0 +1,111 @@
+1
+00:00:05,854 --> 00:00:11,247
+An MCP connector lets Claude or ChatGPT
+work in the Support portal as you,
+
+2
+00:00:11,267 --> 00:00:12,879
+with your own permissions.
+
+3
+00:00:13,542 --> 00:00:18,267
+This Guide page in the Duncit MCP portal
+shows how to connect one.
+
+4
+00:00:19,058 --> 00:00:23,763
+Instead of clicking through ten pages,
+an agent can ask in plain words:
+
+5
+00:00:23,783 --> 00:00:25,658
+what is waiting in my queues?
+
+6
+00:00:26,321 --> 00:00:30,946
+The assistant does the clicking for you,
+and every call is on record.
+
+7
+00:00:31,749 --> 00:00:33,974
+Agents and managers use it.
+
+8
+00:00:34,574 --> 00:00:39,241
+You need the MCP user role,
+and then the connector shows exactly the
+
+9
+00:00:39,262 --> 00:00:41,737
+tools your account is allowed to use.
+
+10
+00:00:42,539 --> 00:00:48,364
+The connector URLs card shows the gateway
+URL, which reaches every console you have,
+
+11
+00:00:48,439 --> 00:00:50,602
+and one URL per console.
+
+12
+00:00:51,251 --> 00:00:55,706
+Pick the tab for your app,
+Claude or ChatGPT, and follow the numbered
+
+13
+00:00:55,726 --> 00:00:59,832
+steps: open Settings, Connectors,
+add a custom connector,
+
+14
+00:00:59,852 --> 00:01:02,976
+paste the URL, and sign in when asked.
+
+15
+00:01:03,767 --> 00:01:09,147
+The Connect page lists the exact URL for
+every console, including Support,
+
+16
+00:01:09,167 --> 00:01:10,617
+with its tool count.
+
+17
+00:01:11,304 --> 00:01:15,872
+The Connections page shows who has
+connected which app, and when it was last
+
+18
+00:01:15,892 --> 00:01:16,792
+used.
+
+19
+00:01:17,242 --> 00:01:19,205
+Those names are blurred here.
+
+20
+00:01:20,004 --> 00:01:23,609
+Your first prompt can be:
+who am I on this connector,
+
+21
+00:01:23,629 --> 00:01:25,867
+and which Support tools can I use?
+
+22
+00:01:26,529 --> 00:01:30,522
+The assistant calls mcp whoami to show
+your account and roles,
+
+23
+00:01:30,542 --> 00:01:33,392
+and mcp list tools to list the tools.
+
+24
+00:01:34,066 --> 00:01:35,517
+Both only read.
+
+25
+00:01:37,321 --> 00:01:38,759
+Thanks for watching.

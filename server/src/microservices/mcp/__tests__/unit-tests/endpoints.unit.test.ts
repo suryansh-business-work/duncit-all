@@ -1,7 +1,16 @@
 import { PORTAL_GATE_EXEMPT_KEYS, PORTAL_ROLE_REQUIREMENTS } from '@modules/portals/portal.constants';
 import { GATEWAY_ENDPOINT } from '../../mcp.constants';
 import { MCP_CATEGORIES } from '../../catalog/categories';
-import { accessibleEndpoints, endpointPath, endpointsForCategory, findEndpoint, MCP_ENDPOINTS } from '../../catalog/endpoints';
+import {
+  accessibleEndpoints,
+  endpointPath,
+  endpointsForCategory,
+  findEndpoint,
+  findStudioEndpoint,
+  MCP_ENDPOINTS,
+  opensEndpoint,
+  STUDIO_ENDPOINTS,
+} from '../../catalog/endpoints';
 
 const keysFor = (roles: string[]) => accessibleEndpoints(roles).map((endpoint) => endpoint.key);
 
@@ -34,6 +43,40 @@ describe('MCP_ENDPOINTS', () => {
   it('only names categories that exist', () => {
     const known = new Set<string>(MCP_CATEGORIES.map((category) => category.key));
     for (const endpoint of MCP_ENDPOINTS) for (const category of endpoint.categories) expect(known.has(category)).toBe(true);
+  });
+});
+
+describe('STUDIO_ENDPOINTS', () => {
+  it('is the four partner studios, each a connector of the partners door with one seat', () => {
+    expect(STUDIO_ENDPOINTS.map((studio) => [studio.key, studio.label, studio.portal, studio.roles, studio.categories])).toEqual([
+      ['venue-studio', 'Venue Studio', 'partners', ['VENUE_OWNER'], ['venues', 'pods']],
+      ['host-studio', 'Host Studio', 'partners', ['HOST'], ['hosts', 'pods']],
+      ['club-studio', 'Club Admin Studio', 'partners', ['CLUB_ADMIN'], ['clubs', 'pods']],
+      ['brand-studio', 'Brand Studio', 'partners', ['ECOMM_MANAGER'], ['partner-brand']],
+    ]);
+    for (const studio of STUDIO_ENDPOINTS) expect(findEndpoint(studio.key)).toBe(studio);
+  });
+
+  it('puts only Venue Studio behind a venue plan, on the venue_smart_mcp flag', () => {
+    expect(STUDIO_ENDPOINTS.map((studio) => studio.venuePlanFlag ?? null)).toEqual(['venue_smart_mcp', null, null, null]);
+  });
+
+  it('finds a studio by key, and nothing for any other connector', () => {
+    expect(findStudioEndpoint('host-studio')?.label).toBe('Host Studio');
+    expect(findStudioEndpoint('partners')).toBeUndefined();
+    expect(findStudioEndpoint('pods')).toBeUndefined();
+  });
+});
+
+describe('opensEndpoint', () => {
+  it('needs the console door, then one of the endpoint’s own seats; a super admin holds every seat', () => {
+    const venue = findStudioEndpoint('venue-studio');
+    expect(venue && [opensEndpoint(venue, ['VENUE_OWNER']), opensEndpoint(venue, ['HOST']), opensEndpoint(venue, ['MCP_USER']), opensEndpoint(venue, ['SUPER_ADMIN'])]).toEqual([
+      true,
+      false,
+      false,
+      true,
+    ]);
   });
 });
 
@@ -88,6 +131,22 @@ describe('accessibleEndpoints', () => {
     expect(keysFor(['AI_MANAGER'])).not.toContain('intel');
   });
 
+  it('opens the Learning connector for a Learning manager, with only the staff-only Learnings operations', () => {
+    expect(keysFor(['LEARNING_MANAGER'])).toEqual(['app', 'partners', 'learning', 'lite']);
+    expect(findEndpoint('learning')?.categories).toEqual([]);
+    // Staff of other consoles sign in to the Learning console, but its connector stays with its own seat.
+    expect(PORTAL_ROLE_REQUIREMENTS.learning).toContain('SUPPORT_MANAGER');
+    expect(keysFor(['SUPPORT_MANAGER'])).not.toContain('learning');
+  });
+
+  it('opens each partner studio for its own seat alone, beside the member and partner apps', () => {
+    expect(keysFor(['VENUE_OWNER'])).toEqual(['app', 'partners', 'venue-studio', 'lite']);
+    expect(keysFor(['HOST'])).toEqual(['app', 'partners', 'host-studio', 'lite']);
+    expect(keysFor(['CLUB_ADMIN'])).toEqual(['app', 'partners', 'club-studio', 'lite']);
+    expect(keysFor(['ECOMM_MANAGER'])).toEqual(['app', 'partners', 'brand-studio', 'lite']);
+    expect(keysFor(['VENUE_OWNER', 'HOST'])).toEqual(['app', 'partners', 'venue-studio', 'host-studio', 'lite']);
+  });
+
   it('keeps the Uploads connector closed to a console role that is not listed on it', () => {
     expect(keysFor(['MARKETING_MANAGER'])).not.toContain('uploads');
     expect(keysFor(['CITY_ADMIN'])).not.toContain('uploads');
@@ -96,7 +155,11 @@ describe('accessibleEndpoints', () => {
 
 describe('endpointsForCategory', () => {
   it('lists every endpoint serving pods', () => {
-    expect(endpointsForCategory('pods')).toEqual(['admin', 'app', 'partners', 'pods', 'regional-club-admin']);
+    expect(endpointsForCategory('pods')).toEqual(['admin', 'app', 'partners', 'venue-studio', 'host-studio', 'club-studio', 'pods', 'regional-club-admin']);
+  });
+
+  it('serves partner brands on the Partners app, Brand Studio and the Products console', () => {
+    expect(endpointsForCategory('partner-brand')).toEqual(['partners', 'brand-studio', 'products']);
   });
 
   it('keeps finance on the Finance console only', () => {

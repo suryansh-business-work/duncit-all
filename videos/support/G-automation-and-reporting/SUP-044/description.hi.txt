@@ -1,0 +1,17 @@
+Slack alerts: हर queue का channel
+
+Slack alerts छह Support events को Slack channels तक पहुँचाता है। आप देखेंगे कि छह events, हर एक का channel box, Send test बटन, और Save सिर्फ़ वही क्यों भेजता है जो आपने बदला।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:21 यह क्यों है
+0:38 कौन इस्तेमाल करता है
+0:44 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:32 समापन
+
+MCP tools: communications_slack_alert_settings (सिर्फ़ पढ़ना), communications_update_slack_alert_routes (बदलाव), communications_send_slack_alert_test (बदलाव)
+सैंपल प्रॉम्प्ट: "Show the Slack channel for each Support event. Do not change anything."
+
+#Duncit #Support #Slack #alerts #channels

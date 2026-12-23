@@ -13,7 +13,8 @@ export default defineConfig({
     setupFiles: ['./__tests__/unit-tests/setup.ts'],
     // Specs live under __tests__/unit-tests; mocks under __tests__/mocks and
     // the shared render helper is __tests__/testkit.
-    include: ['__tests__/unit-tests/**/*.{test,spec}.{ts,tsx}'],
+    // Form specs sit beside their form (`*.form.cy.tsx`), as in the other portals.
+    include: ['__tests__/unit-tests/**/*.{test,spec}.{ts,tsx}', 'src/**/*.form.cy.{ts,tsx}'],
     exclude: ['node_modules/**', 'dist/**', '__tests__/e2e/**'],
     coverage: {
       provider: 'v8',

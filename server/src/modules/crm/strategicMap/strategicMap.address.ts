@@ -20,10 +20,21 @@ const WHEN = [
   /\b\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm)\b/gi,
 ];
 const LINKS = /https?:\/\/\S+|[@#][\w.]+/g;
+/** What may hang on either end of a part once its spaces are single: a stray dot, colon, semicolon or dash. */
+const EDGE = new Set([' ', '.', ':', ';', '-', '\u2013']);
 
 const LENGTH = { min: 5, max: 160 } as const;
 
 const withoutTimes = (text: string) => WHEN.reduce((left, pattern) => left.replace(pattern, ' '), text);
+
+/** The part without those marks at its ends (a loop, because a pattern for this backtracks on long runs). */
+function trimEdges(part: string): string {
+  let start = 0;
+  let end = part.length;
+  while (start < end && EDGE.has(part[start])) start += 1;
+  while (end > start && EDGE.has(part[end - 1])) end -= 1;
+  return part.slice(start, end);
+}
 
 /** "Brekka ( Kisan Bazar, Gomti Nagar. Lucknow )" → "Brekka, Kisan Bazar, Gomti Nagar, Lucknow". */
 function tidy(text: string): string {
@@ -31,7 +42,7 @@ function tidy(text: string): string {
     .replaceAll(/[()[\]]/g, ',')
     .replaceAll(/\.\s+/g, ', ')
     .split(',')
-    .map((part) => part.replaceAll(/\s+/g, ' ').replaceAll(/^[\s.:;\-\u2013]+|[\s.:;\-\u2013]+$/g, ''))
+    .map((part) => trimEdges(part.replaceAll(/\s+/g, ' ')))
     .filter((part) => /[\p{L}\p{N}]/u.test(part))
     .join(', ');
 }

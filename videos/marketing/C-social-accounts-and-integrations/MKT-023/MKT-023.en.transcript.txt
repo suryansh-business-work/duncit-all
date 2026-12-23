@@ -1,0 +1,21 @@
+Manual Instagram tasks (add a story to a Highlight)
+MKT-023 · EN
+
+[0:05] What it is
+Tasks is the list of jobs Instagram's API cannot do for us, such as adding a story to a Highlight. Those can only be done in the Instagram app.
+
+[0:17] Why it exists
+Why? Phone-only jobs are easy to forget. Writing them here means nothing falls through, and the team can see when each was done.
+
+[0:27] Who uses it
+Editors write the tasks and do them on the phone.
+
+[0:31] What you can do
+New task opens a short form: what to do, and on which account. We open it only to look, and close it without saving.
+The table lists each task with its account, status, who wrote it and when. Once done on the phone, mark it done or skipped. A task can also be deleted, after a confirm. The list is empty right now.
+
+[0:57] Do it with MCP
+With MCP, ask: create a task to add the Diwali story to the Highlight. The assistant reads marketing_social_manual_tasks_table, writes with marketing_create_social_manual_task and marketing_set_social_manual_task_status, and marketing_delete_social_manual_task asks you to confirm.
+
+[1:19] Outro
+Next, Posts and Monitoring: synced posts, comments and AI sentiment. Thanks for watching.

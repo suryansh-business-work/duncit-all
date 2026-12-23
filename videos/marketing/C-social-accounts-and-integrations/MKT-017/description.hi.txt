@@ -1,0 +1,17 @@
+Social Settings: sync, AI triage, leads, opt-out keywords, messaging window
+
+Social Accounts › Settings, managers बदलते हैं: sync और DM history, AI rating और reply guidelines, DMs को leads से जोड़ना और नई conversations किसे मिलें, opt-out keywords, messaging window, auto-replies का master switch और webhook URL।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:21 यह क्यों है
+0:31 कौन इस्तेमाल करता है
+0:37 आप क्या कर सकते हैं
+1:31 MCP से कैसे करें
+1:51 समापन
+
+MCP tools: marketing_social_settings (सिर्फ़ पढ़ना), marketing_update_social_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "Show social settings and list the opt-out keywords."
+
+#Duncit #Marketing #socialsettings #AItriage #optout #messagingwindow #autoreplies

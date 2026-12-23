@@ -42,6 +42,11 @@ export const APP_TUTORIALS_TABLE = gql`
         topic
         language
         video_url
+        audio_versions {
+          language
+          video_url
+          duration_sec
+        }
         thumbnail_url
         duration_sec
         status
@@ -145,7 +150,7 @@ export interface AppPagesData {
 
 export type AppTutorialRow = Pick<
   Tutorial,
-  'id' | 'title' | 'description' | 'topic' | 'language' | 'video_url' | 'thumbnail_url' | 'duration_sec' | 'status' | 'sort_order' | 'apps' | 'view_count'
+  'id' | 'title' | 'description' | 'topic' | 'language' | 'video_url' | 'audio_versions' | 'thumbnail_url' | 'duration_sec' | 'status' | 'sort_order' | 'apps' | 'view_count'
 >;
 
 export interface AppTutorialTopicsData {

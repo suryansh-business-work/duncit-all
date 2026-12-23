@@ -1,0 +1,17 @@
+लोगो और इमेज टैब
+
+लीड की मीडिया गैलरी: Logos 0 of 10 और Images 0 of 50, अपलोड करते ही सेव। खाली दिखाई गई; कुछ अपलोड नहीं किया गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+0:53 MCP से कैसे करें
+1:05 समापन
+
+MCP tools: crm_crm_lead_media (सिर्फ़ पढ़ना), crm_add_crm_lead_media (बदलाव), crm_update_crm_lead_media (बदलाव), crm_delete_crm_lead_media (बदलाव)
+सैंपल प्रॉम्प्ट: "List the media of this lead."
+
+#Duncit #CRM #Logos #Images #media #MCP

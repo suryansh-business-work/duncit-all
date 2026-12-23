@@ -1,0 +1,113 @@
+1
+00:00:05,841 --> 00:00:09,204
+Posts lists every post from your connected
+accounts.
+
+2
+00:00:09,866 --> 00:00:13,141
+Monitoring lists the comments on them that
+need a look.
+
+3
+00:00:13,940 --> 00:00:14,840
+Why?
+
+4
+00:00:15,315 --> 00:00:19,933
+You see which posts worked against the
+account's average, and what people said
+
+5
+00:00:19,953 --> 00:00:20,853
+under them.
+
+6
+00:00:21,565 --> 00:00:25,078
+The content team uses it for the weekly
+content review.
+
+7
+00:00:25,881 --> 00:00:29,811
+Each row has the caption,
+account, network, date,
+
+8
+00:00:29,831 --> 00:00:35,049
+likes, comments, shares,
+views, engagement, engagement rate and an
+
+9
+00:00:35,069 --> 00:00:36,144
+AI score.
+
+10
+00:00:36,819 --> 00:00:41,436
+Open a post to see how it did against the
+account's average, its comments,
+
+11
+00:00:41,456 --> 00:00:43,356
+and ask the AI why.
+
+12
+00:00:44,031 --> 00:00:47,806
+Asking the AI uses credits,
+so we only look.
+
+13
+00:00:48,596 --> 00:00:52,546
+Monitoring shows Needs attention first,
+or all comments.
+
+14
+00:00:53,209 --> 00:00:57,751
+Each has the AI's verdict,
+severity, why, sentiment,
+
+15
+00:00:57,771 --> 00:01:01,359
+the account and network,
+and Review to mark it handled.
+
+16
+00:01:02,021 --> 00:01:05,634
+Analyse pending sends unread comments to
+the AI.
+
+17
+00:01:06,309 --> 00:01:08,621
+Nothing needs attention right now.
+
+18
+00:01:09,426 --> 00:01:15,238
+With MCP, ask: analyse last week's posts
+and list negative comments.
+
+19
+00:01:15,901 --> 00:01:17,801
+The assistant reads
+marketing_social_posts_table,
+
+20
+00:01:19,251 --> 00:01:21,689
+marketing_social_post and
+marketing_social_comments_table.
+
+21
+00:01:23,801 --> 00:01:29,406
+marketing_analyze_social_post and
+marketing_analyze_social_comments use AI,
+
+22
+00:01:29,426 --> 00:01:33,201
+and marketing_review_social_comment marks
+a comment reviewed.
+
+23
+00:01:35,001 --> 00:01:40,689
+Next, Social Analytics:
+followers, engagement, best day and hour.
+
+24
+00:01:41,326 --> 00:01:42,764
+Thanks for watching.

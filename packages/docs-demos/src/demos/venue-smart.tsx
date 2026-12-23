@@ -1,8 +1,16 @@
 import { isFeatureOff, smartErrorCode, venueSmartPath, type VenueSmartPlace } from '@duncit/venue-smart/common';
+import { reputationWindow, showsGoogleNumbers, REPUTATION_PERIOD_DAYS } from '@duncit/venue-smart/reputation';
+import type { VenueGoogleState } from '@duncit/gql-types';
 import { defineDemo, defineDemos } from '../types';
 
 interface PathsMock {
   places: VenueSmartPlace[];
+}
+
+interface ReputationMock {
+  /** Noon in Lucknow, the moment the Overview asks from. */
+  now: string;
+  states: VenueGoogleState[];
 }
 
 interface ErrorsMock {
@@ -25,6 +33,19 @@ export default defineDemos('venue-smart', [
       ],
     },
     compute: (mock) => ({ Paths: mock.places.map((place) => venueSmartPath(place)) }),
+  }),
+  defineDemo<ReputationMock>({
+    id: 'reputation',
+    title: 'Reviews & ratings: the periods the Overview reads, and when Google numbers may show',
+    note: '@duncit/venue-smart/reputation: the Duncit rating and the Google rating are shown side by side and never added together. Google’s rating shows only while the profile is connected, or was and missed the last check.',
+    mock: {
+      now: '2026-12-17T06:30:00.000Z',
+      states: ['NOT_CONNECTED', 'VERIFICATION_REQUIRED', 'API_ACCESS_PENDING', 'CONNECTED', 'SYNC_FAILED', 'AUTHORIZATION_EXPIRED'],
+    },
+    compute: (mock) => ({
+      Periods: Object.fromEntries(REPUTATION_PERIOD_DAYS.map((days) => [`${days} days`, reputationWindow(days, new Date(mock.now))])),
+      'Google numbers': Object.fromEntries(mock.states.map((state) => [state, showsGoogleNumbers(state)])),
+    }),
   }),
   defineDemo<ErrorsMock>({
     id: 'errors',

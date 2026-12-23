@@ -1,0 +1,63 @@
+{
+  "id": "SUP-012",
+  "lang": "en",
+  "duration": 107.01,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.18,
+      "text": "This is the Tickets queue. Every written support request lands here, from the Duncit app, the main website, a connected mailbox or the store, each with its own source chip."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.83,
+      "end": 29.11,
+      "text": "Members write in through many doors. One queue means a single place to see everything, whatever channel it came from, and a single priority order."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.76,
+      "end": 38.63,
+      "text": "Agents and managers work in it all day. New tickets and replies appear by themselves, because the list refreshes live."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.29,
+      "end": 59.48,
+      "text": "Read the columns: ticket ID, subject, user, category, source, status and priority, then the time of the last activity. Status is Open, Pending, Resolved or Closed. Priority is High, Medium or Low. Subjects and names are blurred here."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 60.14,
+      "end": 75.36,
+      "text": "The Sort box at the top right chooses which priority comes first. It only changes the display order, it never changes a ticket. Search looks inside the subject, and every column title has a filter."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 76.02,
+      "end": 85.91,
+      "text": "The Columns button shows the hidden Created column, if you want it. A click on any row opens that ticket, which the next videos cover."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 86.56,
+      "end": 100.75,
+      "text": "With MCP, ask for open tickets, High priority first, from the Mailbox source. The assistant uses support tickets for the list and support ticket for one record. Both only read."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 102.41,
+      "end": 103.98,
+      "text": "Thanks for watching."
+    }
+  ]
+}

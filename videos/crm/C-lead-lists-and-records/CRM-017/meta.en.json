@@ -1,0 +1,166 @@
+{
+  "id": "CRM-017",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Lead lists and records"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "Sections 5 to 15 of the New Venue Lead form and the Create buttons.",
+  "covers": [
+    {
+      "topic": "Second half of the form",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "5. Availability, 6. Commercial, 7. Amenities",
+      "start": 27.6,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "8. Media, 9. Website, 10. Social, 11. Services",
+      "start": 41.9,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "12 to 15: linked hosts, logo, custom fields, tracking",
+      "start": 54.3,
+      "time": "0:54",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: the form fields",
+      "start": 73.8,
+      "time": "1:13",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 100.17,
+  "title": "Add a venue lead (2/2): Availability to Tracking",
+  "description": "The second half of the New Venue Lead form: 5. Availability, 6. Commercial, 7. Amenities, 8. Media, 9. Website, 10. Social, 11. Services Offered, 12. Linked Host Leads, 13. Logo & Tags, 14. Custom Fields and 15. Internal Lead Tracking, and the Create and Create & Continue buttons. The form is shown empty; nothing is typed or created.",
+  "labels": [
+    "CRM",
+    "Venue Leads",
+    "form",
+    "availability",
+    "commercial",
+    "amenities",
+    "media",
+    "tracking",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.02,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.96,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.28,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 73.53,
+      "time": "1:13",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 91.93,
+      "time": "1:31",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_create_venue_lead",
+      "mode": "W"
+    },
+    {
+      "name": "crm_crm_dynamic_fields",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which extra fields can a venue lead have, and which are required?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-017.en.1080p.mp4",
+    "CRM-017.en.720p.mp4",
+    "CRM-017.en.480p.mp4",
+    "CRM-017.en.360p.mp4",
+    "CRM-017.en.srt",
+    "CRM-017.en.vtt",
+    "CRM-017.en.transcript.txt",
+    "CRM-017.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-017.en.1080p.mp4",
+      "bytes": 17242074
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-017.en.720p.mp4",
+      "bytes": 6979068
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-017.en.480p.mp4",
+      "bytes": 3750941
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-017.en.360p.mp4",
+      "bytes": 2378493
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. The form is opened empty and the Create buttons are only pointed at. The section names are the ones on the live form (the plan said Branding for 13. Logo & Tags)."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:40:24.156Z",
+  "playlist_dir": "C-lead-lists-and-records"
+}

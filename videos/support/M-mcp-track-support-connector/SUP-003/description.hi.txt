@@ -1,0 +1,17 @@
+Support MCP को Claude या ChatGPT में जोड़ें
+
+Duncit MCP portal बताता है कि AI app को Support tools से कैसे जोड़ें। आप connector URLs, Claude और ChatGPT की step by step guide, connections की list, और आज़माने के लिए पहले दो tools देखेंगे: मैं कौन हूँ और मेरे tools की list।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:32 कौन इस्तेमाल करता है
+0:44 आप क्या कर सकते हैं
+1:24 MCP से कैसे करें
+1:43 समापन
+
+MCP tools: mcp_whoami (सिर्फ़ पढ़ना), mcp_list_tools (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Who am I on this connector and which Support tools can I use?"
+
+#Duncit #Support #MCP #connector #Claude #ChatGPT #mcpwhoami

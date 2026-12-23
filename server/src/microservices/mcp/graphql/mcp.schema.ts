@@ -13,6 +13,26 @@ export const mcpTypeDefs = /* GraphQL */ `
     tool_count: Int!
   }
 
+  "A partner studio's own MCP connector, as the Partners app lists it. A partner connects an AI app to it without an MCP role."
+  type PartnerMcpConnector {
+    "venue-studio, host-studio, club-studio or brand-studio."
+    key: String!
+    "The studio's name, e.g. Venue Studio."
+    label: String!
+    "The connector URL to add to the AI app (Claude, ChatGPT…)."
+    url: String!
+    "The partner role that opens it: VENUE_OWNER, HOST, CLUB_ADMIN or ECOMM_MANAGER."
+    role: String!
+    "The tool categories it serves."
+    categories: [String!]!
+    "Tools this person would see on it with a read & write connection; 0 without the role."
+    tool_count: Int!
+    "Whether this person can connect an AI app to it now."
+    accessible: Boolean!
+    "Why not, when accessible is false: NO_ROLE (not this kind of partner), FLAG (switched off by Duncit) or PLAN (no venue of theirs on a plan that includes it). Null when accessible."
+    locked_reason: String
+  }
+
   "One MCP tool, as the console's Tools page lists it."
   type McpToolInfo {
     name: String!
@@ -259,7 +279,7 @@ export const mcpTypeDefs = /* GraphQL */ `
     resource: String!
     endpoint_label: String!
     expires_at: String!
-    "False when this account has no MCP role — it may only decline."
+    "False when this account may not use the connector asked for (no MCP role, and not that studio's partner) — it may only decline."
     can_approve: Boolean!
   }
 
@@ -271,6 +291,8 @@ export const mcpTypeDefs = /* GraphQL */ `
   extend type Query {
     "Every MCP connector URL, and which of them the signed-in person can open."
     mcpConnectors: [McpConnector!]!
+    "The four partner studio connectors (Venue, Host, Club Admin and Brand Studio) with their URLs, and for each whether the signed-in person can connect an AI app to it and why not. Needs a sign-in, not an MCP role."
+    myPartnerMcpConnectors: [PartnerMcpConnector!]!
     "The tool catalog, optionally for one connector or category, or matching a word."
     mcpCatalog(endpoint: String, category: String, search: String): McpCatalog!
     "MCP coverage: every API operation, whether it is a tool, whether it says what it does, and why the rest stay out."

@@ -24,7 +24,11 @@ import { mcpSettingsService } from '../settings/settings.service';
 import { ConnectionRefusedError, mcpConnectionService } from './connections.service';
 import { ConsentGrantError, mcpConsentService } from './consent.service';
 import { McpClientModel, type IMcpClient } from './oauth.models';
+import { studioOfResource } from './studio-access';
 import { tokenResponse } from './tokens';
+
+/** The MCP portal's consent page for a partner studio connector: it signs a partner in, not a console user. */
+export const STUDIO_CONSENT_PATH = '/studio-connect';
 
 /**
  * The OAuth authorization server, on the official SDK's router.
@@ -43,7 +47,7 @@ import { tokenResponse } from './tokens';
  */
 
 export interface OAuthProviderConfig {
-  /** Where the consent page lives (`<portal>/connect`). */
+  /** Where the consent page lives (`<portal>/connect`, or `<portal>/studio-connect` for a partner studio). */
   portalUrl: string;
   /** Every resource URL a token may be issued for — the gateway first. */
   resources: readonly string[];
@@ -170,7 +174,8 @@ export function createOAuthProvider(config: OAuthProviderConfig): OAuthServerPro
         scopes,
         resource,
       });
-      const consent = new URL('/connect', config.portalUrl);
+      // A partner studio's consent has its own partner sign-in; every other one is the console's.
+      const consent = new URL(studioOfResource(resource) ? STUDIO_CONSENT_PATH : '/connect', config.portalUrl);
       consent.searchParams.set('request', requestId);
       res.redirect(302, consent.toString());
     },

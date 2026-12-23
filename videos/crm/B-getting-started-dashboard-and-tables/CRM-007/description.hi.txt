@@ -1,0 +1,17 @@
+डैशबोर्ड: आपकी हाल की गतिविधि
+
+"Your recent activity" कार्ड CRM Dashboard के ऊपर है। यह गिनता है कि आपने कितनी कॉल कीं, कितने lead stage बदले और कितने मैनुअल लॉग लिखे। आप तीनों कार्ड और रोज़ की सूची पढ़ेंगे, टैब से समय बदलेंगे, और अंत में वही आँकड़े देने वाला read-only MCP प्रॉम्प्ट देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:39 आप क्या कर सकते हैं
+1:24 MCP से कैसे करें
+1:40 समापन
+
+MCP tools: crm_crm_my_activity (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "How many calls and stage moves did I do this week?"
+
+#Duncit #CRM #dashboard #recentactivity #calls #stagechanges #manuallogs #MCP #gettingstarted

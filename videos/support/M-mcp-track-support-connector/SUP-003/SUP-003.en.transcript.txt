@@ -1,0 +1,21 @@
+Connect the Support MCP in Claude or ChatGPT
+SUP-003 · EN
+
+[0:05] What it is
+An MCP connector lets Claude or ChatGPT work in the Support portal as you, with your own permissions. This Guide page in the Duncit MCP portal shows how to connect one.
+
+[0:18] Why it exists
+Instead of clicking through ten pages, an agent can ask in plain words: what is waiting in my queues? The assistant does the clicking for you, and every call is on record.
+
+[0:31] Who uses it
+Agents and managers use it. You need the MCP user role, and then the connector shows exactly the tools your account is allowed to use.
+
+[0:42] What you can do
+The connector URLs card shows the gateway URL, which reaches every console you have, and one URL per console. Pick the tab for your app, Claude or ChatGPT, and follow the numbered steps: open Settings, Connectors, add a custom connector, paste the URL, and sign in when asked.
+The Connect page lists the exact URL for every console, including Support, with its tool count. The Connections page shows who has connected which app, and when it was last used. Those names are blurred here.
+
+[1:19] Do it with MCP
+Your first prompt can be: who am I on this connector, and which Support tools can I use? The assistant calls mcp whoami to show your account and roles, and mcp list tools to list the tools. Both only read.
+
+[1:36] Outro
+Thanks for watching.

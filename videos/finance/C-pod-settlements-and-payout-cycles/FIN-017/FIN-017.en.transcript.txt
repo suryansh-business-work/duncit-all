@@ -1,0 +1,20 @@
+Change one person's payout cycle
+FIN-017 · EN
+
+[0:05] What it is
+Every person follows the default payout cycle unless finance gives them their own. A row in this table is how you do that: you open the row, and a Change Cycle form appears.
+
+[0:18] Why it exists
+Why does it exist? Sometimes a person needs a special rhythm, for example after a contract change. The override is allowed, but it must carry a reason that stays in the log.
+
+[0:32] Who uses it
+Only a finance manager can do this. The server checks the role, and the city of the person, before it saves anything.
+
+[0:41] What you can do
+In the form you choose Default, or a specific cycle such as Weekly or Month end. Then you type the reason. It is mandatory, and the save button stays off until you have written one. After saving, the table shows the new cycle, and the reason appears in the Finance note column, so the next person sees why. We do not open a real person here, because that would put their details on screen, and we never save on the live portal.
+
+[1:12] Do it with MCP
+The MCP way: ask Claude to set a person to the weekly cycle because of a contract change, and to confirm with you first. The tool is finance_set_user_payout_cycle. It is a write, so it needs your yes, and the reason is mandatory here too.
+
+[1:32] Outro
+Next, Payments: the full payment list. Thanks for watching.

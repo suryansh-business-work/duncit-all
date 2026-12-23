@@ -18,6 +18,7 @@ import { CRM_WA_GEN_BUNDLE } from './bundles/crm-wa-gen';
 import { CRM_FUNNEL_BUNDLE } from './bundles/crm-funnel';
 import { CRM_LEADS_DASHBOARD_BUNDLE } from './bundles/crm-leads-dashboard';
 import { CRM_MY_ACTIVITY_BUNDLE } from './bundles/crm-my-activity';
+import { GLOBAL_SEARCH_BUNDLE } from './bundles/global-search';
 import { CRM_WA_LEADS_BUNDLE } from './bundles/crm-wa-leads';
 import { DEVELOPERS_BUNDLE } from './bundles/developers';
 import { ECOMM_PORTAL_BUNDLE } from './bundles/ecomm-portal';
@@ -31,6 +32,7 @@ import { GPU_BRIDGE_BUNDLE } from './bundles/gpu-bridge';
 import { GRIEVANCE_BUNDLE } from './bundles/grievance';
 import { VENUE_KIT_BUNDLE } from './bundles/venue-kit';
 import { VENUE_PLANS_BUNDLE } from './bundles/venue-plans';
+import { VENUE_PLAN_REQUESTS_BUNDLE } from './bundles/venue-plan-requests';
 import { EARN_ROLES_BUNDLE } from './bundles/earn-roles';
 import { ONBOARDING_MEETING_BUNDLE } from './bundles/onboarding-meeting';
 import { EXTERNAL_SURVEYS_BUNDLE } from './bundles/external-surveys';
@@ -45,7 +47,11 @@ import { AI_USAGE_LIMITS_BUNDLE } from './bundles/ai-usage-limits';
 import { LEGAL_BUNDLE } from './bundles/legal';
 import { LOCALIZATION_BUNDLE } from './bundles/localization';
 import { TARGETS_BUNDLE } from './bundles/targets';
+import { ENGAGEMENT_BUNDLE } from './bundles/engagement';
+import { LEARNING_BUNDLE } from './bundles/learning';
 import { MAIL_PREFERENCE_BUNDLE } from './bundles/mail-preference';
+import { EMAIL_WARMUP_BUNDLE } from './bundles/email-warmup';
+import { NOTETAKER_BUNDLE } from './bundles/notetaker';
 import { MEDIA_BUNDLE } from './bundles/media';
 import { AD_REQUEST_BUNDLE } from './bundles/ad-request';
 import { UI_BUNDLE } from './bundles/ui';
@@ -67,6 +73,8 @@ import { VENUE_SMART_FLOOR_BUNDLE } from './bundles/venue-smart-floor';
 import { VENUE_SMART_CAMERAS_BUNDLE } from './bundles/venue-smart-cameras';
 import { VENUE_SMART_WEB_FLOOR_BUNDLE } from './bundles/venue-smart-web-floor';
 import { VENUE_SMART_WEB_POS_BUNDLE } from './bundles/venue-smart-web-pos';
+import { VENUE_REPUTATION_BUNDLE } from './bundles/venue-reputation';
+import { VENUE_FEEDBACK_BUNDLE } from './bundles/venue-feedback';
 import { STUDIO_MENU_BUNDLE } from './bundles/studio-menu';
 import { VENUE_PRICING_BUNDLE } from './bundles/venue-pricing';
 import { GIG_JOBS_BUNDLE } from './bundles/gig-jobs';
@@ -180,6 +188,7 @@ export {
   CRM_FUNNEL_BUNDLE,
   CRM_LEADS_DASHBOARD_BUNDLE,
   CRM_MY_ACTIVITY_BUNDLE,
+  GLOBAL_SEARCH_BUNDLE,
   CRM_WA_LEADS_BUNDLE,
   CHANGE_REQUEST_BUNDLE,
   DEVELOPERS_BUNDLE,
@@ -193,6 +202,7 @@ export {
   GRIEVANCE_BUNDLE,
   VENUE_KIT_BUNDLE,
   VENUE_PLANS_BUNDLE,
+  VENUE_PLAN_REQUESTS_BUNDLE,
   EARN_ROLES_BUNDLE,
   ONBOARDING_MEETING_BUNDLE,
   EXTERNAL_SURVEYS_BUNDLE,
@@ -207,7 +217,11 @@ export {
   LEGAL_BUNDLE,
   LOCALIZATION_BUNDLE,
   TARGETS_BUNDLE,
+  ENGAGEMENT_BUNDLE,
+  LEARNING_BUNDLE,
   MAIL_PREFERENCE_BUNDLE,
+  EMAIL_WARMUP_BUNDLE,
+  NOTETAKER_BUNDLE,
   MEDIA_BUNDLE,
   LOCATION_BUNDLE,
   MWEB_BUNDLE,
@@ -275,6 +289,8 @@ export {
   VENUE_SMART_CAMERAS_BUNDLE,
   VENUE_SMART_WEB_FLOOR_BUNDLE,
   VENUE_SMART_WEB_POS_BUNDLE,
+  VENUE_REPUTATION_BUNDLE,
+  VENUE_FEEDBACK_BUNDLE,
   STUDIO_MENU_BUNDLE,
   VENUE_PRICING_BUNDLE,
   GIG_JOBS_BUNDLE,
@@ -453,6 +469,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   crmFunnel: CRM_FUNNEL_BUNDLE,
   crmLeadsDash: CRM_LEADS_DASHBOARD_BUNDLE,
   crmMyActivity: CRM_MY_ACTIVITY_BUNDLE,
+  globalSearch: GLOBAL_SEARCH_BUNDLE,
   crmWaLeads: CRM_WA_LEADS_BUNDLE,
   developers: DEVELOPERS_BUNDLE,
   ecommPortal: ECOMM_PORTAL_BUNDLE,
@@ -465,6 +482,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   grievance: GRIEVANCE_BUNDLE,
   venueKit: VENUE_KIT_BUNDLE,
   venuePlans: VENUE_PLANS_BUNDLE,
+  venuePlanRequests: VENUE_PLAN_REQUESTS_BUNDLE,
   earnRoles: EARN_ROLES_BUNDLE,
   onboardingMeeting: ONBOARDING_MEETING_BUNDLE,
   externalSurveys: EXTERNAL_SURVEYS_BUNDLE,
@@ -479,7 +497,11 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   legal: LEGAL_BUNDLE,
   localization: LOCALIZATION_BUNDLE,
   targets: TARGETS_BUNDLE,
+  engagement: ENGAGEMENT_BUNDLE,
+  learning: LEARNING_BUNDLE,
   mailPreference: MAIL_PREFERENCE_BUNDLE,
+  emailWarmup: EMAIL_WARMUP_BUNDLE,
+  notetaker: NOTETAKER_BUNDLE,
   media: MEDIA_BUNDLE,
   adRequest: AD_REQUEST_BUNDLE,
   ui: UI_BUNDLE,
@@ -501,6 +523,8 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   venueSmartCameras: VENUE_SMART_CAMERAS_BUNDLE,
   venueSmartWebFloor: VENUE_SMART_WEB_FLOOR_BUNDLE,
   venueSmartWebPos: VENUE_SMART_WEB_POS_BUNDLE,
+  venueReputation: VENUE_REPUTATION_BUNDLE,
+  venueFeedback: VENUE_FEEDBACK_BUNDLE,
   studioMenu: STUDIO_MENU_BUNDLE,
   venuePricing: VENUE_PRICING_BUNDLE,
   gigJobs: GIG_JOBS_BUNDLE,

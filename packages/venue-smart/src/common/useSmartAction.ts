@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import type { FloorT } from './copy';
-import { smartErrorMessage } from './errors';
+import { smartErrorCode, smartErrorMessage } from './errors';
 import { useSmartHost } from './host';
 
 export interface SmartAction {
@@ -15,8 +15,10 @@ export interface SmartAction {
  * One write at a time with its own failure sentence: a button that waits while
  * it runs, and the server's words (or the page's) when it is refused. The
  * failure is logged by where it happened, never with what was typed.
+ * `codeKeys` gives the page's own sentence for a refusal code (FORBIDDEN on an
+ * owner-only action); pass a module constant so the hook stays stable.
  */
-export function useSmartAction(t: FloorT, failedKey: string, where: string): SmartAction {
+export function useSmartAction(t: FloorT, failedKey: string, where: string, codeKeys?: Readonly<Record<string, string>>): SmartAction {
   const { logger } = useSmartHost();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -28,13 +30,14 @@ export function useSmartAction(t: FloorT, failedKey: string, where: string): Sma
       try {
         answer = await work();
       } catch (error_) {
-        setError(smartErrorMessage(t, error_, failedKey));
+        const codeKey = codeKeys?.[smartErrorCode(error_)];
+        setError(codeKey ? t(codeKey) : smartErrorMessage(t, error_, failedKey));
         logger.error('venue-smart', where, { error: error_ });
       }
       setBusy(false);
       return answer;
     },
-    [t, failedKey, where, logger],
+    [t, failedKey, where, logger, codeKeys],
   );
   return { busy, error, run };
 }

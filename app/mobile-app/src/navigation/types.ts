@@ -307,6 +307,13 @@ export type RootStackParamList = {
   /** `table` is a table sticker's (`?table=5`): the food checkout starts with it filled in.
    * `qr` is a Venue Smart table's own token (`?qr=…`): it lets the guest call a staff member. */
   VenueDetails: { venueId: string; table?: string; qr?: string };
+  /** /review/:venueId — where a venue's review QR lands; works signed out. `src` is the
+   * placement (table, receipt…) and `ref` its own reference, both counted by the server. */
+  VenueReviewLanding: { venueId: string; src?: string; ref?: string };
+  /** /venue/:venueId/feedback — the signed-in guest's Duncit feedback on a visit there. */
+  VenueFeedback: { venueId: string };
+  /** /venue-feedback — every venue feedback the member gave. */
+  VenueFeedbackHistory: undefined;
   /** /venue/:venueId/food-order/:orderId — a food order placed from the venue's menu;
    * `key` is the order's access key, riding in the link as `?key=`; `feedback`
    * (`?feedback=1`, the "rate your order" link) opens the screen on its rating card. */
@@ -369,6 +376,8 @@ export type MenuStackRoute = Exclude<
   | 'PostDetail'
   | 'Follow'
   | 'VenueDetails'
+  | 'VenueReviewLanding'
+  | 'VenueFeedback'
   | 'VenueFoodOrder'
   | 'VenueFoodItem'
   | 'CityLaunch'

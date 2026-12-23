@@ -1,0 +1,17 @@
+FAQ edit, hide और delete
+
+हर FAQ row पर Edit pencil और Delete bin होता है। आप देखेंगे कि वे कहाँ हैं, delete से hide करना सुरक्षित क्यों है, और confirm step कैसा दिखता है, बिना किसी असली FAQ को बदले।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:03 MCP से कैसे करें
+1:21 समापन
+
+MCP tools: support_update_faq (बदलाव), support_delete_faq (बदलाव)
+सैंपल प्रॉम्प्ट: "Hide FAQ <id>. Then delete FAQ <id2> (ask me first)."
+
+#Duncit #Support #FAQs #editFAQ #hideFAQ #deleteFAQ

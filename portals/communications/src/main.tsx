@@ -2,6 +2,7 @@ import { mountPortal } from '@duncit/shell';
 import {
   ANALYTICS_BUNDLE,
   CRM_BUNDLE,
+  EMAIL_WARMUP_BUNDLE,
   flattenCatalogue,
   MAIL_PREFERENCE_BUNDLE,
   MARKETING_AUDIENCE_BUNDLE,
@@ -47,6 +48,8 @@ mountPortal({
     ...flattenCatalogue(WHATSAPP_BUNDLE),
     // Mail Preferences names the categories and reasons in the same sentences both apps show.
     ...flattenCatalogue(MAIL_PREFERENCE_BUNDLE),
+    // Email › Warm-up has a namespace of its own.
+    ...flattenCatalogue(EMAIL_WARMUP_BUNDLE),
     // The Dashboard at / is the Analytics console's Communications page.
     ...flattenCatalogue(ANALYTICS_BUNDLE),
     ...CRM_CALL_COPY,

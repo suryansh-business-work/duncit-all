@@ -24,10 +24,11 @@ describe('Duncit Website app config', () => {
     expect(appConfig.loginImage).toContain('pexels.com');
   });
 
-  it('exposes the dashboard, the websites, the inboxes, the Earn section and the Apps pages', () => {
+  it('exposes the dashboard, the websites, the inboxes, the Earn section, the Apps pages and the Banners', () => {
     const targets = appConfig.nav.flatMap((n) => ('children' in n ? n.children.map((c) => c.to) : [n.to]));
-    expect(targets).toEqual(['/', '/sites', '/newsletter', '/contact-submissions', '/careers', '/job-applications', '/navigation', '/solutions', '/earn', '/apps']);
+    expect(targets).toEqual(['/', '/sites', '/newsletter', '/contact-submissions', '/careers', '/job-applications', '/navigation', '/solutions', '/earn', '/apps', '/banners']);
     expect(appConfig.nav.find((n) => 'to' in n && n.to === '/apps')).toMatchObject({ labelKey: 'shell.nav.apps', icon: 'apps' });
+    expect(appConfig.nav.find((n) => 'to' in n && n.to === '/banners')).toMatchObject({ labelKey: 'shell.nav.banners', icon: 'campaign' });
     expect(appConfig.nav.find((n) => 'to' in n && n.to === '/careers')?.labelKey).toBe('shell.nav.careers');
     expect(appConfig.nav.find((n) => 'to' in n && n.to === '/earn')?.labelKey).toBe('shell.nav.earnWithDuncit');
     expect(appConfig.nav.find((n) => 'to' in n && n.to === '/')?.label).toBe('Dashboard');

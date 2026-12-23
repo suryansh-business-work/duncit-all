@@ -1,0 +1,49 @@
+{
+  "id": "FIN-031",
+  "lang": "en",
+  "duration": 104.4,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.43,
+      "text": "This is Host Cancel: pods cancelled by their host. Every successful payment is refunded at the moment of cancel."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.09,
+      "end": 28.52,
+      "text": "Why two views? The two causes behave differently. A host cancel has paid guests to refund. A venue cancel happens before the pod goes live, so nobody has paid."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.17,
+      "end": 37.6,
+      "text": "Finance and support staff use both, to explain a cancellation to a host or a venue and to catch refunds that did not happen."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.25,
+      "end": 83.64,
+      "text": "In Host Cancel, read the Reason the host gave, the number of Attendees, and Attendee refunds, which shows how many were refunded. If it says zero refunded but guests had paid, that row needs attention. The venue columns show the money that the venue had booked, which the cancellation cost. Now switch to Venue Cancel. These are pods that ended because the venue declined or did not answer in time. A venue can only decline before the pod goes live, so nobody has paid yet. Attendee refunds here should always be zero, and any other number is worth checking. Open a row to see the decline reason and what the booking was worth."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 84.3,
+      "end": 95.72,
+      "text": "The MCP way: ask Claude for the pods cancelled by hosts this month, with their refund status. It runs finance_pod_cancellations, read only."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 97.38,
+      "end": 103.5,
+      "text": "Next, User Backout Refunds: list and detail. Thanks for watching."
+    }
+  ]
+}

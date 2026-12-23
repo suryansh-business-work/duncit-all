@@ -3,6 +3,7 @@ import { ForgotPasswordScreen } from '@/screens/ForgotPasswordScreen';
 import { ReferralPromptScreen } from '@/screens/ReferralPromptScreen';
 import { SignupScreen } from '@/screens/SignupScreen';
 import { SurveyScreen } from '@/screens/SurveyScreen';
+import { VenueReviewLandingScreen } from '@/screens/VenueReviewLandingScreen';
 import { useAuthStore } from '@/stores/auth.store';
 import { screenLayout } from '../screenLayout';
 import { renderBrandScreens } from './brandScreens';
@@ -70,6 +71,8 @@ export function RootNavigator() {
           <Stack.Screen name="Login" component={LoginScreen} />
           <Stack.Screen name="Signup" component={SignupScreen} />
           <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+          {/* A review QR works for everybody: both buttons, before any sign-in. */}
+          <Stack.Screen name="VenueReviewLanding" component={VenueReviewLandingScreen} />
         </>
       )}
     </Stack.Navigator>

@@ -1,0 +1,116 @@
+1
+00:00:05,846 --> 00:00:08,184
+This is User Payout Cycles.
+
+2
+00:00:08,846 --> 00:00:13,476
+It is a table of people who can withdraw
+money, with the schedule that applies to
+
+3
+00:00:13,496 --> 00:00:14,484
+each of them.
+
+4
+00:00:15,159 --> 00:00:19,351
+For privacy, every name,
+contact and account is blurred in this
+
+5
+00:00:19,371 --> 00:00:20,271
+video.
+
+6
+00:00:20,843 --> 00:00:22,431
+Why does it exist?
+
+7
+00:00:23,093 --> 00:00:27,556
+Most people follow the default cycle,
+but some have an exception.
+
+8
+00:00:28,218 --> 00:00:32,606
+This view shows the exceptions,
+and who is actually ready to be paid.
+
+9
+00:00:33,405 --> 00:00:36,493
+Finance managers and analysts look at it.
+
+10
+00:00:37,105 --> 00:00:41,105
+Only a finance manager can open a row to
+change a cycle.
+
+11
+00:00:41,905 --> 00:00:46,485
+At the top, an alert says bank checks and
+payouts are not set up yet,
+
+12
+00:00:46,505 --> 00:00:49,543
+and tells you which value to add in the
+Tech portal.
+
+13
+00:00:50,205 --> 00:00:53,993
+Below it, the count shows how many people
+are listed.
+
+14
+00:00:54,643 --> 00:00:55,993
+Then the columns.
+
+15
+00:00:56,668 --> 00:01:00,205
+Role says host, venue owner or club admin.
+
+16
+00:01:00,880 --> 00:01:05,893
+Payout cycle says whether the person
+follows the default or has their own.
+
+17
+00:01:06,555 --> 00:01:09,030
+Next due is the next payout date.
+
+18
+00:01:09,693 --> 00:01:11,605
+Balance is what is waiting.
+
+19
+00:01:12,268 --> 00:01:16,467
+The one rupee check tells you if the bank
+account passed its test.
+
+20
+00:01:17,130 --> 00:01:22,105
+Account is masked, and Finance note holds
+the reason for any exception.
+
+21
+00:01:22,896 --> 00:01:28,489
+The MCP way: ask Claude to list the users
+whose payout cycle differs from the
+
+22
+00:01:28,509 --> 00:01:31,209
+default, with their next payout date.
+
+23
+00:01:31,871 --> 00:01:38,014
+It runs finance_user_payout_cycles_table,
+read only, and respects the same access
+
+24
+00:01:38,033 --> 00:01:39,571
+rules as this screen.
+
+25
+00:01:41,374 --> 00:01:44,562
+Next, Change one person's payout cycle.
+
+26
+00:01:45,224 --> 00:01:46,662
+Thanks for watching.

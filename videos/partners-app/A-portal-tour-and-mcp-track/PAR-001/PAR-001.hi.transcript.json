@@ -1,0 +1,63 @@
+{
+  "id": "PAR-001",
+  "lang": "hi",
+  "duration": 121.3,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 23.84,
+      "text": "Duncit Partners console में आपका स्वागत है, partners-app dot duncit dot com पर। यह एक console है जिसमें चार studios हैं: Venue, Host, Club Admin और Brand। आपके अकाउंट के roles तय करते हैं कि कौन से studios दिखेंगे।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 24.5,
+      "end": 38.6,
+      "text": "एक ही console क्यों? कई partners एक साथ venue चलाते हैं, pods host करते हैं और club भी संभालते हैं। एक login से वे बिना दोबारा साइन इन किए इस पूरे काम के बीच जा सकते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 39.26,
+      "end": 56.77,
+      "text": "इसे कौन इस्तेमाल करता है? हर नया partner पहले ही दिन: venue owners, hosts, club admins और brand managers। जिसके पास अभी कोई partner role नहीं है, वह Earn with Duncit पेज पर पहुँचता है, जो बताता है कि कैसे जुड़ें।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 57.43,
+      "end": 73.02,
+      "text": "साइन इन के लिए अपना Duncit ईमेल और पासवर्ड डालिए और तीर वाला बटन दबाइए। आप Login with OTP भी चुन सकते हैं, जिससे ईमेल पर code आता है। नए लोग पहले Create Duncit account इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 73.67,
+      "end": 88.22,
+      "text": "ऊपर बाईं तरफ studio switcher है। इसे खोलिए और Host Studio चुनिए, sidebar उसी studio का हो जाता है। हर studio के अपने groups हैं, और All options हर पेज को एक card की तरह दिखाता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 88.88,
+      "end": 101.62,
+      "text": "कोई एक पेज ढूँढ रहे हैं? ऊपर search box में लिखिए, जैसे fees, और सीधे Fees and Minimum Spend पर पहुँचिए। सूरज वाला बटन light और dark mode बदलता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 102.27,
+      "end": 115.04,
+      "text": "साइन इन के लिए कोई MCP tool नहीं है। Passwords, OTP codes और two-step checks जानबूझकर AI chat से बाहर रखे गए हैं, इसलिए console पर खुद साइन इन कीजिए।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 116.7,
+      "end": 118.8,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "CRM-006",
+  "lang": "en",
+  "duration": 116.82,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 22.72,
+      "text": "The second flagship prompt is a morning briefing. You ask one question, and your assistant reads four places: the pipeline totals, the funnel, your reminders and your own activity. It reads only. Nothing changes."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 23.38,
+      "end": 31.09,
+      "text": "Why? A manager starts the day with numbers and next actions, without opening four pages one by one."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.75,
+      "end": 37.3,
+      "text": "Who uses it? CRM managers and team leads, every morning."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.95,
+      "end": 52.59,
+      "text": "First, the Leads Dashboard. Total leads, how many are open, won and lost, the average quality score, and the overdue follow-ups tile. Those are the numbers the assistant reads out first."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53.25,
+      "end": 66.16,
+      "text": "Second, the funnel. It shows how far leads get through each stage. The amber Bottleneck label marks the stage where leads wait too long, and that is what the briefing points at."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 66.81,
+      "end": 77.44,
+      "text": "Third, Reminders. Overdue ones are red, due soon is amber, later is green. The briefing lists what is due today and what you missed."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 78.09,
+      "end": 86.55,
+      "text": "And last, your own activity on the Dashboard: calls made, lead stage changes and manual logs for the period you choose."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 91.1,
+      "end": 108.91,
+      "text": "With MCP, ask for your briefing for this week. The assistant runs four tools, crm_crm_my_activity, crm_crm_leads_dashboard, crm_crm_lead_funnel and crm_crm_reminders. All four only read."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 110.58,
+      "end": 115.92,
+      "text": "Next playlist: the dashboard and tables. Thanks for watching."
+    }
+  ]
+}

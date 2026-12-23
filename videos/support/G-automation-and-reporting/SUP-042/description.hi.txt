@@ -1,0 +1,17 @@
+Reported Problem detail और status
+
+एक reported problem पूरे detail page के रूप में खुलती है। आप देखेंगे कि message, reporter block, कहाँ हुआ इसकी जानकारी device, app version और screen के साथ, screenshots, और status control कैसे दिखते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:37 आप क्या कर सकते हैं
+1:09 MCP से कैसे करें
+1:23 समापन
+
+MCP tools: pods_reported_problem (सिर्फ़ पढ़ना), pods_set_feedback_report_status (बदलाव)
+सैंपल प्रॉम्प्ट: "Set reported problem <id> to In review. Reason: reproducing on Android."
+
+#Duncit #Support #reportedproblems #detail #status #device

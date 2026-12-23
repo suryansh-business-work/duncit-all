@@ -113,6 +113,7 @@ function LearningsReel() {
           cards={feed.rows}
           topicLabels={topicLabels}
           options={options}
+          language={feed.filters.language}
           onNearEnd={() => { feed.loadMore().catch(() => undefined); }}
           onLike={(card) => { actions.like(card).catch(() => undefined); }}
           onComments={setCommentsFor}

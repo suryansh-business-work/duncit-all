@@ -1,0 +1,49 @@
+{
+  "id": "FIN-027",
+  "lang": "en",
+  "duration": 123.43,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 18.94,
+      "text": "This is one failed payment case. At the top are the reference, status chips, the buyer and the amount, with the Refund and Re-verify buttons. Then the AI recommendation card."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.61,
+      "end": 31.25,
+      "text": "Why does it exist? Reading every log takes time. The AI gives a fast first opinion with reasons, so you start from a view and not from zero."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.91,
+      "end": 41.98,
+      "text": "Finance managers use it. It is advice only. You decide, and the refund still checks Razorpay before any money moves."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 42.65,
+      "end": 94.36,
+      "text": "The chips show the case state. Next to them are the buyer, and the amount. Under the buttons, a line explains what Refund will do here: it asks Razorpay first, and only sends back money Razorpay captured that no booking used. In the AI recommendation card, the button Get AI recommendation asks the AI to read this case and Razorpay live answer. It then writes one of three outcomes: Refund, Do not refund, or Needs review, with its reasons, and a flag if the case has changed since. This case has none yet, and we do not press the button, because it spends AI usage. Under it are Relevant links: Payment trace, the payment log, pod finance, the Razorpay payment and order, and the member in the admin."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 95.02,
+      "end": 113.44,
+      "text": "The MCP way: ask Claude to summarise a failed payment and to wait for your yes, because it costs AI usage. Reading the case uses finance_failed_payment. The summary itself is finance_summarize_failed_payment, a write that needs a reason."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 115.1,
+      "end": 122.53,
+      "text": "Next, Failed Payment Detail: evidence, verification and timeline. Thanks for watching."
+    }
+  ]
+}

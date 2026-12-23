@@ -1,0 +1,159 @@
+{
+  "id": "FIN-011",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Pod settlements and payout cycles"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Payment Release is the queue where payouts of completed pods wait for a person to approve them. This video explains the Pod, Payouts, Total requested, Proof, Status and Actions columns, the payout kinds, and who can approve (finance managers) and who can only look (analysts).",
+  "covers": [
+    {
+      "topic": "What the approval queue is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why nothing is paid without a person",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who approves and who only looks",
+      "start": 30.3,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Read the queue",
+      "start": 41.2,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_pod_payment_releases_table",
+      "start": 74.5,
+      "time": "1:14",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 98.97,
+  "title": "Payment Release: the approval queue",
+  "description": "Payment Release is the queue where payouts of completed pods wait for a person to approve them. This video explains the Pod, Payouts, Total requested, Proof, Status and Actions columns, the payout kinds, and who can approve (finance managers) and who can only look (analysts).",
+  "labels": [
+    "Finance",
+    "payment release",
+    "approval queue",
+    "payouts",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.18,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 30.02,
+      "time": "0:30",
+      "title": "Who uses it"
+    },
+    {
+      "start": 40.86,
+      "time": "0:40",
+      "title": "What you can do"
+    },
+    {
+      "start": 74.2,
+      "time": "1:14",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 90.87,
+      "time": "1:30",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_pod_payment_releases_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_payment_release_requests",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show payment-release requests that are still pending, grouped by payout kind.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-011.en.1080p.mp4",
+    "FIN-011.en.720p.mp4",
+    "FIN-011.en.480p.mp4",
+    "FIN-011.en.360p.mp4",
+    "FIN-011.en.srt",
+    "FIN-011.en.vtt",
+    "FIN-011.en.transcript.txt",
+    "FIN-011.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-011.en.1080p.mp4",
+      "bytes": 9486133
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-011.en.720p.mp4",
+      "bytes": 4731583
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-011.en.480p.mp4",
+      "bytes": 2817529
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-011.en.360p.mp4",
+      "bytes": 1859014
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:23:30.684Z",
+  "playlist_dir": "C-pod-settlements-and-payout-cycles"
+}

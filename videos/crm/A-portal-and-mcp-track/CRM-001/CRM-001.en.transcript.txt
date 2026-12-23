@@ -1,0 +1,25 @@
+CRM Portal tour: sign in, roles and the sidebar
+CRM-001 · EN
+
+[0:05] What it is
+Welcome to the Duncit CRM Portal. This is the staff workspace at crm.duncit.com, where every venue lead, host lead, call, WhatsApp message and pipeline report lives in one place.
+
+[0:20] Why it exists
+Why does it exist? Before this, sales, onboarding and support kept their own sheets and chat threads. Now everyone works the same leads, sees the same history, and nothing gets lost between teams.
+
+[0:36] Who uses it
+Who uses it? Duncit staff with the CRM manager or super admin role. Access is checked on the server, so anyone without that role is turned away at sign in with an access denied message.
+
+[0:51] What you can do
+Now let's sign in as a CRM manager. Type your Duncit email and password, or use a one time code, press the arrow, and you land on the Dashboard.
+This is the Dashboard: your recent activity, lead counts and the pipeline charts. The sidebar on the left holds everything, in nine groups.
+Leads holds the Venue, Host, Ecomm, Creator and Community leads, plus Lead Research, Quality Analytics, the Leads Dashboard and the Funnel.
+Tools has the WhatsApp lead generator, WhatsApp groups, the email verifier and Move leads. Reminders is your follow up calendar. Data manages services and venue options. Then come Email Templates, AI Call Prompts and Settings, where lead quality and stages are set.
+At the bottom, CRM Mobile App lets you download the Android app, which does the same work on your phone. On top, the header has search, staff chat, the apps drawer and the colour theme.
+Click your name to open Profile, where you manage your account and sign out.
+
+[2:09] Do it with MCP
+Finally, the MCP way. Connect the Duncit connector in Claude or ChatGPT and ask in plain words: who am I on Duncit, and which CRM tools can I use? The assistant runs mcp_whoami and mcp_list_tools. Both only read, so nothing changes, and you see your own roles and allowed tools. Every other tool follows the same rules as this portal.
+
+[2:38] Outro
+Next, the shell tools. Thanks for watching.

@@ -4,6 +4,7 @@
  * down — and the Pods console pages behind each number.
  */
 import { Types } from 'mongoose';
+import { PodModel } from '@modules/pods/pod/pod.model';
 import { PodAuditLogModel } from '@modules/pods/podAudit/podAudit.model';
 import { venueAnalytics } from '../../entity/venues.analytics';
 import { resolveWindow } from '../../entity/window';
@@ -75,5 +76,36 @@ describe('venueAnalytics — how slot requests ended', () => {
     expect(slices(page, 'ven_request_outcomes')).toEqual({ APPROVED: 0, DECLINED: 0, HOST_DECLINED: 0, EXPIRED: 0 });
     expect(kpi(page, 'ven_approval_rate')).toMatchObject({ value: 0, previous: 0 });
     expect(kpi(page, 'ven_decision_time')?.value).toBe(0);
+  });
+});
+
+describe('venueAnalytics — test events', () => {
+  const venueId = new Types.ObjectId();
+  const seed = (over: Record<string, unknown>) =>
+    PodModel.create({
+      pod_id: `va-${new Types.ObjectId().toString()}`,
+      pod_title: 'Pod',
+      club_id: new Types.ObjectId(),
+      pod_description: 'desc',
+      pod_type: 'PAID',
+      pod_date_time: ago(2),
+      pod_end_date_time: ago(1),
+      is_active: true,
+      venue_id: venueId,
+      venue_approval_status: 'APPROVED',
+      ...over,
+    } as never);
+
+  it('leaves them out of pods held, slot requests and cancellations', async () => {
+    await seed({});
+    await seed({ deleted_at: ago(1) });
+    await seed({ is_test: true });
+    await seed({ is_test: true, deleted_at: ago(1) });
+
+    const page = await venueAnalytics(resolveWindow(30, new Date(Date.now() + 60_000)));
+
+    expect(kpi(page, 'ven_pods_held')?.value).toBe(1);
+    expect(kpi(page, 'ven_slot_requests')?.value).toBe(2);
+    expect(kpi(page, 'ven_cancellations')?.value).toBe(1);
   });
 });

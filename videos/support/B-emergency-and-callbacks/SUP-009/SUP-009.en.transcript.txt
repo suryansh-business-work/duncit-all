@@ -1,0 +1,21 @@
+Handling an SOS: call, map, acknowledge, resolve
+SUP-009 · EN
+
+[0:05] What it is
+Open any row of the SOS list and you reach the alert card. It shows who raised the alert, the alert ID and status, when it was raised, the pod with its venue and club, and the member message.
+
+[0:19] Why it exists
+The agent has to reach the member and the host fast, and leave a clear trail of what was done. Every action on this card changes the status for everyone on the team.
+
+[0:31] Who uses it
+The agent on shift uses it the moment an Active alert arrives. Managers and super admins can open it too. While an alert is Active, the card gets a red border so it cannot be missed.
+
+[0:46] What you can do
+The phone number is a tap to call link, and the host name and number sit beside it. Open in Maps shows the exact spot the alert came from. I will only point at it, because it opens a new tab.
+On an Active alert you will see two buttons. Acknowledge means someone is on it. Mark resolved closes the alert. Acknowledge only shows while the alert is Active, and Mark resolved disappears once it is resolved. This alert is already resolved, so neither button is shown.
+
+[1:22] Do it with MCP
+With MCP, one tool reads the alert, pods bouncer sos alert. Two tools change it: pods acknowledge bouncer sos and pods resolve bouncer sos. Writes need a reason, and these tools have no confirm flag, so say yes in chat before the assistant runs them.
+
+[1:45] Outro
+Thanks for watching.

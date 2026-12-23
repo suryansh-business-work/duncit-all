@@ -1,0 +1,20 @@
+Round Offs
+FIN-024 · EN
+
+[0:05] What it is
+This is Round Offs. Every bill is rounded up to the next whole rupee before coins are applied, and this page lists each payment that the rounding added something to.
+
+[0:17] Why it exists
+Why does it exist? The amounts are small, but they are money. Accountants want to see them on their own line, instead of lost inside the totals.
+
+[0:29] Who uses it
+Accountants and finance analysts use it. The page is read only, so nobody can change a round off from here.
+
+[0:38] What you can do
+Three totals sit at the top. Payments rounded is how many payments got a round off. Round off added is the total added across all of them, whatever their status. Round off collected is only for successful payments where something was really charged. Below, the table gives the time, the IDs, the customer, and the Source, such as a pod booking, the Pod Shop cart, the pet store, or a gift card. Then Amount before round off, the Round off itself, the Total charged, and the Status. A refunded payment still counts in the first two totals, but not in collected.
+
+[1:21] Do it with MCP
+The MCP way: ask Claude how much round off was collected this month, by source. It runs finance_payment_round_offs_table, read only, and gives the same three totals.
+
+[1:35] Outro
+Next, Payment Trace: find any payment by ID. Thanks for watching.

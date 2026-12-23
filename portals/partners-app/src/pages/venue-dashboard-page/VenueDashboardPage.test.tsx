@@ -41,11 +41,15 @@ const stats = {
   },
 };
 
+const events = {
+  venuePodsSummary: { __typename: 'VenuePodSummary', events_conducted: 7, upcoming: 2, ongoing: 0 },
+};
+
 const mount = (venues: unknown[], answers: Record<string, ScriptedAnswer> = {}, sent: SentOperation[] = []) =>
   renderWithProviders(<VenueDashboardPage />, {
     route: '/venues/dashboard',
     link: scriptedLink(
-      { MyVenues: shapeOf(MY_VENUES, { myVenues: venues }), VenueOwnerStats: stats, ...answers },
+      { MyVenues: shapeOf(MY_VENUES, { myVenues: venues }), VenueOwnerStats: stats, VenueEventFigures: events, ...answers },
       sent,
     ),
   });
@@ -58,6 +62,8 @@ describe('VenueDashboardPage', () => {
     expect(screen.getByTestId('publish-card').textContent).toBe('VENUE:v1:Cafe Mocha');
     expect(screen.getByTestId('upcoming').textContent).toBe('v1|false');
     await waitFor(() => expect(sent.filter((op) => op.name === 'VenueOwnerStats').at(-1)?.variables).toEqual({ venue_id: 'v1' }));
+    await waitFor(() => expect(screen.getByTestId('venue-events-conducted').textContent).toContain('7'));
+    expect(sent.filter((op) => op.name === 'VenueEventFigures').at(-1)?.variables).toEqual({ venue_id: 'v1' });
   });
 
   it('offers the public page of an approved venue that has no name yet under an empty title', async () => {

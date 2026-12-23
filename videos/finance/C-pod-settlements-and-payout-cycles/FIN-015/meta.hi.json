@@ -1,0 +1,160 @@
+{
+  "id": "FIN-015",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "पॉड सेटलमेंट और पेआउट साइकल"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "Payout Cycles वह ग्लोबल शेड्यूल है जो तय करता है कि अप्रूव हो चुके venue और host पेआउट कब भेजे जाएँ। इस वीडियो में Venue payout और Host payout मोड (Immediate, Weekly, Month end), हर मोड का मतलब और Save cycle बटन दिखाया गया है, जिसे लाइव पोर्टल पर कभी दबाया नहीं गया।",
+  "covers": [
+    {
+      "topic": "Payout Cycles पेज क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "एक ही सेटिंग क्यों",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "इसे कौन बदल सकता है",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "मोड और Save cycle",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_finance_settings",
+      "start": 71.9,
+      "time": "1:11",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 100.57,
+  "title": "Payout Cycles: इमीडिएट, वीकली और मंथ एंड",
+  "description": "Payout Cycles वह ग्लोबल शेड्यूल है जो तय करता है कि अप्रूव हो चुके venue और host पेआउट कब भेजे जाएँ। इस वीडियो में Venue payout और Host payout मोड (Immediate, Weekly, Month end), हर मोड का मतलब और Save cycle बटन दिखाया गया है, जिसे लाइव पोर्टल पर कभी दबाया नहीं गया।",
+  "labels": [
+    "Finance",
+    "payout cycles",
+    "schedule",
+    "venue payout",
+    "host payout",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.11,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.34,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.91,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 71.61,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 93.12,
+      "time": "1:33",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_finance_settings",
+      "mode": "R"
+    },
+    {
+      "name": "finance_update_finance_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "What are the current venue and host payout modes? Do not change anything.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-015.hi.1080p.mp4",
+    "FIN-015.hi.720p.mp4",
+    "FIN-015.hi.480p.mp4",
+    "FIN-015.hi.360p.mp4",
+    "FIN-015.hi.srt",
+    "FIN-015.hi.vtt",
+    "FIN-015.hi.transcript.txt",
+    "FIN-015.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-015.hi.1080p.mp4",
+      "bytes": 9922318
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-015.hi.720p.mp4",
+      "bytes": 4901132
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-015.hi.480p.mp4",
+      "bytes": 2904652
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-015.hi.360p.mp4",
+      "bytes": 1907645
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Save cycle was not pressed on production: it changes when every future payout is sent. The Weekly and Month end options (day and time pickers) are explained by voice only. Record them on staging if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:17:12.914Z",
+  "playlist_dir": "C-pod-settlements-and-payout-cycles"
+}

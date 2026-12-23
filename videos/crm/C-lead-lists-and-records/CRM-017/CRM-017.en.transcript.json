@@ -1,0 +1,63 @@
+{
+  "id": "CRM-017",
+  "lang": "en",
+  "duration": 100.17,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 15.66,
+      "text": "These are the other eleven sections of the venue form, from Availability to Internal Lead Tracking. Most are optional, so fill what you know."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.32,
+      "end": 22.61,
+      "text": "Commercial terms and ownership are captured at the start, so nobody has to ask the venue again."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.26,
+      "end": 26.92,
+      "text": "Sales finishing a venue record before the first call."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.58,
+      "end": 41.23,
+      "text": "Availability holds the days, time slots and booking notice. Commercial holds the pricing model, expected charges and security deposit. Amenities lists what the venue offers."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.89,
+      "end": 52.55,
+      "text": "Media takes the brochure, a logo and images. Website and Social hold the links. Services Offered tags what the venue can do."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 54.35,
+      "end": 73.17,
+      "text": "Linked Host Leads connects hosts to this venue. Logo and Tags, and Custom Fields, are for extras. Internal Lead Tracking holds status, priority, source and the owner. Create saves; Create and Continue saves and stays on the lead."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 73.83,
+      "end": 90.57,
+      "text": "With MCP, ask which extra fields a venue lead can have. The assistant reads them with crm_crm_dynamic_fields. Creating the lead uses crm_create_venue_lead, which needs the same required fields as the form."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 92.23,
+      "end": 99.27,
+      "text": "Next, Create and Continue, Cancel, the duplicate check and delete. Thanks for watching."
+    }
+  ]
+}

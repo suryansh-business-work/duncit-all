@@ -1,0 +1,63 @@
+{
+  "id": "PAR-003",
+  "lang": "hi",
+  "duration": 95.28,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.06,
+      "text": "यह Host Studio है, उन लोगों की जगह जो Duncit पर pods चलाते हैं। इसका Options पेज हर host tool को एक list में रखता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.72,
+      "end": 28.68,
+      "text": "यह क्यों है? एक host pods बनाता है, venues और members को जवाब देता है, और payment पाता है। यहाँ यह सब एक click दूर है, member app में ढूँढने की ज़रूरत नहीं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.33,
+      "end": 40.08,
+      "text": "Approved hosts इसे हर हफ़्ते इस्तेमाल करते हैं। जो अभी host नहीं है, उसे sidebar में Be a Host दिखता है, जहाँ से apply करने का रास्ता खुलता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.74,
+      "end": 53.72,
+      "text": "Pods में Create a Pod, Your Pods, Requested Pods, Draft Pods और Auto Pods हैं। Requests में venues के pod requests, members के event requests और change requests हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 54.38,
+      "end": 67.16,
+      "text": "Profile में आपका public host page, banner kit, banners और आपकी categories हैं। Finance में Host Share है, यानी हर पूरे हुए pod से आपका payout, और Withdrawal।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 67.81,
+      "end": 75.75,
+      "text": "शुरू करने का सबसे तेज़ तरीका Create a Pod है। यह आपके pods पेज को new pod form के साथ खोलता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 76.41,
+      "end": 89.01,
+      "text": "MCP से पूछिए: मेरा host status क्या है और कौन से pods आने वाले हैं? Assistant hosts my host और pods my host pods चलाता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 90.68,
+      "end": 92.78,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

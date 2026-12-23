@@ -1,0 +1,159 @@
+{
+  "id": "CRM-014",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Lead lists and records"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Nearby leads panel: My location or A city or area, radius 1 to 50 km, nearest first.",
+  "covers": [
+    {
+      "topic": "Nearby leads: what it does",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Panel: My location or a city or area",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Radius 1 to 50 km and Find leads",
+      "start": 41.6,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: leads near a place",
+      "start": 57.7,
+      "time": "0:57",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 80.83,
+  "title": "Nearby search: find leads near me or near a place",
+  "description": "The Nearby leads button opens a small panel: search around your own location or a city or area, pick a radius from 1 to 50 km, and the list shows the nearest leads first. This video opens the panel and explains each choice; no search is run, so no location is shared.",
+  "labels": [
+    "CRM",
+    "Venue Leads",
+    "nearby",
+    "radius",
+    "location",
+    "distance",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.06,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.33,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.46,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 57.43,
+      "time": "0:57",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 74.02,
+      "time": "1:14",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_venue_leads",
+      "mode": "R"
+    },
+    {
+      "name": "search_crm_leads",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show venue leads within 3 km of Gomti Nagar, nearest first.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-014.en.1080p.mp4",
+    "CRM-014.en.720p.mp4",
+    "CRM-014.en.480p.mp4",
+    "CRM-014.en.360p.mp4",
+    "CRM-014.en.srt",
+    "CRM-014.en.vtt",
+    "CRM-014.en.transcript.txt",
+    "CRM-014.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-014.en.1080p.mp4",
+      "bytes": 9500384
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-014.en.720p.mp4",
+      "bytes": 4651341
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-014.en.480p.mp4",
+      "bytes": 2658945
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-014.en.360p.mp4",
+      "bytes": 1762351
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. The panel is opened but Find leads is not pressed: the search asks the browser for a location or looks the place up on the map service, so no result list is shown. The Distance column is described, not shown.",
+    "needs_decision: the exact MCP argument for a nearby search was not verified against the live catalog, so the sample card names crm_venue_leads and search_crm_leads only."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:22:14.013Z",
+  "playlist_dir": "C-lead-lists-and-records"
+}

@@ -39,7 +39,7 @@ const position = overlay ? 'fixed inset-x-0 top-[var(--wx-top,0px)]' : 'sticky t
 >
   <nav
     data-wx-anchor="HEADER"
-    class="site-pill pointer-events-auto relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 rounded-full border border-line bg-surface/80 pr-2 pl-2 shadow-soft backdrop-blur-xl backdrop-saturate-150 sm:pl-3"
+    class="site-pill pointer-events-auto relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 rounded-full border-2 border-ink bg-cream/95 pr-2 pl-2 shadow-soft backdrop-blur-xl sm:pl-3"
     aria-label={siteConfig.brand.name}
   >
     <div class="flex min-w-0 items-center gap-2">
@@ -62,7 +62,7 @@ const position = overlay ? 'fixed inset-x-0 top-[var(--wx-top,0px)]' : 'sticky t
           <SmartLink
             href={link.href}
             label={link.label}
-            class="rounded-full px-3.5 py-2.5 text-sm font-semibold text-ink-soft transition hover:bg-primary-light hover:text-ink"
+            class="rounded-full px-3.5 py-2.5 text-sm font-semibold text-ink transition hover:bg-primary-light"
           >
             {link.label}
           </SmartLink>

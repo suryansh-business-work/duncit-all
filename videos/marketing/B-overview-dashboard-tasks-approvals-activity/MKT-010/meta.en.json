@@ -1,0 +1,171 @@
+{
+  "id": "MKT-010",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "Approvals lists the runs that wait for a person: an editor's post or an agent step that its policy says a person must check. Managers approve, reject with a note, or ask for changes. Ad requests have their own queue.",
+  "covers": [
+    {
+      "topic": "What Approvals is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: editors and agents prepare, a manager decides",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: marketing managers and super admins only",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Cards, the runs table and Ad requests",
+      "start": 35,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "Approve, reject with a note, or request changes",
+      "start": 50.6,
+      "time": "0:50",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: runs table, run, decide run (confirm)",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 98.03,
+  "title": "Approvals: approve, reject or request changes on a run",
+  "description": "Approvals lists the runs that wait for a person: an editor's post or an agent step that its policy says a person must check. Managers approve, reject with a note, or ask for changes. Ad requests have their own queue.",
+  "labels": [
+    "Marketing",
+    "approvals",
+    "managers",
+    "runs",
+    "overview"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.46,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26.49,
+      "time": "0:26",
+      "title": "Who uses it"
+    },
+    {
+      "start": 34.71,
+      "time": "0:34",
+      "title": "What you can do"
+    },
+    {
+      "start": 66,
+      "time": "1:06",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 90.03,
+      "time": "1:30",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_marketing_runs_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_marketing_run",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_decide_marketing_run",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List runs waiting for approval and summarise each. Do not decide yet.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-010.en.1080p.mp4",
+    "MKT-010.en.720p.mp4",
+    "MKT-010.en.480p.mp4",
+    "MKT-010.en.360p.mp4",
+    "MKT-010.en.srt",
+    "MKT-010.en.vtt",
+    "MKT-010.en.transcript.txt",
+    "MKT-010.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-010.en.1080p.mp4",
+      "bytes": 16921518
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-010.en.720p.mp4",
+      "bytes": 7554402
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-010.en.480p.mp4",
+      "bytes": 4095345
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-010.en.360p.mp4",
+      "bytes": 2595150
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "No run was waiting for approval on production, and deciding is a write: Approve, Reject and Request changes are explained, not pressed."
+  ],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:24:39.893Z",
+  "playlist_dir": "B-overview-dashboard-tasks-approvals-activity"
+}

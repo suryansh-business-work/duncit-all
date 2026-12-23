@@ -1,0 +1,177 @@
+{
+  "id": "MKT-001",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal and MCP track"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "A first look at the Duncit Marketing Portal, the staff console for social posts, direct messages, campaigns, reels, competitors, ads, links and analytics. You will see who can sign in, how to sign in, the thirteen sidebar groups a marketing manager sees, the badges and the alert bell, and your Profile.",
+  "covers": [
+    {
+      "topic": "What the Marketing Portal is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one console for marketing",
+      "start": 21.8,
+      "time": "0:21",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who can sign in: super admin, marketing manager, marketing editor",
+      "start": 39,
+      "time": "0:38",
+      "seg": "s03"
+    },
+    {
+      "topic": "Sign in with email and password",
+      "start": 56.5,
+      "time": "0:56",
+      "seg": "s04"
+    },
+    {
+      "topic": "The thirteen sidebar groups (Expand all)",
+      "start": 68.6,
+      "time": "1:08",
+      "seg": "s05"
+    },
+    {
+      "topic": "Badges, the alert bell and search",
+      "start": 85.7,
+      "time": "1:25",
+      "seg": "s06"
+    },
+    {
+      "topic": "Profile: access roles, security and log out",
+      "start": 100.7,
+      "time": "1:40",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: none for sign in; next videos connect the connector",
+      "start": 112.7,
+      "time": "1:52",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 144.23,
+  "title": "Marketing Portal tour: sign in, roles and the manager sidebar",
+  "description": "A first look at the Duncit Marketing Portal, the staff console for social posts, direct messages, campaigns, reels, competitors, ads, links and analytics. You will see who can sign in, how to sign in, the thirteen sidebar groups a marketing manager sees, the badges and the alert bell, and your Profile.",
+  "labels": [
+    "Marketing",
+    "portal tour",
+    "sign in",
+    "roles",
+    "sidebar",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 21.51,
+      "time": "0:21",
+      "title": "Why it exists"
+    },
+    {
+      "start": 38.69,
+      "time": "0:38",
+      "title": "Who uses it"
+    },
+    {
+      "start": 56.18,
+      "time": "0:56",
+      "title": "What you can do"
+    },
+    {
+      "start": 112.35,
+      "time": "1:52",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 135.47,
+      "time": "2:15",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Who am I in Duncit and which Marketing tools can I use?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-001.en.1080p.mp4",
+    "MKT-001.en.720p.mp4",
+    "MKT-001.en.480p.mp4",
+    "MKT-001.en.360p.mp4",
+    "MKT-001.en.srt",
+    "MKT-001.en.vtt",
+    "MKT-001.en.transcript.txt",
+    "MKT-001.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-001.en.1080p.mp4",
+      "bytes": 21496222
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-001.en.720p.mp4",
+      "bytes": 10131252
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-001.en.480p.mp4",
+      "bytes": 5599339
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-001.en.360p.mp4",
+      "bytes": 3573683
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "Signed in with the same login API call the form sends: pressing the form button on production opens the Security Verification step, which submits consent and location (a write).",
+    "The alert bell was pointed at, not opened: opening it marks alerts seen (a write) and shows people's own words."
+  ],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T14:36:51.050Z",
+  "playlist_dir": "A-portal-and-mcp-track"
+}

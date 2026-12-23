@@ -47,6 +47,7 @@ const makeMessages = (t: Translate): StoreListingMessages => ({
   copyrightNoUrl: t('tech.storeListing.copyrightNoUrl'),
   invalidUrl: t('tech.storeListing.invalidUrl'),
   invalidEmail: t('tech.storeListing.invalidEmail'),
+  invalidPhone: t('tech.storeListing.invalidPhone'),
   tooFewImages: (min) => t('tech.storeListing.tooFewImages', { vars: { min: String(min) } }),
   tooManyImages: (max) => t('tech.storeListing.tooManyImages', { vars: { max: String(max) } }),
 });

@@ -1,0 +1,63 @@
+{
+  "id": "MKT-009",
+  "lang": "hi",
+  "duration": 101.66,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 12.87,
+      "text": "My Tasks आपकी निजी queue है: जो आपके इंतज़ार में है, और आपके अपने runs जो अभी चल रहे हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.53,
+      "end": 23.81,
+      "text": "क्यों? ताकि कुछ भी बिना देखे न रुके। कोई approval या failed run यहाँ दिख जाता है, चाहे आप Activity कभी न खोलें।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.47,
+      "end": 29.21,
+      "text": "Editors और managers इसे हर सुबह Dashboard के ठीक बाद देखते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.86,
+      "end": 48.22,
+      "text": "तीन cards: approvals waiting, my runs in flight, और failed this week। कोई card चुनिए और वह पूरी लिस्ट खुल जाती है जिसे वह गिनता है। नीचे की table में सिर्फ़ आपके queued, running या approval वाले runs हैं, और legend हर status समझाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.87,
+      "end": 61.33,
+      "text": "Start tour तीन steps में पूरा पेज समझाता है। जब आपका कोई run लिस्ट में हो, उसकी row खोलकर हर step देखिए, उसे cancel कीजिए, या failed होने पर retry कीजिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 61.98,
+      "end": 74.08,
+      "text": "Header में bell पिछले सात दिनों की घटनाएँ जमा करती है, आवाज़ के साथ, और आप चुन सकते हैं कि कौन सी तरह की दिखें। इसे खोलते ही नई वाली seen हो जाती हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 74.74,
+      "end": 92,
+      "text": "MCP से पूछिए: Marketing में मेरे लिए क्या pending है? असिस्टेंट marketing_marketing_runs_table, marketing_marketing_run_summary और marketing_marketing_alerts पढ़ता है। Alerts को seen करना या alert settings सेव करना बदलाव है, reason चाहिए।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 93.65,
+      "end": 100.76,
+      "text": "अगले वीडियो में Approvals: run को approve, reject या changes माँगें। धन्यवाद।"
+    }
+  ]
+}

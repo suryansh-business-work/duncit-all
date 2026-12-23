@@ -1,0 +1,49 @@
+{
+  "id": "FIN-022",
+  "lang": "en",
+  "duration": 118.29,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 17.69,
+      "text": "Further down the detail page you find what the system did after the money arrived. First a table called The payment itself, then Pipeline steps, then what checkout created."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.35,
+      "end": 28.41,
+      "text": "Why does it exist? When a booking looks stuck, finance can see which step did not complete, and repair it, without waiting for an engineer."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.06,
+      "end": 37.31,
+      "text": "Finance managers fix stuck bookings. Analysts can read every step, but the retry buttons are for managers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.97,
+      "end": 91.42,
+      "text": "The first table, The payment itself, lists what every checkout produces: the payment record, the invoice number, the coupon, coins spent and earned back, marketing attribution, and the receipt. Each row shows Created, Skipped or Not applicable, with a reference. Below it, Pipeline steps is a timeline with a time on every step. Done, Skipped, and the reason for a skip. Then the tabs Pod, Products and Gift card show what the checkout created for that kind of purchase. This one bought a product, so the Products tab holds the order. If a step fails, it shows an error icon, and a Retry button appears for that step, with Retry all above. A retry needs a reason. This payment had nothing to retry."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 92.08,
+      "end": 108.98,
+      "text": "The MCP way: ask Claude which steps failed on a payment, and tell it not to retry yet. It runs finance_payment_detail, read only. Retrying uses finance_retry_payment_steps, a write that needs a reason."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 110.65,
+      "end": 117.39,
+      "text": "Next, Payment Detail: the refund section and Refund to Source. Thanks for watching."
+    }
+  ]
+}

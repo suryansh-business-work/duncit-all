@@ -36,7 +36,8 @@ export type NavTarget =
         | 'WhatsAppGenerator'
         | 'WaGroups'
         | 'EmailTemplates'
-        | 'EmailTemplateSettings';
+        | 'EmailTemplateSettings'
+        | 'Notetaker';
     }
   | { type: 'leads'; kind: LeadKind }
   | { type: 'options'; group: ManagedOptionGroup };
@@ -196,6 +197,12 @@ export const CRM_NAV: readonly NavItem[] = [
     labelKey: 'shell.nav.reminders',
     icon: m('calendar-month'),
     target: { type: 'tab', tab: 'Reminders' },
+  },
+  {
+    key: 'notetaker',
+    labelKey: 'shell.nav.crmNoteTaker',
+    icon: m('event-note'),
+    target: { type: 'screen', screen: 'Notetaker' },
   },
   {
     key: 'data',

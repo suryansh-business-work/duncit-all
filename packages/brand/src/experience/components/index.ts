@@ -8,6 +8,7 @@ import { floatingButton, slideInCard, stickyBottomBar } from './floating';
 import { heroBanner, videoHero } from './hero';
 import { landingPage } from './landing';
 import { accentColors, logoVariant, themeOverride } from './theme';
+import { offerStrip, pageBanner } from './website-banners';
 
 /** A component by type; by type and place where the place decides what it looks like. */
 const COMPONENTS: Readonly<Record<string, Draw>> = {
@@ -56,6 +57,9 @@ const COMPONENTS: Readonly<Record<string, Draw>> = {
   OCCASION_CTA: inlineButton,
   'OCCASION_CTA@FLOATING': floatingButton,
   CELEBRATION_PAGE: landingPage,
+  // Website portal › Banners
+  OFFER_STRIP: offerStrip,
+  PAGE_BANNER: pageBanner,
 };
 
 const DRAWN: ReadonlyMap<string, Draw> = new Map(Object.entries(COMPONENTS));

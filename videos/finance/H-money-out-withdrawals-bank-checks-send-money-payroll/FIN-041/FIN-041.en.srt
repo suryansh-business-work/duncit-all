@@ -1,0 +1,112 @@
+1
+00:00:05,857 --> 00:00:07,845
+This is Withdrawal Settings.
+
+2
+00:00:08,507 --> 00:00:13,525
+It has one card for each role,
+host, venue owner, e-commerce brand and
+
+3
+00:00:13,545 --> 00:00:18,100
+club admin, and each holds the minimum
+balance that role must reach before
+
+4
+00:00:18,120 --> 00:00:19,432
+raising a withdrawal.
+
+5
+00:00:20,226 --> 00:00:21,813
+Why does it exist?
+
+6
+00:00:22,476 --> 00:00:25,151
+Every payout has a cost and some work.
+
+7
+00:00:25,814 --> 00:00:30,826
+A minimum stops tiny withdrawals that cost
+more to process than they are worth.
+
+8
+00:00:31,627 --> 00:00:34,352
+Finance managers change the settings.
+
+9
+00:00:35,015 --> 00:00:36,752
+Analysts can read them.
+
+10
+00:00:37,529 --> 00:00:41,759
+Each card has a field called Minimum
+Withdrawal Amount, in rupees,
+
+11
+00:00:41,779 --> 00:00:43,517
+and its own Save button.
+
+12
+00:00:44,179 --> 00:00:48,446
+Each role is saved on its own,
+so changing one leaves the other three
+
+13
+00:00:48,467 --> 00:00:49,404
+untouched.
+
+14
+00:00:50,067 --> 00:00:53,267
+The text under the field says what the
+number means.
+
+15
+00:00:53,929 --> 00:00:58,959
+For example, a host can only raise a
+withdrawal once their withdrawable balance
+
+16
+00:00:58,979 --> 00:01:00,467
+reaches this amount.
+
+17
+00:01:01,129 --> 00:01:05,909
+One more rule matters: the floor is read
+when a withdrawal is raised and never read
+
+18
+00:01:05,929 --> 00:01:11,066
+again, so editing a value here never
+blocks a request that is already pending.
+
+19
+00:01:11,729 --> 00:01:14,904
+We only point at Save, and never press it.
+
+20
+00:01:15,640 --> 00:01:21,390
+The MCP way: ask Claude what the minimum
+withdrawal is for each role right now.
+
+21
+00:01:22,015 --> 00:01:25,553
+It runs finance_withdrawal_minimums,
+read only.
+
+22
+00:01:26,227 --> 00:01:28,152
+Changing it uses
+finance_update_withdrawal_minimums,
+
+23
+00:01:29,740 --> 00:01:31,215
+which needs your yes.
+
+24
+00:01:33,019 --> 00:01:36,719
+Next, Bank Verification:
+the Rs 1 check.
+
+25
+00:01:37,394 --> 00:01:38,832
+Thanks for watching.

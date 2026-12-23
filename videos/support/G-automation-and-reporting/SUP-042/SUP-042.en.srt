@@ -1,0 +1,85 @@
+1
+00:00:05,846 --> 00:00:08,646
+Click a row, and the report opens in full.
+
+2
+00:00:09,309 --> 00:00:13,364
+At the top are the report number and its
+status, then the category,
+
+3
+00:00:13,384 --> 00:00:15,933
+the surface and the message the member
+wrote.
+
+4
+00:00:16,738 --> 00:00:21,318
+The page holds enough context to reproduce
+the problem without asking the member
+
+5
+00:00:21,338 --> 00:00:26,688
+again: what happened, on which device,
+in which version, on which screen.
+
+6
+00:00:27,482 --> 00:00:30,832
+An agent or a manager opens it while
+triaging.
+
+7
+00:00:31,495 --> 00:00:35,732
+The reporter details come from the
+signed-in account, and are blurred here.
+
+8
+00:00:36,524 --> 00:00:41,179
+Where it happened lists the surface,
+the app version, the device and operating
+
+9
+00:00:41,199 --> 00:00:45,687
+system, the model and screen size,
+and the screen the member was on.
+
+10
+00:00:46,324 --> 00:00:50,499
+This test report came from the web,
+so there is no app version.
+
+11
+00:00:51,302 --> 00:00:55,619
+Further down are the screenshots,
+and a warning when the alert did not reach
+
+12
+00:00:55,640 --> 00:00:56,540
+Slack.
+
+13
+00:00:57,015 --> 00:01:02,852
+A status control moves the report between
+Open, In review, Resolved and Closed.
+
+14
+00:01:03,502 --> 00:01:07,502
+I only read it here, because a status
+change is a write.
+
+15
+00:01:08,306 --> 00:01:14,411
+With MCP, pods reported problem reads one
+report, and pods set feedback report
+
+16
+00:01:14,431 --> 00:01:16,556
+status changes its status.
+
+17
+00:01:17,219 --> 00:01:20,944
+The change needs a reason that is saved in
+the activity log.
+
+18
+00:01:22,752 --> 00:01:24,190
+Thanks for watching.

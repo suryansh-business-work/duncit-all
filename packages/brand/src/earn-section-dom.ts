@@ -68,7 +68,10 @@ const saveDismissed = (): void => {
 /**
  * The floating "Earn with Duncit" pill: slides in once the visitor is past the
  * hero, steps aside while the section itself is on screen, and stays closed for
- * the rest of the visit once dismissed.
+ * the rest of the visit once dismissed. Its arrow points the way to the
+ * section: down while it is still ahead, up once the visitor has scrolled past
+ * it (data-direction="up"). The observer already reports which edge the section
+ * left by, so the scroll handler never measures the page.
  */
 export function mountEarnPill(pill: HTMLElement, section: HTMLElement, config: EarnSection): void {
   if (!config.enabled || !config.floating_enabled || readDismissed()) return;
@@ -79,6 +82,8 @@ export function mountEarnPill(pill: HTMLElement, section: HTMLElement, config: E
   const update = () => pill.classList.toggle('is-visible', globalThis.scrollY > 480 && !sectionOnScreen);
   new IntersectionObserver(([entry]) => {
     sectionOnScreen = entry.isIntersecting;
+    // Off screen with its top above the viewport: the visitor scrolled past it.
+    if (!sectionOnScreen) pill.dataset.direction = entry.boundingClientRect.top < 0 ? 'up' : 'down';
     update();
   }).observe(section);
   globalThis.addEventListener('scroll', update, { passive: true });

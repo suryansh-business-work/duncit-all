@@ -1,0 +1,21 @@
+Creating a ticket for a member
+SUP-013 · EN
+
+[0:05] What it is
+At the top of the Tickets page there is a New Ticket button. It opens a dialog with a subject, a category, a description and attachments.
+
+[0:15] Why it exists
+A member who phones in, or walks up to a desk, still deserves a tracked request. Creating the ticket gives that request an ID, a status and a history.
+
+[0:27] Who uses it
+An agent who logs a phone call or a walk-in request uses it, and the ticket then follows the same queue as any other.
+
+[0:36] What you can do
+Fill the Subject, then pick a Category. The Description is a rich text box with a formatting bar, and Improve with AI can polish the wording. Attach files allows up to five files.
+The Create button stays disabled until the subject and the description are filled in, so an empty ticket cannot be sent. I close the dialog with Cancel, because Create would add a real ticket.
+
+[1:04] Do it with MCP
+With MCP, support create ticket makes the same ticket. It needs a subject, a category and a description, and it needs a reason. If something is missing, the assistant asks you. It never makes values up.
+
+[1:22] Outro
+Thanks for watching.

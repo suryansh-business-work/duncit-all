@@ -1,0 +1,17 @@
+Startup Dashboard: metric Info and Settings drawers
+
+Every Startup Dashboard tile has an Info drawer that explains the metric, with its definition and formula and whether it is computed or typed in by hand, and a Settings drawer where a manual value can be edited. This video opens both drawers. It stops before Save, because the recording is on the live portal and must not change any value.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:28 Who uses it
+0:38 What you can do
+1:16 Do it with MCP
+1:40 Outro
+
+MCP tools: finance_founder_dashboard (read-only), finance_save_founder_setting (writes)
+Sample prompt: "Show how the "Conversion Rate" metric is defined. Then, only after I confirm the value 120, save it as the manual value."
+
+#Duncit #Finance #startupdashboard #infodrawer #settingsdrawer #manualvalue #MCP

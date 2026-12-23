@@ -23,10 +23,14 @@ const WEB = [
   'packages/shell/src/chrome/ProfilePage',
   'packages/shell/src/chrome/agent',
   'packages/shell/src/chrome/ask-bot',
+  // The header search: every console's header opens it, and the CRM app has the same search on a phone.
+  'packages/shell/src/chrome/global-search',
   // CRM › WhatsApp Groups renders this package's groups panel (its club panel is the Clubs console's, not CRM's).
   'packages/whatsapp-groups/src',
   // The Strategic Network tab on a venue, host or community lead.
   'packages/strategic-network/src',
+  // CRM › Note Taker and a lead's Meetings tab render this package's console and linked panel.
+  'packages/notetaker/src',
 ];
 const APP = ['app/crm-app/src'];
 

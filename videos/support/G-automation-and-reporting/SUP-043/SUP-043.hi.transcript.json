@@ -1,0 +1,56 @@
+{
+  "id": "SUP-043",
+  "lang": "hi",
+  "duration": 102.09,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.01,
+      "text": "Configure Report a Problem उस form के पीछे का settings page है जो कुछ गलत होने पर members app में भरते हैं। इसमें चार cards हैं: Categories, The prompt, Screenshots और Slack alerts।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.66,
+      "end": 27.79,
+      "text": "आप app release का इंतज़ार किए बिना categories और शब्द बदल सकते हैं। बदलाव अगली बार app खुलने पर दिखता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.44,
+      "end": 34.19,
+      "text": "इन्हें Support manager बदलता है। Agents इस form से आई reports पढ़ते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.84,
+      "end": 52.95,
+      "text": "हर category एक chip है जिसे reporter चुनता है: Bug, Idea, Question और Other। Shown switch किसी category को app से छिपाता है, उसके तहत पहले से दर्ज reports को छुए बिना। Bin एक को हटाता है, और नीचे का box नया जोड़ता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53.6,
+      "end": 80.31,
+      "text": "Prompt में सवाल, एक helper line, और न्यूनतम अक्षरों की संख्या है, यहाँ दस। Screenshots में reporters को तस्वीरें जोड़ने देने का switch और सीमा है, यहाँ पाँच। Save ही एकमात्र बटन है जो इसे लागू करता है, और शून्य categories होने पर वह disabled रहता है। उसके नीचे Slack card नई reports को channel पर भेजता है, और Send test एक sample पोस्ट करता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 80.97,
+      "end": 95.83,
+      "text": "MCP में pods report problem config categories और सीमाएँ पढ़ता है। Pods update report problem config उन्हें हर member के लिए बदलता है, इसलिए उसे reason चाहिए और असिस्टेंट पहले चैट में आपसे पूछता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 97.49,
+      "end": 99.59,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

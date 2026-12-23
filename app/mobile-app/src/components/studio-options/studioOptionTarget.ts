@@ -47,6 +47,7 @@ export const STUDIO_OPTION_ICON: Readonly<Record<StudioOptionIcon, IconName>> = 
   tables: 'table-restaurant',
   devices: 'devices',
   cameras: 'videocam',
+  reviews: 'reviews',
 };
 
 /**

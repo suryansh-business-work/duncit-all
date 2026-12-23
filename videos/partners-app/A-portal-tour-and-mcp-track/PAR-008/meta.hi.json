@@ -1,0 +1,172 @@
+{
+  "id": "PAR-008",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल टूर और MCP ट्रैक"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "एक prompt जो चार tools पढ़कर venue owner को सुबह की पूरी तस्वीर देता है: बाकी requests, आने वाली bookings, pods और earnings। यही बातें Venue Studio के चार पेजों पर होती हैं।",
+  "covers": [
+    {
+      "topic": "What the morning brief is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: skip five pages every morning",
+      "start": 17,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: owners and managers",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Source pages: dashboard and requests",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Source pages: pods and earnings",
+      "start": 43,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: venues_venue_slot_request_count, venues_my_venue_upcoming_bookings, venues_venue_pods_summary, finance_my_venue_earnings_summary",
+      "start": 61.4,
+      "time": "1:01",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 83.9,
+  "title": "Flagship prompt: venue owner का सुबह का brief",
+  "description": "एक prompt जो चार tools पढ़कर venue owner को सुबह की पूरी तस्वीर देता है: बाकी requests, आने वाली bookings, pods और earnings। यही बातें Venue Studio के चार पेजों पर होती हैं।",
+  "labels": [
+    "Partners App",
+    "MCP",
+    "venue owner",
+    "morning brief",
+    "prompt"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.65,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.5,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 31.89,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 61.08,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 78.99,
+      "time": "1:18",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_venue_slot_request_count",
+      "mode": "R"
+    },
+    {
+      "name": "venues_my_venue_upcoming_bookings",
+      "mode": "R"
+    },
+    {
+      "name": "venues_venue_pods_summary",
+      "mode": "R"
+    },
+    {
+      "name": "finance_my_venue_earnings_summary",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Give me today's brief for my venues.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-008.hi.1080p.mp4",
+    "PAR-008.hi.720p.mp4",
+    "PAR-008.hi.480p.mp4",
+    "PAR-008.hi.360p.mp4",
+    "PAR-008.hi.srt",
+    "PAR-008.hi.vtt",
+    "PAR-008.hi.transcript.txt",
+    "PAR-008.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-008.hi.1080p.mp4",
+      "bytes": 10940131
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-008.hi.720p.mp4",
+      "bytes": 5125795
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-008.hi.480p.mp4",
+      "bytes": 2916969
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-008.hi.360p.mp4",
+      "bytes": 1896598
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T10:05:07.265Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track"
+}

@@ -1,0 +1,17 @@
+Payment Release: the approval queue
+
+Payment Release is the queue where payouts of completed pods wait for a person to approve them. This video explains the Pod, Payouts, Total requested, Proof, Status and Actions columns, the payout kinds, and who can approve (finance managers) and who can only look (analysts).
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:30 Who uses it
+0:40 What you can do
+1:14 Do it with MCP
+1:30 Outro
+
+MCP tools: finance_pod_payment_releases_table (read-only), finance_payment_release_requests (read-only)
+Sample prompt: "Show payment-release requests that are still pending, grouped by payout kind."
+
+#Duncit #Finance #paymentrelease #approvalqueue #payouts #MCP

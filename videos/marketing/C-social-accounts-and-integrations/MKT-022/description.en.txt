@@ -1,0 +1,17 @@
+Mentions and Hashtags (Instagram)
+
+Social Accounts › Mentions and Hashtags: everyone who @mentioned an Instagram account of ours, with Refresh and Open on Instagram, and public posts carrying a hashtag, top or recent, searched through a connected account with a weekly limit.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:27 Who uses it
+0:31 What you can do
+1:07 Do it with MCP
+1:26 Outro
+
+MCP tools: marketing_social_mentions (read-only), marketing_social_hashtag_search (read-only)
+Sample prompt: "Show new Instagram mentions of the brand this week."
+
+#Duncit #Marketing #mentions #hashtags #Instagram #listening

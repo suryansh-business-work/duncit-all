@@ -191,6 +191,8 @@ export const clubAdminTypeDefs = /* GraphQL */ `
     club_name: String!
     bucket: VenuePodBucket!
     is_active: Boolean!
+    "Marked as a test event by staff; the summary leaves it out."
+    is_test: Boolean!
     completed_at: String
     "Set when the pod was cancelled (soft-deleted)."
     cancelled_at: String
@@ -219,6 +221,11 @@ export const clubAdminTypeDefs = /* GraphQL */ `
     "Finished (the COMPLETED bucket)."
     completed: Int!
     cancelled: Int!
+    """
+    Events really completed (submitted by the host or settled by Finance). A pod
+    whose end time merely passed is in completed but not here.
+    """
+    events_conducted: Int!
     "Capacity across non-cancelled pods."
     total_spots: Int!
     "Seats taken across non-cancelled pods (attendees + extra seats)."

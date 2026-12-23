@@ -1,0 +1,167 @@
+{
+  "id": "FIN-037",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out: विदड्रॉल, बैंक चेक, सेंड मनी, पेरोल"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Withdrawal Payments में हर pod पर hosts, venue owners, e-commerce brands और club admins द्वारा किए गए विड्रॉअल request की लिस्ट है। इस वीडियो में role फ़िल्टर, pod लिस्ट और डिटेल टेबल (withdrawer, method, role, schedule, रकम, मास्क किया अकाउंट, decision और payment की स्थिति) दिखाई गई है। नाम और बैंक जानकारी ब्लर हैं।",
+  "covers": [
+    {
+      "topic": "Withdrawal Payments क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Request pod के हिसाब से क्यों",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance manager फ़ैसला करते हैं",
+      "start": 33.7,
+      "time": "0:33",
+      "seg": "s03"
+    },
+    {
+      "topic": "Role फ़िल्टर, pod लिस्ट और डिटेल",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_pod_withdrawal_groups_table",
+      "start": 88.1,
+      "time": "1:28",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 114.2,
+  "title": "Withdrawal Payments: pods और रोल",
+  "description": "Withdrawal Payments में हर pod पर hosts, venue owners, e-commerce brands और club admins द्वारा किए गए विड्रॉअल request की लिस्ट है। इस वीडियो में role फ़िल्टर, pod लिस्ट और डिटेल टेबल (withdrawer, method, role, schedule, रकम, मास्क किया अकाउंट, decision और payment की स्थिति) दिखाई गई है। नाम और बैंक जानकारी ब्लर हैं।",
+  "labels": [
+    "Finance",
+    "withdrawals",
+    "money out",
+    "payouts",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.62,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 33.45,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 41.12,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 87.77,
+      "time": "1:27",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 106.33,
+      "time": "1:46",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_pod_withdrawal_groups_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_withdrawal_summary",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_withdrawals_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_withdrawal_requests",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which pods have pending withdrawals and from which roles?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-037.hi.1080p.mp4",
+    "FIN-037.hi.720p.mp4",
+    "FIN-037.hi.480p.mp4",
+    "FIN-037.hi.360p.mp4",
+    "FIN-037.hi.srt",
+    "FIN-037.hi.vtt",
+    "FIN-037.hi.transcript.txt",
+    "FIN-037.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-037.hi.1080p.mp4",
+      "bytes": 10738507
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-037.hi.720p.mp4",
+      "bytes": 5397390
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-037.hi.480p.mp4",
+      "bytes": 3210548
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-037.hi.360p.mp4",
+      "bytes": 2134455
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:38:36.691Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

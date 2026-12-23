@@ -10,6 +10,31 @@ export const tutorialTypeDefs = /* GraphQL */ `
     PUBLISHED
   }
 
+  "Who may watch a tutorial."
+  enum TutorialAudience {
+    "Members: the app, mWeb and duncit.com/apps."
+    PUBLIC
+    "Duncit staff only, in the Learning console, for the staff of its portal."
+    STAFF
+  }
+
+  "A jump point inside a video."
+  type TutorialChapter {
+    "Where it starts, in seconds from the beginning."
+    start_sec: Int!
+    title: String!
+  }
+
+  "A staff portal the signed-in person may watch the staff-only Learnings of."
+  type StaffLearningPortal {
+    "The portal key: crm, finance, support, marketing, onboarding, admin or partners."
+    portal: String!
+    "The console's name; the Learning console localises it by key when it can."
+    label: String
+    "Its published staff-only videos."
+    count: Int!
+  }
+
   "A topic tutorials are grouped under, managed from the Support portal."
   type TutorialTopic {
     id: ID!
@@ -19,6 +44,13 @@ export const tutorialTypeDefs = /* GraphQL */ `
     is_active: Boolean!
     created_at: String!
     updated_at: String!
+  }
+
+  "The same recording spoken in another language, on the same timeline, so a player can change the language at the playhead."
+  type TutorialAudioVersion {
+    language: TutorialLanguage!
+    video_url: String!
+    duration_sec: Int!
   }
 
   "A short how-to video members watch from the app's Tutorials menu."
@@ -31,10 +63,20 @@ export const tutorialTypeDefs = /* GraphQL */ `
     video_url: String!
     thumbnail_url: String!
     duration_sec: Int!
+    "The other languages it can be heard in; empty when it is only spoken in 'language'."
+    audio_versions: [TutorialAudioVersion!]!
     status: TutorialStatus!
     sort_order: Int!
     "The duncit.com/apps ids (duncit, venue, host, club, brand, gig) it is listed under."
     apps: [String!]!
+    "PUBLIC for members; STAFF for the Learning console only. A tutorial saved before the field reads PUBLIC."
+    audience: TutorialAudience!
+    "The staff portal key a STAFF tutorial is for (crm, finance, support, marketing, onboarding, admin, partners); null for PUBLIC."
+    portal: String
+    "The playlist it is grouped under in the Learning console; null for none."
+    playlist: String
+    "Jump points inside the video, in order; empty when it has none."
+    chapters: [TutorialChapter!]!
     like_count: Int!
     comment_count: Int!
     "Unique members who watched it."
@@ -201,6 +243,10 @@ export const tutorialTypeDefs = /* GraphQL */ `
     title: String!
     thumbnail_url: String!
     status: TutorialStatus!
+    "PUBLIC for members, STAFF for the Learning console."
+    audience: TutorialAudience!
+    "The staff portal key of a STAFF video; null for PUBLIC."
+    portal: String
     plays: Int!
     views: Int!
     likes: Int!
@@ -297,6 +343,22 @@ export const tutorialTypeDefs = /* GraphQL */ `
     page_size: Int!
   }
 
+  input TutorialAudioVersionInput {
+    "Not the tutorial's own language, and each language once."
+    language: TutorialLanguage!
+    "https link of the same recording spoken in this language, under the same rules as video_url."
+    video_url: String!
+    "Within 2 seconds of the tutorial's own length."
+    duration_sec: Int
+  }
+
+  input TutorialChapterInput {
+    "0 to the video's length (exclusive), in seconds; each chapter after the one before."
+    start_sec: Int!
+    "Up to 120 characters."
+    title: String!
+  }
+
   input TutorialInput {
     title: String!
     description: String
@@ -309,6 +371,16 @@ export const tutorialTypeDefs = /* GraphQL */ `
     sort_order: Int
     "duncit.com/apps ids to list it under; left out, an edit keeps the stored ones."
     apps: [String!]
+    "The same video spoken in other languages; left out, an edit keeps the stored ones, [] removes them."
+    audio_versions: [TutorialAudioVersionInput!]
+    "PUBLIC or STAFF; left out, an edit keeps the stored one and a new tutorial is PUBLIC. The Learning console's seat may only send STAFF."
+    audience: TutorialAudience
+    "Required with STAFF, and only with STAFF: crm, finance, support, marketing, onboarding, admin or partners."
+    portal: String
+    "Up to 120 characters; left out, an edit keeps the stored one, '' removes it."
+    playlist: String
+    "At most 30, in order, each starting before the video ends; left out, an edit keeps the stored ones, [] removes them."
+    chapters: [TutorialChapterInput!]
   }
 
   input TutorialTopicInput {
@@ -351,6 +423,23 @@ export const tutorialTypeDefs = /* GraphQL */ `
     "Server-side table page over tutorial topics."
     tutorialTopicsTable(query: TableQueryInput): TutorialTopicTablePage!
     tutorialStats: TutorialStats!
+    """
+    The Learning console: published staff-only tutorials of the portals the
+    signed-in staff member works in (one portal, or all of them when portal is
+    left out), by portal, playlist and curated order, with their own flags.
+    Refused for anyone who is not Duncit staff, and for a portal they do not work in.
+    """
+    staffLearnings(
+      "A staff portal key: crm, finance, support, marketing, onboarding, admin or partners."
+      portal: String
+      "Matches the title, description or playlist."
+      search: String
+      page: Int
+      "1 to 100; 20 when left out."
+      page_size: Int
+    ): TutorialPage!
+    "The staff portals the signed-in staff member may watch, each with its published staff-only tutorials counted."
+    staffLearningPortals: [StaffLearningPortal!]!
   }
 
   extend type Mutation {

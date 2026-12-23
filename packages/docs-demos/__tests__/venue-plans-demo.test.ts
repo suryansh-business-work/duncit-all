@@ -21,7 +21,13 @@ describe('venue plan demos', () => {
         adds: 13,
         comingSoon: ['pos', 'posWeb', 'posUpi', 'posCard', 'posDiscounts', 'posRefunds', 'posOffline', 'kitchenOrders', 'devices', 'reports'],
       },
-      AI_SMART_PLUS: { price: '₹19,999', button: 'UPGRADE', adds: 4, comingSoon: ['networkCameras', 'footfall', 'tableMonitoring'] },
+      // Reviews & ratings and the AI assistant (MCP) are sold in AI Smart Plus too; none of it is on sale in this answer yet.
+      AI_SMART_PLUS: {
+        price: '₹19,999',
+        button: 'UPGRADE',
+        adds: 10,
+        comingSoon: ['networkCameras', 'footfall', 'tableMonitoring', 'reviewQr', 'googleProfile', 'feedbackInsights', 'complaints', 'aiReplies', 'mcp'],
+      },
     });
   });
 
@@ -29,6 +35,12 @@ describe('venue plan demos', () => {
     const { mock, compute } = demo('venue-plans-cards');
     const cards = compute({ ...mock, held: { plan: 'BASIC', days_left: 60 } }) as Record<string, { button: string }>;
     expect(cards.BASIC?.button).toBe('RENEW');
+  });
+
+  it('mcp videos keep only the connecting Learnings, each once, and sell the venue connector in AI Smart Plus', () => {
+    const { mock, compute } = demo('venue-plans-mcp-videos');
+    expect(compute(mock)).toEqual({ videos: ['connect', 'host-prompts'], venuePlan: 'AI_SMART_PLUS' });
+    expect(compute({ answer: {} })).toEqual({ videos: [], venuePlan: 'AI_SMART_PLUS' });
   });
 
   it('lock names Smart for the counter and lets an ended Smart venue finish its bills, not one that only had Basic', () => {

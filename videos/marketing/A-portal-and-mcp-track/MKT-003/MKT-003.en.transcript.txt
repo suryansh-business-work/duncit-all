@@ -1,0 +1,21 @@
+Connect the Marketing MCP connector in Claude and ChatGPT
+MKT-003 · EN
+
+[0:05] What it is
+An MCP connector lets Claude or ChatGPT work inside the Marketing Portal as you. You ask in plain words, and the assistant reads dashboards, posts and campaigns through the same server rules as this screen.
+
+[0:20] Why it exists
+Why use it? The portal has about fifty five pages. Instead of clicking through them for a weekly number, you ask once and get the answer with the figures behind it.
+
+[0:33] Who uses it
+Who can use it? Anyone with MCP access and access to this portal. Your roles are the ones shown on your Profile, and the connector never gets more than those.
+
+[0:46] What you can do
+In Claude or ChatGPT, add a custom connector with the address mcp dot duncit dot com slash marketing slash mcp. It opens the normal Duncit sign in, the same login you use here. There is one connector per console, and a gateway at mcp dot duncit dot com slash mcp that reaches every console you may use.
+On the consent screen you choose read only, or read and write. Pick read only to start. Then try a first prompt: who am I in Duncit, and which Marketing tools can I use? The answer should match what this dashboard and your profile show.
+
+[1:28] Do it with MCP
+Behind that prompt the assistant runs mcp_whoami, then mcp_search_tools to find tools about the social calendar, and mcp_describe_tool to read a tool's fields before it uses it. On the gateway it runs a tool with mcp_call_tool. All of these only read.
+
+[1:49] Outro
+Next, MCP safety: permissions, reason, confirmation, never invent values. Thanks for watching.

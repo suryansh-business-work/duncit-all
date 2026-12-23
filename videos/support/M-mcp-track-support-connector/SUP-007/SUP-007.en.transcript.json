@@ -1,0 +1,56 @@
+{
+  "id": "SUP-007",
+  "lang": "en",
+  "duration": 96.12,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 18.41,
+      "text": "Members can report a Learning video or a comment. Those reports go to a moderation queue, which has no screen in the Support portal. Only the MCP tools can work it."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.07,
+      "end": 30.47,
+      "text": "Someone has to look at reported content, and decide: leave it, or take it down. Keeping that in one audited place means every decision has a reason on record."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.12,
+      "end": 40.19,
+      "text": "Staff with a Legal or moderation seat. Whether a plain Support account can use these tools has to be checked with your administrator."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.84,
+      "end": 54.51,
+      "text": "The read tools list the open reports, open one report, and show the statistics. They change nothing. Mark reported content OK closes a report without any action on the content."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 55.16,
+      "end": 70.89,
+      "text": "Take down reported content hides it from members, and send content report mail writes to the owner. Both need your explicit confirmation, and the assistant must ask you first. I only look at the list here and run nothing."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 71.55,
+      "end": 89.85,
+      "text": "The prompt only lists the open reports. Moderation content reports table, content report and content report stats read. Mark reported content OK, take down reported content and send content report mail act, and the last two need your confirmation."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 91.52,
+      "end": 93.1,
+      "text": "Thanks for watching."
+    }
+  ]
+}

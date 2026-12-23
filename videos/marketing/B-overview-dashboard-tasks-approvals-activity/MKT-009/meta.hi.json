@@ -1,0 +1,186 @@
+{
+  "id": "MKT-009",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "ओवरव्यू: डैशबोर्ड, टास्क, अप्रूवल, एक्टिविटी"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "My Tasks आपकी अपनी queue है: आपकी ज़रूरत वाले approvals, आपके शुरू किए अधूरे runs, और इस हफ़्ते क्या failed हुआ, guided tour के साथ। Header की alert bell पिछले सात दिनों की घटनाएँ दिखाती है।",
+  "covers": [
+    {
+      "topic": "My Tasks क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: कुछ भी बिना देखे न रुके",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन इस्तेमाल करता है: editors और managers हर सुबह",
+      "start": 24.5,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "तीन cards जो फ़िल्टर की हुई लिस्ट पर ले जाते हैं",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Guided tour और अपना run खोलना",
+      "start": 48.9,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "Alert bell: पिछले सात दिन",
+      "start": 62,
+      "time": "1:01",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: runs table, run summary, alerts",
+      "start": 74.7,
+      "time": "1:14",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 101.67,
+  "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+  "description": "My Tasks आपकी अपनी queue है: आपकी ज़रूरत वाले approvals, आपके शुरू किए अधूरे runs, और इस हफ़्ते क्या failed हुआ, guided tour के साथ। Header की alert bell पिछले सात दिनों की घटनाएँ दिखाती है।",
+  "labels": [
+    "Marketing",
+    "tasks",
+    "alerts",
+    "runs",
+    "overview"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.23,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.17,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.56,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 74.44,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 93.35,
+      "time": "1:33",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_marketing_runs_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_marketing_run_summary",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_marketing_alerts",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_mark_marketing_alerts_seen",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_save_marketing_alert_prefs",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "What is waiting for me in Marketing?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-009.hi.1080p.mp4",
+    "MKT-009.hi.720p.mp4",
+    "MKT-009.hi.480p.mp4",
+    "MKT-009.hi.360p.mp4",
+    "MKT-009.hi.srt",
+    "MKT-009.hi.vtt",
+    "MKT-009.hi.transcript.txt",
+    "MKT-009.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-009.hi.1080p.mp4",
+      "bytes": 16396816
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-009.hi.720p.mp4",
+      "bytes": 7495665
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-009.hi.480p.mp4",
+      "bytes": 4135727
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-009.hi.360p.mp4",
+      "bytes": 2612614
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "The bell was pointed at, not opened: opening it marks alerts seen (a write) and shows people's words.",
+    "No own runs were in flight on production, so the run drawer is shown in MKT-012."
+  ],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:46:04.814Z",
+  "playlist_dir": "B-overview-dashboard-tasks-approvals-activity"
+}

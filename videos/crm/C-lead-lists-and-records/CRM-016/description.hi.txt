@@ -1,0 +1,17 @@
+वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी
+
+नए Venue Lead फ़ॉर्म का पहला हिस्सा: 1. Venue Details, 2. Location, 3. Contacts और 4. Event Suitability। हर सेक्शन खुलता और बंद होता है, और तारे वाले फ़ील्ड ज़रूरी हैं। फ़ॉर्म ख़ाली दिखाया गया है; कुछ टाइप नहीं किया गया और कुछ बनाया नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:13 MCP से कैसे करें
+1:35 समापन
+
+MCP tools: crm_create_venue_lead (बदलाव), crm_crm_lead_config (सिर्फ़ पढ़ना), crm_crm_dynamic_fields (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Add a venue lead: Cafe Aroma, a cafe in Gomti Nagar, Lucknow, capacity 40 to 80."
+
+#Duncit #CRM #VenueLeads #form #details #location #contacts #suitability #MCP

@@ -1,0 +1,3615 @@
+{
+ "portal": "support",
+ "playlist": {
+  "letter": "F",
+  "name": "Learnings admin"
+ },
+ "videos": [
+  {
+   "id": "SUP-027",
+   "playlist": "F",
+   "order": 1,
+   "path": "F-learnings-admin/SUP-027",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Learnings Videos: table and reach card",
+    "hi": "Learnings Videos: table और reach card"
+   },
+   "duration_seconds": {
+    "en": 79.5,
+    "hi": 81.13
+   },
+   "summary": {
+    "en": "The Learnings page is the admin list of the how-to videos members watch in the app. You see the reach card with views, likes and comments, the most watched videos, and the table with topic, language, status, length and activity columns.",
+    "hi": "Learnings page उन how-to videos की admin list है जो members app में देखते हैं। आप देखेंगे कि views, likes और comments वाला reach card, सबसे ज़्यादा देखे गए videos, और topic, language, status, length और activity columns वाली table कैसे काम करते हैं।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "videos",
+    "reach",
+    "table"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorials_table",
+     "mode": "R"
+    },
+    {
+     "name": "support_tutorial_stats",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.71,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.13,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.86,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 62.55,
+      "time": "1:02",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 74.6,
+      "time": "1:14",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.7,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.8,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.27,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 64.94,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 76.25,
+      "time": "1:16",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Reach card: members, views, likes, comments, published, most watched",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: what exists, in which language, how it performs",
+      "start": 21,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Table columns: topic, language, status, length, activity",
+      "start": 37.2,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search; Insights and Settings buttons",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorials_table, support_tutorial_stats",
+      "start": 62.9,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Reach card: members, views, likes, comments, published, most watched",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: what exists, in which language, how it performs",
+      "start": 21,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Table columns: topic, language, status, length, activity",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search; Insights and Settings buttons",
+      "start": 53.4,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorials_table, support_tutorial_stats",
+      "start": 65.2,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-028",
+   "playlist": "F",
+   "order": 2,
+   "path": "F-learnings-admin/SUP-028",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Learnings row menu: preview, link, publish",
+    "hi": "Learnings row menu: preview, link, publish"
+   },
+   "duration_seconds": {
+    "en": 82.2,
+    "hi": 85.27
+   },
+   "summary": {
+    "en": "The three dots at the end of every Learnings row open a small menu: Watch, Insights, Copy share link and Publish or Unpublish. You see what each entry does and why a Draft cannot be shared.",
+    "hi": "हर Learnings row के आखिर के तीन dots एक छोटा menu खोलते हैं: Watch, Insights, Copy share link और Publish या Unpublish। आप देखेंगे कि हर entry क्या करती है और Draft को share क्यों नहीं किया जा सकता।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "publish",
+    "preview",
+    "share link"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_set_tutorial_status",
+     "mode": "W"
+    },
+    {
+     "name": "support_tutorials_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.69,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.25,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.15,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 58.99,
+      "time": "0:58",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 77.31,
+      "time": "1:17",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.19,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.97,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.5,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.95,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.38,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Row menu: Watch, Insights, Copy share link, Publish",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: check first, publish last",
+      "start": 17,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Watch and Insights entries",
+      "start": 32.4,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Copy link only for Published; Publish and Unpublish",
+      "start": 43.3,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_set_tutorial_status, support_tutorials_table",
+      "start": 59.3,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Row menu: Watch, Insights, Copy share link, Publish",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: check first, publish last",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Watch and Insights entries",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Copy link only for Published; Publish and Unpublish",
+      "start": 47,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_set_tutorial_status, support_tutorials_table",
+      "start": 63.3,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-029",
+   "playlist": "F",
+   "order": 3,
+   "path": "F-learnings-admin/SUP-029",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Add a Learning, part 1: video and thumbnail",
+    "hi": "Learning जोड़ना, part 1: video और thumbnail"
+   },
+   "duration_seconds": {
+    "en": 78.57,
+    "hi": 81.37
+   },
+   "summary": {
+    "en": "The left half of the New learning dialog is for the media. You see the Choose video button, the limits listed under it, the thumbnail picker, and where the limits come from.",
+    "hi": "New learning dialog का बायाँ हिस्सा media के लिए है। आप देखेंगे कि Choose video बटन, उसके नीचे लिखी सीमाएँ, thumbnail picker, और ये सीमाएँ कहाँ से आती हैं।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "add learning",
+    "video upload",
+    "thumbnail"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_create_tutorial",
+     "mode": "W"
+    },
+    {
+     "name": "uploads_upload_file",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.06,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.65,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.67,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 59,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 73.68,
+      "time": "1:13",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.99,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.25,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.01,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 61.45,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 76.47,
+      "time": "1:16",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "New learning dialog, media half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one upload path with shared limits",
+      "start": 14.4,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Choose video and the limits line",
+      "start": 28,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Thumbnail picker; limits checked twice; Settings link",
+      "start": 42.2,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_create_tutorial, uploads_upload_file",
+      "start": 59.3,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "New learning dialog, media half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one upload path with shared limits",
+      "start": 14.3,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Choose video and the limits line",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Thumbnail picker; limits checked twice; Settings link",
+      "start": 43.4,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_create_tutorial, uploads_upload_file",
+      "start": 61.8,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-030",
+   "playlist": "F",
+   "order": 4,
+   "path": "F-learnings-admin/SUP-030",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Add a Learning, part 2: details and save",
+    "hi": "Learning जोड़ना, part 2: details और save"
+   },
+   "duration_seconds": {
+    "en": 89.07,
+    "hi": 87.97
+   },
+   "summary": {
+    "en": "The right half of the New learning dialog holds the details. You see the title, the description, the topic, the language, Draft or Published, the order, and the app pages where the video is listed.",
+    "hi": "New learning dialog का दायाँ हिस्सा details का है। आप देखेंगे कि title, description, topic, language, Draft या Published, order, और वे app pages जहाँ video दिखता है, कैसे भरे जाते हैं।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "add learning",
+    "details",
+    "topic",
+    "language"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_create_tutorial",
+     "mode": "W"
+    },
+    {
+     "name": "support_tutorial_topics",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.12,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.18,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.69,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 68.88,
+      "time": "1:08",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.15,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.59,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.01,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.19,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 66.89,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.08,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "New learning dialog, details half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: findable titles, topics and order",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Title, description, topic",
+      "start": 33,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Language, status, order, app pages; Cancel",
+      "start": 49.2,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_create_tutorial, support_tutorial_topics",
+      "start": 69.2,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "New learning dialog, details half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: findable titles, topics and order",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Title, description, topic",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Language, status, order, app pages; Cancel",
+      "start": 46.3,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_create_tutorial, support_tutorial_topics",
+      "start": 67.2,
+      "time": "1:07",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-031",
+   "playlist": "F",
+   "order": 5,
+   "path": "F-learnings-admin/SUP-031",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Other-language audio: Hindi and English",
+    "hi": "दूसरी भाषा का audio: Hindi और English"
+   },
+   "duration_seconds": {
+    "en": 77.1,
+    "hi": 82.3
+   },
+   "summary": {
+    "en": "One recording can carry a second voice. You see why an audio version is attached to the same video, how its length is checked against the main video, and what happens when the main video is replaced.",
+    "hi": "एक recording में दूसरी आवाज़ भी जुड़ सकती है। आप देखेंगे कि audio version उसी video से क्यों जुड़ता है, उसकी length main video से कैसे मिलाई जाती है, और main video बदलने पर क्या होता है।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "audio version",
+    "Hindi",
+    "English"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_update_tutorial",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.74,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.57,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 29.6,
+      "time": "0:29",
+      "title": "What you can do"
+     },
+     {
+      "start": 54.48,
+      "time": "0:54",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 72.19,
+      "time": "1:12",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.12,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.95,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 33,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.95,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 77.38,
+      "time": "1:17",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Language column; a Learning can carry a second voice",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one recording, two voices",
+      "start": 16,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.9,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Audio upload with a length check",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Replacing the main video clears the audio",
+      "start": 45.8,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_tutorial",
+      "start": 54.8,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Language column; a Learning can carry a second voice",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one recording, two voices",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Audio upload with a length check",
+      "start": 33.3,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "Replacing the main video clears the audio",
+      "start": 49.5,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_tutorial",
+      "start": 60.3,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-032",
+   "playlist": "F",
+   "order": 6,
+   "path": "F-learnings-admin/SUP-032",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Edit and delete a Learning",
+    "hi": "Learning edit और delete"
+   },
+   "duration_seconds": {
+    "en": 84.03,
+    "hi": 86.87
+   },
+   "summary": {
+    "en": "A saved Learning can be edited or removed from its row. You see where the Edit and Delete icons are, what can be changed, and why deleting needs a second look.",
+    "hi": "सेव हुई Learning को उसकी row से edit या delete किया जा सकता है। आप देखेंगे कि Edit और Delete icons कहाँ हैं, क्या बदला जा सकता है, और delete से पहले दूसरी बार क्यों सोचना चाहिए।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "edit learning",
+    "delete learning"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_update_tutorial",
+     "mode": "W"
+    },
+    {
+     "name": "support_delete_tutorial",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.2,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.96,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.05,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 62.9,
+      "time": "1:02",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 79.14,
+      "time": "1:19",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.37,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.74,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 32.87,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 64.26,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 81.98,
+      "time": "1:21",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Row actions on a Learning",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: fix, refresh or retire a video",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.3,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Edit dialog; limits not re-checked for saved videos",
+      "start": 32.3,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete asks to confirm; Draft is the safer choice",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_tutorial, support_delete_tutorial",
+      "start": 63.2,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Row actions on a Learning",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: fix, refresh or retire a video",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Edit dialog; limits not re-checked for saved videos",
+      "start": 33.2,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete asks to confirm; Draft is the safer choice",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_tutorial, support_delete_tutorial",
+      "start": 64.6,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-033",
+   "playlist": "F",
+   "order": 7,
+   "path": "F-learnings-admin/SUP-033",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Learnings Topics",
+    "hi": "Learnings Topics"
+   },
+   "duration_seconds": {
+    "en": 80.53,
+    "hi": 86.53
+   },
+   "summary": {
+    "en": "Topics group the Learnings, and members filter by them in the app. You see the topics table, the New topic dialog with its name, key and order, and why a topic that still has videos cannot be deleted.",
+    "hi": "Topics Learnings को group करते हैं, और members app में उन्हीं से filter करते हैं। आप देखेंगे कि topics table, name, key और order वाला New topic dialog, और जिस topic में videos हों उसे delete क्यों नहीं किया जा सकता।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "topics",
+    "new topic"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorial_topics_table",
+     "mode": "R"
+    },
+    {
+     "name": "support_create_tutorial_topic",
+     "mode": "W"
+    },
+    {
+     "name": "support_update_tutorial_topic",
+     "mode": "W"
+    },
+    {
+     "name": "support_delete_tutorial_topic",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.21,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.06,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.92,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.98,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 75.62,
+      "time": "1:15",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.3,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.13,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.35,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 66.07,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 81.62,
+      "time": "1:21",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Topics table: name, key, order, status",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: easy browsing",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "New topic dialog: name, key, order, show to members",
+      "start": 33.2,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "Edit and delete; a topic with learnings cannot be deleted",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_topics_table, support_create_tutorial_topic, support_update_tutorial_topic, support_delete_tutorial_topic",
+      "start": 61.3,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Topics table: name, key, order, status",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: easy browsing",
+      "start": 18.6,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "New topic dialog: name, key, order, show to members",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Edit and delete; a topic with learnings cannot be deleted",
+      "start": 50,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_topics_table, support_create_tutorial_topic, support_update_tutorial_topic, support_delete_tutorial_topic",
+      "start": 66.4,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-034",
+   "playlist": "F",
+   "order": 8,
+   "path": "F-learnings-admin/SUP-034",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Insights, part 1: filters and KPI cards",
+    "hi": "Insights, part 1: filters और KPI cards"
+   },
+   "duration_seconds": {
+    "en": 84.73,
+    "hi": 85.4
+   },
+   "summary": {
+    "en": "Learning insights shows what members did with the videos. You see the Learning and Days filters, which are kept in the address, and the ten numbers on the cards: plays, views, members, watched to the end, likes, comments, saves, shares, downloads and found it helpful.",
+    "hi": "Learning insights दिखाता है कि members ने videos के साथ क्या किया। आप देखेंगे कि Learning और Days filters, जो address में बने रहते हैं, और cards के दस numbers: plays, views, members, पूरा देखा, likes, comments, saves, shares, downloads और helpful।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "insights",
+    "KPI",
+    "filters"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorial_insights",
+     "mode": "R"
+    },
+    {
+     "name": "support_tutorial_stats",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.22,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.79,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.51,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.78,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 79.84,
+      "time": "1:19",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.21,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.12,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.76,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 64.31,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.49,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Insights page: Learning and Days filters",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: what members watch and finish",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Plays, views, members, watched to the end",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Likes, comments, saves, shares, downloads, helpful; Days choices",
+      "start": 45.6,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_insights, support_tutorial_stats",
+      "start": 64.1,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Insights page: Learning and Days filters",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: what members watch and finish",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Plays, views, members, watched to the end",
+      "start": 32.1,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Likes, comments, saves, shares, downloads, helpful; Days choices",
+      "start": 47.6,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_insights, support_tutorial_stats",
+      "start": 64.6,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-035",
+   "playlist": "F",
+   "order": 9,
+   "path": "F-learnings-admin/SUP-035",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Insights, part 2: chart, top table, breakdowns",
+    "hi": "Insights, part 2: chart, top table, breakdowns"
+   },
+   "duration_seconds": {
+    "en": 79.77,
+    "hi": 85.8
+   },
+   "summary": {
+    "en": "Below the cards, Learning insights has a day by day chart, a table with one row per video, and breakdowns by topic and by language. You see how to read each and how the Figure box changes the chart.",
+    "hi": "Cards के नीचे Learning insights में दिन-दर-दिन का chart, हर video की एक row वाली table, और topic तथा language के breakdowns हैं। आप देखेंगे कि हर एक को कैसे पढ़ें और Figure box chart कैसे बदलता है।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "insights",
+    "chart",
+    "breakdown"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorial_insights",
+     "mode": "R"
+    },
+    {
+     "name": "support_tutorials_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.16,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.22,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.65,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.69,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 74.87,
+      "time": "1:14",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.56,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.53,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.33,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.37,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.89,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Day by day chart and the Figure box",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: trends show more than totals",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "By learning table: per video numbers",
+      "start": 32,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "By topic and By language cards",
+      "start": 48.4,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_insights, support_tutorials_table",
+      "start": 60,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Day by day chart and the Figure box",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: trends show more than totals",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "By learning table: per video numbers",
+      "start": 34.6,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "By topic and By language cards",
+      "start": 53,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_insights, support_tutorials_table",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-036",
+   "playlist": "F",
+   "order": 10,
+   "path": "F-learnings-admin/SUP-036",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Learnings Settings, part 1: storage and upload rules",
+    "hi": "Learnings Settings, part 1: storage और upload rules"
+   },
+   "duration_seconds": {
+    "en": 95.27,
+    "hi": 99.8
+   },
+   "summary": {
+    "en": "The left side of Learning settings holds the rules every upload must follow. You see where videos are kept, the size limit, the allowed formats, the length range, and the three switches for vertical video, thumbnail and description.",
+    "hi": "Learning settings का बायाँ हिस्सा वे नियम रखता है जिनका हर upload को पालन करना है। आप देखेंगे कि videos कहाँ रखे जाते हैं, size की सीमा, allowed formats, length की range, और vertical video, thumbnail तथा description के तीन switches।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "settings",
+    "storage",
+    "upload rules"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorial_settings",
+     "mode": "R"
+    },
+    {
+     "name": "support_update_tutorial_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.86,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.88,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.89,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 73.79,
+      "time": "1:13",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 90.38,
+      "time": "1:30",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.87,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.23,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.52,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 77.63,
+      "time": "1:17",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 94.89,
+      "time": "1:34",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Storage and Validations cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one set of limits, set here",
+      "start": 19.2,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Storage: Automatic, VPS, ImageKit",
+      "start": 36.2,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Size, formats, length range, three requirement switches",
+      "start": 53.7,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings",
+      "start": 74.1,
+      "time": "1:14",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Storage and Validations cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one set of limits, set here",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 32.5,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Storage: Automatic, VPS, ImageKit",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Size, formats, length range, three requirement switches",
+      "start": 57.2,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings",
+      "start": 77.9,
+      "time": "1:17",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-037",
+   "playlist": "F",
+   "order": 11,
+   "path": "F-learnings-admin/SUP-037",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Learnings Settings, part 2: member actions",
+    "hi": "Learnings Settings, part 2: member actions"
+   },
+   "duration_seconds": {
+    "en": 84,
+    "hi": 87.8
+   },
+   "summary": {
+    "en": "The right side of Learning settings decides what members can do with a Learning in the app and on mobile web. You see the seven switches: share, download, save, helpful, comment, report, and see a video number.",
+    "hi": "Learning settings का दायाँ हिस्सा तय करता है कि members app और mobile web में Learning के साथ क्या कर सकते हैं। आप सात switches देखेंगे: share, download, save, helpful, comment, report, और video के numbers देखना।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "settings",
+    "member actions",
+    "comments"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorial_settings",
+     "mode": "R"
+    },
+    {
+     "name": "support_update_tutorial_settings",
+     "mode": "W"
+    },
+    {
+     "name": "support_tutorial_options",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.38,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.89,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.8,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.56,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 79.1,
+      "time": "1:19",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.54,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.91,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36.61,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 66.25,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 82.9,
+      "time": "1:22",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The seven member action switches",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: decided here, enforced on the server",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who decides",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Share, download, save, helpful, comment, report",
+      "start": 36.1,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Comments and reports; moderation is MCP only",
+      "start": 48.5,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings, support_tutorial_options",
+      "start": 63.9,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The seven member action switches",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: decided here, enforced on the server",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who decides",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Share, download, save, helpful, comment, report",
+      "start": 36.9,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Comments and reports; moderation is MCP only",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings, support_tutorial_options",
+      "start": 66.5,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Reach card: members, views, likes, comments, published, most watched",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: what exists, in which language, how it performs",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 21,
+   "time": "0:21",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 29.4,
+   "time": "0:29",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Table columns: topic, language, status, length, activity",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 37.2,
+   "time": "0:37",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Search; Insights and Settings buttons",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 51.3,
+   "time": "0:51",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorials_table, support_tutorial_stats",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 62.9,
+   "time": "1:02",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Reach card: members, views, likes, comments, published, most watched",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: what exists, in which language, how it performs",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 21,
+   "time": "0:21",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Table columns: topic, language, status, length, activity",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 38.6,
+   "time": "0:38",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Search; Insights and Settings buttons",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 53.4,
+   "time": "0:53",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorials_table, support_tutorial_stats",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 65.2,
+   "time": "1:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Row menu: Watch, Insights, Copy share link, Publish",
+   "language": "en",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: check first, publish last",
+   "language": "en",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 17,
+   "time": "0:16",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 26.6,
+   "time": "0:26",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Watch and Insights entries",
+   "language": "en",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 32.4,
+   "time": "0:32",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Copy link only for Published; Publish and Unpublish",
+   "language": "en",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 43.3,
+   "time": "0:43",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_set_tutorial_status, support_tutorials_table",
+   "language": "en",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 59.3,
+   "time": "0:59",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Row menu: Watch, Insights, Copy share link, Publish",
+   "language": "hi",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: check first, publish last",
+   "language": "hi",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Watch and Insights entries",
+   "language": "hi",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 34.8,
+   "time": "0:34",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Copy link only for Published; Publish and Unpublish",
+   "language": "hi",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 47,
+   "time": "0:47",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_set_tutorial_status, support_tutorials_table",
+   "language": "hi",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 63.3,
+   "time": "1:03",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "New learning dialog, media half",
+   "language": "en",
+   "video": "SUP-029",
+   "title": "Add a Learning, part 1: video and thumbnail",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why one upload path with shared limits",
+   "language": "en",
+   "video": "SUP-029",
+   "title": "Add a Learning, part 1: video and thumbnail",
+   "start": 14.4,
+   "time": "0:14",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-029",
+   "title": "Add a Learning, part 1: video and thumbnail",
+   "start": 22.9,
+   "time": "0:22",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Choose video and the limits line",
+   "language": "en",
+   "video": "SUP-029",
+   "title": "Add a Learning, part 1: video and thumbnail",
+   "start": 28,
+   "time": "0:27",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Thumbnail picker; limits checked twice; Settings link",
+   "language": "en",
+   "video": "SUP-029",
+   "title": "Add a Learning, part 1: video and thumbnail",
+   "start": 42.2,
+   "time": "0:42",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_create_tutorial, uploads_upload_file",
+   "language": "en",
+   "video": "SUP-029",
+   "title": "Add a Learning, part 1: video and thumbnail",
+   "start": 59.3,
+   "time": "0:59",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "New learning dialog, media half",
+   "language": "hi",
+   "video": "SUP-029",
+   "title": "Learning जोड़ना, part 1: video और thumbnail",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why one upload path with shared limits",
+   "language": "hi",
+   "video": "SUP-029",
+   "title": "Learning जोड़ना, part 1: video और thumbnail",
+   "start": 14.3,
+   "time": "0:14",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-029",
+   "title": "Learning जोड़ना, part 1: video और thumbnail",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Choose video and the limits line",
+   "language": "hi",
+   "video": "SUP-029",
+   "title": "Learning जोड़ना, part 1: video और thumbnail",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Thumbnail picker; limits checked twice; Settings link",
+   "language": "hi",
+   "video": "SUP-029",
+   "title": "Learning जोड़ना, part 1: video और thumbnail",
+   "start": 43.4,
+   "time": "0:43",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_create_tutorial, uploads_upload_file",
+   "language": "hi",
+   "video": "SUP-029",
+   "title": "Learning जोड़ना, part 1: video और thumbnail",
+   "start": 61.8,
+   "time": "1:01",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "New learning dialog, details half",
+   "language": "en",
+   "video": "SUP-030",
+   "title": "Add a Learning, part 2: details and save",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: findable titles, topics and order",
+   "language": "en",
+   "video": "SUP-030",
+   "title": "Add a Learning, part 2: details and save",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-030",
+   "title": "Add a Learning, part 2: details and save",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Title, description, topic",
+   "language": "en",
+   "video": "SUP-030",
+   "title": "Add a Learning, part 2: details and save",
+   "start": 33,
+   "time": "0:32",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Language, status, order, app pages; Cancel",
+   "language": "en",
+   "video": "SUP-030",
+   "title": "Add a Learning, part 2: details and save",
+   "start": 49.2,
+   "time": "0:49",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_create_tutorial, support_tutorial_topics",
+   "language": "en",
+   "video": "SUP-030",
+   "title": "Add a Learning, part 2: details and save",
+   "start": 69.2,
+   "time": "1:09",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "New learning dialog, details half",
+   "language": "hi",
+   "video": "SUP-030",
+   "title": "Learning जोड़ना, part 2: details और save",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: findable titles, topics and order",
+   "language": "hi",
+   "video": "SUP-030",
+   "title": "Learning जोड़ना, part 2: details और save",
+   "start": 16.9,
+   "time": "0:16",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-030",
+   "title": "Learning जोड़ना, part 2: details और save",
+   "start": 27.3,
+   "time": "0:27",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Title, description, topic",
+   "language": "hi",
+   "video": "SUP-030",
+   "title": "Learning जोड़ना, part 2: details और save",
+   "start": 31.5,
+   "time": "0:31",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Language, status, order, app pages; Cancel",
+   "language": "hi",
+   "video": "SUP-030",
+   "title": "Learning जोड़ना, part 2: details और save",
+   "start": 46.3,
+   "time": "0:46",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_create_tutorial, support_tutorial_topics",
+   "language": "hi",
+   "video": "SUP-030",
+   "title": "Learning जोड़ना, part 2: details और save",
+   "start": 67.2,
+   "time": "1:07",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Language column; a Learning can carry a second voice",
+   "language": "en",
+   "video": "SUP-031",
+   "title": "Other-language audio: Hindi and English",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: one recording, two voices",
+   "language": "en",
+   "video": "SUP-031",
+   "title": "Other-language audio: Hindi and English",
+   "start": 16,
+   "time": "0:16",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-031",
+   "title": "Other-language audio: Hindi and English",
+   "start": 24.9,
+   "time": "0:24",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Audio upload with a length check",
+   "language": "en",
+   "video": "SUP-031",
+   "title": "Other-language audio: Hindi and English",
+   "start": 29.9,
+   "time": "0:29",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Replacing the main video clears the audio",
+   "language": "en",
+   "video": "SUP-031",
+   "title": "Other-language audio: Hindi and English",
+   "start": 45.8,
+   "time": "0:45",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_update_tutorial",
+   "language": "en",
+   "video": "SUP-031",
+   "title": "Other-language audio: Hindi and English",
+   "start": 54.8,
+   "time": "0:54",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Language column; a Learning can carry a second voice",
+   "language": "hi",
+   "video": "SUP-031",
+   "title": "दूसरी भाषा का audio: Hindi और English",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: one recording, two voices",
+   "language": "hi",
+   "video": "SUP-031",
+   "title": "दूसरी भाषा का audio: Hindi और English",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-031",
+   "title": "दूसरी भाषा का audio: Hindi और English",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Audio upload with a length check",
+   "language": "hi",
+   "video": "SUP-031",
+   "title": "दूसरी भाषा का audio: Hindi और English",
+   "start": 33.3,
+   "time": "0:33",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Replacing the main video clears the audio",
+   "language": "hi",
+   "video": "SUP-031",
+   "title": "दूसरी भाषा का audio: Hindi और English",
+   "start": 49.5,
+   "time": "0:49",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_update_tutorial",
+   "language": "hi",
+   "video": "SUP-031",
+   "title": "दूसरी भाषा का audio: Hindi और English",
+   "start": 60.3,
+   "time": "1:00",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Row actions on a Learning",
+   "language": "en",
+   "video": "SUP-032",
+   "title": "Edit and delete a Learning",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: fix, refresh or retire a video",
+   "language": "en",
+   "video": "SUP-032",
+   "title": "Edit and delete a Learning",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-032",
+   "title": "Edit and delete a Learning",
+   "start": 25.3,
+   "time": "0:25",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Edit dialog; limits not re-checked for saved videos",
+   "language": "en",
+   "video": "SUP-032",
+   "title": "Edit and delete a Learning",
+   "start": 32.3,
+   "time": "0:32",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Delete asks to confirm; Draft is the safer choice",
+   "language": "en",
+   "video": "SUP-032",
+   "title": "Edit and delete a Learning",
+   "start": 49.1,
+   "time": "0:49",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_update_tutorial, support_delete_tutorial",
+   "language": "en",
+   "video": "SUP-032",
+   "title": "Edit and delete a Learning",
+   "start": 63.2,
+   "time": "1:03",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Row actions on a Learning",
+   "language": "hi",
+   "video": "SUP-032",
+   "title": "Learning edit और delete",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: fix, refresh or retire a video",
+   "language": "hi",
+   "video": "SUP-032",
+   "title": "Learning edit और delete",
+   "start": 15.7,
+   "time": "0:15",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-032",
+   "title": "Learning edit और delete",
+   "start": 25,
+   "time": "0:25",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Edit dialog; limits not re-checked for saved videos",
+   "language": "hi",
+   "video": "SUP-032",
+   "title": "Learning edit और delete",
+   "start": 33.2,
+   "time": "0:33",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Delete asks to confirm; Draft is the safer choice",
+   "language": "hi",
+   "video": "SUP-032",
+   "title": "Learning edit और delete",
+   "start": 50.5,
+   "time": "0:50",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_update_tutorial, support_delete_tutorial",
+   "language": "hi",
+   "video": "SUP-032",
+   "title": "Learning edit और delete",
+   "start": 64.6,
+   "time": "1:04",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Topics table: name, key, order, status",
+   "language": "en",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: easy browsing",
+   "language": "en",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 27.4,
+   "time": "0:27",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "New topic dialog: name, key, order, show to members",
+   "language": "en",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 33.2,
+   "time": "0:33",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Edit and delete; a topic with learnings cannot be deleted",
+   "language": "en",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 48.2,
+   "time": "0:48",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_topics_table, support_create_tutorial_topic, support_update_tutorial_topic, support_delete_tutorial_topic",
+   "language": "en",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 61.3,
+   "time": "1:01",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Topics table: name, key, order, status",
+   "language": "hi",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: easy browsing",
+   "language": "hi",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 18.6,
+   "time": "0:18",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "New topic dialog: name, key, order, show to members",
+   "language": "hi",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 34.7,
+   "time": "0:34",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Edit and delete; a topic with learnings cannot be deleted",
+   "language": "hi",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 50,
+   "time": "0:50",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_topics_table, support_create_tutorial_topic, support_update_tutorial_topic, support_delete_tutorial_topic",
+   "language": "hi",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 66.4,
+   "time": "1:06",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Insights page: Learning and Days filters",
+   "language": "en",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters and KPI cards",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: what members watch and finish",
+   "language": "en",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters and KPI cards",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters and KPI cards",
+   "start": 27.1,
+   "time": "0:27",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Plays, views, members, watched to the end",
+   "language": "en",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters and KPI cards",
+   "start": 30.8,
+   "time": "0:30",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Likes, comments, saves, shares, downloads, helpful; Days choices",
+   "language": "en",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters and KPI cards",
+   "start": 45.6,
+   "time": "0:45",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_insights, support_tutorial_stats",
+   "language": "en",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters and KPI cards",
+   "start": 64.1,
+   "time": "1:04",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Insights page: Learning and Days filters",
+   "language": "hi",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters और KPI cards",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: what members watch and finish",
+   "language": "hi",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters और KPI cards",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters और KPI cards",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Plays, views, members, watched to the end",
+   "language": "hi",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters और KPI cards",
+   "start": 32.1,
+   "time": "0:32",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Likes, comments, saves, shares, downloads, helpful; Days choices",
+   "language": "hi",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters और KPI cards",
+   "start": 47.6,
+   "time": "0:47",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_insights, support_tutorial_stats",
+   "language": "hi",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters और KPI cards",
+   "start": 64.6,
+   "time": "1:04",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Day by day chart and the Figure box",
+   "language": "en",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: trends show more than totals",
+   "language": "en",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 16.5,
+   "time": "0:16",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 25.5,
+   "time": "0:25",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "By learning table: per video numbers",
+   "language": "en",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 32,
+   "time": "0:31",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "By topic and By language cards",
+   "language": "en",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 48.4,
+   "time": "0:48",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_insights, support_tutorials_table",
+   "language": "en",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 60,
+   "time": "0:59",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Day by day chart and the Figure box",
+   "language": "hi",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: trends show more than totals",
+   "language": "hi",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 16.9,
+   "time": "0:16",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "By learning table: per video numbers",
+   "language": "hi",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 34.6,
+   "time": "0:34",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "By topic and By language cards",
+   "language": "hi",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 53,
+   "time": "0:53",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_insights, support_tutorials_table",
+   "language": "hi",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 65.7,
+   "time": "1:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Storage and Validations cards",
+   "language": "en",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage and upload rules",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: one set of limits, set here",
+   "language": "en",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage and upload rules",
+   "start": 19.2,
+   "time": "0:19",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage and upload rules",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Storage: Automatic, VPS, ImageKit",
+   "language": "en",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage and upload rules",
+   "start": 36.2,
+   "time": "0:36",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Size, formats, length range, three requirement switches",
+   "language": "en",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage and upload rules",
+   "start": 53.7,
+   "time": "0:53",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings",
+   "language": "en",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage and upload rules",
+   "start": 74.1,
+   "time": "1:14",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Storage and Validations cards",
+   "language": "hi",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage और upload rules",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: one set of limits, set here",
+   "language": "hi",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage और upload rules",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage और upload rules",
+   "start": 32.5,
+   "time": "0:32",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Storage: Automatic, VPS, ImageKit",
+   "language": "hi",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage और upload rules",
+   "start": 39.8,
+   "time": "0:39",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Size, formats, length range, three requirement switches",
+   "language": "hi",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage और upload rules",
+   "start": 57.2,
+   "time": "0:57",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings",
+   "language": "hi",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage और upload rules",
+   "start": 77.9,
+   "time": "1:17",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "The seven member action switches",
+   "language": "en",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: decided here, enforced on the server",
+   "language": "en",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 15.7,
+   "time": "0:15",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who decides",
+   "language": "en",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Share, download, save, helpful, comment, report",
+   "language": "en",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 36.1,
+   "time": "0:36",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Comments and reports; moderation is MCP only",
+   "language": "en",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 48.5,
+   "time": "0:48",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings, support_tutorial_options",
+   "language": "en",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 63.9,
+   "time": "1:03",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "The seven member action switches",
+   "language": "hi",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: decided here, enforced on the server",
+   "language": "hi",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 14.8,
+   "time": "0:14",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who decides",
+   "language": "hi",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Share, download, save, helpful, comment, report",
+   "language": "hi",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 36.9,
+   "time": "0:36",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Comments and reports; moderation is MCP only",
+   "language": "hi",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 49.1,
+   "time": "0:49",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings, support_tutorial_options",
+   "language": "hi",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 66.5,
+   "time": "1:06",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  }
+ ]
+}

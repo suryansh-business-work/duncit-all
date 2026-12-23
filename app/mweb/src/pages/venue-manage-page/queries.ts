@@ -1,10 +1,10 @@
 import { gql, type TypedDocumentNode } from '@apollo/client';
 import type { SwitchableVenue } from '@duncit/utils';
 
-/** Bookings feeding the "Pods at your venue" bar chart (counts only). */
+/** Bookings feeding the "Pods at your venue" bar chart (counts only, test events left out). */
 export const PODS_AT_VENUE = gql`
   query PodsAtMyVenue($venue_id: ID!) {
-    pods(filter: { venue_id: $venue_id, is_active: true }) {
+    pods(filter: { venue_id: $venue_id, is_active: true, is_test: false }) {
       id
       pod_date_time
     }

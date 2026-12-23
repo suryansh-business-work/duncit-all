@@ -29,6 +29,7 @@ type StubProps = Partial<VenueSmartHostProps> & {
   billsTab?: ToolTabControl;
   boardTab?: ToolTabControl;
   settingsTab?: ToolTabControl;
+  sectionTab?: ToolTabControl;
   DateField?: unknown;
   live?: VenueLiveServer;
   posOrigin?: string;
@@ -50,7 +51,7 @@ const { stub } = vi.hoisted(() => ({
   stub: (name: string) =>
     function Tool(props: StubProps) {
       h.props[name] = props;
-      const tab = props.billsTab ?? props.boardTab ?? props.settingsTab;
+      const tab = props.billsTab ?? props.boardTab ?? props.settingsTab ?? props.sectionTab;
       return (
         <section data-testid={`stub-${name}`}>
           <span data-testid={`stub-${name}-target`}>{props.venueId ?? props.tableId ?? props.cameraId}</span>
@@ -83,6 +84,7 @@ vi.mock('@duncit/venue-smart/tables', () => ({ VenueSmartTables: stub('tables'),
 vi.mock('@duncit/venue-smart/devices', () => ({ VenueSmartDevices: stub('devices') }));
 vi.mock('@duncit/venue-smart/cameras', () => ({ VenueSmartCameras: stub('cameras'), VenueSmartCamera: stub('camera') }));
 vi.mock('@duncit/venue-smart/insights', () => ({ VenueSmartInsights: stub('insights') }));
+vi.mock('@duncit/venue-smart/reputation', async (orig) => ({ ...(await orig<object>()), VenueSmartReputation: stub('reputation') }));
 
 const venue = (id: string, name: string, offersFood = true) => ({ __typename: 'Venue', id, venue_name: name, city: 'Pune', status: 'APPROVED', offers_food: offersFood });
 
@@ -111,6 +113,7 @@ const ROUTES: ReadonlyArray<readonly [string, VenueSmartTool]> = [
   ['/venues/smart/cameras', 'cameras'],
   ['/venues/smart/cameras/:id', 'camera'],
   ['/venues/smart/insights', 'insights'],
+  ['/venues/smart/reputation', 'reputation'],
 ];
 
 /** The pages at their mWeb paths, opened at `entries`' last entry, with every page printing where it is. */
@@ -158,6 +161,7 @@ describe('Venue Smart pages on mWeb', () => {
     ['devices', 'smart-devices', '/venues/smart/devices', 'Phones and tablets'],
     ['cameras', 'smart-cameras', '/venues/smart/cameras', 'Cameras'],
     ['insights', 'smart-insights', '/venues/smart/insights', 'Reports'],
+    ['reputation', 'smart-reputation', '/venues/smart/reputation', 'Reviews & ratings'],
   ] as const)('%s: the catalogue option’s title, the picked venue, then its tool with mWeb’s logger', (tool, key: SmartOptionKey, path, title) => {
     expect(smartOption(key).path).toBe(path);
     open([path]);
@@ -180,6 +184,15 @@ describe('Venue Smart pages on mWeb', () => {
     fireEvent.click(screen.getByRole('button', { name: 'See plans' }));
     expect(screen.getByTestId('where')).toHaveTextContent(PLANS_PATH);
     expect(screen.getByTestId('stub-plans-target')).toHaveTextContent('v1');
+  });
+
+  it('keeps the Reviews & ratings section in the URL, and gives the tool no Google return (Google comes back to the console)', () => {
+    open(['/venues/smart/reputation?selectedtab=feedback']);
+    expect(screen.getByTestId('stub-reputation-tab')).toHaveTextContent('feedback');
+    expect(h.props.reputation.venueId).toBe('v1');
+    expect(h.props.reputation).not.toHaveProperty('googleReturn');
+    fireEvent.click(screen.getByRole('button', { name: 'Switch tab' }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/venues/smart/reputation?selectedtab=staff');
   });
 
   it('hands Reports mWeb’s own date picker, the one the wallet statement uses', () => {
@@ -314,8 +327,9 @@ describe('Venue Smart pages on mWeb', () => {
 
 describe('smartOption', () => {
   it('reads every Venue Smart option the catalogue lists', () => {
-    const smart = STUDIO_OPTION_LIST.VENUE.filter((option) => option.group === 'smart');
-    expect(smart).toHaveLength(7);
+    // Console-only options (Live Desk) open in the Partner console, never in this frame.
+    const smart = STUDIO_OPTION_LIST.VENUE.filter((option) => option.group === 'smart' && !option.consoleOnly);
+    expect(smart).toHaveLength(8);
     for (const option of smart) expect(smartOption(option.key as SmartOptionKey)).toBe(option);
   });
 

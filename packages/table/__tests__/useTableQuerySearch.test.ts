@@ -1,5 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SEARCH_DEBOUNCE_DEFAULT_MS as WINDOW } from '../src/search/searchSettings';
 import { useTableQuery } from '../src/useTableQuery';
 import type { TablePage, TableQueryState } from '../src/types';
 
@@ -31,19 +32,19 @@ describe('useTableQuery search debounce', () => {
     const { result } = await mountSettled(fetchRows);
     expect(fetchRows).toHaveBeenCalledTimes(1);
 
-    // Each keystroke lands inside the 400 ms window, so the pending timer is cleared.
+    // Each keystroke lands inside the debounce window, so the pending timer is cleared.
     for (const value of ['a', 'al', 'ali']) {
       act(() => {
         result.current.setSearchInput(value);
       });
       await act(async () => {
-        await vi.advanceTimersByTimeAsync(200);
+        await vi.advanceTimersByTimeAsync(WINDOW / 2);
       });
       expect(fetchRows).toHaveBeenCalledTimes(1);
     }
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(200);
+      await vi.advanceTimersByTimeAsync(WINDOW / 2);
     });
     expect(fetchRows).toHaveBeenCalledTimes(2);
     expect(fetchRows).toHaveBeenLastCalledWith(expect.objectContaining({ search: 'ali' }));
@@ -68,7 +69,7 @@ describe('useTableQuery search debounce', () => {
       result.current.setSearchInput(''); // back to the applied value -> nothing to apply
     });
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(1000);
+      await vi.advanceTimersByTimeAsync(WINDOW * 3);
     });
 
     // Nothing was applied, so neither the page nor the fetch may move. `search`
@@ -86,7 +87,7 @@ describe('useTableQuery search debounce', () => {
       result.current.setSearchInput('alice');
     });
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(400);
+      await vi.advanceTimersByTimeAsync(WINDOW);
     });
     expect(fetchRows).toHaveBeenCalledTimes(2);
 
@@ -107,7 +108,7 @@ describe('useTableQuery search debounce', () => {
       result.current.setSearchInput('alice');
     });
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(1000);
+      await vi.advanceTimersByTimeAsync(WINDOW * 3);
     });
 
     expect(fetchRows).toHaveBeenCalledTimes(3);
@@ -137,7 +138,7 @@ describe('useTableQuery search debounce', () => {
     expect(result.current.query.page).toBe(3);
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(400);
+      await vi.advanceTimersByTimeAsync(WINDOW);
     });
     expect(result.current.query.search).toBe('bob');
     expect(result.current.query.page).toBe(1);

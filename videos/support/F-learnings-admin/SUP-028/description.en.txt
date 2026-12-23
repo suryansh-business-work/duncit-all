@@ -1,0 +1,17 @@
+Learnings row menu: preview, link, publish
+
+The three dots at the end of every Learnings row open a small menu: Watch, Insights, Copy share link and Publish or Unpublish. You see what each entry does and why a Draft cannot be shared.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:26 Who uses it
+0:32 What you can do
+0:58 Do it with MCP
+1:17 Outro
+
+MCP tools: support_set_tutorial_status (writes), support_tutorials_table (read-only)
+Sample prompt: "Publish Learning <id>. Reason: reviewed and approved."
+
+#Duncit #Support #Learnings #publish #preview #sharelink

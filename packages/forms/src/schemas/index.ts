@@ -186,6 +186,7 @@ export {
 } from './pod-attendance-force';
 export { makePodShopReturnSchema, type PodShopReturnFormValues } from './pod-shop-return';
 export { foodCheckoutDefaults, makeFoodCheckoutSchema, type FoodCheckoutValues } from './food-checkout';
+export { makeVenueFeedbackSchema, type VenueFeedbackSchemaValues } from './venue-feedback';
 export { makeYoutubeLinkSchema, youtubeLinkDefaults, type YoutubeLinkValues } from './video-link';
 export { foodFeedbackDefaults, makeFoodFeedbackSchema, type FoodFeedbackValues } from './food-feedback';
 export { makeNearbyFilterSchema, nearbyFilterDefaults, type NearbyFilterValues } from './nearby-filter';
@@ -998,6 +999,26 @@ export {
   type AppPageMessages,
   type AppPageValues,
 } from './app-page';
+// Website portal › Banners: a top strip or a page banner (server twin: websiteExperience/banners/wxBanner.validator.ts).
+export {
+  BANNER_KINDS,
+  BANNER_POSITIONS,
+  BANNER_SITES,
+  BANNER_THEMES,
+  isBannerPagePattern,
+  makeWebsiteBannerSchema,
+  MARQUEE_DIRECTIONS,
+  MARQUEE_SPEEDS,
+  PAGE_BANNER_STYLES,
+  STRIP_ANIMATIONS,
+  STRIP_ICONS,
+  WEBSITE_BANNER_LIMITS,
+  websiteBannerDefaults,
+  websiteBannerMessages,
+  type BannerKind,
+  type WebsiteBannerMessages,
+  type WebsiteBannerValues,
+} from './website-banner';
 // Website › Apps › Subtitles: one caption track's cues (server twin: content/videoCaption/videoCaption.validator.ts).
 export { captionCueMessages, makeCaptionCuesSchema, type CaptionCueMessages, type CaptionCuesValues } from './video-captions';
 // Venue Smart: a table, a device's name, a camera's name and a network camera's address (server twins: venueTable, venueDevice, venueCamera validators).
@@ -1041,3 +1062,51 @@ export {
   type VenueZoneWaits,
   type VenueZoneWaitsValues,
 } from './venue-camera-setup';
+// Engagement console: a call logged with a partner, a Marketing audience made from partners, and the inactive window (the server's own limits).
+export {
+  ENGAGEMENT_AUDIENCE_DESCRIPTION_MAX,
+  ENGAGEMENT_AUDIENCE_MAX_PARTNERS,
+  ENGAGEMENT_AUDIENCE_NAME_MAX,
+  ENGAGEMENT_CALL_MINUTES_MAX,
+  ENGAGEMENT_CALL_OUTCOMES,
+  ENGAGEMENT_INACTIVE_DAYS,
+  ENGAGEMENT_NOTE_MAX,
+  makeEngagementAudienceSchema,
+  makeEngagementCallLogSchema,
+  makeEngagementSettingsSchema,
+  type EngagementAudienceValues,
+  type EngagementCallLogOutput,
+  type EngagementCallLogValues,
+  type EngagementCallOutcome,
+  type EngagementSettingsOutput,
+  type EngagementSettingsValues,
+} from './engagement-partner';
+// Duncit Meeting Notetaker: send the bot to a Google Meet, edit its notes, and the Tech console's engine settings (@duncit/notetaker).
+export {
+  NOTETAKER_LANGUAGES,
+  NOTETAKER_LIMITS,
+  NOTETAKER_NOTE_LISTS,
+  NOTETAKER_SETTINGS_BOUNDS,
+  NOTETAKER_SOURCE_KEYS,
+  NOTETAKER_WHEN,
+  makeNotetakerNotesSchema,
+  makeNotetakerScheduleSchema,
+  makeNotetakerSettingsSchema,
+  notetakerScheduleDefaults,
+  toNotetakerNotesInput,
+  toNotetakerNotesValues,
+  toNotetakerScheduleInput,
+  toNotetakerSettingsValues,
+  type NotetakerActionItemShape,
+  type NotetakerLanguage,
+  type NotetakerNoteList,
+  type NotetakerNotesShape,
+  type NotetakerNotesValues,
+  type NotetakerScheduleLink,
+  type NotetakerScheduleValues,
+  type NotetakerSettingsNumberField,
+  type NotetakerSettingsOutput,
+  type NotetakerSettingsValues,
+  type NotetakerSourceKey,
+  type NotetakerStoredSettings,
+} from './notetaker';

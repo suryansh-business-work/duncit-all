@@ -1,0 +1,63 @@
+{
+  "id": "MKT-009",
+  "lang": "en",
+  "duration": 97.8,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 12.41,
+      "text": "My Tasks is your personal queue: what is waiting on you, and your own runs that are still in flight."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.06,
+      "end": 22.35,
+      "text": "Why? So that nothing waits unseen. An approval or a failed run shows up here even if you never open Activity."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23,
+      "end": 27.87,
+      "text": "Editors and managers check it every morning, right after the Dashboard."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.53,
+      "end": 45.98,
+      "text": "Three cards: approvals waiting, my runs in flight, and failed this week. Pick a card to jump to the full list it counts. The table below holds only your runs that are queued, running or waiting for approval, and the legend explains every status."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.64,
+      "end": 58.23,
+      "text": "Start tour walks you through the page in three steps. When a run of yours is listed, open its row to follow each step, cancel it, or retry it once it has failed."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 58.89,
+      "end": 69.19,
+      "text": "In the header, the bell collects what happened in the last seven days, with a sound and a choice of which kinds to show. Opening it marks the new ones as seen."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 69.85,
+      "end": 87.85,
+      "text": "With MCP, ask: what is waiting for me in Marketing? The assistant reads marketing_marketing_runs_table, marketing_marketing_run_summary and marketing_marketing_alerts. Marking alerts seen or saving alert settings are writes and need a reason."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 89.51,
+      "end": 96.9,
+      "text": "Next, Approvals: approve, reject or request changes on a run. Thanks for watching."
+    }
+  ]
+}

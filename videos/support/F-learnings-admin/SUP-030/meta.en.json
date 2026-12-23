@@ -1,0 +1,166 @@
+{
+  "id": "SUP-030",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "The right half of the New learning dialog holds the details. You see the title, the description, the topic, the language, Draft or Published, the order, and the app pages where the video is listed.",
+  "covers": [
+    {
+      "topic": "New learning dialog, details half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: findable titles, topics and order",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Title, description, topic",
+      "start": 33,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Language, status, order, app pages; Cancel",
+      "start": 49.2,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_create_tutorial, support_tutorial_topics",
+      "start": 69.2,
+      "time": "1:09",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 89.07,
+  "title": "Add a Learning, part 2: details and save",
+  "description": "The right half of the New learning dialog holds the details. You see the title, the description, the topic, the language, Draft or Published, the order, and the app pages where the video is listed.",
+  "labels": [
+    "Support",
+    "Learnings",
+    "add learning",
+    "details",
+    "topic",
+    "language"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.12,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.18,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 32.69,
+      "time": "0:32",
+      "title": "What you can do"
+    },
+    {
+      "start": 68.88,
+      "time": "1:08",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 84.15,
+      "time": "1:24",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_create_tutorial",
+      "mode": "W"
+    },
+    {
+      "name": "support_tutorial_topics",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Create a Draft Learning titled ..., topic ..., language English. Ask for anything missing.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-030.en.1080p.mp4",
+    "SUP-030.en.720p.mp4",
+    "SUP-030.en.480p.mp4",
+    "SUP-030.en.360p.mp4",
+    "SUP-030.en.srt",
+    "SUP-030.en.vtt",
+    "SUP-030.en.transcript.txt",
+    "SUP-030.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-030.en.1080p.mp4",
+      "bytes": 15177730
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-030.en.720p.mp4",
+      "bytes": 6790741
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-030.en.480p.mp4",
+      "bytes": 3714837
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-030.en.360p.mp4",
+      "bytes": 2381443
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:01:27.923Z",
+  "playlist_dir": "F-learnings-admin",
+  "needs_decision": "Nothing was saved: Save creates a learning that members can find. The dialog is opened and closed with Cancel."
+}

@@ -1,0 +1,49 @@
+{
+  "id": "FIN-012",
+  "lang": "en",
+  "duration": 111.72,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 20.25,
+      "text": "This is the detail page of one payment release. The header has the pod title, its status, the total requested, and the date. Below it come the venue bill, the payouts, and the settlement split."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.91,
+      "end": 37.06,
+      "text": "Why does it exist? Before approving, you compare what is asked against what the pod really collected. If payouts add up to more than the pod brought in, Duncit would be paying from its own pocket, and the page warns you about it."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 37.72,
+      "end": 46.56,
+      "text": "A finance manager opens this page before approving any payout. An analyst can open it to read, but cannot decide."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 47.22,
+      "end": 85.85,
+      "text": "Start with Venue bill. It shows the agreed terms, for example a price per guest, the attendees, the guests the venue is paid for, the final bill that was uploaded, and the venue total. View bill opens the uploaded bill. Then Payouts. Each payout has a kind chip such as Host Payment, Venue Billing or Club Admin, a status chip, the beneficiary, a release ID, the amount, and the approved amount. Below that is the settlement split you saw before, and the pod media gallery. This pod has no media uploaded."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 86.5,
+      "end": 102.36,
+      "text": "The MCP way: ask Claude to open a payment release and tell you whether the payouts exceed what the pod collected. It runs finance_pod_payment_release, read only, and answers with the same bill, payouts and shortfall check."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 104.01,
+      "end": 110.83,
+      "text": "Next, Review one payout: approve, partial or reject. Thanks for watching."
+    }
+  ]
+}

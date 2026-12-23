@@ -1,0 +1,159 @@
+{
+  "id": "FIN-044",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  "order": 8,
+  "language": "en",
+  "summary": "The rest of the Send Money form: Amount, Payment category, Withdrawal Method (IMPS), a required Reason the recipient will see, optional notes, a supporting reference and a supporting document link, then the Send Money button and its confirmation. The button was never pressed and nothing was typed.",
+  "covers": [
+    {
+      "topic": "The rest of the form",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why every field is checked",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance managers only",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Each field and the confirmation",
+      "start": 38,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_send_money",
+      "start": 82.2,
+      "time": "1:22",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 108.03,
+  "title": "Send Money part 2: amount, reason and confirmation",
+  "description": "The rest of the Send Money form: Amount, Payment category, Withdrawal Method (IMPS), a required Reason the recipient will see, optional notes, a supporting reference and a supporting document link, then the Send Money button and its confirmation. The button was never pressed and nothing was typed.",
+  "labels": [
+    "Finance",
+    "send money",
+    "amount",
+    "reason",
+    "confirmation",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.19,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 30.27,
+      "time": "0:30",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.71,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 81.9,
+      "time": "1:21",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 100.68,
+      "time": "1:40",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_send_money",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Send Rs 500 to <recipient> as a Reimbursement because \"taxi bill\". Show me every field and wait for my yes.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-044.en.1080p.mp4",
+    "FIN-044.en.720p.mp4",
+    "FIN-044.en.480p.mp4",
+    "FIN-044.en.360p.mp4",
+    "FIN-044.en.srt",
+    "FIN-044.en.vtt",
+    "FIN-044.en.transcript.txt",
+    "FIN-044.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-044.en.1080p.mp4",
+      "bytes": 11624527
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-044.en.720p.mp4",
+      "bytes": 5710697
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-044.en.480p.mp4",
+      "bytes": 3291721
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-044.en.360p.mp4",
+      "bytes": 2141974
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s01#0 hover: not found: {\"text\":\"Amount\",\"nth\":0,\"exact\":true}",
+      "s04#2 hover: not found: {\"text\":\"Reason\",\"nth\":0,\"exact\":true}"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "The Send Money button and the confirmation dialog were not opened: the page is switched off on production and a send moves real money. The fields are shown empty and the confirmation is explained by voice. Record on staging if they must be shown filled.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T04:07:04.325Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

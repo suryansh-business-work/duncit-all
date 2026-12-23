@@ -1,0 +1,21 @@
+Webhooks: callback URL और delivery log
+MKT-018 · HI
+
+[0:05] यह क्या है
+Webhook मतलब कुछ होते ही Meta का Duncit को बताना: नया DM, comment, या mention।
+
+[0:12] यह क्यों है
+क्यों? इसके साथ DMs और comments सेकंडों में आते हैं। इसके बिना वे अगले scheduled sync का इंतज़ार करते हैं।
+
+[0:22] कौन इस्तेमाल करता है
+जिस manager ने Meta connect किया, वह connect करने के बाद एक बार और जब भी messages आना बंद हों, इसे देखता है।
+
+[0:30] आप क्या कर सकते हैं
+हर app दिखाता है कि Meta ने क्या register किया है और Meta किस address को call करता है। यहाँ Instagram events registered हैं, पर एक field, mentions, missing है। Register with Meta, एक confirm के बाद, app को फिर से Duncit की तरफ़ करता है, क्योंकि यह app की setting बदल देता है। हम इसे यहाँ नहीं दबाते।
+Latest deliveries हर आए हुए event को दिखाता है: कब, कौन सा object, fields, status, उसका क्या हुआ, attempts और कोई error। Stored, duplicate, हमारा अपना message या unknown account, सब गिने जाते हैं। Refresh लिस्ट दोबारा लाता है।
+
+[1:14] MCP से कैसे करें
+MCP से पूछिए: क्या आज Meta ने कोई webhook भेजा? Failures दिखाओ। असिस्टेंट marketing_social_webhook_setup और marketing_social_webhook_deliveries पढ़ता है। marketing_register_social_webhook, Meta app की setting बदल देता है, इसलिए यह पहले आपसे confirm माँगता है।
+
+[1:37] समापन
+अगले वीडियो में Profile Links: Duncit के अपने social links हर site और app पर। धन्यवाद।

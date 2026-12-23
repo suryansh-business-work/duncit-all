@@ -1,0 +1,21 @@
+FAQ Submissions: unanswered questions
+SUP-026 · EN
+
+[0:05] What it is
+This table lists the questions visitors typed in the FAQ box on the website, when the FAQs did not answer them. Each one has the question, the email, the super category and a status.
+
+[0:19] Why it exists
+These are real words from real visitors. They show exactly which FAQ is missing, so the next answer you write is one people already ask for.
+
+[0:30] Who uses it
+A Support manager reads it once a week. The Dashboard shows how many are new, so nothing is forgotten.
+
+[0:39] What you can do
+A submission is New, Converted or Ignored. Mark converted means a FAQ now answers it, and Ignore means it needs no answer. Here the table is empty, because nobody has asked yet.
+Creating the FAQ itself is done by hand on the FAQ pages. The submission only tells you what to write. I change nothing here.
+
+[1:05] Do it with MCP
+With MCP, support faq submissions table lists the questions, and the assistant can group them by theme. Support update faq submission status marks one converted or ignored, and needs a reason.
+
+[1:21] Outro
+Thanks for watching.

@@ -1,0 +1,49 @@
+{
+  "id": "FIN-032",
+  "lang": "en",
+  "duration": 118.05,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.47,
+      "text": "A backout is when a member leaves a pod they have paid for. This page lists every backout request with its lifecycle status. Refunds unlock once the spot is filled."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.12,
+      "end": 30.63,
+      "text": "Why does it wait? Duncit has promised the venue a number of guests. Refunding the member before the seat is refilled would leave Duncit paying for an empty seat."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.28,
+      "end": 40.44,
+      "text": "Finance staff use the list to see what can be refunded. Support staff open a row to explain to a member where their refund stands."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.11,
+      "end": 92.44,
+      "text": "In the list, the Backout ID is the reference, Member and Pod say who and where. Status moves from In Process, to Spot Filled, or to Backout Cancelled if the member changed their mind. Amount is what they paid, and Refund status says None or Processed. Open a row. The pod block shows the date, the type, and the spots. Host and Club say who ran it. Backout attempts shows how many times this member has used up the allowed tries. Then the member, and the Replacement, the person whose join closed this backout. The Payment block, and the Refund block, with a deduction in percent and the refund payable. Last is the timeline of the whole story, from joined, to refund initiated."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 93.1,
+      "end": 108.5,
+      "text": "The MCP way: ask Claude to list backout refund requests in Spot Filled status that are not yet refunded. It runs pods_backout_refund_requests_table and pods_backout_refund_request, both read only."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 110.17,
+      "end": 117.15,
+      "text": "Next, Backout refund breakup: cash, coins and earn-revoke. Thanks for watching."
+    }
+  ]
+}

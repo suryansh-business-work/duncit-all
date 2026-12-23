@@ -1,0 +1,70 @@
+{
+  "id": "CRM-008",
+  "lang": "en",
+  "duration": 121.05,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 16.81,
+      "text": "This is the CRM Dashboard. It gives you a picture of Venue and Host leads for the period you choose: counts, pipeline stages and the priority mix."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.46,
+      "end": 27.16,
+      "text": "Why does it exist? One glance tells you whether the pipeline is growing and whether leads are being won, so nobody has to count rows in a list."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.82,
+      "end": 35.75,
+      "text": "Who uses it? Managers and team leads, to check conversion and workload, often first thing in the morning."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.4,
+      "end": 50.59,
+      "text": "The period filter sits just above the charts. Click This week, and every chart and tile reloads for this week. Then try This year and All time. Custom lets you pick your own dates."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.54,
+      "end": 69.12,
+      "text": "Now the tiles. Venue leads and Host leads count each pipeline. Total leads adds them together. Won percent is your conversion, the share of leads that reached Won. Services offered counts the services tagged on leads."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 69.77,
+      "end": 85.57,
+      "text": "Above them, Leads by Stage compares Venue and Host across the stages, and Leads by Priority shows the Low, Medium and High mix. Below, Services Mix and Leads by Super Category break the same leads down further."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 86.23,
+      "end": 95.1,
+      "text": "Download exports the dashboard, and Customise layout lets you drag and resize the widgets. That has its own video."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 95.76,
+      "end": 114.1,
+      "text": "With MCP, ask: how many venue and host leads do we have this month, and how many are won? The assistant reads crm_venue_leads, crm_host_leads and crm_crm_leads_dashboard. All three only read, so nothing changes."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 115.77,
+      "end": 120.15,
+      "text": "Next, charts and widgets. Thanks for watching."
+    }
+  ]
+}

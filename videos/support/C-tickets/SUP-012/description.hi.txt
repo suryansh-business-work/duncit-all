@@ -1,0 +1,17 @@
+Tickets list: filter, sort, search
+
+Tickets list हर लिखित support request की queue है, चाहे वह app, website, mailbox या store से आई हो। आप देखेंगे कि columns, source chips, चार status, priority का क्रम, search, filters और column chooser कैसे काम करते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:40 आप क्या कर सकते हैं
+1:28 MCP से कैसे करें
+1:44 समापन
+
+MCP tools: support_tickets (सिर्फ़ पढ़ना), support_ticket (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show open tickets, High priority first, from the Mailbox source."
+
+#Duncit #Support #tickets #queue #filters #priority #search

@@ -1,0 +1,88 @@
+1
+00:00:05,848 --> 00:00:09,123
+Partner FAQs is the second FAQ list.
+
+2
+00:00:09,785 --> 00:00:13,728
+It holds answers for partners,
+and it is split by topic:
+
+3
+00:00:13,748 --> 00:00:15,885
+Venue, Host or Products.
+
+4
+00:00:16,683 --> 00:00:19,783
+A venue asks different questions from a
+member.
+
+5
+00:00:20,458 --> 00:00:25,063
+Separate lists keep each audience from
+reading answers that were not written for
+
+6
+00:00:25,083 --> 00:00:25,983
+it.
+
+7
+00:00:26,363 --> 00:00:28,538
+The Support manager keeps it.
+
+8
+00:00:29,138 --> 00:00:33,001
+Partners read it in the partner apps and
+the partner website.
+
+9
+00:00:33,793 --> 00:00:35,806
+Pick a topic to change the list.
+
+10
+00:00:36,456 --> 00:00:42,411
+Adding a Partner FAQ works like an App
+FAQ, except that the topic is required and
+
+11
+00:00:42,431 --> 00:00:43,743
+starts as Venue.
+
+12
+00:00:44,406 --> 00:00:47,406
+Edit and delete are the same icons as
+before.
+
+13
+00:00:48,207 --> 00:00:53,399
+The texts are separate from the App FAQs,
+so changing one list never changes the
+
+14
+00:00:53,419 --> 00:00:54,319
+other.
+
+15
+00:00:54,682 --> 00:00:57,169
+I only read here and change nothing.
+
+16
+00:00:57,964 --> 00:01:03,752
+With MCP, support faqs table and support
+public partner faqs read the lists.
+
+17
+00:01:04,414 --> 00:01:07,002
+Support create faq adds one.
+
+18
+00:01:07,664 --> 00:01:12,544
+The assistant checks the tool description
+first, so the topic and audience fields
+
+19
+00:01:12,564 --> 00:01:13,902
+are filled correctly.
+
+20
+00:01:15,705 --> 00:01:17,143
+Thanks for watching.

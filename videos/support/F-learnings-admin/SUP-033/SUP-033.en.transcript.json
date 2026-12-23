@@ -1,0 +1,56 @@
+{
+  "id": "SUP-033",
+  "lang": "en",
+  "duration": 80.52,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.85,
+      "text": "Learning topics is a short list: for example Earn with Duncit, and App demos. Each topic has a name, a key, an order, and a status, Active or Hidden."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.51,
+      "end": 26.71,
+      "text": "A short topic list makes the library easy to browse. Members pick a topic and see only the videos that fit it."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.36,
+      "end": 32.56,
+      "text": "The Support manager keeps the list. Reading it is open to the team."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.22,
+      "end": 47.52,
+      "text": "New topic asks for a name and a key. The key uses lowercase letters, numbers and hyphens, like joining-pods. Order sets the position, and Show to members decides if members see the topic."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.18,
+      "end": 60.63,
+      "text": "The pencil edits a topic and the bin deletes it. A topic that still has learnings cannot be deleted, so move or remove those videos first. I change nothing here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.28,
+      "end": 74.26,
+      "text": "With MCP, support tutorial topics table lists the topics, and create and update add or change one. Delete is destructive, so it needs your confirmation as well as a reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 75.92,
+      "end": 77.5,
+      "text": "Thanks for watching."
+    }
+  ]
+}

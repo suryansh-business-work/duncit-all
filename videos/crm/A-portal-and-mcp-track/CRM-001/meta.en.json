@@ -1,0 +1,192 @@
+{
+  "id": "CRM-001",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal and MCP track"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "A tour of crm.duncit.com: who can sign in, signing in, the dashboard, every sidebar group, the mobile app link, profile, and the MCP prompt that lists your CRM tools.",
+  "covers": [
+    {
+      "topic": "What the CRM Portal is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why Duncit has one CRM for all leads",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who can sign in (CRM manager and super admin roles)",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s03"
+    },
+    {
+      "topic": "Sign in with email and password or a one time code",
+      "start": 51.7,
+      "time": "0:51",
+      "seg": "s04"
+    },
+    {
+      "topic": "Dashboard overview and sidebar",
+      "start": 64.1,
+      "time": "1:04",
+      "seg": "s05"
+    },
+    {
+      "topic": "Sidebar group: Leads (venue, host, ecomm, creator, community, research, quality, funnel)",
+      "start": 75.3,
+      "time": "1:15",
+      "seg": "s06"
+    },
+    {
+      "topic": "Sidebar groups: Tools, Reminders, Data, Email Templates, AI Call Prompts, Settings",
+      "start": 86,
+      "time": "1:26",
+      "seg": "s07"
+    },
+    {
+      "topic": "CRM Mobile App download link",
+      "start": 107.6,
+      "time": "1:47",
+      "seg": "s08"
+    },
+    {
+      "topic": "Profile and sign out",
+      "start": 121.9,
+      "time": "2:01",
+      "seg": "s09"
+    },
+    {
+      "topic": "MCP: who am I and which CRM tools can I use (mcp_whoami, mcp_list_tools)",
+      "start": 129.5,
+      "time": "2:09",
+      "seg": "s10"
+    }
+  ],
+  "duration_seconds": 163.77,
+  "title": "CRM Portal tour: sign in, roles and the sidebar",
+  "description": "A first look at crm.duncit.com, the staff workspace for every Duncit lead, call, WhatsApp send and pipeline report. You will see who can sign in, what happens when a person without the CRM role tries, and a walk through all nine sidebar groups and the header. The video ends with the read-only MCP prompt that tells you who you are and which CRM tools you may use.",
+  "labels": [
+    "CRM",
+    "portal tour",
+    "sign in",
+    "roles",
+    "sidebar",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 20.49,
+      "time": "0:20",
+      "title": "Why it exists"
+    },
+    {
+      "start": 36.3,
+      "time": "0:36",
+      "title": "Who uses it"
+    },
+    {
+      "start": 51.38,
+      "time": "0:51",
+      "title": "What you can do"
+    },
+    {
+      "start": 129.24,
+      "time": "2:09",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 158.29,
+      "time": "2:38",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_list_tools",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Who am I on Duncit and which CRM tools can I use?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-001.en.1080p.mp4",
+    "CRM-001.en.720p.mp4",
+    "CRM-001.en.480p.mp4",
+    "CRM-001.en.360p.mp4",
+    "CRM-001.en.srt",
+    "CRM-001.en.vtt",
+    "CRM-001.en.transcript.txt",
+    "CRM-001.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-001.en.1080p.mp4",
+      "bytes": 21040842
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-001.en.720p.mp4",
+      "bytes": 9873651
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-001.en.480p.mp4",
+      "bytes": 5605802
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-001.en.360p.mp4",
+      "bytes": 3650976
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 18
+    },
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T15:33:24.310Z",
+  "playlist_dir": "A-portal-and-mcp-track"
+}

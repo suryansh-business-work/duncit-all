@@ -1,0 +1,56 @@
+{
+  "id": "PAR-009",
+  "lang": "en",
+  "duration": 92.15,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.72,
+      "text": "This is an ops-desk prompt for Partner Brands. It reads your Brand Orders and Product Returns in Brand Studio and tells you what needs action."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.38,
+      "end": 25.24,
+      "text": "Why? Orders and returns sit on two pages with many filters. One question gives you both lists at once."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.91,
+      "end": 35.12,
+      "text": "Brand managers who ship from their own ShipRocket account use it. This is Partner Brand on partners-app, not the Duncit store."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.78,
+      "end": 50.92,
+      "text": "Brand Orders lists Pod Shop orders on your brands with buyer, total, delivery, status, refund and AWB. Buyer details stay hidden in this video. An order with no shipment yet is the one to book."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.58,
+      "end": 65.76,
+      "text": "Product Returns lists what buyers sent back, with value and status. A requested return waits for you to approve or reject it. Through MCP, approving needs a reason and your yes."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.42,
+      "end": 85.88,
+      "text": "Ask: which orders need booking and which returns wait for me? It calls partner brand brand product orders table and partner brand pod shop returns table, both read-only. To approve a return it uses partner brand approve pod shop return, which needs a reason and your confirmation."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 87.55,
+      "end": 89.13,
+      "text": "Thanks for watching."
+    }
+  ]
+}

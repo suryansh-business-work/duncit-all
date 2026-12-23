@@ -1,0 +1,173 @@
+{
+  "id": "MKT-012",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "ओवरव्यू: डैशबोर्ड, टास्क, अप्रूवल, एक्टिविटी"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Activity से एक run खोलकर उसकी पूरी जानकारी पढ़िए: हर step और उसका tool, दूसरी services को calls, AI cost और tokens, errors और retries, और parent run। Retry, Cancel और Approve या Reject drawer में हैं।",
+  "covers": [
+    {
+      "topic": "Run drawer क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: बिना logs के failure समझना",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s02"
+    },
+    {
+      "topic": "कब: failed या अटके run के बाद",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s03"
+    },
+    {
+      "topic": "Steps, services calls, cost और tokens",
+      "start": 42,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "Errors, retries, parent run; Retry, Cancel, Approve",
+      "start": 57.4,
+      "time": "0:57",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: marketing_marketing_run, retry (write), cancel (confirm)",
+      "start": 76.4,
+      "time": "1:16",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 107.97,
+  "title": "Activity run drawer: steps, cost, retry और cancel",
+  "description": "Activity से एक run खोलकर उसकी पूरी जानकारी पढ़िए: हर step और उसका tool, दूसरी services को calls, AI cost और tokens, errors और retries, और parent run। Retry, Cancel और Approve या Reject drawer में हैं।",
+  "labels": [
+    "Marketing",
+    "activity",
+    "run drawer",
+    "retry",
+    "debugging"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 23.78,
+      "time": "0:23",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 34.47,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 41.68,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 76.13,
+      "time": "1:16",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 99.85,
+      "time": "1:39",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_marketing_run",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_retry_marketing_run",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_cancel_marketing_run",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Open run X, explain why it failed, and retry it once I say so.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-012.hi.1080p.mp4",
+    "MKT-012.hi.720p.mp4",
+    "MKT-012.hi.480p.mp4",
+    "MKT-012.hi.360p.mp4",
+    "MKT-012.hi.srt",
+    "MKT-012.hi.vtt",
+    "MKT-012.hi.transcript.txt",
+    "MKT-012.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-012.hi.1080p.mp4",
+      "bytes": 18941088
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-012.hi.720p.mp4",
+      "bytes": 8422945
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-012.hi.480p.mp4",
+      "bytes": 4540364
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-012.hi.360p.mp4",
+      "bytes": 2835675
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s01#0 click: not found: {\"text\":\"Competitors\",\"nth\":0,\"exact\":false,\"within\":\"table\"}"
+    ]
+  },
+  "notes": [
+    "A completed run was opened (read-only); Retry, Cancel, Approve and Reject were explained, not pressed."
+  ],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:08:01.506Z",
+  "playlist_dir": "B-overview-dashboard-tasks-approvals-activity"
+}

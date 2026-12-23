@@ -1,0 +1,173 @@
+{
+  "id": "SUP-006",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "MCP ट्रैक (Support connector)"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Learnings videos कैसा कर रहे हैं, इसकी सिर्फ़ पढ़ने वाली समीक्षा। आप prompt, उसके पीछे के चार read tools, और जवाब को साबित करने वाला Insights page देखेंगे: top videos, पूरा देखने और helpful की दरें, और drafts।",
+  "covers": [
+    {
+      "topic": "The numbers the prompt reads: plays, views, completion",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: decide what to re-record or publish",
+      "start": 18.9,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "By learning table proves the answer",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Videos page lists the drafts",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_tutorial_stats, support_tutorial_insights, support_tutorials_table, support_tutorial_comments",
+      "start": 63.8,
+      "time": "1:03",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 88.1,
+  "title": "Flagship prompt 2: Learnings health check",
+  "description": "Learnings videos कैसा कर रहे हैं, इसकी सिर्फ़ पढ़ने वाली समीक्षा। आप prompt, उसके पीछे के चार read tools, और जवाब को साबित करने वाला Insights page देखेंगे: top videos, पूरा देखने और helpful की दरें, और drafts।",
+  "labels": [
+    "Support",
+    "MCP",
+    "Learnings",
+    "insights",
+    "prompt"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.57,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.52,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 31.88,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 63.49,
+      "time": "1:03",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 83.21,
+      "time": "1:23",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_tutorial_stats",
+      "mode": "R"
+    },
+    {
+      "name": "support_tutorial_insights",
+      "mode": "R"
+    },
+    {
+      "name": "support_tutorials_table",
+      "mode": "R"
+    },
+    {
+      "name": "support_tutorial_comments",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "For the last 28 days give the top 5 Learnings by views with completion rate and helpful rate, list drafts, and show the 5 newest comments on the top video.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-006.hi.1080p.mp4",
+    "SUP-006.hi.720p.mp4",
+    "SUP-006.hi.480p.mp4",
+    "SUP-006.hi.360p.mp4",
+    "SUP-006.hi.srt",
+    "SUP-006.hi.vtt",
+    "SUP-006.hi.transcript.txt",
+    "SUP-006.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-006.hi.1080p.mp4",
+      "bytes": 12805948
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-006.hi.720p.mp4",
+      "bytes": 6002701
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-006.hi.480p.mp4",
+      "bytes": 3386204
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-006.hi.360p.mp4",
+      "bytes": 2188809
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:13:09.782Z",
+  "playlist_dir": "M-mcp-track-support-connector",
+  "needs_decision": "The AI answer is shown as the sample card, not captured from a live Claude session. The comments on the top video are not shown: they are other people words and would need blurring."
+}

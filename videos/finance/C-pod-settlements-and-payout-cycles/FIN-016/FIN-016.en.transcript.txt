@@ -1,0 +1,20 @@
+User Payout Cycles: who can withdraw and when
+FIN-016 · EN
+
+[0:05] What it is
+This is User Payout Cycles. It is a table of people who can withdraw money, with the schedule that applies to each of them. For privacy, every name, contact and account is blurred in this video.
+
+[0:20] Why it exists
+Why does it exist? Most people follow the default cycle, but some have an exception. This view shows the exceptions, and who is actually ready to be paid.
+
+[0:33] Who uses it
+Finance managers and analysts look at it. Only a finance manager can open a row to change a cycle.
+
+[0:41] What you can do
+At the top, an alert says bank checks and payouts are not set up yet, and tells you which value to add in the Tech portal. Below it, the count shows how many people are listed. Then the columns. Role says host, venue owner or club admin. Payout cycle says whether the person follows the default or has their own. Next due is the next payout date. Balance is what is waiting. The one rupee check tells you if the bank account passed its test. Account is masked, and Finance note holds the reason for any exception.
+
+[1:22] Do it with MCP
+The MCP way: ask Claude to list the users whose payout cycle differs from the default, with their next payout date. It runs finance_user_payout_cycles_table, read only, and respects the same access rules as this screen.
+
+[1:41] Outro
+Next, Change one person's payout cycle. Thanks for watching.

@@ -231,6 +231,16 @@ describe('fetchSolutions', () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).query).toContain('publicWebsiteContent(type: SOLUTIONS)');
   });
 
+  it('gives a Venue Smart offering the screen of its feature when the portal has no picture for it', async () => {
+    const bare = { ...entry, title: 'Café POS & Billing', slug: 'cafe-pos-billing', audience: 'VENUE' };
+    const own = { ...bare, slug: 'table-qr-ordering', image_url: 'https://cdn.example/qr.jpg' };
+    fetchMock.mockResolvedValue(ok({ publicWebsiteContent: [bare, own, entry] }));
+    const [pos, qr, other] = await siteData.fetchSolutions();
+    expect(pos.image_url).toBe('/solutions/cafe-pos-billing.webp');
+    expect(qr.image_url).toBe('https://cdn.example/qr.jpg');
+    expect(other.image_url).toBe('');
+  });
+
   it('respects an empty list from a reachable API (everything unpublished)', async () => {
     fetchMock.mockResolvedValue(ok({ publicWebsiteContent: [] }));
     expect(await siteData.fetchSolutions()).toEqual([]);
@@ -242,6 +252,27 @@ describe('fetchSolutions', () => {
     expect(fallback.map((s) => `/solutions/${s.category_slug}/${s.slug}`)).toEqual([
       '/solutions/cafe-restaurant-automation/venue-kit',
     ]);
+  });
+});
+
+describe('fetchAppVideos', () => {
+  const video = { id: 'v1', title: 'Venue Studio: table QR', video_url: 'https://cdn.test/v1.mp4', audio_versions: [] };
+
+  it('asks for the first page of one app\'s Learning videos and serves their rows', async () => {
+    fetchMock.mockResolvedValue(ok({ publicAppVideos: { rows: [video] } }));
+    expect(await siteData.fetchAppVideos('venue')).toEqual([video]);
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.query).toContain('publicAppVideos(app_id: $app_id');
+    expect(body.variables).toEqual({ app_id: 'venue', page: 1, page_size: 6 });
+  });
+
+  it('is empty when the API cannot be reached, answers with errors, or has no list', async () => {
+    fetchMock.mockRejectedValueOnce(new Error('offline'));
+    expect(await siteData.fetchAppVideos('venue')).toEqual([]);
+    fetchMock.mockResolvedValueOnce(ok(null, [{ message: 'boom' }]));
+    expect(await siteData.fetchAppVideos('host')).toEqual([]);
+    fetchMock.mockResolvedValueOnce(ok({ publicAppVideos: null }));
+    expect(await siteData.fetchAppVideos('club')).toEqual([]);
   });
 });
 

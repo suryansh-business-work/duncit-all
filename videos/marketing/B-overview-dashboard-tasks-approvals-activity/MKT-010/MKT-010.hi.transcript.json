@@ -1,0 +1,56 @@
+{
+  "id": "MKT-010",
+  "lang": "hi",
+  "duration": 105.81,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.06,
+      "text": "Approvals में वे runs हैं जो किसी इंसान की हाँ का इंतज़ार कर रहे हैं। जब तक कोई फ़ैसला न करे, इस लिस्ट का कुछ भी आगे नहीं बढ़ता।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.71,
+      "end": 29.63,
+      "text": "क्यों? किसी editor ने कुछ भेजा, या कोई agent ऐसे step पर पहुँचा जिसे policy के हिसाब से इंसान को जाँचना है। वे काम तैयार करते हैं, manager फ़ैसला करता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.29,
+      "end": 37.92,
+      "text": "यह पेज सिर्फ़ marketing managers और super admins को दिखता है। Editors के साइडबार में यह नहीं होता।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.58,
+      "end": 56.19,
+      "text": "Cards दिखाते हैं कि कितना approval का इंतज़ार कर रहा है, अभी क्या चल रहा है और इस हफ़्ते क्या failed हुआ। Brands के ads की अपनी review queue है, जो Ad requests से खुलती है। आज कुछ इंतज़ार में नहीं है, इसलिए table खाली है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 56.84,
+      "end": 72.39,
+      "text": "जब कोई run इंतज़ार में हो, उसकी row खोलकर पढ़िए कि वह क्या करना चाहता है और अब तक क्या किया। Approve से वह आगे बढ़ता है। Reject या Request changes में एक note लिखना होता है, जो माँगने वाले को दिखता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 73.05,
+      "end": 96.6,
+      "text": "MCP से पूछिए: approval वाले runs की लिस्ट दो और हर एक का सार, अभी फ़ैसला मत करो। यह marketing_marketing_runs_table और marketing_marketing_run पढ़ता है। फ़ैसले के लिए marketing_decide_marketing_run है, एक बदलाव जिसे reason और आपकी confirmation चाहिए। कौन approve कर सकता है, यह सर्वर तय करता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 98.26,
+      "end": 104.91,
+      "text": "अगले वीडियो में Activity: कोई भी automation या agent run ढूँढें। धन्यवाद।"
+    }
+  ]
+}

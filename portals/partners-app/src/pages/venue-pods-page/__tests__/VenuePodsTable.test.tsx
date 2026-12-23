@@ -57,6 +57,18 @@ const renderTable = (data: VenuePodRow[] = rows) => {
   return { onCancel, onRowClick };
 };
 
+describe('VenuePodsTable test events', () => {
+  it('labels only the pod Duncit marked as a test', async () => {
+    renderTable([
+      makeVenuePodRow({ id: 'p1', pod_title: 'Test Nook Pod', is_test: true }),
+      makeVenuePodRow({ id: 'p2', pod_title: 'Sunrise Yoga' }),
+    ]);
+    const marked = podRow(await screen.findByText('Test Nook Pod'));
+    expect(within(marked).getByText('Test event')).toBeTruthy();
+    expect(screen.getAllByText('Test event')).toHaveLength(1);
+  });
+});
+
 describe('VenuePodsTable actions column', () => {
   it('offers Cancel pod on an upcoming pod only', async () => {
     renderTable();

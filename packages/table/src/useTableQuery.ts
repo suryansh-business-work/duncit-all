@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from './i18n';
+import { SEARCH_DEBOUNCE_DEFAULT_MS } from './search/searchSettings';
 import type { TableFetch, TableFilterValue, TableQueryState, TableSortDir } from './types';
 
-const SEARCH_DEBOUNCE_MS = 400;
-
 export interface UseTableQueryOptions<T> {
+  /** How long typing must pause before the search applies. Default {@link SEARCH_DEBOUNCE_DEFAULT_MS}. */
+  searchDebounceMs?: number;
+  /** Typing never applies the search; only {@link UseTableQueryResult.submitSearch} does. */
+  searchOnSubmit?: boolean;
   /** Memoise it: a new identity means a new data source and refetches from page 1. */
   fetchRows: TableFetch<T>;
   defaultSort?: { field: string; dir: TableSortDir };
@@ -37,6 +40,15 @@ export interface UseTableQueryResult<T> {
   appliedQuery: TableQueryState;
   searchInput: string;
   setSearchInput: (value: string) => void;
+  /** Apply what is typed now, without waiting for the pause. */
+  submitSearch: () => void;
+  /** Empty the box and drop the applied search at once. */
+  clearSearch: () => void;
+  /**
+   * Apply an interpreted search: the keyword that is left and the filters it
+   * became. What is typed stays in the box as the words the person wrote.
+   */
+  applySearchResult: (keyword: string, filters: TableFilterValue[]) => void;
   setPage: (page: number) => void;
   setPageSize: (size: number) => void;
   setSort: (field: string | null, dir: TableSortDir) => void;
@@ -59,12 +71,15 @@ export interface UseTableQueryResult<T> {
 }
 
 /**
- * Server-driven table state machine: raw search input debounced (400 ms) into the applied
+ * Server-driven table state machine: raw search input debounced (800 ms unless the table's
+ * search settings say otherwise, or never when it only searches on submit) into the applied
  * query, 1-based page that resets whenever search/filters/pageSize/sort change, and fetch
  * orchestration with a monotonic sequence guard so stale responses are dropped.
  */
 export function useTableQuery<T>(options: UseTableQueryOptions<T>): UseTableQueryResult<T> {
   const { fetchRows, defaultSort, defaultPageSize, getRowId } = options;
+  const debounceMs = options.searchDebounceMs ?? SEARCH_DEBOUNCE_DEFAULT_MS;
+  const searchOnSubmit = options.searchOnSubmit === true;
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
   const [pageState, setPageState] = useState(1);
@@ -113,16 +128,39 @@ export function useTableQuery<T>(options: UseTableQueryOptions<T>): UseTableQuer
   tRef.current = t;
   const appliedSearchRef = useRef('');
 
-  // Debounce the raw input into the applied search; cleared on change/unmount.
+  // `typed` is what sits in the box; `applied` is what the query searches for. They differ
+  // only after an interpreted search, where the box keeps the person's words.
+  const applySearch = useCallback((typed: string, applied: string, filters?: TableFilterValue[]) => {
+    appliedSearchRef.current = typed;
+    setSearch(applied);
+    if (filters) setFiltersState(filters);
+    setPageState(1);
+  }, []);
+
+  // Debounce the raw input into the applied search; cleared on change/unmount. A table that
+  // searches on submit never does this: typing waits for Enter or the search icon.
   useEffect(() => {
-    if (searchInput === appliedSearchRef.current) return undefined;
+    if (searchOnSubmit || searchInput === appliedSearchRef.current) return undefined;
     const timer = globalThis.setTimeout(() => {
-      appliedSearchRef.current = searchInput;
-      setSearch(searchInput);
-      setPageState(1);
-    }, SEARCH_DEBOUNCE_MS);
+      // An interpreted search may have applied these very words while the timer ran.
+      if (searchInput !== appliedSearchRef.current) applySearch(searchInput, searchInput);
+    }, debounceMs);
     return () => globalThis.clearTimeout(timer);
-  }, [searchInput]);
+  }, [searchInput, searchOnSubmit, debounceMs, applySearch]);
+
+  const submitSearch = useCallback(() => {
+    if (searchInput !== appliedSearchRef.current) applySearch(searchInput, searchInput);
+  }, [searchInput, applySearch]);
+
+  const clearSearch = useCallback(() => {
+    setSearchInput('');
+    applySearch('', '');
+  }, [applySearch]);
+
+  const applySearchResult = useCallback(
+    (keyword: string, filters: TableFilterValue[]) => applySearch(searchInput, keyword, filters),
+    [searchInput, applySearch],
+  );
 
   const query = useMemo<TableQueryState>(
     () => ({
@@ -224,6 +262,9 @@ export function useTableQuery<T>(options: UseTableQueryOptions<T>): UseTableQuer
     appliedQuery: fetchQuery,
     searchInput,
     setSearchInput,
+    submitSearch,
+    clearSearch,
+    applySearchResult,
     setPage,
     setPageSize,
     setSort,

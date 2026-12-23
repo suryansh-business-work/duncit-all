@@ -1,0 +1,22 @@
+Ticket detail tour: info panel and user details
+SUP-014 · EN
+
+[0:05] What it is
+Open any ticket and you see the ticket page. At the top left is the ticket number and subject. On the right are the priority and status boxes, and below them the info panel.
+
+[0:19] Why it exists
+An agent needs the full context before answering: who wrote, what they wrote, what was already said, and how the last ticket ended.
+
+[0:28] Who uses it
+Any agent or manager opening a ticket sees this page. Opening it also marks the ticket as read for the team.
+
+[0:37] What you can do
+The chips show the status, the priority and the category, and the payment ID when the member attached one. The Ticket raised by card has the member, the contact details with Verified chips, the location, the join date and the user ID. Personal details are blurred in this video.
+View in Admin opens this member in the Admin portal in a new tab. I will only point at it. The conversation sits on the left: a day separator, one bubble for the member and one for the agent, and a centred system note when the ticket changed state.
+On resolved and closed tickets the member can leave feedback, a rating and a comment, shown in a panel above the thread. A notice at the bottom tells you whether the ticket is read-only.
+
+[1:28] Do it with MCP
+With MCP, support ticket reads everything on this page. Unlike the portal, reading with MCP does not mark the ticket as read. Support mark ticket read does that, and then the member sees the Seen tick.
+
+[1:44] Outro
+Thanks for watching.

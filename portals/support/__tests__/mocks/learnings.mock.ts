@@ -45,6 +45,7 @@ export const makeLearning = (over: Partial<TutorialRow> = {}): TutorialRow => ({
   topic: 'joining',
   language: 'en',
   video_url: 'https://ik.imagekit.io/duncit/a.mp4',
+  audio_versions: [],
   thumbnail_url: '',
   duration_sec: 60,
   status: 'PUBLISHED',

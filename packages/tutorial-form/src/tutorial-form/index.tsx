@@ -8,4 +8,4 @@ export {
   toTutorialInput,
   tutorialSchema,
 } from './tutorial.types';
-export type { TutorialFormOutput, TutorialFormSource, TutorialFormValues, TutorialOption } from './tutorial.types';
+export type { TutorialAudioVersionValue, TutorialFormOutput, TutorialFormSource, TutorialFormValues, TutorialOption } from './tutorial.types';

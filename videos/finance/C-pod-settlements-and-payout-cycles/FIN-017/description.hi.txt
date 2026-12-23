@@ -1,0 +1,17 @@
+किसी एक व्यक्ति का पेआउट साइकल बदलें
+
+Finance manager किसी एक व्यक्ति के लिए डिफ़ॉल्ट पेआउट साइकल बदल सकता है और उसे कारण लिखना होता है। इस वीडियो में दिखाया गया है कि पंक्ति Change Cycle फ़ॉर्म कैसे खोलती है, विकल्प और ज़रूरी कारण क्या हैं, और बदलाव कैसे लॉग होता है। फ़ॉर्म सिर्फ़ देखने के लिए खोला गया, सेव कभी नहीं किया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:33 कौन इस्तेमाल करता है
+0:41 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:36 समापन
+
+MCP tools: finance_set_user_payout_cycle (बदलाव)
+सैंपल प्रॉम्प्ट: "Set user <name> to the weekly payout cycle because of a contract change. Confirm with me first."
+
+#Duncit #Finance #payoutcycle #override #reason #MCP

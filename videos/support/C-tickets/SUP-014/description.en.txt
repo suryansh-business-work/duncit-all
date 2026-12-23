@@ -1,0 +1,17 @@
+Ticket detail tour: info panel and user details
+
+A tour of the ticket page: the header with priority and status, the chips and info panel, the Ticket raised by card with Verified chips and View in Admin, the conversation thread with day separators and system notes, and the member feedback panel.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:28 Who uses it
+0:37 What you can do
+1:28 Do it with MCP
+1:44 Outro
+
+MCP tools: support_ticket (read-only), support_mark_ticket_read (writes)
+Sample prompt: "Summarise ticket <id>: who raised it, status, last message, any payment id. Read only."
+
+#Duncit #Support #tickets #ticketdetail #userdetails #feedback

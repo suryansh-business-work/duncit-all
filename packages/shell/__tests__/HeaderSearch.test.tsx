@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { MockedProvider } from '@apollo/client/testing/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { AppNavItem } from '../src/types';
 import { HeaderSearch, deriveSearchItems } from '../src/chrome/HeaderSearch';
@@ -9,127 +10,135 @@ vi.mock('react-router', () => ({ useNavigate: () => navigate }));
 
 const nav: AppNavItem[] = [
   { label: 'Home', to: '/' },
-  { label: 'Sales', children: [{ label: 'Leads', to: '/leads' }] },
-  { label: 'GroupOnly', children: [{ label: 'Deals', to: '/deals' }] },
+  { label: 'Sales', children: [{ label: 'Leads', to: '/leads', children: [{ label: 'Stages', to: '/leads/stages', keywords: ['pipeline'] }] }] },
 ];
 
+const renderSearch = (props: Parameters<typeof HeaderSearch>[0] = {}) =>
+  render(
+    <MockedProvider mocks={[]}>
+      <HeaderSearch {...props} />
+    </MockedProvider>
+  );
+
 describe('deriveSearchItems', () => {
-  it('flattens leaves and threads the parent label as section', () => {
-    const items = deriveSearchItems(nav);
-    expect(items).toEqual([
+  it('flattens every menu level and writes the whole menu path above a page as its section', () => {
+    expect(deriveSearchItems(nav)).toEqual([
       { label: 'Home', to: '/', section: undefined },
       { label: 'Leads', to: '/leads', section: 'Sales' },
-      { label: 'Deals', to: '/deals', section: 'GroupOnly' },
+      { label: 'Stages', to: '/leads/stages', section: 'Sales › Leads', keywords: ['pipeline'] },
     ]);
+  });
+
+  it('skips a group that has no page of its own and no children', () => {
+    expect(deriveSearchItems([{ label: 'Empty group', children: [] }])).toEqual([]);
   });
 });
 
-describe('deriveSearchItems keywords', () => {
-  it('carries an item’s search words into its entry', () => {
-    expect(deriveSearchItems([{ label: 'Withdrawal', to: '/wallet', keywords: ['payout'] }])).toEqual([
-      { label: 'Withdrawal', to: '/wallet', section: undefined, keywords: ['payout'] },
-    ]);
-  });
-});
-
-describe('HeaderSearch rank', () => {
+describe('HeaderSearch', () => {
   beforeEach(() => navigate.mockClear());
 
-  it('lists what the ranker returns for the typed query, in its order', async () => {
+  it('shows the search field in the header and opens the dialog from it', async () => {
     const user = userEvent.setup();
-    const rank = vi.fn((items: { label: string; to: string }[], query: string) =>
-      query ? [...items].reverse().filter((item) => item.to !== '/') : [],
-    );
-    render(<HeaderSearch nav={nav} rank={rank} />);
-    const input = screen.getByPlaceholderText('Search');
-    await user.click(input);
-    await user.type(input, 'x');
-    const options = await screen.findAllByRole('option');
-    expect(options.map((option) => option.textContent)).toEqual(['DealsGroupOnly · /deals', 'LeadsSales · /leads']);
-    expect(rank).toHaveBeenLastCalledWith(expect.any(Array), 'x');
-    await user.click(options[0]);
-    expect(navigate).toHaveBeenCalledWith('/deals');
+    renderSearch({ nav });
+    expect(screen.queryByTestId('global-search-dialog')).toBeNull();
+    await user.click(screen.getByTestId('shell-header-search'));
+    expect(await screen.findByTestId('global-search-dialog')).toBeInTheDocument();
   });
-});
 
-describe('HeaderSearch component', () => {
-  beforeEach(() => navigate.mockClear());
+  it('shows only an icon button for the phone header and opens the same dialog', async () => {
+    const user = userEvent.setup();
+    renderSearch({ nav, variant: 'icon' });
+    expect(screen.queryByTestId('shell-header-search')).toBeNull();
+    await user.click(screen.getByTestId('shell-header-open-search'));
+    expect(await screen.findByTestId('global-search-dialog')).toBeInTheDocument();
+  });
 
-  it('derives options from nav, navigates on select, and fires onNavigated', async () => {
+  it('uses the given placeholder as the field’s text', () => {
+    renderSearch({ nav, placeholder: 'Find anything' });
+    expect(screen.getByTestId('shell-header-search')).toHaveTextContent('Find anything');
+  });
+
+  it('searches the explicit items when given, in place of the menu', async () => {
+    const user = userEvent.setup();
+    renderSearch({ items: [{ label: 'Reports', to: '/reports', section: 'Analytics' }], nav });
+    await user.click(screen.getByTestId('shell-header-search'));
+    expect(await screen.findByText('Reports')).toBeInTheDocument();
+    expect(screen.queryByText('Home')).toBeNull();
+  });
+
+  it('opens a result of the console as a route change, closes the dialog and tells the header', async () => {
     const user = userEvent.setup();
     const onNavigated = vi.fn();
-    render(<HeaderSearch nav={nav} onNavigated={onNavigated} />);
-    const input = screen.getByPlaceholderText('Search');
-    await user.click(input);
-    await user.type(input, 'Leads');
-    await user.click(await screen.findByText('Leads'));
-    expect(navigate).toHaveBeenCalledWith('/leads');
+    renderSearch({ nav, onNavigated, portalKey: 'crm' });
+    await user.click(screen.getByTestId('shell-header-search'));
+    await user.click(await screen.findByText('Stages'));
+    expect(navigate).toHaveBeenCalledWith('/leads/stages');
     expect(onNavigated).toHaveBeenCalledTimes(1);
   });
 
-  it('navigates on select even with no onNavigated caller to tell', async () => {
+  it('opens with an empty menu when neither items nor nav are given', async () => {
     const user = userEvent.setup();
-    render(<HeaderSearch nav={nav} />);
-    const input = screen.getByPlaceholderText('Search');
-    await user.click(input);
-    await user.type(input, 'Leads');
-
-    await expect(user.click(await screen.findByText('Leads'))).resolves.not.toThrow();
-    expect(navigate).toHaveBeenCalledWith('/leads');
+    renderSearch();
+    await user.click(screen.getByTestId('shell-header-search'));
+    expect(await screen.findByTestId('global-search-input')).toBeInTheDocument();
+    expect(screen.queryAllByRole('option')).toHaveLength(0);
   });
 
-  it('renders a section caption when the item has a section, and prefers explicit items', async () => {
-    const user = userEvent.setup();
-    render(<HeaderSearch items={[{ label: 'Reports', to: '/reports', section: 'Analytics' }]} />);
-    const input = screen.getByPlaceholderText('Search');
-    await user.click(input);
-    await user.type(input, 'Rep');
-    expect(await screen.findByText('Analytics · /reports')).toBeInTheDocument();
-  });
+  describe('shortcuts', () => {
+    const press = (init: KeyboardEventInit, target: EventTarget = document.body) => {
+      const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init });
+      target.dispatchEvent(event);
+      return event;
+    };
 
-  it('renders with an empty option set when neither items nor nav are given', () => {
-    render(<HeaderSearch />);
-    expect(screen.getByPlaceholderText('Search')).toBeInTheDocument();
-  });
+    it('opens on "/" when the person is not typing, and on Ctrl+K or Cmd+K anywhere', async () => {
+      renderSearch({ nav });
+      const slash = press({ key: '/' });
+      expect(slash.defaultPrevented).toBe(true);
+      expect(await screen.findByTestId('global-search-dialog')).toBeInTheDocument();
+    });
 
-  it('focuses the field on "/" when not already typing', () => {
-    render(<HeaderSearch nav={nav} />);
-    const input = screen.getByPlaceholderText('Search');
-    const ev = new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true });
-    document.body.dispatchEvent(ev);
-    expect(ev.defaultPrevented).toBe(true);
-    expect(input).toHaveFocus();
-  });
+    it.each([{ ctrlKey: true }, { metaKey: true }])('opens on the chord %o even while typing in a field', async (chord) => {
+      renderSearch({ nav });
+      const field = document.createElement('input');
+      document.body.appendChild(field);
+      const event = press({ key: 'K', ...chord }, field);
+      expect(event.defaultPrevented).toBe(true);
+      expect(await screen.findByTestId('global-search-dialog')).toBeInTheDocument();
+      field.remove();
+    });
 
-  it('ignores "/" while typing inside a form field', () => {
-    render(<HeaderSearch nav={nav} />);
-    const input = screen.getByPlaceholderText('Search') as HTMLInputElement;
-    const ev = new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true });
-    input.dispatchEvent(ev);
-    expect(ev.defaultPrevented).toBe(false);
-  });
+    it('ignores "/" while typing in a field or an editable area', () => {
+      renderSearch({ nav });
+      const field = document.createElement('textarea');
+      const editable = document.createElement('div');
+      Object.defineProperty(editable, 'isContentEditable', { value: true });
+      document.body.append(field, editable);
+      expect(press({ key: '/' }, field).defaultPrevented).toBe(false);
+      expect(press({ key: '/' }, editable).defaultPrevented).toBe(false);
+      field.remove();
+      editable.remove();
+    });
 
-  it('ignores non-slash keys', () => {
-    render(<HeaderSearch nav={nav} />);
-    const ev = new KeyboardEvent('keydown', { key: 'a', bubbles: true, cancelable: true });
-    document.body.dispatchEvent(ev);
-    expect(ev.defaultPrevented).toBe(false);
-  });
+    it('ignores other keys', () => {
+      renderSearch({ nav });
+      expect(press({ key: 'a' }).defaultPrevented).toBe(false);
+      expect(screen.queryByTestId('global-search-dialog')).toBeNull();
+    });
 
-  it('handles a keydown with no event target', () => {
-    render(<HeaderSearch nav={nav} />);
-    const input = screen.getByPlaceholderText('Search');
-    const ev = new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true });
-    Object.defineProperty(ev, 'target', { get: () => null });
-    window.dispatchEvent(ev);
-    expect(input).toHaveFocus();
-  });
+    it('opens on "/" even when the event has no target', async () => {
+      renderSearch({ nav });
+      const event = new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true });
+      Object.defineProperty(event, 'target', { get: () => null });
+      fireEvent(window, event);
+      expect(await screen.findByTestId('global-search-dialog')).toBeInTheDocument();
+    });
 
-  it('does not bind the "/" shortcut when disabled', () => {
-    render(<HeaderSearch nav={nav} disableSlashShortcut />);
-    const input = screen.getByPlaceholderText('Search');
-    const ev = new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true });
-    document.body.dispatchEvent(ev);
-    expect(input).not.toHaveFocus();
+    it('binds no shortcut when disabled, so only one header search owns them', () => {
+      renderSearch({ nav, disableSlashShortcut: true });
+      expect(press({ key: '/' }).defaultPrevented).toBe(false);
+      expect(press({ key: 'k', ctrlKey: true }).defaultPrevented).toBe(false);
+      expect(screen.queryByTestId('global-search-dialog')).toBeNull();
+    });
   });
 });

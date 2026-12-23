@@ -1,0 +1,17 @@
+Flagship prompt 2: a morning CRM briefing in one question
+
+Ask your AI assistant for a morning CRM briefing and it reads four places for you: the Leads Dashboard totals, the CRM Leads Funnel and its bottleneck stage, today and overdue reminders, and your own activity. This video walks through those four screens and the four read-only MCP tools behind the prompt. Nothing is changed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:23 Why it exists
+0:31 Who uses it
+0:37 What you can do
+1:30 Do it with MCP
+1:50 Outro
+
+MCP tools: crm_crm_my_activity (read-only), crm_crm_leads_dashboard (read-only), crm_crm_lead_funnel (read-only), crm_crm_reminders (read-only)
+Sample prompt: "Give me my CRM briefing for this week: my calls, overdue leads, funnel bottleneck and todays reminders."
+
+#Duncit #CRM #MCP #briefing #LeadsDashboard #funnel #reminders #flagshipprompt #readonly

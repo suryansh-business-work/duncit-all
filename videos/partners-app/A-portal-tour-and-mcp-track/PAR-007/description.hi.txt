@@ -1,0 +1,17 @@
+MCP safety: permission, reason और confirmation
+
+Partners MCP की हर call पर तीन guard rails: server पर permissions, हर बदलाव पर reason, और किसी भी destructive या पैसे वाले काम से पहले हाँ। साथ में वे tools जो जानबूझकर नहीं बनाए गए।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:35 कौन इस्तेमाल करता है
+0:45 आप क्या कर सकते हैं
+1:36 MCP से कैसे करें
+1:54 समापन
+
+MCP tools: mcp_describe_tool (सिर्फ़ पढ़ना), venues_venue_cancel_pod (बदलाव)
+सैंपल प्रॉम्प्ट: "Describe the venue cancel pod tool and what it needs."
+
+#Duncit #PartnersApp #MCP #safety #permissions #confirmation

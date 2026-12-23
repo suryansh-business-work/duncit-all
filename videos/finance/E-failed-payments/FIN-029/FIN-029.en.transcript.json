@@ -1,0 +1,49 @@
+{
+  "id": "FIN-029",
+  "lang": "en",
+  "duration": 100.86,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.77,
+      "text": "A failed payment case ends in one of three ways: refund the buyer, send it to review with a note, or mark it not refundable, also with a note."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.82,
+      "end": 27.09,
+      "text": "Why does it exist? Closing a case without a record leads to repeat questions. Each decision stores who made it, when, and why."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.74,
+      "end": 34.69,
+      "text": "Only finance managers can decide. The server checks it again, whatever the screen shows."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.35,
+      "end": 75.28,
+      "text": "The Refund button first shows a preview: how much Razorpay says can be sent back, and why. The refund only sends money that Razorpay captured and no booking used, so a double refund is not possible. Review stores a decision and a note on the case, for example when evidence is missing. Not refundable closes the case with a required note, such as: no debit at the bank. A closed case shows who closed it and when. Each of these asks for a confirmation. In this recording we never press them, because they change real cases and real money."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 75.93,
+      "end": 93.5,
+      "text": "The MCP way: ask Claude to mark a failed payment as not refundable with a note, and to wait for your yes. The preview, finance_failed_payment_refund_preview, only reads. The three decisions are writes, and each stops for your yes."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 95.17,
+      "end": 99.96,
+      "text": "Next, Cancellation Dashboard. Thanks for watching."
+    }
+  ]
+}

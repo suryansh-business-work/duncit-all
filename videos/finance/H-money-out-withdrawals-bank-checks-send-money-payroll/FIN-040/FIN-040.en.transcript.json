@@ -1,0 +1,49 @@
+{
+  "id": "FIN-040",
+  "lang": "en",
+  "duration": 88.46,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.05,
+      "text": "This is Withdrawal Logs. It records every decision and every payment step on a withdrawal. Entries cannot be edited or removed."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.7,
+      "end": 26.27,
+      "text": "Why does it exist? When money leaves the company, there must be a record nobody can change: who approved it, what, and why."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.93,
+      "end": 33.61,
+      "text": "Finance managers, analysts and auditors read it. Nobody can write to it by hand."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.27,
+      "end": 67.02,
+      "text": "Each entry has a date and time, the withdrawer name, the requested amount and the approved amount, so a partial approval is easy to spot. Action says what happened, the Reason says why, and Done by says which staff member did it. Payment, Razorpay payout and Bank reference follow the money to the bank. Today the log is empty, because no withdrawal activity has been recorded yet. The screen says so plainly, and the first decision will appear here at the top."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 67.68,
+      "end": 79.63,
+      "text": "The MCP way: ask Claude who approved withdrawals this week, and for any partial approvals with the reason. It runs finance_payout_audit_table, read only."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 81.29,
+      "end": 87.56,
+      "text": "Next, Withdrawal Settings: minimum balance per role. Thanks for watching."
+    }
+  ]
+}

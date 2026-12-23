@@ -1,0 +1,186 @@
+{
+  "id": "MKT-009",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "My Tasks is your own queue: approvals that need you, runs you started that have not finished, and what failed this week, with a guided tour. The alert bell in the header lists what happened in the last seven days.",
+  "covers": [
+    {
+      "topic": "What My Tasks is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: nothing waits unseen",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it: editors and managers each morning",
+      "start": 23,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Three cards that jump to filtered lists",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Guided tour and opening your own run",
+      "start": 46.6,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "The alert bell: last seven days",
+      "start": 58.9,
+      "time": "0:58",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: runs table, run summary, alerts",
+      "start": 69.8,
+      "time": "1:09",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 97.8,
+  "title": "My Tasks and the alert bell: what is waiting for me",
+  "description": "My Tasks is your own queue: approvals that need you, runs you started that have not finished, and what failed this week, with a guided tour. The alert bell in the header lists what happened in the last seven days.",
+  "labels": [
+    "Marketing",
+    "tasks",
+    "alerts",
+    "runs",
+    "overview"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.76,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.7,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 28.23,
+      "time": "0:28",
+      "title": "What you can do"
+    },
+    {
+      "start": 69.55,
+      "time": "1:09",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 89.21,
+      "time": "1:29",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_marketing_runs_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_marketing_run_summary",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_marketing_alerts",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_mark_marketing_alerts_seen",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_save_marketing_alert_prefs",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "What is waiting for me in Marketing?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-009.en.1080p.mp4",
+    "MKT-009.en.720p.mp4",
+    "MKT-009.en.480p.mp4",
+    "MKT-009.en.360p.mp4",
+    "MKT-009.en.srt",
+    "MKT-009.en.vtt",
+    "MKT-009.en.transcript.txt",
+    "MKT-009.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-009.en.1080p.mp4",
+      "bytes": 16240660
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-009.en.720p.mp4",
+      "bytes": 7324999
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-009.en.480p.mp4",
+      "bytes": 4018356
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-009.en.360p.mp4",
+      "bytes": 2543338
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "The bell was pointed at, not opened: opening it marks alerts seen (a write) and shows people's words.",
+    "No own runs were in flight on production, so the run drawer is shown in MKT-012."
+  ],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:44:05.079Z",
+  "playlist_dir": "B-overview-dashboard-tasks-approvals-activity"
+}

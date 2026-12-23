@@ -6,6 +6,7 @@ import { bucketForPod } from '@modules/finance/finance/breakdown.service';
 import { VenueModel } from './venue.model';
 import { podSeatsTaken } from '@modules/pods/pod/pod.seats';
 import { buildStudioPodSummary } from '@modules/pods/pod/studio-summary';
+import { venueEventFilter } from '@modules/pods/pod/pod.events';
 
 /**
  * Partners → Venues → Pods: every pod booked at the caller's venues, ALL
@@ -84,6 +85,7 @@ export const venuePodsService = {
       venue_name: venueNameById.get(String(pod.venue_id))!,
       bucket: bucketForPod(pod, now).toUpperCase(),
       is_active: !!pod.is_active,
+      is_test: !!pod.is_test,
       completed_at: pod.completed_at?.toISOString?.() ?? null,
       cancelled_at: pod.deleted_at?.toISOString?.() ?? null,
       created_at: pod.created_at?.toISOString?.() ?? '',
@@ -92,6 +94,7 @@ export const venuePodsService = {
   /**
    * Header figures for the Venue Studio pods section.
    *
+   * The ONE source every client's Events conducted / Upcoming / Ongoing reads.
    * Computed over EVERY approved booking at the owner's venues, while
    * listForOwner stays capped at 500 rows. The apps used to fold the capped
    * list themselves, so an owner past that cap saw a total of 500 and a fill
@@ -100,10 +103,7 @@ export const venuePodsService = {
   async summaryForOwner(userId: string, venueId?: string | null) {
     const venues = await this.ownedVenues(userId, venueId);
     return buildStudioPodSummary(
-      {
-        venue_id: { $in: venues.map((v: any) => v._id) },
-        venue_approval_status: 'APPROVED',
-      },
+      venueEventFilter(venues.map((venue) => venue._id as Types.ObjectId)),
       venues.length,
     );
   },

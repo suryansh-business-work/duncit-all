@@ -1,0 +1,56 @@
+{
+  "id": "SUP-025",
+  "lang": "en",
+  "duration": 80.27,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.99,
+      "text": "Partner FAQs is the second FAQ list. It holds answers for partners, and it is split by topic: Venue, Host or Products."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.64,
+      "end": 25.67,
+      "text": "A venue asks different questions from a member. Separate lists keep each audience from reading answers that were not written for it."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.32,
+      "end": 33.1,
+      "text": "The Support manager keeps it. Partners read it in the partner apps and the partner website."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.75,
+      "end": 47.51,
+      "text": "Pick a topic to change the list. Adding a Partner FAQ works like an App FAQ, except that the topic is required and starts as Venue. Edit and delete are the same icons as before."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.17,
+      "end": 57.27,
+      "text": "The texts are separate from the App FAQs, so changing one list never changes the other. I only read here and change nothing."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 57.92,
+      "end": 74,
+      "text": "With MCP, support faqs table and support public partner faqs read the lists. Support create faq adds one. The assistant checks the tool description first, so the topic and audience fields are filled correctly."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 75.67,
+      "end": 77.24,
+      "text": "Thanks for watching."
+    }
+  ]
+}

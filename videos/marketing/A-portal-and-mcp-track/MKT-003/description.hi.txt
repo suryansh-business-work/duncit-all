@@ -1,0 +1,17 @@
+Claude और ChatGPT में Marketing MCP connector कैसे जोड़ें
+
+Claude या ChatGPT को Duncit Marketing MCP connector (mcp.duncit.com/marketing/mcp) से कैसे जोड़ें, कौन इसे इस्तेमाल कर सकता है, consent screen पर read-only या read-and-write का चुनाव, और पहला प्रॉम्प्ट। Connector आपके ही रोल के साथ, आपके रूप में काम करता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:22 यह क्यों है
+0:35 कौन इस्तेमाल करता है
+0:50 आप क्या कर सकते हैं
+1:37 MCP से कैसे करें
+1:58 समापन
+
+MCP tools: mcp_whoami (सिर्फ़ पढ़ना), mcp_search_tools (सिर्फ़ पढ़ना), mcp_describe_tool (सिर्फ़ पढ़ना), mcp_list_tools (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Who am I in Duncit and which Marketing tools can I use? Search for tools about the social calendar."
+
+#Duncit #Marketing #MCP #connector #Claude #ChatGPT #AIassistant

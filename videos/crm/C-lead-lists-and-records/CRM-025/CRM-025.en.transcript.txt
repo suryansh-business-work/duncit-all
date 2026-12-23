@@ -1,0 +1,21 @@
+Add an Ecomm lead
+CRM-025 · EN
+
+[0:05] What it is
+This is the Ecomm lead form, for a product seller. It has seven sections, from Basic Details to Internal Tracking.
+
+[0:14] Why it exists
+It captures what the seller sells and where they are found online, so the store can judge fit.
+
+[0:21] Who uses it
+Store onboarding adding a seller with a catalogue and a brand.
+
+[0:25] What you can do
+Basic Details has the super category, seller name, brand name, business type and the city. Seller name, super category and city are required. Contact Details holds the people to reach.
+Products and Catalogue says what is sold. Tax and Online Presence holds the tax details and the shop links. Services Offered tags services. Internal Tracking holds status, priority, source and owner. Create and Continue saves and stays.
+
+[1:01] Do it with MCP
+With MCP, ask for an ecomm lead for a handmade candle brand. crm_create_ecomm_lead creates it and crm_update_ecomm_lead changes it later. Both write, so they ask for a reason and follow the form rules.
+
+[1:19] Outro
+Next, Creator Leads. Thanks for watching.

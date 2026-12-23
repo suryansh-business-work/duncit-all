@@ -1,0 +1,21 @@
+Activity: कोई भी automation या agent run ढूँढें
+MKT-011 · HI
+
+[0:05] यह क्या है
+Activity उस हर चीज़ का record है जो Marketing ने चलाई, नई पहले: बाहर गई posts, sync हुए accounts, खोजी गई leads और काम करने वाले agents।
+
+[0:17] यह क्यों है
+क्यों? यह दो सवालों का तुरंत जवाब देता है: यह किसने या किस चीज़ ने किया, और क्या यह काम किया। यहाँ आपसे कुछ छिपा नहीं है।
+
+[0:28] कौन इस्तेमाल करता है
+Managers और tech समझने वाले editors इसे तब खोलते हैं जब कुछ गलत लगे।
+
+[0:35] आप क्या कर सकते हैं
+नाम से runs खोजिए, या column menus से लिस्ट छोटी कीजिए: type, जैसे social post, sync, inbox reply, reel, lead search, outreach, agent, campaign या pod promotion; status; किसने चलाया; और किसने शुरू किया, कोई इंसान या schedule।
+Legend हर status समझाता है। Failed और Partly done को देखना ज़रूरी है, Needs approval किसी इंसान का इंतज़ार कर रहा है। Table के ऊपर के icons table और board के बीच बदलते हैं, लिस्ट download और refresh करते हैं। किसी भी row को खोलकर उसके steps देखिए।
+
+[1:15] MCP से कैसे करें
+MCP से पूछिए: इस हफ़्ते के failed Marketing runs type के हिसाब से दिखाओ। असिस्टेंट status filter के साथ marketing_marketing_runs_table और गिनती के लिए marketing_marketing_run_summary पढ़ता है। दोनों सिर्फ़ पढ़ते हैं।
+
+[1:32] समापन
+अगले वीडियो में Activity run drawer: steps, cost, retry और cancel। धन्यवाद।

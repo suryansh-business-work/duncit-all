@@ -1,0 +1,1334 @@
+{
+ "portal": "crm",
+ "playlist": {
+  "letter": "D",
+  "name": "Inside a lead (detail page)"
+ },
+ "videos": [
+  {
+   "id": "CRM-028",
+   "playlist": "D",
+   "order": 16,
+   "path": "D-inside-a-lead-detail-page/CRM-028",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Lead detail page: hero, tiles and tabs",
+    "hi": "लीड डिटेल पेज: हीरो, टाइल और टैब"
+   },
+   "duration_seconds": {
+    "en": 79.33,
+    "hi": 81.23
+   },
+   "summary": {
+    "en": "Hero card, stat tiles and the tab bar of a lead page, with MCP tools to read a lead.",
+    "hi": "लीड पेज का हीरो कार्ड, स्टैट टाइल और टैब बार, और लीड पढ़ने के MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Lead detail",
+    "tabs",
+    "hero",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_venue_lead",
+     "mode": "R"
+    },
+    {
+     "name": "crm_host_lead",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 23.2,
+      "time": "0:23",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.03,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.33,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 57.83,
+      "time": "0:57",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 72.69,
+      "time": "1:12",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 23.56,
+      "time": "0:23",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.06,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.88,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 60.14,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 74.35,
+      "time": "1:14",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Lead page: hero and tiles",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "The tab bar",
+      "start": 34.6,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Tabs follow the address",
+      "start": 48.1,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: summarise a lead",
+      "start": 58.1,
+      "time": "0:58",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "लीड पेज: हीरो और टाइल",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "टैब बार",
+      "start": 36.2,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "टैब पते से चुने जाते हैं",
+      "start": 49.7,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: लीड का सारांश",
+      "start": 60.4,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-029",
+   "playlist": "D",
+   "order": 17,
+   "path": "D-inside-a-lead-detail-page/CRM-029",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Changing a lead stage safely",
+    "hi": "लीड स्टेज सुरक्षित तरीके से बदलना"
+   },
+   "duration_seconds": {
+    "en": 68.8,
+    "hi": 70.87
+   },
+   "summary": {
+    "en": "How the Change stage menu works and the forward-only rule, with MCP tools to read and set a stage.",
+    "hi": "Change stage मेन्यू कैसे काम करता है और सिर्फ़-आगे का नियम, साथ में stage पढ़ने और बदलने के MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Lead stage",
+    "Change stage",
+    "pipeline",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_lead_status",
+     "mode": "R"
+    },
+    {
+     "name": "crm_set_crm_lead_status",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.95,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.76,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.26,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 47.86,
+      "time": "0:47",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 62.13,
+      "time": "1:02",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.25,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.11,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.21,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 49.51,
+      "time": "0:49",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 64.77,
+      "time": "1:04",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the stage menu is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Open Change stage",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Forward only",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: read and set a stage",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "स्टेज मेन्यू क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Change stage खोलना",
+      "start": 27.5,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "सिर्फ़ आगे",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: stage पढ़ना और बदलना",
+      "start": 49.8,
+      "time": "0:49",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-030",
+   "playlist": "D",
+   "order": 18,
+   "path": "D-inside-a-lead-detail-page/CRM-030",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Overview, Commercial and Plans tabs",
+    "hi": "ओवरव्यू, कमर्शियल और प्लान्स टैब"
+   },
+   "duration_seconds": {
+    "en": 71.5,
+    "hi": 70.93
+   },
+   "summary": {
+    "en": "Commercial terms of a venue lead, read before a call, with MCP tools to read the lead.",
+    "hi": "venue लीड की commercial शर्तें, कॉल से पहले पढ़ने के लिए, और लीड पढ़ने के MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Commercial",
+    "pricing",
+    "deposit",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_venue_lead",
+     "mode": "R"
+    },
+    {
+     "name": "crm_host_lead",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 21.34,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.99,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 29.91,
+      "time": "0:29",
+      "title": "What you can do"
+     },
+     {
+      "start": 49.99,
+      "time": "0:49",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 65.86,
+      "time": "1:05",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.34,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.1,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.7,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 50.94,
+      "time": "0:50",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 65.71,
+      "time": "1:05",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Summary tabs",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Commercial tab",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Quality Score summary",
+      "start": 40.2,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: charges and deposit",
+      "start": 50.3,
+      "time": "0:50",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "सारांश टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Commercial टैब",
+      "start": 30,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Quality Score सारांश",
+      "start": 40.6,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: charges और deposit",
+      "start": 51.2,
+      "time": "0:51",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-031",
+   "playlist": "D",
+   "order": 19,
+   "path": "D-inside-a-lead-detail-page/CRM-031",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Contacts tab: people, phones and quick actions",
+    "hi": "कॉन्टैक्ट टैब: लोग, फोन और क्विक एक्शन"
+   },
+   "duration_seconds": {
+    "en": 68.43,
+    "hi": 68.03
+   },
+   "summary": {
+    "en": "Reading contact cards on a lead, with MCP tools to read and update a lead.",
+    "hi": "लीड के contact कार्ड पढ़ना, और लीड पढ़ने व अपडेट करने के MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Contacts",
+    "phone",
+    "WhatsApp",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_venue_lead",
+     "mode": "R"
+    },
+    {
+     "name": "crm_update_venue_lead",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.33,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.96,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.03,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 47.19,
+      "time": "0:47",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 62.26,
+      "time": "1:02",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.88,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.37,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 27.71,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 47.78,
+      "time": "0:47",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 61.91,
+      "time": "1:01",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Contacts tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Contact cards",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Primary contact",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: contacts of a lead",
+      "start": 47.5,
+      "time": "0:47",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Contacts टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Contact कार्ड",
+      "start": 28,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Primary contact",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: लीड के contacts",
+      "start": 48.1,
+      "time": "0:48",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-032",
+   "playlist": "D",
+   "order": 20,
+   "path": "D-inside-a-lead-detail-page/CRM-032",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Logos and Images tab",
+    "hi": "लोगो और इमेज टैब"
+   },
+   "duration_seconds": {
+    "en": 69.47,
+    "hi": 71.23
+   },
+   "summary": {
+    "en": "How the lead media gallery and its caps work, with MCP tools for media.",
+    "hi": "लीड मीडिया गैलरी और उसकी सीमाएँ कैसे काम करती हैं, और मीडिया के MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Logos",
+    "Images",
+    "media",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_lead_media",
+     "mode": "R"
+    },
+    {
+     "name": "crm_add_crm_lead_media",
+     "mode": "W"
+    },
+    {
+     "name": "crm_update_crm_lead_media",
+     "mode": "W"
+    },
+    {
+     "name": "crm_delete_crm_lead_media",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.04,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.06,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.2,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 51.56,
+      "time": "0:51",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 62.94,
+      "time": "1:02",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.75,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.06,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.87,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 53.75,
+      "time": "0:53",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 65.28,
+      "time": "1:05",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Media gallery",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Logos and Images groups",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Caps and formats",
+      "start": 43.9,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: media of a lead",
+      "start": 51.9,
+      "time": "0:51",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "मीडिया गैलरी",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Logos और Images ग्रुप",
+      "start": 27.2,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "सीमा और फ़ॉर्मेट",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: लीड का मीडिया",
+      "start": 54,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Lead page: hero and tiles",
+   "language": "en",
+   "video": "CRM-028",
+   "title": "Lead detail page: hero, tiles and tabs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "The tab bar",
+   "language": "en",
+   "video": "CRM-028",
+   "title": "Lead detail page: hero, tiles and tabs",
+   "start": 34.6,
+   "time": "0:34",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Tabs follow the address",
+   "language": "en",
+   "video": "CRM-028",
+   "title": "Lead detail page: hero, tiles and tabs",
+   "start": 48.1,
+   "time": "0:48",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: summarise a lead",
+   "language": "en",
+   "video": "CRM-028",
+   "title": "Lead detail page: hero, tiles and tabs",
+   "start": 58.1,
+   "time": "0:58",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "लीड पेज: हीरो और टाइल",
+   "language": "hi",
+   "video": "CRM-028",
+   "title": "लीड डिटेल पेज: हीरो, टाइल और टैब",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "टैब बार",
+   "language": "hi",
+   "video": "CRM-028",
+   "title": "लीड डिटेल पेज: हीरो, टाइल और टैब",
+   "start": 36.2,
+   "time": "0:36",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "टैब पते से चुने जाते हैं",
+   "language": "hi",
+   "video": "CRM-028",
+   "title": "लीड डिटेल पेज: हीरो, टाइल और टैब",
+   "start": 49.7,
+   "time": "0:49",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: लीड का सारांश",
+   "language": "hi",
+   "video": "CRM-028",
+   "title": "लीड डिटेल पेज: हीरो, टाइल और टैब",
+   "start": 60.4,
+   "time": "1:00",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "What the stage menu is",
+   "language": "en",
+   "video": "CRM-029",
+   "title": "Changing a lead stage safely",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Open Change stage",
+   "language": "en",
+   "video": "CRM-029",
+   "title": "Changing a lead stage safely",
+   "start": 26.6,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Forward only",
+   "language": "en",
+   "video": "CRM-029",
+   "title": "Changing a lead stage safely",
+   "start": 38.3,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: read and set a stage",
+   "language": "en",
+   "video": "CRM-029",
+   "title": "Changing a lead stage safely",
+   "start": 48.2,
+   "time": "0:48",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "स्टेज मेन्यू क्या है",
+   "language": "hi",
+   "video": "CRM-029",
+   "title": "लीड स्टेज सुरक्षित तरीके से बदलना",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Change stage खोलना",
+   "language": "hi",
+   "video": "CRM-029",
+   "title": "लीड स्टेज सुरक्षित तरीके से बदलना",
+   "start": 27.5,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "सिर्फ़ आगे",
+   "language": "hi",
+   "video": "CRM-029",
+   "title": "लीड स्टेज सुरक्षित तरीके से बदलना",
+   "start": 39.3,
+   "time": "0:39",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: stage पढ़ना और बदलना",
+   "language": "hi",
+   "video": "CRM-029",
+   "title": "लीड स्टेज सुरक्षित तरीके से बदलना",
+   "start": 49.8,
+   "time": "0:49",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Summary tabs",
+   "language": "en",
+   "video": "CRM-030",
+   "title": "Overview, Commercial and Plans tabs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Commercial tab",
+   "language": "en",
+   "video": "CRM-030",
+   "title": "Overview, Commercial and Plans tabs",
+   "start": 30.2,
+   "time": "0:30",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Quality Score summary",
+   "language": "en",
+   "video": "CRM-030",
+   "title": "Overview, Commercial and Plans tabs",
+   "start": 40.2,
+   "time": "0:40",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: charges and deposit",
+   "language": "en",
+   "video": "CRM-030",
+   "title": "Overview, Commercial and Plans tabs",
+   "start": 50.3,
+   "time": "0:50",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "सारांश टैब",
+   "language": "hi",
+   "video": "CRM-030",
+   "title": "ओवरव्यू, कमर्शियल और प्लान्स टैब",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Commercial टैब",
+   "language": "hi",
+   "video": "CRM-030",
+   "title": "ओवरव्यू, कमर्शियल और प्लान्स टैब",
+   "start": 30,
+   "time": "0:29",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Quality Score सारांश",
+   "language": "hi",
+   "video": "CRM-030",
+   "title": "ओवरव्यू, कमर्शियल और प्लान्स टैब",
+   "start": 40.6,
+   "time": "0:40",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: charges और deposit",
+   "language": "hi",
+   "video": "CRM-030",
+   "title": "ओवरव्यू, कमर्शियल और प्लान्स टैब",
+   "start": 51.2,
+   "time": "0:51",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Contacts tab",
+   "language": "en",
+   "video": "CRM-031",
+   "title": "Contacts tab: people, phones and quick actions",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Contact cards",
+   "language": "en",
+   "video": "CRM-031",
+   "title": "Contacts tab: people, phones and quick actions",
+   "start": 27.3,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Primary contact",
+   "language": "en",
+   "video": "CRM-031",
+   "title": "Contacts tab: people, phones and quick actions",
+   "start": 38.5,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: contacts of a lead",
+   "language": "en",
+   "video": "CRM-031",
+   "title": "Contacts tab: people, phones and quick actions",
+   "start": 47.5,
+   "time": "0:47",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Contacts टैब",
+   "language": "hi",
+   "video": "CRM-031",
+   "title": "कॉन्टैक्ट टैब: लोग, फोन और क्विक एक्शन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Contact कार्ड",
+   "language": "hi",
+   "video": "CRM-031",
+   "title": "कॉन्टैक्ट टैब: लोग, फोन और क्विक एक्शन",
+   "start": 28,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Primary contact",
+   "language": "hi",
+   "video": "CRM-031",
+   "title": "कॉन्टैक्ट टैब: लोग, फोन और क्विक एक्शन",
+   "start": 39.1,
+   "time": "0:39",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: लीड के contacts",
+   "language": "hi",
+   "video": "CRM-031",
+   "title": "कॉन्टैक्ट टैब: लोग, फोन और क्विक एक्शन",
+   "start": 48.1,
+   "time": "0:48",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Media gallery",
+   "language": "en",
+   "video": "CRM-032",
+   "title": "Logos and Images tab",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Logos and Images groups",
+   "language": "en",
+   "video": "CRM-032",
+   "title": "Logos and Images tab",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Caps and formats",
+   "language": "en",
+   "video": "CRM-032",
+   "title": "Logos and Images tab",
+   "start": 43.9,
+   "time": "0:43",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: media of a lead",
+   "language": "en",
+   "video": "CRM-032",
+   "title": "Logos and Images tab",
+   "start": 51.9,
+   "time": "0:51",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "मीडिया गैलरी",
+   "language": "hi",
+   "video": "CRM-032",
+   "title": "लोगो और इमेज टैब",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "Logos और Images ग्रुप",
+   "language": "hi",
+   "video": "CRM-032",
+   "title": "लोगो और इमेज टैब",
+   "start": 27.2,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "सीमा और फ़ॉर्मेट",
+   "language": "hi",
+   "video": "CRM-032",
+   "title": "लोगो और इमेज टैब",
+   "start": 44.6,
+   "time": "0:44",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  },
+  {
+   "topic": "MCP: लीड का मीडिया",
+   "language": "hi",
+   "video": "CRM-032",
+   "title": "लोगो और इमेज टैब",
+   "start": 54,
+   "time": "0:54",
+   "playlist": "D",
+   "playlist_name": "Inside a lead (detail page)"
+  }
+ ]
+}

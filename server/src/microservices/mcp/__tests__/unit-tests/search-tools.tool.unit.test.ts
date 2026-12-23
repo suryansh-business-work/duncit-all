@@ -103,7 +103,7 @@ describe('mcp_search_tools', () => {
 
   it('says where each match is served', async () => {
     const { results } = await search({ query: 'create pod' });
-    expect(results.find((hit) => hit.name === 'pods_create_pod')?.served_on).toEqual(['admin', 'app', 'partners', 'pods', 'regional-club-admin']);
+    expect(results.find((hit) => hit.name === 'pods_create_pod')?.served_on).toEqual(['admin', 'app', 'partners', 'venue-studio', 'host-studio', 'club-studio', 'pods', 'regional-club-admin']);
     const whoami = (await search({ query: 'mcp_whoami' })).results[0];
     expect(whoami.served_on).toEqual([GATEWAY_ENDPOINT, ...MCP_ENDPOINTS.map((endpoint) => endpoint.key)]);
   });

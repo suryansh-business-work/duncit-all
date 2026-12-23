@@ -1,0 +1,127 @@
+WEBVTT
+
+1
+00:00:05.852 --> 00:00:10.857
+Every tile on the Startup Dashboard has
+two small buttons at its top right:
+
+2
+00:00:10.877 --> 00:00:13.402
+an Info button, and a Settings gear.
+
+3
+00:00:14.052 --> 00:00:17.177
+Each opens a drawer on the right side of
+the screen.
+
+4
+00:00:17.976 --> 00:00:19.539
+Why do they exist?
+
+5
+00:00:20.201 --> 00:00:25.444
+So that everyone reads a number the same
+way, and so that the values a person types
+
+6
+00:00:25.464 --> 00:00:28.089
+in by hand are kept in one clear place.
+
+7
+00:00:28.882 --> 00:00:30.207
+Who uses them?
+
+8
+00:00:30.870 --> 00:00:33.207
+Everyone can read the Info drawer.
+
+9
+00:00:33.882 --> 00:00:37.982
+Finance managers own the manual values in
+the Settings drawer.
+
+10
+00:00:38.778 --> 00:00:40.866
+Click Info on Total Revenue.
+
+11
+00:00:41.528 --> 00:00:45.958
+The drawer says Computed from data,
+explains what the metric is,
+
+12
+00:00:45.978 --> 00:00:49.908
+here the gross value of all successful
+payments in the period,
+
+13
+00:00:49.928 --> 00:00:54.403
+and shows the formula: the sum of amount
+where status is success.
+
+14
+00:00:55.053 --> 00:00:56.728
+Close it with the cross.
+
+15
+00:00:57.520 --> 00:00:59.845
+Now Settings on Conversion Rate.
+
+16
+00:01:00.533 --> 00:01:04.945
+It is a manual value, so the drawer shows
+an input with a Save button.
+
+17
+00:01:05.608 --> 00:01:09.733
+You would type the new value and press
+Save, and the tile changes.
+
+18
+00:01:10.395 --> 00:01:15.013
+In this recording we stop before Save,
+because this is the live portal and
+
+19
+00:01:15.033 --> 00:01:16.295
+nothing may change.
+
+20
+00:01:17.090 --> 00:01:21.653
+The MCP way: ask for how a metric is
+defined with finance_founder_dashboard,
+
+21
+00:01:22.815 --> 00:01:24.228
+which only reads.
+
+22
+00:01:24.878 --> 00:01:27.733
+To change a manual value,
+the assistant calls
+
+23
+00:01:27.753 --> 00:01:28.653
+finance_save_founder_setting.
+
+24
+00:01:30.440 --> 00:01:35.970
+That is a write, so it needs mcp_reason,
+and it only runs with the exact value you
+
+25
+00:01:35.990 --> 00:01:36.890
+confirmed.
+
+26
+00:01:37.540 --> 00:01:39.390
+It never guesses a number.
+
+27
+00:01:41.191 --> 00:01:45.554
+Next, Pod Finance: pods with
+payment-release activity.
+
+28
+00:01:46.229 --> 00:01:47.666
+Thanks for watching.

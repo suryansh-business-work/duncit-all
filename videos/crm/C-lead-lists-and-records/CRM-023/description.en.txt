@@ -1,0 +1,17 @@
+Add a host lead
+
+The New Host Lead form, section by section: 1. Basic Details, 2. Contact Details, 3. Event Preferences, 4. Budget & Revenue, 5. Timeline, 6. Social, 7. Reach, 8. Website, 9. Services Offered, 10. Photo & Tags, 11. Custom Fields and 12. Internal Tracking. The form is shown empty; nothing is typed or created.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:22 Who uses it
+0:26 What you can do
+1:17 Do it with MCP
+1:40 Outro
+
+MCP tools: crm_create_host_lead (writes), crm_update_host_lead (writes), crm_crm_lead_config (read-only)
+Sample prompt: "Create a host lead for a yoga instructor in Pune with budget 5000."
+
+#Duncit #CRM #HostLeads #form #budget #timeline #reach #tracking #MCP

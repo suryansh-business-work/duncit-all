@@ -1,0 +1,21 @@
+Publishing Guard: limits and the emergency stop
+MKT-020 · EN
+
+[0:05] What it is
+The Publishing Guard is a safety limit on what may be posted. Every post is checked against it before it can be scheduled or sent, whoever writes it: a person, a campaign, a Pod promotion, an agent or MCP.
+
+[0:21] Why it exists
+Why? So that one mistake, or one runaway automation, cannot flood the brand's feeds with repeats. Drafts are never held up.
+
+[0:32] Who uses it
+Only managers see the Guard. They set the limits once, and use the stop during an incident.
+
+[0:39] What you can do
+The emergency stop says whether publishing is running. To stop it, write why, up to three hundred characters, and the team sees that reason while publishing is stopped. While stopped, scheduled posts are refused until someone starts it again. We are on the live portal, so we do not press it.
+The limits: posts per account in any twenty-four hours; minutes between two posts, where Pod promotion needs zero because it posts every pod of a day at the same hour; days to look for copies of the same picture or video; and how alike two captions may be. Save limits stores them.
+
+[1:22] Do it with MCP
+With MCP, ask: is publishing stopped, and what are the limits? The assistant reads marketing_social_publish_guard. marketing_save_social_publish_guard and marketing_set_social_publishing_stopped both change publishing for everyone, so each asks you to confirm.
+
+[1:42] Outro
+Next, Social Intelligence: look up a public profile. Thanks for watching.

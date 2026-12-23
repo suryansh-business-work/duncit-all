@@ -1,0 +1,155 @@
+{
+  "id": "FIN-031",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Cancellations and refunds"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Two views split cancellations by cause. Host Cancel lists pods cancelled by their host, where every successful payment is refunded at cancel time. Venue Cancel lists pods that ended because the venue declined, where attendee refunds should always be zero. This video explains both and what to check in each row.",
+  "covers": [
+    {
+      "topic": "Host Cancel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why two views",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses them",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Read a row in each view",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_pod_cancellations",
+      "start": 84.3,
+      "time": "1:24",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 104.4,
+  "title": "Venue cancel and host cancel",
+  "description": "Two views split cancellations by cause. Host Cancel lists pods cancelled by their host, where every successful payment is refunded at cancel time. Venue Cancel lists pods that ended because the venue declined, where attendee refunds should always be zero. This video explains both and what to check in each row.",
+  "labels": [
+    "Finance",
+    "host cancel",
+    "venue cancel",
+    "refunds",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.79,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.87,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.95,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 84,
+      "time": "1:24",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 97.08,
+      "time": "1:37",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_pod_cancellations",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show host-cancelled pods this month with refund status.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-031.en.1080p.mp4",
+    "FIN-031.en.720p.mp4",
+    "FIN-031.en.480p.mp4",
+    "FIN-031.en.360p.mp4",
+    "FIN-031.en.srt",
+    "FIN-031.en.vtt",
+    "FIN-031.en.transcript.txt",
+    "FIN-031.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-031.en.1080p.mp4",
+      "bytes": 13564489
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-031.en.720p.mp4",
+      "bytes": 6557460
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-031.en.480p.mp4",
+      "bytes": 3645861
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-031.en.360p.mp4",
+      "bytes": 2377267
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:27:29.302Z",
+  "playlist_dir": "F-cancellations-and-refunds"
+}

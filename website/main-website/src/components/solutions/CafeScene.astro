@@ -1,0 +1,93 @@
+---
+// The café picture with a numbered pin on each thing Venue Smart does in it.
+// Each pin is a link to the offering's card further down, which wears the same
+// number (SolutionCard `scene`), so a visitor sees where each part sits in a
+// real café and then reads about it. Pointing at (or focusing) a pin lights up
+// its card and the other way round. Left out when the portal publishes none of
+// the offerings in the picture.
+import type { SolutionItem } from '@duncit/utils';
+import { CAFE_SCENE, scenePins } from '../../lib/solution-scene';
+import { getTranslator } from '../../lib/i18n';
+
+interface Props {
+  items: readonly SolutionItem[];
+}
+
+const { items } = Astro.props;
+const { t } = await getTranslator();
+const pins = scenePins(items);
+---
+
+{
+  pins.length > 0 && (
+    <figure data-reveal data-cafe-scene class="overflow-hidden rounded-panel border border-line bg-surface shadow-lift">
+      <div class="relative">
+        <img src={CAFE_SCENE.src} width={CAFE_SCENE.width} height={CAFE_SCENE.height} alt={t('website.main.solutions.scene.alt')} loading="lazy" decoding="async" class="block h-auto w-full" />
+        {pins.map((pin) => (
+          <a
+            href={`#scene-${pin.item.slug}`}
+            data-scene-pin={pin.item.slug}
+            aria-label={t('website.main.solutions.scene.pin', { vars: { number: pin.number, title: pin.item.title } })}
+            style={`left:${pin.x}%;top:${pin.y}%`}
+            class="scene-pin absolute inline-flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary font-head text-base font-extrabold text-on-accent shadow-lift ring-4 ring-surface transition-transform duration-300 ease-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-12 sm:w-12 sm:text-lg"
+          >
+            <span class="scene-pulse absolute inset-0 rounded-full bg-primary" aria-hidden="true" />
+            <span class="relative">{pin.number}</span>
+          </a>
+        ))}
+      </div>
+      <figcaption class="flex items-center gap-3 border-t border-line px-5 py-4 text-[0.95rem] text-ink-soft">
+        <i class="fa-solid fa-hand-pointer text-primary-ink" aria-hidden="true" />
+        {t('website.main.solutions.scene.hint')}
+      </figcaption>
+    </figure>
+  )
+}
+
+<style>
+  .scene-pin[data-active],
+  .scene-pin:hover {
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+  .scene-pulse {
+    animation: scene-pulse 2.4s ease-out infinite;
+  }
+  @keyframes scene-pulse {
+    from {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.9);
+    }
+  }
+  :global([data-scene-item][data-active] > a) {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-lift);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene-pin {
+      transition: none;
+    }
+    .scene-pulse {
+      animation: none;
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  // A pin and the card with its number light up together.
+  const parts = [...document.querySelectorAll<HTMLElement>('[data-scene-pin], [data-scene-item]')];
+  const slugOf = (part: HTMLElement) => part.dataset.scenePin ?? part.dataset.sceneItem ?? '';
+  const light = (slug: string) => {
+    for (const part of parts) part.toggleAttribute('data-active', slug !== '' && slugOf(part) === slug);
+  };
+  for (const part of parts) {
+    part.addEventListener('pointerenter', () => light(slugOf(part)));
+    part.addEventListener('pointerleave', () => light(''));
+    part.addEventListener('focusin', () => light(slugOf(part)));
+    part.addEventListener('focusout', () => light(''));
+  }
+</script>

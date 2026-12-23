@@ -1,0 +1,173 @@
+{
+  "id": "SUP-018",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Chat with Us"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Chat with Us is the real time console for member chats. You see the inbox on the left, the Open and Resolved tabs, the search box, the paging, and the empty panel on the right where a chat opens.",
+  "covers": [
+    {
+      "topic": "Chat inbox and the chat panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: unread, New and unclaimed chats stand out",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it; Slack deep link",
+      "start": 30.9,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Open and Resolved tabs",
+      "start": 39.9,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "Search and paging; selecting a chat claims it",
+      "start": 54.3,
+      "time": "0:54",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_support_chat_sessions, support_support_chat_messages, support_claim_support_chat, support_mark_support_chat_read",
+      "start": 71.2,
+      "time": "1:11",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 93.47,
+  "title": "Chat console tour: inbox, tabs, search",
+  "description": "Chat with Us is the real time console for member chats. You see the inbox on the left, the Open and Resolved tabs, the search box, the paging, and the empty panel on the right where a chat opens.",
+  "labels": [
+    "Support",
+    "chat",
+    "live chat",
+    "inbox",
+    "search"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.46,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 30.56,
+      "time": "0:30",
+      "title": "Who uses it"
+    },
+    {
+      "start": 39.65,
+      "time": "0:39",
+      "title": "What you can do"
+    },
+    {
+      "start": 70.94,
+      "time": "1:10",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 88.57,
+      "time": "1:28",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_support_chat_sessions",
+      "mode": "R"
+    },
+    {
+      "name": "support_support_chat_messages",
+      "mode": "R"
+    },
+    {
+      "name": "support_claim_support_chat",
+      "mode": "W"
+    },
+    {
+      "name": "support_mark_support_chat_read",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List open chats nobody has claimed, newest first. Read only.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-018.en.1080p.mp4",
+    "SUP-018.en.720p.mp4",
+    "SUP-018.en.480p.mp4",
+    "SUP-018.en.360p.mp4",
+    "SUP-018.en.srt",
+    "SUP-018.en.vtt",
+    "SUP-018.en.transcript.txt",
+    "SUP-018.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-018.en.1080p.mp4",
+      "bytes": 8559897
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-018.en.720p.mp4",
+      "bytes": 4322838
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-018.en.480p.mp4",
+      "bytes": 2599204
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-018.en.360p.mp4",
+      "bytes": 1731959
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T04:12:34.715Z",
+  "playlist_dir": "D-chat-with-us",
+  "needs_decision": "No chat was opened: opening an Open chat claims it for the agent and marks it read, which members can see. Names, messages and photos in the inbox are blurred."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "MKT-016",
+  "lang": "hi",
+  "duration": 97.62,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.42,
+      "text": "हर network card पर एक Setup guide है: एक तैयार prompt जिससे Claude Cowork आपके अपने browser में network का app सेट कर देता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.08,
+      "end": 28.25,
+      "text": "क्यों? Developer consoles लंबे होते हैं और उनके menus बदलते रहते हैं। Prompt में सही URLs, permissions और field names होते हैं, इसलिए कम steps गलत होते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.9,
+      "end": 33.22,
+      "text": "यह किसी network के पहले setup के लिए है, manager के द्वारा।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.88,
+      "end": 56.55,
+      "text": "Prompt कॉपी करें, Claude desktop app खोलें, Claude in Chrome के साथ Cowork पर जाएँ, और paste करें। पास रहें: sign-in, passwords, codes और consent screens आपके हैं, और Claude रुककर पूछता है। शुरू करने से पहले Instagram account professional होना चाहिए और किसी Facebook Page से जुड़ा होना चाहिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 57.21,
+      "end": 72.78,
+      "text": "Prompt में developer console, official guide, Integrations page, redirect URL, permissions और webhook fields हैं। Claude के खत्म करने पर वापस आएँ, Integrations में Test connection दबाएँ, और account connect करें।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 73.43,
+      "end": 85.77,
+      "text": "MCP से पूछिए: YouTube app के setup steps दो। असिस्टेंट marketing_social_setup_guide चलाता है, जो सिर्फ़ पढ़ता है। Guide में कोई secret नहीं होता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 87.44,
+      "end": 96.72,
+      "text": "अगले वीडियो में Social Settings: sync, AI triage, leads, opt-out keywords, messaging window। धन्यवाद।"
+    }
+  ]
+}

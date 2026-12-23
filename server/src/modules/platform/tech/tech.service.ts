@@ -118,7 +118,7 @@ export function cpuTotals(): { idle: number; total: number } {
 }
 
 /** Real CPU usage from two snapshots 100ms apart (cross-platform). */
-async function cpuUsagePercent(): Promise<number> {
+export async function cpuUsagePercent(): Promise<number> {
   const a = cpuTotals();
   await new Promise((r) => setTimeout(r, 100));
   const b = cpuTotals();

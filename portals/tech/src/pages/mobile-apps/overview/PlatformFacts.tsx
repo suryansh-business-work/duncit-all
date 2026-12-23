@@ -6,6 +6,8 @@ import { formatDateTime } from '@duncit/app-settings';
 import { useTranslation } from '@duncit/shell';
 import { InfoRow } from '@duncit/ui';
 import { BUILD_STATUS_COLOR, BUILD_STATUS_KEY, DISTRIBUTION_STATE_COLOR, DISTRIBUTION_STATE_KEY } from '../labels';
+import AvailabilitySelect from './AvailabilitySelect';
+import type { AppBuildApp } from '@duncit/gql-types';
 import type { MobileAppPlatform } from '../queries';
 
 const versionOf = (ref: { version: string; build_number: string }): string =>
@@ -33,7 +35,7 @@ const Row = ({ label, children }: Readonly<{ label: string; children: ReactNode 
 );
 
 /** One platform of one application: what was built, what went out and what needs someone. */
-export default function PlatformFacts({ platform }: Readonly<{ platform: MobileAppPlatform }>) {
+export default function PlatformFacts({ app, platform }: Readonly<{ app: AppBuildApp; platform: MobileAppPlatform }>) {
   const { t } = useTranslation();
   const android = platform.platform === 'ANDROID';
   const { latest_build: build, latest_release: release } = platform;
@@ -66,6 +68,9 @@ export default function PlatformFacts({ platform }: Readonly<{ platform: MobileA
           />
         </Row>
       )}
+      <Row label={t('techMobile.availability')}>
+        <AvailabilitySelect app={app} platform={platform} />
+      </Row>
       <Row label={t('techMobile.openIssues')}>
         <Chip size="small" color={platform.open_issues > 0 ? 'error' : 'default'} label={String(platform.open_issues)} />
       </Row>

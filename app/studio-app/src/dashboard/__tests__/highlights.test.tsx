@@ -28,6 +28,8 @@ let mockKpis: {
 } | null;
 let mockProductsVisible = true;
 let mockProducts: { available_count: number }[] = [];
+let mockVenueEvents: { events_conducted: number; upcoming: number; ongoing: number } | null;
+const mockVenueEventsFor = jest.fn();
 const mockVenueStatsFor = jest.fn();
 const mockKpisFor = jest.fn();
 const mockEcommDashboard = jest.fn();
@@ -37,6 +39,12 @@ jest.mock('@/hooks/useVenueOwnerStats', () => ({
   useVenueOwnerStats: (venueId: string | null) => {
     mockVenueStatsFor(venueId);
     return { stats: mockVenueStats };
+  },
+}));
+jest.mock('../highlights/useVenueEvents', () => ({
+  useVenueEvents: (venueId: string | null) => {
+    mockVenueEventsFor(venueId);
+    return mockVenueEvents;
   },
 }));
 jest.mock('@/components/venue-pricing/UpcomingBookingsCard', () => {
@@ -86,6 +94,7 @@ beforeEach(() => {
     earnings: { pending_amount: 800, currency_symbol: '₹' },
   };
   mockVenueStats = { pending_requests: 2, booked_slots: 6, booked_earning: 4500 };
+  mockVenueEvents = { events_conducted: 0, upcoming: 3, ongoing: 1 };
   mockKpis = { total_pods: 14, total_bookings: 120, fill_rate: 0.756, new_followers: 9 };
   mockProductsVisible = true;
   mockProducts = [{ available_count: 4 }, { available_count: 0 }, { available_count: 1 }];
@@ -106,11 +115,16 @@ describe('HIGHLIGHTS', () => {
 });
 
 describe('VenueHighlights', () => {
-  it('shows the picked venue’s pods, requests, booked slots and their value, with a hint under each', () => {
+  it('shows the picked venue’s events, requests, booked slots and their value, with a hint under each', () => {
     renderWithProviders(<VenueHighlights {...props({ venue: VENUE })} />);
     expect(mockVenueStatsFor).toHaveBeenCalledWith('v1');
     expect(screen.getByText('Key numbers')).toBeTruthy();
-    expect(value('venue-pods')).toHaveTextContent('4');
+    expect(mockVenueEventsFor).toHaveBeenCalledWith('v1');
+    // From the venue's own roll-up: the period's 4 never stands in for it.
+    expect(value('venue-events-conducted')).toHaveTextContent('0');
+    expect(value('venue-events-upcoming')).toHaveTextContent('3');
+    expect(value('venue-events-live')).toHaveTextContent('1');
+    expect(screen.getByText('Events completed at your venue')).toBeTruthy();
     expect(value('venue-requests')).toHaveTextContent('2');
     expect(value('venue-booked')).toHaveTextContent('6');
     expect(value('venue-booked-amount')).toHaveTextContent('₹4,500');
@@ -128,9 +142,12 @@ describe('VenueHighlights', () => {
     expect(screen.getByTestId('venue-not-live')).toHaveTextContent(/not live yet/);
   });
 
-  it('holds the period figures as a dash until the earnings arrive', () => {
+  it('holds each figure as a dash until it arrives', () => {
+    mockVenueEvents = null;
     renderWithProviders(<VenueHighlights {...props({ venue: VENUE, earnings: null })} />);
-    expect(value('venue-pods')).toHaveTextContent('–');
+    for (const id of ['conducted', 'upcoming', 'live']) {
+      expect(value(`venue-events-${id}`)).toHaveTextContent('–');
+    }
     expect(value('venue-booked-amount')).toHaveTextContent('–');
     expect(value('venue-requests')).toHaveTextContent('2');
   });

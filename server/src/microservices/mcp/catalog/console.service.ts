@@ -1,10 +1,11 @@
 import type { AuthUser } from '@context';
+import { studioLockFor } from '../auth/studio-access';
 import { GATEWAY_ENDPOINT, SCOPE_READ, SCOPE_WRITE } from '../mcp.constants';
 import type { McpSettingsValue } from '../settings/settings.types';
 import { connectorUrl, endpointsListing } from '../tools/meta/shared';
 import type { McpCatalog } from '../tools/tool.types';
 import { categoryLabel } from './categories';
-import { accessibleEndpoints, MCP_ENDPOINTS } from './endpoints';
+import { accessibleEndpoints, MCP_ENDPOINTS, STUDIO_ENDPOINTS } from './endpoints';
 import { listTools, reachableCategories, REFUSAL_MESSAGES, refusalFor, usableTools, type Viewer } from './visibility';
 
 /**
@@ -44,6 +45,30 @@ export function connectorsFor(catalog: McpCatalog, user: AuthUser, settings: Mcp
       tool_count: open.has(endpoint.key) ? listTools(catalog, endpoint.key, viewer).length : 0,
     })),
   ];
+}
+
+/**
+ * The four partner studio connectors as the Partners app lists them: every one,
+ * so the screen can say which the person has, each with whether they can
+ * connect it now and, when not, why (NO_ROLE, FLAG or PLAN).
+ */
+export function partnerConnectorsFor(catalog: McpCatalog, user: AuthUser, settings: McpSettingsValue, publicUrl: string) {
+  const viewer = consoleViewer(user, settings);
+  return Promise.all(
+    STUDIO_ENDPOINTS.map(async (studio) => {
+      const lock = await studioLockFor(studio, user);
+      return {
+        key: studio.key,
+        label: studio.label,
+        url: connectorUrl(publicUrl, studio.key),
+        role: studio.roles[0],
+        categories: [...studio.categories],
+        tool_count: listTools(catalog, studio.key, viewer).length,
+        accessible: lock === null,
+        locked_reason: lock,
+      };
+    })
+  );
 }
 
 export interface CatalogFilter {

@@ -271,6 +271,8 @@ export const podTypeDefs = /* GraphQL */ `
     "Why the pod's club was hidden, when that is what hides it. Consoles only."
     club_hidden_reason: String
     hidden_at: String
+    "Staff marked this pod as a test event: business figures leave it out. Not the same as hidden."
+    is_test: Boolean!
     is_deleted: Boolean!
     deleted_at: String
     venue_approval_status: PodVenueApproval!
@@ -434,6 +436,8 @@ export const podTypeDefs = /* GraphQL */ `
     host_user_id: ID
     "Only pods with an uploaded reel video (Explore feed)."
     has_reel: Boolean
+    "true: only test events. false: leave test events out. Omitted: both."
+    is_test: Boolean
   }
 
   input CreatePodInput {
@@ -938,6 +942,12 @@ export const podTypeDefs = /* GraphQL */ `
     the club.
     """
     setPodHidden(pod_doc_id: ID!, hidden: Boolean!, reason: String): Pod!
+    """
+    Staff: mark a pod as a test event, or as a real one again. A test event is
+    left out of the venue and club studio figures (Events conducted, Upcoming,
+    Live now, totals). Bookings, payments and visibility are untouched.
+    """
+    setPodTestEvent(pod_doc_id: ID!, is_test: Boolean!): Pod!
     incrementPodHits(pod_doc_id: ID!): Pod!
     togglePodLike(pod_doc_id: ID!): Pod!
     addPodComment(pod_doc_id: ID!, text: String!): PodComment!

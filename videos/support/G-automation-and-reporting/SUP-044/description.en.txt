@@ -1,0 +1,17 @@
+Slack alerts: one channel per queue
+
+Slack alerts routes six Support events to Slack channels. You see the six events, the channel box for each, the Send test button, and why Save sends only what you changed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:21 Why it exists
+0:37 Who uses it
+0:43 What you can do
+1:12 Do it with MCP
+1:29 Outro
+
+MCP tools: communications_slack_alert_settings (read-only), communications_update_slack_alert_routes (writes), communications_send_slack_alert_test (writes)
+Sample prompt: "Show the Slack channel for each Support event. Do not change anything."
+
+#Duncit #Support #Slack #alerts #channels

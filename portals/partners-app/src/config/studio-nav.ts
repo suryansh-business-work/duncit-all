@@ -59,6 +59,7 @@ const OPTION_NAV_ICON: Readonly<Record<StudioOptionIcon, string>> = {
   tables: 'menuBook',
   devices: 'installMobile',
   cameras: 'movie',
+  reviews: 'feedback',
 };
 
 /** Each menu group's glyph in the sidebar. */
@@ -102,11 +103,28 @@ const groupNavItem = (section: StudioMenuSection, badges?: OptionBadges): AppNav
 });
 
 /**
- * Help, Gig Jobs and Earn with Duncit — the groups every studio ends with, from
- * the same catalogue the apps' Studio pages render. Earn stays the highlighted
- * card pinned to the sidebar's foot.
+ * MCP: connecting Claude or ChatGPT to the studios a partner runs. A Partner
+ * console page only — the apps' Studio catalogue does not list it.
+ */
+export const MCP_NAV: AppNavItem = {
+  label: 'partners.mcp.nav',
+  labelKey: 'partners.mcp.nav',
+  caption: 'partners.mcp.navHint',
+  captionKey: 'partners.mcp.navHint',
+  to: '/mcp',
+  icon: 'hub',
+};
+
+/**
+ * MCP, then Help, Gig Jobs and Earn with Duncit — the groups every studio ends
+ * with, the last three from the same catalogue the apps' Studio pages render.
+ * Earn stays the highlighted card pinned to the sidebar's foot.
  */
 export function sharedTail(): AppNavItem[] {
+  return [MCP_NAV, ...sharedCatalogueTail()];
+}
+
+function sharedCatalogueTail(): AppNavItem[] {
   return STUDIO_SHARED_SECTIONS.map((section) => {
     if (section.key !== 'earn') return groupNavItem(section);
     const earn = section.items[0];

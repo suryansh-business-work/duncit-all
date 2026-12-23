@@ -102,6 +102,9 @@ export const MARKETING_WEBSITE_BUNDLE: NestedCatalogue = {
         overlay: 'Behind or over the whole page',
         stickyBottom: 'Bar at the bottom',
         page: 'A page of its own',
+        pageTop: 'Top of a page, below the header',
+        pageMiddle: 'Middle of a page',
+        pageBottom: 'Bottom of a page, above the footer',
       },
       device: {
         desktop: 'Desktop',

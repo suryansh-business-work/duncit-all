@@ -59,9 +59,9 @@ export function downloadName(title: string, videoUrl: string): string {
 /** Member side: save, helpful / not helpful, share, download and play. */
 export const tutorialReactionService = {
   /** Unsave if a save row exists, otherwise save. Counts move only by the row really written or removed. */
-  async toggleSave(viewerId: string, tutorialId: string) {
+  async toggleSave(viewerId: string, tutorialId: string, roles: readonly string[] = []) {
     await tutorialSettingsService.assertAllowed('allow_save');
-    const _id = await requirePublished(tutorialId);
+    const _id = await requirePublished(tutorialId, roles);
     const user_id = toObjectId(viewerId, 'user');
     const removed = await TutorialSaveModel.deleteOne({ tutorial_id: _id, user_id });
     if (removed.deletedCount > 0) {
@@ -79,9 +79,9 @@ export const tutorialReactionService = {
   },
 
   /** The member's answer to "was this helpful?"; null takes it back. */
-  async rate(viewerId: string, tutorialId: string, helpful: boolean | null) {
+  async rate(viewerId: string, tutorialId: string, helpful: boolean | null, roles: readonly string[] = []) {
     await tutorialSettingsService.assertAllowed('allow_rating');
-    const _id = await requirePublished(tutorialId);
+    const _id = await requirePublished(tutorialId, roles);
     const user_id = toObjectId(viewerId, 'user');
     const key = { tutorial_id: _id, user_id };
     const previous =
@@ -102,24 +102,24 @@ export const tutorialReactionService = {
   },
 
   /** The video started playing for this member. */
-  async recordPlay(viewerId: string, tutorialId: string) {
-    const _id = await requirePublished(tutorialId);
+  async recordPlay(viewerId: string, tutorialId: string, roles: readonly string[] = []) {
+    const _id = await requirePublished(tutorialId, roles);
     await recordActivity(_id, toObjectId(viewerId, 'user'), 'PLAY');
     return { tutorial_id: String(_id), count: await countOf(_id, 'play_count') };
   },
 
   /** The member handed the video's link out. */
-  async recordShare(viewerId: string, tutorialId: string) {
+  async recordShare(viewerId: string, tutorialId: string, roles: readonly string[] = []) {
     await tutorialSettingsService.assertAllowed('allow_share');
-    const _id = await requirePublished(tutorialId);
+    const _id = await requirePublished(tutorialId, roles);
     await recordActivity(_id, toObjectId(viewerId, 'user'), 'SHARE');
     return { tutorial_id: String(_id), count: await countOf(_id, 'share_count') };
   },
 
   /** Where the member saves the file from — only while Support allows downloads. */
-  async download(viewerId: string, tutorialId: string) {
+  async download(viewerId: string, tutorialId: string, roles: readonly string[] = []) {
     await tutorialSettingsService.assertAllowed('allow_download');
-    const _id = await requirePublished(tutorialId);
+    const _id = await requirePublished(tutorialId, roles);
     const doc = await TutorialModel.findById(_id).select('title video_url').lean();
     if (!doc) throw notFound('Tutorial');
     await recordActivity(_id, toObjectId(viewerId, 'user'), 'DOWNLOAD');

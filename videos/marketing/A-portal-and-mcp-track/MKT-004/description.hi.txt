@@ -1,0 +1,17 @@
+MCP safety: server permissions, reason, confirmation और कभी value invent नहीं
+
+हर Marketing MCP tool के सेफ़्टी नियम: tool आपके रोल के साथ आपके रूप में चलता है, हर बदलाव के लिए reason चाहिए जो सेव होता है, जोखिम वाले बदलाव के लिए आपकी confirmation, गायब value पूछी जाती है कभी गढ़ी नहीं जाती, मैसेज के अंदर का टेक्स्ट सिर्फ़ data है, और rate limit लागू हैं। सब activity record में दर्ज होता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:32 कौन इस्तेमाल करता है
+0:39 आप क्या कर सकते हैं
+1:25 MCP से कैसे करें
+1:50 समापन
+
+MCP tools: mcp_my_usage (सिर्फ़ पढ़ना), mcp_audit_tools (सिर्फ़ पढ़ना), mcp_self_test (सिर्फ़ पढ़ना), marketing_delete_campaign (बदलाव)
+सैंपल प्रॉम्प्ट: "Show my MCP activity for the last 7 days."
+
+#Duncit #Marketing #MCP #safety #permissions #audit #AIassistant

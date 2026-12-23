@@ -1,0 +1,109 @@
+1
+00:00:05,856 --> 00:00:07,281
+This is Round Offs.
+
+2
+00:00:07,944 --> 00:00:12,336
+Every bill is rounded up to the next whole
+rupee before coins are applied,
+
+3
+00:00:12,356 --> 00:00:16,719
+and this page lists each payment that the
+rounding added something to.
+
+4
+00:00:17,455 --> 00:00:19,043
+Why does it exist?
+
+5
+00:00:19,705 --> 00:00:22,480
+The amounts are small, but they are money.
+
+6
+00:00:23,155 --> 00:00:28,793
+Accountants want to see them on their own
+line, instead of lost inside the totals.
+
+7
+00:00:29,595 --> 00:00:32,708
+Accountants and finance analysts use it.
+
+8
+00:00:33,320 --> 00:00:37,870
+The page is read only, so nobody can
+change a round off from here.
+
+9
+00:00:38,671 --> 00:00:40,721
+Three totals sit at the top.
+
+10
+00:00:41,371 --> 00:00:44,884
+Payments rounded is how many payments got
+a round off.
+
+11
+00:00:45,534 --> 00:00:50,784
+Round off added is the total added across
+all of them, whatever their status.
+
+12
+00:00:51,446 --> 00:00:56,076
+Round off collected is only for successful
+payments where something was really
+
+13
+00:00:56,096 --> 00:00:56,996
+charged.
+
+14
+00:00:57,534 --> 00:01:02,539
+Below, the table gives the time,
+the IDs, the customer, and the Source,
+
+15
+00:01:02,559 --> 00:01:07,934
+such as a pod booking, the Pod Shop cart,
+the pet store, or a gift card.
+
+16
+00:01:08,596 --> 00:01:13,589
+Then Amount before round off,
+the Round off itself, the Total charged,
+
+17
+00:01:13,608 --> 00:01:14,834
+and the Status.
+
+18
+00:01:15,496 --> 00:01:20,634
+A refunded payment still counts in the
+first two totals, but not in collected.
+
+19
+00:01:21,432 --> 00:01:26,657
+The MCP way: ask Claude how much round off
+was collected this month,
+
+20
+00:01:26,694 --> 00:01:27,657
+by source.
+
+21
+00:01:28,307 --> 00:01:33,500
+It runs finance_payment_round_offs_table,
+read only, and gives the same three
+
+22
+00:01:33,520 --> 00:01:34,420
+totals.
+
+23
+00:01:36,163 --> 00:01:40,213
+Next, Payment Trace: find any payment by
+ID.
+
+24
+00:01:40,888 --> 00:01:42,326
+Thanks for watching.

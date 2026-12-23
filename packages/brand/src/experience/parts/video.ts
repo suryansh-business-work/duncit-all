@@ -3,9 +3,7 @@ import { safeMedia } from '../safe';
 import type { Stage } from '../stage';
 import { flag, text } from '../values';
 import { prefersReducedMotion } from '../visitor';
-
-const PLAY = { d: 'M8 5v14l11-7z', fill: 'currentColor' };
-const PAUSE = { d: 'M7 5h4v14H7zM13 5h4v14h-4z', fill: 'currentColor' };
+import { PAUSE, PLAY } from './glyphs';
 
 /** Asks the browser to play. One that refuses keeps the still, which is a whole picture by itself. */
 async function play(video: HTMLVideoElement): Promise<void> {

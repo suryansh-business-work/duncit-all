@@ -1,0 +1,49 @@
+{
+  "id": "FIN-024",
+  "lang": "hi",
+  "duration": 101.3,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.89,
+      "text": "यह है Round Offs। हर बिल कॉइन लगने से पहले अगले पूरे रुपये तक राउंड-अप होता है, और यह पेज उन सभी पेमेंट की लिस्ट है जिनमें राउंडिंग ने कुछ जोड़ा।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.54,
+      "end": 27.64,
+      "text": "यह क्यों है? रकमें छोटी हैं, पर पैसा तो हैं। अकाउंटेंट इन्हें अलग लाइन में देखना चाहते हैं, टोटल में खोया हुआ नहीं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.3,
+      "end": 37.68,
+      "text": "अकाउंटेंट और finance analyst इसे इस्तेमाल करते हैं। पेज सिर्फ़ पढ़ने के लिए है, इसलिए यहाँ से कोई round off बदल नहीं सकता।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.34,
+      "end": 77.1,
+      "text": "ऊपर तीन टोटल हैं। Payments rounded बताता है कितने पेमेंट में round off लगा। Round off added उन सब में जुड़ी कुल रकम है, उनका स्टेटस कुछ भी हो। Round off collected सिर्फ़ उन successful पेमेंट का है जिनमें सच में कुछ चार्ज हुआ। नीचे की टेबल में समय, IDs, कस्टमर और Source है, जैसे pod booking, Pod Shop कार्ट, pet store या gift card। फिर Amount before round off, खुद Round off, Total charged और Status। Refund हो चुका पेमेंट पहले दो टोटल में गिना जाता है, पर collected में नहीं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 77.75,
+      "end": 92.37,
+      "text": "MCP से करने का तरीका: Claude से पूछिए कि इस महीने कितना round off collect हुआ, source के हिसाब से। यह finance_payment_round_offs_table चलाता है, सिर्फ़ पढ़ने के लिए, और वही तीन टोटल देता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 94.02,
+      "end": 100.4,
+      "text": "अगले वीडियो में Payment Trace: किसी भी ID से पेमेंट ढूँढें। धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "SUP-012",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Tickets"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Tickets list हर लिखित support request की queue है, चाहे वह app, website, mailbox या store से आई हो। आप देखेंगे कि columns, source chips, चार status, priority का क्रम, search, filters और column chooser कैसे काम करते हैं।",
+  "covers": [
+    {
+      "topic": "Tickets queue and the source chips (App, Website, Mailbox, Store)",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one queue for every channel",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it; live refresh",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Columns, statuses and priorities",
+      "start": 40.4,
+      "time": "0:40",
+      "seg": "s04"
+    },
+    {
+      "topic": "Priority sort order, subject search and filters",
+      "start": 61.6,
+      "time": "1:01",
+      "seg": "s05"
+    },
+    {
+      "topic": "Column chooser (hidden Created column)",
+      "start": 78.1,
+      "time": "1:18",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: support_tickets, support_ticket",
+      "start": 89.1,
+      "time": "1:29",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 109.27,
+  "title": "Tickets list: filter, sort, search",
+  "description": "Tickets list हर लिखित support request की queue है, चाहे वह app, website, mailbox या store से आई हो। आप देखेंगे कि columns, source chips, चार status, priority का क्रम, search, filters और column chooser कैसे काम करते हैं।",
+  "labels": [
+    "Support",
+    "tickets",
+    "queue",
+    "filters",
+    "priority",
+    "search"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.96,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.29,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 40.07,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 88.84,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 104.38,
+      "time": "1:44",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_tickets",
+      "mode": "R"
+    },
+    {
+      "name": "support_ticket",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show open tickets, High priority first, from the Mailbox source.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-012.hi.1080p.mp4",
+    "SUP-012.hi.720p.mp4",
+    "SUP-012.hi.480p.mp4",
+    "SUP-012.hi.360p.mp4",
+    "SUP-012.hi.srt",
+    "SUP-012.hi.vtt",
+    "SUP-012.hi.transcript.txt",
+    "SUP-012.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-012.hi.1080p.mp4",
+      "bytes": 16266091
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-012.hi.720p.mp4",
+      "bytes": 7421359
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-012.hi.480p.mp4",
+      "bytes": 4135606
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-012.hi.360p.mp4",
+      "bytes": 2695242
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T16:34:08.302Z",
+  "playlist_dir": "C-tickets"
+}

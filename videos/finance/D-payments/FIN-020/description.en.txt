@@ -1,0 +1,17 @@
+Refund a payment from Payment Logs
+
+A finance manager can refund a successful payment from Payment Logs. This video explains where the Refund action appears, why it is limited to successful payments, the optional reason and the confirmation. The Refund action was never pressed on the live portal, because it returns real money.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:27 Who uses it
+0:35 What you can do
+1:08 Do it with MCP
+1:26 Outro
+
+MCP tools: finance_refund_payment (writes)
+Sample prompt: "Refund payment <id> with the reason "duplicate booking". Wait for my yes."
+
+#Duncit #Finance #refund #paymentlogs #razorpay #MCP

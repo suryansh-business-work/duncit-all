@@ -1,0 +1,56 @@
+{
+  "id": "SUP-007",
+  "lang": "hi",
+  "duration": 101.51,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.51,
+      "text": "Members किसी Learning video या comment को report कर सकते हैं। वे reports moderation queue में जाती हैं, जिसकी Support portal में कोई screen नहीं है। इसे सिर्फ़ MCP tools संभाल सकते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.17,
+      "end": 30.74,
+      "text": "किसी को reported content देखकर तय करना होता है: रहने दें, या हटाएँ। यह एक ऑडिट वाली जगह में रहे तो हर फ़ैसले का reason रिकॉर्ड में होता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.4,
+      "end": 42.21,
+      "text": "Legal या moderation seat वाला staff। साधारण Support account इन tools को इस्तेमाल कर सकता है या नहीं, यह आपके administrator से जाँचना होगा।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 42.87,
+      "end": 57.15,
+      "text": "Read tools खुली reports की list देते हैं, एक report खोलते हैं, और आँकड़े दिखाते हैं। वे कुछ नहीं बदलते। Mark reported content OK बिना content पर कोई कार्रवाई किए report को बंद करता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 57.81,
+      "end": 75.57,
+      "text": "Take down reported content उसे members से छिपाता है, और send content report mail owner को लिखता है। दोनों को आपकी साफ़ confirmation चाहिए, और असिस्टेंट को पहले आपसे पूछना होता है। मैं यहाँ सिर्फ़ list देखता हूँ और कुछ नहीं चलाता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 76.23,
+      "end": 95.25,
+      "text": "Prompt सिर्फ़ खुली reports की list देता है। Moderation content reports table, content report और content report stats पढ़ते हैं। Mark reported content OK, take down reported content और send content report mail काम करते हैं, और आखिरी दो को आपकी confirmation चाहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 96.91,
+      "end": 99.01,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

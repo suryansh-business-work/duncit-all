@@ -1,0 +1,110 @@
+---
+// duncit.com/solutions/mcp: connecting Claude or ChatGPT to a partner's own
+// studio (Venue, Host, Club Admin or Brand Studio) through its MCP connector.
+// The words are the shared `website.mcp.*` (partners.duncit.com/mcp reads them
+// too); the address each partner copies is in the Partners app, never here.
+import { PARTNER_MCP_APP_PATH, VENUE_PLANS_PATH } from '@duncit/utils';
+import PageLayout from '../../layouts/PageLayout.astro';
+import Block from '../../components/page/Block.astro';
+import CtaBand from '../../components/page/CtaBand.astro';
+import IconCard from '../../components/page/IconCard.astro';
+import PillLink from '../../components/page/PillLink.astro';
+import McpDemo from '../../components/mcp/McpDemo.astro';
+import McpRoles from '../../components/mcp/McpRoles.astro';
+import PlanShot from '../../components/plans/PlanShot.astro';
+import { faqJsonLd } from '../../lib/mcp-page';
+import { planGroupShots } from '../../lib/venue-features';
+import { getTranslator } from '../../lib/i18n';
+import { urlConfigs } from '../../config/url-configs';
+
+const { t } = await getTranslator();
+const steps = [
+  { title: t('website.mcp.steps.copy.title'), text: t('website.mcp.steps.copy.text') },
+  { title: t('website.mcp.steps.add.title'), text: t('website.mcp.steps.add.text') },
+  { title: t('website.mcp.steps.signIn.title'), text: t('website.mcp.steps.signIn.text') },
+];
+const safety = [
+  { icon: 'fa-user-lock', title: t('website.mcp.safety.own.title'), text: t('website.mcp.safety.own.text') },
+  { icon: 'fa-clipboard-list', title: t('website.mcp.safety.reason.title'), text: t('website.mcp.safety.reason.text') },
+  { icon: 'fa-hand', title: t('website.mcp.safety.confirm.title'), text: t('website.mcp.safety.confirm.text') },
+  { icon: 'fa-plug-circle-xmark', title: t('website.mcp.safety.revoke.title'), text: t('website.mcp.safety.revoke.text') },
+];
+const faq = [
+  { question: t('website.mcp.faq.cost.q'), answer: t('website.mcp.faq.cost.a') },
+  { question: t('website.mcp.faq.assistants.q'), answer: t('website.mcp.faq.assistants.a') },
+  { question: t('website.mcp.faq.privacy.q'), answer: t('website.mcp.faq.privacy.a') },
+  { question: t('website.mcp.faq.access.q'), answer: t('website.mcp.faq.access.a') },
+  { question: t('website.mcp.faq.revoke.q'), answer: t('website.mcp.faq.revoke.a') },
+];
+const [shot] = planGroupShots('ai');
+const connect = `${urlConfigs.partnersAppUrl.replace(/\/+$/, '')}${PARTNER_MCP_APP_PATH}`;
+---
+
+<PageLayout title={t('website.mcp.heading')} heading={t('website.mcp.heading')} description={t('website.mcp.metaDescription')} eyebrow={t('website.mcp.eyebrow')} intro={t('website.mcp.intro')} wide>
+  <Block kicker={t('website.mcp.what.kicker')} title={t('website.mcp.what.title')} text={t('website.mcp.what.text')}>
+    <div class="grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-12">
+      {shot && <PlanShot shot={shot} />}
+      <ul data-reveal-group class="grid gap-5">
+        <IconCard icon="fa-eye" title={t('website.mcp.what.readTitle')} text={t('website.mcp.what.readText')} tone="secondary" />
+        <IconCard icon="fa-pen-to-square" title={t('website.mcp.what.writeTitle')} text={t('website.mcp.what.writeText')} />
+      </ul>
+    </div>
+  </Block>
+
+  <Block id="roles" kicker={t('website.mcp.roles.kicker')} title={t('website.mcp.roles.title')} text={t('website.mcp.roles.text')}>
+    <McpRoles />
+  </Block>
+
+  <Block id="connect" kicker={t('website.mcp.steps.kicker')} title={t('website.mcp.steps.title')}>
+    <ol data-reveal-group class="grid gap-5 md:grid-cols-3">
+      {
+        steps.map((step, index) => (
+          <li data-reveal class="flex h-full flex-col gap-3 rounded-card border border-line bg-surface p-6 shadow-soft">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink font-head font-extrabold text-cream" aria-hidden="true">
+              {index + 1}
+            </span>
+            <h3 class="font-head text-lg font-extrabold tracking-tight text-ink">{step.title}</h3>
+            <p class="text-[0.95rem] leading-relaxed text-ink-soft">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Block>
+
+  <Block id="safety" kicker={t('website.mcp.safety.kicker')} title={t('website.mcp.safety.title')}>
+    <ul data-reveal-group class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {safety.map((item) => <IconCard icon={item.icon} title={item.title} text={item.text} tone="tertiary" />)}
+    </ul>
+  </Block>
+
+  <Block id="plan" title={t('website.mcp.plan.title')} text={t('website.mcp.plan.text')}>
+    <p data-reveal>
+      <PillLink href={VENUE_PLANS_PATH} label={t('website.mcp.plan.cta')} variant="ink" />
+    </p>
+  </Block>
+
+  <McpDemo />
+
+  <Block id="faq" title={t('website.mcp.faq.title')}>
+    <dl class="divide-y divide-line rounded-panel border border-line bg-surface px-6 shadow-soft sm:px-8">
+      {
+        faq.map((item) => (
+          <div class="py-5">
+            <dt class="font-head text-lg font-extrabold tracking-tight text-ink">{item.question}</dt>
+            <dd class="mt-1 text-[0.95rem] leading-relaxed text-ink-soft">{item.answer}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Block>
+
+  <CtaBand title={t('website.mcp.cta.heading')} icon="fa-plug">
+    {t('website.mcp.cta.text')}
+    <Fragment slot="actions">
+      <PillLink href={connect} label={t('website.mcp.cta.button')} />
+      <PillLink href="/contact" label={t('website.mcp.cta.help')} icon="fa-comments" variant="soft" />
+    </Fragment>
+  </CtaBand>
+
+  <script type="application/ld+json" is:inline set:html={faqJsonLd(faq)} />
+</PageLayout>

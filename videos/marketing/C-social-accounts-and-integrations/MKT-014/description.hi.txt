@@ -1,0 +1,17 @@
+Account connect करें और account picker इस्तेमाल करें
+
+Settings › Social Accounts › Accounts: हर network का एक card, सही app से Connect या Connect another, consent screen के बाद account picker, और Integrations का Not set up yet link।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:43 समापन
+
+MCP tools: marketing_social_providers (सिर्फ़ पढ़ना), marketing_social_accounts (सिर्फ़ पढ़ना), marketing_social_connect_url (सिर्फ़ पढ़ना), marketing_social_pending_connection (सिर्फ़ पढ़ना), marketing_complete_social_connection (बदलाव)
+सैंपल प्रॉम्प्ट: "Which networks are connected and which still need an account?"
+
+#Duncit #Marketing #socialaccounts #connect #Instagram #Facebook #OAuth

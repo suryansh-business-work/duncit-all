@@ -25,8 +25,8 @@ function AppCard({ app }: Readonly<{ app: MobileApp }>) {
             <AudienceBadges audience={app.audience} />
           </Stack>
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} divider={<Divider orientation="vertical" flexItem />}>
-            <PlatformFacts platform={app.android} />
-            <PlatformFacts platform={app.ios} />
+            <PlatformFacts app={app.app} platform={app.android} />
+            <PlatformFacts app={app.app} platform={app.ios} />
           </Stack>
           <Box>
             <DuncitButton

@@ -1,0 +1,56 @@
+{
+  "id": "SUP-028",
+  "lang": "en",
+  "duration": 82.21,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.34,
+      "text": "At the end of every row there is a three dots button. It opens a menu with Watch, Insights, Copy share link, and Publish when the video is a Draft."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.99,
+      "end": 25.9,
+      "text": "You check a video before members see it, and you can share it once it is live. Publishing is the one step that makes a video visible."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.55,
+      "end": 31.79,
+      "text": "The Support manager uses it, usually right after recording a new video."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.45,
+      "end": 42.69,
+      "text": "Watch opens the player with the title and the description, so you see the video the way a member does. Insights opens the analytics for this one video."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.35,
+      "end": 58.64,
+      "text": "Copy share link works only for a Published video, and gives an error for a Draft. Publish makes the video visible to every member at once, and Unpublish takes it back. I close the menu without choosing."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.29,
+      "end": 75.95,
+      "text": "With MCP, support set tutorial status publishes or unpublishes a video, and it needs a reason. Support tutorials table finds the video first. Publishing is visible to every member, so say yes in chat first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 77.61,
+      "end": 79.19,
+      "text": "Thanks for watching."
+    }
+  ]
+}

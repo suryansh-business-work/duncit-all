@@ -1,0 +1,157 @@
+1
+00:00:05,852 --> 00:00:08,390
+Welcome to the Duncit Marketing Portal.
+
+2
+00:00:09,052 --> 00:00:14,307
+It is one console for the whole marketing
+team: social posts and their calendar,
+
+3
+00:00:14,327 --> 00:00:18,782
+direct messages and comments,
+campaigns, reels, competitors,
+
+4
+00:00:18,802 --> 00:00:21,052
+ads, links and analytics.
+
+5
+00:00:21,853 --> 00:00:23,441
+Why does it exist?
+
+6
+00:00:24,103 --> 00:00:27,966
+Without it, the team would juggle ten
+tools and ten logins.
+
+7
+00:00:28,628 --> 00:00:34,333
+Here every network, every campaign and
+every result sits behind one sign in,
+
+8
+00:00:34,353 --> 00:00:38,228
+and every action is checked on the server
+and kept in a history.
+
+9
+00:00:39,026 --> 00:00:40,426
+Who can sign in?
+
+10
+00:00:41,013 --> 00:00:45,039
+Super admins, marketing managers and
+marketing editors.
+
+11
+00:00:45,713 --> 00:00:50,401
+Managers see the full sidebar,
+including Approvals and Integrations.
+
+12
+00:00:51,076 --> 00:00:55,726
+Editors get a shorter sidebar,
+and what they post waits for a manager.
+
+13
+00:00:56,523 --> 00:00:58,223
+Now let us sign in.
+
+14
+00:00:58,823 --> 00:01:03,340
+Type your Duncit email and password,
+press the arrow, and you land on the
+
+15
+00:01:03,360 --> 00:01:04,260
+Dashboard.
+
+16
+00:01:08,639 --> 00:01:11,152
+The sidebar holds thirteen groups.
+
+17
+00:01:11,814 --> 00:01:16,107
+Click Expand all to open them:
+Overview, Direct Messages,
+
+18
+00:01:16,127 --> 00:01:21,132
+Publishing, Create, Outreach,
+Automation, Campaigns, Competitors,
+
+19
+00:01:21,152 --> 00:01:24,914
+Ads, Tools, Analytics, Settings and
+Occasions.
+
+20
+00:01:25,712 --> 00:01:29,905
+Some items carry a badge,
+for example unread messages,
+
+21
+00:01:29,925 --> 00:01:32,712
+with a three dot menu for the filtered
+list.
+
+22
+00:01:33,375 --> 00:01:37,355
+At the top, the bell collects what
+happened in the last seven days,
+
+23
+00:01:37,375 --> 00:01:39,937
+and the search box finds any page.
+
+24
+00:01:40,732 --> 00:01:44,420
+Click your name at the bottom of the
+sidebar to open Profile.
+
+25
+00:01:45,082 --> 00:01:49,150
+It shows your access roles,
+security, login activity,
+
+26
+00:01:49,170 --> 00:01:51,895
+notifications, and the log out button.
+
+27
+00:01:52,692 --> 00:01:54,305
+And the MCP way?
+
+28
+00:01:54,967 --> 00:01:59,630
+Signing in is a person's own step,
+so no MCP tool does it.
+
+29
+00:02:00,230 --> 00:02:05,972
+Once you connect the Marketing connector
+in Claude or ChatGPT, mcp_whoami shows who
+
+30
+00:02:05,992 --> 00:02:08,754
+you are and which Marketing tools you may
+use.
+
+31
+00:02:09,429 --> 00:02:13,992
+The next videos show how,
+and the safety rules every tool follows.
+
+32
+00:02:15,808 --> 00:02:20,526
+Next, The Editor sidebar:
+what a Marketing Editor sees and cannot
+
+33
+00:02:20,546 --> 00:02:21,446
+do.
+
+34
+00:02:21,783 --> 00:02:23,221
+Thanks for watching.

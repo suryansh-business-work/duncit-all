@@ -26,6 +26,11 @@ describe('package entry point', () => {
     expect(typeof api.isColumnSortable).toBe('function');
     expect(typeof api.useTableChangeLogApi).toBe('function');
     expect(api.TableChangeLogProvider).toBeTruthy();
+    expect(typeof api.useTableAiSearchApi).toBe('function');
+    expect(api.TableAiSearchProvider).toBeTruthy();
+    expect(api.SEARCH_DEBOUNCE_DEFAULT_MS).toBe(800);
+    expect(api.SEARCH_DEBOUNCE_MIN_MS).toBeLessThan(api.SEARCH_DEBOUNCE_DEFAULT_MS);
+    expect(api.SEARCH_DEBOUNCE_MAX_MS).toBeGreaterThan(api.SEARCH_DEBOUNCE_DEFAULT_MS);
     expect(api.EM_DASH).toBe('—');
   });
 });

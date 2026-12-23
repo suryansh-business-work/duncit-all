@@ -11,6 +11,7 @@ import { emptyVenueOwnerStats } from '@duncit/utils';
 import { MY_VENUES } from '../register-venue-page/queries';
 import { VENUE_OWNER_STATS } from './queries';
 import VenueStatCards from './VenueStatCards';
+import VenueEventCards from './VenueEventCards';
 import { publicPageWidget } from '../../components/publicPageWidget';
 import { useTranslation } from '@duncit/shell';
 import { ALL_VENUES, useVenueFilter } from '../../components/venue/useSelectedVenue';
@@ -47,18 +48,26 @@ export default function VenueDashboardPage() {
 
   const widgets: DashboardWidget[] = [
     {
+      id: 'events',
+      title: t('partners.venueDashboardPage.eventsTitle'),
+      fitContent: true,
+      defaultLayout: { x: 0, y: 0, w: 12, h: 2 },
+      minH: 2,
+      content: <VenueEventCards venueId={filter.venueIdOrNull} />,
+    },
+    {
       id: 'stat-cards',
       bare: true,
       // Six cards wrap to two rows below lg — a fixed h cuts them off there.
       fitContent: true,
-      defaultLayout: { x: 0, y: 0, w: 12, h: 2 },
+      defaultLayout: { x: 0, y: 2, w: 12, h: 2 },
       minH: 2,
       content: <VenueStatCards stats={stats} loading={statsQuery.loading && !statsQuery.data} />,
     },
     {
       id: 'quick-actions',
       title: t('partners.common.quickActions'),
-      defaultLayout: { x: 0, y: 2, w: 12, h: 2 },
+      defaultLayout: { x: 0, y: 4, w: 12, h: 2 },
       minH: 2,
       content: (
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} data-testid="venue-dashboard-quick-actions" sx={{
@@ -81,12 +90,12 @@ export default function VenueDashboardPage() {
       id: 'upcoming-bookings',
       title: t('venuePricing.bookings.title'),
       fitContent: true,
-      defaultLayout: { x: 0, y: 4, w: 12, h: 4 },
+      defaultLayout: { x: 0, y: 6, w: 12, h: 4 },
       minH: 3,
       content: <UpcomingBookings venueId={filter.venueIdOrNull} showVenue={!filter.venueIdOrNull} />,
     },
     ...(selectedVenue?.status === 'APPROVED'
-      ? [publicPageWidget({ kind: 'VENUE', refId: selectedVenue.id, title: selectedVenue.venue_name ?? '' }, 8)]
+      ? [publicPageWidget({ kind: 'VENUE', refId: selectedVenue.id, title: selectedVenue.venue_name ?? '' }, 10)]
       : []),
   ];
 

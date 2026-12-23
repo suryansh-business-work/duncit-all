@@ -16,6 +16,11 @@ consumers:
   - 'packages/media-picker'
   - 'packages/ad-request-form'
 exports:
+  - 'isNotetakerInCall'
+  - 'notetakerClockOf'
+  - 'notetakerExportFileOf'
+  - 'notetakerMeetingActions'
+  - 'shouldPollNotetakerMeeting'
   - 'commissionText'
   - 'commissionValue'
   - 'isCommissionText'
@@ -217,7 +222,16 @@ exports:
   - 'TUTORIALS_PATH'
   - 'TUTORIAL_LANGUAGES'
   - 'TUTORIAL_LANGUAGE_OPTIONS'
+  - 'TUTORIAL_LANGUAGE_LABEL_KEYS'
   - 'TUTORIAL_CAPTION_LABEL_KEYS'
+  - 'TUTORIAL_AUDIO_MAX_DRIFT_SEC'
+  - 'tutorialAudio'
+  - 'nextTutorialAudio'
+  - 'toTutorialAudioChoice'
+  - 'isSameRecordingLength'
+  - 'TutorialAudio'
+  - 'TutorialAudioVersionLike'
+  - 'TutorialSpoken'
   - 'TUTORIAL_WATCHED_RATIO'
   - 'TUTORIAL_COMMENT_MAX'
   - 'TUTORIAL_PAGE_SIZE'
@@ -257,6 +271,8 @@ exports:
   - 'captionState'
   - 'PlaylistProgress'
   - 'playlistProgress'
+  - 'activeChapterIndex'
+  - 'VideoChapterLike'
   - 'coverImageUrl'
   - 'podPhase'
   - 'canCompletePod'
@@ -1139,6 +1155,16 @@ searchStudio(studioSearchEntries(['VENUE', 'HOST'], roles, { autoPods, current: 
 venuePodPhase('ONGOING'); // 'CURRENT' — the Upcoming / Current / Past tabs of Pods at your venue
 ```
 
+The header search's page matching (`global-search.ts`): `matchPages(pages, query, limit)` ranks pages of a console by the words typed — a name that starts with the word first, then a word of the name, the name, and last the menu path, extra words or address; every typed word has to fit, equal scores keep menu order. `scorePage` is the same score for one page (`null` when nothing fits). `MIN_SEARCH_CHARS`, `SEARCH_DEBOUNCE_MS`, `RECORDS_PER_GROUP`, `HERE_PAGE_LIMIT` and `OTHER_PAGE_LIMIT` are the limits both the portals' search dialog (`@duncit/shell`) and the CRM app's search screen use, so the two rank and ask the server the same way.
+
+```ts
+import { matchPages } from '@duncit/utils';
+
+const pages = [{ label: 'Lead Stages', section: 'Leads › Settings', path: '/lead-stages' }, { label: 'Leads', path: '/leads' }];
+matchPages(pages, 'leads', 5); // [Leads, Lead Stages] — the name that is the word first, the one found only by its menu path after
+matchPages(pages, 'settings', 5); // [Lead Stages] — found by its menu path
+```
+
 The Studio role switcher (mWeb and native). The apps show ONE "Studio" sidebar entry for every partner and put the role switcher at the top of the Studio page itself; which roles it offers, which role the Studio opens on and where the entry points are one rule, here.
 
 | Export | Signature | Meaning |
@@ -1910,6 +1936,10 @@ if (hasWatchedEnough(video.currentTime, video.duration)) markWatched();
 | `TUTORIAL_SHOW_OPTIONS` | `{ value, labelKey }[]` | — | Saved / Not watched yet in the filter sheet. |
 | `TUTORIAL_LANGUAGE_OPTIONS` | `{ value, labelKey }[]` | — | The English / Hindi toggle; labels are `mweb.tutorials.*` keys. |
 | `TUTORIAL_CAPTION_LABEL_KEYS` | `Record<'en' \| 'hi' \| 'off', string>` | — | The Learnings subtitles button's label per choice (`mweb.tutorials.captions*` keys), the same on mWeb and native. |
+| `tutorialAudio` | `(item, wanted) => TutorialAudio` | — | The language a tutorial is heard in and the video to play: the first of `wanted` (saved choice, feed filter, UI language) it has, else its own. The audio button shows when `available` has two. |
+| `nextTutorialAudio` / `toTutorialAudioChoice` | `(audio) => code` / `(value) => code \| null` | — | The language after a tap on that button, and a saved choice read back safely. |
+| `TUTORIAL_LANGUAGE_LABEL_KEYS` | `Record<'en' \| 'hi', string>` | — | The audio button's label per language. |
+| `isSameRecordingLength` | `(mainSec, versionSec) => boolean` | — | Two recordings of one video may differ by `TUTORIAL_AUDIO_MAX_DRIFT_SEC` (2); an unknown length is never a mismatch. |
 | `TUTORIAL_COMMENT_MAX` | `500` | — | Same limit the server enforces. |
 
 ### Common video player — `video-player`
@@ -1947,6 +1977,7 @@ const afterTap = nextCaptionChoice(readyLanguages, captions); // en → hi → o
 | `captionState` | `(tracks, preferred, uiLanguage, ms) => CaptionState` | — | From the `videoCaptions` tracks: the languages to offer (empty / unknown tracks left out), the choice (`pickCaptionLanguage`) and the line at the playhead. mWeb and native Learnings both draw from it. |
 | `toCaptionChoice` | `(value: unknown) => CaptionChoice \| null` | — | A stored captions choice read back safely: `en`, `hi` or `off`, anything else null. |
 | `playlistProgress` | `(ids, watched, currentId) => PlaylistProgress` | — | Index, total, done, remaining, next and previous ids; with nothing playing, next is the first video. |
+| `activeChapterIndex` | `(chapters, position) => number` | — | The chapter the playhead is in (the last one started by `position` seconds), or -1 before the first. The Learning player highlights it in its chapter list. |
 | `CAPTION_LANGUAGES` | `['en', 'hi']` | — | The same tuple as `TUTORIAL_LANGUAGES`. |
 | `CAPTION_CUE_MAX_CHARS` / `CAPTION_MAX_CUES` | `200` / `2000` | — | The limits the caption editor and the server check. |
 
@@ -2702,6 +2733,7 @@ re-exports it under its old names.
 | `crm-website-pages` | The lead Website tab: page status tones, the scrape limit, `crmUnfetchedPages`. |
 | `crm-lead-ai` | The lead Ask AI assistant: suggestions, source labels and action headings, `crmLeadAiKb`, `crmLeadAiReminderUpdate`, `crmTextPreview`. |
 | `crm-email-templates` | Email Templates: the venue / host variable catalogue with label keys (`crmEmailVariablesFor`, `crmForeignEmailVariables`), `crmEmailTemplateSlug`, `crmInsertMjmlImage`, `crmEmailVarsJson`, `crmMergeDetectedVariables`, the brand shelves and email image types. |
+| `notetaker-meeting` | Meeting Notetaker (the portals' `@duncit/notetaker` and CRM › Note Taker in the app): what a meeting allows (`notetakerMeetingActions`: Stop, Cancel, Join now, Retry, Regenerate, Export, Review — saved to the lead's activity only for a meeting linked to a CRM lead — and Delete), `shouldPollNotetakerMeeting`, `isNotetakerInCall`, `notetakerClockOf` (a transcript line's m:ss / h:mm:ss) and `notetakerExportFileOf` (named by the meeting, never its title). The server checks every action again. |
 | `crm-wa-leads` | WhatsApp leads, messages, bulk sends, limits and logs: label key + tone per server code (`waStageView`, `waBroadcastStatusView`, `waHealthView`, `waLogLevelView`, …), `waReasonKey`, log actions, media rules (`WA_MEDIA_RULES`, `waFileProblem`), `WA_PLACEHOLDERS`, `waSelection` (ticked ids, every match, or a `RowRange` of the view; `rowRangeCount` sizes it), `waGroupLabel` (a group with its community). |
 | `crm-wa-filters` | The advanced lead filter: `WA_FILTER_FIELDS`, operators per kind, `toWaFilterInput` (drops unfinished rules), `fromWaFilter`, `describeWaRule`. |
 | `crm-wa-view` | What a screen does with a lead filter: edit it as a draft (`toWaDraft` / `fromWaDraft`, rules and groups with ids), the quick chips (`WA_QUICK_FILTERS`, `withWaQuick`), say it in words (`waRuleText`, `waGroupText`), and `isWaOptedOut`. |
@@ -6102,7 +6134,7 @@ both; these helpers only choose what a screen shows.
 | Export | What it is |
 | --- | --- |
 | `VENUE_PLAN_KEYS` / `venuePlanRank(plan)` | The four plans, cheapest first. Each one holds everything the one before it holds. |
-| `VENUE_PLAN_GROUPS` | Every row of the pricing table, grouped: its copy key, the cheapest plan that has it (`from`) and the flag it waits for, if any. |
+| `VENUE_PLAN_GROUPS` | Every row of the pricing table, grouped: its copy key, the cheapest plan that has it (`from`) and the flag it waits for, if any. The last group, `ai`, is the owner's own Claude or ChatGPT on the Venue Studio MCP connector (`VENUE_SMART_FLAGS.MCP`, AI Smart Plus). |
 | `planHasFeature(plan, row)` / `planOwnFeatures(plan)` | Whether a plan has a row; the rows a plan adds to the one below it. |
 | `planForFlag(flag)` | The cheapest plan with a switched feature, or `null` when no plan sells it. |
 | `resolveVenuePlans(raw)` / `VENUE_PLAN_FALLBACK` | The price list in plan order; a plan the answer left out or sent broken keeps its launch row, with nothing claimed live or on sale. |
@@ -6117,6 +6149,32 @@ both; these helpers only choose what a screen shows.
 Renderers: website `/solutions/plans`, `@duncit/venue-smart/plans` (Partners portal, mWeb, the Venues
 and Onboarding consoles), native `venueSmart/plans` (no prices and no buy button there).
 Server: `server/src/modules/venues/venuePlan`.
+
+## The partner MCP connectors on the websites
+
+`partner-mcp.ts` is what duncit.com/solutions/mcp and partners.duncit.com/mcp share about the
+Venue Studio, Host Studio, Club Admin Studio and Brand Studio connectors: where a partner copies their
+address, and which Learnings show how to connect Claude or ChatGPT.
+
+```ts
+import { partnerMcpVideos, partnerMcpVideosQuery, PARTNER_MCP_APP_PATH, PARTNER_MCP_PAGE_SIZE } from '@duncit/utils';
+
+const query = partnerMcpVideosQuery('SiteMcpVideos', 'id title video_url'); // one request, one alias per studio app
+const videos = partnerMcpVideos(data); // topic `partners-mcp` only, each video once
+const connect = `${partnersAppUrl}${PARTNER_MCP_APP_PATH}`; // the Partners app › MCP
+```
+
+| Export | What it is |
+| --- | --- |
+| `PARTNER_MCP_APP_PATH` | The Partners app page with each partner's connector address, `/mcp`. |
+| `PARTNER_MCP_PAGE_PATH` | The full page on duncit.com, `/solutions/mcp`; partners.duncit.com/mcp links to it. |
+| `PARTNER_MCP_TOPIC` | The Learnings topic of the connecting videos, `partners-mcp`. |
+| `PARTNER_MCP_APPS` / `PARTNER_MCP_PAGE_SIZE` | The studio apps whose Learnings are read (venue, host, club, brand) and the rows asked of each. |
+| `partnerMcpVideosQuery(operation, fields)` | One query for every app's `publicAppVideos`, each row with `fields` and its topic; takes `$page_size`. |
+| `partnerMcpVideos(answer)` | The connecting videos from that answer, each once, in the apps' order; empty when the API gave nothing. |
+
+For venues the connector comes with AI Smart Plus (`VENUE_SMART_FLAGS.MCP`, the `ai` group of
+`VENUE_PLAN_GROUPS`); hosts, club admins and brands get it free. The server decides who may connect.
 
 ## duncit.com/solutions
 
@@ -6264,3 +6322,21 @@ commissionLabel(0, 'Platform default'); // '0%'
 | `commissionValue(text)` | The commission for the field text; blank is `null`. |
 | `isCommissionText(text)` | Blank, or a number from 0 to 100. |
 | `commissionLabel(pct, fallback)` | `"12%"`, or `fallback` when nothing was filled in. |
+
+## A guest's Duncit feedback on a venue — `venue-feedback`
+
+Reviews & ratings: what mWeb and the Duncit app send when a guest rates a visit Duncit saw happen
+(a pod they checked in to). `VENUE_FEEDBACK_LIMITS` holds the server's limits (1000 characters, 8 tags,
+1–5 stars), `VENUE_FEEDBACK_CATEGORIES` the six categories the server knows (it says which apply to a
+venue), `VENUE_FEEDBACK_TAGS` the quick notes (label `venueFeedback.tags.<tag>`, or `venueFeedbackTagKey(tag)`,
+null for a tag the client does not know) and `VENUE_FEEDBACK_WINDOW_DAYS` (60) how long feedback stays open.
+
+```ts
+import { toVenueFeedbackInput, venueFeedbackDefaults } from '@duncit/utils';
+
+const values = venueFeedbackDefaults(visitId, given); // an edit starts from what was given
+toVenueFeedbackInput(venueId, { ...values, overall: 4 }); // unrated categories and an empty comment are left out
+```
+
+The Duncit rating and a venue's Google rating are never added together: this module is only the
+Duncit side. The form's Zod schema is `makeVenueFeedbackSchema` in `@duncit/forms/schemas`.

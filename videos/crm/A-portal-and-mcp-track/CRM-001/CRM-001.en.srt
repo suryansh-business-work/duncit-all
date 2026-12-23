@@ -1,0 +1,181 @@
+1
+00:00:05,844 --> 00:00:08,469
+Welcome to the Duncit CRM Portal.
+
+2
+00:00:09,131 --> 00:00:14,674
+This is the staff workspace at
+crm.duncit.com, where every venue lead,
+
+3
+00:00:14,694 --> 00:00:20,031
+host lead, call, WhatsApp message and
+pipeline report lives in one place.
+
+4
+00:00:20,834 --> 00:00:22,422
+Why does it exist?
+
+5
+00:00:23,084 --> 00:00:28,522
+Before this, sales, onboarding and support
+kept their own sheets and chat threads.
+
+6
+00:00:29,184 --> 00:00:34,189
+Now everyone works the same leads,
+sees the same history, and nothing gets
+
+7
+00:00:34,209 --> 00:00:35,847
+lost between teams.
+
+8
+00:00:36,643 --> 00:00:37,943
+Who uses it?
+
+9
+00:00:38,531 --> 00:00:42,906
+Duncit staff with the CRM manager or super
+admin role.
+
+10
+00:00:43,568 --> 00:00:48,160
+Access is checked on the server,
+so anyone without that role is turned away
+
+11
+00:00:48,180 --> 00:00:50,918
+at sign in with an access denied message.
+
+12
+00:00:51,722 --> 00:00:55,009
+Now let's sign in as a CRM manager.
+
+13
+00:00:55,672 --> 00:00:59,927
+Type your Duncit email and password,
+or use a one time code,
+
+14
+00:00:59,947 --> 00:01:02,947
+press the arrow, and you land on the
+Dashboard.
+
+15
+00:01:04,138 --> 00:01:09,018
+This is the Dashboard: your recent
+activity, lead counts and the pipeline
+
+16
+00:01:09,038 --> 00:01:09,938
+charts.
+
+17
+00:01:10,451 --> 00:01:14,513
+The sidebar on the left holds everything,
+in nine groups.
+
+18
+00:01:15,314 --> 00:01:20,182
+Leads holds the Venue, Host,
+Ecomm, Creator and Community leads,
+
+19
+00:01:20,202 --> 00:01:25,277
+plus Lead Research, Quality Analytics,
+the Leads Dashboard and the Funnel.
+
+20
+00:01:26,074 --> 00:01:31,279
+Tools has the WhatsApp lead generator,
+WhatsApp groups, the email verifier and
+
+21
+00:01:31,299 --> 00:01:32,262
+Move leads.
+
+22
+00:01:32,924 --> 00:01:35,624
+Reminders is your follow up calendar.
+
+23
+00:01:36,299 --> 00:01:39,361
+Data manages services and venue options.
+
+24
+00:01:40,024 --> 00:01:44,062
+Then come Email Templates,
+AI Call Prompts and Settings,
+
+25
+00:01:44,087 --> 00:01:46,849
+where lead quality and stages are set.
+
+26
+00:01:47,639 --> 00:01:52,539
+At the bottom, CRM Mobile App lets you
+download the Android app,
+
+27
+00:01:52,614 --> 00:01:54,939
+which does the same work on your phone.
+
+28
+00:01:55,602 --> 00:02:00,482
+On top, the header has search,
+staff chat, the apps drawer and the colour
+
+29
+00:02:00,502 --> 00:02:01,402
+theme.
+
+30
+00:02:01,923 --> 00:02:06,041
+Click your name to open Profile,
+where you manage your account and sign
+
+31
+00:02:06,060 --> 00:02:06,961
+out.
+
+32
+00:02:09,580 --> 00:02:11,943
+Finally, the MCP way.
+
+33
+00:02:12,605 --> 00:02:17,718
+Connect the Duncit connector in Claude or
+ChatGPT and ask in plain words:
+
+34
+00:02:17,743 --> 00:02:21,680
+who am I on Duncit, and which CRM tools
+can I use?
+
+35
+00:02:22,368 --> 00:02:25,693
+The assistant runs mcp_whoami and
+mcp_list_tools.
+
+36
+00:02:27,130 --> 00:02:31,898
+Both only read, so nothing changes,
+and you see your own roles and allowed
+
+37
+00:02:31,918 --> 00:02:32,818
+tools.
+
+38
+00:02:33,268 --> 00:02:36,818
+Every other tool follows the same rules as
+this portal.
+
+39
+00:02:38,627 --> 00:02:40,652
+Next, the shell tools.
+
+40
+00:02:41,315 --> 00:02:42,752
+Thanks for watching.

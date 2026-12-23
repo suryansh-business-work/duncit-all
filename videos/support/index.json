@@ -1,0 +1,8631 @@
+{
+ "portal": "support",
+ "recorded": 41,
+ "planned": 44,
+ "playlists": [
+  {
+   "letter": "A",
+   "name": "Getting started",
+   "recorded": 2,
+   "planned": 2
+  },
+  {
+   "letter": "M",
+   "name": "MCP track (Support connector)",
+   "recorded": 5,
+   "planned": 5
+  },
+  {
+   "letter": "B",
+   "name": "Emergency and callbacks",
+   "recorded": 4,
+   "planned": 4
+  },
+  {
+   "letter": "C",
+   "name": "Tickets",
+   "recorded": 6,
+   "planned": 6
+  },
+  {
+   "letter": "D",
+   "name": "Chat with Us",
+   "recorded": 2,
+   "planned": 5
+  },
+  {
+   "letter": "E",
+   "name": "FAQs",
+   "recorded": 4,
+   "planned": 4
+  },
+  {
+   "letter": "F",
+   "name": "Learnings admin",
+   "recorded": 11,
+   "planned": 11
+  },
+  {
+   "letter": "G",
+   "name": "Automation and reporting",
+   "recorded": 7,
+   "planned": 7
+  }
+ ],
+ "videos": [
+  {
+   "id": "SUP-001",
+   "playlist": "A",
+   "order": 1,
+   "path": "A-getting-started/SUP-001",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Support Portal tour: sign in, roles and the sidebar",
+    "hi": "Support पोर्टल टूर: साइन इन, रोल और साइडबार"
+   },
+   "duration_seconds": {
+    "en": 104.2,
+    "hi": 111.3
+   },
+   "summary": {
+    "en": "A first look at support.duncit.com, the one desk for SOS alerts, callbacks, tickets, live chats, FAQs and Learnings. You see who may sign in, the access-denied message for an account without a Support role, the sidebar groups, the colour switch and the Profile page.",
+    "hi": "support.duncit.com का पहला परिचय: SOS अलर्ट, callbacks, tickets, live chat, FAQs और Learnings के लिए एक ही डेस्क। आप देखेंगे कि कौन साइन इन कर सकता है, Support रोल के बिना अकाउंट पर access denied मैसेज, साइडबार ग्रुप, colour switch और Profile पेज।"
+   },
+   "tags": [
+    "Support",
+    "portal tour",
+    "sign in",
+    "roles",
+    "sidebar",
+    "getting started"
+   ],
+   "mcp_tools": [],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.39,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 33.2,
+      "time": "0:33",
+      "title": "Who uses it"
+     },
+     {
+      "start": 49.55,
+      "time": "0:49",
+      "title": "What you can do"
+     },
+     {
+      "start": 88.56,
+      "time": "1:28",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.31,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.02,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 34.95,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 53.42,
+      "time": "0:53",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 95.23,
+      "time": "1:35",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 106.4,
+      "time": "1:46",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Support Portal is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one desk for every member request",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who can sign in: access denied without a Support role",
+      "start": 33.5,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "Sign in with email and password",
+      "start": 49.8,
+      "time": "0:49",
+      "seg": "s04"
+     },
+     {
+      "topic": "Sidebar: pages and groups (FAQs, Learnings, Reported Problems)",
+      "start": 59.7,
+      "time": "0:59",
+      "seg": "s05"
+     },
+     {
+      "topic": "Light and dark switch; Profile and sign out",
+      "start": 76.1,
+      "time": "1:16",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: no tool for this feature",
+      "start": 88.9,
+      "time": "1:28",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the Support Portal is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one desk for every member request",
+      "start": 21.3,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who can sign in: access denied without a Support role",
+      "start": 35.3,
+      "time": "0:35",
+      "seg": "s03"
+     },
+     {
+      "topic": "Sign in with email and password",
+      "start": 53.7,
+      "time": "0:53",
+      "seg": "s04"
+     },
+     {
+      "topic": "Sidebar: pages and groups (FAQs, Learnings, Reported Problems)",
+      "start": 65.2,
+      "time": "1:05",
+      "seg": "s05"
+     },
+     {
+      "topic": "Light and dark switch; Profile and sign out",
+      "start": 81.4,
+      "time": "1:21",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 95.5,
+      "time": "1:35",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-002",
+   "playlist": "A",
+   "order": 2,
+   "path": "A-getting-started/SUP-002",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The Dashboard: six queue cards",
+    "hi": "Dashboard: छह queue cards"
+   },
+   "duration_seconds": {
+    "en": 91,
+    "hi": 92.6
+   },
+   "summary": {
+    "en": "The Support Dashboard shows six live counts: Active SOS alerts, Pending callbacks, Open tickets, Open chats, New FAQ submissions and Learning views. You see what each card means, how a click jumps to its queue, and how the widgets can be arranged.",
+    "hi": "Support Dashboard में छह लाइव गिनतियाँ हैं: Active SOS alerts, Pending callbacks, Open tickets, Open chats, New FAQ submissions और Learning views। आप देखेंगे कि हर card का मतलब क्या है, क्लिक से सीधे उसकी queue कैसे खुलती है, और widgets कैसे सजाए जाते हैं।"
+   },
+   "tags": [
+    "Support",
+    "dashboard",
+    "queues",
+    "SOS",
+    "tickets",
+    "chats",
+    "getting started"
+   ],
+   "mcp_tools": [],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.35,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 33.75,
+      "time": "0:33",
+      "title": "Who uses it"
+     },
+     {
+      "start": 47.04,
+      "time": "0:47",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.02,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.09,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.08,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 34.2,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 47.93,
+      "time": "0:47",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.48,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 87.71,
+      "time": "1:27",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Dashboard: the six live count cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why the dashboard exists: what needs attention first",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it and live refresh",
+      "start": 34,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "Click a card to jump to its queue",
+      "start": 47.3,
+      "time": "0:47",
+      "seg": "s04"
+     },
+     {
+      "topic": "Download and Customise layout (drag and resize widgets)",
+      "start": 61,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: no tool for this feature",
+      "start": 74.3,
+      "time": "1:14",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Dashboard: the six live count cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why the dashboard exists: what needs attention first",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it and live refresh",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "Click a card to jump to its queue",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s04"
+     },
+     {
+      "topic": "Download and Customise layout (drag and resize widgets)",
+      "start": 62,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-008",
+   "playlist": "B",
+   "order": 1,
+   "path": "B-emergency-and-callbacks/SUP-008",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "SOS Alerts list: read, search, filter",
+    "hi": "SOS Alerts list: पढ़ना, search, filter"
+   },
+   "duration_seconds": {
+    "en": 113.83,
+    "hi": 118.27
+   },
+   "summary": {
+    "en": "The SOS Alerts table lists every emergency alert members raise at a pod. You see the columns, how to search by message or phone, how to filter by status and date, how to sort, and how a new alert appears live.",
+    "hi": "SOS Alerts table में वे सभी emergency alerts हैं जो members किसी pod पर भेजते हैं। आप देखेंगे कि columns क्या हैं, message या phone से search और status व date से filter कैसे करें, sort कैसे करें, और नया alert लाइव कैसे दिखता है।"
+   },
+   "tags": [
+    "Support",
+    "SOS",
+    "safety",
+    "alerts",
+    "table",
+    "filters"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_bouncer_sos_alerts",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.78,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.5,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 42.98,
+      "time": "0:42",
+      "title": "What you can do"
+     },
+     {
+      "start": 88.27,
+      "time": "1:28",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 108.92,
+      "time": "1:48",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.63,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.19,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 44.01,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 92.77,
+      "time": "1:32",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 113.36,
+      "time": "1:53",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "SOS Alerts table: what it lists",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: status and age at a glance, newest first",
+      "start": 20.1,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; live refresh and beep",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns and statuses (Active, Acknowledged, Resolved)",
+      "start": 43.3,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search by message or phone; column filters",
+      "start": 58.5,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sort by column; column chooser",
+      "start": 73.7,
+      "time": "1:13",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: pods_bouncer_sos_alerts",
+      "start": 88.6,
+      "time": "1:28",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "SOS Alerts table: what it lists",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: status and age at a glance, newest first",
+      "start": 19.9,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; live refresh and beep",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns and statuses (Active, Acknowledged, Resolved)",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search by message or phone; column filters",
+      "start": 60.5,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sort by column; column chooser",
+      "start": 76.9,
+      "time": "1:16",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: pods_bouncer_sos_alerts",
+      "start": 93.1,
+      "time": "1:33",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-009",
+   "playlist": "B",
+   "order": 2,
+   "path": "B-emergency-and-callbacks/SUP-009",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Handling an SOS: call, map, acknowledge, resolve",
+    "hi": "SOS handle करना: call, map, acknowledge, resolve"
+   },
+   "duration_seconds": {
+    "en": 110.53,
+    "hi": 112.3
+   },
+   "summary": {
+    "en": "The SOS detail card holds the member, the pod, the host and the message, with links to call and open the map. You see how an agent acknowledges an Active alert and marks it resolved, and how the red border and status chip tell the story.",
+    "hi": "SOS detail card में member, pod, host और message होता है, साथ में call और map के लिंक। आप देखेंगे कि agent Active alert को acknowledge कैसे करता है और resolved कैसे मार्क करता है, और लाल border व status chip क्या बताते हैं।"
+   },
+   "tags": [
+    "Support",
+    "SOS",
+    "acknowledge",
+    "resolve",
+    "safety"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_bouncer_sos_alert",
+     "mode": "R"
+    },
+    {
+     "name": "pods_acknowledge_bouncer_sos",
+     "mode": "W"
+    },
+    {
+     "name": "pods_resolve_bouncer_sos",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.72,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.93,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 46.36,
+      "time": "0:46",
+      "title": "What you can do"
+     },
+     {
+      "start": 82.94,
+      "time": "1:22",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 105.62,
+      "time": "1:45",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.45,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.29,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 47.57,
+      "time": "0:47",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.6,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 107.41,
+      "time": "1:47",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "SOS detail card: member, pod, status, message",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: reach the member fast and keep a status trail",
+      "start": 20,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; red border while Active",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tap-to-call, host and Open in Maps",
+      "start": 46.7,
+      "time": "0:46",
+      "seg": "s04"
+     },
+     {
+      "topic": "Acknowledge and Mark resolved (Active alerts only)",
+      "start": 61.5,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_sos_alert, pods_acknowledge_bouncer_sos, pods_resolve_bouncer_sos",
+      "start": 83.2,
+      "time": "1:23",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "SOS detail card: member, pod, status, message",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: reach the member fast and keep a status trail",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; red border while Active",
+      "start": 32.6,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tap-to-call, host and Open in Maps",
+      "start": 47.9,
+      "time": "0:47",
+      "seg": "s04"
+     },
+     {
+      "topic": "Acknowledge and Mark resolved (Active alerts only)",
+      "start": 62.2,
+      "time": "1:02",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_sos_alert, pods_acknowledge_bouncer_sos, pods_resolve_bouncer_sos",
+      "start": 84.9,
+      "time": "1:24",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-010",
+   "playlist": "B",
+   "order": 3,
+   "path": "B-emergency-and-callbacks/SUP-010",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Callback Requests: the queue and statuses",
+    "hi": "Callback Requests: queue और status"
+   },
+   "duration_seconds": {
+    "en": 92.33,
+    "hi": 94.17
+   },
+   "summary": {
+    "en": "The Callback Requests table lists members who asked Duncit to call them back. You see the columns, the three statuses Pending, Contacted and Resolved, how to search by reason or phone, how to filter and sort, and how the queue refreshes live.",
+    "hi": "Callback Requests table में वे members हैं जिन्होंने Duncit से वापस कॉल करने को कहा। आप देखेंगे कि columns क्या हैं, तीन status Pending, Contacted और Resolved क्या हैं, reason या phone से search, filter और sort कैसे करें, और queue लाइव कैसे refresh होती है।"
+   },
+   "tags": [
+    "Support",
+    "callbacks",
+    "queue",
+    "table",
+    "filters"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_bouncer_callback_requests",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.31,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.21,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.68,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.86,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.45,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.51,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.4,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.72,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.16,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 89.27,
+      "time": "1:29",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Callback Requests table: what it lists",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one queue for callbacks",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; live refresh",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Statuses: Pending, Contacted, Resolved (stored as CLOSED)",
+      "start": 38,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search, filter and sort",
+      "start": 57.6,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_callback_requests",
+      "start": 73.2,
+      "time": "1:13",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Callback Requests table: what it lists",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one queue for callbacks",
+      "start": 19.8,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; live refresh",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Statuses: Pending, Contacted, Resolved (stored as CLOSED)",
+      "start": 39,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search, filter and sort",
+      "start": 58.3,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_callback_requests",
+      "start": 74.5,
+      "time": "1:14",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-011",
+   "playlist": "B",
+   "order": 4,
+   "path": "B-emergency-and-callbacks/SUP-011",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Closing a callback: duration and conclusion",
+    "hi": "Callback बंद करना: duration और conclusion"
+   },
+   "duration_seconds": {
+    "en": 95.4,
+    "hi": 98.97
+   },
+   "summary": {
+    "en": "The callback detail shows the member, the reason and the recorded outcome. You see how an agent enters the call length in minutes and a short conclusion, uses Mark contacted on a Pending request, and Closes it so the outcome is saved.",
+    "hi": "Callback detail में member, reason और दर्ज किया गया outcome दिखता है। आप देखेंगे कि agent कॉल की लंबाई मिनटों में और छोटा conclusion कैसे भरता है, Pending request पर Mark contacted कैसे करता है, और Close करके outcome कैसे सेव करता है।"
+   },
+   "tags": [
+    "Support",
+    "callbacks",
+    "outcome",
+    "close",
+    "duration"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_bouncer_callback_request",
+     "mode": "R"
+    },
+    {
+     "name": "pods_mark_bouncer_callback_contacted",
+     "mode": "W"
+    },
+    {
+     "name": "pods_close_bouncer_callback",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.52,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.22,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 41.52,
+      "time": "0:41",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.95,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 90.5,
+      "time": "1:30",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.59,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.78,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.36,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 73.92,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 94.07,
+      "time": "1:34",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Callback detail: member, status, pod, reason",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: record how long and what was decided",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Enter minutes and conclusion; Mark contacted and Close",
+      "start": 41.8,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Read the recorded Outcome; back to the queue",
+      "start": 57.9,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_callback_request, pods_mark_bouncer_callback_contacted, pods_close_bouncer_callback",
+      "start": 71.2,
+      "time": "1:11",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Callback detail: member, status, pod, reason",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: record how long and what was decided",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Enter minutes and conclusion; Mark contacted and Close",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Read the recorded Outcome; back to the queue",
+      "start": 60.3,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_callback_request, pods_mark_bouncer_callback_contacted, pods_close_bouncer_callback",
+      "start": 74.2,
+      "time": "1:14",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-012",
+   "playlist": "C",
+   "order": 1,
+   "path": "C-tickets/SUP-012",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The Tickets list: filters, sort, search",
+    "hi": "Tickets list: filter, sort, search"
+   },
+   "duration_seconds": {
+    "en": 107,
+    "hi": 109.27
+   },
+   "summary": {
+    "en": "The Tickets list is the queue of every written support request, whether it came from the app, the website, a mailbox or the store. You see the columns, the source chips, the four statuses, the priority order, search, filters and the column chooser.",
+    "hi": "Tickets list हर लिखित support request की queue है, चाहे वह app, website, mailbox या store से आई हो। आप देखेंगे कि columns, source chips, चार status, priority का क्रम, search, filters और column chooser कैसे काम करते हैं।"
+   },
+   "tags": [
+    "Support",
+    "tickets",
+    "queue",
+    "filters",
+    "priority",
+    "search"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tickets",
+     "mode": "R"
+    },
+    {
+     "name": "support_ticket",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.53,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.46,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.99,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 86.27,
+      "time": "1:26",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 102.11,
+      "time": "1:42",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.96,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.29,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.07,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 88.84,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 104.38,
+      "time": "1:44",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Tickets queue and the source chips (App, Website, Mailbox, Store)",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one queue for every channel",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; live refresh",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns, statuses and priorities",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Priority sort order, subject search and filters",
+      "start": 60.1,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "Column chooser (hidden Created column)",
+      "start": 76,
+      "time": "1:16",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: support_tickets, support_ticket",
+      "start": 86.6,
+      "time": "1:26",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Tickets queue and the source chips (App, Website, Mailbox, Store)",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one queue for every channel",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; live refresh",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns, statuses and priorities",
+      "start": 40.4,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Priority sort order, subject search and filters",
+      "start": 61.6,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "Column chooser (hidden Created column)",
+      "start": 78.1,
+      "time": "1:18",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: support_tickets, support_ticket",
+      "start": 89.1,
+      "time": "1:29",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-013",
+   "playlist": "C",
+   "order": 2,
+   "path": "C-tickets/SUP-013",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Creating a ticket for a member",
+    "hi": "Member के लिए ticket बनाना"
+   },
+   "duration_seconds": {
+    "en": 87.47,
+    "hi": 92.6
+   },
+   "summary": {
+    "en": "The New Ticket dialog lets an agent log a request that arrived by phone or in person. You see the subject, the category, the rich text description, the attachments and the AI helpers, and why the Create button stays disabled until the form is complete.",
+    "hi": "New Ticket dialog से agent फ़ोन या आमने-सामने आई request को दर्ज कर सकता है। आप देखेंगे कि subject, category, rich text description, attachments और AI helpers क्या हैं, और form पूरा होने तक Create बटन disabled क्यों रहता है।"
+   },
+   "tags": [
+    "Support",
+    "tickets",
+    "create ticket",
+    "description",
+    "attachments"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_create_ticket",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.94,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.63,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.25,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 64.56,
+      "time": "1:04",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 82.56,
+      "time": "1:22",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.1,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.65,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.22,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.27,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 87.7,
+      "time": "1:27",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "New Ticket dialog opens from the Tickets page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: phone and walk-in requests also get a tracked ticket",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: agents logging phone or walk-in requests",
+      "start": 27.9,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Subject, Category, rich text Description, Improve with AI, attachments",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Create stays disabled until the form is complete; Cancel closes it",
+      "start": 51,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_create_ticket",
+      "start": 64.9,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "New Ticket dialog opens from the Tickets page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: phone and walk-in requests also get a tracked ticket",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it: agents logging phone or walk-in requests",
+      "start": 31,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Subject, Category, rich text Description, Improve with AI, attachments",
+      "start": 40.5,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Create stays disabled until the form is complete; Cancel closes it",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_create_ticket",
+      "start": 70.6,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-014",
+   "playlist": "C",
+   "order": 3,
+   "path": "C-tickets/SUP-014",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Ticket detail tour: info panel and user details",
+    "hi": "Ticket detail tour: info panel और user details"
+   },
+   "duration_seconds": {
+    "en": 109.73,
+    "hi": 111.13
+   },
+   "summary": {
+    "en": "A tour of the ticket page: the header with priority and status, the chips and info panel, the Ticket raised by card with Verified chips and View in Admin, the conversation thread with day separators and system notes, and the member feedback panel.",
+    "hi": "Ticket page का टूर: priority और status वाला header, chips और info panel, Verified chips और View in Admin वाला Ticket raised by card, day separators और system notes वाला conversation thread, और member का feedback panel।"
+   },
+   "tags": [
+    "Support",
+    "tickets",
+    "ticket detail",
+    "user details",
+    "feedback"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_ticket",
+     "mode": "R"
+    },
+    {
+     "name": "support_mark_ticket_read",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.07,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.94,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.5,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 88.2,
+      "time": "1:28",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 104.83,
+      "time": "1:44",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.58,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.59,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.51,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 90,
+      "time": "1:29",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 106.23,
+      "time": "1:46",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Ticket page: header, priority and status boxes",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: full context before answering",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; opening marks the ticket read",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Chips and the Ticket raised by card (Verified chips)",
+      "start": 37.8,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "View in Admin; thread, day separators, system notes",
+      "start": 58,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "Member feedback panel; read-only notice",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: support_ticket, support_mark_ticket_read",
+      "start": 88.5,
+      "time": "1:28",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Ticket page: header, priority and status boxes",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: full context before answering",
+      "start": 19.9,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; opening marks the ticket read",
+      "start": 30.9,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Chips and the Ticket raised by card (Verified chips)",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "View in Admin; thread, day separators, system notes",
+      "start": 59.3,
+      "time": "0:59",
+      "seg": "s05"
+     },
+     {
+      "topic": "Member feedback panel; read-only notice",
+      "start": 76.8,
+      "time": "1:16",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: support_ticket, support_mark_ticket_read",
+      "start": 90.3,
+      "time": "1:30",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-015",
+   "playlist": "C",
+   "order": 4,
+   "path": "C-tickets/SUP-015",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Replying to a ticket: editor and attachments",
+    "hi": "Ticket का reply: editor और attachments"
+   },
+   "duration_seconds": {
+    "en": 92.83,
+    "hi": 96.7
+   },
+   "summary": {
+    "en": "The reply box at the bottom of an open ticket is a rich text editor with attachments. You see how a reply is written and sent, what the Sent and Seen ticks mean, and what the page shows once a ticket is resolved or closed.",
+    "hi": "Open ticket के नीचे का reply box attachments वाला rich text editor है। आप देखेंगे कि reply कैसे लिखा और भेजा जाता है, Sent और Seen ticks का मतलब क्या है, और ticket के resolved या closed होने पर page क्या दिखाता है।"
+   },
+   "tags": [
+    "Support",
+    "tickets",
+    "reply",
+    "editor",
+    "attachments"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_ticket",
+     "mode": "R"
+    },
+    {
+     "name": "support_reply_to_ticket",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.87,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.54,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.42,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.53,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.95,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.47,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.07,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36.16,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 73.61,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91.79,
+      "time": "1:31",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Reply composer area at the bottom of a ticket",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a clear reply in the app and by email",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who writes replies",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Write, attach, Send; Sent and Seen ticks",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Resolved notice with Close; Closed is read only",
+      "start": 52.3,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_ticket, support_reply_to_ticket",
+      "start": 69.8,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Reply composer area at the bottom of a ticket",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a clear reply in the app and by email",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who writes replies",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Write, attach, Send; Sent and Seen ticks",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Resolved notice with Close; Closed is read only",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_ticket, support_reply_to_ticket",
+      "start": 73.9,
+      "time": "1:13",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-016",
+   "playlist": "C",
+   "order": 5,
+   "path": "C-tickets/SUP-016",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Ticket status and priority: resolve, close, re-open",
+    "hi": "Ticket status और priority: resolve, close, re-open"
+   },
+   "duration_seconds": {
+    "en": 101.83,
+    "hi": 103.57
+   },
+   "summary": {
+    "en": "The status and priority boxes in the ticket header decide where a ticket stands and where it sits in the queue. You see the four statuses, the three priorities, the Resolve icon with its confirm dialog, Close from the resolved notice, and the Re-open icon.",
+    "hi": "Ticket header के status और priority box तय करते हैं कि ticket कहाँ खड़ा है और queue में कहाँ बैठेगा। आप देखेंगे कि चार status, तीन priorities, confirm dialog वाला Resolve icon, resolved notice से Close, और Re-open icon कैसे काम करते हैं।"
+   },
+   "tags": [
+    "Support",
+    "tickets",
+    "status",
+    "priority",
+    "resolve",
+    "reopen"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_update_ticket_priority",
+     "mode": "W"
+    },
+    {
+     "name": "support_update_ticket_status",
+     "mode": "W"
+    },
+    {
+     "name": "support_resolve_ticket",
+     "mode": "W"
+    },
+    {
+     "name": "support_reopen_ticket",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.11,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.3,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 40.88,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 78.28,
+      "time": "1:18",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 96.93,
+      "time": "1:36",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.83,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.49,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.98,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 79.24,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 98.66,
+      "time": "1:38",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Priority and Status boxes, Resolve and Re-open icons",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: status for everyone, priority for the queue order",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who changes status; re-open window",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Priority list (High, Medium, Low) and Status list (Open, Pending, Resolved, Closed)",
+      "start": 41.2,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Resolve with confirm; Close from the notice; Re-open",
+      "start": 59,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_ticket_priority, support_update_ticket_status, support_resolve_ticket, support_reopen_ticket",
+      "start": 78.6,
+      "time": "1:18",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Priority and Status boxes, Resolve and Re-open icons",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: status for everyone, priority for the queue order",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who changes status; re-open window",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Priority list (High, Medium, Low) and Status list (Open, Pending, Resolved, Closed)",
+      "start": 42.3,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Resolve with confirm; Close from the notice; Re-open",
+      "start": 60,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_ticket_priority, support_update_ticket_status, support_resolve_ticket, support_reopen_ticket",
+      "start": 79.5,
+      "time": "1:19",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-017",
+   "playlist": "C",
+   "order": 6,
+   "path": "C-tickets/SUP-017",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Ticket transcript: download or email",
+    "hi": "Ticket transcript: download या email"
+   },
+   "duration_seconds": {
+    "en": 92.17,
+    "hi": 95.43
+   },
+   "summary": {
+    "en": "The Export transcript menu turns a whole ticket conversation into a text file, a Word file or an email. You see where the menu is, what each choice does, and why the email choice needs care.",
+    "hi": "Export transcript menu पूरी ticket बातचीत को text file, Word file या email में बदलता है। आप देखेंगे कि menu कहाँ है, हर विकल्प क्या करता है, और email वाले विकल्प में सावधानी क्यों चाहिए।"
+   },
+   "tags": [
+    "Support",
+    "tickets",
+    "transcript",
+    "export",
+    "email"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_ticket_transcript",
+     "mode": "R"
+    },
+    {
+     "name": "support_email_ticket_transcript",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.05,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.08,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.89,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.9,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.27,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.52,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.49,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.25,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 73.15,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 90.52,
+      "time": "1:30",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Export transcript menu on a ticket",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: compliance, handover, a copy for the member",
+      "start": 17.3,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; email leaves Duncit",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Download .txt, Download .docx, Email transcript",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Confirmation message; check the recipient",
+      "start": 58.7,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_ticket_transcript, support_email_ticket_transcript",
+      "start": 70.2,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Export transcript menu on a ticket",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: compliance, handover, a copy for the member",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; email leaves Duncit",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Download .txt, Download .docx, Email transcript",
+      "start": 40.6,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Confirmation message; check the recipient",
+      "start": 61.4,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_ticket_transcript, support_email_ticket_transcript",
+      "start": 73.5,
+      "time": "1:13",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-018",
+   "playlist": "D",
+   "order": 1,
+   "path": "D-chat-with-us/SUP-018",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Chat console tour: inbox, tabs, search",
+    "hi": "Chat console tour: inbox, tabs, search"
+   },
+   "duration_seconds": {
+    "en": 93.47,
+    "hi": 99.03
+   },
+   "summary": {
+    "en": "Chat with Us is the real time console for member chats. You see the inbox on the left, the Open and Resolved tabs, the search box, the paging, and the empty panel on the right where a chat opens.",
+    "hi": "Chat with Us member chats का real time console है। आप बाईं तरफ़ का inbox, Open और Resolved tabs, search box, paging, और दाईं तरफ़ का खाली panel देखेंगे जहाँ chat खुलती है।"
+   },
+   "tags": [
+    "Support",
+    "chat",
+    "live chat",
+    "inbox",
+    "search"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_support_chat_sessions",
+     "mode": "R"
+    },
+    {
+     "name": "support_support_chat_messages",
+     "mode": "R"
+    },
+    {
+     "name": "support_claim_support_chat",
+     "mode": "W"
+    },
+    {
+     "name": "support_mark_support_chat_read",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.46,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.56,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 39.65,
+      "time": "0:39",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.94,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 88.57,
+      "time": "1:28",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.47,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.76,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 43.16,
+      "time": "0:43",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.81,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 94.13,
+      "time": "1:34",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Chat inbox and the chat panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: unread, New and unclaimed chats stand out",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; Slack deep link",
+      "start": 30.9,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Open and Resolved tabs",
+      "start": 39.9,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search and paging; selecting a chat claims it",
+      "start": 54.3,
+      "time": "0:54",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_support_chat_sessions, support_support_chat_messages, support_claim_support_chat, support_mark_support_chat_read",
+      "start": 71.2,
+      "time": "1:11",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Chat inbox and the chat panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: unread, New and unclaimed chats stand out",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; Slack deep link",
+      "start": 34.1,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "Open and Resolved tabs",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search and paging; selecting a chat claims it",
+      "start": 57.7,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_support_chat_sessions, support_support_chat_messages, support_claim_support_chat, support_mark_support_chat_read",
+      "start": 76.1,
+      "time": "1:16",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-019",
+   "playlist": "D",
+   "order": 2,
+   "path": "D-chat-with-us/SUP-019",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Answering a live chat: typing and attachments",
+    "hi": "Live chat का जवाब: typing और attachments"
+   },
+   "duration_seconds": {
+    "en": 82.6,
+    "hi": 84.97
+   },
+   "summary": {
+    "en": "The composer at the bottom of an open chat sends text and files to the member in real time. You see how Enter and Shift plus Enter work, the attachment limit, the typing and read indicators, and the AI label on automatic lines.",
+    "hi": "Open chat के नीचे का composer member को real time में text और files भेजता है। आप देखेंगे कि Enter और Shift के साथ Enter कैसे काम करते हैं, attachment की सीमा, typing और read संकेत, और automatic lines पर AI label।"
+   },
+   "tags": [
+    "Support",
+    "chat",
+    "live chat",
+    "composer",
+    "attachments"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_send_support_chat_message",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.97,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.32,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.68,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 61.67,
+      "time": "1:01",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 77.72,
+      "time": "1:17",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.52,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.83,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.26,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 64.22,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.05,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The chat panel and its composer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: quick replies keep members in the app",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.6,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Enter to send, Shift+Enter, three attachments, typing and ticks",
+      "start": 28,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Older messages, jump to latest, AI badge",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_send_support_chat_message",
+      "start": 62,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The chat panel and its composer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: quick replies keep members in the app",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Enter to send, Shift+Enter, three attachments, typing and ticks",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Older messages, jump to latest, AI badge",
+      "start": 47.7,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_send_support_chat_message",
+      "start": 64.5,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-023",
+   "playlist": "E",
+   "order": 1,
+   "path": "E-faqs/SUP-023",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "App FAQs: read and add a FAQ",
+    "hi": "App FAQs: पढ़ना और FAQ जोड़ना"
+   },
+   "duration_seconds": {
+    "en": 84.8,
+    "hi": 88.6
+   },
+   "summary": {
+    "en": "App FAQs are the questions and answers members see in the app help centre. You see the table, the banner that explains how they appear, the search box and the New FAQ dialog with its fields and its Active switch.",
+    "hi": "App FAQs वे सवाल-जवाब हैं जो members को app के help centre में दिखते हैं। आप देखेंगे कि table, उसे समझाने वाला banner, search box, और fields तथा Active switch वाला New FAQ dialog कैसे काम करते हैं।"
+   },
+   "tags": [
+    "Support",
+    "FAQs",
+    "app FAQs",
+    "new FAQ",
+    "help centre"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_faqs_table",
+     "mode": "R"
+    },
+    {
+     "name": "support_create_faq",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.97,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.6,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.55,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 66.04,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 79.91,
+      "time": "1:19",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.22,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.51,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.46,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 69.34,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.7,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "App FAQs page and its banner",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a good answer removes a ticket",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 27.9,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "New FAQ dialog: super category, question, answer",
+      "start": 36.8,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Sort order, Active switch, validation, Cancel",
+      "start": 50.3,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_faqs_table, support_create_faq",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "App FAQs page and its banner",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a good answer removes a ticket",
+      "start": 19.5,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "New FAQ dialog: super category, question, answer",
+      "start": 38.8,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Sort order, Active switch, validation, Cancel",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_faqs_table, support_create_faq",
+      "start": 69.6,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-024",
+   "playlist": "E",
+   "order": 2,
+   "path": "E-faqs/SUP-024",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Edit, hide and delete a FAQ",
+    "hi": "FAQ edit, hide और delete"
+   },
+   "duration_seconds": {
+    "en": 82.37,
+    "hi": 86.3
+   },
+   "summary": {
+    "en": "Each FAQ row has an Edit pencil and a Delete bin. You see where they are, why hiding is safer than deleting, and what the confirm step looks like, without changing any real FAQ.",
+    "hi": "हर FAQ row पर Edit pencil और Delete bin होता है। आप देखेंगे कि वे कहाँ हैं, delete से hide करना सुरक्षित क्यों है, और confirm step कैसा दिखता है, बिना किसी असली FAQ को बदले।"
+   },
+   "tags": [
+    "Support",
+    "FAQs",
+    "edit FAQ",
+    "hide FAQ",
+    "delete FAQ"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_update_faq",
+     "mode": "W"
+    },
+    {
+     "name": "support_delete_faq",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.83,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.59,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.86,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.47,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 77.46,
+      "time": "1:17",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.2,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.91,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.01,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 63.53,
+      "time": "1:03",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 81.41,
+      "time": "1:21",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Edit pencil and Delete bin on a FAQ row",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why edit and hide: answers go stale",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: the Support manager",
+      "start": 24.9,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Edit dialog; Active off hides a FAQ",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete asks to confirm; hide instead of delete",
+      "start": 47.4,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_faq, support_delete_faq",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Edit pencil and Delete bin on a FAQ row",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why edit and hide: answers go stale",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: the Support manager",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Edit dialog; Active off hides a FAQ",
+      "start": 34.3,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete asks to confirm; hide instead of delete",
+      "start": 50,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_faq, support_delete_faq",
+      "start": 63.8,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-025",
+   "playlist": "E",
+   "order": 3,
+   "path": "E-faqs/SUP-025",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Partner FAQs by topic",
+    "hi": "Partner FAQs topic के हिसाब से"
+   },
+   "duration_seconds": {
+    "en": 80.27,
+    "hi": 81.03
+   },
+   "summary": {
+    "en": "Partner FAQs are the answers shown to venues, hosts and product partners. You see the topic switch, why partners get their own list, and how it differs from the member FAQs.",
+    "hi": "Partner FAQs वे जवाब हैं जो venues, hosts और product partners को दिखते हैं। आप देखेंगे कि topic switch क्या है, partners की अलग list क्यों है, और वह member FAQs से कैसे अलग है।"
+   },
+   "tags": [
+    "Support",
+    "FAQs",
+    "partner FAQs",
+    "topics"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_faqs_table",
+     "mode": "R"
+    },
+    {
+     "name": "support_public_partner_faqs",
+     "mode": "R"
+    },
+    {
+     "name": "support_create_faq",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.34,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.02,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.45,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 57.62,
+      "time": "0:57",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 75.37,
+      "time": "1:15",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.22,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.19,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 33.93,
+      "time": "0:33",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 58.95,
+      "time": "0:58",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 76.13,
+      "time": "1:16",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Partner FAQs page and the topic switch",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why partners get their own list",
+      "start": 16.6,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Topic switch Venue, Host, Products",
+      "start": 33.8,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "Separate texts from App FAQs",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_faqs_table, support_public_partner_faqs, support_create_faq",
+      "start": 57.9,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Partner FAQs page and the topic switch",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why partners get their own list",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Topic switch Venue, Host, Products",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Separate texts from App FAQs",
+      "start": 48.6,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_faqs_table, support_public_partner_faqs, support_create_faq",
+      "start": 59.3,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-026",
+   "playlist": "E",
+   "order": 4,
+   "path": "E-faqs/SUP-026",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "FAQ Submissions: unanswered questions",
+    "hi": "FAQ Submissions: बिना जवाब के सवाल"
+   },
+   "duration_seconds": {
+    "en": 86.57,
+    "hi": 89.67
+   },
+   "summary": {
+    "en": "FAQ Submissions collects the questions visitors type on the website when the FAQs do not answer them. You see the columns, the three statuses and how a manager turns real wording into a new FAQ.",
+    "hi": "FAQ Submissions वे सवाल इकट्ठा करता है जो visitors website पर तब लिखते हैं जब FAQs में जवाब नहीं मिलता। आप देखेंगे कि columns, तीन status और manager असली शब्दों से नया FAQ कैसे बनाता है।"
+   },
+   "tags": [
+    "Support",
+    "FAQs",
+    "FAQ submissions",
+    "website questions"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_faq_submissions_table",
+     "mode": "R"
+    },
+    {
+     "name": "support_update_faq_submission_status",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.76,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.98,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 39.49,
+      "time": "0:39",
+      "title": "What you can do"
+     },
+     {
+      "start": 65.57,
+      "time": "1:05",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 81.67,
+      "time": "1:21",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.61,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.81,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68.3,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 84.77,
+      "time": "1:24",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "FAQ Submissions table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: real wording shows the missing FAQ",
+      "start": 20.1,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; the Dashboard count",
+      "start": 31.3,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Statuses New, Converted, Ignored",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Creating the FAQ is done on the FAQ pages",
+      "start": 54.8,
+      "time": "0:54",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_faq_submissions_table, support_update_faq_submission_status",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "FAQ Submissions table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: real wording shows the missing FAQ",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; the Dashboard count",
+      "start": 31.9,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Statuses New, Converted, Ignored",
+      "start": 41.1,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Creating the FAQ is done on the FAQ pages",
+      "start": 58.3,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_faq_submissions_table, support_update_faq_submission_status",
+      "start": 68.6,
+      "time": "1:08",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-027",
+   "playlist": "F",
+   "order": 1,
+   "path": "F-learnings-admin/SUP-027",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Learnings Videos: table and reach card",
+    "hi": "Learnings Videos: table और reach card"
+   },
+   "duration_seconds": {
+    "en": 79.5,
+    "hi": 81.13
+   },
+   "summary": {
+    "en": "The Learnings page is the admin list of the how-to videos members watch in the app. You see the reach card with views, likes and comments, the most watched videos, and the table with topic, language, status, length and activity columns.",
+    "hi": "Learnings page उन how-to videos की admin list है जो members app में देखते हैं। आप देखेंगे कि views, likes और comments वाला reach card, सबसे ज़्यादा देखे गए videos, और topic, language, status, length और activity columns वाली table कैसे काम करते हैं।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "videos",
+    "reach",
+    "table"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorials_table",
+     "mode": "R"
+    },
+    {
+     "name": "support_tutorial_stats",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.71,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.13,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.86,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 62.55,
+      "time": "1:02",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 74.6,
+      "time": "1:14",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.7,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.8,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.27,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 64.94,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 76.25,
+      "time": "1:16",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Reach card: members, views, likes, comments, published, most watched",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: what exists, in which language, how it performs",
+      "start": 21,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Table columns: topic, language, status, length, activity",
+      "start": 37.2,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search; Insights and Settings buttons",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorials_table, support_tutorial_stats",
+      "start": 62.9,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Reach card: members, views, likes, comments, published, most watched",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: what exists, in which language, how it performs",
+      "start": 21,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Table columns: topic, language, status, length, activity",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search; Insights and Settings buttons",
+      "start": 53.4,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorials_table, support_tutorial_stats",
+      "start": 65.2,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-028",
+   "playlist": "F",
+   "order": 2,
+   "path": "F-learnings-admin/SUP-028",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Learnings row menu: preview, link, publish",
+    "hi": "Learnings row menu: preview, link, publish"
+   },
+   "duration_seconds": {
+    "en": 82.2,
+    "hi": 85.27
+   },
+   "summary": {
+    "en": "The three dots at the end of every Learnings row open a small menu: Watch, Insights, Copy share link and Publish or Unpublish. You see what each entry does and why a Draft cannot be shared.",
+    "hi": "हर Learnings row के आखिर के तीन dots एक छोटा menu खोलते हैं: Watch, Insights, Copy share link और Publish या Unpublish। आप देखेंगे कि हर entry क्या करती है और Draft को share क्यों नहीं किया जा सकता।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "publish",
+    "preview",
+    "share link"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_set_tutorial_status",
+     "mode": "W"
+    },
+    {
+     "name": "support_tutorials_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.69,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.25,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.15,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 58.99,
+      "time": "0:58",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 77.31,
+      "time": "1:17",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.19,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.97,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.5,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.95,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.38,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Row menu: Watch, Insights, Copy share link, Publish",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: check first, publish last",
+      "start": 17,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Watch and Insights entries",
+      "start": 32.4,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Copy link only for Published; Publish and Unpublish",
+      "start": 43.3,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_set_tutorial_status, support_tutorials_table",
+      "start": 59.3,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Row menu: Watch, Insights, Copy share link, Publish",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: check first, publish last",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Watch and Insights entries",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Copy link only for Published; Publish and Unpublish",
+      "start": 47,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_set_tutorial_status, support_tutorials_table",
+      "start": 63.3,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-029",
+   "playlist": "F",
+   "order": 3,
+   "path": "F-learnings-admin/SUP-029",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Add a Learning, part 1: video and thumbnail",
+    "hi": "Learning जोड़ना, part 1: video और thumbnail"
+   },
+   "duration_seconds": {
+    "en": 78.57,
+    "hi": 81.37
+   },
+   "summary": {
+    "en": "The left half of the New learning dialog is for the media. You see the Choose video button, the limits listed under it, the thumbnail picker, and where the limits come from.",
+    "hi": "New learning dialog का बायाँ हिस्सा media के लिए है। आप देखेंगे कि Choose video बटन, उसके नीचे लिखी सीमाएँ, thumbnail picker, और ये सीमाएँ कहाँ से आती हैं।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "add learning",
+    "video upload",
+    "thumbnail"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_create_tutorial",
+     "mode": "W"
+    },
+    {
+     "name": "uploads_upload_file",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.06,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.65,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.67,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 59,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 73.68,
+      "time": "1:13",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.99,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.25,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.01,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 61.45,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 76.47,
+      "time": "1:16",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "New learning dialog, media half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one upload path with shared limits",
+      "start": 14.4,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Choose video and the limits line",
+      "start": 28,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Thumbnail picker; limits checked twice; Settings link",
+      "start": 42.2,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_create_tutorial, uploads_upload_file",
+      "start": 59.3,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "New learning dialog, media half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one upload path with shared limits",
+      "start": 14.3,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Choose video and the limits line",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Thumbnail picker; limits checked twice; Settings link",
+      "start": 43.4,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_create_tutorial, uploads_upload_file",
+      "start": 61.8,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-030",
+   "playlist": "F",
+   "order": 4,
+   "path": "F-learnings-admin/SUP-030",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Add a Learning, part 2: details and save",
+    "hi": "Learning जोड़ना, part 2: details और save"
+   },
+   "duration_seconds": {
+    "en": 89.07,
+    "hi": 87.97
+   },
+   "summary": {
+    "en": "The right half of the New learning dialog holds the details. You see the title, the description, the topic, the language, Draft or Published, the order, and the app pages where the video is listed.",
+    "hi": "New learning dialog का दायाँ हिस्सा details का है। आप देखेंगे कि title, description, topic, language, Draft या Published, order, और वे app pages जहाँ video दिखता है, कैसे भरे जाते हैं।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "add learning",
+    "details",
+    "topic",
+    "language"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_create_tutorial",
+     "mode": "W"
+    },
+    {
+     "name": "support_tutorial_topics",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.12,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.18,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.69,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 68.88,
+      "time": "1:08",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.15,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.59,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.01,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.19,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 66.89,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.08,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "New learning dialog, details half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: findable titles, topics and order",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Title, description, topic",
+      "start": 33,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Language, status, order, app pages; Cancel",
+      "start": 49.2,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_create_tutorial, support_tutorial_topics",
+      "start": 69.2,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "New learning dialog, details half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: findable titles, topics and order",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Title, description, topic",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Language, status, order, app pages; Cancel",
+      "start": 46.3,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_create_tutorial, support_tutorial_topics",
+      "start": 67.2,
+      "time": "1:07",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-031",
+   "playlist": "F",
+   "order": 5,
+   "path": "F-learnings-admin/SUP-031",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Other-language audio: Hindi and English",
+    "hi": "दूसरी भाषा का audio: Hindi और English"
+   },
+   "duration_seconds": {
+    "en": 77.1,
+    "hi": 82.3
+   },
+   "summary": {
+    "en": "One recording can carry a second voice. You see why an audio version is attached to the same video, how its length is checked against the main video, and what happens when the main video is replaced.",
+    "hi": "एक recording में दूसरी आवाज़ भी जुड़ सकती है। आप देखेंगे कि audio version उसी video से क्यों जुड़ता है, उसकी length main video से कैसे मिलाई जाती है, और main video बदलने पर क्या होता है।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "audio version",
+    "Hindi",
+    "English"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_update_tutorial",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.74,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.57,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 29.6,
+      "time": "0:29",
+      "title": "What you can do"
+     },
+     {
+      "start": 54.48,
+      "time": "0:54",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 72.19,
+      "time": "1:12",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.12,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.95,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 33,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.95,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 77.38,
+      "time": "1:17",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Language column; a Learning can carry a second voice",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one recording, two voices",
+      "start": 16,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.9,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Audio upload with a length check",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Replacing the main video clears the audio",
+      "start": 45.8,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_tutorial",
+      "start": 54.8,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Language column; a Learning can carry a second voice",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one recording, two voices",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Audio upload with a length check",
+      "start": 33.3,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "Replacing the main video clears the audio",
+      "start": 49.5,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_tutorial",
+      "start": 60.3,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-032",
+   "playlist": "F",
+   "order": 6,
+   "path": "F-learnings-admin/SUP-032",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Edit and delete a Learning",
+    "hi": "Learning edit और delete"
+   },
+   "duration_seconds": {
+    "en": 84.03,
+    "hi": 86.87
+   },
+   "summary": {
+    "en": "A saved Learning can be edited or removed from its row. You see where the Edit and Delete icons are, what can be changed, and why deleting needs a second look.",
+    "hi": "सेव हुई Learning को उसकी row से edit या delete किया जा सकता है। आप देखेंगे कि Edit और Delete icons कहाँ हैं, क्या बदला जा सकता है, और delete से पहले दूसरी बार क्यों सोचना चाहिए।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "edit learning",
+    "delete learning"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_update_tutorial",
+     "mode": "W"
+    },
+    {
+     "name": "support_delete_tutorial",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.2,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.96,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.05,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 62.9,
+      "time": "1:02",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 79.14,
+      "time": "1:19",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.37,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.74,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 32.87,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 64.26,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 81.98,
+      "time": "1:21",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Row actions on a Learning",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: fix, refresh or retire a video",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.3,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Edit dialog; limits not re-checked for saved videos",
+      "start": 32.3,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete asks to confirm; Draft is the safer choice",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_tutorial, support_delete_tutorial",
+      "start": 63.2,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Row actions on a Learning",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: fix, refresh or retire a video",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Edit dialog; limits not re-checked for saved videos",
+      "start": 33.2,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete asks to confirm; Draft is the safer choice",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_tutorial, support_delete_tutorial",
+      "start": 64.6,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-033",
+   "playlist": "F",
+   "order": 7,
+   "path": "F-learnings-admin/SUP-033",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Learnings Topics",
+    "hi": "Learnings Topics"
+   },
+   "duration_seconds": {
+    "en": 80.53,
+    "hi": 86.53
+   },
+   "summary": {
+    "en": "Topics group the Learnings, and members filter by them in the app. You see the topics table, the New topic dialog with its name, key and order, and why a topic that still has videos cannot be deleted.",
+    "hi": "Topics Learnings को group करते हैं, और members app में उन्हीं से filter करते हैं। आप देखेंगे कि topics table, name, key और order वाला New topic dialog, और जिस topic में videos हों उसे delete क्यों नहीं किया जा सकता।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "topics",
+    "new topic"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorial_topics_table",
+     "mode": "R"
+    },
+    {
+     "name": "support_create_tutorial_topic",
+     "mode": "W"
+    },
+    {
+     "name": "support_update_tutorial_topic",
+     "mode": "W"
+    },
+    {
+     "name": "support_delete_tutorial_topic",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.21,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.06,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.92,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.98,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 75.62,
+      "time": "1:15",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.3,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.13,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.35,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 66.07,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 81.62,
+      "time": "1:21",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Topics table: name, key, order, status",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: easy browsing",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "New topic dialog: name, key, order, show to members",
+      "start": 33.2,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "Edit and delete; a topic with learnings cannot be deleted",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_topics_table, support_create_tutorial_topic, support_update_tutorial_topic, support_delete_tutorial_topic",
+      "start": 61.3,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Topics table: name, key, order, status",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: easy browsing",
+      "start": 18.6,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "New topic dialog: name, key, order, show to members",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Edit and delete; a topic with learnings cannot be deleted",
+      "start": 50,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_topics_table, support_create_tutorial_topic, support_update_tutorial_topic, support_delete_tutorial_topic",
+      "start": 66.4,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-034",
+   "playlist": "F",
+   "order": 8,
+   "path": "F-learnings-admin/SUP-034",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Insights, part 1: filters and KPI cards",
+    "hi": "Insights, part 1: filters और KPI cards"
+   },
+   "duration_seconds": {
+    "en": 84.73,
+    "hi": 85.4
+   },
+   "summary": {
+    "en": "Learning insights shows what members did with the videos. You see the Learning and Days filters, which are kept in the address, and the ten numbers on the cards: plays, views, members, watched to the end, likes, comments, saves, shares, downloads and found it helpful.",
+    "hi": "Learning insights दिखाता है कि members ने videos के साथ क्या किया। आप देखेंगे कि Learning और Days filters, जो address में बने रहते हैं, और cards के दस numbers: plays, views, members, पूरा देखा, likes, comments, saves, shares, downloads और helpful।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "insights",
+    "KPI",
+    "filters"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorial_insights",
+     "mode": "R"
+    },
+    {
+     "name": "support_tutorial_stats",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.22,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.79,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.51,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.78,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 79.84,
+      "time": "1:19",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.21,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.12,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.76,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 64.31,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.49,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Insights page: Learning and Days filters",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: what members watch and finish",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Plays, views, members, watched to the end",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Likes, comments, saves, shares, downloads, helpful; Days choices",
+      "start": 45.6,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_insights, support_tutorial_stats",
+      "start": 64.1,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Insights page: Learning and Days filters",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: what members watch and finish",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Plays, views, members, watched to the end",
+      "start": 32.1,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Likes, comments, saves, shares, downloads, helpful; Days choices",
+      "start": 47.6,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_insights, support_tutorial_stats",
+      "start": 64.6,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-035",
+   "playlist": "F",
+   "order": 9,
+   "path": "F-learnings-admin/SUP-035",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Insights, part 2: chart, top table, breakdowns",
+    "hi": "Insights, part 2: chart, top table, breakdowns"
+   },
+   "duration_seconds": {
+    "en": 79.77,
+    "hi": 85.8
+   },
+   "summary": {
+    "en": "Below the cards, Learning insights has a day by day chart, a table with one row per video, and breakdowns by topic and by language. You see how to read each and how the Figure box changes the chart.",
+    "hi": "Cards के नीचे Learning insights में दिन-दर-दिन का chart, हर video की एक row वाली table, और topic तथा language के breakdowns हैं। आप देखेंगे कि हर एक को कैसे पढ़ें और Figure box chart कैसे बदलता है।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "insights",
+    "chart",
+    "breakdown"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorial_insights",
+     "mode": "R"
+    },
+    {
+     "name": "support_tutorials_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.16,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.22,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.65,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.69,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 74.87,
+      "time": "1:14",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.56,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.53,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.33,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 65.37,
+      "time": "1:05",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.89,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Day by day chart and the Figure box",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: trends show more than totals",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "By learning table: per video numbers",
+      "start": 32,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "By topic and By language cards",
+      "start": 48.4,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_insights, support_tutorials_table",
+      "start": 60,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Day by day chart and the Figure box",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: trends show more than totals",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "By learning table: per video numbers",
+      "start": 34.6,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "By topic and By language cards",
+      "start": 53,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_insights, support_tutorials_table",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-036",
+   "playlist": "F",
+   "order": 10,
+   "path": "F-learnings-admin/SUP-036",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Learnings Settings, part 1: storage and upload rules",
+    "hi": "Learnings Settings, part 1: storage और upload rules"
+   },
+   "duration_seconds": {
+    "en": 95.27,
+    "hi": 99.8
+   },
+   "summary": {
+    "en": "The left side of Learning settings holds the rules every upload must follow. You see where videos are kept, the size limit, the allowed formats, the length range, and the three switches for vertical video, thumbnail and description.",
+    "hi": "Learning settings का बायाँ हिस्सा वे नियम रखता है जिनका हर upload को पालन करना है। आप देखेंगे कि videos कहाँ रखे जाते हैं, size की सीमा, allowed formats, length की range, और vertical video, thumbnail तथा description के तीन switches।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "settings",
+    "storage",
+    "upload rules"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorial_settings",
+     "mode": "R"
+    },
+    {
+     "name": "support_update_tutorial_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.86,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.88,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.89,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 73.79,
+      "time": "1:13",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 90.38,
+      "time": "1:30",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.87,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.23,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.52,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 77.63,
+      "time": "1:17",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 94.89,
+      "time": "1:34",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Storage and Validations cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one set of limits, set here",
+      "start": 19.2,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Storage: Automatic, VPS, ImageKit",
+      "start": 36.2,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Size, formats, length range, three requirement switches",
+      "start": 53.7,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings",
+      "start": 74.1,
+      "time": "1:14",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Storage and Validations cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one set of limits, set here",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 32.5,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Storage: Automatic, VPS, ImageKit",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Size, formats, length range, three requirement switches",
+      "start": 57.2,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings",
+      "start": 77.9,
+      "time": "1:17",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-037",
+   "playlist": "F",
+   "order": 11,
+   "path": "F-learnings-admin/SUP-037",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Learnings Settings, part 2: member actions",
+    "hi": "Learnings Settings, part 2: member actions"
+   },
+   "duration_seconds": {
+    "en": 84,
+    "hi": 87.8
+   },
+   "summary": {
+    "en": "The right side of Learning settings decides what members can do with a Learning in the app and on mobile web. You see the seven switches: share, download, save, helpful, comment, report, and see a video number.",
+    "hi": "Learning settings का दायाँ हिस्सा तय करता है कि members app और mobile web में Learning के साथ क्या कर सकते हैं। आप सात switches देखेंगे: share, download, save, helpful, comment, report, और video के numbers देखना।"
+   },
+   "tags": [
+    "Support",
+    "Learnings",
+    "settings",
+    "member actions",
+    "comments"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorial_settings",
+     "mode": "R"
+    },
+    {
+     "name": "support_update_tutorial_settings",
+     "mode": "W"
+    },
+    {
+     "name": "support_tutorial_options",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.38,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.89,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.8,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 63.56,
+      "time": "1:03",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 79.1,
+      "time": "1:19",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.54,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.91,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36.61,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 66.25,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 82.9,
+      "time": "1:22",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The seven member action switches",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: decided here, enforced on the server",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who decides",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Share, download, save, helpful, comment, report",
+      "start": 36.1,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Comments and reports; moderation is MCP only",
+      "start": 48.5,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings, support_tutorial_options",
+      "start": 63.9,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The seven member action switches",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: decided here, enforced on the server",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who decides",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Share, download, save, helpful, comment, report",
+      "start": 36.9,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Comments and reports; moderation is MCP only",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings, support_tutorial_options",
+      "start": 66.5,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-038",
+   "playlist": "G",
+   "order": 1,
+   "path": "G-automation-and-reporting/SUP-038",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Mail Automation: mailboxes and recent threads",
+    "hi": "Mail Automation: mailboxes और recent threads"
+   },
+   "duration_seconds": {
+    "en": 90.13,
+    "hi": 91.6
+   },
+   "summary": {
+    "en": "Mail Automation turns an email that arrives in a connected mailbox into a ticket, with an acknowledgement. You see the mailbox table with its state, queue and promised time, and the Recently answered list with the reply status of each thread.",
+    "hi": "Mail Automation जुड़े mailbox में आए email को ticket में बदलता है, acknowledgement के साथ। आप देखेंगे कि state, queue और promised time वाली mailbox table, और हर thread का reply status दिखाती Recently answered list कैसे काम करती हैं।"
+   },
+   "tags": [
+    "Support",
+    "mail automation",
+    "mailbox",
+    "tickets",
+    "threads"
+   ],
+   "mcp_tools": [
+    {
+     "name": "communications_mail_automation_accounts",
+     "mode": "R"
+    },
+    {
+     "name": "communications_mail_automation_threads",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.91,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.95,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.77,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.67,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 85.25,
+      "time": "1:25",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.93,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.04,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.77,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 71.24,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.71,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Mailbox table: state, queue, time, writer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: no mail waits unseen",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Support manager; Tech portal connects the mailbox",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "State, queue, promised time, reply writer",
+      "start": 36.1,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Recently answered threads and their reply status",
+      "start": 54.4,
+      "time": "0:54",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_mail_automation_accounts, communications_mail_automation_threads",
+      "start": 70,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Mailbox table: state, queue, time, writer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: no mail waits unseen",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Support manager; Tech portal connects the mailbox",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "State, queue, promised time, reply writer",
+      "start": 36.1,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Recently answered threads and their reply status",
+      "start": 55.1,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_mail_automation_accounts, communications_mail_automation_threads",
+      "start": 71.5,
+      "time": "1:11",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-039",
+   "playlist": "G",
+   "order": 2,
+   "path": "G-automation-and-reporting/SUP-039",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Mail Automation rule, part 1: mailbox and reply",
+    "hi": "Mail Automation rule, part 1: mailbox और reply"
+   },
+   "duration_seconds": {
+    "en": 98.83,
+    "hi": 104.43
+   },
+   "summary": {
+    "en": "Configure opens a three step wizard for one mailbox. This video covers steps one and two: the pause switch, and the reply message with its ticket number placeholder, the AI switch and the preview.",
+    "hi": "Configure एक mailbox के लिए तीन चरणों वाला wizard खोलता है। यह video पहले दो चरण दिखाता है: pause switch, और ticket number placeholder, AI switch और preview वाला reply message।"
+   },
+   "tags": [
+    "Support",
+    "mail automation",
+    "configure",
+    "reply template"
+   ],
+   "mcp_tools": [
+    {
+     "name": "communications_mail_automation_preview",
+     "mode": "R"
+    },
+    {
+     "name": "communications_update_mail_automation_rule",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.78,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.57,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.16,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 77.02,
+      "time": "1:17",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 93.95,
+      "time": "1:33",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.63,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.67,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.12,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 81.91,
+      "time": "1:21",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 99.52,
+      "time": "1:39",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Configure wizard: three steps",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: acknowledgement carries the ticket number",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Support manager; dialog is not dismissable by an outside click",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Step 1: pause switch; only the first message is answered",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Step 2: template, placeholders, AI switch, preview",
+      "start": 55.1,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_mail_automation_preview, communications_update_mail_automation_rule",
+      "start": 77.3,
+      "time": "1:17",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Configure wizard: three steps",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: acknowledgement carries the ticket number",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Support manager; dialog is not dismissable by an outside click",
+      "start": 28,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Step 1: pause switch; only the first message is answered",
+      "start": 38.4,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Step 2: template, placeholders, AI switch, preview",
+      "start": 57.8,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_mail_automation_preview, communications_update_mail_automation_rule",
+      "start": 82.2,
+      "time": "1:22",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-040",
+   "playlist": "G",
+   "order": 3,
+   "path": "G-automation-and-reporting/SUP-040",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Mail Automation rule, part 2: ticket type and SLA",
+    "hi": "Mail Automation rule, part 2: ticket type और SLA"
+   },
+   "duration_seconds": {
+    "en": 87.63,
+    "hi": 90.53
+   },
+   "summary": {
+    "en": "Step three of the Mail Automation wizard chooses the kind of ticket an email becomes and the time promised to the sender. You see the ticket types, the minimum and maximum hours, the sentence they produce, and why Save is only on this step.",
+    "hi": "Mail Automation wizard का तीसरा चरण तय करता है कि email किस तरह का ticket बनेगा और भेजने वाले से कितना समय promise होगा। आप देखेंगे कि ticket types, minimum और maximum घंटे, उनसे बनने वाला वाक्य, और Save सिर्फ़ इसी चरण पर क्यों है।"
+   },
+   "tags": [
+    "Support",
+    "mail automation",
+    "SLA",
+    "ticket type"
+   ],
+   "mcp_tools": [
+    {
+     "name": "communications_update_mail_automation_rule",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.72,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.12,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.22,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 66.99,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 82.72,
+      "time": "1:22",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.57,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.68,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.4,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 69.75,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 85.63,
+      "time": "1:25",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Step 3 of the wizard",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: right queue and a promise to the member",
+      "start": 17,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who decides",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Ticket type, min and max hours",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Save only on the last step; Close",
+      "start": 51.8,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_update_mail_automation_rule",
+      "start": 67.3,
+      "time": "1:07",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Step 3 of the wizard",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: right queue and a promise to the member",
+      "start": 17.9,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who decides",
+      "start": 29,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Ticket type, min and max hours",
+      "start": 35.7,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Save only on the last step; Close",
+      "start": 54.6,
+      "time": "0:54",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_update_mail_automation_rule",
+      "start": 70,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-041",
+   "playlist": "G",
+   "order": 4,
+   "path": "G-automation-and-reporting/SUP-041",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reported Problems: triage list",
+    "hi": "Reported Problems: triage list"
+   },
+   "duration_seconds": {
+    "en": 90,
+    "hi": 91.87
+   },
+   "summary": {
+    "en": "Reported Problems lists what members send from the Report a Problem form in the app. You see the columns, the four statuses, the Slack column, and the filters you use to triage them.",
+    "hi": "Reported Problems वे reports दिखाता है जो members app के Report a Problem form से भेजते हैं। आप देखेंगे कि columns, चार status, Slack column, और triage के लिए इस्तेमाल होने वाले filters कैसे काम करते हैं।"
+   },
+   "tags": [
+    "Support",
+    "reported problems",
+    "triage",
+    "bugs"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_reported_problems_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 21.17,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.95,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.8,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 68.34,
+      "time": "1:08",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 85.1,
+      "time": "1:25",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.41,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.46,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.44,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.7,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.96,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Reported Problems table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: bugs arrive with screenshots and device details",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 30.3,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Status, Slack, time columns",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Filters and search; a row opens the report",
+      "start": 53.2,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_reported_problems_table",
+      "start": 68.6,
+      "time": "1:08",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Reported Problems table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: bugs arrive with screenshots and device details",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Status, Slack, time columns",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Filters and search; a row opens the report",
+      "start": 55.8,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_reported_problems_table",
+      "start": 71,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-042",
+   "playlist": "G",
+   "order": 5,
+   "path": "G-automation-and-reporting/SUP-042",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reported Problem detail and status",
+    "hi": "Reported Problem detail और status"
+   },
+   "duration_seconds": {
+    "en": 87.3,
+    "hi": 88.4
+   },
+   "summary": {
+    "en": "One reported problem opens as a full detail page. You see the message, the reporter block, where it happened with device, app version and screen, the screenshots, and the status control.",
+    "hi": "एक reported problem पूरे detail page के रूप में खुलती है। आप देखेंगे कि message, reporter block, कहाँ हुआ इसकी जानकारी device, app version और screen के साथ, screenshots, और status control कैसे दिखते हैं।"
+   },
+   "tags": [
+    "Support",
+    "reported problems",
+    "detail",
+    "status",
+    "device"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_reported_problem",
+     "mode": "R"
+    },
+    {
+     "name": "pods_set_feedback_report_status",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.4,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.14,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.18,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 67.97,
+      "time": "1:07",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 82.41,
+      "time": "1:22",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.24,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.75,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 37.4,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 69.2,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.5,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Detail of one reported problem",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: enough context to reproduce",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; reporter details blurred",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Surface, app version, device, model, screen",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Screenshots, Slack warning, status control",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_reported_problem, pods_set_feedback_report_status",
+      "start": 68.3,
+      "time": "1:08",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Detail of one reported problem",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: enough context to reproduce",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; reporter details blurred",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Surface, app version, device, model, screen",
+      "start": 37.7,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Screenshots, Slack warning, status control",
+      "start": 52.2,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_reported_problem, pods_set_feedback_report_status",
+      "start": 69.5,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-043",
+   "playlist": "G",
+   "order": 6,
+   "path": "G-automation-and-reporting/SUP-043",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reported Problems Settings: the app form",
+    "hi": "Reported Problems Settings: app का form"
+   },
+   "duration_seconds": {
+    "en": 100.03,
+    "hi": 102.1
+   },
+   "summary": {
+    "en": "Configure Report a Problem shapes the form members see in the app. You see the categories with their Shown switch, the prompt question and its minimum characters, the screenshot limit, and the Slack route for new reports.",
+    "hi": "Configure Report a Problem उस form को आकार देता है जो members app में देखते हैं। आप categories और उनके Shown switch, prompt का सवाल और न्यूनतम अक्षर, screenshots की सीमा, और नई reports के लिए Slack route देखेंगे।"
+   },
+   "tags": [
+    "Support",
+    "reported problems",
+    "settings",
+    "categories",
+    "screenshots"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_report_problem_config",
+     "mode": "R"
+    },
+    {
+     "name": "pods_update_report_problem_config",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.41,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.09,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.03,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 78.81,
+      "time": "1:18",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 95.15,
+      "time": "1:35",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.36,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.14,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.54,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 80.67,
+      "time": "1:20",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 97.19,
+      "time": "1:37",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Settings page and its four cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: no app release needed",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who changes it",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Categories, Shown switch, add and remove",
+      "start": 35.3,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "The prompt, screenshot limit, Save, Slack route",
+      "start": 53.4,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_report_problem_config, pods_update_report_problem_config",
+      "start": 79.1,
+      "time": "1:19",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Settings page and its four cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: no app release needed",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who changes it",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Categories, Shown switch, add and remove",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "The prompt, screenshot limit, Save, Slack route",
+      "start": 53.6,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_report_problem_config, pods_update_report_problem_config",
+      "start": 81,
+      "time": "1:20",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-044",
+   "playlist": "G",
+   "order": 7,
+   "path": "G-automation-and-reporting/SUP-044",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Slack alerts: one channel per queue",
+    "hi": "Slack alerts: हर queue का channel"
+   },
+   "duration_seconds": {
+    "en": 95.23,
+    "hi": 98.7
+   },
+   "summary": {
+    "en": "Slack alerts routes six Support events to Slack channels. You see the six events, the channel box for each, the Send test button, and why Save sends only what you changed.",
+    "hi": "Slack alerts छह Support events को Slack channels तक पहुँचाता है। आप देखेंगे कि छह events, हर एक का channel box, Send test बटन, और Save सिर्फ़ वही क्यों भेजता है जो आपने बदला।"
+   },
+   "tags": [
+    "Support",
+    "Slack",
+    "alerts",
+    "channels"
+   ],
+   "mcp_tools": [
+    {
+     "name": "communications_slack_alert_settings",
+     "mode": "R"
+    },
+    {
+     "name": "communications_update_slack_alert_routes",
+     "mode": "W"
+    },
+    {
+     "name": "communications_send_slack_alert_test",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 21.36,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 37.9,
+      "time": "0:37",
+      "title": "Who uses it"
+     },
+     {
+      "start": 43.57,
+      "time": "0:43",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.18,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 89.6,
+      "time": "1:29",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.21,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 38.61,
+      "time": "0:38",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 44.31,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.01,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 92.48,
+      "time": "1:32",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Six events, one channel box each",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the right channel at once; records saved first",
+      "start": 21.7,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who sets the routes",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s03"
+     },
+     {
+      "topic": "Off or a channel; one route is set",
+      "start": 43.9,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "Send test and Save",
+      "start": 57.7,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_slack_alert_settings, communications_update_slack_alert_routes, communications_send_slack_alert_test",
+      "start": 72.5,
+      "time": "1:12",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Six events, one channel box each",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the right channel at once; records saved first",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who sets the routes",
+      "start": 38.9,
+      "time": "0:38",
+      "seg": "s03"
+     },
+     {
+      "topic": "Off or a channel; one route is set",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "Send test and Save",
+      "start": 59,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_slack_alert_settings, communications_update_slack_alert_routes, communications_send_slack_alert_test",
+      "start": 75.3,
+      "time": "1:15",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-003",
+   "playlist": "M",
+   "order": 1,
+   "path": "M-mcp-track-support-connector/SUP-003",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Connect the Support MCP in Claude or ChatGPT",
+    "hi": "Support MCP को Claude या ChatGPT में जोड़ें"
+   },
+   "duration_seconds": {
+    "en": 101.87,
+    "hi": 108.3
+   },
+   "summary": {
+    "en": "The Duncit MCP portal explains how to connect an AI app to the Support tools. You see the connector URLs, the step by step guide for Claude and ChatGPT, the list of connections, and the first two tools to try: who am I and list my tools.",
+    "hi": "Duncit MCP portal बताता है कि AI app को Support tools से कैसे जोड़ें। आप connector URLs, Claude और ChatGPT की step by step guide, connections की list, और आज़माने के लिए पहले दो tools देखेंगे: मैं कौन हूँ और मेरे tools की list।"
+   },
+   "tags": [
+    "Support",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "mcp_whoami"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_list_tools",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.72,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.41,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 42.2,
+      "time": "0:42",
+      "title": "What you can do"
+     },
+     {
+      "start": 79.66,
+      "time": "1:19",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 96.98,
+      "time": "1:36",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.3,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.12,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 44.25,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.43,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 103.38,
+      "time": "1:43",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "MCP Guide page: what MCP is for",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: ask in plain words, every call is on record",
+      "start": 19,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: agents and managers with the MCP user role",
+      "start": 31.7,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Connector URLs and the Claude and ChatGPT steps",
+      "start": 42.5,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Connect page URLs; Connections list",
+      "start": 63.7,
+      "time": "1:03",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_whoami, mcp_list_tools",
+      "start": 80,
+      "time": "1:19",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "MCP Guide page: what MCP is for",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: ask in plain words, every call is on record",
+      "start": 20.6,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: agents and managers with the MCP user role",
+      "start": 32.4,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Connector URLs and the Claude and ChatGPT steps",
+      "start": 44.5,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "Connect page URLs; Connections list",
+      "start": 67.8,
+      "time": "1:07",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_whoami, mcp_list_tools",
+      "start": 84.7,
+      "time": "1:24",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-004",
+   "playlist": "M",
+   "order": 2,
+   "path": "M-mcp-track-support-connector/SUP-004",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "MCP safety: permissions, reason, confirmation",
+    "hi": "MCP safety: permission, reason और confirmation"
+   },
+   "duration_seconds": {
+    "en": 104.87,
+    "hi": 113.67
+   },
+   "summary": {
+    "en": "Every MCP tool call passes the same safety rules on the server. You see the Tools list with its Read, Write and Destructive risk labels, the needs confirmation column, the settings with the write switch and the injection guard, and the activity log with a reason for every write.",
+    "hi": "हर MCP tool call server पर वही safety rules पार करती है। आप Tools list देखेंगे, जिसमें Read, Write और Destructive risk labels हैं, confirmation वाला column, write switch और injection guard वाली settings, और हर write के reason वाला activity log।"
+   },
+   "tags": [
+    "Support",
+    "MCP",
+    "safety",
+    "permissions",
+    "confirmation",
+    "reason"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_describe_tool",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_my_usage",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_audit_tools",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.08,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.7,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.23,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 78.67,
+      "time": "1:18",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.96,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.2,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 34.9,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.79,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.55,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 108.76,
+      "time": "1:48",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Tools page: risk and confirmation columns",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: server enforces; Read, Write, Destructive",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who needs to know",
+      "start": 31,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Four rules: permissions, reason, confirmation, no guessing",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Settings: write switch and injection guard; Activity log with reasons",
+      "start": 60.4,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+      "start": 79,
+      "time": "1:18",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Tools page: risk and confirmation columns",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: server enforces; Read, Write, Destructive",
+      "start": 20.5,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who needs to know",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s03"
+     },
+     {
+      "topic": "Four rules: permissions, reason, confirmation, no guessing",
+      "start": 43.1,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "Settings: write switch and injection guard; Activity log with reasons",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+      "start": 84.8,
+      "time": "1:24",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-005",
+   "playlist": "M",
+   "order": 3,
+   "path": "M-mcp-track-support-connector/SUP-005",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Flagship prompt 1: morning queue triage",
+    "hi": "Flagship prompt 1: सुबह की queue triage"
+   },
+   "duration_seconds": {
+    "en": 91.43,
+    "hi": 94.63
+   },
+   "summary": {
+    "en": "One prompt reads every Support queue and sums up what needs action. You see the prompt, the five read tools it uses, and then the same numbers on the Dashboard and in the queues, to prove they match.",
+    "hi": "एक prompt हर Support queue पढ़कर बताता है कि किस पर काम चाहिए। आप prompt, उसके पाँच read tools, और फिर वही numbers Dashboard और queues में देखेंगे, यह साबित करने के लिए कि वे मेल खाते हैं।"
+   },
+   "tags": [
+    "Support",
+    "MCP",
+    "triage",
+    "queues",
+    "prompt"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_bouncer_sos_alerts",
+     "mode": "R"
+    },
+    {
+     "name": "pods_bouncer_callback_requests",
+     "mode": "R"
+    },
+    {
+     "name": "support_tickets",
+     "mode": "R"
+    },
+    {
+     "name": "support_support_chat_sessions",
+     "mode": "R"
+    },
+    {
+     "name": "support_faq_submissions_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.26,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.87,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.43,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 67.04,
+      "time": "1:07",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.52,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.43,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.97,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.52,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.07,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 89.74,
+      "time": "1:29",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The five queues the prompt reads",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: ten clicks saved, SOS first",
+      "start": 20.6,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "The same counts on the Dashboard",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "SOS Alerts, Tickets, Chat with Us match the counts",
+      "start": 51,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_sos_alerts, pods_bouncer_callback_requests, support_tickets, support_support_chat_sessions, support_faq_submissions_table",
+      "start": 67.3,
+      "time": "1:07",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The five queues the prompt reads",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: ten clicks saved, SOS first",
+      "start": 21.7,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 31.3,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "The same counts on the Dashboard",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "SOS Alerts, Tickets, Chat with Us match the counts",
+      "start": 52.5,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_sos_alerts, pods_bouncer_callback_requests, support_tickets, support_support_chat_sessions, support_faq_submissions_table",
+      "start": 70.4,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-006",
+   "playlist": "M",
+   "order": 4,
+   "path": "M-mcp-track-support-connector/SUP-006",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Flagship prompt 2: Learnings health check",
+    "hi": "Flagship prompt 2: Learnings health check"
+   },
+   "duration_seconds": {
+    "en": 85.8,
+    "hi": 88.1
+   },
+   "summary": {
+    "en": "A read only review of how the Learnings videos are doing. You see the prompt, the four read tools behind it, and the Insights page that proves the answer: the top videos, the completion and helpful rates, and the drafts.",
+    "hi": "Learnings videos कैसा कर रहे हैं, इसकी सिर्फ़ पढ़ने वाली समीक्षा। आप prompt, उसके पीछे के चार read tools, और जवाब को साबित करने वाला Insights page देखेंगे: top videos, पूरा देखने और helpful की दरें, और drafts।"
+   },
+   "tags": [
+    "Support",
+    "MCP",
+    "Learnings",
+    "insights",
+    "prompt"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorial_stats",
+     "mode": "R"
+    },
+    {
+     "name": "support_tutorial_insights",
+     "mode": "R"
+    },
+    {
+     "name": "support_tutorials_table",
+     "mode": "R"
+    },
+    {
+     "name": "support_tutorial_comments",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.49,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.18,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.61,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 61.34,
+      "time": "1:01",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 80.89,
+      "time": "1:20",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.57,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.52,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.88,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 63.49,
+      "time": "1:03",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.21,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The numbers the prompt reads: plays, views, completion",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: decide what to re-record or publish",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "By learning table proves the answer",
+      "start": 31.9,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Videos page lists the drafts",
+      "start": 47.8,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_stats, support_tutorial_insights, support_tutorials_table, support_tutorial_comments",
+      "start": 61.6,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The numbers the prompt reads: plays, views, completion",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: decide what to re-record or publish",
+      "start": 18.9,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "By learning table proves the answer",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Videos page lists the drafts",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_stats, support_tutorial_insights, support_tutorials_table, support_tutorial_comments",
+      "start": 63.8,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-007",
+   "playlist": "M",
+   "order": 5,
+   "path": "M-mcp-track-support-connector/SUP-007",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "MCP only: reports and Learnings comments (moderation)",
+    "hi": "सिर्फ़ MCP: reports और Learnings comments (moderation)"
+   },
+   "duration_seconds": {
+    "en": 96.13,
+    "hi": 101.5
+   },
+   "summary": {
+    "en": "The Support portal has no screen for reported content, so MCP is the only way to handle it from this connector. You see the Moderation tools in the MCP portal, which ones only read and which ones act, and why take down and mail need your confirmation.",
+    "hi": "Support portal में reported content की कोई screen नहीं है, इसलिए इस connector से इसे संभालने का एकमात्र तरीका MCP है। आप MCP portal में Moderation tools देखेंगे, कौन से सिर्फ़ पढ़ते हैं और कौन से काम करते हैं, और take down तथा mail के लिए आपकी confirmation क्यों चाहिए।"
+   },
+   "tags": [
+    "Support",
+    "MCP",
+    "moderation",
+    "content reports",
+    "take down"
+   ],
+   "mcp_tools": [
+    {
+     "name": "moderation_content_reports_table",
+     "mode": "R"
+    },
+    {
+     "name": "moderation_content_report",
+     "mode": "R"
+    },
+    {
+     "name": "moderation_content_report_stats",
+     "mode": "R"
+    },
+    {
+     "name": "moderation_mark_reported_content_ok",
+     "mode": "W"
+    },
+    {
+     "name": "moderation_take_down_reported_content",
+     "mode": "W"
+    },
+    {
+     "name": "moderation_send_content_report_mail",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.77,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.82,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 40.54,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 71.25,
+      "time": "1:11",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 91.22,
+      "time": "1:31",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.87,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.1,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.57,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.93,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 96.61,
+      "time": "1:36",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Moderation category on the MCP Tools page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: every decision has a reason on record",
+      "start": 19.1,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Legal or moderation staff",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read tools versus action tools",
+      "start": 40.8,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Take down and mail need confirmation",
+      "start": 55.2,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: moderation_content_reports_table, moderation_content_report, moderation_content_report_stats, moderation_mark_reported_content_ok, moderation_take_down_reported_content, moderation_send_content_report_mail",
+      "start": 71.6,
+      "time": "1:11",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Moderation category on the MCP Tools page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: every decision has a reason on record",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Legal or moderation staff",
+      "start": 31.4,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read tools versus action tools",
+      "start": 42.9,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Take down and mail need confirmation",
+      "start": 57.8,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: moderation_content_reports_table, moderation_content_report, moderation_content_report_stats, moderation_mark_reported_content_ok, moderation_take_down_reported_content, moderation_send_content_report_mail",
+      "start": 76.2,
+      "time": "1:16",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ]
+}

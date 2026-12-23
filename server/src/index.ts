@@ -29,6 +29,7 @@ import { aiLimitPlugin } from '@modules/ai/aiLimits/aiLimits.plugin';
 import { graphqlMonitorPlugin } from '@modules/platform/graphqlMonitor/graphqlMonitor.plugin';
 import { startGraphqlMonitorFlusher } from '@modules/platform/graphqlMonitor/graphqlMonitor.flusher';
 import { startMailAutomationScheduler } from '@modules/platform/mailAutomation/mailAutomation.poller';
+import { startEmailWarmupScheduler } from '@modules/platform/emailWarmup/warmup.engine';
 import { startSocialAccountsScheduler } from '@modules/crm/marketing/social/social.scheduler';
 import { startSocialAutomationScheduler } from '@modules/crm/marketing/social/social.automation.scheduler';
 import { startSocialFollowersScheduler } from '@modules/crm/marketing/social/followers/follower.scheduler';
@@ -62,11 +63,14 @@ import { startCheckoutNudgeScheduler } from '@modules/finance/payment/payment.ch
 import { startCoinExpiryReminderScheduler } from '@modules/finance/coin/coin.expiryReminder';
 import { startCommissionOfferScheduler } from '@modules/engagement/commissionOffer/commissionOffer.notify';
 import { startEmployeeTargetReminderScheduler } from '@modules/targets/employeeTarget/employeeTarget.reminder';
+import { startEngagementRefreshScheduler } from '@modules/engagement/partnerEngagement/partnerEngagement.refresh';
 import { startPayrollScheduler } from '@modules/hr/payroll/payroll.scheduler';
 import { startHrExitSweepScheduler } from '@modules/hr/employee/employee.exitSweep';
 import { startDbBackupScheduler } from '@modules/platform/dbBackup/dbBackup.scheduler';
 import { startAppStoreReleaseScheduler } from '@modules/platform/appBuild/appStoreRelease.scheduler';
 import { startStoreReleaseScheduler } from '@modules/platform/appBuild/storeRelease.scheduler';
+import { startBuildRetentionScheduler } from '@modules/platform/appBuild/appBuild.retention.scheduler';
+import { startNotetakerScheduler } from '@modules/ai/notetaker/notetaker.scheduler';
 import { startAppInsightsScheduler } from '@modules/platform/analytics/appInsights/appInsights.scheduler';
 import { startE2eRunScheduler } from '@modules/platform/e2eRun/e2eRun.scheduler';
 import { startUnitTestRunSweeper } from '@modules/platform/unitTestRun/unitTestRun.sweep';
@@ -140,6 +144,7 @@ import { buildAiPromptShareRouter } from '@modules/ai/prompt/prompt.share.router
 import { buildTableApiRouter } from '@modules/platform/tableApi/tableApi.router';
 import { buildMcpRouter } from '@microservices/mcp/http/mcp.router';
 import { registerAskDuncitApollo } from '@modules/ai/askDuncit/mcp/askDuncit.session';
+import { registerGlobalSearchApollo } from '@modules/platform/globalSearch/globalSearch.apollo';
 import { buildAskDuncitVoiceRouter } from '@modules/ai/askDuncit/voice/askDuncit.voice.router';
 import { buildIntelRouter } from '@modules/ai/intel/intel.router';
 import { buildSpeechLiveRouter } from '@modules/ai/speech/live/speech.live.router';
@@ -833,6 +838,10 @@ async function bootstrap() {
   // open a ticket for every new conversation and acknowledge it once.
   startMailAutomationScheduler();
 
+  // Email warm-up: send the pool's due warm-up mail, file and answer it in the
+  // receiving Gmail mailboxes, refresh each mailbox's health.
+  startEmailWarmupScheduler();
+
   // AI portal automation: wake runs whose delay is up, time out unanswered waits.
   startAutomationScheduler();
   // Marketing › Outreach: walk due sequence enrollments every five minutes.
@@ -926,6 +935,10 @@ async function bootstrap() {
   // issue (advice, mail, Slack) for every newly rejected or awaiting version,
   // and raises every open issue again past the configured reminder window.
   startStoreReleaseScheduler();
+  // App builds: only the newest builds per app, environment and platform keep their files (the store filled the disk).
+  startBuildRetentionScheduler();
+  // Meeting Notetaker: sends the bot to due meetings, follows it, stores and transcribes its audio, writes the notes.
+  startNotetakerScheduler();
   // Analytics > App Insights: copies Google Play's and App Store Connect's daily reports in once a day.
   startAppInsightsScheduler();
 
@@ -987,6 +1000,7 @@ async function bootstrap() {
   // Month-end reminders to employees who have not reported on their monthly
   // target yet (Targets > Settings sets the window).
   startEmployeeTargetReminderScheduler();
+  startEngagementRefreshScheduler();
   // HR payroll: drafts runs when HR switched the scheduler on, pays released runs on their pay day.
   startPayrollScheduler();
   // HR: exits whose notice period has ended become EXITED and lose the
@@ -1259,6 +1273,8 @@ async function bootstrap() {
   // so it needs the Apollo server too; voice in/out is plain HTTP (binary).
   // See modules/ai/askDuncit.
   registerAskDuncitApollo(apollo);
+  // The header search reads every console's own lists as the person, through the same Apollo server.
+  registerGlobalSearchApollo(apollo);
   app.use('/ask-duncit', buildAskDuncitVoiceRouter());
 
   // Duncit Intel's binary routes: file upload/download, voice, GitHub webhook.

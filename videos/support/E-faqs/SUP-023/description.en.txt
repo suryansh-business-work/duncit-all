@@ -1,0 +1,17 @@
+App FAQs: read and add a FAQ
+
+App FAQs are the questions and answers members see in the app help centre. You see the table, the banner that explains how they appear, the search box and the New FAQ dialog with its fields and its Active switch.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:27 Who uses it
+0:36 What you can do
+1:06 Do it with MCP
+1:19 Outro
+
+MCP tools: support_faqs_table (read-only), support_create_faq (writes)
+Sample prompt: "Add a FAQ to General: question ..., answer ..., Active. Ask for missing parts."
+
+#Duncit #Support #FAQs #appFAQs #newFAQ #helpcentre

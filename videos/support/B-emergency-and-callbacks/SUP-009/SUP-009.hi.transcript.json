@@ -1,0 +1,56 @@
+{
+  "id": "SUP-009",
+  "lang": "hi",
+  "duration": 112.31,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 20.09,
+      "text": "SOS list की किसी भी row को खोलिए और आप alert card पर पहुँचते हैं। इसमें दिखता है कि alert किसने भेजा, alert ID और status, कब भेजा गया, pod का venue और club, और member का message।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.75,
+      "end": 31.93,
+      "text": "Agent को member और host तक तुरंत पहुँचना होता है और साफ़ रिकॉर्ड छोड़ना होता है कि क्या किया गया। इस card की हर action पूरी टीम के लिए status बदल देती है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 32.59,
+      "end": 47.21,
+      "text": "शिफ्ट पर मौजूद agent Active alert आते ही इसे इस्तेमाल करता है। Managers और super admins भी इसे खोल सकते हैं। जब तक alert Active है, card पर लाल border रहता है ताकि वह छूटे नहीं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 47.87,
+      "end": 61.57,
+      "text": "Phone number tap-to-call लिंक है, और host का नाम व नंबर उसके पास हैं। Open in Maps alert की सटीक जगह दिखाता है। मैं इसे सिर्फ़ दिखा रहा हूँ, क्योंकि यह नया टैब खोलता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 62.22,
+      "end": 84.25,
+      "text": "Active alert पर दो बटन दिखते हैं। Acknowledge का मतलब है कि कोई इस पर काम कर रहा है। Mark resolved alert बंद करता है। Acknowledge सिर्फ़ Active होने पर दिखता है, और Mark resolved resolved होने के बाद गायब हो जाता है। यह alert पहले से resolved है, इसलिए कोई बटन नहीं दिख रहा।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 84.9,
+      "end": 106.05,
+      "text": "MCP में एक tool alert पढ़ता है, pods bouncer sos alert। दो tools उसे बदलते हैं: pods acknowledge bouncer sos और pods resolve bouncer sos। बदलाव के लिए reason चाहिए, और इन tools में confirm flag नहीं है, इसलिए असिस्टेंट के चलाने से पहले चैट में हाँ कहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 107.71,
+      "end": 109.81,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

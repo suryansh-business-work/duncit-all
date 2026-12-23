@@ -1,0 +1,63 @@
+{
+  "id": "FIN-007",
+  "lang": "en",
+  "duration": 117.98,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.91,
+      "text": "This is the Startup Dashboard. It shows the founder metrics of Duncit in draggable sections, and every tile carries a number and, where there is history, a small trend line."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.57,
+      "end": 32.29,
+      "text": "Why does it exist? Investors and founders keep asking the same questions about revenue, growth, customers and operations. This page answers them in one place, from live data."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 32.94,
+      "end": 40.52,
+      "text": "Who uses it? Founders, and finance managers who prepare updates for the team or for investors."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.18,
+      "end": 54.7,
+      "text": "At the top right, the From and To dates set the period for every tile. Here it runs from the first of January to today. Click a date to pick another period, and all tiles reload for it."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 55.37,
+      "end": 78.01,
+      "text": "The Founder Overview section comes first: revenue, profit, cash, burn rate, runway, users, customers, orders, conversion, venues and growth. Tiles marked Manual hold a value a person types in, the others are computed from data. The sensitive company money tiles are blurred in this video."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 78.67,
+      "end": 92.91,
+      "text": "Below, each category such as Revenue is a section of its own. Scroll down to see them. Download saves the page, and Customise layout lets you drag sections into the order you prefer."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 93.58,
+      "end": 108.44,
+      "text": "The MCP way: ask Claude or ChatGPT for the founder dashboard for the last twelve months and the three metrics that moved most. The assistant runs finance_founder_dashboard. It only reads."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 110.12,
+      "end": 117.08,
+      "text": "Next, Startup Dashboard: metric Info and Settings drawers. Thanks for watching."
+    }
+  ]
+}

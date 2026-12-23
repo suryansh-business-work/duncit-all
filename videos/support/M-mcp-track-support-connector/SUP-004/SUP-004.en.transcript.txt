@@ -1,0 +1,21 @@
+MCP safety: permissions, reason, confirmation
+SUP-004 · EN
+
+[0:05] What it is
+The MCP portal Tools page lists every tool an AI app can call, with what it does, its category, its risk, whether it needs your confirmation, and whether you can use it.
+
+[0:18] Why it exists
+An AI must never do more than the person signed in, and never invent values. The server enforces this, not the screen, so hiding a button is never the only protection.
+
+[0:30] Who uses it
+Every agent should know this before the first write. Managers review it in the activity log.
+
+[0:38] What you can do
+There are four rules. Permissions are checked on the server for the signed in person. Every write needs a reason, saved in the log. Some tools also need an explicit confirmation, and the assistant must ask you first. And if a value is missing, the assistant asks, it never guesses.
+Settings holds the kill switches. Allow write tools can stop every write at once, while reading keeps working. The injection guard blocks arguments that look like hidden instructions. The Activity page then shows each call with the reason given.
+
+[1:18] Do it with MCP
+Try it with MCP. Ask the assistant to describe support delete faq. It calls mcp describe tool, and tells you it is destructive and needs a reason and a confirmation. Mcp my usage shows your own calls, and mcp audit tools checks the tool descriptions.
+
+[1:39] Outro
+Thanks for watching.

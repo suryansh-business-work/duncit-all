@@ -19,7 +19,7 @@ const PLATFORM_NAME: Record<AppBuildPlatform, string> = { ANDROID: 'Android', IO
 
 /** The stored artifact's path on disk, or the reason there is none. */
 export async function storedArtifactPath(
-  build: IAppBuild,
+  build: Pick<IAppBuild, 'artifacts'>,
   kind: AppBuildArtifactKind,
   store: string
 ): Promise<string> {

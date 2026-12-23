@@ -1,0 +1,163 @@
+{
+  "id": "FIN-006",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "ओवरव्यू डैशबोर्ड"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Finance Dashboard, Finance Portal की होम स्क्रीन है। इस वीडियो में छह मनी कार्ड (कुल कलेक्शन, Duncit रेवेन्यू, GST, पेंडिंग पेआउट, पूरे हुए पेआउट और pod खर्चे), पिछले महीने से तुलना पढ़ने का तरीका, और पेज डाउनलोड या लेआउट बदलना समझाया गया है। अंत में वह MCP प्रॉम्प्ट है जो यही KPI लौटाता है।",
+  "covers": [
+    {
+      "topic": "Finance Dashboard क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "पैसे की सेहत एक नज़र में क्यों",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Dashboard कौन देखता है",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "छह KPI कार्ड और पिछले महीने से तुलना",
+      "start": 41.6,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "Download और Customise layout",
+      "start": 74.5,
+      "time": "1:14",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: finance_finance_dashboard_stats",
+      "start": 88.2,
+      "time": "1:28",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 117.93,
+  "title": "फाइनेंस डैशबोर्ड: KPI और लेआउट",
+  "description": "Finance Dashboard, Finance Portal की होम स्क्रीन है। इस वीडियो में छह मनी कार्ड (कुल कलेक्शन, Duncit रेवेन्यू, GST, पेंडिंग पेआउट, पूरे हुए पेआउट और pod खर्चे), पिछले महीने से तुलना पढ़ने का तरीका, और पेज डाउनलोड या लेआउट बदलना समझाया गया है। अंत में वह MCP प्रॉम्प्ट है जो यही KPI लौटाता है।",
+  "labels": [
+    "Finance",
+    "dashboard",
+    "KPI",
+    "GMV",
+    "GST",
+    "payouts",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.24,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.51,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 41.3,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 87.86,
+      "time": "1:27",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 110.1,
+      "time": "1:50",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_finance_dashboard_stats",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show this month's Finance KPIs against last month and flag anything that got worse.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-006.hi.1080p.mp4",
+    "FIN-006.hi.720p.mp4",
+    "FIN-006.hi.480p.mp4",
+    "FIN-006.hi.360p.mp4",
+    "FIN-006.hi.srt",
+    "FIN-006.hi.vtt",
+    "FIN-006.hi.transcript.txt",
+    "FIN-006.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-006.hi.1080p.mp4",
+      "bytes": 11562173
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-006.hi.720p.mp4",
+      "bytes": 5748959
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-006.hi.480p.mp4",
+      "bytes": 3402209
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-006.hi.360p.mp4",
+      "bytes": 2245449
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T14:58:17.200Z",
+  "playlist_dir": "B-overview-dashboards"
+}

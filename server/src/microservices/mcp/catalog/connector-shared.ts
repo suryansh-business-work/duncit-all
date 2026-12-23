@@ -222,6 +222,26 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       // The CRM app's More › AI usage: the person's own, and asking the admins for more (waits for a yes).
       'QUERY:myAiUsage',
       'MUTATION:requestMoreAiUsage',
+      // CRM › Note Taker and a lead's Meetings tab (AI › Meeting Notetaker), on the portal and in the CRM app.
+      // The resolvers keep each meeting to its owner's console and saving to a lead to CRM editors.
+      'QUERY:notetakerAvailability',
+      'QUERY:notetakerExport',
+      'QUERY:notetakerMeeting',
+      'QUERY:notetakerMeetingsTable',
+      'QUERY:notetakerTranscript',
+      'MUTATION:cancelNotetakerMeeting',
+      'MUTATION:connectNotetakerCalendar',
+      'MUTATION:deleteNotetakerMeeting',
+      'MUTATION:disconnectNotetakerCalendar',
+      'MUTATION:joinNotetakerNow',
+      'MUTATION:regenerateNotetakerNotes',
+      'MUTATION:retryNotetakerMeeting',
+      'MUTATION:reviewNotetakerNotes',
+      'MUTATION:scheduleNotetakerMeeting',
+      'MUTATION:setNotetakerCalendarAutoJoin',
+      'MUTATION:stopNotetakerMeeting',
+      'MUTATION:syncNotetakerCalendar',
+      'MUTATION:updateNotetakerNotes',
       // A lead's Verification tab: the matched account's verifications, masked (portal and CRM app).
       'QUERY:crmLeadVerifications',
       // A lead's External Surveys tab: verified duncit.com survey answers matched by the lead's emails (portal and CRM app).
@@ -369,6 +389,18 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'MUTATION:waPairingCode',
       'MUTATION:waDisconnect',
       'MUTATION:waCancelLinking',
+    ]),
+  ],
+  [
+    'learning',
+    // The Learning console (learning.duncit.com): staff-only Learnings, filed under Support; their
+    // subtitles under Website. Each resolver still keeps a person to the portals they work in.
+    new Set([
+      'QUERY:staffLearningPortals',
+      'QUERY:staffLearnings',
+      'QUERY:videoCaptions',
+      'MUTATION:markTutorialWatched',
+      'MUTATION:recordTutorialPlay',
     ]),
   ],
   [
@@ -535,7 +567,8 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'partners',
-    // A partner’s own wallet, earnings, ads, health and the lookups their screens read.
+    // A partner’s own wallet, earnings, ads, health and the lookups their screens read;
+    // the AI connection page: their studio connectors, and its how-to videos with captions.
     new Set([
       'QUERY:adPricing',
       'QUERY:hostInsights',
@@ -544,6 +577,7 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:myAccountHealth',
       'QUERY:myHostEarningsSummary',
       'QUERY:myHostPayouts',
+      'QUERY:myPartnerMcpConnectors',
       'QUERY:myPayoutAccounts',
       'QUERY:myVenueEarningsSummary',
       'QUERY:myVenuePayouts',
@@ -556,7 +590,11 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       'QUERY:publicPartnerFaqs',
       'QUERY:publicPolicies',
       'QUERY:publicUsersByIds',
+      'QUERY:tutorials',
+      'QUERY:videoCaptions',
+      'MUTATION:markTutorialWatched',
       'MUTATION:moderateProductContent',
+      'MUTATION:recordTutorialPlay',
       'MUTATION:requestWithdrawal',
       'MUTATION:setMyPayoutCycle',
       'MUTATION:submitAdRequest',
@@ -679,8 +717,15 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'venues',
-    // Studio Options: show or hide each Venue Studio option (a platform flag).
-    new Set(['QUERY:studioOptionFlags', 'MUTATION:setStudioOptionFlag']),
+    // Studio Options: show or hide each Venue Studio option (a platform flag), and
+    // Plan requests › Slack alerts: which Slack channel a new plan request is posted to.
+    new Set([
+      'QUERY:slackAlertSettings',
+      'QUERY:studioOptionFlags',
+      'MUTATION:sendSlackAlertTest',
+      'MUTATION:setStudioOptionFlag',
+      'MUTATION:updateSlackAlertRoutes',
+    ]),
   ],
   [
     'website-app',

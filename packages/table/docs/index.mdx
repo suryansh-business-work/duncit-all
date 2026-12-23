@@ -61,6 +61,17 @@ exports:
   - 'TableChangeLogApi'
   - 'TableChangeLogRow'
   - 'TableChangeAction'
+  - 'TableAiSearchProvider'
+  - 'useTableAiSearchApi'
+  - 'TableAiSearchApi'
+  - 'TableAiSearchColumn'
+  - 'TableAiSearchRequest'
+  - 'TableAiSearchResult'
+  - 'tableFilterFromServer'
+  - 'TableSearchSettings'
+  - 'SEARCH_DEBOUNCE_DEFAULT_MS'
+  - 'SEARCH_DEBOUNCE_MIN_MS'
+  - 'SEARCH_DEBOUNCE_MAX_MS'
   - 'TableEmailActionProvider'
   - 'TableEmailAction'
   - 'isEmailField'
@@ -381,7 +392,7 @@ set when AG Grid creates the row. A spec that filed a ticket finds it as
 
 | Type | Shape | Notes |
 | --- | --- | --- |
-| `TableQueryState` | `{ search: string; page: number; pageSize: number; sortBy: string \| null; sortDir: TableSortDir; filters: TableFilterValue[] }` | `page` is **1-based**; `search` is already debounced (400 ms) by the time `fetchRows` sees it. |
+| `TableQueryState` | `{ search: string; page: number; pageSize: number; sortBy: string \| null; sortDir: TableSortDir; filters: TableFilterValue[] }` | `page` is **1-based**; `search` is already debounced by the time `fetchRows` sees it (800 ms by default; each person can change it per grid — see [Search settings and AI search](#search-settings-and-ai-search)). |
 | `TableQuerySnapshot` | `{ query: TableQueryState; total: number }` | What `onQueryChange` hands back: the query the table last FETCHED with (external filters included) and the server's row count for it. |
 | `TableFilterValue` | `{ field: string; op: TableFilterOp; value?: string; values?: string[] }` | `values` carries `in` lists and `between` pairs; everything is stringified (ISO for dates). |
 | `TableFilterOp` | `'eq' \| 'ne' \| 'in' \| 'contains' \| 'gte' \| 'lte' \| 'between' \| 'is_true' \| 'is_false'` | — |
@@ -727,9 +738,9 @@ provides a `TableChangeLogApi` to every grid (`TableChangeLogProvider`), and a g
 ```tsx
 // packages/shell — what AppShell mounts. The Finance console passes detailedChangeLogs,
 // which adds the account's email and roles, the surface, the IP address and the browser.
-<TableChangeLogsProvider enabled={Boolean(user)} detailed={detailedChangeLogs}>
+<TableToolsProvider enabled={Boolean(user)} detailed={detailedChangeLogs}>
   {children}
-</TableChangeLogsProvider>
+</TableToolsProvider>
 ```
 
 Where the entries come from (`server/src/modules/platform/tableChangeLog/`):
@@ -743,6 +754,36 @@ Where the entries come from (`server/src/modules/platform/tableChangeLog/`):
   caller, exactly as bulk delete does. The resolver's role check decides whether they may see the
   history at all, and its filter decides whose: the log of a row the caller is not shown is not
   shown either.
+
+## Search settings and AI search
+
+The sliders button beside every grid's search box opens three settings, saved per `tableId` in this
+browser (`duncit-table-search:<tableId>`):
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Wait after typing | `SEARCH_DEBOUNCE_DEFAULT_MS` (800 ms) | How long the grid waits after the last keystroke before it searches. Clamped to `SEARCH_DEBOUNCE_MIN_MS`–`SEARCH_DEBOUNCE_MAX_MS` (200–5000 ms). |
+| Search only on Enter or the search icon | off | Turns the live search off; nothing is sent until Enter or the search icon. |
+| AI search | off | Only offered when the console provides `TableAiSearchProvider`. Implies search-on-submit. |
+
+AI search sends what was typed, with the grid's filterable columns (field, translated label, type,
+enum options), to one generic server query `tableAiSearch`. The answer is the grid's own column
+filters plus a leftover keyword, applied as ordinary filter chips, so they can be removed one by
+one and nothing about `fetchRows` changes. If the words cannot be understood, or the call fails,
+the grid searches them as plain text and says so under the toolbar.
+
+```tsx
+// packages/shell — TableToolsProvider mounts the change log and AI search together.
+<TableToolsProvider enabled={Boolean(user)}>{children}</TableToolsProvider>
+// Without a provider the AI switch is simply not shown; the other two settings always are.
+```
+
+On the server (`server/src/modules/platform/tableAiSearch/`) the query needs a signed-in person
+and reads no rows: it only turns words into filters, so access to data is still decided by the
+grid's own `<name>Table` query. What was typed goes to the model as data, never inside the system
+prompt; the output is cleaned to one filter per column, known operators only, enum values limited to
+the column's options and dates converted to whole-day bounds in the app time zone. It runs under the
+AI Features switch and usage limits as the `table.ai_search` task.
 
 ## Every email column gets a Validate button
 

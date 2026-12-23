@@ -34,7 +34,7 @@ describe('STUDIO_OPTION_LIST', () => {
       pods: ['pods', 'calendar', 'chat', 'rented-items', 'banners'],
       requests: ['slot-requests', 'pod-requests', 'change-requests', 'auto-pods', 'nearby'],
       food: ['food-dashboard', 'food-menu', 'food-orders', 'food-coupons', 'food-settings'],
-      smart: ['smart-pos', 'smart-kitchen', 'smart-tables', 'smart-devices', 'smart-cameras', 'smart-insights', 'smart-pos-settings'],
+      smart: ['smart-live-desk', 'smart-pos', 'smart-kitchen', 'smart-tables', 'smart-devices', 'smart-cameras', 'smart-insights', 'smart-reputation', 'smart-pos-settings'],
       finance: ['earnings', 'withdrawal'],
     });
   });
@@ -225,8 +225,14 @@ describe('studioOptionsFor', () => {
       expect(smart([], surface)).toEqual([]);
       expect(smart([{ key: 'venue_smart_pos', enabled: false }, { key: 'venue_smart_reports', enabled: null }], surface)).toEqual([]);
       expect(smart([{ key: 'venue_smart_pos', enabled: true }], surface)).toEqual(['smart-pos', 'smart-pos-settings']);
+      // Live Desk shows while any part of it has its flag on: footfall, tables, reports, kitchen orders or either camera kind.
+      for (const flag of ['venue_smart_footfall', 'venue_smart_tables', 'venue_smart_reports', 'venue_smart_kitchen_orders', 'venue_smart_phone_cameras', 'venue_smart_network_cameras']) {
+        expect(smart([{ key: flag, enabled: true }], surface)).toContain('smart-live-desk');
+      }
+      // POS alone and table monitoring alone have nothing for it to show.
+      expect(smart([{ key: 'venue_smart_table_monitoring', enabled: true }], surface)).toEqual([]);
       // Cameras show while either camera kind is on.
-      expect(smart([{ key: 'venue_smart_network_cameras', enabled: true }], surface)).toEqual(['smart-cameras']);
+      expect(smart([{ key: 'venue_smart_network_cameras', enabled: true }], surface)).toEqual(['smart-live-desk', 'smart-cameras']);
     }
     // Its Studio flag still hides an option whose Venue Smart flag is on.
     expect(
@@ -259,7 +265,10 @@ describe('studioOptionsFor', () => {
       expect(option.consoleOnly).toBeFalsy();
     }
     expect(new Set(flagged.map((option) => option.appFlag)).size).toBe(flagged.length);
-    expect(MODES.flatMap((mode) => STUDIO_OPTION_LIST[mode]).every((option) => option.path || option.route)).toBe(true);
+    // Only a console-only option may have neither: the apps open it in the Partner app.
+    const noScreen = MODES.flatMap((mode) => STUDIO_OPTION_LIST[mode]).filter((option) => !option.path && !option.route);
+    expect(noScreen.map((option) => option.key)).toEqual(['smart-live-desk']);
+    expect(noScreen.every((option) => option.consoleOnly)).toBe(true);
   });
 
   it('hides an option in the apps only when its app flag is switched off', () => {

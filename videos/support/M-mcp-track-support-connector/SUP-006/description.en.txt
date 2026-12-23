@@ -1,0 +1,17 @@
+Flagship prompt 2: Learnings health check
+
+A read only review of how the Learnings videos are doing. You see the prompt, the four read tools behind it, and the Insights page that proves the answer: the top videos, the completion and helpful rates, and the drafts.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:26 Who uses it
+0:31 What you can do
+1:01 Do it with MCP
+1:20 Outro
+
+MCP tools: support_tutorial_stats (read-only), support_tutorial_insights (read-only), support_tutorials_table (read-only), support_tutorial_comments (read-only)
+Sample prompt: "For the last 28 days give the top 5 Learnings by views with completion rate and helpful rate, list drafts, and show the 5 newest comments on the top video."
+
+#Duncit #Support #MCP #Learnings #insights #prompt

@@ -1,0 +1,56 @@
+{
+  "id": "CRM-026",
+  "lang": "en",
+  "duration": 79.41,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 12.68,
+      "text": "Creators Leads lists content creators and influencers, with the platform where each is mainly active."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.34,
+      "end": 19.3,
+      "text": "Creators can host or promote events, so marketing and onboarding keep them in one list."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.96,
+      "end": 24.2,
+      "text": "Marketing and onboarding people looking for creators with a following."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.86,
+      "end": 38.95,
+      "text": "The columns are Creator, Quality Score, Primary platform, email, city, status, priority, assignee and follow-up. Primary platform, such as Instagram, has its own filter."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.6,
+      "end": 52.46,
+      "text": "New Creator Lead opens a form with Profile, Contact Details, Reach and Collaboration, Photo, Tags and Custom Fields, and Internal Tracking. We only point at the button here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 53.11,
+      "end": 72.49,
+      "text": "With MCP, ask for creator leads with Instagram as the primary platform. The assistant reads them with crm_creator_leads_table, opens one with crm_creator_lead, and crm_create_creator_lead adds a new one. That last tool writes and asks for a reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 74.14,
+      "end": 78.51,
+      "text": "Next, Community Leads. Thanks for watching."
+    }
+  ]
+}

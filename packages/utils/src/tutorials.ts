@@ -25,6 +25,67 @@ export const TUTORIAL_CAPTION_LABEL_KEYS: Readonly<Record<TutorialLanguageCode |
   off: 'mweb.tutorials.captionsOff',
 };
 
+/** The same recording spoken in another language, as the server stores it beside the video. */
+export interface TutorialAudioVersionLike {
+  language: string;
+  video_url: string;
+}
+
+/** The fields of a tutorial the audio-language control reads. */
+export interface TutorialSpoken {
+  language: string;
+  video_url: string;
+  audio_versions: readonly TutorialAudioVersionLike[];
+}
+
+export interface TutorialAudio {
+  /** Every language it can be heard in, in {@link TUTORIAL_LANGUAGES} order. The control shows from two up. */
+  available: TutorialLanguageCode[];
+  language: TutorialLanguageCode;
+  /** The video to play for that language. */
+  video_url: string;
+}
+
+/**
+ * Which language a video is heard in: the first of `wanted` it has (the member's
+ * saved choice, then the feed's language filter, then the UI's language —
+ * `hi-IN` reads as `hi`), else the one it was recorded in.
+ */
+export function tutorialAudio(item: TutorialSpoken, wanted: readonly (string | null)[]): TutorialAudio {
+  const urls = new Map<string, string>(item.audio_versions.map((version) => [version.language, version.video_url]));
+  // The recording itself wins over a version saved under the same language.
+  urls.set(item.language, item.video_url);
+  const available = TUTORIAL_LANGUAGES.filter((language) => urls.has(language));
+  const asked = wanted.map((language) => language?.trim().toLowerCase().split(/[-_]/)[0]);
+  const code = asked.find((value) => isLanguage(value) && urls.has(value)) as TutorialLanguageCode | undefined;
+  const language = code ?? (item.language as TutorialLanguageCode);
+  return { available, language, video_url: urls.get(language) as string };
+}
+
+/** The one-button language control: each language the video has, then the first again. */
+export function nextTutorialAudio({ available, language }: Pick<TutorialAudio, 'available' | 'language'>): TutorialLanguageCode {
+  return available[(available.indexOf(language) + 1) % available.length] as TutorialLanguageCode;
+}
+
+/** A saved audio choice read back from storage: a known language, anything else null. */
+export const toTutorialAudioChoice = (value: unknown): TutorialLanguageCode | null => (isLanguage(value) ? value : null);
+
+/** The audio-language button's label for each language — each a translation key. */
+export const TUTORIAL_LANGUAGE_LABEL_KEYS: Readonly<Record<TutorialLanguageCode, string>> = Object.fromEntries(
+  TUTORIAL_LANGUAGE_OPTIONS.map(({ value, labelKey }) => [value, labelKey]),
+) as Record<TutorialLanguageCode, string>;
+
+/**
+ * How far two recordings of one video may differ in length, in seconds. The
+ * language changes at the playhead and the subtitles belong to the first
+ * recording, so another language must follow the same timeline.
+ */
+export const TUTORIAL_AUDIO_MAX_DRIFT_SEC = 2;
+
+/** False when both lengths are known and too far apart to be the same recording. */
+export const isSameRecordingLength = (mainSec: number, versionSec: number): boolean =>
+  mainSec <= 0 || versionSec <= 0 || Math.abs(mainSec - versionSec) <= TUTORIAL_AUDIO_MAX_DRIFT_SEC;
+
 /** "Show" in the filter sheet: everything, what the member saved, or what is left to watch. */
 export const TUTORIAL_SHOWS = ['saved', 'unwatched'] as const;
 export type TutorialShow = (typeof TUTORIAL_SHOWS)[number];

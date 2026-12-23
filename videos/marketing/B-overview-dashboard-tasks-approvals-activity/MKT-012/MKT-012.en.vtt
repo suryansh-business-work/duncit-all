@@ -1,0 +1,100 @@
+WEBVTT
+
+1
+00:00:05.853 --> 00:00:09.141
+The run drawer is the detail panel of one
+run.
+
+2
+00:00:09.803 --> 00:00:13.478
+Click any row in Activity and it slides in
+from the side.
+
+3
+00:00:26.011 --> 00:00:26.911
+Why?
+
+4
+00:00:27.386 --> 00:00:32.574
+You can see what went wrong without asking
+a developer for logs: each step,
+
+5
+00:00:32.636 --> 00:00:35.049
+what it was given and what it returned.
+
+6
+00:00:35.841 --> 00:00:40.791
+Open it after a failed or stuck run,
+or simply to check what an agent did.
+
+7
+00:00:41.589 --> 00:00:46.044
+At the top, the status,
+who started it, when, and how long it
+
+8
+00:00:46.064 --> 00:00:46.964
+took.
+
+9
+00:00:47.289 --> 00:00:51.369
+Then the steps, each with the tool it used
+and its input and output,
+
+10
+00:00:51.389 --> 00:00:56.427
+the calls made to other services,
+and for AI steps the cost and tokens.
+
+11
+00:00:57.216 --> 00:01:02.608
+A failed run shows its error and every
+retry, and a run started by another run
+
+12
+00:01:02.628 --> 00:01:04.091
+links to its parent.
+
+13
+00:01:04.754 --> 00:01:09.321
+The buttons at the bottom retry a failed
+run, cancel a running one after you
+
+14
+00:01:09.341 --> 00:01:12.666
+confirm, or approve and reject one that
+waits.
+
+15
+00:01:13.457 --> 00:01:19.787
+With MCP, ask: open run X,
+explain why it failed, and retry it once I
+
+16
+00:01:19.807 --> 00:01:20.707
+say so.
+
+17
+00:01:21.257 --> 00:01:23.232
+The assistant reads
+marketing_marketing_run.
+
+18
+00:01:24.857 --> 00:01:29.582
+Retry uses marketing_retry_marketing_run,
+a write with a reason.
+
+19
+00:01:30.245 --> 00:01:35.245
+Cancel uses marketing_cancel_marketing_run
+and also needs your confirmation.
+
+20
+00:01:37.049 --> 00:01:41.624
+Next, Integrations: add a network app,
+test the connection.
+
+21
+00:01:42.287 --> 00:01:43.724
+Thanks for watching.

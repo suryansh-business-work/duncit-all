@@ -1,0 +1,21 @@
+Insights, part 1: filters and KPI cards
+SUP-034 · EN
+
+[0:05] What it is
+Learning insights is the analytics page. At the top there are two filters, one for the video and one for the number of days, and below them ten cards with numbers.
+
+[0:17] Why it exists
+You learn what members actually watch, how many finish a video, and which ones they find helpful, so the next recording is a better one.
+
+[0:26] Who uses it
+The Support manager looks at it every week.
+
+[0:30] What you can do
+Plays counts members who started a video. Views are the plays that counted. Members who watched is the unique number of people. Watched to the end is the share of plays that reached the finish.
+The second row has likes, comments, saves, shares with the clicks on shared links, downloads, and found it helpful as a percentage. The Days filter offers seven, twenty eight, ninety and three hundred sixty five days, and your choice stays in the address.
+
+[1:03] Do it with MCP
+With MCP, support tutorial insights returns the same cards for any date range, written as year, month, day. Support tutorial stats gives the reach numbers. Both only read.
+
+[1:19] Outro
+Thanks for watching.

@@ -30,8 +30,17 @@ export const toTutorialPub = (doc: ITutorial, flags: ViewerFlags = NO_FLAGS) => 
     video_url: doc.video_url,
     thumbnail_url: doc.thumbnail_url ?? '',
     duration_sec: doc.duration_sec ?? 0,
+    // A version in the video's own language is one an edit left behind: the video itself is that language.
+    audio_versions: (doc.audio_versions ?? [])
+      .filter((version) => version.language !== doc.language)
+      .map(({ language, video_url, duration_sec }) => ({ language, video_url, duration_sec: duration_sec ?? 0 })),
     status: doc.status,
     apps: doc.apps ?? [],
+    // A row written before the field is a member video.
+    audience: doc.audience ?? 'PUBLIC',
+    portal: doc.audience === 'STAFF' ? doc.portal : null,
+    playlist: doc.playlist || null,
+    chapters: (doc.chapters ?? []).map(({ start_sec, title }) => ({ start_sec, title })),
     sort_order: doc.sort_order ?? 0,
     like_count: count(doc.like_count),
     comment_count: count(doc.comment_count),

@@ -1,0 +1,17 @@
+My Tasks और alert bell: मेरे लिए क्या pending है
+
+My Tasks आपकी अपनी queue है: आपकी ज़रूरत वाले approvals, आपके शुरू किए अधूरे runs, और इस हफ़्ते क्या failed हुआ, guided tour के साथ। Header की alert bell पिछले सात दिनों की घटनाएँ दिखाती है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:14 MCP से कैसे करें
+1:33 समापन
+
+MCP tools: marketing_marketing_runs_table (सिर्फ़ पढ़ना), marketing_marketing_run_summary (सिर्फ़ पढ़ना), marketing_marketing_alerts (सिर्फ़ पढ़ना), marketing_mark_marketing_alerts_seen (बदलाव), marketing_save_marketing_alert_prefs (बदलाव)
+सैंपल प्रॉम्प्ट: "What is waiting for me in Marketing?"
+
+#Duncit #Marketing #tasks #alerts #runs #overview

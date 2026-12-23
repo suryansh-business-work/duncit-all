@@ -416,7 +416,8 @@ export async function resolveIssue(id: string, user: AuthUser): Promise<IStoreRe
 /**
  * Push the newest production build with a stored artifact to the store's
  * review track — the existing push, found from here so a rejection is one
- * click from its retry. Open issues for the store remember which build went.
+ * click from its retry. The push marks the store's open issues with this build
+ * only once the store accepts it (storeRelease.resubmitted.ts).
  */
 export async function submitLatestBuild(
   store: ReleaseStore,
@@ -425,15 +426,9 @@ export async function submitLatestBuild(
   confirm?: ReleaseConfirmation | null
 ) {
   const build = await latestReleasableBuild(app, store);
-  const pushed =
-    store === 'APP_STORE'
-      ? await appBuildService.pushToAppStore(String(build._id), 'APP_STORE', user, confirm)
-      : await appBuildService.pushToPlayStore(String(build._id), 'PRODUCTION', user, { confirm });
-  await StoreReleaseIssueModel.updateMany(
-    { ...appFilter(app), store, resolved_at: null },
-    { $set: { resubmitted_build_no: build.build_no, resubmitted_by: user.email ?? user.id, resubmitted_at: new Date() } }
-  );
-  return pushed;
+  return store === 'APP_STORE'
+    ? appBuildService.pushToAppStore(String(build._id), 'APP_STORE', user, confirm)
+    : appBuildService.pushToPlayStore(String(build._id), 'PRODUCTION', user, { confirm });
 }
 
 /** One app's newest production build with the artifact this store takes — never the other app's. */

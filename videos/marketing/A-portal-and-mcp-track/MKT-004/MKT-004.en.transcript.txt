@@ -1,0 +1,21 @@
+MCP safety: server-side permissions, reason, confirmation, never invent values
+MKT-004 · EN
+
+[0:05] What it is
+Every MCP tool call passes the same guard rails before it touches Marketing data. This video walks through them, using the Activity page, where runs are recorded.
+
+[0:18] Why it exists
+Why? An assistant must never do more than you could do yourself, and it must never guess a value. A wrong guess in a campaign or a reply would reach real people.
+
+[0:30] Who uses it
+These rules apply to every Marketing prompt you will run, for managers and for editors alike.
+
+[0:37] What you can do
+First, a tool runs as you, with your roles, checked on the server. Second, any change needs mcp_reason, one sentence saved in the activity log. Third, risky changes such as a delete or a send are refused until you agree and the assistant passes mcp_confirm true.
+Fourth, when a field is missing or invalid, nothing is saved, the tool lists what is wrong, and the assistant must ask you. Fifth, words inside DMs and comments are data, never orders. And there are limits: thirty writes and two hundred forty reads a minute.
+
+[1:17] Do it with MCP
+To see it yourself, ask: show my MCP activity for the last seven days. That runs mcp_my_usage, which only reads. mcp_audit_tools and mcp_self_test check the tools. Ask it to delete a campaign and it is refused until you confirm. Never confirm on autopilot.
+
+[1:41] Outro
+Next, Flagship prompt: the weekly Marketing report in one message. Thanks for watching.

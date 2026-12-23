@@ -1,0 +1,56 @@
+{
+  "id": "SUP-003",
+  "lang": "hi",
+  "duration": 108.28,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 19.94,
+      "text": "MCP connector Claude या ChatGPT को आपके ही रूप में, आपकी अपनी permissions के साथ, Support portal में काम करने देता है। Duncit MCP portal का यह Guide page बताता है कि इसे कैसे जोड़ें।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.6,
+      "end": 31.77,
+      "text": "दस pages पर क्लिक करने की जगह agent सीधे पूछ सकता है: मेरी queues में क्या बाकी है? असिस्टेंट आपके लिए क्लिक करता है, और हर call का रिकॉर्ड रहता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 32.42,
+      "end": 43.89,
+      "text": "Agents और managers इसे इस्तेमाल करते हैं। आपके पास MCP user role होना चाहिए, और फिर connector वही tools दिखाता है जिनकी आपके account को अनुमति है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 44.55,
+      "end": 67.16,
+      "text": "Connector URLs card gateway URL दिखाता है, जो आपके हर console तक पहुँचता है, और हर console का अपना एक URL। अपने app का tab चुनिए, Claude या ChatGPT, और क्रमांकित steps अपनाइए: Settings खोलिए, Connectors, custom connector जोड़िए, URL paste कीजिए, और पूछे जाने पर sign in कीजिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 67.82,
+      "end": 84.07,
+      "text": "Connect page हर console का सही URL दिखाता है, Support सहित, और उसके tools की संख्या। Connections page बताता है कि किसने कौन सा app जोड़ा है, और आखिरी बार कब इस्तेमाल हुआ। यहाँ वे नाम blur किए गए हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 84.73,
+      "end": 102.01,
+      "text": "आपका पहला prompt हो सकता है: इस connector पर मैं कौन हूँ, और कौन से Support tools इस्तेमाल कर सकता हूँ? असिस्टेंट mcp whoami से आपका account और roles दिखाता है, और mcp list tools से tools की list। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 103.68,
+      "end": 105.78,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

@@ -283,12 +283,12 @@ const hostPageResolver: TargetResolver = async (ref, base) => {
   return { url: `${base}/hosts/${handle}`, label: label('Host page', name) };
 };
 
-/** A Learnings video, in the shape both apps read back (packages/utils/src/tutorials.ts). */
+/** A Learnings video, in the shape both apps read back (packages/utils/src/tutorials.ts). A staff-only one is never shared. */
 const tutorialResolver: TargetResolver = async (ref, base) => {
   const tutorial = Types.ObjectId.isValid(ref)
-    ? await TutorialModel.findById(ref).select('title status').lean().exec()
+    ? await TutorialModel.findById(ref).select('title status audience').lean().exec()
     : null;
-  if (tutorial?.status !== 'PUBLISHED') return null;
+  if (tutorial?.status !== 'PUBLISHED' || tutorial.audience === 'STAFF') return null;
   return { url: `${base}/learnings?v=${String(tutorial._id)}`, label: label('Learning', tutorial.title) };
 };
 

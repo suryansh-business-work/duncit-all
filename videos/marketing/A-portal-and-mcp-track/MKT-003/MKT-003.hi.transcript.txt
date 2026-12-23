@@ -1,0 +1,21 @@
+Claude और ChatGPT में Marketing MCP connector कैसे जोड़ें
+MKT-003 · HI
+
+[0:05] यह क्या है
+MCP connector से Claude या ChatGPT आपके रूप में Marketing Portal के अंदर काम कर सकते हैं। आप सीधे शब्दों में पूछते हैं, और असिस्टेंट उन्हीं सर्वर नियमों से dashboard, posts और campaigns पढ़ता है जो इस स्क्रीन पर लागू हैं।
+
+[0:22] यह क्यों है
+यह क्यों? पोर्टल में लगभग पचपन पेज हैं। हर हफ़्ते के आँकड़े के लिए उन्हें खोलने की जगह आप एक बार पूछते हैं और पीछे के आँकड़ों के साथ जवाब पाते हैं।
+
+[0:35] कौन इस्तेमाल करता है
+कौन इस्तेमाल कर सकता है? जिसके पास MCP access और इस पोर्टल का access है। आपके रोल वही हैं जो आपकी Profile पर दिखते हैं, और connector को उससे ज़्यादा कभी नहीं मिलता।
+
+[0:50] आप क्या कर सकते हैं
+Claude या ChatGPT में एक custom connector जोड़िए, पता है mcp dot duncit dot com slash marketing slash mcp। यह Duncit का सामान्य साइन इन खोलता है, वही लॉगिन जो आप यहाँ इस्तेमाल करते हैं। हर कंसोल का एक connector है, और mcp dot duncit dot com slash mcp पर एक gateway है जो आपके सभी कंसोल तक पहुँचता है।
+Consent screen पर आप चुनते हैं: सिर्फ़ पढ़ना, या पढ़ना और बदलना। शुरुआत read only से कीजिए। फिर पहला प्रॉम्प्ट आज़माइए: Duncit में मैं कौन हूँ, और कौन से Marketing tools इस्तेमाल कर सकता हूँ? जवाब वही होना चाहिए जो यह dashboard और आपकी profile दिखाते हैं।
+
+[1:37] MCP से कैसे करें
+उस प्रॉम्प्ट के पीछे असिस्टेंट mcp_whoami चलाता है, फिर social calendar वाले tools ढूँढने के लिए mcp_search_tools, और किसी tool को चलाने से पहले उसके fields पढ़ने के लिए mcp_describe_tool। Gateway पर tool mcp_call_tool से चलता है। ये सब सिर्फ़ पढ़ते हैं।
+
+[1:58] समापन
+अगले वीडियो में MCP safety: permissions, reason, confirmation और कभी value invent नहीं। धन्यवाद।

@@ -1,0 +1,168 @@
+{
+  "id": "SUP-003",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "MCP ट्रैक (Support connector)"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Duncit MCP portal बताता है कि AI app को Support tools से कैसे जोड़ें। आप connector URLs, Claude और ChatGPT की step by step guide, connections की list, और आज़माने के लिए पहले दो tools देखेंगे: मैं कौन हूँ और मेरे tools की list।",
+  "covers": [
+    {
+      "topic": "MCP Guide page: what MCP is for",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: ask in plain words, every call is on record",
+      "start": 20.6,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: agents and managers with the MCP user role",
+      "start": 32.4,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "Connector URLs and the Claude and ChatGPT steps",
+      "start": 44.5,
+      "time": "0:44",
+      "seg": "s04"
+    },
+    {
+      "topic": "Connect page URLs; Connections list",
+      "start": 67.8,
+      "time": "1:07",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: mcp_whoami, mcp_list_tools",
+      "start": 84.7,
+      "time": "1:24",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 108.3,
+  "title": "Support MCP को Claude या ChatGPT में जोड़ें",
+  "description": "Duncit MCP portal बताता है कि AI app को Support tools से कैसे जोड़ें। आप connector URLs, Claude और ChatGPT की step by step guide, connections की list, और आज़माने के लिए पहले दो tools देखेंगे: मैं कौन हूँ और मेरे tools की list।",
+  "labels": [
+    "Support",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "mcp_whoami"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.3,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 32.12,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 44.25,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 84.43,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 103.38,
+      "time": "1:43",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_list_tools",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Who am I on this connector and which Support tools can I use?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-003.hi.1080p.mp4",
+    "SUP-003.hi.720p.mp4",
+    "SUP-003.hi.480p.mp4",
+    "SUP-003.hi.360p.mp4",
+    "SUP-003.hi.srt",
+    "SUP-003.hi.vtt",
+    "SUP-003.hi.transcript.txt",
+    "SUP-003.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-003.hi.1080p.mp4",
+      "bytes": 14247246
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-003.hi.720p.mp4",
+      "bytes": 6695956
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-003.hi.480p.mp4",
+      "bytes": 3736066
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-003.hi.360p.mp4",
+      "bytes": 2367272
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "SaveShellWorkspaceState": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:46:51.258Z",
+  "playlist_dir": "M-mcp-track-support-connector",
+  "needs_decision": "The Claude and ChatGPT screens (add connector, sign-in consent) are outside Duncit and cannot be recorded here without changing a real connection. The video uses the Duncit MCP portal guide and connection list, and describes those two screens in the narration."
+}

@@ -31,6 +31,9 @@ const TUTORIAL_TABLE_CONFIG: TableEntityConfig = {
     topic: 'topic',
     language: 'language',
     status: 'status',
+    audience: 'audience',
+    portal: 'portal',
+    playlist: 'playlist',
     sort_order: 'sort_order',
     duration_sec: 'duration_sec',
     view_count: 'view_count',
@@ -49,6 +52,9 @@ const TUTORIAL_TABLE_CONFIG: TableEntityConfig = {
     language: { type: 'enum' },
     status: { type: 'enum' },
     apps: { type: 'enum' },
+    // A staff video's portal and playlist (a member one has neither).
+    portal: { type: 'enum' },
+    playlist: { type: 'string' },
     sort_order: { type: 'number' },
     view_count: { type: 'number' },
     like_count: { type: 'number' },
@@ -92,7 +98,24 @@ const tutorialFields = (input: TutorialInput) => ({
   sort_order: input.sort_order ?? 0,
   // Left out, an edit keeps the stored apps (Support portal builds from before the field send none).
   ...(input.apps ? { apps: input.apps } : {}),
+  // The same for its other languages (builds from before that field).
+  ...(input.audio_versions ? { audio_versions: input.audio_versions } : {}),
+  ...staffFields(input),
 });
+
+/**
+ * Who may watch it (the portal a staff video is filed under), its playlist and
+ * its chapters. Each left out, an edit keeps the stored one: Support portal
+ * builds from before these fields send none.
+ */
+function staffFields(input: TutorialInput) {
+  const audience = input.audience ? { audience: input.audience, portal: input.audience === 'STAFF' ? input.portal : null } : {};
+  return {
+    ...audience,
+    ...(input.playlist === undefined ? {} : { playlist: input.playlist }),
+    ...(input.chapters ? { chapters: input.chapters } : {}),
+  };
+}
 
 /** A new video has its subtitles made; a refused request never fails the save. */
 const captionVideo = (doc: ITutorial, actorId: string) =>
@@ -119,10 +142,15 @@ export const tutorialService = {
   async update(id: string, input: TutorialInput, actorId = '') {
     const _id = toObjectId(id, 'tutorial_id');
     await assertTopicExists(input.topic);
-    const current = await TutorialModel.findById(_id).select('video_url').lean();
+    const current = await TutorialModel.findById(_id).select('video_url audio_versions').lean();
     if (!current) throw notFound('Tutorial');
-    await assertTutorialRules(input, await tutorialSettingsService.get(), current.video_url);
-    const doc = await TutorialModel.findByIdAndUpdate(_id, { $set: tutorialFields(input) }, { new: true });
+    await assertTutorialRules(input, await tutorialSettingsService.get(), [
+      current.video_url,
+      ...(current.audio_versions ?? []).map((version) => version.video_url),
+    ]);
+    // The other languages are the old video spoken again: a new video leaves without them unless the edit brings its own.
+    const stale = input.video_url === current.video_url || input.audio_versions ? {} : { audio_versions: [] };
+    const doc = await TutorialModel.findByIdAndUpdate(_id, { $set: { ...tutorialFields(input), ...stale } }, { new: true });
     if (!doc) throw notFound('Tutorial');
     if (doc.video_url !== current.video_url) await captionVideo(doc, actorId);
     return toTutorialPub(doc);

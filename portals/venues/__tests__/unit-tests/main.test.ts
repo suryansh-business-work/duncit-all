@@ -16,6 +16,7 @@ const stubs = vi.hoisted(() => ({
   VenuesPage: () => null,
   VenueRecordPage: () => null,
   VenuePlansPage: () => null,
+  PlanRequestsPage: () => null,
 }));
 
 vi.mock('@duncit/entity-consoles', () => ({
@@ -34,7 +35,12 @@ vi.mock('@duncit/shell', () => ({
 vi.mock('../../src/config/app-config', () => ({ appConfig: { key: 'venues' } }));
 vi.mock('../../src/VenueRecordPage', () => ({ default: stubs.VenueRecordPage }));
 vi.mock('../../src/pages/venue-plans', () => ({ default: stubs.VenuePlansPage }));
-vi.mock('@duncit/app-settings', () => ({ VENUE_KIT_BUNDLE: { venueKit: { name: 'Duncit Venue Kit' } }, VENUE_PLANS_BUNDLE: { venuePlans: { perYear: 'per year' } } }));
+vi.mock('../../src/pages/plan-requests', () => ({ default: stubs.PlanRequestsPage }));
+vi.mock('@duncit/app-settings', () => ({
+  VENUE_KIT_BUNDLE: { venueKit: { name: 'Duncit Venue Kit' } },
+  VENUE_PLANS_BUNDLE: { venuePlans: { perYear: 'per year' } },
+  VENUE_PLAN_REQUESTS_BUNDLE: { venuePlanRequests: { console: { pageTitle: 'Plan requests' } } },
+}));
 
 interface NavEntry {
   label: string;
@@ -68,11 +74,12 @@ beforeAll(async () => {
 });
 
 describe('Venues console mount', () => {
-  it('lists Venues, Event Requests, Plans, then Studio Options, each with a localization key', () => {
+  it('lists Venues, Event Requests, Plans, Plan requests, then Studio Options, each with a localization key', () => {
     expect(options.console.nav).toEqual([
       { label: 'Venues', labelKey: 'shell.nav.venues', to: '/venues', icon: 'storefront' },
       { label: 'Event Requests', labelKey: 'shell.nav.eventRequests', to: '/event-requests', icon: 'calendar' },
       { label: 'Plans', labelKey: 'shell.nav.venuePlans', to: '/plans', icon: 'inventory' },
+      { label: 'Plan requests', labelKey: 'shell.nav.venuePlanRequests', to: '/plan-requests', icon: 'sales' },
       { label: 'Studio Options', labelKey: 'shell.nav.studioOptions', to: '/studio-options', icon: 'tune' },
     ]);
   });
@@ -96,8 +103,17 @@ describe('Venues console mount', () => {
     expect(route?.[1].guarded.type).toBe(stubs.VenuePlansPage);
   });
 
-  it('ships the plans copy and the Venue Kit copy as local fallback', () => {
-    expect(options.i18nFallback).toEqual({ venueKit: { name: 'Duncit Venue Kit' }, venuePlans: { perYear: 'per year' } });
+  it('opens Plan requests at /plan-requests', () => {
+    const route = routesOf(options).find(([path]) => path === '/plan-requests');
+    expect(route?.[1].guarded.type).toBe(stubs.PlanRequestsPage);
+  });
+
+  it('ships the plans, Venue Kit and plan request copy as local fallback', () => {
+    expect(options.i18nFallback).toEqual({
+      venueKit: { name: 'Duncit Venue Kit' },
+      venuePlans: { perYear: 'per year' },
+      venuePlanRequests: { console: { pageTitle: 'Plan requests' } },
+    });
   });
 
   it('opens Studio Options as the shared flags page for the Venue Studio only', () => {
@@ -114,6 +130,7 @@ describe('Venues console mount', () => {
       '/venues/new',
       '/venues',
       '/plans',
+      '/plan-requests',
       '/venue-kit',
       '/studio-options',
       '/event-requests',

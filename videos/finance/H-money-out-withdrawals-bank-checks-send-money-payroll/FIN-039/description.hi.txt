@@ -1,0 +1,17 @@
+पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट
+
+विड्रॉअल अप्रूव होने के बाद पेआउट बैंक तक जाता है। इस वीडियो में Payment, Razorpay payout और Bank reference कॉलम, स्टेटस के मतलब, और स्टेटस रिफ्रेश करने, फ़ेल पेआउट को retry करने या रिजेक्ट करने वाले row actions समझाए गए हैं। लाइव पोर्टल पर कुछ भी retry नहीं हुआ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:36 आप क्या कर सकते हैं
+1:18 MCP से कैसे करें
+1:39 समापन
+
+MCP tools: finance_pod_withdrawals_table (सिर्फ़ पढ़ना), finance_retry_withdrawal_payout (बदलाव)
+सैंपल प्रॉम्प्ट: "Which withdrawal payouts failed this week? Retry nothing until I confirm."
+
+#Duncit #Finance #withdrawals #payoutstatus #retry #MCP

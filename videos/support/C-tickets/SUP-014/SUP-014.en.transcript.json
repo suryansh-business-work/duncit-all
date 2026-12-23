@@ -1,0 +1,63 @@
+{
+  "id": "SUP-014",
+  "lang": "en",
+  "duration": 109.73,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 18.71,
+      "text": "Open any ticket and you see the ticket page. At the top left is the ticket number and subject. On the right are the priority and status boxes, and below them the info panel."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.37,
+      "end": 28.58,
+      "text": "An agent needs the full context before answering: who wrote, what they wrote, what was already said, and how the last ticket ended."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.24,
+      "end": 37.14,
+      "text": "Any agent or manager opening a ticket sees this page. Opening it also marks the ticket as read for the team."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.8,
+      "end": 57.33,
+      "text": "The chips show the status, the priority and the category, and the payment ID when the member attached one. The Ticket raised by card has the member, the contact details with Verified chips, the location, the join date and the user ID. Personal details are blurred in this video."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 57.99,
+      "end": 75.18,
+      "text": "View in Admin opens this member in the Admin portal in a new tab. I will only point at it. The conversation sits on the left: a day separator, one bubble for the member and one for the agent, and a centred system note when the ticket changed state."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 75.83,
+      "end": 87.84,
+      "text": "On resolved and closed tickets the member can leave feedback, a rating and a comment, shown in a panel above the thread. A notice at the bottom tells you whether the ticket is read-only."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 88.5,
+      "end": 103.48,
+      "text": "With MCP, support ticket reads everything on this page. Unlike the portal, reading with MCP does not mark the ticket as read. Support mark ticket read does that, and then the member sees the Seen tick."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 105.13,
+      "end": 106.71,
+      "text": "Thanks for watching."
+    }
+  ]
+}

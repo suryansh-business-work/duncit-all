@@ -1,0 +1,17 @@
+Learning जोड़ना, part 1: video और thumbnail
+
+New learning dialog का बायाँ हिस्सा media के लिए है। आप देखेंगे कि Choose video बटन, उसके नीचे लिखी सीमाएँ, thumbnail picker, और ये सीमाएँ कहाँ से आती हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:28 आप क्या कर सकते हैं
+1:01 MCP से कैसे करें
+1:16 समापन
+
+MCP tools: support_create_tutorial (बदलाव), uploads_upload_file (बदलाव)
+सैंपल प्रॉम्प्ट: "Upload this video and thumbnail and create a Draft Learning with them. Ask me for title and topic."
+
+#Duncit #Support #Learnings #addlearning #videoupload #thumbnail

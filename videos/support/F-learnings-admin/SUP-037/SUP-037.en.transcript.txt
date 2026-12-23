@@ -1,0 +1,21 @@
+Learnings Settings, part 2: member actions
+SUP-037 · EN
+
+[0:05] What it is
+What members can do is a card of seven switches. Each one adds or removes one action on a Learning in the app and on mobile web.
+
+[0:15] Why it exists
+These choices are made here, not in code. Switching one off hides it in the app and on mobile web, and the server refuses it too, so it cannot be done by another route.
+
+[0:27] Who uses it
+The Support manager decides. Members feel it as buttons that appear or disappear under a video.
+
+[0:35] What you can do
+Share with a tracked link, Save learnings, Helpful or not helpful, Comment, Report a video and See a video numbers are on here. Download the video is off.
+Comment lets members write under a video, and Report a video lets them flag one. The Support portal has no comment moderation screen, which the MCP track covers. I do not touch any switch.
+
+[1:03] Do it with MCP
+With MCP, support tutorial settings tells you which actions are on. Support update tutorial settings changes them, and that affects every member, so the assistant asks you in the chat first.
+
+[1:19] Outro
+Thanks for watching.

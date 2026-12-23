@@ -1,0 +1,168 @@
+{
+  "id": "PAR-009",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल टूर और MCP ट्रैक"
+  },
+  "order": 9,
+  "language": "hi",
+  "summary": "सिर्फ़ Partner Brand: एक prompt जो shipment वाले orders और decision वाले returns की list देता है, और return सिर्फ़ आपकी हाँ के बाद approve करता है। ecomm.duncit.com store नहीं।",
+  "covers": [
+    {
+      "topic": "What the orders and returns desk is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: two pages in one question",
+      "start": 16.6,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: brand managers",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Brand Orders",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "Product Returns",
+      "start": 53.7,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: partner_brand_brand_product_orders_table, partner_brand_pod_shop_returns_table, partner_brand_approve_pod_shop_return",
+      "start": 69.8,
+      "time": "1:09",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 98.17,
+  "title": "Flagship prompt: brand के orders और returns",
+  "description": "सिर्फ़ Partner Brand: एक prompt जो shipment वाले orders और decision वाले returns की list देता है, और return सिर्फ़ आपकी हाँ के बाद approve करता है। ecomm.duncit.com store नहीं।",
+  "labels": [
+    "Partners App",
+    "MCP",
+    "Partner Brand",
+    "orders",
+    "returns"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.3,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.1,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 36.21,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 69.51,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 93.26,
+      "time": "1:33",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "partner_brand_brand_product_orders_table",
+      "mode": "R"
+    },
+    {
+      "name": "partner_brand_pod_shop_returns_table",
+      "mode": "R"
+    },
+    {
+      "name": "partner_brand_approve_pod_shop_return",
+      "mode": "W+C"
+    }
+  ],
+  "mcp_sample_prompt": "Which orders need booking, and which returns wait for me?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "PAR-009.hi.1080p.mp4",
+    "PAR-009.hi.720p.mp4",
+    "PAR-009.hi.480p.mp4",
+    "PAR-009.hi.360p.mp4",
+    "PAR-009.hi.srt",
+    "PAR-009.hi.vtt",
+    "PAR-009.hi.transcript.txt",
+    "PAR-009.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-009.hi.1080p.mp4",
+      "bytes": 11135452
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-009.hi.720p.mp4",
+      "bytes": 5380622
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-009.hi.480p.mp4",
+      "bytes": 3099188
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-009.hi.360p.mp4",
+      "bytes": 2045938
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T10:10:43.097Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track"
+}

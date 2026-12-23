@@ -1,0 +1,56 @@
+{
+  "id": "FIN-006",
+  "lang": "en",
+  "duration": 111.88,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 6.4,
+      "end": 17.34,
+      "text": "This is the Finance Dashboard, the home screen of the portal. It shows six money cards for the current month, and a welcome area you can arrange the way you like."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18,
+      "end": 28.25,
+      "text": "Why does it exist? One glance tells you how healthy the money side is, before you open any queue and start working through payouts or refunds."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.9,
+      "end": 37.41,
+      "text": "Who uses it? Finance managers, usually first thing in the morning, and founders when they review the business with the team."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.07,
+      "end": 70.06,
+      "text": "Now the cards. Total collected is the gross amount customers paid. Duncit revenue is what Duncit keeps. GST collected is tax that goes to the government. Pending payouts are approved but not yet paid, and completed payouts are already paid. Pod expenses are costs booked against pods. Under each number, a line compares it with last month. For expenses, a rise counts as bad news."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 70.71,
+      "end": 82.14,
+      "text": "At the top right, Download saves the page, and Customise layout lets you drag and resize the widgets. Below the cards you also see your own account details."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 82.8,
+      "end": 102.33,
+      "text": "The MCP way: ask Claude or ChatGPT to show this month's Finance KPIs against last month and flag anything that got worse. The assistant runs finance_finance_dashboard_stats. It only reads, and the answer carries the same numbers as these six cards."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 103.99,
+      "end": 110.98,
+      "text": "Next, Startup Dashboard: founder KPIs and date range. Thanks for watching."
+    }
+  ]
+}

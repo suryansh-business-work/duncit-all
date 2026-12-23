@@ -1,0 +1,56 @@
+{
+  "id": "MKT-014",
+  "lang": "en",
+  "duration": 106.55,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.32,
+      "text": "The Accounts tab of Social Accounts has one card per network. Connect signs a brand account in through that network's own consent screen."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.98,
+      "end": 24.48,
+      "text": "Why? Without a connected account nothing can be published, no DM or comment comes in, and no numbers sync."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.14,
+      "end": 32.15,
+      "text": "A manager connects the accounts once. After that the whole team publishes and replies through them."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.81,
+      "end": 56.01,
+      "text": "Connect another adds one more account. When two apps can bring it, for example the Instagram app or the Meta app that brings a Page with its Instagram, a menu asks which one, so the account posts and messages through that app. Picking one opens the network's consent screen, which is yours to do. We close the menu here."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 56.66,
+      "end": 70.05,
+      "text": "After the consent screen you come back to a picker: tick which Pages or accounts to add, and only those come in. A network with no app shows Not set up yet, with a link straight to Integrations."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 70.71,
+      "end": 97.36,
+      "text": "With MCP, ask: which networks are connected and which still need an account? The assistant reads marketing_social_providers and marketing_social_accounts. marketing_social_connect_url only returns a link that you open, marketing_social_pending_connection reads the picker, and marketing_complete_social_connection finishes it. The consent itself is always yours."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 99.01,
+      "end": 105.65,
+      "text": "Next, Account health, sync now, owner and disconnect. Thanks for watching."
+    }
+  ]
+}

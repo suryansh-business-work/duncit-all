@@ -1,0 +1,170 @@
+{
+  "id": "CRM-002",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal and MCP track"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Header search, Apps drawer, Appearance (light, dark, colours), staff chat, account menu, and mcp_whoami for the signed-in identity.",
+  "covers": [
+    {
+      "topic": "Header bar: what is in it",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Header search: jump to any page",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Apps drawer: File Manager, Chat, Jump to Portal, Ask Bot",
+      "start": 49.6,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "Appearance: light, dark and colour themes",
+      "start": 62.1,
+      "time": "1:02",
+      "seg": "s06"
+    },
+    {
+      "topic": "Staff chat icon and account menu (Profile, Logout)",
+      "start": 79.1,
+      "time": "1:19",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: who am I signed in as (mcp_whoami)",
+      "start": 92.5,
+      "time": "1:32",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 113.87,
+  "title": "CRM shell tools: search, apps drawer, theme, staff chat and account menu",
+  "description": "The bar along the top of every CRM page: the global search that jumps to any page, the Apps drawer with File Manager, staff chat, Jump to Portal and Ask Bot, the Appearance panel for light, dark and eight colours, the staff chat icon, and the account menu with Profile and Logout. Your email is blurred. The video ends with the one MCP tool that tells you who you are signed in as.",
+  "labels": [
+    "CRM",
+    "shell",
+    "header",
+    "search",
+    "apps drawer",
+    "theme",
+    "appearance",
+    "staff chat",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.34,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 29.49,
+      "time": "0:29",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.95,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 92.21,
+      "time": "1:32",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 105.45,
+      "time": "1:45",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Who am I signed in as, and what can I do?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-002.en.1080p.mp4",
+    "CRM-002.en.720p.mp4",
+    "CRM-002.en.480p.mp4",
+    "CRM-002.en.360p.mp4",
+    "CRM-002.en.srt",
+    "CRM-002.en.vtt",
+    "CRM-002.en.transcript.txt",
+    "CRM-002.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-002.en.1080p.mp4",
+      "bytes": 12003073
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-002.en.720p.mp4",
+      "bytes": 6030374
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-002.en.480p.mp4",
+      "bytes": 3526386
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-002.en.360p.mp4",
+      "bytes": 2318122
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only; the signed-in email is blurred. Only opening panels and choosing a theme were done; Logout is only pointed at, never clicked.",
+    "needs_decision: the plan lists a language switch in the header. On production the header and account menu have no language switch, so the video does not show one. See S-018."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:25:19.804Z",
+  "playlist_dir": "A-portal-and-mcp-track"
+}

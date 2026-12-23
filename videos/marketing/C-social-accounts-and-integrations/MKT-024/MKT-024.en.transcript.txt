@@ -1,0 +1,21 @@
+Posts and Monitoring: synced posts, comments and AI sentiment
+MKT-024 · EN
+
+[0:05] What it is
+Posts lists every post from your connected accounts. Monitoring lists the comments on them that need a look.
+
+[0:13] Why it exists
+Why? You see which posts worked against the account's average, and what people said under them.
+
+[0:21] Who uses it
+The content team uses it for the weekly content review.
+
+[0:25] What you can do
+Each row has the caption, account, network, date, likes, comments, shares, views, engagement, engagement rate and an AI score. Open a post to see how it did against the account's average, its comments, and ask the AI why. Asking the AI uses credits, so we only look.
+Monitoring shows Needs attention first, or all comments. Each has the AI's verdict, severity, why, sentiment, the account and network, and Review to mark it handled. Analyse pending sends unread comments to the AI. Nothing needs attention right now.
+
+[1:09] Do it with MCP
+With MCP, ask: analyse last week's posts and list negative comments. The assistant reads marketing_social_posts_table, marketing_social_post and marketing_social_comments_table. marketing_analyze_social_post and marketing_analyze_social_comments use AI, and marketing_review_social_comment marks a comment reviewed.
+
+[1:34] Outro
+Next, Social Analytics: followers, engagement, best day and hour. Thanks for watching.

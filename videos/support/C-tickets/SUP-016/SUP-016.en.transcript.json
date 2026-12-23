@@ -1,0 +1,56 @@
+{
+  "id": "SUP-016",
+  "lang": "en",
+  "duration": 101.83,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 17.76,
+      "text": "In the ticket header there are two boxes: Priority and Status. Next to them is an icon: Resolve while a ticket is open, Re-open once it is resolved or closed."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.41,
+      "end": 27.95,
+      "text": "Status tells the member and the team where the ticket stands. Priority only orders the queue, so the urgent tickets are worked first."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.6,
+      "end": 40.53,
+      "text": "The agent finishing a ticket resolves it. A manager can close it or re-open it if the member writes back. Re-opening is only possible in the window the settings allow."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.18,
+      "end": 58.34,
+      "text": "Open the Priority box and you see High, Medium and Low. Open the Status box and you see Open, Pending, Resolved and Closed. I open both lists and close them again without choosing, because a choice here changes a real ticket."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 59,
+      "end": 77.93,
+      "text": "Resolve asks for a confirmation first. When a ticket is Resolved, the composer is replaced by a notice with a Close button, and Close also asks to confirm. The round arrow icon is Re-open. It is there on this closed ticket, and I only point at it."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 78.58,
+      "end": 95.56,
+      "text": "With MCP there are four write tools: support update ticket priority, support update ticket status, support resolve ticket and support reopen ticket. Each needs a reason, saved in the activity log, and each changes what the member sees."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 97.23,
+      "end": 98.81,
+      "text": "Thanks for watching."
+    }
+  ]
+}

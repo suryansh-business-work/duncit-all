@@ -1,0 +1,21 @@
+Flagship prompt 1: find new leads with AI, review, then add
+CRM-005 · EN
+
+[0:05] What it is
+This is the first of two flagship prompts. You tell your AI assistant to find new leads, it searches the ones you already have, discovers new public ones, and queues them here, in Lead Research, for you to review.
+
+[0:21] Why it exists
+Why this way? New leads never go straight into the CRM. Each one arrives with a quality score and source links, so you decide.
+
+[0:31] Who uses it
+Who uses it? Sales and onboarding people looking for venues, hosts, creators or communities in a city.
+
+[0:40] What you can do
+The Review queue lists what was found. Each row shows the lead type, a quality score with a word like Good or Excellent, a Qualified label, the city, and the origin. AI assistant means it came from an MCP prompt. Status tells you if it is already added.
+Open Discoveries to see each search. A card shows how many leads were found, queued, refused or already queued, and how many searches ran. Show candidates lists them, Run again repeats the search. If a search cannot run, the warning box says why.
+
+[1:21] Do it with MCP
+With MCP, say: search twenty Venue Leads in Gomti Nagar above sixty. The assistant searches your CRM, discovers new ones, checks the job, saves the candidates and records the evidence. Only add_qualified_leads puts them in the CRM, and only after you say yes.
+
+[1:44] Outro
+Next, the second flagship prompt: a morning CRM briefing in one question. Thanks for watching.

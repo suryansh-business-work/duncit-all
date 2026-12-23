@@ -60,9 +60,9 @@ const year = new Date().getFullYear();
 <div class="relative z-10 -mb-12 sm:-mb-14">
   <RibbonMarquee tilt={6} seconds={46} />
 </div>
-<!-- The footer is a panel on the dark matte in both themes; frame-scope hands
-     the shared newsletter, policy strip and social links the dark palette. -->
-<footer class="frame-scope mx-2 overflow-hidden rounded-t-[2rem] bg-frame text-ink sm:mx-4 sm:rounded-t-panel">
+<!-- The footer is a cream panel that follows the theme, like duncit.com's:
+     the shared newsletter, policy strip and social links use the page palette. -->
+<footer class="mx-2 overflow-hidden rounded-t-[2rem] bg-cream text-ink sm:mx-4 sm:rounded-t-panel">
   <!-- Brand and the one thing we ask for, side by side: the address field
        belongs inside the footer instead of a strip bolted above it. -->
   <div class="mx-auto grid max-w-6xl items-start gap-10 px-5 pt-24 pb-12 sm:pt-28 lg:grid-cols-[1fr_1.1fr]" data-reveal>
@@ -98,7 +98,7 @@ const year = new Date().getFullYear();
       {
         navGroups.map((group) => (
           <nav aria-label={group.label} data-reveal>
-            <h3 class="mb-4 font-head text-xs font-extrabold uppercase tracking-[0.14em] text-ink">
+            <h3 class="mb-4 font-head text-xs font-extrabold uppercase tracking-[0.14em] text-primary-strong">
               {group.label}
             </h3>
             <ul class="space-y-1">

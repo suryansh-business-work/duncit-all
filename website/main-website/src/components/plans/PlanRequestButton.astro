@@ -1,0 +1,23 @@
+---
+// "Contact for purchase" for one plan: opens the page's PlanRequestDialog with the plan chosen.
+import type { VenuePlanKey } from '@duncit/utils';
+import { getTranslator } from '../../lib/i18n';
+
+interface Props {
+  plan: VenuePlanKey;
+  class?: string;
+}
+
+const { plan, class: className = '' } = Astro.props;
+const { t } = await getTranslator();
+---
+
+<button
+  type="button"
+  data-plan-request={plan}
+  aria-haspopup="dialog"
+  class={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border-2 border-ink px-6 py-3 font-head text-base font-bold text-ink transition duration-300 ease-soft hover:bg-ink hover:text-cream focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary ${className}`}
+>
+  <i class="fa-solid fa-headset text-sm" aria-hidden="true"></i>
+  {t('website.main.planRequest.open')}
+</button>

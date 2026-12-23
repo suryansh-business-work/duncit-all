@@ -1,0 +1,63 @@
+{
+  "id": "CRM-016",
+  "lang": "en",
+  "duration": 101.9,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.62,
+      "text": "This is the New Venue Lead form. It has fifteen sections. In this video we cover the first four: Details, Location, Contacts and Suitability."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.28,
+      "end": 25.32,
+      "text": "A clean record starts here: the right category, a place on the map, and a contact someone can reach."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.98,
+      "end": 30.71,
+      "text": "Sales or onboarding staff who found a venue on a visit or a call."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.37,
+      "end": 45.28,
+      "text": "Section one, Venue Details. Super Category, Venue Name and Venue Type are required, marked with a star. Then indoor or outdoor, a description and the minimum and maximum capacity."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.95,
+      "end": 60.14,
+      "text": "Section two, Location. City and Full Address are required. Add the area, a landmark, and a Google Maps link or coordinates so the venue lands on the map and shows up in Nearby search."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 60.79,
+      "end": 72.87,
+      "text": "Section three, Contacts: a name, a role, a mobile number, a WhatsApp number and an email. Section four, Event Suitability, says what kinds of events the venue suits."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 73.53,
+      "end": 94.54,
+      "text": "With MCP, ask the assistant to add a venue lead. It reads the allowed values with crm_crm_lead_config and crm_crm_dynamic_fields, then crm_create_venue_lead creates it. That one writes, so it asks for a reason, and it follows the same required fields as this form."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 96.2,
+      "end": 101,
+      "text": "Next, the second half of the form. Thanks for watching."
+    }
+  ]
+}

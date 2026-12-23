@@ -1,0 +1,56 @@
+{
+  "id": "MKT-020",
+  "lang": "en",
+  "duration": 110.67,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 21.2,
+      "text": "The Publishing Guard is a safety limit on what may be posted. Every post is checked against it before it can be scheduled or sent, whoever writes it: a person, a campaign, a Pod promotion, an agent or MCP."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21.87,
+      "end": 32.11,
+      "text": "Why? So that one mistake, or one runaway automation, cannot flood the brand's feeds with repeats. Drafts are never held up."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 32.77,
+      "end": 39.61,
+      "text": "Only managers see the Guard. They set the limits once, and use the stop during an incident."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.27,
+      "end": 61.89,
+      "text": "The emergency stop says whether publishing is running. To stop it, write why, up to three hundred characters, and the team sees that reason while publishing is stopped. While stopped, scheduled posts are refused until someone starts it again. We are on the live portal, so we do not press it."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 62.54,
+      "end": 81.82,
+      "text": "The limits: posts per account in any twenty-four hours; minutes between two posts, where Pod promotion needs zero because it posts every pod of a day at the same hour; days to look for copies of the same picture or video; and how alike two captions may be. Save limits stores them."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 82.47,
+      "end": 101.63,
+      "text": "With MCP, ask: is publishing stopped, and what are the limits? The assistant reads marketing_social_publish_guard. marketing_save_social_publish_guard and marketing_set_social_publishing_stopped both change publishing for everyone, so each asks you to confirm."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 103.29,
+      "end": 109.77,
+      "text": "Next, Social Intelligence: look up a public profile. Thanks for watching."
+    }
+  ]
+}

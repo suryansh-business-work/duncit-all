@@ -2,13 +2,14 @@
  * duncit.com's common video player: a `<video>` with its own controls on the
  * shared core in @duncit/utils, so it behaves like the Learnings players in
  * mWeb and the app — play/pause, back/forward, a seek bar with the loaded part
- * and the time under the pointer, volume, speed, English/Hindi subtitles, full
- * screen, picture-in-picture where the browser has it, keyboard shortcuts,
+ * and the time under the pointer, volume, speed, the spoken language,
+ * English/Hindi subtitles, full screen, picture-in-picture where the browser has it, keyboard shortcuts,
  * and share/download buttons the page switches on.
  */
 import { interpolate } from '@duncit/i18n';
 import { formatTutorialDuration, PLAYBACK_RATES, seekBy, stepPlaybackRate, TUTORIAL_SEEK_STEP } from '@duncit/utils';
 import { el, icon } from '../survey/dom';
+import { createAudioLanguage } from './audio';
 import { createCaptions } from './captions';
 import { controlButton, relabel, type PlayerCopy, type PlayerHooks, type PlayerSource } from './dom';
 import { handlePlayerKey } from './keyboard';
@@ -31,7 +32,7 @@ const warn = (where: string) => (error: unknown) => console.warn(where, error);
 
 export function createPlayer(mount: HTMLElement, copy: PlayerCopy, hooks: PlayerHooks): VideoPlayer {
   const video = el('video', { class: 'block aspect-video w-full bg-frame object-contain', attrs: { playsinline: true, preload: 'metadata' } });
-  const root = el('div', { class: 'group relative overflow-hidden rounded-card bg-frame shadow-lift focus-visible:outline-3 focus-visible:outline-primary', attrs: { tabindex: 0, role: 'region' } });
+  const root = el('div', { class: 'group @container relative overflow-hidden rounded-card bg-frame shadow-lift focus-visible:outline-3 focus-visible:outline-primary', attrs: { tabindex: 0, role: 'region' } });
   const captions = createCaptions(copy);
   const seek = createSeekBar(video, copy.seek);
   const volume = createVolume(video, copy);
@@ -47,6 +48,23 @@ export function createPlayer(mount: HTMLElement, copy: PlayerCopy, hooks: Player
     video.playbackRate = rate;
   });
   speed.setOptions(PLAYBACK_RATES.map((rate) => ({ value: rate, label: rate === 1 ? copy.normalSpeed : `${rate}×` })), 1);
+  let resume: { at: number; playbackRate: number } | null = null;
+  /** The same video in another language takes over at the same second, still playing if it was. */
+  const switchTo = (src: string) => {
+    const { paused, playbackRate } = video;
+    // A second tap before the first recording is ready keeps the place noted then.
+    resume ??= { at: video.ended ? 0 : video.currentTime, playbackRate };
+    error.hidden = true;
+    video.src = src;
+    if (!paused) video.play().catch(warn('video did not start'));
+  };
+  video.addEventListener('loadedmetadata', () => {
+    if (!resume) return;
+    video.currentTime = resume.at;
+    video.playbackRate = resume.playbackRate;
+    resume = null;
+  });
+  const audio = createAudioLanguage(copy, switchTo);
   const shareButton = controlButton(copy.share, 'fa-share-nodes');
   const downloadButton = controlButton(copy.download, 'fa-download');
   const pipButton = controlButton(copy.pip, 'fa-clone');
@@ -116,15 +134,17 @@ export function createPlayer(mount: HTMLElement, copy: PlayerCopy, hooks: Player
     relabel(fullButton, full ? copy.exitFullscreen : copy.fullscreen, full ? 'fa-compress' : 'fa-expand');
   });
 
-  const bar = el('div', { class: 'absolute inset-x-0 bottom-0 bg-linear-to-t from-frame/90 to-transparent px-3 pt-8 pb-2' }, [
+  // In a narrow player (a phone) the controls sit under the picture, on two lines, so none is cut off and none covers it; a player 40rem wide or more has them over its foot.
+  const bar = el('div', { class: 'relative px-3 pt-2 pb-2 @min-[40rem]:absolute @min-[40rem]:inset-x-0 @min-[40rem]:bottom-0 @min-[40rem]:bg-linear-to-t @min-[40rem]:from-frame/90 @min-[40rem]:to-transparent @min-[40rem]:pt-8' }, [
     seek.element,
-    el('div', { class: 'flex items-center gap-0.5' }, [
+    el('div', { class: 'flex flex-wrap items-center gap-0.5 @min-[40rem]:flex-nowrap' }, [
       playButton,
       backButton,
       forwardButton,
       volume.element,
       time,
       el('span', { class: 'flex-1' }),
+      audio.button,
       speed.root,
       captions.menu.root,
       shareButton,
@@ -133,13 +153,14 @@ export function createPlayer(mount: HTMLElement, copy: PlayerCopy, hooks: Player
       fullButton,
     ]),
   ]);
-  root.append(video, captions.overlay, bigPlay, error, bar);
+  root.append(el('div', { class: 'relative' }, [video, captions.overlay, bigPlay, error]), bar);
   mount.replaceChildren(root);
 
   const load = (source: PlayerSource) => {
     currentId = source.id;
+    resume = null;
     error.hidden = true;
-    video.src = source.src;
+    video.src = audio.open(source.src, source.spoken);
     video.poster = source.poster;
     root.setAttribute('aria-label', interpolate(copy.label, { title: source.title }));
     captions.setTracks([]);

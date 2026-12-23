@@ -1,0 +1,160 @@
+{
+  "id": "CRM-028",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "लीड के अंदर (डिटेल पेज)"
+  },
+  "order": 16,
+  "language": "hi",
+  "summary": "लीड पेज का हीरो कार्ड, स्टैट टाइल और टैब बार, और लीड पढ़ने के MCP tool।",
+  "covers": [
+    {
+      "topic": "लीड पेज: हीरो और टाइल",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "टैब बार",
+      "start": 36.2,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "टैब पते से चुने जाते हैं",
+      "start": 49.7,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: लीड का सारांश",
+      "start": 60.4,
+      "time": "1:00",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 81.23,
+  "title": "लीड डिटेल पेज: हीरो, टाइल और टैब",
+  "description": "एक लीड का पूरा पेज: स्टेज, क्वालिटी रिंग और एक्शन वाला हीरो कार्ड, स्टैट टाइल, और पता-आधारित टैब बार। एक मौजूदा venue lead सिर्फ़ देखने के लिए दिखाई गई है।",
+  "labels": [
+    "CRM",
+    "Lead detail",
+    "tabs",
+    "hero",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 23.56,
+      "time": "0:23",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 31.06,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 35.88,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 60.14,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 74.35,
+      "time": "1:14",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_venue_lead",
+      "mode": "R"
+    },
+    {
+      "name": "crm_host_lead",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Summarise this lead: stage, priority, next follow-up.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-028.hi.1080p.mp4",
+    "CRM-028.hi.720p.mp4",
+    "CRM-028.hi.480p.mp4",
+    "CRM-028.hi.360p.mp4",
+    "CRM-028.hi.srt",
+    "CRM-028.hi.vtt",
+    "CRM-028.hi.transcript.txt",
+    "CRM-028.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-028.hi.1080p.mp4",
+      "bytes": 13519404
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-028.hi.720p.mp4",
+      "bytes": 6002961
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-028.hi.480p.mp4",
+      "bytes": 3227113
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-028.hi.360p.mp4",
+      "bytes": 2050042
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0: anchor \"lead\" not found in the hi narration",
+      "s04#3: anchor \"Reminders\" not found in the hi narration",
+      "s05#0: anchor \"Quality Score\" not found in the hi narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T04:00:42.735Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

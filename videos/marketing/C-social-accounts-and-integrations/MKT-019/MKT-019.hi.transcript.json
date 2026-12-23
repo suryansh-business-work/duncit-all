@@ -1,0 +1,56 @@
+{
+  "id": "MKT-019",
+  "lang": "hi",
+  "duration": 93.25,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 11.7,
+      "text": "Profile Links, Duncit की अपनी profiles की official list है, हर network की एक।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.36,
+      "end": 23.66,
+      "text": "क्यों? किसी network को on करें और उसका icon एक मिनट में हर Duncit website, apps और portals पर दिखता है। एक बदलाव, हर जगह।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.32,
+      "end": 28.52,
+      "text": "इसे सिर्फ़ Super Admins और Marketing Managers बदल सकते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.18,
+      "end": 46.33,
+      "text": "हर network के लिए: एक Show switch, profile link, जो उसी network की site पर पूरा link होना चाहिए, और hover text जो icon पर pointer रखने पर दिखता है, अस्सी characters तक। खाली hover text होने पर Follow Duncit on उस network दिखता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.99,
+      "end": 67.38,
+      "text": "ऊपर का preview icons को वैसे ही दिखाता है जैसे visitors देखते हैं; hover text के लिए किसी पर pointer रखें। नीचे Instagram, YouTube, Threads, X, Snapchat, LinkedIn और WhatsApp हैं। Save इसे हर जगह लागू करता है, इसलिए हम इसे यहाँ नहीं दबाते।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 68.03,
+      "end": 84.59,
+      "text": "MCP से पूछिए: अभी के brand social links दिखाओ। असिस्टेंट marketing_brand_social_link_settings पढ़ता है। marketing_save_brand_social_links हर site और app बदल देता है, इसलिए यह पहले आपसे confirm माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 86.26,
+      "end": 92.35,
+      "text": "अगले वीडियो में Publishing Guard: limits और emergency stop। धन्यवाद।"
+    }
+  ]
+}

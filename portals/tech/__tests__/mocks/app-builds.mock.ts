@@ -23,6 +23,7 @@ export const appStoreRelease = (over: Partial<AppBuildAppStoreRelease> = {}): Ap
   asc_build_id: 'asc-1',
   version_id: 'v1',
   error: '',
+  steps: [],
   by: 'ops@example.test',
   started_at: '2026-01-01T10:10:00.000Z',
   finished_at: '2026-01-01T10:12:00.000Z',

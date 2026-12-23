@@ -1,0 +1,20 @@
+Payment Logs: totals, columns and filters
+FIN-018 · EN
+
+[0:05] What it is
+This is Payment Logs. It lists every payment on Duncit, newest first, and at the top it adds up the money for you.
+
+[0:14] Why it exists
+Why does it exist? It answers two questions fast: how much did we collect, and which payment is this one a customer is asking about.
+
+[0:25] Who uses it
+The finance team and the support team use it every day. Reading is open to analysts too.
+
+[0:32] What you can do
+Start with the cards. Successful Payments is the count. Gross is everything customers paid. Platform Fees is what Duncit charged as fees. GST Collected is tax, not revenue. And Smart Incentive discounts is the value of discounts given. These numbers are worked out on the server, so they cover all payments, not only the rows on this page. Now the table. When is the time. Customer and Description say who bought what. Total is the amount, Status says Pending, Paid, Failed or Refunded, and the IDs column gives the Razorpay and Duncit references. Click a row, and the payment opens in full.
+
+[1:21] Do it with MCP
+The MCP way: ask Claude to show the successful payments of the last seven days with total gross, fees and GST. It uses finance_payments_table and finance_payment_totals, both read only, and the totals match the cards on this page.
+
+[1:40] Outro
+Next, Payment Logs: export a PDF and download an invoice. Thanks for watching.

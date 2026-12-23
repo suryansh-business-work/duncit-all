@@ -1,0 +1,56 @@
+{
+  "id": "PAR-004",
+  "lang": "hi",
+  "duration": 96.52,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.28,
+      "text": "यह Club Admin Studio है, उन लोगों की जगह जो Duncit clubs चलाते हैं। इसके options चार groups में हैं: Insights, Clubs, Requests और Finance।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.94,
+      "end": 28.57,
+      "text": "यह क्यों है? एक club के कई pods और hosts होते हैं। एक studio club के numbers, pods, hosts और AI checks को साथ रखता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.24,
+      "end": 38.87,
+      "text": "Club admins इसे इस्तेमाल करते हैं, अक्सर एक साथ कई clubs के लिए। हर पेज सिर्फ़ वही clubs दिखाता है जिनके आप admin हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.53,
+      "end": 55.61,
+      "text": "Your Clubs हर club को followers और pods के साथ दिखाता है। किसी club को खोलिए, वहाँ उसके pods, hosts, WhatsApp panel और club editor मिलते हैं। ये detail पेज Your Clubs से खुलते हैं, sidebar से नहीं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 56.26,
+      "end": 76.01,
+      "text": "Options पर वापस, Pod Monitoring दिखाता है कि AI ने pod edits में क्या देखा। Auto Pods में ready-made pods हैं जिन्हें आपके clubs claim कर सकते हैं, और Change Requests में date, time या venue के बदलाव हैं जो आपका इंतज़ार कर रहे हैं। Withdrawal, Finance में है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 76.66,
+      "end": 90.26,
+      "text": "MCP से पूछिए: मेरे clubs उनके followers और pods के साथ दिखाओ। Assistant clubs my admin clubs table चलाता है, जो सिर्फ़ पढ़ता है, और Your Clubs जैसी ही rows लौटाता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 91.92,
+      "end": 94.02,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

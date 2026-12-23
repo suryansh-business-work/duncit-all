@@ -1,0 +1,26 @@
+---
+// The four steps from signing up to using a venue plan, numbered cards in a row.
+// On the plans page and on duncit.com/solutions; the words are the shared `venuePlans.page.steps.*`.
+import { getTranslator } from '../../lib/i18n';
+
+const { t } = await getTranslator();
+const steps = (['register', 'choose', 'pay', 'start'] as const).map((key, index) => ({
+  number: index + 1,
+  title: t(`venuePlans.page.steps.${key}.title`),
+  text: t(`venuePlans.page.steps.${key}.text`),
+}));
+---
+
+<ol data-reveal-group class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+  {
+    steps.map((step) => (
+      <li data-reveal class="flex h-full flex-col gap-3 rounded-card border border-line bg-surface p-6 shadow-soft">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink font-head font-extrabold text-cream" aria-hidden="true">
+          {step.number}
+        </span>
+        <h3 class="font-head text-lg font-extrabold tracking-tight text-ink">{step.title}</h3>
+        <p class="text-[0.95rem] leading-relaxed text-ink-soft">{step.text}</p>
+      </li>
+    ))
+  }
+</ol>

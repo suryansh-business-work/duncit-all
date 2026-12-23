@@ -93,6 +93,8 @@ describe('a new learning', () => {
       topic: 'joining',
       language: 'en',
       video_url: 'https://ik.imagekit.io/duncit/new.mp4',
+      // A new Learning has no recording in the other language yet.
+      audio_versions: [],
       thumbnail_url: 'https://ik.imagekit.io/duncit/new.jpg',
       duration_sec: 65,
       status: 'DRAFT',

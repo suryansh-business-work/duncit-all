@@ -1,0 +1,21 @@
+Flagship prompt: venue owner morning brief
+PAR-008 · EN
+
+[0:05] What it is
+This is a one-sentence morning brief for venue owners. One prompt reads the same facts you would otherwise collect from four pages of Venue Studio.
+
+[0:16] Why it exists
+Why? Every morning an owner checks the dashboard, the requests, the pods and the earnings. That is five pages before the first coffee.
+
+[0:27] Who uses it
+Venue owners and managers with one or more venues use it.
+
+[0:32] What you can do
+Here are the four sources. The dashboard shows bookings and earnings. Workshop and Event Requests shows what waits for an answer.
+Pods at Your Venue lists upcoming, current and past pods, and Venue Earnings shows what is pending and paid. The brief reads all four and answers in a few lines. If you then ask it to accept something, it waits for your yes.
+
+[1:00] Do it with MCP
+Ask: give me today's brief for my venues. The assistant calls venues venue slot request count, venues my venue upcoming bookings, venues venue pods summary and finance my venue earnings summary. All four only read.
+
+[1:18] Outro
+Thanks for watching.

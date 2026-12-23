@@ -1,0 +1,89 @@
+1
+00:00:05,855 --> 00:00:08,530
+Learning insights is the analytics page.
+
+2
+00:00:09,205 --> 00:00:13,373
+At the top there are two filters,
+one for the video and one for the number
+
+3
+00:00:13,393 --> 00:00:16,755
+of days, and below them ten cards with
+numbers.
+
+4
+00:00:17,560 --> 00:00:21,728
+You learn what members actually watch,
+how many finish a video,
+
+5
+00:00:21,748 --> 00:00:26,335
+and which ones they find helpful,
+so the next recording is a better one.
+
+6
+00:00:27,132 --> 00:00:30,057
+The Support manager looks at it every
+week.
+
+7
+00:00:30,853 --> 00:00:33,703
+Plays counts members who started a video.
+
+8
+00:00:34,366 --> 00:00:36,516
+Views are the plays that counted.
+
+9
+00:00:37,166 --> 00:00:40,316
+Members who watched is the unique number
+of people.
+
+10
+00:00:41,003 --> 00:00:44,853
+Watched to the end is the share of plays
+that reached the finish.
+
+11
+00:00:45,658 --> 00:00:50,013
+The second row has likes,
+comments, saves, shares with the clicks on
+
+12
+00:00:50,033 --> 00:00:54,658
+shared links, downloads,
+and found it helpful as a percentage.
+
+13
+00:00:55,320 --> 00:00:59,725
+The Days filter offers seven,
+twenty eight, ninety and three hundred
+
+14
+00:00:59,745 --> 00:01:03,320
+sixty five days, and your choice stays in
+the address.
+
+15
+00:01:04,123 --> 00:01:09,816
+With MCP, support tutorial insights
+returns the same cards for any date range,
+
+16
+00:01:09,836 --> 00:01:12,286
+written as year, month,
+day.
+
+17
+00:01:12,961 --> 00:01:16,261
+Support tutorial stats gives the reach
+numbers.
+
+18
+00:01:16,923 --> 00:01:18,373
+Both only read.
+
+19
+00:01:20,177 --> 00:01:21,615
+Thanks for watching.

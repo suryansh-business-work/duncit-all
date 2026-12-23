@@ -1,0 +1,21 @@
+Account health, sync now, owner और disconnect
+MKT-015 · HI
+
+[0:05] यह क्या है
+हर connected account की एक status line है: followers, आखिरी बार कब sync हुआ, किस app से आया, उसका owner, और उसका connection आखिरी बार कब check हुआ।
+
+[0:17] यह क्यों है
+क्यों? जब connection expire होता है, scheduled posts चुपचाप जाना बंद कर देते हैं। Status line और owner को आने वाला reminder email इसे पहले पकड़ लेते हैं।
+
+[0:30] कौन इस्तेमाल करता है
+Manager हफ़्ते में एक बार यहाँ देखता है, और जब भी कोई post fail हो।
+
+[0:36] आप क्या कर सकते हैं
+Sync now account के posts, comments और messages तुरंत दोबारा पढ़ता है, scheduled sync का इंतज़ार किए बिना। उसके बगल में Reconnect उसी account को दोबारा sign in करता है जब उसका connection खत्म होने वाला हो।
+Set owner वह teammate चुनता है जिसे expiry reminders मिलते हैं। Open on network, Instagram या Facebook पर profile खोलता है। Disconnect एक confirm के बाद account हटा देता है, और उसके scheduled posts रुक जाते हैं। यहाँ हम सिर्फ़ उस पर pointer रखते हैं।
+
+[1:11] MCP से कैसे करें
+MCP से पूछिए: किन accounts पर ध्यान चाहिए और हर token कब expire होगा? marketing_social_accounts इसे पढ़ता है। marketing_sync_social_account network तक जाता है, marketing_set_social_account_owner owner बदलता है, और marketing_disconnect_social_account account हटाता है, इसलिए इनमें से हर एक से पहले असिस्टेंट को आपसे पूछना चाहिए।
+
+[1:37] समापन
+अगले वीडियो में Network के लिए Claude Cowork setup guide। धन्यवाद।

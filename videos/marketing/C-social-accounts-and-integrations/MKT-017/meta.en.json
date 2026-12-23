@@ -1,0 +1,166 @@
+{
+  "id": "MKT-017",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Social accounts and integrations"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "Social Accounts › Settings, edited by managers: sync and DM history, AI rating and reply guidelines, linking DMs to leads and who gets new conversations, opt-out keywords, the messaging window, the auto-replies master switch and the webhook URL.",
+  "covers": [
+    {
+      "topic": "What Settings holds: the inbox rules",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one place for sync, AI and opt-outs",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: managers edit, others read",
+      "start": 28.7,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Sync, history, token reminder and AI",
+      "start": 33.8,
+      "time": "0:33",
+      "seg": "s04"
+    },
+    {
+      "topic": "Leads, opt-out keywords, window and auto-replies",
+      "start": 56.3,
+      "time": "0:56",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: read and update social settings",
+      "start": 84.4,
+      "time": "1:24",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 111.17,
+  "title": "Social Settings: sync, AI triage, leads, opt-out keywords, messaging window",
+  "description": "Social Accounts › Settings, edited by managers: sync and DM history, AI rating and reply guidelines, linking DMs to leads and who gets new conversations, opt-out keywords, the messaging window, the auto-replies master switch and the webhook URL.",
+  "labels": [
+    "Marketing",
+    "social settings",
+    "AI triage",
+    "opt-out",
+    "messaging window",
+    "auto-replies"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.91,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.45,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 33.54,
+      "time": "0:33",
+      "title": "What you can do"
+    },
+    {
+      "start": 84.11,
+      "time": "1:24",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 103.48,
+      "time": "1:43",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_settings",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_update_social_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show social settings and list the opt-out keywords.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-017.en.1080p.mp4",
+    "MKT-017.en.720p.mp4",
+    "MKT-017.en.480p.mp4",
+    "MKT-017.en.360p.mp4",
+    "MKT-017.en.srt",
+    "MKT-017.en.vtt",
+    "MKT-017.en.transcript.txt",
+    "MKT-017.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-017.en.1080p.mp4",
+      "bytes": 24856149
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-017.en.720p.mp4",
+      "bytes": 10735985
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-017.en.480p.mp4",
+      "bytes": 5463274
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-017.en.360p.mp4",
+      "bytes": 3343230
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:08:08.474Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

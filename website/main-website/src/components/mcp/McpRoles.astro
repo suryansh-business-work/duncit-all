@@ -1,0 +1,75 @@
+---
+// The four partner connectors on /solutions/mcp, one card each: what the
+// assistant can do there, three things to ask it, and what it costs. The
+// venue's waits for its plan's switch (venue_smart_mcp): "Coming soon" until
+// the site server sees it on (ComingSoon).
+import { VENUE_SMART_FLAGS } from '@duncit/utils';
+import ComingSoon from '../plans/ComingSoon.astro';
+import { getTranslator } from '../../lib/i18n';
+
+const { t } = await getTranslator();
+const roles = [
+  {
+    icon: 'fa-store',
+    name: t('website.mcp.roles.venue.name'),
+    text: t('website.mcp.roles.venue.text'),
+    plan: t('website.mcp.roles.venue.plan'),
+    flag: VENUE_SMART_FLAGS.MCP,
+    prompts: [t('website.mcp.roles.venue.prompt1'), t('website.mcp.roles.venue.prompt2'), t('website.mcp.roles.venue.prompt3')],
+  },
+  {
+    icon: 'fa-user-group',
+    name: t('website.mcp.roles.host.name'),
+    text: t('website.mcp.roles.host.text'),
+    plan: t('website.mcp.roles.host.plan'),
+    prompts: [t('website.mcp.roles.host.prompt1'), t('website.mcp.roles.host.prompt2'), t('website.mcp.roles.host.prompt3')],
+  },
+  {
+    icon: 'fa-people-roof',
+    name: t('website.mcp.roles.club.name'),
+    text: t('website.mcp.roles.club.text'),
+    plan: t('website.mcp.roles.club.plan'),
+    prompts: [t('website.mcp.roles.club.prompt1'), t('website.mcp.roles.club.prompt2'), t('website.mcp.roles.club.prompt3')],
+  },
+  {
+    icon: 'fa-bag-shopping',
+    name: t('website.mcp.roles.brand.name'),
+    text: t('website.mcp.roles.brand.text'),
+    plan: t('website.mcp.roles.brand.plan'),
+    prompts: [t('website.mcp.roles.brand.prompt1'), t('website.mcp.roles.brand.prompt2'), t('website.mcp.roles.brand.prompt3')],
+  },
+];
+---
+
+<ul data-reveal-group class="grid gap-5 md:grid-cols-2">
+  {
+    roles.map((role) => (
+      <li data-reveal class="flex h-full flex-col gap-4 rounded-card border border-line bg-surface p-6 shadow-soft sm:p-7">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-light text-lg text-primary-ink" aria-hidden="true">
+            <i class:list={['fa-solid', role.icon]} />
+          </span>
+          <h3 class="font-head text-xl font-extrabold tracking-tight text-ink">{role.name}</h3>
+        </div>
+        <p class="font-head text-sm font-bold text-ink">
+          {role.plan} {role.flag && <ComingSoon flag={role.flag} />}
+        </p>
+        <div>
+          <h4 class="font-head text-xs font-extrabold tracking-[0.14em] text-ink-soft uppercase">{t('website.mcp.roles.manage')}</h4>
+          <p class="mt-1 text-[0.95rem] leading-relaxed text-ink-soft">{role.text}</p>
+        </div>
+        <div>
+          <h4 class="font-head text-xs font-extrabold tracking-[0.14em] text-ink-soft uppercase">{t('website.mcp.roles.tryAsking')}</h4>
+          <ul class="mt-2 flex flex-col gap-2">
+            {role.prompts.map((prompt) => (
+              <li class="flex items-start gap-2.5 rounded-2xl bg-lilac px-4 py-2.5 text-[0.95rem] font-semibold text-ink">
+                <i class="fa-regular fa-comment mt-1 text-primary-ink" aria-hidden="true" />
+                <q class="not-italic">{prompt}</q>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </li>
+    ))
+  }
+</ul>

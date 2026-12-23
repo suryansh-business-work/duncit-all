@@ -1,0 +1,17 @@
+Failed Payment Detail: evidence, verification and timeline
+
+This video reads a failed payment case from top to bottom: payment and booking facts, the user, the Razorpay error response, the retry info, the buyer evidence, the AI verification fields, the refund, review and resolution blocks, the support ticket and the event timeline. The Re-verify button was only pointed at.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:29 Who uses it
+0:35 What you can do
+1:33 Do it with MCP
+1:48 Outro
+
+MCP tools: finance_failed_payment (read-only), finance_failed_payment_events (read-only), finance_reverify_failed_payment (writes)
+Sample prompt: "Show the event timeline of failed payment <id> and whether Razorpay verification agrees with the buyer."
+
+#Duncit #Finance #failedpayment #evidence #verification #timeline #MCP

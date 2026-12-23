@@ -1,0 +1,155 @@
+{
+  "id": "FIN-034",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "कैंसलेशन और रिफंड"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "User Refund Logs हर वह refund दिखाता है जो ख़रीदार को लौटाया गया: एडमिन कंसोल से, रद्द pod से, या ऐसे backout से जिसकी जगह भर गई। इस वीडियो में कॉलम समझाए गए हैं: Refunded on, When, Customer, Description, Subtotal, Fee, GST, Total, Refund amount, Kind, Reason, Status, Razorpay refund और IDs। नाम और ID ब्लर हैं।",
+  "covers": [
+    {
+      "topic": "लॉग क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "वापस गए पैसे का एक रिकॉर्ड",
+      "start": 20.1,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "अकाउंटेंट और finance स्टाफ़",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "कॉलम पढ़ें",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_user_refunds_table",
+      "start": 76.3,
+      "time": "1:16",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 97.9,
+  "title": "User Refund Logs",
+  "description": "User Refund Logs हर वह refund दिखाता है जो ख़रीदार को लौटाया गया: एडमिन कंसोल से, रद्द pod से, या ऐसे backout से जिसकी जगह भर गई। इस वीडियो में कॉलम समझाए गए हैं: Refunded on, When, Customer, Description, Subtotal, Fee, GST, Total, Refund amount, Kind, Reason, Status, Razorpay refund और IDs। नाम और ID ब्लर हैं।",
+  "labels": [
+    "Finance",
+    "refund logs",
+    "refunds",
+    "razorpay",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.76,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29.92,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 39.47,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.97,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 90.75,
+      "time": "1:30",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_user_refunds_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show refunds paid in the last 7 days with the total refunded.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-034.hi.1080p.mp4",
+    "FIN-034.hi.720p.mp4",
+    "FIN-034.hi.480p.mp4",
+    "FIN-034.hi.360p.mp4",
+    "FIN-034.hi.srt",
+    "FIN-034.hi.vtt",
+    "FIN-034.hi.transcript.txt",
+    "FIN-034.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-034.hi.1080p.mp4",
+      "bytes": 13616046
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-034.hi.720p.mp4",
+      "bytes": 6511470
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-034.hi.480p.mp4",
+      "bytes": 3598705
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-034.hi.360p.mp4",
+      "bytes": 2281705
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:02:32.442Z",
+  "playlist_dir": "F-cancellations-and-refunds"
+}

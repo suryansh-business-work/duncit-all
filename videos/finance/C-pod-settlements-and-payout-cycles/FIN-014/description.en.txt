@@ -1,0 +1,17 @@
+Approve all with a funding note
+
+Approve all payouts approves every pending payout of a pod in one action. This video shows where the button is, explains the funding note that is required when payouts exceed what the pod collected, and the confirmation step. The button was never pressed while recording.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:27 Who uses it
+0:40 What you can do
+1:19 Do it with MCP
+1:40 Outro
+
+MCP tools: finance_approve_pod_payment_release (writes)
+Sample prompt: "Approve all payouts of release <id> with the funding note "Duncit funds the shortfall". Ask me first."
+
+#Duncit #Finance #approveall #fundingnote #paymentrelease #MCP

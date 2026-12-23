@@ -17,6 +17,7 @@ import { AI_LIMIT_EMAIL_FALLBACK } from "./catalogue/catalogue.aiLimits";
 import { SLACK_ALERT_FALLBACK } from "./catalogue/catalogue.slackAlerts";
 import { SURVEY_EMAIL_FALLBACK } from "./catalogue/catalogue.surveys";
 import { CAREERS_EMAIL_FALLBACK } from "./catalogue/catalogue.careers";
+import { VENUE_PLAN_REQUEST_EMAIL_FALLBACK } from "./catalogue/catalogue.venuePlanRequests";
 
 /**
  * Localized copy for MJML emails (CLAUDE.md rule 38).
@@ -57,6 +58,7 @@ export const EMAIL_FALLBACK: Record<string, string> = {
   ...SLACK_ALERT_FALLBACK,
   ...SURVEY_EMAIL_FALLBACK,
   ...CAREERS_EMAIL_FALLBACK,
+  ...VENUE_PLAN_REQUEST_EMAIL_FALLBACK,
   "email.common.greeting": "Hi",
   "email.common.regards": "Thanks",
   "email.common.supportNote":

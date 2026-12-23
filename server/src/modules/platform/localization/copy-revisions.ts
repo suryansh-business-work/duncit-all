@@ -31,6 +31,9 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   // The Workflows console got its screens.
   "shell.portal.workflows.promoText": ["The home of Duncit’s workflows. Its first screens are on the way."],
   "shell.portal.workflows.tagline": ["Duncit workflows, in one place."],
+  // The Engagement console got its partner screens.
+  "shell.portal.engagement.promoText": ["The home of Duncit engagement. Its first screens are on the way."],
+  "shell.portal.engagement.tagline": ["Duncit engagement, in one place."],
   // New message finds an Instagram person by username, in the Inbox or not.
   "marketing.inbox.newMessageRecipientHint": [
     "Their Instagram or Facebook ID (shown on their conversation), or the @username of someone already in the Inbox.",
@@ -789,6 +792,14 @@ export const COPY_REVISIONS: Readonly<Record<string, readonly string[]>> = {
   "venueSmartCameras.processor.privacy": ["This phone counts people on the venue’s own cameras. No video or picture is saved or sent, and camera passwords stay on this phone."],
   "venueSmart.device.pair.lead": ["Type the 6-digit code shown on the owner’s phone, in More › Phones and tablets."],
   "studioMenu.info.smartCameras": ["Add phone cameras or your CCTV. The AI runs on the phone itself to count guests and spot busy tables; no video leaves the venue."],
+  // Venue Studio's activity chart counts only events really completed.
+  "studioApp.dashboard.activity.titleVenue": ["Pods held"],
+  "studioApp.dashboard.activity.captionVenue": ["Pods at this venue in each week or month of these dates."],
+  "studioApp.dashboard.activity.infoVenue": [
+    "Each bar counts the pods at this venue dated in that week or month, paid out or not. Use it to spot your busy and quiet weeks.",
+  ],
+  // The Support Dashboard became the live queues plus the desk's charts for a period.
+  "support.dashboard.subtitle": ["Live overview of safety alerts, callbacks, tickets and chats awaiting your team."],
   // The carrier bridge rings the agent first, then the contact.
   "crm.call.introCarrier": [
     "Duncit calls this contact from the carrier’s number below, then rings your phone and joins you in.",

@@ -144,12 +144,20 @@ describe('buildNav — every studio is grouped the same way', () => {
   });
 });
 
-describe('buildNav — the Help, Gig Jobs and Earn tail', () => {
+describe('buildNav — the MCP, Help, Gig Jobs and Earn tail', () => {
   it('ends every studio, and the no-studio nav, with the same tail', () => {
     for (const nav of [buildNav([]), buildNav(['HOST']), buildNav(['VENUE_OWNER']), buildNav(['ECOMM_MANAGER'], { products: true })]) {
       expect(keysOf(nav.slice(-tailKeys.length))).toEqual(tailKeys);
     }
-    expect(tailKeys).toEqual(['studioMenu.group.help', 'studioMenu.group.gigs', 'studioMenu.shared.earn']);
+    expect(tailKeys).toEqual(['partners.mcp.nav', 'studioMenu.group.help', 'studioMenu.group.gigs', 'studioMenu.shared.earn']);
+  });
+
+  it('puts MCP right before Help, as one link to the MCP page with its hint', () => {
+    const nav = buildNav(['VENUE_OWNER']);
+    const mcp = nav.findIndex((item) => item.labelKey === 'partners.mcp.nav');
+    expect(nav[mcp]).toMatchObject({ to: '/mcp', icon: 'hub', captionKey: 'partners.mcp.navHint' });
+    expect(nav[mcp].children).toBeUndefined();
+    expect(nav[mcp + 1].labelKey).toBe('studioMenu.group.help');
   });
 
   it('holds FAQs, Support and Policies under Help, and the three gig pages under Gig Jobs', () => {

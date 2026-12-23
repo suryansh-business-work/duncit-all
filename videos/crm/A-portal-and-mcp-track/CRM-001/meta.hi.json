@@ -1,0 +1,192 @@
+{
+  "id": "CRM-001",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल और MCP ट्रैक"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "crm.duncit.com का टूर: कौन साइन इन कर सकता है, साइन इन, dashboard, साइडबार के सभी ग्रुप, मोबाइल ऐप लिंक, profile और आपके CRM tools दिखाने वाला MCP प्रॉम्प्ट।",
+  "covers": [
+    {
+      "topic": "CRM पोर्टल क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "सारे leads के लिए एक CRM क्यों",
+      "start": 22,
+      "time": "0:21",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन साइन इन कर सकता है (CRM manager और super admin रोल)",
+      "start": 37.4,
+      "time": "0:37",
+      "seg": "s03"
+    },
+    {
+      "topic": "ईमेल-पासवर्ड या वन-टाइम कोड से साइन इन",
+      "start": 54.7,
+      "time": "0:54",
+      "seg": "s04"
+    },
+    {
+      "topic": "Dashboard और साइडबार",
+      "start": 68.8,
+      "time": "1:08",
+      "seg": "s05"
+    },
+    {
+      "topic": "साइडबार ग्रुप: Leads",
+      "start": 79.9,
+      "time": "1:19",
+      "seg": "s06"
+    },
+    {
+      "topic": "साइडबार ग्रुप: Tools, Reminders, Data, Email Templates, AI Call Prompts, Settings",
+      "start": 90.5,
+      "time": "1:30",
+      "seg": "s07"
+    },
+    {
+      "topic": "CRM Mobile App डाउनलोड लिंक",
+      "start": 111.5,
+      "time": "1:51",
+      "seg": "s08"
+    },
+    {
+      "topic": "Profile और साइन आउट",
+      "start": 125.3,
+      "time": "2:05",
+      "seg": "s09"
+    },
+    {
+      "topic": "MCP: मैं कौन हूँ और कौन से CRM tools (mcp_whoami, mcp_list_tools)",
+      "start": 133,
+      "time": "2:12",
+      "seg": "s10"
+    }
+  ],
+  "duration_seconds": 168.87,
+  "title": "CRM पोर्टल टूर: साइन इन, रोल और साइडबार",
+  "description": "crm.duncit.com का पहला परिचय: Duncit के हर lead, कॉल, WhatsApp मैसेज और pipeline रिपोर्ट का स्टाफ वर्कस्पेस। आप देखेंगे कि कौन साइन इन कर सकता है, CRM रोल के बिना कोई कोशिश करे तो क्या होता है, और साइडबार के सभी नौ ग्रुप व हेडर का टूर। वीडियो के अंत में वह read-only MCP प्रॉम्प्ट है जो बताता है कि आप कौन हैं और कौन से CRM tools इस्तेमाल कर सकते हैं।",
+  "labels": [
+    "CRM",
+    "portal tour",
+    "sign in",
+    "roles",
+    "sidebar",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 21.68,
+      "time": "0:21",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 37.05,
+      "time": "0:37",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 54.44,
+      "time": "0:54",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 132.69,
+      "time": "2:12",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 163.53,
+      "time": "2:43",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_list_tools",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Who am I on Duncit and which CRM tools can I use?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-001.hi.1080p.mp4",
+    "CRM-001.hi.720p.mp4",
+    "CRM-001.hi.480p.mp4",
+    "CRM-001.hi.360p.mp4",
+    "CRM-001.hi.srt",
+    "CRM-001.hi.vtt",
+    "CRM-001.hi.transcript.txt",
+    "CRM-001.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-001.hi.1080p.mp4",
+      "bytes": 21011194
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-001.hi.720p.mp4",
+      "bytes": 10025217
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-001.hi.480p.mp4",
+      "bytes": 5740041
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-001.hi.360p.mp4",
+      "bytes": 3732551
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 18
+    },
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T15:31:11.069Z",
+  "playlist_dir": "A-portal-and-mcp-track"
+}

@@ -1,0 +1,20 @@
+Withdrawal Payments: pods and roles
+FIN-037 · EN
+
+[0:05] What it is
+This is Withdrawal Payments. When hosts, venue owners, e-commerce brands and club admins want their earnings, they raise a withdrawal against a pod. This page lists those pods.
+
+[0:19] Why it exists
+Why by pod? The money a person withdraws comes from specific pods. Grouping by pod lets finance check each withdrawal against what the pod earned.
+
+[0:31] Who uses it
+Finance managers review and decide on withdrawals. Analysts can read the list.
+
+[0:38] What you can do
+At the top, the Role filter narrows the list to one role, or all roles. In the table, Pod Title, who the request was Requested From, and the Status. Click a pod, and its detail page lists each request. Withdrawer name, the method such as NEFT, the role, the scheduled date and the amount. Account details are masked, showing only the last digits and the bank code. Then Decision, which says Approved, Partial or Rejected, and Payment, which says if the money is paid. Razorpay payout and Bank reference fill in when the bank confirms. This pod has one approved request that is already paid.
+
+[1:24] Do it with MCP
+The MCP way: ask Claude which pods have pending withdrawals and from which roles. It uses the four withdrawal tools, such as finance_pod_withdrawal_groups_table, all read only, with account details masked.
+
+[1:41] Outro
+Next, Decide a withdrawal: approve, partial or reject. Thanks for watching.

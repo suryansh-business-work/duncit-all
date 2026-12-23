@@ -1,0 +1,166 @@
+{
+  "id": "MKT-011",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "ओवरव्यू: डैशबोर्ड, टास्क, अप्रूवल, एक्टिविटी"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Activity, Marketing के हर run का record है, नए पहले: बाहर गई posts, sync हुए accounts, खोजी गई leads, काम करने वाले agents। Search कीजिए, type, status और who से filter कीजिए, table और board के बीच बदलिए, और status legend पढ़िए।",
+  "covers": [
+    {
+      "topic": "Activity क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: किसने क्या किया, और क्या वह चला",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन इस्तेमाल करता है: managers और tech समझने वाले editors",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Search और column filters: type, status, who",
+      "start": 35.4,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "Status legend, board और table",
+      "start": 55.3,
+      "time": "0:55",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: marketing_marketing_runs_table, run summary",
+      "start": 75.5,
+      "time": "1:15",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 101.53,
+  "title": "Activity: कोई भी automation या agent run ढूँढें",
+  "description": "Activity, Marketing के हर run का record है, नए पहले: बाहर गई posts, sync हुए accounts, खोजी गई leads, काम करने वाले agents। Search कीजिए, type, status और who से filter कीजिए, table और board के बीच बदलिए, और status legend पढ़िए।",
+  "labels": [
+    "Marketing",
+    "activity",
+    "runs",
+    "automation",
+    "agents",
+    "overview"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.11,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.9,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 35.06,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.23,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 92.79,
+      "time": "1:32",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_marketing_runs_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_marketing_run_summary",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show failed Marketing runs from this week grouped by type.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-011.hi.1080p.mp4",
+    "MKT-011.hi.720p.mp4",
+    "MKT-011.hi.480p.mp4",
+    "MKT-011.hi.360p.mp4",
+    "MKT-011.hi.srt",
+    "MKT-011.hi.vtt",
+    "MKT-011.hi.transcript.txt",
+    "MKT-011.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-011.hi.1080p.mp4",
+      "bytes": 20298235
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-011.hi.720p.mp4",
+      "bytes": 9046010
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-011.hi.480p.mp4",
+      "bytes": 4787475
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-011.hi.360p.mp4",
+      "bytes": 2946189
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:56:15.231Z",
+  "playlist_dir": "B-overview-dashboard-tasks-approvals-activity"
+}

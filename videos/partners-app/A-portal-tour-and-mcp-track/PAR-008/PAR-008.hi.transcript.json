@@ -1,0 +1,56 @@
+{
+  "id": "PAR-008",
+  "lang": "hi",
+  "duration": 83.89,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 16.29,
+      "text": "यह venue owners के लिए एक वाक्य वाला सुबह का brief है। एक prompt वही बातें पढ़ता है जो आप वरना Venue Studio के चार पेजों से इकट्ठा करते।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.95,
+      "end": 26.14,
+      "text": "क्यों? हर सुबह owner dashboard, requests, pods और earnings देखता है। पहली चाय से पहले पाँच पेज।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.8,
+      "end": 31.53,
+      "text": "एक या ज़्यादा venues वाले owners और managers इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.19,
+      "end": 42.3,
+      "text": "ये रहे चार sources। Dashboard bookings और earnings दिखाता है। Workshop and Event Requests दिखाता है कि किसका जवाब बाकी है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.95,
+      "end": 60.73,
+      "text": "Pods at Your Venue आने वाले, चल रहे और पुराने pods दिखाता है, और Venue Earnings बताता है क्या pending है और क्या paid। Brief चारों को पढ़कर कुछ lines में जवाब देता है। अगर आप फिर कुछ accept करने को कहें, तो वह आपकी हाँ का इंतज़ार करता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.38,
+      "end": 77.63,
+      "text": "पूछिए: give me today's brief for my venues। Assistant venues venue slot request count, venues my venue upcoming bookings, venues venue pods summary और finance my venue earnings summary चलाता है। चारों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 79.29,
+      "end": 81.39,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

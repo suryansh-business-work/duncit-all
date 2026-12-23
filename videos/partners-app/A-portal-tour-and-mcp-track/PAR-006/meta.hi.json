@@ -1,0 +1,170 @@
+{
+  "id": "PAR-006",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल टूर और MCP ट्रैक"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Partners MCP connector क्या है, Claude या ChatGPT में कौन सा address जोड़ना है, अपने normal Duncit login से साइन इन, read-only या read and write, और पहले तीन tools: mcp whoami, mcp list tools और mcp search tools।",
+  "covers": [
+    {
+      "topic": "What the Partners MCP connector is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: ask in words instead of clicking",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: any partner, acting with their own roles",
+      "start": 33.1,
+      "time": "0:33",
+      "seg": "s03"
+    },
+    {
+      "topic": "Add the connector and sign in",
+      "start": 50.9,
+      "time": "0:50",
+      "seg": "s04"
+    },
+    {
+      "topic": "AI usage and the first three tools",
+      "start": 70.1,
+      "time": "1:10",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools",
+      "start": 88.8,
+      "time": "1:28",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 113.83,
+  "title": "Partners MCP को Claude या ChatGPT से connect करें",
+  "description": "Partners MCP connector क्या है, Claude या ChatGPT में कौन सा address जोड़ना है, अपने normal Duncit login से साइन इन, read-only या read and write, और पहले तीन tools: mcp whoami, mcp list tools और mcp search tools।",
+  "labels": [
+    "Partners App",
+    "MCP",
+    "Claude",
+    "ChatGPT",
+    "connector",
+    "AI"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 22.22,
+      "time": "0:22",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 32.84,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 50.57,
+      "time": "0:50",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 88.47,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 108.92,
+      "time": "1:48",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_list_tools",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_search_tools",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Who am I here, and what can I do?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-006.hi.1080p.mp4",
+    "PAR-006.hi.720p.mp4",
+    "PAR-006.hi.480p.mp4",
+    "PAR-006.hi.360p.mp4",
+    "PAR-006.hi.srt",
+    "PAR-006.hi.vtt",
+    "PAR-006.hi.transcript.txt",
+    "PAR-006.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-006.hi.1080p.mp4",
+      "bytes": 11447820
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-006.hi.720p.mp4",
+      "bytes": 5594010
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-006.hi.480p.mp4",
+      "bytes": 3304767
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-006.hi.360p.mp4",
+      "bytes": 2171057
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T09:53:06.308Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track",
+  "needs_decision": "The Claude and ChatGPT connector screens are outside the Partners app and were not recorded on production; the video shows the Partners profile (roles) and the MCP overlay. Connecting also needs the MCP_USER role (plan decision D1)."
+}

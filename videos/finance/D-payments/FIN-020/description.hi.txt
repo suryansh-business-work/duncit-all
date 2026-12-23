@@ -1,0 +1,17 @@
+Payment Logs से पेमेंट रिफंड करें
+
+Finance manager Payment Logs से successful पेमेंट रिफंड कर सकता है। इस वीडियो में समझाया गया है कि Refund एक्शन कहाँ दिखता है, वह सिर्फ़ successful पेमेंट तक सीमित क्यों है, वैकल्पिक reason और कन्फर्मेशन क्या है। लाइव पोर्टल पर Refund एक्शन कभी नहीं दबाया गया, क्योंकि उससे असली पैसा लौटता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:38 आप क्या कर सकते हैं
+1:14 MCP से कैसे करें
+1:34 समापन
+
+MCP tools: finance_refund_payment (बदलाव)
+सैंपल प्रॉम्प्ट: "Refund payment <id> with the reason "duplicate booking". Wait for my yes."
+
+#Duncit #Finance #refund #paymentlogs #razorpay #MCP

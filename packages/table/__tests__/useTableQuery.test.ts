@@ -1,5 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SEARCH_DEBOUNCE_DEFAULT_MS } from '../src/search/searchSettings';
 import { useTableQuery } from '../src/useTableQuery';
 import type { TablePage, TableQueryState } from '../src/types';
 
@@ -18,7 +19,7 @@ describe('useTableQuery', () => {
       vi.useRealTimers();
     });
 
-    it('debounces search input 400ms and resets page to 1', async () => {
+    it('debounces search input (800ms by default) and resets page to 1', async () => {
       const fetchRows = okFetch();
       const { result } = renderHook(() => useTableQuery({ fetchRows }));
       await act(async () => {
@@ -38,7 +39,7 @@ describe('useTableQuery', () => {
         result.current.setSearchInput('alice');
       });
       await act(async () => {
-        await vi.advanceTimersByTimeAsync(399);
+        await vi.advanceTimersByTimeAsync(SEARCH_DEBOUNCE_DEFAULT_MS - 1);
       });
       expect(fetchRows).toHaveBeenCalledTimes(2); // not yet — still inside the debounce window
 

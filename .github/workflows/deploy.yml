@@ -243,10 +243,12 @@ jobs:
       workflows: ${{ steps.gate.outputs.workflows }}
       agents: ${{ steps.gate.outputs.agents }}
       engagement: ${{ steps.gate.outputs.engagement }}
+      learning: ${{ steps.gate.outputs.learning }}
       ecomm_portal: ${{ steps.gate.outputs.ecomm_portal }}
       ecomm_store: ${{ steps.gate.outputs.ecomm_store }}
       lite: ${{ steps.gate.outputs.lite }}
       simulator: ${{ steps.gate.outputs.simulator }}
+      meeting_worker: ${{ steps.gate.outputs.meeting_worker }}
       earnwith: ${{ steps.gate.outputs.earnwith }}
       cms_site: ${{ steps.gate.outputs.cms_site }}
       hashes: ${{ steps.gate.outputs.hashes }}
@@ -272,6 +274,9 @@ jobs:
           filters: |
             server:
               - 'server/**'
+              - 'app/mobile-app/store/**'
+              - 'app/crm-app/store/**'
+              - 'app/studio-app/store/**'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
@@ -390,6 +395,8 @@ jobs:
               - '.github/workflows/deploy.yml'
             support:
               - 'portals/support/**'
+              # The Dashboard is the Analytics console's Support page, mounted from its source.
+              - 'portals/analytics/src/**'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
@@ -689,6 +696,15 @@ jobs:
               - 'packages/**'
               - 'deploy/**'
               - '.github/workflows/deploy.yml'
+            learning:
+              - 'portals/learning/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - 'tsconfig.base.json'
+              - 'packages/**'
+              - 'deploy/**'
+              - '.github/workflows/deploy.yml'
             targets:
               - 'portals/targets/**'
               - 'package.json'
@@ -710,6 +726,10 @@ jobs:
             simulator:
               - 'simulator/**'
               - 'portals/tech/src/pages/app-web-simulator/composition/**'
+              - 'deploy/**'
+              - '.github/workflows/deploy.yml'
+            meeting_worker:
+              - 'services/meeting-worker/**'
               - 'deploy/**'
               - '.github/workflows/deploy.yml'
             lite:
@@ -2412,6 +2432,33 @@ jobs:
           command: |
             docker buildx build               --file portals/engagement/Dockerfile               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-engagement:${{ env.IMAGE_TAG }}               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-engagement:${{ env.SHA_TAG }}               --build-arg VITE_GRAPHQL_URL=${{ env.GRAPHQL_URL }}               --build-arg VITE_REQUIRED_ROLES=ENGAGEMENT_MANAGER               --cache-from type=gha,scope=duncit-engagement${{ env.SCOPE_SUFFIX }}               --cache-to   type=gha,scope=duncit-engagement${{ env.SCOPE_SUFFIX }},mode=max               --push .
 
+  build-learning:
+    needs: changes
+    if: ${{ !cancelled() && !failure() && (needs.changes.outputs.learning == 'true' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: TypeScript
+        uses: ./.github/actions/portal-ci
+        with:
+          workspace: learning-portal
+          typecheck: 'tsc -b --noEmit'
+      - uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+      - name: Build & push learning
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 30
+          max_attempts: 3
+          retry_wait_seconds: 20
+          command: |
+            docker buildx build               --file portals/learning/Dockerfile               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-learning:${{ env.IMAGE_TAG }}               --tag ${{ env.IMAGE_NAMESPACE }}/duncit-learning:${{ env.SHA_TAG }}               --build-arg VITE_GRAPHQL_URL=${{ env.GRAPHQL_URL }}               --build-arg VITE_REQUIRED_ROLES=LEARNING_MANAGER,CRM_MANAGER,FINANCE_MANAGER,FINANCE_USER,SUPPORT_MANAGER,SUPPORT_USER,MARKETING_MANAGER,MARKETING_EDITOR,ONBOARDING_MANAGER,ALL_VENUES_ACCESS,ALL_HOSTS_ACCESS,CITY_ADMIN,ZONAL_ADMIN               --cache-from type=gha,scope=duncit-learning${{ env.SCOPE_SUFFIX }}               --cache-to   type=gha,scope=duncit-learning${{ env.SCOPE_SUFFIX }},mode=max               --push .
+
   build-ecomm-portal:
     needs: changes
     if: ${{ !cancelled() && !failure() && (needs.changes.outputs.ecomm_portal == 'true' || github.event_name == 'workflow_dispatch') }}
@@ -2523,6 +2570,49 @@ jobs:
               --cache-to   type=gha,scope=duncit-simulator${{ env.SCOPE_SUFFIX }},mode=max \
               --push .
 
+  # The Meeting Notetaker capture worker: a standalone npm project
+  # (services/meeting-worker/README.md). STAGING ONLY for now: the production
+  # compose has no meeting-worker service, so a production run skips this job
+  # and never asks redeploy.sh to start it.
+  build-meeting-worker:
+    needs: changes
+    if: ${{ !cancelled() && !failure() && github.ref_name == 'staging' && (needs.changes.outputs.meeting_worker == 'true' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          # v5 caches by the root packageManager (pnpm), which this npm project never installs.
+          package-manager-cache: false
+      - name: TypeScript + Test
+        working-directory: services/meeting-worker
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run test:coverage
+      - uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v4
+        with:
+          buildkitd-config-inline: ${{ env.BUILDKITD_CONFIG }}
+      - name: Build & push meeting-worker
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 30
+          max_attempts: 3
+          retry_wait_seconds: 20
+          command: |
+            docker buildx build \
+              --file services/meeting-worker/Dockerfile \
+              --tag ${{ env.IMAGE_NAMESPACE }}/duncit-meeting-worker:${{ env.IMAGE_TAG }} \
+              --tag ${{ env.IMAGE_NAMESPACE }}/duncit-meeting-worker:${{ env.SHA_TAG }} \
+              --cache-from type=gha,scope=duncit-meeting-worker${{ env.SCOPE_SUFFIX }} \
+              --cache-to   type=gha,scope=duncit-meeting-worker${{ env.SCOPE_SUFFIX }},mode=max \
+              --push services/meeting-worker
+
   build-lite:
     needs: changes
     if: ${{ !cancelled() && !failure() && (needs.changes.outputs.lite == 'true' || github.event_name == 'workflow_dispatch') }}
@@ -2633,8 +2723,8 @@ jobs:
   # re-runs this one.
   # -----------------------------------------------------------
   deploy:
-    needs: [changes, crm-tests, build-server, build-admin, build-mweb, build-website, build-partners-app, build-partners-website, build-ads-portal, build-ads-website, build-native, build-crm, build-open-wa, build-whisper, build-finance, build-tech, build-support, build-website-app, build-legal, build-ai, build-products, build-marketing, build-onboarding, build-hr, build-employee, build-status, build-challenge, build-developers, build-regional-club-admin, build-venues, build-clubs, build-club-admins, build-hosts, build-pods, build-communications, build-logs, build-analytics, build-localization, build-targets, build-gig-jobs, build-mcp, build-loyalty, build-tests, build-intel, build-uploads, build-simulator, build-workflows, build-agents, build-engagement, build-ecomm-portal, build-ecomm-store, build-earnwith, build-lite, build-cms-site]
-    if: always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && (needs.build-server.result == 'success' || needs.build-simulator.result == 'success' || needs.build-admin.result == 'success' || needs.build-mweb.result == 'success' || needs.build-website.result == 'success' || needs.build-partners-app.result == 'success' || needs.build-partners-website.result == 'success' || needs.build-ads-portal.result == 'success' || needs.build-ads-website.result == 'success' || needs.build-native.result == 'success' || needs.build-crm.result == 'success' || needs.build-open-wa.result == 'success' || needs.build-whisper.result == 'success' || needs.build-finance.result == 'success' || needs.build-tech.result == 'success' || needs.build-support.result == 'success' || needs.build-website-app.result == 'success' || needs.build-legal.result == 'success' || needs.build-ai.result == 'success' || needs.build-products.result == 'success' || needs.build-marketing.result == 'success' || needs.build-onboarding.result == 'success' || needs.build-hr.result == 'success' || needs.build-employee.result == 'success' || needs.build-status.result == 'success' || needs.build-challenge.result == 'success' || needs.build-developers.result == 'success' || needs.build-regional-club-admin.result == 'success' || needs.build-venues.result == 'success' || needs.build-clubs.result == 'success' || needs.build-club-admins.result == 'success' || needs.build-hosts.result == 'success' || needs.build-pods.result == 'success' || needs.build-communications.result == 'success' || needs.build-logs.result == 'success' || needs.build-analytics.result == 'success' || needs.build-localization.result == 'success' || needs.build-targets.result == 'success' || needs.build-gig-jobs.result == 'success' || needs.build-mcp.result == 'success' || needs.build-loyalty.result == 'success' || needs.build-tests.result == 'success' || needs.build-intel.result == 'success' || needs.build-uploads.result == 'success' || needs.build-workflows.result == 'success' || needs.build-agents.result == 'success' || needs.build-engagement.result == 'success' || needs.build-ecomm-portal.result == 'success' || needs.build-ecomm-store.result == 'success' || needs.build-earnwith.result == 'success' || needs.build-lite.result == 'success' || needs.build-cms-site.result == 'success')
+    needs: [changes, crm-tests, build-server, build-admin, build-mweb, build-website, build-partners-app, build-partners-website, build-ads-portal, build-ads-website, build-native, build-crm, build-open-wa, build-whisper, build-finance, build-tech, build-support, build-website-app, build-legal, build-ai, build-products, build-marketing, build-onboarding, build-hr, build-employee, build-status, build-challenge, build-developers, build-regional-club-admin, build-venues, build-clubs, build-club-admins, build-hosts, build-pods, build-communications, build-logs, build-analytics, build-localization, build-targets, build-gig-jobs, build-mcp, build-loyalty, build-tests, build-intel, build-uploads, build-simulator, build-meeting-worker, build-workflows, build-agents, build-engagement, build-learning, build-ecomm-portal, build-ecomm-store, build-earnwith, build-lite, build-cms-site]
+    if: always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && (needs.build-server.result == 'success' || needs.build-simulator.result == 'success' || needs.build-meeting-worker.result == 'success' ||needs.build-admin.result == 'success' || needs.build-mweb.result == 'success' || needs.build-website.result == 'success' || needs.build-partners-app.result == 'success' || needs.build-partners-website.result == 'success' || needs.build-ads-portal.result == 'success' || needs.build-ads-website.result == 'success' || needs.build-native.result == 'success' || needs.build-crm.result == 'success' || needs.build-open-wa.result == 'success' || needs.build-whisper.result == 'success' || needs.build-finance.result == 'success' || needs.build-tech.result == 'success' || needs.build-support.result == 'success' || needs.build-website-app.result == 'success' || needs.build-legal.result == 'success' || needs.build-ai.result == 'success' || needs.build-products.result == 'success' || needs.build-marketing.result == 'success' || needs.build-onboarding.result == 'success' || needs.build-hr.result == 'success' || needs.build-employee.result == 'success' || needs.build-status.result == 'success' || needs.build-challenge.result == 'success' || needs.build-developers.result == 'success' || needs.build-regional-club-admin.result == 'success' || needs.build-venues.result == 'success' || needs.build-clubs.result == 'success' || needs.build-club-admins.result == 'success' || needs.build-hosts.result == 'success' || needs.build-pods.result == 'success' || needs.build-communications.result == 'success' || needs.build-logs.result == 'success' || needs.build-analytics.result == 'success' || needs.build-localization.result == 'success' || needs.build-targets.result == 'success' || needs.build-gig-jobs.result == 'success' || needs.build-mcp.result == 'success' || needs.build-loyalty.result == 'success' || needs.build-tests.result == 'success' || needs.build-intel.result == 'success' || needs.build-uploads.result == 'success' || needs.build-workflows.result == 'success' || needs.build-agents.result == 'success' || needs.build-engagement.result == 'success' || needs.build-learning.result == 'success' || needs.build-ecomm-portal.result == 'success' || needs.build-ecomm-store.result == 'success' || needs.build-earnwith.result == 'success' || needs.build-lite.result == 'success' || needs.build-cms-site.result == 'success')
     runs-on: ubuntu-latest
     env:
       # Branch-aware deploy target: the staging stack lives side-by-side with
@@ -2687,6 +2777,7 @@ jobs:
           [ "${{ needs.build-open-wa.result }}" = "success" ] && PARTS+=("open-wa")
           [ "${{ needs.build-whisper.result }}" = "success" ] && PARTS+=("whisper")
           [ "${{ needs.build-simulator.result }}" = "success" ] && PARTS+=("simulator")
+          [ "${{ needs.build-meeting-worker.result }}" = "success" ] && PARTS+=("meeting-worker")
           [ "${{ needs.build-finance.result }}" = "success" ] && PARTS+=("finance")
           [ "${{ needs.build-tech.result }}" = "success" ] && PARTS+=("tech")
           [ "${{ needs.build-support.result }}" = "success" ] && PARTS+=("support")
@@ -2721,6 +2812,7 @@ jobs:
           [ "${{ needs.build-workflows.result }}" = "success" ] && PARTS+=("workflows")
           [ "${{ needs.build-agents.result }}" = "success" ] && PARTS+=("agents")
           [ "${{ needs.build-engagement.result }}" = "success" ] && PARTS+=("engagement")
+          [ "${{ needs.build-learning.result }}" = "success" ] && PARTS+=("learning")
           [ "${{ needs.build-ecomm-portal.result }}" = "success" ] && PARTS+=("ecomm-portal")
           [ "${{ needs.build-ecomm-store.result }}" = "success" ] && PARTS+=("ecomm-store")
           [ "${{ needs.build-earnwith.result }}" = "success" ] && PARTS+=("earnwith")
@@ -2783,6 +2875,16 @@ jobs:
             echo "::add-mask::${SIMULATOR_SECRET}"
           fi
           printf 'NODE_ENV=production\nSIMULATOR_SECRET=%s\n' "${SIMULATOR_SECRET}" > /tmp/simulator.env
+          # The key the API server and the Meeting Notetaker worker share (staging only, like the
+          # worker itself), derived the same way. One file, given to both containers by compose.
+          if [ "${{ github.ref_name }}" = "staging" ]; then
+            MEETING_WORKER_SECRET=""
+            if [ -n "${JWT_SECRET}" ]; then
+              MEETING_WORKER_SECRET="$(printf '%s' 'duncit-meeting-worker-v1' | openssl dgst -sha256 -hmac "${JWT_SECRET}" -r | cut -d' ' -f1)"
+              echo "::add-mask::${MEETING_WORKER_SECRET}"
+            fi
+            printf 'MEETING_WORKER_SECRET=%s\n' "${MEETING_WORKER_SECRET}" > /tmp/meeting-worker.env
+          fi
           envsubst '$DOCKERHUB_USERNAME' < "${{ env.COMPOSE_SRC }}" > /tmp/docker-compose.yml
           # OpenWA 0.19+ refuses a production boot when API_MASTER_KEY is shorter
           # than 32 characters. A short secret is stretched for the GATEWAY only
@@ -2993,6 +3095,14 @@ jobs:
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 /tmp/simulator.env \
             deploy/simulator-seccomp.json \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/
+          # Staging only: the staging compose hands it to the server and the meeting worker.
+          if [ "${{ github.ref_name }}" = "staging" ]; then
+            with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 /tmp/meeting-worker.env \
+              ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/meeting-worker.env
+            with_retry ssh -p "$SSH_PORT" -i ~/.ssh/id_ed25519 \
+              ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+              "chmod 600 ${{ env.STACK_DIR }}/meeting-worker.env"
+          fi
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 /tmp/open-wa.env \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ env.STACK_DIR }}/open-wa.env
           with_retry scp -P "$SSH_PORT" -i ~/.ssh/id_ed25519 /tmp/lite.env \
@@ -3033,7 +3143,7 @@ jobs:
           # second list is folded in only once each hostname's DNS resolves.
           bash ${{ env.STACK_DIR }}/configure-nginx-tls.sh duncit.com ${{ env.STACK_DIR }}/nginx/duncit.com duncit.com \
             "duncit.com www.duncit.com admin.duncit.com mweb.duncit.com server.duncit.com partners.duncit.com partners-app.duncit.com ads.duncit.com ads-portal.duncit.com crm.duncit.com finance.duncit.com tech.duncit.com support.duncit.com website.duncit.com legal.duncit.com ai.duncit.com products.duncit.com marketing.duncit.com onboarding.duncit.com hr.duncit.com employee.duncit.com status.duncit.com signoz.duncit.com native.duncit.com sonarqube.duncit.com open-wa-server.duncit.com" \
-            "earnwith.duncit.com challenge.duncit.com developers.duncit.com regional-club-admin.duncit.com redis.duncit.com venues.duncit.com clubs.duncit.com club-admins.duncit.com hosts.duncit.com pods.duncit.com communications.duncit.com logs.duncit.com analytics.duncit.com localization.duncit.com ecomm.duncit.com ecomm-portal.duncit.com lite.duncit.com lite-portal.duncit.com targets.duncit.com gig-jobs.duncit.com mcp.duncit.com loyalty.duncit.com tests.duncit.com intel.duncit.com uploads.duncit.com workflows.duncit.com agents.duncit.com engagement.duncit.com track.duncit.com"
+            "earnwith.duncit.com challenge.duncit.com developers.duncit.com regional-club-admin.duncit.com redis.duncit.com venues.duncit.com clubs.duncit.com club-admins.duncit.com hosts.duncit.com pods.duncit.com communications.duncit.com logs.duncit.com analytics.duncit.com localization.duncit.com ecomm.duncit.com ecomm-portal.duncit.com lite.duncit.com lite-portal.duncit.com targets.duncit.com gig-jobs.duncit.com mcp.duncit.com loyalty.duncit.com tests.duncit.com intel.duncit.com uploads.duncit.com workflows.duncit.com agents.duncit.com engagement.duncit.com learning.duncit.com track.duncit.com"
           REMOTE
 
       - name: Configure nginx + TLS (staging)
@@ -3047,7 +3157,7 @@ jobs:
           # DNS-gated: a missing A record drops that one host, not the whole cert.
           bash ${{ env.STACK_DIR }}/configure-nginx-tls.sh staging.duncit.com ${{ env.STACK_DIR }}/nginx/staging.duncit.com staging.duncit.com \
             "" \
-            "staging.duncit.com staging.server.duncit.com staging.admin.duncit.com staging.mweb.duncit.com staging.partners.duncit.com staging.partners-app.duncit.com staging.ads.duncit.com staging.ads-portal.duncit.com staging.crm.duncit.com staging.finance.duncit.com staging.tech.duncit.com staging.support.duncit.com staging.website.duncit.com staging.legal.duncit.com staging.ai.duncit.com staging.products.duncit.com staging.marketing.duncit.com staging.onboarding.duncit.com staging.hr.duncit.com staging.employee.duncit.com staging.status.duncit.com staging.native.duncit.com staging.open-wa-server.duncit.com staging.earnwith.duncit.com staging.challenge.duncit.com staging.developers.duncit.com staging.regional-club-admin.duncit.com staging.redis.duncit.com staging.venues.duncit.com staging.clubs.duncit.com staging.club-admins.duncit.com staging.hosts.duncit.com staging.pods.duncit.com staging.communications.duncit.com staging.logs.duncit.com staging.analytics.duncit.com staging.localization.duncit.com staging.ecomm.duncit.com staging.ecomm-portal.duncit.com staging.lite.duncit.com staging.lite-portal.duncit.com staging.targets.duncit.com staging.gig-jobs.duncit.com staging.mcp.duncit.com staging.loyalty.duncit.com staging.tests.duncit.com staging.intel.duncit.com staging.uploads.duncit.com staging.workflows.duncit.com staging.agents.duncit.com staging.engagement.duncit.com staging.www.duncit.com staging.sonarqube.duncit.com staging.signoz.duncit.com"
+            "staging.duncit.com staging.server.duncit.com staging.admin.duncit.com staging.mweb.duncit.com staging.partners.duncit.com staging.partners-app.duncit.com staging.ads.duncit.com staging.ads-portal.duncit.com staging.crm.duncit.com staging.finance.duncit.com staging.tech.duncit.com staging.support.duncit.com staging.website.duncit.com staging.legal.duncit.com staging.ai.duncit.com staging.products.duncit.com staging.marketing.duncit.com staging.onboarding.duncit.com staging.hr.duncit.com staging.employee.duncit.com staging.status.duncit.com staging.native.duncit.com staging.open-wa-server.duncit.com staging.earnwith.duncit.com staging.challenge.duncit.com staging.developers.duncit.com staging.regional-club-admin.duncit.com staging.redis.duncit.com staging.venues.duncit.com staging.clubs.duncit.com staging.club-admins.duncit.com staging.hosts.duncit.com staging.pods.duncit.com staging.communications.duncit.com staging.logs.duncit.com staging.analytics.duncit.com staging.localization.duncit.com staging.ecomm.duncit.com staging.ecomm-portal.duncit.com staging.lite.duncit.com staging.lite-portal.duncit.com staging.targets.duncit.com staging.gig-jobs.duncit.com staging.mcp.duncit.com staging.loyalty.duncit.com staging.tests.duncit.com staging.intel.duncit.com staging.uploads.duncit.com staging.workflows.duncit.com staging.agents.duncit.com staging.engagement.duncit.com staging.learning.duncit.com staging.www.duncit.com staging.sonarqube.duncit.com staging.signoz.duncit.com"
           REMOTE
 
       # Runtime Health deployment ledger (Tech portal › Runtime Health). The

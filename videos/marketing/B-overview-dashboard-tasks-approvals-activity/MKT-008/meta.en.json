@@ -1,0 +1,170 @@
+{
+  "id": "MKT-008",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "The lower half of the Marketing Dashboard: the daily engagement, leads and clicks chart, clicks over time, busiest links, recent campaigns, where clicks came from, countries, what is set up, engagement by network and automation. Plus Customise layout and Download.",
+  "covers": [
+    {
+      "topic": "What the lower half shows",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: find trends and sources",
+      "start": 14.9,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it: the weekly review",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Daily chart and clicks over time",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "Busiest links, recent campaigns, sources and countries",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "Engagement by network, automation, Customise layout and Download",
+      "start": 62,
+      "time": "1:02",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_marketing_dashboard with days 7, 30 or 90",
+      "start": 78.2,
+      "time": "1:18",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 105.87,
+  "title": "Dashboard charts, breakdowns and your own layout",
+  "description": "The lower half of the Marketing Dashboard: the daily engagement, leads and clicks chart, clicks over time, busiest links, recent campaigns, where clicks came from, countries, what is set up, engagement by network and automation. Plus Customise layout and Download.",
+  "labels": [
+    "Marketing",
+    "dashboard",
+    "charts",
+    "breakdowns",
+    "layout"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.63,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26.22,
+      "time": "0:26",
+      "title": "Who uses it"
+    },
+    {
+      "start": 31.28,
+      "time": "0:31",
+      "title": "What you can do"
+    },
+    {
+      "start": 77.93,
+      "time": "1:17",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 98.09,
+      "time": "1:38",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_marketing_dashboard",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Compare dashboard clicks for 7 and 30 days.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-008.en.1080p.mp4",
+    "MKT-008.en.720p.mp4",
+    "MKT-008.en.480p.mp4",
+    "MKT-008.en.360p.mp4",
+    "MKT-008.en.srt",
+    "MKT-008.en.vtt",
+    "MKT-008.en.transcript.txt",
+    "MKT-008.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-008.en.1080p.mp4",
+      "bytes": 16808349
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-008.en.720p.mp4",
+      "bytes": 7774001
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-008.en.480p.mp4",
+      "bytes": 4217318
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-008.en.360p.mp4",
+      "bytes": 2748630
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "Busiest links and Recent campaigns labels are blurred: some link and campaign titles carry people's names.",
+    "Customise layout and Download were pointed at, not pressed."
+  ],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:56:32.259Z",
+  "playlist_dir": "B-overview-dashboard-tasks-approvals-activity"
+}

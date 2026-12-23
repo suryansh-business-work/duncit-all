@@ -1,0 +1,22 @@
+My Tasks and the alert bell: what is waiting for me
+MKT-009 · EN
+
+[0:05] What it is
+My Tasks is your personal queue: what is waiting on you, and your own runs that are still in flight.
+
+[0:12] Why it exists
+Why? So that nothing waits unseen. An approval or a failed run shows up here even if you never open Activity.
+
+[0:22] Who uses it
+Editors and managers check it every morning, right after the Dashboard.
+
+[0:28] What you can do
+Three cards: approvals waiting, my runs in flight, and failed this week. Pick a card to jump to the full list it counts. The table below holds only your runs that are queued, running or waiting for approval, and the legend explains every status.
+Start tour walks you through the page in three steps. When a run of yours is listed, open its row to follow each step, cancel it, or retry it once it has failed.
+In the header, the bell collects what happened in the last seven days, with a sound and a choice of which kinds to show. Opening it marks the new ones as seen.
+
+[1:09] Do it with MCP
+With MCP, ask: what is waiting for me in Marketing? The assistant reads marketing_marketing_runs_table, marketing_marketing_run_summary and marketing_marketing_alerts. Marking alerts seen or saving alert settings are writes and need a reason.
+
+[1:29] Outro
+Next, Approvals: approve, reject or request changes on a run. Thanks for watching.

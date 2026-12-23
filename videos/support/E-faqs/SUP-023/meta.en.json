@@ -1,0 +1,165 @@
+{
+  "id": "SUP-023",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "FAQs"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "App FAQs are the questions and answers members see in the app help centre. You see the table, the banner that explains how they appear, the search box and the New FAQ dialog with its fields and its Active switch.",
+  "covers": [
+    {
+      "topic": "App FAQs page and its banner",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: a good answer removes a ticket",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 27.9,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "New FAQ dialog: super category, question, answer",
+      "start": 36.8,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "Sort order, Active switch, validation, Cancel",
+      "start": 50.3,
+      "time": "0:50",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_faqs_table, support_create_faq",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 84.8,
+  "title": "App FAQs: read and add a FAQ",
+  "description": "App FAQs are the questions and answers members see in the app help centre. You see the table, the banner that explains how they appear, the search box and the New FAQ dialog with its fields and its Active switch.",
+  "labels": [
+    "Support",
+    "FAQs",
+    "app FAQs",
+    "new FAQ",
+    "help centre"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.97,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 27.6,
+      "time": "0:27",
+      "title": "Who uses it"
+    },
+    {
+      "start": 36.55,
+      "time": "0:36",
+      "title": "What you can do"
+    },
+    {
+      "start": 66.04,
+      "time": "1:06",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 79.91,
+      "time": "1:19",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_faqs_table",
+      "mode": "R"
+    },
+    {
+      "name": "support_create_faq",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add a FAQ to General: question ..., answer ..., Active. Ask for missing parts.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-023.en.1080p.mp4",
+    "SUP-023.en.720p.mp4",
+    "SUP-023.en.480p.mp4",
+    "SUP-023.en.360p.mp4",
+    "SUP-023.en.srt",
+    "SUP-023.en.vtt",
+    "SUP-023.en.transcript.txt",
+    "SUP-023.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-023.en.1080p.mp4",
+      "bytes": 9837277
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-023.en.720p.mp4",
+      "bytes": 4652090
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-023.en.480p.mp4",
+      "bytes": 2672430
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-023.en.360p.mp4",
+      "bytes": 1739048
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T18:30:56.132Z",
+  "playlist_dir": "E-faqs",
+  "needs_decision": "No FAQ was added: Save publishes text to every member. The New FAQ dialog is opened, shown and closed with Cancel."
+}

@@ -33,7 +33,7 @@ describe('the sidebar', () => {
     expect(appConfig.nav.map((item) => [item.label, 'children' in item ? item.children.map((child) => child.label) : []]).slice(0, 6)).toEqual([
       ['Environment Variables', []],
       ['Platform Controls', ['Maintenance', 'Feature Flags', 'Rate Limiting', 'Table API']],
-      ['Infrastructure', ['Runtime Health', 'Server', 'Database', 'Domain']],
+      ['Infrastructure', ['Runtime Health', 'Notetaker', 'Server', 'Database', 'Domain']],
       ['Security', ['Authentication', 'SSL', 'Cloudflare', 'Login verifications', 'Verification requests']],
       ['User Requests', ['Status Reports', 'Account Deletions']],
       ['Packages', ['Package Documentation', 'Package Updates']],
@@ -65,6 +65,7 @@ describe('the sidebar', () => {
     const children = mobile && 'children' in mobile ? mobile.children : [];
     expect(children.map((child) => [child.label, child.to, 'caption' in child ? child.caption : undefined])).toEqual([
       ['Overview', '/mobile-apps', undefined],
+      ['Status', '/mobile-apps/status', undefined],
       ['Duncit', '/mobile-apps/duncit', 'Public application'],
       ['Duncit CRM', '/mobile-apps/duncit-crm', 'Organization only'],
       ['Venue Studio', '/mobile-apps/venue-studio', 'Public application'],
@@ -76,7 +77,7 @@ describe('the sidebar', () => {
     // Each entry's English fallback is the copy its key ships with.
     const { TECH_MOBILE_BUNDLE, flattenCatalogue } = await import('@duncit/app-settings');
     const shipped = flattenCatalogue(TECH_MOBILE_BUNDLE);
-    const apps = children.slice(1);
+    const apps = children.slice(2);
     expect(apps.map((child) => shipped[child.labelKey])).toEqual(apps.map((child) => child.label));
   });
 });

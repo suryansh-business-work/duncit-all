@@ -1,4 +1,4 @@
-import { Stack, Tooltip, Typography } from '@mui/material';
+import { Chip, Stack, Tooltip, Typography } from '@mui/material';
 import EventBusyIcon from '@mui/icons-material/EventBusy';
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
 import { DuncitButton } from '@duncit/buttons';
@@ -7,18 +7,23 @@ import { StatusChip } from '@duncit/ui';
 import { BUCKET_COLORS, BUCKET_LABELS, cancelDisabledText, type VenuePodRow } from '../queries';
 import type { useTranslation } from '@duncit/shell';
 
+type Translate = ReturnType<typeof useTranslation>['t'];
+
 const CANCEL_HINT = 'Cancel this pod and refund every paid attendee';
 
 export const BUCKET_OPTIONS = Object.entries(BUCKET_LABELS).map(([value, label]) => ({ value, label }));
 
 export const getRowId = (row: VenuePodRow) => row.id;
 
-export const renderPod = (row: VenuePodRow) => (
+export const podCell = (t: Translate) => (row: VenuePodRow) => (
   <Stack component="span" sx={{ lineHeight: 1.2 }}>
     <Typography variant="body2" component="span" sx={{
       fontWeight: 700
     }}>
       {row.pod_title}
+      {row.is_test && (
+        <Chip component="span" size="small" label={t('mweb.studioPods.testEvent')} sx={{ ml: 1 }} />
+      )}
     </Typography>
     <Typography variant="caption" component="span" sx={{
       color: "text.secondary"
@@ -68,8 +73,6 @@ function CancelPodCell({
  * because AG Grid exports the value, not the renderer, it reads as plain
  * English in a CSV instead of a machine key.
  */
-type Translate = ReturnType<typeof useTranslation>['t'];
-
 /**
  * "Request Change Venue" — the non-destructive answer beside Cancel.
  *

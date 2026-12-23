@@ -43,6 +43,7 @@ COPY portals/uploads/package.json ./portals/uploads/
 COPY portals/workflows/package.json ./portals/workflows/
 COPY portals/agents/package.json ./portals/agents/
 COPY portals/engagement/package.json ./portals/engagement/
+COPY portals/learning/package.json ./portals/learning/
 COPY portals/ecomm-portal/package.json ./portals/ecomm-portal/
 COPY website/ecomm-store/package.json ./website/ecomm-store/
 COPY website/status-website/package.json ./website/status-website/
@@ -67,6 +68,11 @@ RUN pnpm install --frozen-lockfile
 # the same server/node_modules/.bin (tsc, tsc-alias) and never installs.
 COPY server ./server
 RUN cd server && npm run build
+
+# Store images the Tech portal's "Sync store assets" action reads at runtime.
+COPY app/mobile-app/store ./app/mobile-app/store
+COPY app/crm-app/store ./app/crm-app/store
+COPY app/studio-app/store ./app/studio-app/store
 
 # --- runner ---
 FROM node:24-alpine AS runner
@@ -108,6 +114,9 @@ RUN corepack enable && corepack prepare pnpm@11.24.0 --activate \
     && pnpm install --prod --frozen-lockfile --filter server
 
 COPY --from=builder /repo/server/dist ./server/dist
+COPY --from=builder /repo/app/mobile-app/store ./app/mobile-app/store
+COPY --from=builder /repo/app/crm-app/store ./app/crm-app/store
+COPY --from=builder /repo/app/studio-app/store ./app/studio-app/store
 
 ENV PORT=2001
 EXPOSE 2001

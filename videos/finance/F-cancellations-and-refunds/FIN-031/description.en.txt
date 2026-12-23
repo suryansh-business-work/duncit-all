@@ -1,0 +1,17 @@
+Venue cancel and host cancel
+
+Two views split cancellations by cause. Host Cancel lists pods cancelled by their host, where every successful payment is refunded at cancel time. Venue Cancel lists pods that ended because the venue declined, where attendee refunds should always be zero. This video explains both and what to check in each row.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:28 Who uses it
+0:37 What you can do
+1:24 Do it with MCP
+1:37 Outro
+
+MCP tools: finance_pod_cancellations (read-only)
+Sample prompt: "Show host-cancelled pods this month with refund status."
+
+#Duncit #Finance #hostcancel #venuecancel #refunds #MCP

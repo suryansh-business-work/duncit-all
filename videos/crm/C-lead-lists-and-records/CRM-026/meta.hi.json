@@ -1,0 +1,164 @@
+{
+  "id": "CRM-026",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "लीड लिस्ट और रिकॉर्ड"
+  },
+  "order": 14,
+  "language": "hi",
+  "summary": "Creators Leads के कॉलम, Primary platform फ़िल्टर और फ़ॉर्म सेक्शन, और creator leads देखने व बनाने के MCP tool।",
+  "covers": [
+    {
+      "topic": "Creator Leads: सूची क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "कॉलम और Primary platform फ़िल्टर",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "टूलबार और New Creator Lead फ़ॉर्म",
+      "start": 42.4,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: प्लेटफ़ॉर्म-वार creator leads",
+      "start": 57.5,
+      "time": "0:57",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 81.93,
+  "title": "क्रिएटर लीड: सूची और फॉर्म",
+  "description": "Creators Leads सूची, उसका Primary platform कॉलम और फ़िल्टर, टूलबार, और New Creator Lead फ़ॉर्म में क्या है (Profile, Contact Details, Reach & Collaboration, Photo/Tags/Custom Fields, Internal Tracking)। नाम, ईमेल और ओनर धुंधले हैं। कुछ बनाया नहीं गया।",
+  "labels": [
+    "CRM",
+    "Creator Leads",
+    "influencers",
+    "primary platform",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.03,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.59,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 27.52,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 57.17,
+      "time": "0:57",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 76.61,
+      "time": "1:16",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_creator_leads_table",
+      "mode": "R"
+    },
+    {
+      "name": "crm_creator_lead",
+      "mode": "R"
+    },
+    {
+      "name": "crm_create_creator_lead",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show creator leads with Instagram as primary platform.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-026.hi.1080p.mp4",
+    "CRM-026.hi.720p.mp4",
+    "CRM-026.hi.480p.mp4",
+    "CRM-026.hi.360p.mp4",
+    "CRM-026.hi.srt",
+    "CRM-026.hi.vtt",
+    "CRM-026.hi.transcript.txt",
+    "CRM-026.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-026.hi.1080p.mp4",
+      "bytes": 10609512
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-026.hi.720p.mp4",
+      "bytes": 5054541
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-026.hi.480p.mp4",
+      "bytes": 2861016
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-026.hi.360p.mp4",
+      "bytes": 1887908
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0: anchor \"सूची\" not found in the hi narration",
+      "s05#0: anchor \"Nearby\" not found in the hi narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. Toolbar and row buttons are only pointed at. MCP tool names were checked against the live tool list.",
+    "The form is described from its section names; it is not opened in this video."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:37:16.720Z",
+  "playlist_dir": "C-lead-lists-and-records"
+}

@@ -16,6 +16,11 @@ const TUTORIAL_ROW_FIELDS = gql`
     topic
     language
     video_url
+    audio_versions {
+      language
+      video_url
+      duration_sec
+    }
     thumbnail_url
     duration_sec
     status

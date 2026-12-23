@@ -1,0 +1,17 @@
+Learnings Topics
+
+Topics group the Learnings, and members filter by them in the app. You see the topics table, the New topic dialog with its name, key and order, and why a topic that still has videos cannot be deleted.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:27 Who uses it
+0:32 What you can do
+1:00 Do it with MCP
+1:15 Outro
+
+MCP tools: support_tutorial_topics_table (read-only), support_create_tutorial_topic (writes), support_update_tutorial_topic (writes), support_delete_tutorial_topic (writes)
+Sample prompt: "Add a topic "Tickets" with key tickets, order 3."
+
+#Duncit #Support #Learnings #topics #newtopic

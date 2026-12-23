@@ -1,0 +1,130 @@
+1
+00:00:05,853 --> 00:00:08,928
+The second flagship prompt is a morning
+briefing.
+
+2
+00:00:09,615 --> 00:00:15,196
+You ask one question, and your assistant
+reads four places: the pipeline totals,
+
+3
+00:00:15,215 --> 00:00:18,528
+the funnel, your reminders and your own
+activity.
+
+4
+00:00:19,191 --> 00:00:20,516
+It reads only.
+
+5
+00:00:21,178 --> 00:00:22,615
+Nothing changes.
+
+6
+00:00:23,418 --> 00:00:24,318
+Why?
+
+7
+00:00:24,793 --> 00:00:29,848
+A manager starts the day with numbers and
+next actions, without opening four pages
+
+8
+00:00:29,868 --> 00:00:30,993
+one by one.
+
+9
+00:00:31,785 --> 00:00:33,085
+Who uses it?
+
+10
+00:00:33,673 --> 00:00:37,198
+CRM managers and team leads,
+every morning.
+
+11
+00:00:37,988 --> 00:00:40,263
+First, the Leads Dashboard.
+
+12
+00:00:40,938 --> 00:00:46,343
+Total leads, how many are open,
+won and lost, the average quality score,
+
+13
+00:00:46,363 --> 00:00:48,476
+and the overdue follow-ups tile.
+
+14
+00:00:49,138 --> 00:00:52,488
+Those are the numbers the assistant reads
+out first.
+
+15
+00:00:53,292 --> 00:00:54,905
+Second, the funnel.
+
+16
+00:00:55,567 --> 00:00:58,655
+It shows how far leads get through each
+stage.
+
+17
+00:00:59,317 --> 00:01:03,434
+The amber Bottleneck label marks the stage
+where leads wait too long,
+
+18
+00:01:03,454 --> 00:01:06,054
+and that is what the briefing points at.
+
+19
+00:01:06,852 --> 00:01:08,552
+Third, Reminders.
+
+20
+00:01:09,215 --> 00:01:13,377
+Overdue ones are red, due soon is amber,
+later is green.
+
+21
+00:01:14,040 --> 00:01:17,340
+The briefing lists what is due today and
+what you missed.
+
+22
+00:01:18,133 --> 00:01:23,826
+And last, your own activity on the
+Dashboard: calls made, lead stage changes
+
+23
+00:01:23,846 --> 00:01:26,446
+and manual logs for the period you choose.
+
+24
+00:01:31,139 --> 00:01:34,539
+With MCP, ask for your briefing for this
+week.
+
+25
+00:01:35,214 --> 00:01:38,064
+The assistant runs four tools,
+crm_crm_my_activity,
+
+26
+00:01:39,552 --> 00:01:44,964
+crm_crm_leads_dashboard,
+crm_crm_lead_funnel and crm_crm_reminders.
+
+27
+00:01:47,089 --> 00:01:48,814
+All four only read.
+
+28
+00:01:50,619 --> 00:01:53,719
+Next playlist: the dashboard and tables.
+
+29
+00:01:54,382 --> 00:01:55,819
+Thanks for watching.

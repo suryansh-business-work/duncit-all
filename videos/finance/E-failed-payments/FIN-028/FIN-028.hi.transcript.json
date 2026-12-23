@@ -1,0 +1,49 @@
+{
+  "id": "FIN-028",
+  "lang": "hi",
+  "duration": 114.84,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.81,
+      "text": "AI कार्ड के नीचे केस पेज इस failed payment के बारे में सब कुछ ब्लॉक में लिखता है। हम इन्हें ऊपर से पढ़ेंगे।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.48,
+      "end": 26.87,
+      "text": "यह क्यों है? पैसा लौटाना एक फ़ैसला है। यह पेज तथ्य, gateway का जवाब और ख़रीदार का सबूत साथ-साथ रखता है, ताकि फ़ैसला सबूत पर टिका हो।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.53,
+      "end": 33.79,
+      "text": "Finance manager इसे इस्तेमाल करते हैं। Analyst इसे बिना बटन के पढ़ सकते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.44,
+      "end": 89.37,
+      "text": "Payment and booking बताता है कि बुकिंग है या नहीं, और किस Razorpay payment के तहत। User ब्लॉक में ख़रीदार है, जो यहाँ ब्लर है। Razorpay error response में कोड, विवरण, source और step हैं। Retry info बताती है कि कितनी बार फ़ेल हुआ, और ऐप ने retry दिया या नहीं। Evidence में वह है जो ख़रीदार ने भेजा, जैसे स्क्रीनशॉट। फिर AI verification उन सबूतों को Razorpay से मिलाता है: नतीजा, भरोसा, किस पर match हुआ, और उसने कौन-सा payment ID, UTR और रकम पढ़ी। अगले हैं Refund, Review और Resolution ब्लॉक, और Support ticket। सबसे नीचे Event timeline हर घटना को क्रम से, ब्योरे के साथ दिखाती है। ऊपर Re-verify Razorpay से फिर पूछता है। हम उसकी तरफ़ सिर्फ़ इशारा करते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 90.03,
+      "end": 105.58,
+      "text": "MCP से करने का तरीका: Claude से किसी failed payment की event timeline माँगिए और यह कि Razorpay ख़रीदार से सहमत है या नहीं। यह finance_failed_payment_events और finance_failed_payment चलाता है, दोनों सिर्फ़ पढ़ने वाले।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 107.25,
+      "end": 113.94,
+      "text": "अगले वीडियो में Failed Payments: रिफंड, रिव्यू और Not Refundable। धन्यवाद।"
+    }
+  ]
+}

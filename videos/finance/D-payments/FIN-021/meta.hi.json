@@ -1,0 +1,162 @@
+{
+  "id": "FIN-021",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पेमेंट्स"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Payment Detail पेज एक पेमेंट को पूरा दिखाता है। इस वीडियो में status चिप और IDs वाला हेडर, original total से total charged तक Amount Breakup, Duncit का हिस्सा, Duncit Coins कार्ड और कस्टमर व बिलिंग ब्लॉक दिखाया गया है। ID, नाम और संपर्क ब्लर हैं।",
+  "covers": [
+    {
+      "topic": "डिटेल पेज क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "पैसा, कॉइन और ख़रीदार एक जगह",
+      "start": 22.2,
+      "time": "0:22",
+      "seg": "s02"
+    },
+    {
+      "topic": "इसे कौन खोलता है",
+      "start": 34.9,
+      "time": "0:34",
+      "seg": "s03"
+    },
+    {
+      "topic": "रकम ऊपर से नीचे पढ़ें",
+      "start": 41.8,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_payment_detail",
+      "start": 91.8,
+      "time": "1:31",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 118.1,
+  "title": "Payment Detail: हेडर, अमाउंट और कस्टमर",
+  "description": "Payment Detail पेज एक पेमेंट को पूरा दिखाता है। इस वीडियो में status चिप और IDs वाला हेडर, original total से total charged तक Amount Breakup, Duncit का हिस्सा, Duncit Coins कार्ड और कस्टमर व बिलिंग ब्लॉक दिखाया गया है। ID, नाम और संपर्क ब्लर हैं।",
+  "labels": [
+    "Finance",
+    "payment detail",
+    "amount breakup",
+    "coins",
+    "GST",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 21.87,
+      "time": "0:21",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 34.64,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 41.53,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 91.55,
+      "time": "1:31",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 110.39,
+      "time": "1:50",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payment_detail",
+      "mode": "R"
+    },
+    {
+      "name": "finance_payment",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show payment <id> with its amount breakup, coins used and any problem flags.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-021.hi.1080p.mp4",
+    "FIN-021.hi.720p.mp4",
+    "FIN-021.hi.480p.mp4",
+    "FIN-021.hi.360p.mp4",
+    "FIN-021.hi.srt",
+    "FIN-021.hi.vtt",
+    "FIN-021.hi.transcript.txt",
+    "FIN-021.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-021.hi.1080p.mp4",
+      "bytes": 13247659
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-021.hi.720p.mp4",
+      "bytes": 6534047
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-021.hi.480p.mp4",
+      "bytes": 3723593
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-021.hi.360p.mp4",
+      "bytes": 2420616
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "Payment detail shows \"No coins were used on this payment\" on a pending payment that also lists 113 coins redeemed (seen on another payment); see findings."
+  ],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:40:53.348Z",
+  "playlist_dir": "D-payments"
+}

@@ -1,0 +1,17 @@
+Failed Payment Detail: AI सिफ़ारिश
+
+किसी failed payment केस के लिए AI से सिफ़ारिश माँगी जा सकती है: रिफंड करें, रिफंड न करें, या review चाहिए, कारणों के साथ। इस वीडियो में chips वाला केस हेडर, Refund और Re-verify बटन, AI recommendation कार्ड और उसका Get AI recommendation बटन, और Relevant links दिखाए गए हैं। बटन कभी दबाया नहीं गया, क्योंकि इससे AI usage ख़र्च होता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:42 आप क्या कर सकते हैं
+1:37 MCP से कैसे करें
+1:58 समापन
+
+MCP tools: finance_failed_payment (सिर्फ़ पढ़ना), finance_summarize_failed_payment (बदलाव)
+सैंपल प्रॉम्प्ट: "Summarise failed payment <id> and give the recommendation with reasons. Only run the summary after I say yes (it costs AI usage)."
+
+#Duncit #Finance #failedpayment #AIrecommendation #refund #MCP

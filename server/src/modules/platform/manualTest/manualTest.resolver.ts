@@ -1,6 +1,7 @@
 import type { GraphQLContext } from '@context';
 import { requireRole } from '@middleware/rbac';
 import type { TableQueryInput } from '@utils/table-query';
+import { uploadMetaFromContext } from '@modules/platform/uploadedFile/uploadedFile.origin';
 import { MANUAL_TEST_ROLES } from './manualTest.constants';
 import { manualTestService as svc } from './manualTest.service';
 import type { MoveCaseArgs } from './manualTestBoard.service';
@@ -95,8 +96,9 @@ export const manualTestResolvers = {
       return svc.board.move(args);
     },
     deleteManualCase: (_p: unknown, args: { id: string }, ctx: GraphQLContext) => {
-      allow(ctx);
-      return svc.cases.remove(args.id);
+      const user = allow(ctx);
+      const { origin, surface } = uploadMetaFromContext(ctx);
+      return svc.cases.remove(args.id, { actorId: user.id, origin, surface });
     },
     addManualCaseComment: (_p: unknown, args: { case_id: string; body: unknown }, ctx: GraphQLContext) => {
       const user = allow(ctx);

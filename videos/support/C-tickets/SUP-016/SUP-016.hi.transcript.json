@@ -1,0 +1,56 @@
+{
+  "id": "SUP-016",
+  "lang": "hi",
+  "duration": 103.56,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.48,
+      "text": "Ticket header में दो box हैं: Priority और Status। उनके पास एक icon है: ticket खुला हो तो Resolve, और resolved या closed होने पर Re-open।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.13,
+      "end": 27.13,
+      "text": "Status member और टीम को बताता है कि ticket कहाँ खड़ा है। Priority सिर्फ़ queue का क्रम तय करती है, ताकि ज़रूरी tickets पहले निपटें।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.79,
+      "end": 41.62,
+      "text": "Ticket पूरा करने वाला agent उसे resolve करता है। Manager उसे close कर सकता है, या member के वापस लिखने पर re-open कर सकता है। Re-open सिर्फ़ settings में तय समय-सीमा के अंदर हो सकता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 42.28,
+      "end": 59.39,
+      "text": "Priority box खोलिए तो High, Medium और Low दिखते हैं। Status box खोलिए तो Open, Pending, Resolved और Closed दिखते हैं। मैं दोनों lists खोलकर बिना चुने बंद कर देता हूँ, क्योंकि यहाँ चुनाव असली ticket बदल देता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 60.05,
+      "end": 78.88,
+      "text": "Resolve पहले confirmation माँगता है। Ticket Resolved होने पर composer की जगह एक notice और Close बटन आता है, और Close भी confirm माँगता है। गोल तीर वाला icon Re-open है। वह इस closed ticket पर दिख रहा है, और मैं उसे सिर्फ़ दिखा रहा हूँ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 79.54,
+      "end": 97.28,
+      "text": "MCP में चार write tools हैं: support update ticket priority, support update ticket status, support resolve ticket और support reopen ticket। हर एक को reason चाहिए, जो activity log में सेव होता है, और हर एक member की दिखने वाली स्थिति बदलता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 98.96,
+      "end": 101.06,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

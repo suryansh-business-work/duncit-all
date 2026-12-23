@@ -1,0 +1,63 @@
+{
+  "id": "SUP-012",
+  "lang": "hi",
+  "duration": 109.28,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.6,
+      "text": "यह है Tickets queue। हर लिखित support request यहाँ आती है, Duncit app, main website, जुड़े mailbox या store से, और हर एक पर अपना source chip होता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.26,
+      "end": 29.93,
+      "text": "Members कई रास्तों से लिखते हैं। एक queue का मतलब है कि सब कुछ एक ही जगह दिखे, चाहे वह किसी भी channel से आया हो, और priority का एक ही क्रम रहे।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.59,
+      "end": 39.71,
+      "text": "Agents और managers दिनभर इसमें काम करते हैं। नए tickets और replies अपने आप दिखते हैं, क्योंकि list लाइव refresh होती है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.37,
+      "end": 60.94,
+      "text": "Columns पढ़िए: ticket ID, subject, user, category, source, status और priority, फिर आखिरी activity का समय। Status Open, Pending, Resolved या Closed होता है। Priority High, Medium या Low होती है। यहाँ subjects और नाम blur किए गए हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 61.59,
+      "end": 77.45,
+      "text": "ऊपर दाईं तरफ़ का Sort box तय करता है कि कौन सी priority पहले आए। यह सिर्फ़ दिखने का क्रम बदलता है, किसी ticket को नहीं बदलता। Search subject के अंदर खोजता है, और हर column title पर filter है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 78.1,
+      "end": 88.48,
+      "text": "Columns बटन छिपा हुआ Created column दिखा सकता है, अगर आपको चाहिए। किसी भी row पर क्लिक करने से वह ticket खुलता है, जो अगले वीडियो में है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 89.14,
+      "end": 103.03,
+      "text": "MCP से open tickets माँगिए, High priority पहले, Mailbox source से। असिस्टेंट list के लिए support tickets और एक record के लिए support ticket इस्तेमाल करता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 104.68,
+      "end": 106.78,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

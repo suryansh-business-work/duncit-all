@@ -62,6 +62,7 @@ describe('the env registry (env-registry.json)', () => {
 
   it('marks only the Product Domains keys as falling back to process.env', () => {
     expect(ENV_KEY_MAP.EARNWITH_URL).toEqual({ category: 'PRODUCT_DOMAINS', field: 'earnwith', envFallback: true });
+    expect(ENV_KEY_MAP.MEETING_WORKER_SECRET).toEqual({ category: 'MEETING_WORKER', field: 'secret', envFallback: true });
     expect(ENV_KEY_MAP.SMTP_HOST).not.toHaveProperty('envFallback');
   });
 
@@ -158,7 +159,8 @@ describe('the env registry (env-registry.json)', () => {
       for (const field of CATEGORY_FIELDS[category]) {
         expect(field.description.trim()).not.toBe('');
         expect(field.validation.type).toBeTruthy();
-        const fallback = category === 'PRODUCT_DOMAINS' ? { envFallback: true } : {};
+        // Product Domains and the Meeting Notetaker worker fall back to what the deploy writes.
+        const fallback = ['PRODUCT_DOMAINS', 'MEETING_WORKER'].includes(category) ? { envFallback: true } : {};
         if (field.envKey) expect(ENV_KEY_MAP[field.envKey]).toEqual({ category, field: field.name, ...fallback });
       }
     }

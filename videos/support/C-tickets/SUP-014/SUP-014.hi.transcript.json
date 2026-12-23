@@ -1,0 +1,63 @@
+{
+  "id": "SUP-014",
+  "lang": "hi",
+  "duration": 111.13,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.23,
+      "text": "कोई भी ticket खोलिए और आपको ticket page दिखता है। ऊपर बाईं तरफ़ ticket number और subject है। दाईं तरफ़ priority और status के box हैं, और उनके नीचे info panel।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.88,
+      "end": 30.23,
+      "text": "Agent को जवाब देने से पहले पूरा संदर्भ चाहिए: किसने लिखा, क्या लिखा, पहले क्या कहा जा चुका है, और पिछला ticket कैसे खत्म हुआ।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.89,
+      "end": 39.15,
+      "text": "Ticket खोलने वाला हर agent या manager यही page देखता है। इसे खोलने से ticket टीम के लिए read मार्क हो जाता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.8,
+      "end": 58.6,
+      "text": "Chips status, priority और category दिखाते हैं, और payment ID भी अगर member ने जोड़ी हो। Ticket raised by card में member, Verified chips वाले contact details, location, join date और user ID होते हैं। इस वीडियो में निजी जानकारी blur की गई है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 59.25,
+      "end": 76.18,
+      "text": "View in Admin इस member को Admin portal में नए टैब में खोलता है। मैं इसे सिर्फ़ दिखा रहा हूँ। Conversation बाईं तरफ़ है: day separator, member का एक bubble और agent का एक bubble, और ticket की स्थिति बदलने पर बीच में system note।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 76.84,
+      "end": 89.64,
+      "text": "Resolved और closed tickets पर member feedback दे सकता है, एक rating और एक comment, जो thread के ऊपर panel में दिखता है। नीचे का notice बताता है कि ticket read-only है या नहीं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 90.3,
+      "end": 104.87,
+      "text": "MCP में support ticket इस page की सारी जानकारी पढ़ता है। Portal की तरह, MCP से पढ़ने पर ticket read मार्क नहीं होता। Support mark ticket read यह करता है, और तब member को Seen tick दिखता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 106.53,
+      "end": 108.63,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

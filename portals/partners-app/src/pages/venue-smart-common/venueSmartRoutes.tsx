@@ -6,8 +6,10 @@ import VenueSmartCamerasPage from '../venue-smart-cameras-page/VenueSmartCameras
 import VenueSmartDevicesPage from '../venue-smart-devices-page/VenueSmartDevicesPage';
 import VenueSmartInsightsPage from '../venue-smart-insights-page/VenueSmartInsightsPage';
 import VenueSmartKitchenPage from '../venue-smart-kitchen-page/VenueSmartKitchenPage';
+import VenueSmartLiveDeskPage from '../venue-smart-live-desk-page/VenueSmartLiveDeskPage';
 import VenueSmartPosPage from '../venue-smart-pos-page/VenueSmartPosPage';
 import VenueSmartPosSettingsPage from '../venue-smart-pos-settings-page/VenueSmartPosSettingsPage';
+import VenueSmartReputationPage from '../venue-smart-reputation-page/VenueSmartReputationPage';
 import VenueSmartTablePage from '../venue-smart-tables-page/VenueSmartTablePage';
 import VenueSmartTablesPage from '../venue-smart-tables-page/VenueSmartTablesPage';
 
@@ -21,6 +23,7 @@ export function venueSmartRoutes(authed: (page: ReactElement) => ReactElement) {
   return (
     <>
       <Route path="/venues/plans" element={authed(<VenuePlansPage />)} />
+      <Route path="/venues/smart/live-desk" element={authed(<VenueSmartLiveDeskPage />)} />
       <Route path="/venues/smart/pos" element={authed(<VenueSmartPosPage />)} />
       <Route path="/venues/smart/kitchen" element={authed(<VenueSmartKitchenPage />)} />
       <Route path="/venues/smart/pos-settings" element={authed(<VenueSmartPosSettingsPage />)} />
@@ -30,6 +33,7 @@ export function venueSmartRoutes(authed: (page: ReactElement) => ReactElement) {
       <Route path="/venues/smart/cameras" element={authed(<VenueSmartCamerasPage />)} />
       <Route path="/venues/smart/cameras/:id" element={authed(<VenueSmartCameraPage />)} />
       <Route path="/venues/smart/insights" element={authed(<VenueSmartInsightsPage />)} />
+      <Route path="/venues/smart/reputation" element={authed(<VenueSmartReputationPage />)} />
     </>
   );
 }

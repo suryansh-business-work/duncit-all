@@ -1,0 +1,168 @@
+{
+  "id": "SUP-044",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Automation and reporting"
+  },
+  "order": 7,
+  "language": "en",
+  "summary": "Slack alerts routes six Support events to Slack channels. You see the six events, the channel box for each, the Send test button, and why Save sends only what you changed.",
+  "covers": [
+    {
+      "topic": "Six events, one channel box each",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: the right channel at once; records saved first",
+      "start": 21.7,
+      "time": "0:21",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who sets the routes",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s03"
+    },
+    {
+      "topic": "Off or a channel; one route is set",
+      "start": 43.9,
+      "time": "0:43",
+      "seg": "s04"
+    },
+    {
+      "topic": "Send test and Save",
+      "start": 57.7,
+      "time": "0:57",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: communications_slack_alert_settings, communications_update_slack_alert_routes, communications_send_slack_alert_test",
+      "start": 72.5,
+      "time": "1:12",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 95.23,
+  "title": "Slack alerts: one channel per queue",
+  "description": "Slack alerts routes six Support events to Slack channels. You see the six events, the channel box for each, the Send test button, and why Save sends only what you changed.",
+  "labels": [
+    "Support",
+    "Slack",
+    "alerts",
+    "channels"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 21.36,
+      "time": "0:21",
+      "title": "Why it exists"
+    },
+    {
+      "start": 37.9,
+      "time": "0:37",
+      "title": "Who uses it"
+    },
+    {
+      "start": 43.57,
+      "time": "0:43",
+      "title": "What you can do"
+    },
+    {
+      "start": 72.18,
+      "time": "1:12",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 89.6,
+      "time": "1:29",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "communications_slack_alert_settings",
+      "mode": "R"
+    },
+    {
+      "name": "communications_update_slack_alert_routes",
+      "mode": "W"
+    },
+    {
+      "name": "communications_send_slack_alert_test",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the Slack channel for each Support event. Do not change anything.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "SUP-044.en.1080p.mp4",
+    "SUP-044.en.720p.mp4",
+    "SUP-044.en.480p.mp4",
+    "SUP-044.en.360p.mp4",
+    "SUP-044.en.srt",
+    "SUP-044.en.vtt",
+    "SUP-044.en.transcript.txt",
+    "SUP-044.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-044.en.1080p.mp4",
+      "bytes": 12582353
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-044.en.720p.mp4",
+      "bytes": 5738812
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-044.en.480p.mp4",
+      "bytes": 3208746
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-044.en.360p.mp4",
+      "bytes": 2073936
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:48:37.374Z",
+  "playlist_dir": "G-automation-and-reporting",
+  "needs_decision": "No channel was changed and no test alert was sent: a test posts a real message to a real Slack channel. Send test is only pointed at."
+}

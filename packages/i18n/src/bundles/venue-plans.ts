@@ -31,6 +31,8 @@ export const VENUE_PLANS_BUNDLE: NestedCatalogue = {
       counter: 'Counter and kitchen',
       kit: 'Venue Kit',
       cameras: 'AI cameras',
+      reviews: 'Reviews and ratings',
+      ai: 'AI assistant (MCP)',
     },
     features: {
       venueProfile: { title: 'Venue profile', text: 'Photos, amenities, capacity, leaves, fees and price rules.' },
@@ -64,6 +66,12 @@ export const VENUE_PLANS_BUNDLE: NestedCatalogue = {
       networkCameras: { title: 'CCTV and IP cameras', text: 'Connect the cameras, DVR or NVR you already have. Counting needs an Android phone at the venue.' },
       footfall: { title: 'Visitor count', text: 'How many people came in and went out, hour by hour.' },
       tableMonitoring: { title: 'Table status by camera', text: 'Tables turn taken or free by themselves, as the camera sees them.' },
+      reviewQr: { title: 'Review QR', text: 'One QR for the venue, tables, receipts and NFC tags. Everyone gets Google and Duncit feedback.' },
+      googleProfile: { title: 'Google reviews', text: 'Connect your own Google Business Profile to read your reviews and reply.' },
+      feedbackInsights: { title: 'Feedback insights', text: 'Ratings, sentiment, themes and trends from your Duncit feedback.' },
+      complaints: { title: 'Complaints', text: 'Low ratings become complaints you can assign and resolve.' },
+      aiReplies: { title: 'AI review replies', text: 'AI drafts a reply in English, Hindi or Hinglish. Nothing posts until you approve it.' },
+      mcp: { title: 'MCP connections', text: 'Run your venue from Claude or ChatGPT: requests, pods, bookings and earnings, only your own records.' },
     },
     status: {
       heading: 'Your plan',
@@ -180,6 +188,8 @@ export const VENUE_PLANS_BUNDLE: NestedCatalogue = {
       kitchen: 'The kitchen board: nine orders from the counter and from guests’ phones, each with its dishes, waiting time and next step.',
       kit: 'A table’s own QR code, the one printed on its label, with buttons to download or print it.',
       cameras: 'The reports: the day’s sales, then how many people came in, went out and are inside now, with a bar for each hour.',
+      reviews: 'A table’s review QR with buttons to download or print it, and the phone page it opens: Write a review on Google, or Give Duncit feedback.',
+      ai: 'The Partners app with its MCP panel open: Ask your AI assistant, and a box to type the question in.',
     },
     screen: {
       title: 'Plans',

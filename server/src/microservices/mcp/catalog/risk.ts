@@ -80,10 +80,16 @@ const CONFIRM_WORDS = new Set([
 const CONFIRM_FIELDS = new Set([
   // Sends ₹1 to a partner's saved bank account or UPI ID through Razorpay: real money leaves Duncit.
   'startRecordBankCheck',
+  // Rings a partner's own phone through Duncit's line, recorded: a real call to a real person.
+  'startEngagementCall',
   // Pushes a notice to every phone on an older version of an app: real people, at once.
   'notifyOutdatedAppUsers',
   // Rewrites an app's public page on Google Play or the App Store: what everyone browsing the store sees.
   'publishStoreListing',
+  // Uploads the store images kept in the repository and sends the listing to Google Play or the App Store.
+  'syncStoreAssets',
+  // Decides where an app is sold: the next App Store release is set to it.
+  'setMobileAvailability',
   // An order a staff member places for a shopper (it can spend coins), a repeat order that
   // charges again on its own, and a table's food order: each is money the person agreed to.
   'storePlaceOrder',
@@ -418,6 +424,10 @@ const CONFIRM_FIELDS = new Set([
   'setWebsiteOccasionEnabled',
   'setWebsiteExperienceSwitch',
   'updateWebsiteExperienceSafeguards',
+  // Website portal › Banners: a strip or banner that is on shows to every visitor at once.
+  'createWebsiteBanner',
+  'updateWebsiteBanner',
+  'setWebsiteBannerEnabled',
   // Venue-offer pricing switches decide whether the venue's GST and Duncit's
   // commission sit inside an offered price or on top — what every new venue
   // offer costs a pod and pays the venue — so a person agrees first.
@@ -535,6 +545,7 @@ const OUTWARD_WORDS = new Set([
  * notifies everybody on it.
  */
 const OUTWARD_FIELDS = new Set([
+  'syncStoreAssets',
   // An in-app notice that is also pushed to people's phones (scope GLOBAL: every active member).
   'createNotification',
   // Google Drive: every change is made in Google's Drive, and a share can email the person.
@@ -602,6 +613,11 @@ const OUTWARD_FIELDS = new Set([
   'rollbackWebsiteOccasion',
   'setWebsiteOccasionEnabled',
   'setWebsiteExperienceSwitch',
+  // Website portal › Banners: what the public websites show, and in what order.
+  'createWebsiteBanner',
+  'updateWebsiteBanner',
+  'setWebsiteBannerEnabled',
+  'setWebsiteBannerPriority',
   // Slack: every channel change happens in the Slack workspace.
   'createSlackChannel',
   'renameSlackChannel',

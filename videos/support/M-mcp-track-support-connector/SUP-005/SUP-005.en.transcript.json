@@ -1,0 +1,56 @@
+{
+  "id": "SUP-005",
+  "lang": "en",
+  "duration": 91.42,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 19.89,
+      "text": "Here is one prompt that reads every Support queue at once, and sums up what needs action: active SOS alerts, pending callbacks, open tickets, chats nobody claimed, and new FAQ submissions."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.56,
+      "end": 29.51,
+      "text": "It saves ten clicks at the start of a shift, and it keeps the order of urgency right. An SOS always comes first."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.17,
+      "end": 34.07,
+      "text": "The shift lead or any agent, at the start of the shift."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.73,
+      "end": 50.32,
+      "text": "Ask for the triage, read only. The assistant calls five read tools, one per queue, and gives a short answer, with SOS first. Then check it yourself. The Dashboard shows the same counts."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.98,
+      "end": 66.69,
+      "text": "Each number also matches its own queue. SOS Alerts, Tickets and Chat with Us show the same rows the assistant counted. You can then ask a read only follow up, for example, show me the oldest open chat."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 67.34,
+      "end": 85.15,
+      "text": "The prompt uses five read tools: pods bouncer sos alerts, pods bouncer callback requests, support tickets, support support chat sessions and support faq submissions table. They only read, so no reason is needed, and nothing changes."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 86.82,
+      "end": 88.4,
+      "text": "Thanks for watching."
+    }
+  ]
+}

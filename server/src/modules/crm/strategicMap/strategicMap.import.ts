@@ -38,6 +38,12 @@ export interface PdfTokens {
 }
 
 const REFERENCE = /\b[0-9a-f]{24}\b/gi;
+/** A handle read from text can end in the dots of the sentence; they are not part of it. */
+function withoutTrailingDots(handle: string): string {
+  let end = handle.length;
+  while (end > 0 && handle[end - 1] === '.') end -= 1;
+  return handle.slice(0, end);
+}
 const HANDLE = /(?:instagram\.com\/|(?<![\w.])@)([a-z0-9_][a-z0-9._]{1,29})/gi;
 /** Instagram addresses that are pages of the site, not an account. */
 const NOT_ACCOUNTS = new Set(['p', 'reel', 'reels', 'explore', 'stories', 'accounts']);
@@ -50,7 +56,7 @@ export function tokensIn(text: string): PdfTokens {
   const ids = unique((text.match(REFERENCE) ?? []).map((id) => id.toLowerCase()));
   // A reference is digits too, and must not be read as a phone.
   const plain = lines.map((line) => line.replaceAll(REFERENCE, ' '));
-  const handles = [...text.matchAll(HANDLE)].map(([, handle]) => handle.toLowerCase().replace(/\.+$/, ''));
+  const handles = [...text.matchAll(HANDLE)].map(([, handle]) => withoutTrailingDots(handle.toLowerCase()));
   return {
     ids,
     phones: unique(plain.flatMap(extractPhones)),
@@ -175,5 +181,6 @@ export async function readNearbyPdf(viewer: StrategicViewer, anchor: StrategicEn
   });
   const matched = new Set(hits.map((hit) => hit.token));
   const unmatched = [...tokens.ids, ...tokens.phones, ...tokens.emails, ...tokens.handles.map((handle) => `@${handle}`)].filter((token) => !matched.has(token.replace(/^@/, '')));
-  return { rows: rows.sort((one, two) => (one.distance_km ?? Infinity) - (two.distance_km ?? Infinity)), unmatched: unmatched.slice(0, MAP_LIMITS.pdfUnmatched), unmatched_total: unmatched.length };
+  rows.sort((one, two) => (one.distance_km ?? Infinity) - (two.distance_km ?? Infinity));
+  return { rows, unmatched: unmatched.slice(0, MAP_LIMITS.pdfUnmatched), unmatched_total: unmatched.length };
 }

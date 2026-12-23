@@ -23,6 +23,7 @@ const STUDIO_POD_FIELDS = `
   host_names
   bucket
   is_active
+  is_test
   completed_at
   cancelled_at
   created_at
@@ -43,6 +44,7 @@ const STUDIO_SUMMARY_FIELDS = `
   ongoing
   completed
   cancelled
+  events_conducted
   total_spots
   filled_spots
   total_attendees

@@ -243,13 +243,19 @@ describe('VenuePodsFigures', () => {
 
   it('shows the figures once the summary arrives', () => {
     h.summary = {
-      data: { studioSummary: { scope_count: 1, total: 5, upcoming: 2, ongoing: 1, completed: 1, cancelled: 1, total_spots: 40, filled_spots: 20, total_attendees: 18, fill_rate: 0.5, next_pod_date_time: null, revenue: null } },
+      data: { studioSummary: { scope_count: 1, total: 7, upcoming: 2, ongoing: 1, completed: 3, cancelled: 1, events_conducted: 0, total_spots: 40, filled_spots: 20, total_attendees: 18, fill_rate: 0.5, next_pod_date_time: null, revenue: null } },
       error: undefined,
       refetch: vi.fn(),
     };
     render(<VenuePodsFigures venueId="v1" />);
     expect(screen.getByTestId('venue-pods-figures')).toBeInTheDocument();
     expect(screen.queryByTestId('venue-pods-figures-error')).not.toBeInTheDocument();
+    // Three pods are over, none was completed: past is 3, events conducted stays 0.
+    const tile = (label: string) => screen.getByText(label).parentElement;
+    expect(tile('Events conducted')).toHaveTextContent('Events conducted0');
+    expect(tile('Upcoming')).toHaveTextContent('Upcoming2');
+    expect(tile('Live now')).toHaveTextContent('Live now1');
+    expect(tile('Past')).toHaveTextContent('Past3');
   });
 
   it('shows the failure with a retry, and logs a retry that fails too', async () => {

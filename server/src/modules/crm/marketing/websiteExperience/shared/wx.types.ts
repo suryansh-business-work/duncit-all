@@ -14,6 +14,10 @@ export type WxSite = (typeof WX_SITES)[number];
 export const WX_KINDS = ['CAMPAIGN', 'OCCASION'] as const;
 export type WxKind = (typeof WX_KINDS)[number];
 
+/** Who the websites' figures are about: the two systems, and Website portal › Banners. */
+export const WX_STAT_KINDS = [...WX_KINDS, 'BANNER'] as const;
+export type WxStatKind = (typeof WX_STAT_KINDS)[number];
+
 export const WX_PLACEMENTS = [
   'TOP_BAR',
   'HEADER',
@@ -26,6 +30,10 @@ export const WX_PLACEMENTS = [
   'OVERLAY',
   'STICKY_BOTTOM',
   'PAGE',
+  // Website portal › Banners: below the header, between the sections, above the footer of any page.
+  'PAGE_TOP',
+  'PAGE_MIDDLE',
+  'PAGE_BOTTOM',
 ] as const;
 export type WxPlacement = (typeof WX_PLACEMENTS)[number];
 
@@ -98,6 +106,10 @@ export const OCCASION_COMPONENTS = [
   'CELEBRATION_PAGE',
 ] as const;
 export type OccasionComponentType = (typeof OCCASION_COMPONENTS)[number];
+
+/** Website portal › Banners, drawn by the same renderer. */
+export const BANNER_COMPONENTS = ['OFFER_STRIP', 'PAGE_BANNER'] as const;
+export type BannerComponentType = (typeof BANNER_COMPONENTS)[number];
 
 export type WxComponentType = CampaignComponentType | OccasionComponentType;
 
@@ -280,10 +292,10 @@ export interface WxActor {
 
 /** What a website is sent about one component: everything it needs to draw it and nothing else. */
 export interface WxItem {
-  kind: WxKind;
+  kind: WxStatKind;
   entity_id: string;
   component_id: string;
-  type: WxComponentType;
+  type: WxComponentType | BannerComponentType;
   placement: WxPlacement;
   layer: WxLayer;
   group: string | null;

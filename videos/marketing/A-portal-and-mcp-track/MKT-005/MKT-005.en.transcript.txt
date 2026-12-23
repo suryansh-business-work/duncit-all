@@ -1,0 +1,21 @@
+Flagship prompt: the weekly Marketing report in one message
+MKT-005 · EN
+
+[0:05] What it is
+This is the first flagship prompt: one message that reads the Marketing dashboard, the analytics overview and the campaigns dashboard, and writes the weekly report.
+
+[0:17] Why it exists
+Why? Collecting these numbers by hand every Monday takes half an hour. The prompt takes thirty seconds and quotes the same figures the portal shows.
+
+[0:29] Who uses it
+Marketing managers and team leads use it before the weekly review.
+
+[0:34] What you can do
+Here is what it reads. The analytics overview for the window: followers, follower growth, engagement and its rate, posts published from Duncit, new leads, runs and their success rate.
+Then the campaigns dashboard: campaigns, sent, delivered, opened, clicked, failed and conversions. Ask a follow up such as why did clicks drop, and compare the answer with these pages.
+
+[1:03] Do it with MCP
+The sample prompt: give me last week's Marketing report, the KPIs, top three insights, best network, and how each campaign did. The assistant runs marketing_marketing_dashboard, the analytics overview and social tools and marketing_campaign_dashboard. All read only, so no confirmation is needed.
+
+[1:26] Outro
+Next, Flagship prompt: let Claude look at our Facebook and Instagram creatives. Thanks for watching.

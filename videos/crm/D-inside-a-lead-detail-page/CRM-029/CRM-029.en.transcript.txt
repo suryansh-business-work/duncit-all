@@ -1,0 +1,21 @@
+Changing a lead stage safely
+CRM-029 · EN
+
+[0:05] What it is
+Change stage is a menu on the lead card. It moves a lead forward through its pipeline, for example from New to Contacted.
+
+[0:14] Why it exists
+A lead only moves forward, so the history stays honest and the funnel numbers can be trusted.
+
+[0:21] Who uses it
+Sales people move a lead after every call outcome.
+
+[0:26] What you can do
+Open Change stage. The menu lists the stages of this lead type in funnel order. We only open it here; we do not pick one on production.
+A stage before the current one is not allowed, and the server refuses it too. A move is saved in the lead history with who made it and when.
+
+[0:47] Do it with MCP
+With MCP, crm_crm_lead_status reads the stages and shows which are allowed. crm_set_crm_lead_status moves the lead and always asks you to confirm first.
+
+[1:02] Outro
+Next, the Overview and Commercial tabs. Thanks for watching.

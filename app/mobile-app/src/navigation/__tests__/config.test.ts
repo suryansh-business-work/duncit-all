@@ -87,6 +87,24 @@ describe('navigation + web-fonts config', () => {
     expect(routeNames('/hosts/asha-rao')).not.toContain('NotFound');
   });
 
+  it('opens the review links on mWeb’s exact paths, never NotFound', () => {
+    // What a review QR carries: the placement and its own reference.
+    expect(stateFor('/review/v1?src=TABLE&ref=t5')?.routes[0]).toMatchObject({
+      name: 'VenueReviewLanding',
+      params: { venueId: 'v1', src: 'TABLE', ref: 't5' },
+    });
+    expect(stateFor('/venue/v1/feedback')?.routes[0]).toMatchObject({
+      name: 'VenueFeedback',
+      params: { venueId: 'v1' },
+    });
+    expect(routeNames('/venue-feedback')).toEqual(['VenueFeedbackHistory']);
+    // The venue page itself is untouched by the feedback path beside it.
+    expect(routeNames('/venue/v1')).toEqual(['VenueDetails']);
+    // Signed out, a review link still opens its page (both buttons work signed out).
+    expect(routeNames('/review/v1')).toEqual(['VenueReviewLanding']);
+    expect(consumePendingBooking()).toBeNull();
+  });
+
   it('leaves non-booking paths alone while signed out', () => {
     expect(routeNames('/pod-history')).toEqual(['PodHistory']);
     expect(consumePendingBooking()).toBeNull();

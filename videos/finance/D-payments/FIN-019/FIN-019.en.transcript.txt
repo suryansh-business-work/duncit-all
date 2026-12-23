@@ -1,0 +1,20 @@
+Payment Logs: export a PDF and download an invoice
+FIN-019 · EN
+
+[0:05] What it is
+Payment Logs can give you two files. A PDF of the list you are looking at, and an invoice for one payment.
+
+[0:13] Why it exists
+Why does it exist? Auditors want a file, and customers want an invoice. This gives either one in a single click, so nobody has to copy numbers into a spreadsheet.
+
+[0:27] Who uses it
+Finance and support staff use it. Because the files hold customer details, treat them like any other private document.
+
+[0:36] What you can do
+First set the list the way you want it, the filter and the date. Then Export PDF saves exactly that list as a file. For one payment, the invoice is available once the payment has an invoice number. A payment that is still pending has none, and the detail page says so. We do not press the button here, because the file would contain real customer details and tax numbers.
+
+[1:04] Do it with MCP
+The MCP way: ask Claude for a download link for the invoice of a payment. It uses uploads_download_file, which only reads, and returns a private link that stops working after ten minutes.
+
+[1:20] Outro
+Next, Refund a payment from Payment Logs. Thanks for watching.

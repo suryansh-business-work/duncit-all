@@ -117,6 +117,13 @@ describe('PodHistoryPage', () => {
     expect(screen.getByTestId('pod-history-card-m3')).toHaveTextContent(/^PodJoined /);
   });
 
+  it('links to the member’s own venue feedback, outside the pod list', () => {
+    renderPage();
+    const link = screen.getByRole('link', { name: 'Your venue feedback' });
+    expect(link).toHaveAttribute('href', '/venue-feedback');
+    expect(within(screen.getByTestId('pod-history-list')).queryByRole('link', { name: 'Your venue feedback' })).toBeNull();
+  });
+
   it('filters by the typed search and says so when nothing matches', () => {
     renderPage();
     const search = screen.getByRole('textbox', { name: 'Search joined pods' });

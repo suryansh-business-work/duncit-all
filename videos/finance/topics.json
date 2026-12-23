@@ -1,0 +1,4125 @@
+{
+ "portal": "finance",
+ "topics": [
+  {
+   "topic": "What the Finance Portal is",
+   "language": "en",
+   "video": "FIN-001",
+   "title": "Finance Portal tour: sign in, roles and the sidebar",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Why Duncit keeps money work in one console",
+   "language": "en",
+   "video": "FIN-001",
+   "title": "Finance Portal tour: sign in, roles and the sidebar",
+   "start": 21,
+   "time": "0:21",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Roles: Finance manager and Finance analyst",
+   "language": "en",
+   "video": "FIN-001",
+   "title": "Finance Portal tour: sign in, roles and the sidebar",
+   "start": 35.6,
+   "time": "0:35",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Sign in with email and password or a one time code",
+   "language": "en",
+   "video": "FIN-001",
+   "title": "Finance Portal tour: sign in, roles and the sidebar",
+   "start": 57.4,
+   "time": "0:57",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Dashboard cards and the twelve sidebar groups",
+   "language": "en",
+   "video": "FIN-001",
+   "title": "Finance Portal tour: sign in, roles and the sidebar",
+   "start": 68.1,
+   "time": "1:08",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Profile and access roles",
+   "language": "en",
+   "video": "FIN-001",
+   "title": "Finance Portal tour: sign in, roles and the sidebar",
+   "start": 97.3,
+   "time": "1:37",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: who am I and what can I do in Finance (mcp_whoami)",
+   "language": "en",
+   "video": "FIN-001",
+   "title": "Finance Portal tour: sign in, roles and the sidebar",
+   "start": 107.2,
+   "time": "1:47",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Finance Portal क्या है",
+   "language": "hi",
+   "video": "FIN-001",
+   "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "पैसे का काम एक कंसोल में क्यों",
+   "language": "hi",
+   "video": "FIN-001",
+   "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 21.4,
+   "time": "0:21",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "रोल: Finance manager और Finance analyst",
+   "language": "hi",
+   "video": "FIN-001",
+   "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 36.9,
+   "time": "0:36",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "ईमेल-पासवर्ड या वन-टाइम कोड से साइन इन",
+   "language": "hi",
+   "video": "FIN-001",
+   "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 61.3,
+   "time": "1:01",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Dashboard कार्ड और साइडबार के बारह ग्रुप",
+   "language": "hi",
+   "video": "FIN-001",
+   "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 74.1,
+   "time": "1:14",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "Profile और एक्सेस रोल",
+   "language": "hi",
+   "video": "FIN-001",
+   "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 103.7,
+   "time": "1:43",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "MCP: मैं कौन हूँ और Finance में क्या कर सकता हूँ (mcp_whoami)",
+   "language": "hi",
+   "video": "FIN-001",
+   "title": "फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 114.6,
+   "time": "1:54",
+   "playlist": "A",
+   "playlist_name": "Portal level: Tour and MCP track"
+  },
+  {
+   "topic": "What the Finance Dashboard is",
+   "language": "en",
+   "video": "FIN-006",
+   "title": "Finance Dashboard: KPIs and layout",
+   "start": 6.4,
+   "time": "0:06",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Why one glance at money health matters",
+   "language": "en",
+   "video": "FIN-006",
+   "title": "Finance Dashboard: KPIs and layout",
+   "start": 18,
+   "time": "0:17",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Who checks the Dashboard",
+   "language": "en",
+   "video": "FIN-006",
+   "title": "Finance Dashboard: KPIs and layout",
+   "start": 28.9,
+   "time": "0:28",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "The six KPI cards and the month-over-month line",
+   "language": "en",
+   "video": "FIN-006",
+   "title": "Finance Dashboard: KPIs and layout",
+   "start": 38.1,
+   "time": "0:38",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Download and Customise layout",
+   "language": "en",
+   "video": "FIN-006",
+   "title": "Finance Dashboard: KPIs and layout",
+   "start": 70.7,
+   "time": "1:10",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "MCP: finance_finance_dashboard_stats",
+   "language": "en",
+   "video": "FIN-006",
+   "title": "Finance Dashboard: KPIs and layout",
+   "start": 82.8,
+   "time": "1:22",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Finance Dashboard क्या है",
+   "language": "hi",
+   "video": "FIN-006",
+   "title": "फाइनेंस डैशबोर्ड: KPI और लेआउट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "पैसे की सेहत एक नज़र में क्यों",
+   "language": "hi",
+   "video": "FIN-006",
+   "title": "फाइनेंस डैशबोर्ड: KPI और लेआउट",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Dashboard कौन देखता है",
+   "language": "hi",
+   "video": "FIN-006",
+   "title": "फाइनेंस डैशबोर्ड: KPI और लेआउट",
+   "start": 30.8,
+   "time": "0:30",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "छह KPI कार्ड और पिछले महीने से तुलना",
+   "language": "hi",
+   "video": "FIN-006",
+   "title": "फाइनेंस डैशबोर्ड: KPI और लेआउट",
+   "start": 41.6,
+   "time": "0:41",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Download और Customise layout",
+   "language": "hi",
+   "video": "FIN-006",
+   "title": "फाइनेंस डैशबोर्ड: KPI और लेआउट",
+   "start": 74.5,
+   "time": "1:14",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "MCP: finance_finance_dashboard_stats",
+   "language": "hi",
+   "video": "FIN-006",
+   "title": "फाइनेंस डैशबोर्ड: KPI और लेआउट",
+   "start": 88.2,
+   "time": "1:28",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "What the Startup Dashboard is",
+   "language": "en",
+   "video": "FIN-007",
+   "title": "Startup Dashboard: founder KPIs and date range",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Why founders get one place for company numbers",
+   "language": "en",
+   "video": "FIN-007",
+   "title": "Startup Dashboard: founder KPIs and date range",
+   "start": 18.6,
+   "time": "0:18",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Who uses the Startup Dashboard",
+   "language": "en",
+   "video": "FIN-007",
+   "title": "Startup Dashboard: founder KPIs and date range",
+   "start": 32.9,
+   "time": "0:32",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "From and To date range",
+   "language": "en",
+   "video": "FIN-007",
+   "title": "Startup Dashboard: founder KPIs and date range",
+   "start": 41.2,
+   "time": "0:41",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Founder Overview tiles and trend lines",
+   "language": "en",
+   "video": "FIN-007",
+   "title": "Startup Dashboard: founder KPIs and date range",
+   "start": 55.4,
+   "time": "0:55",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Category sections, Download and Customise layout",
+   "language": "en",
+   "video": "FIN-007",
+   "title": "Startup Dashboard: founder KPIs and date range",
+   "start": 78.7,
+   "time": "1:18",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "MCP: finance_founder_dashboard",
+   "language": "en",
+   "video": "FIN-007",
+   "title": "Startup Dashboard: founder KPIs and date range",
+   "start": 93.6,
+   "time": "1:33",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Startup Dashboard क्या है",
+   "language": "hi",
+   "video": "FIN-007",
+   "title": "Startup Dashboard: फाउंडर KPI और डेट रेंज",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "कंपनी के आँकड़े एक जगह क्यों",
+   "language": "hi",
+   "video": "FIN-007",
+   "title": "Startup Dashboard: फाउंडर KPI और डेट रेंज",
+   "start": 19.6,
+   "time": "0:19",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Startup Dashboard कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "FIN-007",
+   "title": "Startup Dashboard: फाउंडर KPI और डेट रेंज",
+   "start": 33.9,
+   "time": "0:33",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "From और To डेट रेंज",
+   "language": "hi",
+   "video": "FIN-007",
+   "title": "Startup Dashboard: फाउंडर KPI और डेट रेंज",
+   "start": 42.6,
+   "time": "0:42",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Founder Overview टाइल और ट्रेंड लाइन",
+   "language": "hi",
+   "video": "FIN-007",
+   "title": "Startup Dashboard: फाउंडर KPI और डेट रेंज",
+   "start": 59.1,
+   "time": "0:59",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "कैटेगरी सेक्शन, Download और Customise layout",
+   "language": "hi",
+   "video": "FIN-007",
+   "title": "Startup Dashboard: फाउंडर KPI और डेट रेंज",
+   "start": 83.1,
+   "time": "1:23",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "MCP: finance_founder_dashboard",
+   "language": "hi",
+   "video": "FIN-007",
+   "title": "Startup Dashboard: फाउंडर KPI और डेट रेंज",
+   "start": 98.7,
+   "time": "1:38",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Info and Settings drawers on a metric tile",
+   "language": "en",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: metric Info and Settings drawers",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Why every metric is explained and auditable",
+   "language": "en",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: metric Info and Settings drawers",
+   "start": 17.9,
+   "time": "0:17",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Who edits manual values",
+   "language": "en",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: metric Info and Settings drawers",
+   "start": 28.8,
+   "time": "0:28",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Info drawer: definition, formula, computed or manual",
+   "language": "en",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: metric Info and Settings drawers",
+   "start": 38.7,
+   "time": "0:38",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Settings drawer: manual value, Save is not clicked",
+   "language": "en",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: metric Info and Settings drawers",
+   "start": 57.5,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "MCP: finance_founder_dashboard, finance_save_founder_setting",
+   "language": "en",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: metric Info and Settings drawers",
+   "start": 77,
+   "time": "1:17",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "मेट्रिक टाइल के Info और Settings ड्रॉअर",
+   "language": "hi",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "हर मेट्रिक की व्याख्या और ऑडिट क्यों",
+   "language": "hi",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर",
+   "start": 18,
+   "time": "0:17",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "मैन्युअल वैल्यू कौन बदलता है",
+   "language": "hi",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Info ड्रॉअर: परिभाषा, फ़ॉर्मूला, computed या manual",
+   "language": "hi",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर",
+   "start": 38.6,
+   "time": "0:38",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "Settings ड्रॉअर: मैन्युअल वैल्यू, Save नहीं दबाया गया",
+   "language": "hi",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर",
+   "start": 57.6,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "MCP: finance_founder_dashboard, finance_save_founder_setting",
+   "language": "hi",
+   "video": "FIN-008",
+   "title": "Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर",
+   "start": 78.4,
+   "time": "1:18",
+   "playlist": "B",
+   "playlist_name": "Overview dashboards"
+  },
+  {
+   "topic": "What Pod Finance is",
+   "language": "en",
+   "video": "FIN-009",
+   "title": "Pod Finance: pods with payment-release activity",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why finance starts from the pod",
+   "language": "en",
+   "video": "FIN-009",
+   "title": "Pod Finance: pods with payment-release activity",
+   "start": 18.8,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who uses Pod Finance",
+   "language": "en",
+   "video": "FIN-009",
+   "title": "Pod Finance: pods with payment-release activity",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Read the columns, search and open a pod",
+   "language": "en",
+   "video": "FIN-009",
+   "title": "Pod Finance: pods with payment-release activity",
+   "start": 40.5,
+   "time": "0:40",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_payment_release_requests",
+   "language": "en",
+   "video": "FIN-009",
+   "title": "Pod Finance: pods with payment-release activity",
+   "start": 73.1,
+   "time": "1:13",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Pod Finance क्या है",
+   "language": "hi",
+   "video": "FIN-009",
+   "title": "Pod Finance: पेमेंट-रिलीज़ वाले pods",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "फाइनेंस pod से क्यों शुरू होता है",
+   "language": "hi",
+   "video": "FIN-009",
+   "title": "Pod Finance: पेमेंट-रिलीज़ वाले pods",
+   "start": 19.7,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Pod Finance कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "FIN-009",
+   "title": "Pod Finance: पेमेंट-रिलीज़ वाले pods",
+   "start": 33.6,
+   "time": "0:33",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "कॉलम पढ़ें, सर्च करें और pod खोलें",
+   "language": "hi",
+   "video": "FIN-009",
+   "title": "Pod Finance: पेमेंट-रिलीज़ वाले pods",
+   "start": 43.1,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_payment_release_requests",
+   "language": "hi",
+   "video": "FIN-009",
+   "title": "Pod Finance: पेमेंट-रिलीज़ वाले pods",
+   "start": 78.7,
+   "time": "1:18",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What the settlement page is",
+   "language": "en",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail and the five-row split",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why it proves every rupee",
+   "language": "en",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail and the five-row split",
+   "start": 20.1,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who answers money questions",
+   "language": "en",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail and the five-row split",
+   "start": 34.6,
+   "time": "0:34",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Open each of the five rows",
+   "language": "en",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail and the five-row split",
+   "start": 44.8,
+   "time": "0:44",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: pods_money_split",
+   "language": "en",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail and the five-row split",
+   "start": 84.3,
+   "time": "1:24",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Settlement पेज क्या है",
+   "language": "hi",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail और पाँच-पंक्ति स्प्लिट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "यह हर रुपये का हिसाब क्यों देता है",
+   "language": "hi",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail और पाँच-पंक्ति स्प्लिट",
+   "start": 21.2,
+   "time": "0:21",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "पैसों के सवाल कौन सुलझाता है",
+   "language": "hi",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail और पाँच-पंक्ति स्प्लिट",
+   "start": 36.5,
+   "time": "0:36",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "पाँचों पंक्तियाँ खोलिए",
+   "language": "hi",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail और पाँच-पंक्ति स्प्लिट",
+   "start": 48.3,
+   "time": "0:48",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: pods_money_split",
+   "language": "hi",
+   "video": "FIN-010",
+   "title": "Pod Settlement Detail और पाँच-पंक्ति स्प्लिट",
+   "start": 92,
+   "time": "1:32",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What the approval queue is",
+   "language": "en",
+   "video": "FIN-011",
+   "title": "Payment Release: the approval queue",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why nothing is paid without a person",
+   "language": "en",
+   "video": "FIN-011",
+   "title": "Payment Release: the approval queue",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who approves and who only looks",
+   "language": "en",
+   "video": "FIN-011",
+   "title": "Payment Release: the approval queue",
+   "start": 30.3,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Read the queue",
+   "language": "en",
+   "video": "FIN-011",
+   "title": "Payment Release: the approval queue",
+   "start": 41.2,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_pod_payment_releases_table",
+   "language": "en",
+   "video": "FIN-011",
+   "title": "Payment Release: the approval queue",
+   "start": 74.5,
+   "time": "1:14",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "अप्रूवल क्यू क्या है",
+   "language": "hi",
+   "video": "FIN-011",
+   "title": "Payment Release: अप्रूवल क्यू",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "बिना व्यक्ति के कुछ नहीं चुकता",
+   "language": "hi",
+   "video": "FIN-011",
+   "title": "Payment Release: अप्रूवल क्यू",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "कौन अप्रूव करता है, कौन सिर्फ़ देखता है",
+   "language": "hi",
+   "video": "FIN-011",
+   "title": "Payment Release: अप्रूवल क्यू",
+   "start": 31.5,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "क्यू पढ़ें",
+   "language": "hi",
+   "video": "FIN-011",
+   "title": "Payment Release: अप्रूवल क्यू",
+   "start": 43.1,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_pod_payment_releases_table",
+   "language": "hi",
+   "video": "FIN-011",
+   "title": "Payment Release: अप्रूवल क्यू",
+   "start": 77.8,
+   "time": "1:17",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What the detail page is",
+   "language": "en",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: bill, terms and funding shortfall",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why compare asked against collected",
+   "language": "en",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: bill, terms and funding shortfall",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who works on this page",
+   "language": "en",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: bill, terms and funding shortfall",
+   "start": 37.7,
+   "time": "0:37",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Venue bill, payouts and split",
+   "language": "en",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: bill, terms and funding shortfall",
+   "start": 47.2,
+   "time": "0:47",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_pod_payment_release",
+   "language": "en",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: bill, terms and funding shortfall",
+   "start": 86.5,
+   "time": "1:26",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "डिटेल पेज क्या है",
+   "language": "hi",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: बिल, शर्तें और फंडिंग शॉर्टफॉल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "माँगा हुआ बनाम इकट्ठा हुआ",
+   "language": "hi",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: बिल, शर्तें और फंडिंग शॉर्टफॉल",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "इस पेज पर कौन काम करता है",
+   "language": "hi",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: बिल, शर्तें और फंडिंग शॉर्टफॉल",
+   "start": 37.6,
+   "time": "0:37",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Venue bill, पेआउट और स्प्लिट",
+   "language": "hi",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: बिल, शर्तें और फंडिंग शॉर्टफॉल",
+   "start": 48.8,
+   "time": "0:48",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_pod_payment_release",
+   "language": "hi",
+   "video": "FIN-012",
+   "title": "Payment Release Detail: बिल, शर्तें और फंडिंग शॉर्टफॉल",
+   "start": 89.1,
+   "time": "1:29",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What the Review dialog is",
+   "language": "en",
+   "video": "FIN-013",
+   "title": "Review one payout: approve, partial or reject",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why every cut has a reason",
+   "language": "en",
+   "video": "FIN-013",
+   "title": "Review one payout: approve, partial or reject",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Only finance managers decide",
+   "language": "en",
+   "video": "FIN-013",
+   "title": "Review one payout: approve, partial or reject",
+   "start": 30.4,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Open the dialog and read each field",
+   "language": "en",
+   "video": "FIN-013",
+   "title": "Review one payout: approve, partial or reject",
+   "start": 39,
+   "time": "0:39",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_review_payment_release_request",
+   "language": "en",
+   "video": "FIN-013",
+   "title": "Review one payout: approve, partial or reject",
+   "start": 77.5,
+   "time": "1:17",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Review डायलॉग क्या है",
+   "language": "hi",
+   "video": "FIN-013",
+   "title": "एक पेआउट रिव्यू करें: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "हर कटौती की वजह क्यों",
+   "language": "hi",
+   "video": "FIN-013",
+   "title": "एक पेआउट रिव्यू करें: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 18.2,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "सिर्फ़ finance manager फ़ैसला लेते हैं",
+   "language": "hi",
+   "video": "FIN-013",
+   "title": "एक पेआउट रिव्यू करें: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 30.3,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "डायलॉग खोलें और हर फ़ील्ड पढ़ें",
+   "language": "hi",
+   "video": "FIN-013",
+   "title": "एक पेआउट रिव्यू करें: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 39.6,
+   "time": "0:39",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_review_payment_release_request",
+   "language": "hi",
+   "video": "FIN-013",
+   "title": "एक पेआउट रिव्यू करें: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 79.3,
+   "time": "1:19",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What Approve all does",
+   "language": "en",
+   "video": "FIN-014",
+   "title": "Approve all with a funding note",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why it exists",
+   "language": "en",
+   "video": "FIN-014",
+   "title": "Approve all with a funding note",
+   "start": 16.8,
+   "time": "0:16",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who should use it",
+   "language": "en",
+   "video": "FIN-014",
+   "title": "Approve all with a funding note",
+   "start": 27.9,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "The button, the funding note and the confirmation",
+   "language": "en",
+   "video": "FIN-014",
+   "title": "Approve all with a funding note",
+   "start": 41.2,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_approve_pod_payment_release",
+   "language": "en",
+   "video": "FIN-014",
+   "title": "Approve all with a funding note",
+   "start": 80.1,
+   "time": "1:20",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Approve all क्या करता है",
+   "language": "hi",
+   "video": "FIN-014",
+   "title": "फंडिंग नोट के साथ Approve All",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "यह क्यों है",
+   "language": "hi",
+   "video": "FIN-014",
+   "title": "फंडिंग नोट के साथ Approve All",
+   "start": 17.2,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "इसे कौन इस्तेमाल करे",
+   "language": "hi",
+   "video": "FIN-014",
+   "title": "फंडिंग नोट के साथ Approve All",
+   "start": 28.1,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "बटन, funding note और कन्फर्मेशन",
+   "language": "hi",
+   "video": "FIN-014",
+   "title": "फंडिंग नोट के साथ Approve All",
+   "start": 43.5,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_approve_pod_payment_release",
+   "language": "hi",
+   "video": "FIN-014",
+   "title": "फंडिंग नोट के साथ Approve All",
+   "start": 85.6,
+   "time": "1:25",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What the Payout Cycles page is",
+   "language": "en",
+   "video": "FIN-015",
+   "title": "Payout Cycles: immediate, weekly and month end",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why one setting",
+   "language": "en",
+   "video": "FIN-015",
+   "title": "Payout Cycles: immediate, weekly and month end",
+   "start": 15.7,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who can change it",
+   "language": "en",
+   "video": "FIN-015",
+   "title": "Payout Cycles: immediate, weekly and month end",
+   "start": 27.3,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Modes and Save cycle",
+   "language": "en",
+   "video": "FIN-015",
+   "title": "Payout Cycles: immediate, weekly and month end",
+   "start": 35.6,
+   "time": "0:35",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "en",
+   "video": "FIN-015",
+   "title": "Payout Cycles: immediate, weekly and month end",
+   "start": 71.9,
+   "time": "1:11",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Payout Cycles पेज क्या है",
+   "language": "hi",
+   "video": "FIN-015",
+   "title": "Payout Cycles: इमीडिएट, वीकली और मंथ एंड",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "एक ही सेटिंग क्यों",
+   "language": "hi",
+   "video": "FIN-015",
+   "title": "Payout Cycles: इमीडिएट, वीकली और मंथ एंड",
+   "start": 15.4,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "इसे कौन बदल सकता है",
+   "language": "hi",
+   "video": "FIN-015",
+   "title": "Payout Cycles: इमीडिएट, वीकली और मंथ एंड",
+   "start": 25.6,
+   "time": "0:25",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "मोड और Save cycle",
+   "language": "hi",
+   "video": "FIN-015",
+   "title": "Payout Cycles: इमीडिएट, वीकली और मंथ एंड",
+   "start": 35.2,
+   "time": "0:35",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "hi",
+   "video": "FIN-015",
+   "title": "Payout Cycles: इमीडिएट, वीकली और मंथ एंड",
+   "start": 71.9,
+   "time": "1:11",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What the table shows",
+   "language": "en",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: who can withdraw and when",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why finance needs this view",
+   "language": "en",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: who can withdraw and when",
+   "start": 20.8,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who looks at it",
+   "language": "en",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: who can withdraw and when",
+   "start": 33.4,
+   "time": "0:33",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Read the columns and the alert",
+   "language": "en",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: who can withdraw and when",
+   "start": 41.9,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_user_payout_cycles_table",
+   "language": "en",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: who can withdraw and when",
+   "start": 82.9,
+   "time": "1:22",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "टेबल क्या दिखाती है",
+   "language": "hi",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: कौन कब निकाल सकता है",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Finance को यह व्यू क्यों चाहिए",
+   "language": "hi",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: कौन कब निकाल सकता है",
+   "start": 20.8,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "इसे कौन देखता है",
+   "language": "hi",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: कौन कब निकाल सकता है",
+   "start": 34.5,
+   "time": "0:34",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "कॉलम और अलर्ट पढ़ें",
+   "language": "hi",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: कौन कब निकाल सकता है",
+   "start": 43.4,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_user_payout_cycles_table",
+   "language": "hi",
+   "video": "FIN-016",
+   "title": "User Payout Cycles: कौन कब निकाल सकता है",
+   "start": 85.4,
+   "time": "1:25",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What an override is",
+   "language": "en",
+   "video": "FIN-017",
+   "title": "Change one person's payout cycle",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Why a recorded reason",
+   "language": "en",
+   "video": "FIN-017",
+   "title": "Change one person's payout cycle",
+   "start": 19,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Who may change a cycle",
+   "language": "en",
+   "video": "FIN-017",
+   "title": "Change one person's payout cycle",
+   "start": 32.7,
+   "time": "0:32",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "The form, the choices and the reason",
+   "language": "en",
+   "video": "FIN-017",
+   "title": "Change one person's payout cycle",
+   "start": 42,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_set_user_payout_cycle",
+   "language": "en",
+   "video": "FIN-017",
+   "title": "Change one person's payout cycle",
+   "start": 73.1,
+   "time": "1:13",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "Override क्या है",
+   "language": "hi",
+   "video": "FIN-017",
+   "title": "किसी एक व्यक्ति का पेआउट साइकल बदलें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "कारण दर्ज क्यों",
+   "language": "hi",
+   "video": "FIN-017",
+   "title": "किसी एक व्यक्ति का पेआउट साइकल बदलें",
+   "start": 20.1,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "साइकल कौन बदल सकता है",
+   "language": "hi",
+   "video": "FIN-017",
+   "title": "किसी एक व्यक्ति का पेआउट साइकल बदलें",
+   "start": 33.4,
+   "time": "0:33",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "फ़ॉर्म, विकल्प और कारण",
+   "language": "hi",
+   "video": "FIN-017",
+   "title": "किसी एक व्यक्ति का पेआउट साइकल बदलें",
+   "start": 42.1,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "MCP: finance_set_user_payout_cycle",
+   "language": "hi",
+   "video": "FIN-017",
+   "title": "किसी एक व्यक्ति का पेआउट साइकल बदलें",
+   "start": 76.2,
+   "time": "1:16",
+   "playlist": "C",
+   "playlist_name": "Pod settlements and payout cycles"
+  },
+  {
+   "topic": "What Payment Logs is",
+   "language": "en",
+   "video": "FIN-018",
+   "title": "Payment Logs: totals, columns and filters",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Why finance and support open it first",
+   "language": "en",
+   "video": "FIN-018",
+   "title": "Payment Logs: totals, columns and filters",
+   "start": 15.1,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "FIN-018",
+   "title": "Payment Logs: totals, columns and filters",
+   "start": 25.5,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Totals cards and table columns",
+   "language": "en",
+   "video": "FIN-018",
+   "title": "Payment Logs: totals, columns and filters",
+   "start": 33,
+   "time": "0:33",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payments_table, finance_payment_totals",
+   "language": "en",
+   "video": "FIN-018",
+   "title": "Payment Logs: totals, columns and filters",
+   "start": 81.8,
+   "time": "1:21",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Payment Logs क्या है",
+   "language": "hi",
+   "video": "FIN-018",
+   "title": "Payment Logs: टोटल, कॉलम और फ़िल्टर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Finance और support इसे सबसे पहले क्यों खोलते हैं",
+   "language": "hi",
+   "video": "FIN-018",
+   "title": "Payment Logs: टोटल, कॉलम और फ़िल्टर",
+   "start": 17.3,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "इसे कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "FIN-018",
+   "title": "Payment Logs: टोटल, कॉलम और फ़िल्टर",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "टोटल कार्ड और टेबल के कॉलम",
+   "language": "hi",
+   "video": "FIN-018",
+   "title": "Payment Logs: टोटल, कॉलम और फ़िल्टर",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payments_table, finance_payment_totals",
+   "language": "hi",
+   "video": "FIN-018",
+   "title": "Payment Logs: टोटल, कॉलम और फ़िल्टर",
+   "start": 86.3,
+   "time": "1:26",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "A PDF of the list and an invoice per payment",
+   "language": "en",
+   "video": "FIN-019",
+   "title": "Payment Logs: export a PDF and download an invoice",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Hand a file to auditors or customers",
+   "language": "en",
+   "video": "FIN-019",
+   "title": "Payment Logs: export a PDF and download an invoice",
+   "start": 14.2,
+   "time": "0:14",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Finance and support staff",
+   "language": "en",
+   "video": "FIN-019",
+   "title": "Payment Logs: export a PDF and download an invoice",
+   "start": 27.5,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Filter, export and invoice",
+   "language": "en",
+   "video": "FIN-019",
+   "title": "Payment Logs: export a PDF and download an invoice",
+   "start": 37.2,
+   "time": "0:37",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: uploads_download_file",
+   "language": "en",
+   "video": "FIN-019",
+   "title": "Payment Logs: export a PDF and download an invoice",
+   "start": 64.9,
+   "time": "1:04",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "लिस्ट का PDF और हर पेमेंट का इनवॉइस",
+   "language": "hi",
+   "video": "FIN-019",
+   "title": "Payment Logs: PDF एक्सपोर्ट और इनवॉइस डाउनलोड",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "ऑडिटर या ग्राहक को फ़ाइल देना",
+   "language": "hi",
+   "video": "FIN-019",
+   "title": "Payment Logs: PDF एक्सपोर्ट और इनवॉइस डाउनलोड",
+   "start": 15.4,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Finance और support स्टाफ़",
+   "language": "hi",
+   "video": "FIN-019",
+   "title": "Payment Logs: PDF एक्सपोर्ट और इनवॉइस डाउनलोड",
+   "start": 27.7,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "फ़िल्टर, एक्सपोर्ट और इनवॉइस",
+   "language": "hi",
+   "video": "FIN-019",
+   "title": "Payment Logs: PDF एक्सपोर्ट और इनवॉइस डाउनलोड",
+   "start": 39.4,
+   "time": "0:39",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: uploads_download_file",
+   "language": "hi",
+   "video": "FIN-019",
+   "title": "Payment Logs: PDF एक्सपोर्ट और इनवॉइस डाउनलोड",
+   "start": 69.2,
+   "time": "1:09",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "The Refund action",
+   "language": "en",
+   "video": "FIN-020",
+   "title": "Refund a payment from Payment Logs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Why a refund goes through the system",
+   "language": "en",
+   "video": "FIN-020",
+   "title": "Refund a payment from Payment Logs",
+   "start": 16.2,
+   "time": "0:16",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Only finance managers",
+   "language": "en",
+   "video": "FIN-020",
+   "title": "Refund a payment from Payment Logs",
+   "start": 27.9,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Where it shows and what it asks",
+   "language": "en",
+   "video": "FIN-020",
+   "title": "Refund a payment from Payment Logs",
+   "start": 36.3,
+   "time": "0:36",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_refund_payment",
+   "language": "en",
+   "video": "FIN-020",
+   "title": "Refund a payment from Payment Logs",
+   "start": 69.3,
+   "time": "1:09",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Refund एक्शन",
+   "language": "hi",
+   "video": "FIN-020",
+   "title": "Payment Logs से पेमेंट रिफंड करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "रिफंड सिस्टम से क्यों",
+   "language": "hi",
+   "video": "FIN-020",
+   "title": "Payment Logs से पेमेंट रिफंड करें",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "सिर्फ़ finance manager",
+   "language": "hi",
+   "video": "FIN-020",
+   "title": "Payment Logs से पेमेंट रिफंड करें",
+   "start": 28.6,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "यह कहाँ दिखता है और क्या पूछता है",
+   "language": "hi",
+   "video": "FIN-020",
+   "title": "Payment Logs से पेमेंट रिफंड करें",
+   "start": 38.7,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_refund_payment",
+   "language": "hi",
+   "video": "FIN-020",
+   "title": "Payment Logs से पेमेंट रिफंड करें",
+   "start": 74.7,
+   "time": "1:14",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "What the detail page is",
+   "language": "en",
+   "video": "FIN-021",
+   "title": "Payment Detail: header, amounts and customer",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Money, coins and buyer in one place",
+   "language": "en",
+   "video": "FIN-021",
+   "title": "Payment Detail: header, amounts and customer",
+   "start": 23.3,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Who opens it",
+   "language": "en",
+   "video": "FIN-021",
+   "title": "Payment Detail: header, amounts and customer",
+   "start": 36.3,
+   "time": "0:36",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Read the amounts top to bottom",
+   "language": "en",
+   "video": "FIN-021",
+   "title": "Payment Detail: header, amounts and customer",
+   "start": 41.9,
+   "time": "0:41",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_detail",
+   "language": "en",
+   "video": "FIN-021",
+   "title": "Payment Detail: header, amounts and customer",
+   "start": 90.6,
+   "time": "1:30",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "डिटेल पेज क्या है",
+   "language": "hi",
+   "video": "FIN-021",
+   "title": "Payment Detail: हेडर, अमाउंट और कस्टमर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "पैसा, कॉइन और ख़रीदार एक जगह",
+   "language": "hi",
+   "video": "FIN-021",
+   "title": "Payment Detail: हेडर, अमाउंट और कस्टमर",
+   "start": 22.2,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "इसे कौन खोलता है",
+   "language": "hi",
+   "video": "FIN-021",
+   "title": "Payment Detail: हेडर, अमाउंट और कस्टमर",
+   "start": 34.9,
+   "time": "0:34",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "रकम ऊपर से नीचे पढ़ें",
+   "language": "hi",
+   "video": "FIN-021",
+   "title": "Payment Detail: हेडर, अमाउंट और कस्टमर",
+   "start": 41.8,
+   "time": "0:41",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_detail",
+   "language": "hi",
+   "video": "FIN-021",
+   "title": "Payment Detail: हेडर, अमाउंट और कस्टमर",
+   "start": 91.8,
+   "time": "1:31",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "The steps after the money arrives",
+   "language": "en",
+   "video": "FIN-022",
+   "title": "Payment Detail: steps, artifacts and retry",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Find the broken step without engineers",
+   "language": "en",
+   "video": "FIN-022",
+   "title": "Payment Detail: steps, artifacts and retry",
+   "start": 18.3,
+   "time": "0:18",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Who repairs steps",
+   "language": "en",
+   "video": "FIN-022",
+   "title": "Payment Detail: steps, artifacts and retry",
+   "start": 29.1,
+   "time": "0:29",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Artifacts, tabs and the timeline",
+   "language": "en",
+   "video": "FIN-022",
+   "title": "Payment Detail: steps, artifacts and retry",
+   "start": 38,
+   "time": "0:37",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_detail",
+   "language": "en",
+   "video": "FIN-022",
+   "title": "Payment Detail: steps, artifacts and retry",
+   "start": 92.1,
+   "time": "1:32",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "पैसा आने के बाद के steps",
+   "language": "hi",
+   "video": "FIN-022",
+   "title": "Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "बिना इंजीनियर के टूटा step ढूँढें",
+   "language": "hi",
+   "video": "FIN-022",
+   "title": "Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "steps कौन ठीक करता है",
+   "language": "hi",
+   "video": "FIN-022",
+   "title": "Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Artifacts, टैब और टाइमलाइन",
+   "language": "hi",
+   "video": "FIN-022",
+   "title": "Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई",
+   "start": 40.7,
+   "time": "0:40",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_detail",
+   "language": "hi",
+   "video": "FIN-022",
+   "title": "Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई",
+   "start": 97.9,
+   "time": "1:37",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Every refund on the payment",
+   "language": "en",
+   "video": "FIN-023",
+   "title": "Payment Detail: the refund section and Refund to Source",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "See the state before sending money back",
+   "language": "en",
+   "video": "FIN-023",
+   "title": "Payment Detail: the refund section and Refund to Source",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-023",
+   "title": "Payment Detail: the refund section and Refund to Source",
+   "start": 25.6,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Open the kinds and read the colours",
+   "language": "en",
+   "video": "FIN-023",
+   "title": "Payment Detail: the refund section and Refund to Source",
+   "start": 31.9,
+   "time": "0:31",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_refund_payment_to_source",
+   "language": "en",
+   "video": "FIN-023",
+   "title": "Payment Detail: the refund section and Refund to Source",
+   "start": 79.2,
+   "time": "1:19",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "पेमेंट पर हर रिफंड",
+   "language": "hi",
+   "video": "FIN-023",
+   "title": "Payment Detail: रिफंड सेक्शन और Refund to Source",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "पैसा लौटाने से पहले state देखें",
+   "language": "hi",
+   "video": "FIN-023",
+   "title": "Payment Detail: रिफंड सेक्शन और Refund to Source",
+   "start": 15.3,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-023",
+   "title": "Payment Detail: रिफंड सेक्शन और Refund to Source",
+   "start": 25.8,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "kinds खोलें और रंग पढ़ें",
+   "language": "hi",
+   "video": "FIN-023",
+   "title": "Payment Detail: रिफंड सेक्शन और Refund to Source",
+   "start": 33.6,
+   "time": "0:33",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_refund_payment_to_source",
+   "language": "hi",
+   "video": "FIN-023",
+   "title": "Payment Detail: रिफंड सेक्शन और Refund to Source",
+   "start": 84.1,
+   "time": "1:24",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "What Round Offs is",
+   "language": "en",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Why track a few paise",
+   "language": "en",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "The three totals and the table",
+   "language": "en",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 38.6,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_round_offs_table",
+   "language": "en",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 81.4,
+   "time": "1:21",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Round Offs क्या है",
+   "language": "hi",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "कुछ पैसे का हिसाब क्यों",
+   "language": "hi",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "इसे कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "तीन टोटल और टेबल",
+   "language": "hi",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 38.3,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_round_offs_table",
+   "language": "hi",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 77.8,
+   "time": "1:17",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "What Payment Trace is",
+   "language": "en",
+   "video": "FIN-025",
+   "title": "Payment Trace: find any payment by ID",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Why one search for every ID",
+   "language": "en",
+   "video": "FIN-025",
+   "title": "Payment Trace: find any payment by ID",
+   "start": 13.7,
+   "time": "0:13",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "FIN-025",
+   "title": "Payment Trace: find any payment by ID",
+   "start": 24.1,
+   "time": "0:24",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Paste an ID and read the result",
+   "language": "en",
+   "video": "FIN-025",
+   "title": "Payment Trace: find any payment by ID",
+   "start": 35,
+   "time": "0:34",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_trace",
+   "language": "en",
+   "video": "FIN-025",
+   "title": "Payment Trace: find any payment by ID",
+   "start": 72.4,
+   "time": "1:12",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Payment Trace क्या है",
+   "language": "hi",
+   "video": "FIN-025",
+   "title": "Payment Trace: किसी भी ID से पेमेंट ढूँढें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "हर ID के लिए एक ही सर्च",
+   "language": "hi",
+   "video": "FIN-025",
+   "title": "Payment Trace: किसी भी ID से पेमेंट ढूँढें",
+   "start": 13.9,
+   "time": "0:13",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "इसे कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "FIN-025",
+   "title": "Payment Trace: किसी भी ID से पेमेंट ढूँढें",
+   "start": 24.8,
+   "time": "0:24",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "ID पेस्ट करें और नतीजा पढ़ें",
+   "language": "hi",
+   "video": "FIN-025",
+   "title": "Payment Trace: किसी भी ID से पेमेंट ढूँढें",
+   "start": 36.6,
+   "time": "0:36",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_trace",
+   "language": "hi",
+   "video": "FIN-025",
+   "title": "Payment Trace: किसी भी ID से पेमेंट ढूँढें",
+   "start": 75.7,
+   "time": "1:15",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "What Failed Payments is",
+   "language": "en",
+   "video": "FIN-026",
+   "title": "Failed Payments: the queue and row colours",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Why finance hunts these",
+   "language": "en",
+   "video": "FIN-026",
+   "title": "Failed Payments: the queue and row colours",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Who works the queue",
+   "language": "en",
+   "video": "FIN-026",
+   "title": "Failed Payments: the queue and row colours",
+   "start": 27.3,
+   "time": "0:27",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Columns and row colours",
+   "language": "en",
+   "video": "FIN-026",
+   "title": "Failed Payments: the queue and row colours",
+   "start": 36.2,
+   "time": "0:36",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "MCP: finance_failed_payments_table",
+   "language": "en",
+   "video": "FIN-026",
+   "title": "Failed Payments: the queue and row colours",
+   "start": 88.2,
+   "time": "1:28",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Failed Payments क्या है",
+   "language": "hi",
+   "video": "FIN-026",
+   "title": "Failed Payments: क्यू और रो के रंग",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Finance इन्हें क्यों ढूँढता है",
+   "language": "hi",
+   "video": "FIN-026",
+   "title": "Failed Payments: क्यू और रो के रंग",
+   "start": 15.4,
+   "time": "0:15",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "क्यू पर कौन काम करता है",
+   "language": "hi",
+   "video": "FIN-026",
+   "title": "Failed Payments: क्यू और रो के रंग",
+   "start": 28,
+   "time": "0:28",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "कॉलम और पंक्तियों के रंग",
+   "language": "hi",
+   "video": "FIN-026",
+   "title": "Failed Payments: क्यू और रो के रंग",
+   "start": 37.2,
+   "time": "0:37",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "MCP: finance_failed_payments_table",
+   "language": "hi",
+   "video": "FIN-026",
+   "title": "Failed Payments: क्यू और रो के रंग",
+   "start": 93.4,
+   "time": "1:33",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "The case page and the AI card",
+   "language": "en",
+   "video": "FIN-027",
+   "title": "Failed Payment Detail: the AI recommendation",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "A fast first opinion",
+   "language": "en",
+   "video": "FIN-027",
+   "title": "Failed Payment Detail: the AI recommendation",
+   "start": 19.6,
+   "time": "0:19",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Finance managers decide",
+   "language": "en",
+   "video": "FIN-027",
+   "title": "Failed Payment Detail: the AI recommendation",
+   "start": 31.9,
+   "time": "0:31",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Chips, the card and the links",
+   "language": "en",
+   "video": "FIN-027",
+   "title": "Failed Payment Detail: the AI recommendation",
+   "start": 42.6,
+   "time": "0:42",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "MCP: finance_failed_payment",
+   "language": "en",
+   "video": "FIN-027",
+   "title": "Failed Payment Detail: the AI recommendation",
+   "start": 95,
+   "time": "1:35",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "केस पेज और AI कार्ड",
+   "language": "hi",
+   "video": "FIN-027",
+   "title": "Failed Payment Detail: AI सिफ़ारिश",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "पहली राय जल्दी",
+   "language": "hi",
+   "video": "FIN-027",
+   "title": "Failed Payment Detail: AI सिफ़ारिश",
+   "start": 18.8,
+   "time": "0:18",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "फ़ैसला finance manager का",
+   "language": "hi",
+   "video": "FIN-027",
+   "title": "Failed Payment Detail: AI सिफ़ारिश",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Chips, कार्ड और लिंक",
+   "language": "hi",
+   "video": "FIN-027",
+   "title": "Failed Payment Detail: AI सिफ़ारिश",
+   "start": 43,
+   "time": "0:42",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "MCP: finance_failed_payment",
+   "language": "hi",
+   "video": "FIN-027",
+   "title": "Failed Payment Detail: AI सिफ़ारिश",
+   "start": 98.3,
+   "time": "1:38",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "The case from top to bottom",
+   "language": "en",
+   "video": "FIN-028",
+   "title": "Failed Payment Detail: evidence, verification and timeline",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Evidence before a refund",
+   "language": "en",
+   "video": "FIN-028",
+   "title": "Failed Payment Detail: evidence, verification and timeline",
+   "start": 15.9,
+   "time": "0:15",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-028",
+   "title": "Failed Payment Detail: evidence, verification and timeline",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Read each block",
+   "language": "en",
+   "video": "FIN-028",
+   "title": "Failed Payment Detail: evidence, verification and timeline",
+   "start": 36.1,
+   "time": "0:36",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "MCP: finance_failed_payment_events",
+   "language": "en",
+   "video": "FIN-028",
+   "title": "Failed Payment Detail: evidence, verification and timeline",
+   "start": 93.3,
+   "time": "1:33",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "केस ऊपर से नीचे",
+   "language": "hi",
+   "video": "FIN-028",
+   "title": "Failed Payment Detail: एविडेंस, वेरिफिकेशन और टाइमलाइन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "रिफंड से पहले सबूत",
+   "language": "hi",
+   "video": "FIN-028",
+   "title": "Failed Payment Detail: एविडेंस, वेरिफिकेशन और टाइमलाइन",
+   "start": 14.5,
+   "time": "0:14",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-028",
+   "title": "Failed Payment Detail: एविडेंस, वेरिफिकेशन और टाइमलाइन",
+   "start": 27.5,
+   "time": "0:27",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "हर ब्लॉक पढ़ें",
+   "language": "hi",
+   "video": "FIN-028",
+   "title": "Failed Payment Detail: एविडेंस, वेरिफिकेशन और टाइमलाइन",
+   "start": 34.4,
+   "time": "0:34",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "MCP: finance_failed_payment_events",
+   "language": "hi",
+   "video": "FIN-028",
+   "title": "Failed Payment Detail: एविडेंस, वेरिफिकेशन और टाइमलाइन",
+   "start": 90,
+   "time": "1:30",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Three ways to close a case",
+   "language": "en",
+   "video": "FIN-029",
+   "title": "Failed Payments: refund, review and not refundable",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Every closure leaves a note",
+   "language": "en",
+   "video": "FIN-029",
+   "title": "Failed Payments: refund, review and not refundable",
+   "start": 16.8,
+   "time": "0:16",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Only finance managers",
+   "language": "en",
+   "video": "FIN-029",
+   "title": "Failed Payments: refund, review and not refundable",
+   "start": 27.7,
+   "time": "0:27",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Refund, Review and Not refundable",
+   "language": "en",
+   "video": "FIN-029",
+   "title": "Failed Payments: refund, review and not refundable",
+   "start": 35.4,
+   "time": "0:35",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "MCP: finance_failed_payment_refund_preview",
+   "language": "en",
+   "video": "FIN-029",
+   "title": "Failed Payments: refund, review and not refundable",
+   "start": 75.9,
+   "time": "1:15",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "केस बंद करने के तीन तरीके",
+   "language": "hi",
+   "video": "FIN-029",
+   "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "हर क्लोज़र पर एक नोट",
+   "language": "hi",
+   "video": "FIN-029",
+   "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
+   "start": 35,
+   "time": "0:35",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "सिर्फ़ finance manager",
+   "language": "hi",
+   "video": "FIN-029",
+   "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
+   "start": 46.3,
+   "time": "0:46",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Refund, Review और Not refundable",
+   "language": "hi",
+   "video": "FIN-029",
+   "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
+   "start": 54.5,
+   "time": "0:54",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "MCP: finance_failed_payment_refund_preview",
+   "language": "hi",
+   "video": "FIN-029",
+   "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
+   "start": 98.4,
+   "time": "1:38",
+   "playlist": "E",
+   "playlist_name": "Failed payments"
+  },
+  {
+   "topic": "Host Cancel",
+   "language": "en",
+   "video": "FIN-031",
+   "title": "Venue cancel and host cancel",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Why two views",
+   "language": "en",
+   "video": "FIN-031",
+   "title": "Venue cancel and host cancel",
+   "start": 15.1,
+   "time": "0:15",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Who uses them",
+   "language": "en",
+   "video": "FIN-031",
+   "title": "Venue cancel and host cancel",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Read a row in each view",
+   "language": "en",
+   "video": "FIN-031",
+   "title": "Venue cancel and host cancel",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: finance_pod_cancellations",
+   "language": "en",
+   "video": "FIN-031",
+   "title": "Venue cancel and host cancel",
+   "start": 84.3,
+   "time": "1:24",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Host Cancel",
+   "language": "hi",
+   "video": "FIN-031",
+   "title": "Venue Cancel और Host Cancel",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "दो व्यू क्यों",
+   "language": "hi",
+   "video": "FIN-031",
+   "title": "Venue Cancel और Host Cancel",
+   "start": 14.6,
+   "time": "0:14",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "इन्हें कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "FIN-031",
+   "title": "Venue Cancel और Host Cancel",
+   "start": 30.7,
+   "time": "0:30",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "हर व्यू में एक पंक्ति पढ़ें",
+   "language": "hi",
+   "video": "FIN-031",
+   "title": "Venue Cancel और Host Cancel",
+   "start": 39.5,
+   "time": "0:39",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: finance_pod_cancellations",
+   "language": "hi",
+   "video": "FIN-031",
+   "title": "Venue Cancel और Host Cancel",
+   "start": 95.9,
+   "time": "1:35",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "What a backout is",
+   "language": "en",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: list and detail",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Why the refund waits for the spot",
+   "language": "en",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: list and detail",
+   "start": 19.1,
+   "time": "0:19",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: list and detail",
+   "start": 31.3,
+   "time": "0:31",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "The list and the detail page",
+   "language": "en",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: list and detail",
+   "start": 41.1,
+   "time": "0:41",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: pods_backout_refund_requests_table",
+   "language": "en",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: list and detail",
+   "start": 93.1,
+   "time": "1:33",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Backout क्या है",
+   "language": "hi",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: लिस्ट और डिटेल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "रिफंड जगह भरने तक क्यों रुकता है",
+   "language": "hi",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: लिस्ट और डिटेल",
+   "start": 20.6,
+   "time": "0:20",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "इसे कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: लिस्ट और डिटेल",
+   "start": 33.3,
+   "time": "0:33",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "लिस्ट और डिटेल पेज",
+   "language": "hi",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: लिस्ट और डिटेल",
+   "start": 43.7,
+   "time": "0:43",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: pods_backout_refund_requests_table",
+   "language": "hi",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: लिस्ट और डिटेल",
+   "start": 97.3,
+   "time": "1:37",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "The three parts of a backout refund",
+   "language": "en",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: cash, coins and earn-revoke",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Why split it",
+   "language": "en",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: cash, coins and earn-revoke",
+   "start": 19,
+   "time": "0:18",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Only finance managers process",
+   "language": "en",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: cash, coins and earn-revoke",
+   "start": 32.4,
+   "time": "0:32",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Deduction, parts and the Actions column",
+   "language": "en",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: cash, coins and earn-revoke",
+   "start": 41.5,
+   "time": "0:41",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: pods_process_backout_refund",
+   "language": "en",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: cash, coins and earn-revoke",
+   "start": 81.8,
+   "time": "1:21",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Backout refund के तीन हिस्से",
+   "language": "hi",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "बाँटते क्यों हैं",
+   "language": "hi",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
+   "start": 18.8,
+   "time": "0:18",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "प्रोसेस सिर्फ़ finance manager करते हैं",
+   "language": "hi",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
+   "start": 32.6,
+   "time": "0:32",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "कटौती, हिस्से और Actions कॉलम",
+   "language": "hi",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
+   "start": 42.2,
+   "time": "0:42",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: pods_process_backout_refund",
+   "language": "hi",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
+   "start": 86.8,
+   "time": "1:26",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "What the log is",
+   "language": "en",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "One record of money that went back",
+   "language": "en",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 19,
+   "time": "0:18",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Accountants and finance staff",
+   "language": "en",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 29.8,
+   "time": "0:29",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Read the columns",
+   "language": "en",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 38.5,
+   "time": "0:38",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: finance_user_refunds_table",
+   "language": "en",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 75.8,
+   "time": "1:15",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "लॉग क्या है",
+   "language": "hi",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "वापस गए पैसे का एक रिकॉर्ड",
+   "language": "hi",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 20.1,
+   "time": "0:20",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "अकाउंटेंट और finance स्टाफ़",
+   "language": "hi",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 30.2,
+   "time": "0:30",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "कॉलम पढ़ें",
+   "language": "hi",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 39.8,
+   "time": "0:39",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: finance_user_refunds_table",
+   "language": "hi",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 76.3,
+   "time": "1:16",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "What Pod Shop money looks like",
+   "language": "en",
+   "video": "FIN-035",
+   "title": "Pod Shop: payment logs and order refunds",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Why the shop is separate",
+   "language": "en",
+   "video": "FIN-035",
+   "title": "Pod Shop: payment logs and order refunds",
+   "start": 20,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Finance and operations",
+   "language": "en",
+   "video": "FIN-035",
+   "title": "Pod Shop: payment logs and order refunds",
+   "start": 32.9,
+   "time": "0:32",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Payment logs, then order refunds",
+   "language": "en",
+   "video": "FIN-035",
+   "title": "Pod Shop: payment logs and order refunds",
+   "start": 38.4,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "MCP: finance_shop_order_refunds_table",
+   "language": "en",
+   "video": "FIN-035",
+   "title": "Pod Shop: payment logs and order refunds",
+   "start": 83.6,
+   "time": "1:23",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Pod Shop का पैसा कैसा दिखता है",
+   "language": "hi",
+   "video": "FIN-035",
+   "title": "Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "शॉप अलग क्यों",
+   "language": "hi",
+   "video": "FIN-035",
+   "title": "Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Finance और operations",
+   "language": "hi",
+   "video": "FIN-035",
+   "title": "Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 33.5,
+   "time": "0:33",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "पेमेंट लॉग, फिर ऑर्डर रिफंड",
+   "language": "hi",
+   "video": "FIN-035",
+   "title": "Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 39.7,
+   "time": "0:39",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "MCP: finance_shop_order_refunds_table",
+   "language": "hi",
+   "video": "FIN-035",
+   "title": "Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 85.9,
+   "time": "1:25",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "What Ecomm money looks like",
+   "language": "en",
+   "video": "FIN-036",
+   "title": "Ecomm store: payment logs and order refunds",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Why the pet store is its own thing",
+   "language": "en",
+   "video": "FIN-036",
+   "title": "Ecomm store: payment logs and order refunds",
+   "start": 18.2,
+   "time": "0:18",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Finance staff",
+   "language": "en",
+   "video": "FIN-036",
+   "title": "Ecomm store: payment logs and order refunds",
+   "start": 31.2,
+   "time": "0:31",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Payment method, then refunds",
+   "language": "en",
+   "video": "FIN-036",
+   "title": "Ecomm store: payment logs and order refunds",
+   "start": 39.1,
+   "time": "0:39",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "MCP: finance_shop_order_refunds_table",
+   "language": "en",
+   "video": "FIN-036",
+   "title": "Ecomm store: payment logs and order refunds",
+   "start": 79.8,
+   "time": "1:19",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Ecomm का पैसा कैसा दिखता है",
+   "language": "hi",
+   "video": "FIN-036",
+   "title": "Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Pet store अलग क्यों",
+   "language": "hi",
+   "video": "FIN-036",
+   "title": "Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 17.6,
+   "time": "0:17",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Finance स्टाफ़",
+   "language": "hi",
+   "video": "FIN-036",
+   "title": "Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 29.7,
+   "time": "0:29",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Payment method, फिर refund",
+   "language": "hi",
+   "video": "FIN-036",
+   "title": "Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 40.3,
+   "time": "0:40",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "MCP: finance_shop_order_refunds_table",
+   "language": "hi",
+   "video": "FIN-036",
+   "title": "Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 80.8,
+   "time": "1:20",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "What Withdrawal Payments is",
+   "language": "en",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods and roles",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why requests are grouped by pod",
+   "language": "en",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods and roles",
+   "start": 20,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers decide",
+   "language": "en",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods and roles",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Role filter, pod list and detail",
+   "language": "en",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods and roles",
+   "start": 39.2,
+   "time": "0:39",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_pod_withdrawal_groups_table",
+   "language": "en",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods and roles",
+   "start": 85,
+   "time": "1:24",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Withdrawal Payments क्या है",
+   "language": "hi",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods और रोल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Request pod के हिसाब से क्यों",
+   "language": "hi",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods और रोल",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance manager फ़ैसला करते हैं",
+   "language": "hi",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods और रोल",
+   "start": 33.7,
+   "time": "0:33",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Role फ़िल्टर, pod लिस्ट और डिटेल",
+   "language": "hi",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods और रोल",
+   "start": 41.4,
+   "time": "0:41",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_pod_withdrawal_groups_table",
+   "language": "hi",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods और रोल",
+   "start": 88.1,
+   "time": "1:28",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The decision on a withdrawal",
+   "language": "en",
+   "video": "FIN-038",
+   "title": "Decide a withdrawal: approve, partial or reject",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why a person decides",
+   "language": "en",
+   "video": "FIN-038",
+   "title": "Decide a withdrawal: approve, partial or reject",
+   "start": 18.1,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers only",
+   "language": "en",
+   "video": "FIN-038",
+   "title": "Decide a withdrawal: approve, partial or reject",
+   "start": 31.7,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The decision dialog and its rules",
+   "language": "en",
+   "video": "FIN-038",
+   "title": "Decide a withdrawal: approve, partial or reject",
+   "start": 38.7,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_decide_withdrawal",
+   "language": "en",
+   "video": "FIN-038",
+   "title": "Decide a withdrawal: approve, partial or reject",
+   "start": 78.2,
+   "time": "1:18",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "विड्रॉअल पर फ़ैसला",
+   "language": "hi",
+   "video": "FIN-038",
+   "title": "विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "व्यक्ति क्यों तय करता है",
+   "language": "hi",
+   "video": "FIN-038",
+   "title": "विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 17.6,
+   "time": "0:17",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "सिर्फ़ finance manager",
+   "language": "hi",
+   "video": "FIN-038",
+   "title": "विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Decision डायलॉग और नियम",
+   "language": "hi",
+   "video": "FIN-038",
+   "title": "विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 38.1,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_decide_withdrawal",
+   "language": "hi",
+   "video": "FIN-038",
+   "title": "विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 81,
+   "time": "1:21",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Where the money is after approval",
+   "language": "en",
+   "video": "FIN-039",
+   "title": "Payout status: refresh, retry and reject",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why finance watches the status",
+   "language": "en",
+   "video": "FIN-039",
+   "title": "Payout status: refresh, retry and reject",
+   "start": 17.3,
+   "time": "0:17",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-039",
+   "title": "Payout status: refresh, retry and reject",
+   "start": 29.9,
+   "time": "0:29",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Statuses and row actions",
+   "language": "en",
+   "video": "FIN-039",
+   "title": "Payout status: refresh, retry and reject",
+   "start": 36.6,
+   "time": "0:36",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_retry_withdrawal_payout",
+   "language": "en",
+   "video": "FIN-039",
+   "title": "Payout status: refresh, retry and reject",
+   "start": 77.1,
+   "time": "1:17",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "अप्रूवल के बाद पैसा कहाँ",
+   "language": "hi",
+   "video": "FIN-039",
+   "title": "पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance स्टेटस क्यों देखता है",
+   "language": "hi",
+   "video": "FIN-039",
+   "title": "पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-039",
+   "title": "पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट",
+   "start": 29.7,
+   "time": "0:29",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "स्टेटस और row actions",
+   "language": "hi",
+   "video": "FIN-039",
+   "title": "पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट",
+   "start": 36.5,
+   "time": "0:36",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_retry_withdrawal_payout",
+   "language": "hi",
+   "video": "FIN-039",
+   "title": "पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट",
+   "start": 78.5,
+   "time": "1:18",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "What the log keeps",
+   "language": "en",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why an audit log",
+   "language": "en",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance and auditors",
+   "language": "en",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 26.9,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The columns",
+   "language": "en",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 34.3,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_payout_audit_table",
+   "language": "en",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 67.7,
+   "time": "1:07",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "लॉग क्या रखता है",
+   "language": "hi",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "ऑडिट लॉग क्यों",
+   "language": "hi",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 16.5,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance और ऑडिटर",
+   "language": "hi",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 28.1,
+   "time": "0:28",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "कॉलम",
+   "language": "hi",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 35.9,
+   "time": "0:35",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_payout_audit_table",
+   "language": "hi",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 70.6,
+   "time": "1:10",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The floor for each role",
+   "language": "en",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: minimum balance per role",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why a minimum",
+   "language": "en",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: minimum balance per role",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: minimum balance per role",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "One role at a time",
+   "language": "en",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: minimum balance per role",
+   "start": 37.5,
+   "time": "0:37",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_withdrawal_minimums",
+   "language": "en",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: minimum balance per role",
+   "start": 75.6,
+   "time": "1:15",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "हर role की न्यूनतम सीमा",
+   "language": "hi",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: हर रोल का मिनिमम बैलेंस",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "न्यूनतम सीमा क्यों",
+   "language": "hi",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: हर रोल का मिनिमम बैलेंस",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: हर रोल का मिनिमम बैलेंस",
+   "start": 32.9,
+   "time": "0:32",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "एक बार में एक role",
+   "language": "hi",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: हर रोल का मिनिमम बैलेंस",
+   "start": 38.8,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_withdrawal_minimums",
+   "language": "hi",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: हर रोल का मिनिमम बैलेंस",
+   "start": 79,
+   "time": "1:19",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Pay a person by hand",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why a manual route exists",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 22.4,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers only",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 34,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The warning and the recipient",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 40.4,
+   "time": "0:40",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_send_money_recipients",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 80.7,
+   "time": "1:20",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "किसी को हाथ से भुगतान",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "मैन्युअल रास्ता क्यों है",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 22.5,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "सिर्फ़ finance manager",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 34.2,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "चेतावनी और recipient",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 40.7,
+   "time": "0:40",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_send_money_recipients",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 82.3,
+   "time": "1:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The rest of the form",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why every field is checked",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers only",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Each field and the confirmation",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 38,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_send_money",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 82.2,
+   "time": "1:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "फ़ॉर्म का बाकी हिस्सा",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "हर फ़ील्ड की जाँच क्यों",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "सिर्फ़ finance manager",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 31,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "हर फ़ील्ड और कन्फर्मेशन",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 38.7,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_send_money",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 84.6,
+   "time": "1:24",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The record of manual payments",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why a manual payment is tracked",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 16.1,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance and auditors",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 26.3,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The columns and status",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 30.8,
+   "time": "0:30",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_payout_audit_table",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "मैन्युअल भुगतानों का रिकॉर्ड",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "मैन्युअल भुगतान का हिसाब क्यों",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 16.6,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance और ऑडिटर",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 26.9,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "कॉलम और स्टेटस",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 31.5,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_payout_audit_table",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 68.7,
+   "time": "1:08",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "What Payroll shows finance",
+   "language": "en",
+   "video": "FIN-046",
+   "title": "Payroll part 1: runs, tabs and run detail",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why two sets of eyes",
+   "language": "en",
+   "video": "FIN-046",
+   "title": "Payroll part 1: runs, tabs and run detail",
+   "start": 17.9,
+   "time": "0:17",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers release",
+   "language": "en",
+   "video": "FIN-046",
+   "title": "Payroll part 1: runs, tabs and run detail",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Tabs, columns and the run detail",
+   "language": "en",
+   "video": "FIN-046",
+   "title": "Payroll part 1: runs, tabs and run detail",
+   "start": 36.2,
+   "time": "0:36",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_payroll_runs",
+   "language": "en",
+   "video": "FIN-046",
+   "title": "Payroll part 1: runs, tabs and run detail",
+   "start": 70.5,
+   "time": "1:10",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Payroll finance को क्या दिखाता है",
+   "language": "hi",
+   "video": "FIN-046",
+   "title": "Payroll भाग 1: रन, टैब और रन डिटेल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "दो नज़रें क्यों",
+   "language": "hi",
+   "video": "FIN-046",
+   "title": "Payroll भाग 1: रन, टैब और रन डिटेल",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance manager रिलीज़ करते हैं",
+   "language": "hi",
+   "video": "FIN-046",
+   "title": "Payroll भाग 1: रन, टैब और रन डिटेल",
+   "start": 32.7,
+   "time": "0:32",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "टैब, कॉलम और रन डिटेल",
+   "language": "hi",
+   "video": "FIN-046",
+   "title": "Payroll भाग 1: रन, टैब और रन डिटेल",
+   "start": 38.5,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_payroll_runs",
+   "language": "hi",
+   "video": "FIN-046",
+   "title": "Payroll भाग 1: रन, टैब और रन डिटेल",
+   "start": 75.3,
+   "time": "1:15",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  }
+ ]
+}

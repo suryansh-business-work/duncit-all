@@ -1,0 +1,22 @@
+The Tickets list: filters, sort, search
+SUP-012 · EN
+
+[0:05] What it is
+This is the Tickets queue. Every written support request lands here, from the Duncit app, the main website, a connected mailbox or the store, each with its own source chip.
+
+[0:18] Why it exists
+Members write in through many doors. One queue means a single place to see everything, whatever channel it came from, and a single priority order.
+
+[0:29] Who uses it
+Agents and managers work in it all day. New tickets and replies appear by themselves, because the list refreshes live.
+
+[0:38] What you can do
+Read the columns: ticket ID, subject, user, category, source, status and priority, then the time of the last activity. Status is Open, Pending, Resolved or Closed. Priority is High, Medium or Low. Subjects and names are blurred here.
+The Sort box at the top right chooses which priority comes first. It only changes the display order, it never changes a ticket. Search looks inside the subject, and every column title has a filter.
+The Columns button shows the hidden Created column, if you want it. A click on any row opens that ticket, which the next videos cover.
+
+[1:26] Do it with MCP
+With MCP, ask for open tickets, High priority first, from the Mailbox source. The assistant uses support tickets for the list and support ticket for one record. Both only read.
+
+[1:42] Outro
+Thanks for watching.

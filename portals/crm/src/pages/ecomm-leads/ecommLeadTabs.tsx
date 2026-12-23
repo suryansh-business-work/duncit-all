@@ -23,6 +23,7 @@ import ExternalLink from '../../components/ExternalLink';
 import SocialLinksRows from '../../components/SocialLinksRows';
 import LeadSurveyTab from '../../components/lead-survey/LeadSurveyTab';
 import { nearbyTab } from '../../components/strategic-network/nearbyTab';
+import { leadMeetingsTab } from '../../components/notetaker/leadMeetingsTab';
 import { leadQualityTab } from '../../components/lead-quality-tab';
 import DynamicValuesView from '../../components/DynamicValuesView';
 import type { LeadTab } from '../../components/LeadTabs';
@@ -178,6 +179,7 @@ export function buildEcommLeadTabs(lead: EcommLead, t: Translate): LeadTab[] {
       icon: <ForumIcon fontSize="small" />,
       render: () => <CommsLogsSection entityType="ECOMM_LEAD" entityId={lead.id} />,
     },
+    leadMeetingsTab('ECOMM_LEAD', lead.id, lead.seller_name, t),
     socialChatsTab('ECOMM_LEAD', lead.id, t),
   ];
 }

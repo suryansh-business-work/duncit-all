@@ -1,0 +1,110 @@
+WEBVTT
+
+1
+00:00:05.855 --> 00:00:07.955
+This is User Refund Logs.
+
+2
+00:00:08.630 --> 00:00:13.610
+It lists every refund that was paid back
+to a buyer, whether it came from the admin
+
+3
+00:00:13.630 --> 00:00:18.193
+console, a cancelled pod,
+or a backout whose spot was filled.
+
+4
+00:00:18.994 --> 00:00:20.582
+Why does it exist?
+
+5
+00:00:21.244 --> 00:00:25.369
+Money that goes back to buyers must
+reconcile with Razorpay.
+
+6
+00:00:26.082 --> 00:00:28.994
+This log is the list to reconcile against.
+
+7
+00:00:29.799 --> 00:00:34.979
+Accountants and finance staff use it for
+reconciliation, and support staff use it
+
+8
+00:00:34.999 --> 00:00:37.712
+to tell a buyer when their money went
+back.
+
+9
+00:00:38.517 --> 00:00:43.072
+Refunded on is when the refund happened,
+and When is when the original payment was
+
+10
+00:00:43.092 --> 00:00:43.992
+made.
+
+11
+00:00:44.354 --> 00:00:47.205
+Customer and Description say who and what.
+
+12
+00:00:47.905 --> 00:00:52.917
+Then the original numbers:
+Subtotal, Fee, GST and Total.
+
+13
+00:00:53.579 --> 00:00:55.905
+Refund amount is what went back.
+
+14
+00:00:56.567 --> 00:00:58.567
+Kind says Full or Partial.
+
+15
+00:00:59.230 --> 00:01:03.809
+Reason is the text, for example a failed
+payment refund where the money was
+
+16
+00:01:03.829 --> 00:01:06.430
+deducted but the booking was not
+completed.
+
+17
+00:01:07.080 --> 00:01:08.942
+Status says Refunded.
+
+18
+00:01:09.605 --> 00:01:13.735
+Razorpay refund and IDs give the
+references that match the gateway,
+
+19
+00:01:13.755 --> 00:01:15.042
+which are blurred here.
+
+20
+00:01:15.839 --> 00:01:21.407
+The MCP way: ask Claude to show refunds
+paid in the last seven days with the total
+
+21
+00:01:21.426 --> 00:01:22.327
+refunded.
+
+22
+00:01:22.914 --> 00:01:26.801
+It runs finance_user_refunds_table,
+read only.
+
+23
+00:01:28.618 --> 00:01:32.443
+Next, Pod Shop: payment logs and order
+refunds.
+
+24
+00:01:33.106 --> 00:01:34.543
+Thanks for watching.

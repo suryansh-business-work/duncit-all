@@ -1,0 +1,21 @@
+Partner FAQs by topic
+SUP-025 · EN
+
+[0:05] What it is
+Partner FAQs is the second FAQ list. It holds answers for partners, and it is split by topic: Venue, Host or Products.
+
+[0:16] Why it exists
+A venue asks different questions from a member. Separate lists keep each audience from reading answers that were not written for it.
+
+[0:26] Who uses it
+The Support manager keeps it. Partners read it in the partner apps and the partner website.
+
+[0:33] What you can do
+Pick a topic to change the list. Adding a Partner FAQ works like an App FAQ, except that the topic is required and starts as Venue. Edit and delete are the same icons as before.
+The texts are separate from the App FAQs, so changing one list never changes the other. I only read here and change nothing.
+
+[0:57] Do it with MCP
+With MCP, support faqs table and support public partner faqs read the lists. Support create faq adds one. The assistant checks the tool description first, so the topic and audience fields are filled correctly.
+
+[1:15] Outro
+Thanks for watching.

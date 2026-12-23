@@ -1,0 +1,17 @@
+Flagship prompt 1: सुबह की queue triage
+
+एक prompt हर Support queue पढ़कर बताता है कि किस पर काम चाहिए। आप prompt, उसके पाँच read tools, और फिर वही numbers Dashboard और queues में देखेंगे, यह साबित करने के लिए कि वे मेल खाते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:21 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:35 आप क्या कर सकते हैं
+1:10 MCP से कैसे करें
+1:29 समापन
+
+MCP tools: pods_bouncer_sos_alerts (सिर्फ़ पढ़ना), pods_bouncer_callback_requests (सिर्फ़ पढ़ना), support_tickets (सिर्फ़ पढ़ना), support_support_chat_sessions (सिर्फ़ पढ़ना), support_faq_submissions_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Triage my queues: active SOS, pending callbacks, open tickets by priority, open chats nobody claimed, new FAQ submissions. Read only, change nothing."
+
+#Duncit #Support #MCP #triage #queues #prompt

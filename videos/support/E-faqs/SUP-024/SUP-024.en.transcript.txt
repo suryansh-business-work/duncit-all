@@ -1,0 +1,21 @@
+Edit, hide and delete a FAQ
+SUP-024 · EN
+
+[0:05] What it is
+On the right of every FAQ row there are two icons: a pencil to edit, and a red bin to delete.
+
+[0:12] Why it exists
+Answers go stale. A price changes, a rule changes. Editing keeps the answer true, and hiding keeps a draft without showing it to members.
+
+[0:24] Who uses it
+Only the Support manager changes FAQs. It is the same permission as adding one.
+
+[0:31] What you can do
+Edit opens the same dialog, with the saved text. You can change the question, the answer, the sort order and the Active switch. Turning Active off hides the FAQ from members but keeps it here.
+Delete asks for a confirmation first, because it removes the FAQ for good. If you only want it off the screen, hide it instead. I do not press either icon here.
+
+[1:00] Do it with MCP
+With MCP, support update faq changes or hides a FAQ. Support delete faq removes one, and because it is destructive it also needs your confirmation. The assistant asks you before it runs.
+
+[1:17] Outro
+Thanks for watching.

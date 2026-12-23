@@ -102,8 +102,12 @@ export const SLACK_ALERTS_BUNDLE: NestedCatalogue = {
         label: 'Internal survey answered',
         hint: 'An onboarding survey is answered in the app, by staff on a CRM lead, or from a CRM survey link.',
       },
+      VENUES_PLAN_REQUEST: {
+        label: 'Plan purchase request',
+        hint: 'A venue asks to buy a plan with Contact for purchase on duncit.com.',
+      },
     },
-    portal: { SUPPORT: 'Support', FINANCE: 'Finance', ONBOARDING: 'Onboarding' },
+    portal: { SUPPORT: 'Support', FINANCE: 'Finance', ONBOARDING: 'Onboarding', VENUES: 'Venues' },
     status: { SENT: 'Sent', FAILED: 'Failed' },
     logs: {
       title: 'Slack logs',
@@ -128,6 +132,7 @@ export const SLACK_ALERTS_BUNDLE: NestedCatalogue = {
       support: 'Support',
       finance: 'Finance',
       onboarding: 'Onboarding',
+      venues: 'Venues',
     },
   },
 };

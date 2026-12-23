@@ -1,0 +1,56 @@
+{
+  "id": "PAR-009",
+  "lang": "hi",
+  "duration": 98.16,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.93,
+      "text": "यह Partner Brands के लिए ops-desk prompt है। यह Brand Studio के Brand Orders और Product Returns पढ़कर बताता है कि किस पर काम बाकी है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.6,
+      "end": 25.74,
+      "text": "क्यों? Orders और returns दो पेजों पर कई filters के साथ हैं। एक सवाल से दोनों lists एक साथ मिल जाती हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.4,
+      "end": 35.85,
+      "text": "अपने ShipRocket account से ship करने वाले brand managers इसे इस्तेमाल करते हैं। यह partners-app का Partner Brand है, Duncit store नहीं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.51,
+      "end": 53.09,
+      "text": "Brand Orders आपके brands पर Pod Shop orders दिखाता है: buyer, total, delivery, status, refund और AWB। इस वीडियो में buyer की details छुपी रहती हैं। जिस order का shipment अभी नहीं बना, उसे book करना है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53.75,
+      "end": 69.15,
+      "text": "Product Returns दिखाता है कि buyers ने क्या वापस भेजा, value और status के साथ। Requested return आपके approve या reject का इंतज़ार करता है। MCP से approve करने के लिए reason और आपकी हाँ चाहिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 69.81,
+      "end": 91.9,
+      "text": "पूछिए: कौन से orders book करने हैं और कौन से returns मेरा इंतज़ार कर रहे हैं? यह partner brand brand product orders table और partner brand pod shop returns table चलाता है, दोनों सिर्फ़ पढ़ते हैं। Return approve करने के लिए partner brand approve pod shop return चलता है, जिसे reason और आपका confirmation चाहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 93.56,
+      "end": 95.66,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

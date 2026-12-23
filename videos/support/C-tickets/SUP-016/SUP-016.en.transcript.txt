@@ -1,0 +1,21 @@
+Ticket status and priority: resolve, close, re-open
+SUP-016 · EN
+
+[0:05] What it is
+In the ticket header there are two boxes: Priority and Status. Next to them is an icon: Resolve while a ticket is open, Re-open once it is resolved or closed.
+
+[0:18] Why it exists
+Status tells the member and the team where the ticket stands. Priority only orders the queue, so the urgent tickets are worked first.
+
+[0:28] Who uses it
+The agent finishing a ticket resolves it. A manager can close it or re-open it if the member writes back. Re-opening is only possible in the window the settings allow.
+
+[0:40] What you can do
+Open the Priority box and you see High, Medium and Low. Open the Status box and you see Open, Pending, Resolved and Closed. I open both lists and close them again without choosing, because a choice here changes a real ticket.
+Resolve asks for a confirmation first. When a ticket is Resolved, the composer is replaced by a notice with a Close button, and Close also asks to confirm. The round arrow icon is Re-open. It is there on this closed ticket, and I only point at it.
+
+[1:18] Do it with MCP
+With MCP there are four write tools: support update ticket priority, support update ticket status, support resolve ticket and support reopen ticket. Each needs a reason, saved in the activity log, and each changes what the member sees.
+
+[1:36] Outro
+Thanks for watching.

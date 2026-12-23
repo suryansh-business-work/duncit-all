@@ -6,6 +6,7 @@ import { AppShell as ShellAppShell } from '@duncit/shell';
 import { appConfig, buildNav } from '../config/app-config';
 import { activeSection } from '../config/partner-sections';
 import { clearToken } from '../lib/session';
+import LearningHeaderButton from './LearningHeaderButton';
 import StudioSwitcher from './studio/StudioSwitcher';
 import { useActiveStudio } from './studio/useActiveStudio';
 import { AUTO_PODS_OPTION_KEY, useAutoPodsWaiting } from './studio/useAutoPodsWaiting';
@@ -58,6 +59,8 @@ export default function AppShell({ children }: Readonly<{ children: ReactNode }>
       searchItems={searchItems}
       rankSearch={rankSearch}
       sidebarHeader={<StudioSwitcher roles={roles} products={products} active={activeRole} />}
+      // Learning: each studio's how-to videos, one click from any page.
+      headerActions={user ? <LearningHeaderButton /> : undefined}
       user={user ?? undefined}
       loading={loading}
       profileTo="/profile"

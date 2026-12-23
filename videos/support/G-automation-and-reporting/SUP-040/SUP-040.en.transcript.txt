@@ -1,0 +1,21 @@
+Mail Automation rule, part 2: ticket type and SLA
+SUP-040 · EN
+
+[0:05] What it is
+Step three is named Ticket and action time. It decides what kind of ticket the email opens, and what time the sender is told to expect.
+
+[0:16] Why it exists
+The ticket type sends the mail to the right queue. The promised time is a commitment, written into the acknowledgement, so the member knows when to expect an answer.
+
+[0:28] Who uses it
+The Support manager decides this, because it commits the team to a response time.
+
+[0:34] What you can do
+Choose Support, Grievance or Report a problem. Then set the shortest and the longest hours, between one and seven hundred twenty. The shortest cannot be above the longest. The wizard writes the sentence the member will read.
+Save appears only here, on the last step, so a rule can never be saved half done. I press Close and leave the rule as it was.
+
+[1:06] Do it with MCP
+With MCP, communications update mail automation rule sets the ticket type and the hours. It changes how real mail is handled, so it needs a reason, and the assistant asks you in the chat first.
+
+[1:22] Outro
+Thanks for watching.

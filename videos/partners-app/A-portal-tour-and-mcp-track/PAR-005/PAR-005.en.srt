@@ -1,0 +1,100 @@
+1
+00:00:05,850 --> 00:00:10,975
+This is Brand Studio, the workspace for
+Partner Brands in the Partners console.
+
+2
+00:00:11,638 --> 00:00:16,675
+Its pages live under partners-app dot
+duncit dot com slash ecomm-brand.
+
+3
+00:00:17,350 --> 00:00:22,355
+It is not the Duncit store at ecomm dot
+duncit dot com, which is a separate
+
+4
+00:00:22,375 --> 00:00:23,275
+product.
+
+5
+00:00:23,904 --> 00:00:25,492
+Why does it exist?
+
+6
+00:00:26,154 --> 00:00:29,554
+A brand sells its own products in Duncit
+pods.
+
+7
+00:00:30,217 --> 00:00:34,904
+Here it lists them, ships the orders,
+handles returns and gets paid,
+
+8
+00:00:34,942 --> 00:00:37,479
+with its own payment and shipping
+accounts.
+
+9
+00:00:38,274 --> 00:00:40,699
+Approved brand managers use it.
+
+10
+00:00:41,336 --> 00:00:46,479
+Someone without the brand role sees Become
+an E-Commerce Brand Partner in the sidebar
+
+11
+00:00:46,499 --> 00:00:47,399
+instead.
+
+12
+00:00:48,072 --> 00:00:50,172
+Insights holds the Dashboard.
+
+13
+00:00:50,847 --> 00:00:55,339
+Brands holds Your Brands,
+Integrations for Razorpay and ShipRocket,
+
+14
+00:00:55,360 --> 00:00:57,447
+and ShipRocket Pickup Addresses.
+
+15
+00:00:58,251 --> 00:01:02,431
+Orders holds Brand Orders,
+Product Returns and Deletion Refunds,
+
+16
+00:01:02,451 --> 00:01:06,039
+the buyers refunded when a brand or
+product is deleted.
+
+17
+00:01:06,714 --> 00:01:08,639
+Finance holds Withdrawal.
+
+18
+00:01:09,301 --> 00:01:11,901
+Open Your Brands to see the brand table.
+
+19
+00:01:12,703 --> 00:01:17,241
+With MCP, ask: show my brands and their
+go-live status.
+
+20
+00:01:17,903 --> 00:01:22,778
+The assistant calls partner brand my ecomm
+brands, which only reads.
+
+21
+00:01:23,441 --> 00:01:28,203
+Partner Brand tools start with partner
+brand, never with ecomm store.
+
+22
+00:01:30,010 --> 00:01:31,448
+Thanks for watching.

@@ -1,21 +1,19 @@
 import { useState, type ReactNode } from 'react';
-import ClearIcon from '@mui/icons-material/Clear';
 import DensityMediumIcon from '@mui/icons-material/DensityMedium';
 import DensitySmallIcon from '@mui/icons-material/DensitySmall';
 import RefreshIcon from '@mui/icons-material/Refresh';
-import SearchIcon from '@mui/icons-material/Search';
 import ViewColumnIcon from '@mui/icons-material/ViewColumn';
 import Box from '@mui/material/Box';
-import InputAdornment from '@mui/material/InputAdornment';
 import Stack from '@mui/material/Stack';
-import TextField from '@mui/material/TextField';
 import Tooltip from '@mui/material/Tooltip';
 import { DuncitIconButton } from '@duncit/buttons';
 import { useTranslation } from '../i18n';
 import type { TableDensity } from '../persistence';
+import type { TableSearchControl } from '../search/useTableSearch';
 import type { DuncitColumn, TableFilterValue } from '../types';
 import { ActiveFilterChips } from './ActiveFilterChips';
 import { ColumnMenu } from './ColumnMenu';
+import { TableSearchField } from './TableSearchField';
 
 /**
  * The page's own toolbar buttons, switched off with the rest of the toolbar.
@@ -42,6 +40,8 @@ export interface DuncitTableToolbarProps<T> {
   searchInput: string;
   setSearchInput: (value: string) => void;
   searchPlaceholder?: string;
+  /** The search box's settings, Enter / icon search and AI. Without it the box is the plain live search. */
+  search?: TableSearchControl;
   filters: TableFilterValue[];
   setFilters: (filters: TableFilterValue[]) => void;
   toolbarActions?: ReactNode;
@@ -68,6 +68,7 @@ export function DuncitTableToolbar<T>(props: Readonly<DuncitTableToolbarProps<T>
     searchInput,
     setSearchInput,
     searchPlaceholder,
+    search,
     filters,
     setFilters,
     toolbarActions,
@@ -86,21 +87,6 @@ export function DuncitTableToolbar<T>(props: Readonly<DuncitTableToolbarProps<T>
   const densityTitle = isCompact ? t('shell.table.densityStandard') : t('shell.table.densityCompact');
   const placeholder = searchPlaceholder ?? t('shell.table.search');
 
-  const clearAdornment = (
-    <InputAdornment position="end">
-      <Tooltip title={t('shell.table.clearSearch')}>
-        <DuncitIconButton
-          size="small"
-          aria-label={t('shell.table.clearSearch')}
-          disabled={loading}
-          onClick={() => setSearchInput('')}
-        >
-          <ClearIcon fontSize="small" />
-        </DuncitIconButton>
-      </Tooltip>
-    </InputAdornment>
-  );
-
   return (
     <Stack
       direction="row"
@@ -110,24 +96,14 @@ export function DuncitTableToolbar<T>(props: Readonly<DuncitTableToolbarProps<T>
         alignItems: "center",
         flexWrap: "wrap"
       }}>
-      <TextField
-        size="small"
-        placeholder={placeholder}
+      <TableSearchField
         value={searchInput}
-        disabled={loading}
-        onChange={(event) => setSearchInput(event.target.value)}
-        slotProps={{
-          input: {
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon fontSize="small" />
-              </InputAdornment>
-            ),
-            endAdornment: searchInput ? clearAdornment : undefined,
-          },
-
-          htmlInput: { 'aria-label': placeholder, 'data-testid': 'table-toolbar-search' }
-        }} />
+        onChange={setSearchInput}
+        placeholder={placeholder}
+        loading={loading}
+        search={search}
+        onClear={search?.clear}
+      />
       <ActiveFilterChips columns={columns} filters={filters} setFilters={setFilters} loading={loading} />
       <Box sx={{ flexGrow: 1 }} />
       <Box component="fieldset" disabled={loading} sx={ACTIONS_FIELDSET_SX}>

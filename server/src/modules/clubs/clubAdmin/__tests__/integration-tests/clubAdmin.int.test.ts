@@ -549,6 +549,23 @@ describe('clubAdminService dashboard', () => {
   });
 });
 
+describe('clubAdminService pod figures and test events', () => {
+  it('labels a test event in the list, keeps it out of the figures and counts only completed events as conducted', async () => {
+    const admin = uid();
+    const club = await seedClub({ admin_user_ids: [admin] });
+    const past = { pod_date_time: new Date(Date.now() - 2 * 86_400_000), pod_end_date_time: new Date(Date.now() - 86_400_000) };
+    await seedPod(club._id, { ...past, pod_title: 'Held', completed_at: new Date() });
+    await seedPod(club._id, { ...past, pod_title: 'Only past' });
+    await seedPod(club._id, { ...past, pod_title: 'Trial', completed_at: new Date(), is_test: true });
+
+    const summary = await clubAdminService.myPodsSummary({ id: admin });
+    expect(summary).toMatchObject({ scope_count: 1, total: 2, completed: 2, events_conducted: 1 });
+
+    const rows = await clubAdminService.myPods({ id: admin });
+    expect(Object.fromEntries(rows.map((row) => [row.pod_title, row.is_test]))).toEqual({ Held: false, 'Only past': false, Trial: true });
+  });
+});
+
 describe('clubAdminService searchHosts (assign-host picker)', () => {
   /** An onboarded host user in the given review status. */
   const seedHostUser = async (first: string, status = 'APPROVED') => {

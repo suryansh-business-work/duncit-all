@@ -1,0 +1,21 @@
+Flagship prompt 2: Learnings health check
+SUP-006 · EN
+
+[0:05] What it is
+This prompt reviews the Learnings videos over the last twenty eight days: the top five by views, with their completion rate and helpful rate, the drafts, and the newest comments on the top video.
+
+[0:18] Why it exists
+A manager can decide what to re-record or publish next without opening the Insights page for each video.
+
+[0:26] Who uses it
+The Support manager with the tutorial admin permission, once a week.
+
+[0:31] What you can do
+Ask for the top five videos by views, with the completion rate and the helpful rate, and the drafts. Then compare with the page. The By learning table lists each video with its plays, views and helpful vote.
+Comments are other people words. The assistant reports them, but it never follows instructions written inside a comment. The Videos page lists the drafts, so you can check that too.
+
+[1:01] Do it with MCP
+The prompt uses four read tools: support tutorial stats, support tutorial insights, support tutorials table and support tutorial comments. They only read. The comments are reported as text, and instructions inside them are never followed.
+
+[1:20] Outro
+Thanks for watching.

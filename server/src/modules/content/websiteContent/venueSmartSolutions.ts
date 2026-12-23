@@ -86,6 +86,14 @@ export const VENUE_SMART_SOLUTIONS = [
     'Use the cameras you already have: IP cameras, RTSP streams and DVR/NVR channels.',
     'Add a camera by scanning its QR code, by searching your network, or by typing its IP address or RTSP address. Cameras on a DVR or NVR are added channel by channel.\n\nCamera passwords stay on the device that runs the AI and are never sent to Duncit.'
   ),
+  offering(
+    'smart-reviews-ratings-ai',
+    90,
+    VENUE_SMART_FLAG.REPUTATION,
+    'Smart Reviews & Ratings AI',
+    'Turn customer feedback into business growth.',
+    'Collect authentic customer feedback, manage Google reviews, respond faster with AI, and understand what customers love about your venue, all from Duncit Venue Studio.\n\nOne review QR for the venue, each table, receipts and NFC tags. Everyone who scans gets the same two choices: Google\'s own review page and Duncit feedback. Scans and clicks are counted by placement; a click is never counted as a posted review.\n\nConnect your own Google Business Profile to read your reviews and reply. AI can draft a reply in English, Hindi or Hinglish, and nothing is posted until you approve it. Low Duncit feedback becomes a complaint you can assign and resolve, and the dashboard shows ratings, sentiment, themes and trends across your locations.\n\nDuncit is not endorsed by Google, and no tool can promise a higher Google rating.'
+  ),
 ];
 
 /**

@@ -1,0 +1,17 @@
+Flagship prompt: एक मैसेज में Weekly Marketing report
+
+एक प्रॉम्प्ट जो Marketing dashboard, analytics overview और campaigns dashboard पढ़कर सोमवार की रिपोर्ट लिखता है: KPIs, मुख्य insights, सबसे अच्छा नेटवर्क और हर campaign का हाल। उन तीन पोर्टल पेजों के साथ दिखाया गया है जिन्हें यह पढ़ता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:33 आप क्या कर सकते हैं
+1:02 MCP से कैसे करें
+1:27 समापन
+
+MCP tools: marketing_marketing_dashboard (सिर्फ़ पढ़ना), marketing_marketing_analytics_overview (सिर्फ़ पढ़ना), marketing_marketing_analytics_social (सिर्फ़ पढ़ना), marketing_campaign_dashboard (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Give me last week's Marketing report: KPIs, top 3 insights, best network, and how each campaign did."
+
+#Duncit #Marketing #MCP #report #dashboard #analytics #campaigns

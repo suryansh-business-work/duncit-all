@@ -1,0 +1,70 @@
+{
+  "id": "CRM-011",
+  "lang": "en",
+  "duration": 127.68,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 17.99,
+      "text": "Above every CRM table there is a row of small icons. They let you shape the table, take data out, and refresh it. Hover over an icon to read its name."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.66,
+      "end": 30.78,
+      "text": "Why does it exist? A screen is only so wide, and each person cares about different columns. These controls let everyone set up the table the way they work."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.45,
+      "end": 38.69,
+      "text": "Who uses it? Everyone who reads long lists, and managers who need the data outside the portal."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.34,
+      "end": 50.09,
+      "text": "The first icon is the column picker. Click it and tick or untick a column. Here we tick Qualification, and a new column appears straight away."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.74,
+      "end": 60.42,
+      "text": "Next is density. Click it to make the rows compact, so more leads fit on one screen, and click again to go back to the standard height."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 62.07,
+      "end": 77.79,
+      "text": "The icon with the badge is the change log. The download icon takes the table data out. The refresh icon reloads the rows. The bin removes every row that matches your filters, so use it with great care."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 78.45,
+      "end": 91.05,
+      "text": "At the bottom is the pager. It shows which rows you are on, lets you change rows per page, and moves between pages with the arrows. Here we go to page two and back."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 102.25,
+      "end": 116.79,
+      "text": "There is no MCP tool for these screen settings. The closest is crm_crm_excel_export, which gives you the same venue, host and ecomm data as an Excel file. It only reads."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 118.47,
+      "end": 126.78,
+      "text": "Next, how red rows, duplicate chips and the quality ring flag weak or repeated leads. Thanks for watching."
+    }
+  ]
+}

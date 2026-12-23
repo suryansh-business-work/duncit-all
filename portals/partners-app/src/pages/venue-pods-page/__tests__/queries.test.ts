@@ -53,6 +53,7 @@ describe('VENUE_PODS contract', () => {
         'bucket',
         'cancelled_at',
         'completed_at',
+        'is_test',
       ]),
     );
   });

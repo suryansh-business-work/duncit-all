@@ -1,0 +1,17 @@
+Community Leads: list and form
+
+The Community Leads list with its Community type column and filter, the toolbar, and the sections of the New Community Lead form (Profile, Contact Details, Size & Meetups, Photo/Tags/Custom Fields, Internal Tracking). Names, emails and owners are blurred. Nothing is created.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:19 Who uses it
+0:24 What you can do
+0:52 Do it with MCP
+1:12 Outro
+
+MCP tools: crm_community_leads_table (read-only), crm_community_lead (read-only), crm_create_community_lead (writes)
+Sample prompt: "List community leads of type running clubs."
+
+#Duncit #CRM #CommunityLeads #clubs #communitytype #MCP

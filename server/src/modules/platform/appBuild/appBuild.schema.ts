@@ -153,6 +153,27 @@ export const appBuildTypeDefs = gql`
     DONE
   }
 
+  "The parts of an App Review push that are reported one by one, in the order they run."
+  enum AppStoreSubmitStepKey {
+    VERSION
+    BUILD
+    LISTING
+    REVIEW
+  }
+
+  enum AppStoreSubmitStepStatus {
+    PENDING
+    DONE
+    FAILED
+  }
+
+  type AppStoreSubmitStep {
+    key: AppStoreSubmitStepKey!
+    status: AppStoreSubmitStepStatus!
+    "App Store Connect's own words when the step FAILED. Empty otherwise."
+    detail: String!
+  }
+
   """
   One push of a build's IPA to TestFlight or App Review. A build keeps every one,
   oldest first. RELEASED on the TESTFLIGHT track means Apple finished processing
@@ -177,6 +198,8 @@ export const appBuildTypeDefs = gql`
     release_state: MobileReleaseState!
     "Why it FAILED. Empty otherwise."
     error: String!
+    "What the App Review push has done so far. Empty on a TestFlight push and on one from before steps were kept."
+    steps: [AppStoreSubmitStep!]!
     by: String!
     started_at: String!
     finished_at: String

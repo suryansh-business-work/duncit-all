@@ -79,6 +79,7 @@ export const appConfig = {
         // First: before anyone opens a terminal, the question is what is
         // breaking at runtime right now, and since which deploy.
         { label: 'Runtime Health', labelKey: 'shell.nav.runtimeHealth', to: '/runtime-health', icon: 'insights' },
+        { label: 'Notetaker', labelKey: 'shell.nav.notetaker', to: '/notetaker', icon: 'hearing' },
         {
           label: 'Server', labelKey: 'shell.nav.server',
           icon: 'dns',
@@ -179,6 +180,7 @@ export const appConfig = {
       icon: 'installMobile',
       children: [
         { label: 'Overview', labelKey: 'shell.nav.overview', to: '/mobile-apps', icon: 'dashboard' },
+        { label: 'Status', labelKey: 'techMobile.navStatus', to: `${MOBILE_APPS_PATH}/status`, icon: 'speed' },
         ...MOBILE_APP_LIST.map((entry) => ({
           label: entry.label, labelKey: entry.labelKey,
           to: `${MOBILE_APPS_PATH}/${entry.slug}`, icon: entry.icon, featured: true,

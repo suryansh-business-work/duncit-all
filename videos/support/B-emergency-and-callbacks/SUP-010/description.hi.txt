@@ -1,0 +1,17 @@
+Callback Requests: queue और status
+
+Callback Requests table में वे members हैं जिन्होंने Duncit से वापस कॉल करने को कहा। आप देखेंगे कि columns क्या हैं, तीन status Pending, Contacted और Resolved क्या हैं, reason या phone से search, filter और sort कैसे करें, और queue लाइव कैसे refresh होती है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:38 आप क्या कर सकते हैं
+1:14 MCP से कैसे करें
+1:29 समापन
+
+MCP tools: pods_bouncer_callback_requests (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List pending callback requests older than 1 hour."
+
+#Duncit #Support #callbacks #queue #table #filters

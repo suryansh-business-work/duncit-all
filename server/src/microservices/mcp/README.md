@@ -61,7 +61,7 @@ execute/pipeline.ts
 | `tools/` | Curated tools (`meta/*`, `pods/*`), `define.ts` (zod → tool), `tool.types.ts` |
 | `execute/` | `validate.ts`, `pipeline.ts`, `result.ts` |
 | `guard/` | Prompt-injection rules (`patterns.ts`) and scanner (`injection.ts`) |
-| `auth/` | OAuth 2.1 server: `oauth.provider.ts` (plugs into the SDK), `consent.service.ts`, `connections.service.ts`, `tokens.ts`, `oauth.models.ts` |
+| `auth/` | OAuth 2.1 server: `oauth.provider.ts` (plugs into the SDK), `consent.service.ts`, `connections.service.ts`, `studio-access.ts` (who may connect a partner studio), `tokens.ts`, `oauth.models.ts` |
 | `usage/` | Activity rows, redaction, dashboard aggregations |
 | `settings/` | The MCP Settings document (kill switches, guard default, prices, trusted hosts) |
 | `server/` | SDK server factory, instructions, MCP prompts |
@@ -86,8 +86,47 @@ Gemini expect from a remote MCP server. Discovery: `/.well-known/oauth-protected
 - Access token: 1 hour. Refresh: 30 days sliding. A password reset, account lock or
   removal of the MCP role ends every connection at the next call.
 - Roles: `MCP_USER` (connect apps, see own activity), `MCP_MANAGER` (everyone's
-  activity, connections, Settings). `SUPER_ADMIN` passes.
+  activity, connections, Settings). `SUPER_ADMIN` passes. A partner without either
+  may connect their own studio connector only (below).
 - A connector token works only on its own connector; a gateway token works everywhere.
+
+## Partner studio connectors (self-serve, no MCP role)
+
+Four connectors on the `partners` portal serve one studio each, so a partner can
+connect an AI app to what they run without asking anyone for an MCP role
+(`catalog/endpoints.ts` `STUDIO_ENDPOINTS`, `auth/studio-access.ts`):
+
+| Connector | URL | Who | Categories |
+|---|---|---|---|
+| Venue Studio | `/venue-studio/mcp` | `VENUE_OWNER` | `venues`, `pods` |
+| Host Studio | `/host-studio/mcp` | `HOST` | `hosts`, `pods` |
+| Club Admin Studio | `/club-studio/mcp` | `CLUB_ADMIN` | `clubs`, `pods` |
+| Brand Studio | `/brand-studio/mcp` | `ECOMM_MANAGER` | `partner-brand` |
+
+- **Deny by default.** Without an MCP role a person may approve consent, exchange
+  the code and keep using the connection only when the resource is a studio whose
+  role they hold — one helper (`mayConnectTo` / `mayUseMcpFor`) for the consent
+  page, the code exchange, refresh and every call. A studio token opens only its
+  own connector (`tokenFits`); a partner can never get a gateway token. An MCP role
+  still connects anything, as before; `SUPER_ADMIN` opens every studio.
+- **Venue Studio is a paid feature.** It opens only while the `venue_smart_mcp`
+  flag is on (seeded OFF, under Venue Studio) and the person owns a venue whose
+  running plan includes it (AI Smart Plus; `anyVenuePlanIncludes`, one query for
+  all their venues). The router checks it on every call, the consent page and the
+  exchange check it too; a refused call answers 403 `insufficient_scope` saying why.
+- **Consent page.** `/authorize` sends a studio request to
+  **mcp.duncit.com/studio-connect?request=…** (`STUDIO_CONSENT_PATH`): a partner
+  sign-in of its own (portal key `partners`, its own token key) that shows only the
+  consent panel. The rest of the console stays behind its MCP roles.
+- The studio tools are the studio categories' own; the five meta tools every
+  connection starts with (`mcp_whoami`, `mcp_list_tools`, `mcp_search_tools`,
+  `mcp_describe_tool`, `mcp_my_usage`) are open to any connection
+  (`visibility.ts` `EVERY_CONNECTION`). Their instructions carry `STUDIO_RULE`.
+- **`myPartnerMcpConnectors`** (sign-in only) lists the four studios with their
+  URLs, the partner role, categories, the tools this person would see, and
+  `accessible` / `locked_reason` (`NO_ROLE`, `FLAG`, `PLAN`) — what the Partners
+  app's AI connection page reads. It and the tutorials it plays are lent to the
+  `partners` connector.
 
 ## Every tool takes
 

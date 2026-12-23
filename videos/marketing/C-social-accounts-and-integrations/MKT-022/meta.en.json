@@ -1,0 +1,165 @@
+{
+  "id": "MKT-022",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Social accounts and integrations"
+  },
+  "order": 10,
+  "language": "en",
+  "summary": "Social Accounts › Mentions and Hashtags: everyone who @mentioned an Instagram account of ours, with Refresh and Open on Instagram, and public posts carrying a hashtag, top or recent, searched through a connected account with a weekly limit.",
+  "covers": [
+    {
+      "topic": "What Mentions and Hashtags are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: reply to mentions, spot trends",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: the community manager",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "Mentions: who, where, what, Open",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "Hashtags: top or recent, weekly limit",
+      "start": 47.7,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: mentions and hashtag search",
+      "start": 68,
+      "time": "1:08",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 94,
+  "title": "Mentions and Hashtags (Instagram)",
+  "description": "Social Accounts › Mentions and Hashtags: everyone who @mentioned an Instagram account of ours, with Refresh and Open on Instagram, and public posts carrying a hashtag, top or recent, searched through a connected account with a weekly limit.",
+  "labels": [
+    "Marketing",
+    "mentions",
+    "hashtags",
+    "Instagram",
+    "listening"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.22,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 27.47,
+      "time": "0:27",
+      "title": "Who uses it"
+    },
+    {
+      "start": 31.31,
+      "time": "0:31",
+      "title": "What you can do"
+    },
+    {
+      "start": 67.75,
+      "time": "1:07",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 86.17,
+      "time": "1:26",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_mentions",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_hashtag_search",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show new Instagram mentions of the brand this week.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-022.en.1080p.mp4",
+    "MKT-022.en.720p.mp4",
+    "MKT-022.en.480p.mp4",
+    "MKT-022.en.360p.mp4",
+    "MKT-022.en.srt",
+    "MKT-022.en.vtt",
+    "MKT-022.en.transcript.txt",
+    "MKT-022.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-022.en.1080p.mp4",
+      "bytes": 11863833
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-022.en.720p.mp4",
+      "bytes": 5541556
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-022.en.480p.mp4",
+      "bytes": 3177679
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-022.en.360p.mp4",
+      "bytes": 2045319
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "A hashtag search spends one of the 30 weekly unique hashtags Instagram allows the account, so no search was run on production: the video shows the form and explains top and recent posts. Mentions rows, if any, are blurred (Who, What they wrote).",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:08:02.641Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

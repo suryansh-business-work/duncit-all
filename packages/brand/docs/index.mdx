@@ -43,6 +43,7 @@ exports:
   - 'widgets/earnings-calculator'
   - 'widgets/campaign-calculator'
   - 'widgets/contact-form'
+  - 'widgets/plan-request'
   - 'widgets/faq'
   - 'widgets/help-center'
   - 'widgets/grievance-form'
@@ -165,7 +166,17 @@ phone). `AppPhone` plays them as a carousel:
 
 It advances every 3.5s, pauses on hover, focus or a hidden tab, swipes, has a dot per
 screen (24px targets), and stays still under `prefers-reduced-motion`. One screenshot
-renders on its own, and none draws the illustrated screen as before. The query is its own
+renders on its own. With none, the phone plays a short recording of the real app
+(`video` / `poster`; by default the member app's home feed, bundled in `src/assets`):
+muted, only while on screen, with a pause button, and the still frame under
+`prefers-reduced-motion`. `AppDownload` puts it in an `AppTour`: three step cards
+(find a plan, see who is going, book) beside the phone, each playing its own recording
+and moving on to the next when one ends.
+
+Given `mainSiteUrl` (Product Domains `main_site_url`), `AppDownload` points the Google
+Play and App Store buttons at that site's `/android` and `/ios` short links
+(`appStoreHref` in `@duncit/brand/app-store-links`), so every install is counted by the
+short-link service before it reaches the store. The query is its own
 request, never part of `SITE_BRANDING_QUERY`: a build against an API without the field
 loses only the slider, not the logos and store links.
 
@@ -540,7 +551,8 @@ page renders it. Any failure keeps the built section. Pure helpers: `fetchEarnSe
 
 **`EarnPill.astro`** (rendered inside the section): the floating "Earn with Duncit" pill,
 bottom-right. It slides in once the visitor is past the hero, steps aside while the section is
-on screen, jumps to the section, and stays closed for the visit once dismissed
+on screen, jumps to the section (its arrow points down while the section is ahead and up once the
+visitor has scrolled past it, via `data-direction`), and stays closed for the visit once dismissed
 (`sessionStorage`). Copy: `website.brand.earnShowcase.floating` / `floatingClose`, or the
 portal's `floating_label`. Don't put a transform on the section itself — it would trap the
 fixed pill.
@@ -609,9 +621,23 @@ import ExperienceSlot from '@duncit/brand/ExperienceSlot.astro';
 | `experience-preview` | `isExperiencePreview(search?)` | Nothing that counts or remembers a visit may start when it is true (GA and short-link attribution check it). |
 
 The slots a website must render are listed on the server (`wx.sites.ts`); `FLOATING`,
-`POPUP`, `OVERLAY` and `STICKY_BOTTOM` are made by the renderer and need no markup. An empty
-slot takes no room (`display: contents`), so `class` on it is only for handing down the
-`--wx-*` properties below.
+`POPUP`, `OVERLAY` and `STICKY_BOTTOM` are made by the renderer and need no markup. So are
+`PAGE_TOP`, `PAGE_MIDDLE` and `PAGE_BOTTOM` (`page-slots.ts`): on any page with a `<main>`
+(`main#main` first) the renderer adds them at the start of its content, between its sections
+(following a lone wrapper down at most three levels; a page of one section has no middle) and
+at its end, and takes them away again as the page is left. An empty slot takes no room
+(`display: contents`), so `class` on it is only for handing down the `--wx-*` properties below.
+
+**Website portal › Banners.** The server sends them as plain items of kind `BANNER` after the
+campaigns and occasions, highest priority first, each counted under its tracking id
+(`TS-…` / `PB-…`). `OFFER_STRIP` goes in `TOP_BAR` and stacks (no group): an icon, the offer
+text, an optional link and terms link, a close button when allowed, and an animation (`MARQUEE`
+with a pause button, `PULSE`, `SHINE`, `BOUNCE`; still under `prefers-reduced-motion`).
+`PAGE_BANNER` goes in a `PAGE_*` slot: `PLAIN` is a heading, words and a button; `IMAGE` is a
+picture that is its link, named by its description. Both paint one of eight themes
+(`data-wx-theme`, `stylesheet-banners.ts`), each with white text that meets WCAG AA, or `SITE`
+for the website's own colours. A link press counts as a click and a link click, a terms press
+as an interaction.
 
 **Hooks in a site's own markup**
 
@@ -748,6 +774,7 @@ Every string a widget shows comes from them — the modules carry no copy.
 | `campaign-calculator` | the calculator `<section>` | `data-graphql-url`; `data-config` `{ initial: RateCard, defaultPick }`; `data-copy` `{ perDaySuffix, note, emptyNote, failedNote, dayOne, daysMany }` | `form[data-ads-form]` with `[data-placements]` (`input[name="placement"]` chips) and `input[name="days"]`; `[data-days-out]`, `[data-total]`, `[data-rows]`, `[data-note]`; phone slots `[data-zone="<position>"]` (get `is-live`). Page-level, optional: `[data-rate-rows][data-rate-empty]` + `[data-placement-notes]` |
 | `contact-form` | the `<form>` | `data-graphql-url`; `data-copy` `{ sending, sent, send, failed, failedRetry }` | fields `name`, `email`, `subject`, `message`; the captcha widget; error line `[data-form-error]` |
 | `careers-apply` | the `<dialog>` (`CareersApply.astro`) | `data-graphql-url`; `data-copy` `{ sending, sent, send, failed, failedRetry }` | a `<form>` with `name`, `email`, `phone`, `resume_url`, `portfolio_url`, `cover_note`; `[data-apply-role-title]`; `[data-apply-close]` outside the form; error line `[data-form-error]`. Opened by any `[data-apply-role]` on the page (`ApplyButton.astro`), which carries `data-role-title` and `data-role-id`; submits `submitJobApplication` into the Job Applications inbox. |
+| `plan-request` | the `<dialog>` (main site `PlanRequestDialog.astro`) | `data-graphql-url`; `data-copy` `{ sending, sent, send, failed, failedRetry }` | a `<form>` with `plan` (select), `name`, `email`, `phone_extension`, `phone_number`, `description` and the captcha; error line `[data-form-error]`; thank-you panel `[data-plan-request-done]` and `[data-plan-request-close]` buttons outside the form. Opened by any `[data-plan-request="<plan key>"]` on the page with that plan chosen; submits `submitVenuePlanRequest` (Venues portal > Plan requests, a Slack alert and a copy emailed to the visitor). |
 | `faq` | the FAQ list element **or** the ask `<form>` (two roots) | both: `data-graphql-url`. List: `data-copy` `{ empty, error }`. Form: `data-copy` `{ ask, sending, gotIt, tooShort, needEmail, failed, failedRetry }` | form: fields `question`, `email`, the captcha widget, `[data-form-error]` |
 | `help-center` | the topic grid | `data-graphql-url`; `data-copy` `{ empty, error, general, one, many }` | page-level `input[data-help-search]` |
 | `grievance-form` | the `<form>` | `data-graphql-url`; `data-source` (e.g. `WEBSITE`); `data-failed`; `data-sending` | fields `support_ticket_ref`, `name`, `email`, `phone`, `address`, `subject`, `description`; captcha; `[data-form-error]`. Page-level: `[data-grievance-done]`, `[data-grievance-ref]`, `[data-grievance-ladder]` |

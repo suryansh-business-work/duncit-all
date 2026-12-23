@@ -1,0 +1,17 @@
+Learnings Settings, part 1: storage और upload rules
+
+Learning settings का बायाँ हिस्सा वे नियम रखता है जिनका हर upload को पालन करना है। आप देखेंगे कि videos कहाँ रखे जाते हैं, size की सीमा, allowed formats, length की range, और vertical video, thumbnail तथा description के तीन switches।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:32 कौन इस्तेमाल करता है
+0:39 आप क्या कर सकते हैं
+1:17 MCP से कैसे करें
+1:34 समापन
+
+MCP tools: support_tutorial_settings (सिर्फ़ पढ़ना), support_update_tutorial_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "Show the Learnings upload rules. Do not change them."
+
+#Duncit #Support #Learnings #settings #storage #uploadrules

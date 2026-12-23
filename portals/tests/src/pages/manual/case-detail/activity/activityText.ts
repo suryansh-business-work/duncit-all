@@ -9,8 +9,8 @@ const VALUE_KEYS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   environment: ENVIRONMENT_KEYS,
 };
 
-/** Fields whose change is shown without values: long rich text and step lists. */
-const CONTENT_FIELDS = new Set(['description', 'preconditions', 'expected_result', 'actual_result', 'steps']);
+/** Fields whose change is shown without values: long rich text, step lists and uploaded files. */
+const CONTENT_FIELDS = new Set(['description', 'preconditions', 'expected_result', 'actual_result', 'steps', 'attachments']);
 
 interface Formatters {
   formatDate: (input: string) => string;

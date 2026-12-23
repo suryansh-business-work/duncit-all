@@ -108,6 +108,7 @@ export const toPub = (d: any, clubSlugById?: Map<string, string>) => {
     // resolver — it is staff's note to staff, never a member's to read.
     hidden_reason: d.hidden_reason ?? '',
     hidden_at: d.hidden_at?.toISOString?.() ?? null,
+    is_test: !!d.is_test,
     is_deleted: !!d.deleted_at,
     deleted_at: d.deleted_at?.toISOString?.() ?? null,
     venue_approval_status: d.venue_approval_status ?? 'NONE',

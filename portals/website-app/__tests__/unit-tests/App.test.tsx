@@ -24,6 +24,7 @@ vi.mock('../../src/pages/website', () => ({
   EarnPage: () => <div>EARN PAGE</div>,
   AppsPage: () => <div>APPS PAGE</div>,
   AppDetailPage: () => <div>APP DETAIL PAGE</div>,
+  BannersPage: () => <div>BANNERS PAGE</div>,
   SolutionsPage: () => <div>SOLUTIONS PAGE</div>,
 }));
 vi.mock('@duncit/shell', async (importOriginal) => ({
@@ -62,6 +63,7 @@ describe('App routing', () => {
     ['/earn', 'EARN PAGE'],
     ['/apps', 'APPS PAGE'],
     ['/apps/venue', 'APP DETAIL PAGE'],
+    ['/banners', 'BANNERS PAGE'],
     ['/solutions', 'SOLUTIONS PAGE'],
     ['/profile', 'PROFILE PAGE'],
   ])('renders %s behind auth', (path, text) => {

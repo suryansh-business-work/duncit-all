@@ -55,9 +55,10 @@ describe('Admin · Hub & Navigation (City Admin)', () => {
 
   it('HUB-03 the header search finds a page by one of its extra keywords ("logo" is Branding)', () => {
     cy.visitPortal('admin', '/hub');
-    cy.byTestId('shell-header-search').type('logo');
-    cy.byTestId('shell-header-search').type('{downArrow}{enter}');
+    cy.byTestId('shell-header-search').click();
+    cy.byTestId('global-search-input').type('logo');
+    cy.byTestId('global-search-option-here:/branding').should('be.visible').click();
     cy.location('pathname').should('eq', '/branding');
-    cy.byTestId('shell-header-search').should('have.value', '');
+    cy.byTestId('global-search-dialog').should('not.exist');
   });
 });

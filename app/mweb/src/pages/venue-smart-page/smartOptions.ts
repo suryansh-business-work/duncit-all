@@ -1,7 +1,7 @@
 import { STUDIO_OPTION_LIST, type StudioOptionItem } from '@duncit/utils';
 
 /** The options of the shared Studio catalogue drawn in the Venue Smart frame: the `smart` group, and the plans that open it. */
-export type SmartOptionKey = 'plans' | 'smart-pos' | 'smart-kitchen' | 'smart-pos-settings' | 'smart-tables' | 'smart-devices' | 'smart-cameras' | 'smart-insights';
+export type SmartOptionKey = 'plans' | 'smart-pos' | 'smart-kitchen' | 'smart-pos-settings' | 'smart-tables' | 'smart-devices' | 'smart-cameras' | 'smart-insights' | 'smart-reputation';
 
 /** POS settings' route: the catalogue's `smart-pos-settings` path, where the counter sends an owner to add a register. */
 export const POS_SETTINGS_PATH = '/venues/smart/pos-settings';

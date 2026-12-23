@@ -1,0 +1,17 @@
+ईकॉम लीड सूची (स्टोर सेलर)
+
+प्रोडक्ट सेलर्स के लिए Ecomm Leads सूची (ecomm.duncit.com स्टोर), जो Partner Brand leads से अलग रखी जाती है। कॉलम: Seller, Quality Score, Devices, Last activity, Brand, Email, City, Status, Priority, Assigned To और Follow-up, साथ में Manage Services और New Ecomm Lead। प्रोडक्शन में अभी सूची ख़ाली है, इसलिए वीडियो में ख़ाली स्थिति दिखती है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:01 MCP से कैसे करें
+1:16 समापन
+
+MCP tools: crm_ecomm_leads_table (सिर्फ़ पढ़ना), crm_ecomm_lead (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List ecomm leads by brand in Mumbai."
+
+#Duncit #CRM #EcommLeads #sellers #brand #emptystate #MCP

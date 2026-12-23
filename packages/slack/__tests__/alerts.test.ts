@@ -3,6 +3,7 @@ import {
   FINANCE_ALERT_EVENTS,
   ONBOARDING_ALERT_EVENTS,
   SUPPORT_ALERT_EVENTS,
+  VENUES_ALERT_EVENTS,
   slackAlertChanges,
   slackAlertChannelOptions,
   slackAlertDraft,
@@ -36,6 +37,11 @@ describe('slackAlertEventsOf', () => {
   it('gives Onboarding its two survey channels, external then internal', () => {
     expect(slackAlertEventsOf('ONBOARDING')).toBe(ONBOARDING_ALERT_EVENTS);
     expect(ONBOARDING_ALERT_EVENTS).toEqual(['ONBOARDING_EXTERNAL_SURVEY_RESPONSE', 'ONBOARDING_INTERNAL_SURVEY_RESPONSE']);
+  });
+
+  it('gives Venues its one plan request channel', () => {
+    expect(slackAlertEventsOf('VENUES')).toBe(VENUES_ALERT_EVENTS);
+    expect(VENUES_ALERT_EVENTS).toEqual(['VENUES_PLAN_REQUEST']);
   });
 });
 

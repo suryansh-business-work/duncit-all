@@ -1,0 +1,104 @@
+1
+00:00:05,853 --> 00:00:10,921
+Configure opens a wizard in three steps:
+Mailbox, Reply message,
+
+2
+00:00:10,941 --> 00:00:12,903
+and Ticket and action time.
+
+3
+00:00:13,578 --> 00:00:16,316
+This video is about the first two steps.
+
+4
+00:00:17,119 --> 00:00:20,382
+The acknowledgement is the first thing a
+member reads.
+
+5
+00:00:21,032 --> 00:00:25,437
+It must always carry the ticket number,
+so they can quote it when they write
+
+6
+00:00:25,457 --> 00:00:26,356
+again.
+
+7
+00:00:26,914 --> 00:00:29,439
+The Support manager configures it.
+
+8
+00:00:30,027 --> 00:00:35,082
+The dialog cannot be dismissed by clicking
+outside, so a half finished rule is never
+
+9
+00:00:35,102 --> 00:00:36,702
+saved by accident.
+
+10
+00:00:37,497 --> 00:00:42,789
+Step one shows the mailbox and one switch:
+Automation paused means the mail is read
+
+11
+00:00:42,809 --> 00:00:44,447
+but nothing is answered.
+
+12
+00:00:45,110 --> 00:00:49,847
+Only the first message of a conversation
+opens a ticket and gets a reply.
+
+13
+00:00:50,509 --> 00:00:54,360
+Anything that comes back on the same
+thread is left for a human.
+
+14
+00:00:55,162 --> 00:00:58,375
+Next moves to step two,
+the reply message.
+
+15
+00:00:59,025 --> 00:01:02,475
+The template must contain the ticket
+number placeholder.
+
+16
+00:01:03,225 --> 00:01:08,300
+Chips for sender name, promised time,
+subject and mailbox can be added.
+
+17
+00:01:08,975 --> 00:01:13,375
+A switch lets AI write the reply,
+and Preview shows the result.
+
+18
+00:01:14,037 --> 00:01:16,562
+I close the dialog without saving.
+
+19
+00:01:17,355 --> 00:01:22,585
+With MCP, communications mail automation
+preview shows how a reply would look and
+
+20
+00:01:22,605 --> 00:01:23,868
+changes nothing.
+
+21
+00:01:24,555 --> 00:01:29,973
+Communications update mail automation rule
+saves it, which changes live replies,
+
+22
+00:01:29,992 --> 00:01:32,492
+so you say yes in chat first.
+
+23
+00:01:34,287 --> 00:01:35,725
+Thanks for watching.

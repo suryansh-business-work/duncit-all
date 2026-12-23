@@ -1,0 +1,17 @@
+Chat console tour: inbox, tabs, search
+
+Chat with Us is the real time console for member chats. You see the inbox on the left, the Open and Resolved tabs, the search box, the paging, and the empty panel on the right where a chat opens.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:30 Who uses it
+0:39 What you can do
+1:10 Do it with MCP
+1:28 Outro
+
+MCP tools: support_support_chat_sessions (read-only), support_support_chat_messages (read-only), support_claim_support_chat (writes), support_mark_support_chat_read (writes)
+Sample prompt: "List open chats nobody has claimed, newest first. Read only."
+
+#Duncit #Support #chat #livechat #inbox #search

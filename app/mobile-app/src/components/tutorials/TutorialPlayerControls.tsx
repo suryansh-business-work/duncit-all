@@ -2,7 +2,12 @@ import type { ComponentProps, ReactNode } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Text, XStack } from 'tamagui';
 import { PRESS_STYLE } from '@duncit/buttons-native';
-import { nextPlaybackRate, TUTORIAL_CAPTION_LABEL_KEYS } from '@duncit/utils';
+import {
+  nextPlaybackRate,
+  TUTORIAL_CAPTION_LABEL_KEYS,
+  TUTORIAL_LANGUAGE_LABEL_KEYS,
+  type TutorialAudio,
+} from '@duncit/utils';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -35,8 +40,7 @@ function ControlChip({ testID, label, icon, pressed, onPress, children }: Readon
       paddingHorizontal={8}
       gap={4}
       borderRadius={16}
-      backgroundColor="$background"
-      opacity={0.85}
+      backgroundColor="$soft"
       alignItems="center"
       justifyContent="center"
     >
@@ -48,6 +52,9 @@ function ControlChip({ testID, label, icon, pressed, onPress, children }: Readon
 
 interface Props {
   id: string;
+  /** The language it is heard in; the button shows when there is another to pick. */
+  audio: TutorialAudio;
+  onNextAudio: () => void;
   captions: TutorialCaptions;
   rate: number;
   onRate: (rate: number) => void;
@@ -55,11 +62,13 @@ interface Props {
 }
 
 /**
- * The small row above the seek bar: subtitles (EN → हिन्दी → off), speed and
- * full screen. Subtitles only show when a track is ready. mWeb twin: LearningPlayerControls.
+ * The small row above the seek bar: the language it is heard in, subtitles
+ * (EN → हिन्दी → off), speed and full screen. Subtitles only show when a track is ready. mWeb twin: LearningPlayerControls.
  */
 export function TutorialPlayerControls({
   id,
+  audio,
+  onNextAudio,
   captions,
   rate,
   onRate,
@@ -67,8 +76,21 @@ export function TutorialPlayerControls({
 }: Readonly<Props>) {
   const { t } = useTranslation();
   const language = t(TUTORIAL_CAPTION_LABEL_KEYS[captions.choice]);
+  const spoken = t(TUTORIAL_LANGUAGE_LABEL_KEYS[audio.language]);
   return (
-    <XStack gap={6} justifyContent="flex-end" alignItems="center">
+    <XStack gap={6} justifyContent="flex-end" alignItems="center" flexWrap="wrap">
+      {audio.available.length > 1 ? (
+        <ControlChip
+          testID={`tutorial-audio-${id}`}
+          label={t('mweb.tutorials.audioState', { vars: { language: spoken } })}
+          icon="record-voice-over"
+          onPress={onNextAudio}
+        >
+          <Text fontSize={12} fontWeight="600" color="$color">
+            {spoken}
+          </Text>
+        </ControlChip>
+      ) : null}
       {captions.available.length > 0 ? (
         <ControlChip
           testID={`tutorial-captions-${id}`}

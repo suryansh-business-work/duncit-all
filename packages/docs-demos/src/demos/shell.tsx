@@ -1,8 +1,10 @@
 import {
   BrandAnalyticsReport,
   SecurityLocationMap,
+  PORTAL_PAGES,
   deriveSearchItems,
   formatGmtOffset,
+  matchPages,
   trendBarPercents,
   trendPeak,
   withSeconds,
@@ -13,6 +15,7 @@ import { defineDemo, defineDemos } from '../types';
 import { askBotPanelDemo } from './shell/AskBotPanelDemo';
 import { floatingWindowDemo } from './shell/FloatingWindowDemo';
 import { modelNoticeDemo } from './shell/ModelNoticeDemo';
+import { learningPlayerDemo } from './shell/LearningPlayerDemo';
 import { SCROLL_UP_HISTORY_MOCK, ScrollUpHistoryDemo, type ScrollUpHistoryMock } from './shell/ScrollUpHistoryDemo';
 import { screenControlsDemo } from './shell/ScreenControlsDemo';
 
@@ -44,9 +47,9 @@ interface ClockMock {
 export default defineDemos('shell', [
   defineDemo<NavMock>({
     id: 'search',
-    title: 'The header search is the sidebar, flattened',
+    title: 'The header search is the sidebar, flattened — every level, every console',
     note:
-      'Nothing declares a search index. Add a page to nav and it is instantly findable — which is why a portal cannot ship a route the search does not know about.',
+      "Nothing declares a search index. Add a page to nav and it is findable at any depth, here and from every other console (their menus are a generated list). Records, such as a CRM lead, are found by the server through each console's own list, as the signed-in person.",
     mock: {
       query: 'log',
       nav: [
@@ -57,6 +60,7 @@ export default defineDemos('shell', [
             { label: 'Dashboard', to: '/telemetry' },
             { label: 'Logs', to: '/telemetry/logs' },
             { label: 'Log settings', to: '/telemetry/logs-settings' },
+            { label: 'Retention', children: [{ label: 'Log retention rules', to: '/telemetry/retention/rules' }] },
           ],
         },
         {
@@ -80,6 +84,12 @@ export default defineDemos('shell', [
         [`Matches for "${mock.query}"`]: items
           .filter((item) => item.label.toLowerCase().includes(term))
           .map((item) => `${item.section ?? ''} ${item.label}`.trim()),
+        [`Best matches for "${mock.query}" (deep, ranked)`]: matchPages(
+          items.map((item) => ({ ...item, path: item.to })),
+          mock.query,
+          5
+        ).map((item) => (item.section ? `${item.section} › ${item.label}` : item.label)),
+        'Pages of every other console the search can offer': PORTAL_PAGES.length,
         'A parent with no `to`':
           'contributes its children and nothing of its own — a section header is not a page.',
       };
@@ -196,5 +206,6 @@ export default defineDemos('shell', [
   askBotPanelDemo,
   floatingWindowDemo,
   modelNoticeDemo,
+  learningPlayerDemo,
   screenControlsDemo,
 ]);

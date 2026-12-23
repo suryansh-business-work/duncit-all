@@ -18,6 +18,20 @@ export type { BulkDeleteMode, BulkDeleteRequest, TableBulkDeleteApi } from './bu
 // The change log a console's shell provides to every grid.
 export { TableChangeLogProvider, useTableChangeLogApi } from './changeLog/changeLogContext';
 export type { TableChangeAction, TableChangeLogApi, TableChangeLogRow } from './changeLog/changeLogContext';
+// The AI search a console's shell provides to every grid's search box.
+export { TableAiSearchProvider, tableFilterFromServer, useTableAiSearchApi } from './search/aiSearchContext';
+export type {
+  TableAiSearchApi,
+  TableAiSearchColumn,
+  TableAiSearchRequest,
+  TableAiSearchResult,
+} from './search/aiSearchContext';
+export {
+  SEARCH_DEBOUNCE_DEFAULT_MS,
+  SEARCH_DEBOUNCE_MAX_MS,
+  SEARCH_DEBOUNCE_MIN_MS,
+} from './search/searchSettings';
+export type { TableSearchSettings } from './search/searchSettings';
 // What a console offers beside every email address its grids show (the shell's Validate button).
 export { TableEmailActionProvider, isEmailField } from './cells/emailCell';
 export type { TableEmailAction } from './cells/emailCell';

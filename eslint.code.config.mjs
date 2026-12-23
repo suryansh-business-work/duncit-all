@@ -68,6 +68,7 @@ export default [
       'website/*/{src,server}/**/*.{ts,tsx}',
       'lite/{web,portal,shared,server}/**/*.{ts,tsx}',
       'simulator/src/**/*.ts',
+      'services/meeting-worker/src/**/*.ts',
       'server/src/**/*.ts',
     ],
     plugins: {

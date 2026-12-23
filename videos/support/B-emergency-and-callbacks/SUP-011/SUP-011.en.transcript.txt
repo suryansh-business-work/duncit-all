@@ -1,0 +1,21 @@
+Closing a callback: duration and conclusion
+SUP-011 · EN
+
+[0:05] What it is
+Open a request from the queue and you get the callback detail: the member, the request ID and status, the pod if there is one, and the reason the member gave.
+
+[0:16] Why it exists
+Managers need a record of how long the call took and what was decided. The outcome is saved on the request, so the next agent does not need to ask again.
+
+[0:28] Who uses it
+The agent uses it right after calling the member. The phone number at the top is a tap to call link. The status chip here says Closed, because this request is finished.
+
+[0:41] What you can do
+On a request that is not closed, two fields appear. Enter the call length in minutes, which is stored as seconds, and a short conclusion. Then Mark contacted, which only works on a Pending request, or Close.
+Once the request is closed, the Outcome line shows what the agent wrote. Read it here, then press Back to return to the queue. A closed request cannot be edited again.
+
+[1:10] Do it with MCP
+With MCP, pods bouncer callback request reads the record. Pods mark bouncer callback contacted and pods close bouncer callback change it. They need a reason, and the assistant must ask you for the duration and the conclusion, never guess them.
+
+[1:30] Outro
+Thanks for watching.

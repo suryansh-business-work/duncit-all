@@ -1,0 +1,56 @@
+{
+  "id": "SUP-037",
+  "lang": "en",
+  "duration": 84,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.03,
+      "text": "What members can do is a card of seven switches. Each one adds or removes one action on a Learning in the app and on mobile web."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.68,
+      "end": 27.54,
+      "text": "These choices are made here, not in code. Switching one off hides it in the app and on mobile web, and the server refuses it too, so it cannot be done by another route."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.19,
+      "end": 35.44,
+      "text": "The Support manager decides. Members feel it as buttons that appear or disappear under a video."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.1,
+      "end": 47.81,
+      "text": "Share with a tracked link, Save learnings, Helpful or not helpful, Comment, Report a video and See a video numbers are on here. Download the video is off."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.47,
+      "end": 63.2,
+      "text": "Comment lets members write under a video, and Report a video lets them flag one. The Support portal has no comment moderation screen, which the MCP track covers. I do not touch any switch."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 63.86,
+      "end": 77.74,
+      "text": "With MCP, support tutorial settings tells you which actions are on. Support update tutorial settings changes them, and that affects every member, so the assistant asks you in the chat first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 79.4,
+      "end": 80.98,
+      "text": "Thanks for watching."
+    }
+  ]
+}

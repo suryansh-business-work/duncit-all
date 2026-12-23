@@ -1,0 +1,22 @@
+Dashboard charts, breakdowns and your own layout
+MKT-008 · EN
+
+[0:05] What it is
+Below the KPI cards, the Dashboard turns into charts and breakdowns: how things moved day by day, and where they came from.
+
+[0:14] Why it exists
+Why? A single number hides the shape. The charts show a spike or a drop, and the breakdowns show which link, country or network caused it.
+
+[0:26] Who uses it
+It is the page for the weekly review, by managers and team leads.
+
+[0:31] What you can do
+The first chart plots engagement, new leads and link clicks per day, with Open analytics for the full page. Clicks over time shows the thirty days as bars.
+Busiest links ranks your short links by clicks, and Recent campaigns shows opens and clicks with View all. Further down, where clicks came from, the countries, and what is set up: active short links, saved audience lists, campaigns scheduled and failed.
+At the bottom, engagement by network and automation runs, completed or failed. Back at the top, Customise layout lets you drag and resize the cards, and the layout is kept for you. Download saves the board.
+
+[1:17] Do it with MCP
+With MCP, ask: compare dashboard clicks for seven and thirty days. The assistant runs marketing_marketing_dashboard twice, with days set to seven and thirty. It only reads. The layout is a screen preference, so no tool changes it.
+
+[1:38] Outro
+Next, My Tasks and the alert bell: what is waiting for me. Thanks for watching.

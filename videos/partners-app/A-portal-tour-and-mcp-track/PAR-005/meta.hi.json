@@ -1,0 +1,159 @@
+{
+  "id": "PAR-005",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल टूर और MCP ट्रैक"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "partners-app.duncit.com/ecomm-brand पर Brand Studio का टूर, जहाँ brand partners Duncit pods के ज़रिए बिकने वाले अपने products list, ship और settle करते हैं। यह Partner Brand वाला हिस्सा है, ecomm.duncit.com store नहीं।",
+  "covers": [
+    {
+      "topic": "What Brand Studio is, and what it is not",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: list, ship and settle your products",
+      "start": 22.6,
+      "time": "0:22",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it: brand managers",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s03"
+    },
+    {
+      "topic": "Groups: Insights and Brands",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s04"
+    },
+    {
+      "topic": "Groups: Orders and Finance; Your Brands",
+      "start": 58,
+      "time": "0:58",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: partner_brand_my_ecomm_brands",
+      "start": 73.3,
+      "time": "1:13",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 95.97,
+  "title": "Partner Brand Studio का टूर",
+  "description": "partners-app.duncit.com/ecomm-brand पर Brand Studio का टूर, जहाँ brand partners Duncit pods के ज़रिए बिकने वाले अपने products list, ship और settle करते हैं। यह Partner Brand वाला हिस्सा है, ecomm.duncit.com store नहीं।",
+  "labels": [
+    "Partners App",
+    "Partner Brand",
+    "Brand Studio",
+    "tour"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 22.3,
+      "time": "0:22",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 37.21,
+      "time": "0:37",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 47.85,
+      "time": "0:47",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 73.02,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 91.06,
+      "time": "1:31",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "partner_brand_my_ecomm_brands",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show my brands and their go-live status.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-005.hi.1080p.mp4",
+    "PAR-005.hi.720p.mp4",
+    "PAR-005.hi.480p.mp4",
+    "PAR-005.hi.360p.mp4",
+    "PAR-005.hi.srt",
+    "PAR-005.hi.vtt",
+    "PAR-005.hi.transcript.txt",
+    "PAR-005.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-005.hi.1080p.mp4",
+      "bytes": 10917332
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-005.hi.720p.mp4",
+      "bytes": 5209096
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-005.hi.480p.mp4",
+      "bytes": 2971246
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-005.hi.360p.mp4",
+      "bytes": 1949893
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T09:40:47.519Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track"
+}

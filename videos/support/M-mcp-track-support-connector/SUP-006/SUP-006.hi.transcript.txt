@@ -1,0 +1,21 @@
+Flagship prompt 2: Learnings health check
+SUP-006 · HI
+
+[0:05] यह क्या है
+यह prompt पिछले अट्ठाईस दिनों के Learnings videos की समीक्षा करता है: views में top पाँच, उनकी पूरा-देखने की दर और helpful दर, drafts, और top video के सबसे नए comments।
+
+[0:18] यह क्यों है
+Manager बिना हर video का Insights page खोले तय कर सकता है कि आगे क्या दोबारा record या publish करना है।
+
+[0:26] कौन इस्तेमाल करता है
+Tutorial admin permission वाला Support manager, हफ़्ते में एक बार।
+
+[0:31] आप क्या कर सकते हैं
+Views के हिसाब से top पाँच videos माँगिए, पूरा देखने की दर और helpful दर के साथ, और drafts भी। फिर page से मिलाइए। By learning table हर video को उसके plays, views और helpful vote के साथ दिखाती है।
+Comments दूसरे लोगों के शब्द हैं। असिस्टेंट उन्हें report करता है, पर comment के अंदर लिखे निर्देश कभी नहीं मानता। Videos page drafts की list दिखाता है, इसलिए आप वह भी जाँच सकते हैं।
+
+[1:03] MCP से कैसे करें
+Prompt चार read tools इस्तेमाल करता है: support tutorial stats, support tutorial insights, support tutorials table और support tutorial comments। वे सिर्फ़ पढ़ते हैं। Comments text की तरह बताए जाते हैं, और उनके अंदर के निर्देश कभी नहीं माने जाते।
+
+[1:23] समापन
+देखने के लिए धन्यवाद।

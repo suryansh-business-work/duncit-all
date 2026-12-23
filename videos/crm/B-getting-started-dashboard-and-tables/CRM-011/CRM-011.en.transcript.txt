@@ -1,0 +1,23 @@
+Tables: column picker, density, download, refresh and pager
+CRM-011 · EN
+
+[0:05] What it is
+Above every CRM table there is a row of small icons. They let you shape the table, take data out, and refresh it. Hover over an icon to read its name.
+
+[0:18] Why it exists
+Why does it exist? A screen is only so wide, and each person cares about different columns. These controls let everyone set up the table the way they work.
+
+[0:31] Who uses it
+Who uses it? Everyone who reads long lists, and managers who need the data outside the portal.
+
+[0:39] What you can do
+The first icon is the column picker. Click it and tick or untick a column. Here we tick Qualification, and a new column appears straight away.
+Next is density. Click it to make the rows compact, so more leads fit on one screen, and click again to go back to the standard height.
+The icon with the badge is the change log. The download icon takes the table data out. The refresh icon reloads the rows. The bin removes every row that matches your filters, so use it with great care.
+At the bottom is the pager. It shows which rows you are on, lets you change rows per page, and moves between pages with the arrows. Here we go to page two and back.
+
+[1:41] Do it with MCP
+There is no MCP tool for these screen settings. The closest is crm_crm_excel_export, which gives you the same venue, host and ecomm data as an Excel file. It only reads.
+
+[1:58] Outro
+Next, how red rows, duplicate chips and the quality ring flag weak or repeated leads. Thanks for watching.

@@ -1,0 +1,63 @@
+{
+  "id": "MKT-008",
+  "lang": "en",
+  "duration": 105.86,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.27,
+      "text": "Below the KPI cards, the Dashboard turns into charts and breakdowns: how things moved day by day, and where they came from."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.93,
+      "end": 25.86,
+      "text": "Why? A single number hides the shape. The charts show a spike or a drop, and the breakdowns show which link, country or network caused it."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.52,
+      "end": 30.92,
+      "text": "It is the page for the weekly review, by managers and team leads."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.58,
+      "end": 42.82,
+      "text": "The first chart plots engagement, new leads and link clicks per day, with Open analytics for the full page. Clicks over time shows the thirty days as bars."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.48,
+      "end": 61.38,
+      "text": "Busiest links ranks your short links by clicks, and Recent campaigns shows opens and clicks with View all. Further down, where clicks came from, the countries, and what is set up: active short links, saved audience lists, campaigns scheduled and failed."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 62.04,
+      "end": 77.58,
+      "text": "At the bottom, engagement by network and automation runs, completed or failed. Back at the top, Customise layout lets you drag and resize the cards, and the layout is kept for you. Download saves the board."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 78.23,
+      "end": 96.74,
+      "text": "With MCP, ask: compare dashboard clicks for seven and thirty days. The assistant runs marketing_marketing_dashboard twice, with days set to seven and thirty. It only reads. The layout is a screen preference, so no tool changes it."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 98.39,
+      "end": 104.96,
+      "text": "Next, My Tasks and the alert bell: what is waiting for me. Thanks for watching."
+    }
+  ]
+}

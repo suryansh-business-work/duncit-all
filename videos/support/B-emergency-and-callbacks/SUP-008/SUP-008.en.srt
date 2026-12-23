@@ -1,0 +1,111 @@
+1
+00:00:05,848 --> 00:00:08,448
+This is the SOS Alerts list.
+
+2
+00:00:09,111 --> 00:00:14,516
+Every time a member presses the emergency
+button at a pod, a row appears here with
+
+3
+00:00:14,535 --> 00:00:19,323
+the alert ID, the member,
+the pod, the phone number and the status.
+
+4
+00:00:20,116 --> 00:00:22,416
+An SOS is time critical.
+
+5
+00:00:23,091 --> 00:00:27,309
+So the queue shows the status and the age
+of every alert at a glance,
+
+6
+00:00:27,329 --> 00:00:30,054
+and the newest alert is always at the top.
+
+7
+00:00:30,845 --> 00:00:34,795
+Every agent, manager and super admin can
+open it.
+
+8
+00:00:35,395 --> 00:00:39,662
+When a new alert arrives,
+the table refreshes by itself and plays a
+
+9
+00:00:39,683 --> 00:00:42,520
+beep, so nobody has to keep reloading.
+
+10
+00:00:43,320 --> 00:00:48,845
+Read the columns: ID, User,
+Pod, Phone, Status and Raised.
+
+11
+00:00:49,507 --> 00:00:52,945
+Status is Active, Acknowledged or
+Resolved.
+
+12
+00:00:53,632 --> 00:00:57,757
+Names and phone numbers are blurred in
+this video to protect members.
+
+13
+00:00:58,555 --> 00:01:03,118
+Use the search box to find an alert by its
+message or phone number.
+
+14
+00:01:03,805 --> 00:01:08,755
+Use the filter icons to narrow by ID,
+phone, status or date.
+
+15
+00:01:09,430 --> 00:01:12,992
+Here I search for the word Test,
+then clear it.
+
+16
+00:01:13,769 --> 00:01:15,932
+Click a column title to sort.
+
+17
+00:01:16,594 --> 00:01:19,419
+The table starts sorted by newest first.
+
+18
+00:01:20,082 --> 00:01:24,032
+A row click opens the alert,
+which the next video covers.
+
+19
+00:01:24,694 --> 00:01:27,807
+The column button lets you hide or show
+columns.
+
+20
+00:01:28,609 --> 00:01:34,477
+With MCP, ask your assistant:
+list SOS alerts raised today with status
+
+21
+00:01:34,497 --> 00:01:35,397
+Active.
+
+22
+00:01:35,922 --> 00:01:41,747
+It calls pods bouncer sos alerts,
+a read-only tool, so nothing changes.
+
+23
+00:01:42,397 --> 00:01:47,422
+SOS tools live in the pods category but
+are served on the Support connector.
+
+24
+00:01:49,259 --> 00:01:50,697
+Thanks for watching.

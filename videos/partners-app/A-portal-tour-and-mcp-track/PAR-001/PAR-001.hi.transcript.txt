@@ -1,0 +1,22 @@
+Partners console: साइन इन और रास्ता ढूँढना
+PAR-001 · HI
+
+[0:05] यह क्या है
+Duncit Partners console में आपका स्वागत है, partners-app dot duncit dot com पर। यह एक console है जिसमें चार studios हैं: Venue, Host, Club Admin और Brand। आपके अकाउंट के roles तय करते हैं कि कौन से studios दिखेंगे।
+
+[0:24] यह क्यों है
+एक ही console क्यों? कई partners एक साथ venue चलाते हैं, pods host करते हैं और club भी संभालते हैं। एक login से वे बिना दोबारा साइन इन किए इस पूरे काम के बीच जा सकते हैं।
+
+[0:38] कौन इस्तेमाल करता है
+इसे कौन इस्तेमाल करता है? हर नया partner पहले ही दिन: venue owners, hosts, club admins और brand managers। जिसके पास अभी कोई partner role नहीं है, वह Earn with Duncit पेज पर पहुँचता है, जो बताता है कि कैसे जुड़ें।
+
+[0:57] आप क्या कर सकते हैं
+साइन इन के लिए अपना Duncit ईमेल और पासवर्ड डालिए और तीर वाला बटन दबाइए। आप Login with OTP भी चुन सकते हैं, जिससे ईमेल पर code आता है। नए लोग पहले Create Duncit account इस्तेमाल करते हैं।
+ऊपर बाईं तरफ studio switcher है। इसे खोलिए और Host Studio चुनिए, sidebar उसी studio का हो जाता है। हर studio के अपने groups हैं, और All options हर पेज को एक card की तरह दिखाता है।
+कोई एक पेज ढूँढ रहे हैं? ऊपर search box में लिखिए, जैसे fees, और सीधे Fees and Minimum Spend पर पहुँचिए। सूरज वाला बटन light और dark mode बदलता है।
+
+[1:41] MCP से कैसे करें
+साइन इन के लिए कोई MCP tool नहीं है। Passwords, OTP codes और two-step checks जानबूझकर AI chat से बाहर रखे गए हैं, इसलिए console पर खुद साइन इन कीजिए।
+
+[1:56] समापन
+देखने के लिए धन्यवाद।

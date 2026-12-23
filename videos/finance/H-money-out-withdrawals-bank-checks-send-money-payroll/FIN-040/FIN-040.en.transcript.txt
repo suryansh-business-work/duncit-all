@@ -1,0 +1,20 @@
+Withdrawal Logs
+FIN-040 · EN
+
+[0:05] What it is
+This is Withdrawal Logs. It records every decision and every payment step on a withdrawal. Entries cannot be edited or removed.
+
+[0:16] Why it exists
+Why does it exist? When money leaves the company, there must be a record nobody can change: who approved it, what, and why.
+
+[0:26] Who uses it
+Finance managers, analysts and auditors read it. Nobody can write to it by hand.
+
+[0:33] What you can do
+Each entry has a date and time, the withdrawer name, the requested amount and the approved amount, so a partial approval is easy to spot. Action says what happened, the Reason says why, and Done by says which staff member did it. Payment, Razorpay payout and Bank reference follow the money to the bank. Today the log is empty, because no withdrawal activity has been recorded yet. The screen says so plainly, and the first decision will appear here at the top.
+
+[1:07] Do it with MCP
+The MCP way: ask Claude who approved withdrawals this week, and for any partial approvals with the reason. It runs finance_payout_audit_table, read only.
+
+[1:20] Outro
+Next, Withdrawal Settings: minimum balance per role. Thanks for watching.

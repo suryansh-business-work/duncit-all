@@ -1,0 +1,17 @@
+Backout refund breakup: कैश, कॉइन और earn-revoke
+
+जब backout refund प्रोसेस होता है तो वह कैश, कॉइन और उस बुकिंग पर सदस्य के कमाए कॉइन के reversal में बँटता है। इस वीडियो में तीनों हिस्से, कटौती, और Actions कॉलम समझाए गए हैं जहाँ refund प्रोसेस होता है। लाइव पोर्टल पर कोई refund प्रोसेस नहीं किया गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:32 कौन इस्तेमाल करता है
+0:41 आप क्या कर सकते हैं
+1:26 MCP से कैसे करें
+1:47 समापन
+
+MCP tools: pods_process_backout_refund (बदलाव)
+सैंपल प्रॉम्प्ट: "Process the CASH part of backout refund <id>. Show the amount and wait for my yes."
+
+#Duncit #Finance #backout #refundbreakup #coins #MCP

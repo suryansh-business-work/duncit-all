@@ -1,0 +1,38 @@
+---
+// The demo videos on /solutions/mcp: the Learnings on connecting (topic
+// partners-mcp), played in the site's own player. Hidden until the page
+// script (scripts/apps/mcp-demo.ts) finds one, so a page with none shows no
+// empty box.
+import Block from '../page/Block.astro';
+import { appPageCopy } from '../../lib/apps-copy';
+import { scriptJson } from '../../lib/apps-route';
+import { MCP_DEMO_COPY_ID, type McpDemoCopy } from '../../lib/mcp-page';
+import { getTranslator } from '../../lib/i18n';
+import { urlConfigs } from '../../config/url-configs';
+
+const { t } = await getTranslator();
+const copy: McpDemoCopy = { player: appPageCopy(t).player, playlist: t('website.main.apps.learning.playlist') };
+---
+
+<div data-mcp-demo hidden data-graphql-url={urlConfigs.graphqlUrl}>
+  <Block id="demo" kicker={t('website.mcp.demo.kicker')} title={t('website.mcp.demo.title')} text={t('website.mcp.demo.text')}>
+    <div class="grid gap-6 lg:grid-cols-[2fr_1fr] lg:items-start">
+      <div>
+        <div data-mcp-demo-player></div>
+        <h3 data-mcp-demo-title class="mt-5 font-head text-xl font-extrabold tracking-tight text-ink"></h3>
+        <p data-mcp-demo-description class="mt-2 text-[0.95rem] leading-relaxed text-ink-soft"></p>
+      </div>
+      <nav data-mcp-demo-playlist hidden aria-label={copy.playlist}>
+        <ol data-mcp-demo-list class="flex flex-col gap-2"></ol>
+      </nav>
+    </div>
+  </Block>
+</div>
+<script type="application/json" id={MCP_DEMO_COPY_ID} is:inline set:html={scriptJson(copy)} />
+
+<script>
+  import { bootMcpDemo } from '../../scripts/apps/mcp-demo';
+
+  const section = document.querySelector<HTMLElement>('[data-mcp-demo]');
+  if (section) bootMcpDemo(section).catch((error: unknown) => console.error('MCP demo crashed', error));
+</script>

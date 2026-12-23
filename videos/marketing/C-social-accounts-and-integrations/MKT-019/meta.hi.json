@@ -1,0 +1,165 @@
+{
+  "id": "MKT-019",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "सोशल अकाउंट और इंटीग्रेशन"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "Social Accounts › Profile Links, Super Admins और Marketing Managers के लिए: हर network पर Duncit का अपना profile link, वह switch जो उसका icon हर website, app और portal पर दिखाता है, hover text और live preview।",
+  "covers": [
+    {
+      "topic": "Profile Links क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: एक बदलाव हर site और app पर",
+      "start": 12.4,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: brand owner",
+      "start": 24.3,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Show switch, link और hover text",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Preview, और networks और Save",
+      "start": 47,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: brand social links पढ़ना और सेव करना",
+      "start": 68,
+      "time": "1:08",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 93.23,
+  "title": "Profile Links: Duncit के अपने social links हर site और app पर",
+  "description": "Social Accounts › Profile Links, Super Admins और Marketing Managers के लिए: हर network पर Duncit का अपना profile link, वह switch जो उसका icon हर website, app और portal पर दिखाता है, hover text और live preview।",
+  "labels": [
+    "Marketing",
+    "profile links",
+    "brand socials",
+    "website footer",
+    "icons"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.06,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.02,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.88,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 67.73,
+      "time": "1:07",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 85.96,
+      "time": "1:25",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_brand_social_link_settings",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_save_brand_social_links",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the current brand social links.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-019.hi.1080p.mp4",
+    "MKT-019.hi.720p.mp4",
+    "MKT-019.hi.480p.mp4",
+    "MKT-019.hi.360p.mp4",
+    "MKT-019.hi.srt",
+    "MKT-019.hi.vtt",
+    "MKT-019.hi.transcript.txt",
+    "MKT-019.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-019.hi.1080p.mp4",
+      "bytes": 18996141
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-019.hi.720p.mp4",
+      "bytes": 8385633
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-019.hi.480p.mp4",
+      "bytes": 4380630
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-019.hi.360p.mp4",
+      "bytes": 2728205
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:31:12.355Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

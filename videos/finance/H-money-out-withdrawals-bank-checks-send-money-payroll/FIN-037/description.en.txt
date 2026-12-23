@@ -1,0 +1,17 @@
+Withdrawal Payments: pods and roles
+
+Withdrawal Payments lists the withdrawal requests raised against each pod by hosts, venue owners, e-commerce brands and club admins. This video shows the role filter, the pod list and the detail table with withdrawer, method, role, schedule, amount, masked account, decision and payment status. Names and bank details are blurred.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:31 Who uses it
+0:38 What you can do
+1:24 Do it with MCP
+1:41 Outro
+
+MCP tools: finance_pod_withdrawal_groups_table (read-only), finance_pod_withdrawal_summary (read-only), finance_pod_withdrawals_table (read-only), finance_withdrawal_requests (read-only)
+Sample prompt: "Which pods have pending withdrawals and from which roles?"
+
+#Duncit #Finance #withdrawals #moneyout #payouts #MCP

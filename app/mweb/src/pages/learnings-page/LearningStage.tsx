@@ -2,18 +2,24 @@ import { Box, CircularProgress } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import PlayArrowIcon from '@mui/icons-material/PlayArrowRounded';
 import ReplayIcon from '@mui/icons-material/ReplayRounded';
-import { videoSourceUrl } from '@duncit/utils';
 import { useTranslation } from '../../i18n/useTranslation';
 import type { LearningCard } from './queries';
 import type { useLearningPlayer } from './useLearningPlayer';
 
 interface Props {
   card: LearningCard;
+  /** The file to play, in the language it is heard in; undefined while too far away to load. */
+  src: string | undefined;
   player: ReturnType<typeof useLearningPlayer>;
-  preload: boolean;
+  /** The browser is holding sound back: a tap brings the sound, it does not pause. */
+  soundBlocked: boolean;
+  onUnblockSound: () => void;
 }
 
 const COVER_SX = { position: 'absolute', inset: 0, width: '100%', height: '100%' } as const;
+
+/** Most Learnings are recorded 9:16; the picture's box has that shape, up to the card's height. */
+const PICTURE_SX = { position: 'absolute', top: 0, left: 0, width: '100%', aspectRatio: '9 / 16', maxHeight: '100%', objectFit: 'contain' } as const;
 
 /** The big button in the middle: play while paused, again at the end or after a failure, nothing while it plays. */
 function CenterIcon({ player }: Readonly<{ player: Props['player'] }>) {
@@ -24,40 +30,41 @@ function CenterIcon({ player }: Readonly<{ player: Props['player'] }>) {
 
 /**
  * The picture and the one tap target over it. The whole video is always on
- * screen — never cropped — with its own cover blurred behind whatever the
- * video's shape leaves free.
+ * screen — never cropped — starting at the very top of the card, so the space a
+ * tall phone leaves is under it, where the controls are. Native twin: TutorialVideo.
  */
-export default function LearningStage({ card, player, preload }: Readonly<Props>) {
+export default function LearningStage({ card, src, player, soundBlocked, onUnblockSound }: Readonly<Props>) {
   const { t } = useTranslation();
+  // Anywhere else the tap plays the video, and that brings the sound back by itself.
+  const tapUnblocks = soundBlocked && player.playing;
   const label = () => {
+    if (tapUnblocks) return t('mweb.tutorials.tapForSound');
     if (player.failed) return t('mweb.tutorials.retry');
     if (player.ended) return t('mweb.tutorials.replay');
     return player.playing ? t('mweb.tutorials.pause') : t('mweb.tutorials.play');
   };
   return (
     <>
-      {card.thumbnail_url && (
-        <Box component="img" src={card.thumbnail_url} alt="" aria-hidden sx={{ ...COVER_SX, objectFit: 'cover', opacity: 0.35, filter: 'blur(28px)', transform: 'scale(1.1)' }} />
-      )}
       <Box
         ref={player.ref}
         component="video"
         data-testid={`learning-video-${card.id}`}
-        src={preload ? videoSourceUrl(card.video_url) : undefined}
-        poster={card.thumbnail_url || undefined}
+        src={src}
+        // Not over a video that is only changing its language.
+        poster={player.position > 0 ? undefined : card.thumbnail_url || undefined}
         aria-label={t('mweb.tutorials.videoLabel', { vars: { title: card.title } })}
         muted
         playsInline
-        preload={preload ? 'auto' : 'none'}
+        preload={src ? 'auto' : 'none'}
         {...player.handlers}
-        sx={{ ...COVER_SX, objectFit: 'contain' }}
+        sx={PICTURE_SX}
       />
       <Box
         component="button"
         type="button"
         data-testid={`learning-toggle-${card.id}`}
         aria-label={label()}
-        onClick={player.toggle}
+        onClick={tapUnblocks ? onUnblockSound : player.toggle}
         sx={{ ...COVER_SX, border: 0, p: 0, display: 'grid', placeItems: 'center', bgcolor: 'transparent', color: 'common.white', cursor: 'pointer' }}
       >
         <Box

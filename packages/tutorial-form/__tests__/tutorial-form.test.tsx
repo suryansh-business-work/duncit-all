@@ -72,8 +72,8 @@ const pickFile = async (button: string) => {
   fireEvent.click(screen.getByRole('button', { name: button }));
   fireEvent.click(await screen.findByText('pick file'));
 };
-const readLength = (seconds: number) => {
-  const video = screen.getByTestId('tutorial-form').querySelector('video') as HTMLVideoElement;
+const readLength = (seconds: number, name = 'Video') => {
+  const video = screen.getByLabelText(name, { selector: 'video' });
   Object.defineProperty(video, 'duration', { value: seconds, configurable: true });
   fireEvent.loadedMetadata(video);
 };
@@ -117,6 +117,38 @@ describe('TutorialForm', () => {
     expect(screen.getByText('A vertical video of about 2–3 minutes works best.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Remove thumbnail' }));
     expect(screen.getByRole('button', { name: 'Choose thumbnail' })).toBeInTheDocument();
+  });
+
+  it('adds the same video in the other language, holds it to the same length, and removes it', async () => {
+    renderForm({ initialValues: { ...blankTutorialValues('joining'), title: 'Join', video_url: 'https://ik.imagekit.io/en.mp4', duration_sec: 60 } });
+    const hindi = 'The same video in Hindi (optional)';
+    expect(screen.getByText(/^Viewers can switch to Hindi/)).toBeInTheDocument();
+    await pickFile('Choose Hindi video');
+    readLength(90, hindi);
+    fireEvent.click(screen.getByTestId('tutorial-form-save'));
+    expect(await screen.findByText('The Hindi video must be as long as the main video, within 2 seconds.')).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+    readLength(61, hindi);
+    fireEvent.click(screen.getByTestId('tutorial-form-save'));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    expect(onSubmit.mock.calls[0][0].audio_versions).toEqual([{ language: 'hi', video_url: 'https://ik.imagekit.io/duncit/new.mp4', duration_sec: 61 }]);
+    expect(screen.getByRole('button', { name: 'Replace Hindi video' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Hindi video' }));
+    expect(screen.getByRole('button', { name: 'Choose Hindi video' })).toBeInTheDocument();
+    expect(screen.queryByLabelText(hindi, { selector: 'video' })).toBeNull();
+  });
+
+  it('asks for English beside a Hindi video', () => {
+    renderForm({ initialValues: { ...blankTutorialValues('joining'), language: 'hi' } });
+    expect(screen.getByRole('button', { name: 'Choose English video' })).toBeInTheDocument();
+  });
+
+  it('drops the other language when the main video is replaced', async () => {
+    const hindi = { language: 'hi' as const, video_url: 'https://ik.imagekit.io/hi.mp4', duration_sec: 60 };
+    renderForm({ initialValues: { ...blankTutorialValues('joining'), title: 'Join', video_url: 'https://ik.imagekit.io/en.mp4', duration_sec: 60, audio_versions: [hindi] } });
+    expect(screen.getByRole('button', { name: 'Replace Hindi video' })).toBeInTheDocument();
+    await pickFile('Replace video');
+    expect(await screen.findByRole('button', { name: 'Choose Hindi video' })).toBeInTheDocument();
   });
 
   it('closes the upload dialogs without changing anything', async () => {

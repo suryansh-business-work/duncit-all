@@ -322,4 +322,6 @@ export const SHIPPED_AFTER_REDESIGN: ReadonlySet<string> = new Set<string>([
   'survey-email-otp',
   'survey-thank-you',
   'survey-results',
+  // The Contact for purchase confirmation of duncit.com/solutions/plans, first shipped 2026-12-23.
+  'venue-plan-request-received',
 ]);

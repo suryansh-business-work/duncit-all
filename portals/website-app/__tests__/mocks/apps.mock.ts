@@ -28,6 +28,7 @@ export const makeAppTutorial = (over: Partial<AppTutorialRow> = {}): AppTutorial
   topic: 'joining',
   language: 'en',
   video_url: 'https://ik.imagekit.io/duncit/space.mp4',
+  audio_versions: [],
   thumbnail_url: '',
   duration_sec: 95,
   status: 'DRAFT',

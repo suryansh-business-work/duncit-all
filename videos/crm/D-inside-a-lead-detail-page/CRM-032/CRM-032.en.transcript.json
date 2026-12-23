@@ -1,0 +1,56 @@
+{
+  "id": "CRM-032",
+  "lang": "en",
+  "duration": 69.48,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.69,
+      "text": "This tab keeps the logos and images of a lead. There are two groups, Logos up to 10 and Images up to 50. This lead has none yet."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.34,
+      "end": 21.7,
+      "text": "Proposals and campaigns need real photos and logos of the lead."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.36,
+      "end": 25.84,
+      "text": "Sales and onboarding people who collect brand assets."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.5,
+      "end": 43.2,
+      "text": "Logos take PNG, JPG, WebP or SVG. Images take PNG, JPG, WebP or GIF. Every change is saved at once, so there is no Save button. We do not upload anything here."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.85,
+      "end": 51.2,
+      "text": "You can rename, replace or delete a file once it is uploaded, and the counter shows how many slots are left."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 51.86,
+      "end": 61.57,
+      "text": "With MCP, crm_crm_lead_media lists the files. Adding and updating write, and deleting asks you to confirm first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 63.24,
+      "end": 68.58,
+      "text": "Next, the Services and Social tabs. Thanks for watching."
+    }
+  ]
+}

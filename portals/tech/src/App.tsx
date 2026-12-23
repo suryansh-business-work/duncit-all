@@ -22,6 +22,7 @@ import RateLimitBlockedPage from './pages/rate-limiting/blocked';
 import RateLimitSettingsPage from './pages/rate-limiting/settings';
 import MobileAppsPage from './pages/mobile-apps';
 import AppWorkspacePage from './pages/mobile-apps/AppWorkspace';
+import StoreStatusPage from './pages/mobile-apps/status';
 import { appPath } from './pages/mobile-apps/apps';
 import MovedTo from './components/MovedTo';
 import TableApiSettingsPage from './pages/table-api-settings';
@@ -54,6 +55,7 @@ import OpenWaAnalyticsPage from './pages/openwa/analytics';
 import OpenWaAuditPage from './pages/openwa/audit';
 import OpenWaSettingsPage from './pages/openwa/settings';
 import { simulatorRoutes } from './pages/app-web-simulator/routes';
+import { NotetakerTechPage } from '@duncit/notetaker';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
 
@@ -72,6 +74,8 @@ export default function App() {
         <Route path="/package-docs" element={authed(<PackagesDocsPage />)} />
         {/* What every package.json declares, beside what npm publishes today. */}
         <Route path="/package-updates" element={authed(<PackageUpdatesPage />)} />
+        {/* The meeting bot: its worker's health and the settings every console's note taker follows. */}
+        <Route path="/notetaker" element={authed(<NotetakerTechPage />)} />
         {/* The old path, kept working for bookmarks. */}
         <Route path="/emails/docs" element={<Navigate to="/package-docs" replace />} />
         {/* Telemetry, Error Boundaries, the GraphQL Monitor, Code Quality → SonarQube,
@@ -151,6 +155,7 @@ export default function App() {
         {/* Mobile Applications: the two apps, each a workspace of its own — builds,
             testing, releases, store listing and settings, per platform. */}
         <Route path="/mobile-apps" element={authed(<MobileAppsPage />)} />
+        <Route path="/mobile-apps/status" element={authed(<StoreStatusPage />)} />
         <Route path="/mobile-apps/:slug/:tab?/:section?" element={authed(<AppWorkspacePage />)} />
         {/* App Builds' old addresses, kept for bookmarks and the links in mails already sent. */}
         <Route path="/app-builds" element={<MovedTo to={appPath('duncit', 'android', 'builds')} />} />

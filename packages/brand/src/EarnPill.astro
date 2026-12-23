@@ -5,7 +5,8 @@
  * Ships hidden; earn-section-dom.ts shows it when Website portal > Earn with
  * Duncit has the pill on. It slides in once the visitor is past the hero, steps
  * aside while the Earn section is on screen, and stays closed for the visit
- * once dismissed. The link jumps to the section, where the real CTA is.
+ * once dismissed. The link jumps to the section, where the real CTA is; its
+ * arrow points down to it, or up once the visitor has scrolled past it.
  */
 import { siteT, type SiteTranslate } from './site-i18n';
 
@@ -81,6 +82,11 @@ const { target, t = siteT } = Astro.props;
   .earn-pill-arrow {
     font-size: 0.75rem;
     opacity: 0.7;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* Scrolled past the section: the arrow turns to point back up to it. */
+  .earn-pill[data-direction='up'] .earn-pill-arrow {
+    transform: rotate(180deg);
   }
   .earn-pill-close {
     display: grid;
@@ -113,7 +119,8 @@ const { target, t = siteT } = Astro.props;
   }
   @media (prefers-reduced-motion: reduce) {
     .earn-pill,
-    .earn-pill-icon {
+    .earn-pill-icon,
+    .earn-pill-arrow {
       transition: none;
       animation: none;
     }

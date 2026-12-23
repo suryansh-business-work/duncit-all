@@ -1,0 +1,126 @@
+WEBVTT
+
+1
+00:00:05.844 --> 00:00:09.656
+Integrations is where each social
+network's app is added:
+
+2
+00:00:09.706 --> 00:00:15.381
+its app ID and secret, saved once,
+so the portal can talk to that network.
+
+3
+00:00:16.180 --> 00:00:17.080
+Why?
+
+4
+00:00:17.555 --> 00:00:22.055
+A network only lets Duncit connect an
+account through a registered app.
+
+5
+00:00:22.718 --> 00:00:27.460
+Until the app is here, the Connect button
+on Social Accounts has nothing to go
+
+6
+00:00:27.480 --> 00:00:28.380
+through.
+
+7
+00:00:28.876 --> 00:00:31.164
+Only managers see this page.
+
+8
+00:00:31.839 --> 00:00:36.689
+It is a one-time setup per network,
+and again only when a secret changes.
+
+9
+00:00:37.492 --> 00:00:41.597
+The tabs run Instagram,
+Meta for Facebook and Instagram,
+
+10
+00:00:41.617 --> 00:00:46.897
+Threads, YouTube, LinkedIn and X,
+then Google search for lead research and
+
+11
+00:00:46.917 --> 00:00:48.430
+Claude for the AI.
+
+12
+00:00:49.105 --> 00:00:54.259
+Each tab says exactly which keys it needs
+and where to find them in that network's
+
+13
+00:00:54.280 --> 00:00:55.717
+developer console.
+
+14
+00:00:56.515 --> 00:00:58.340
+The keys are behind a gate.
+
+15
+00:00:59.003 --> 00:01:02.945
+A one-time code is emailed to the root
+admin for every session,
+
+16
+00:01:02.965 --> 00:01:05.702
+so the keys stay with the person who owns
+them.
+
+17
+00:01:06.365 --> 00:01:11.170
+After the code, you fill the app ID and
+secret, press Test connection,
+
+18
+00:01:11.190 --> 00:01:16.515
+and copy the redirect URL and webhook URL
+to register in the network's app.
+
+19
+00:01:17.165 --> 00:01:21.865
+We stop at the gate here:
+never share or screenshot these keys.
+
+20
+00:01:22.669 --> 00:01:29.169
+With MCP, ask: which redirect URL and
+webhook URL do I register in the Meta app?
+
+21
+00:01:29.919 --> 00:01:33.461
+The assistant runs
+marketing_social_redirect_uri and
+
+22
+00:01:33.481 --> 00:01:34.381
+marketing_social_webhook_url.
+
+23
+00:01:36.431 --> 00:01:37.881
+Both only read.
+
+24
+00:01:38.544 --> 00:01:42.574
+Any field named secret,
+token or credential is refused,
+
+25
+00:01:42.594 --> 00:01:45.207
+so keys never pass through an AI.
+
+26
+00:01:47.009 --> 00:01:50.709
+Next, Connect an account and use the
+account picker.
+
+27
+00:01:51.384 --> 00:01:52.822
+Thanks for watching.

@@ -1,0 +1,17 @@
+Backout refund breakup: cash, coins and earn-revoke
+
+When a backout refund is processed it is split into cash, coins and a reversal of coins the member earned on that booking. This video explains the three parts, the deduction, and the Actions column where a refund is processed. No refund was processed on the live portal.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:32 Who uses it
+0:41 What you can do
+1:21 Do it with MCP
+1:38 Outro
+
+MCP tools: pods_process_backout_refund (writes)
+Sample prompt: "Process the CASH part of backout refund <id>. Show the amount and wait for my yes."
+
+#Duncit #Finance #backout #refundbreakup #coins #MCP

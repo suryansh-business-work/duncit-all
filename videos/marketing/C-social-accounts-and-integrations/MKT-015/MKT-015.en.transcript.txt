@@ -1,0 +1,21 @@
+Account health, sync now, owner and disconnect
+MKT-015 · EN
+
+[0:05] What it is
+Each connected account has a status line: followers, when it last synced, which app it came through, its owner, and when its connection was last checked.
+
+[0:16] Why it exists
+Why? When a connection expires, scheduled posts quietly stop going out. The status line and the owner's reminder email catch it first.
+
+[0:29] Who uses it
+A manager looks here once a week, and whenever a post fails.
+
+[0:34] What you can do
+Sync now reads the account's posts, comments and messages again straight away, instead of waiting for the scheduled sync. Next to it, Reconnect signs the same account in again when its connection is running out.
+Set owner picks the teammate who gets the expiry reminders. Open on network opens the profile on Instagram or Facebook. Disconnect removes the account after a confirm, and its scheduled posts stop. We only point at it here.
+
+[1:06] Do it with MCP
+With MCP, ask: which accounts need attention and when does each token expire? marketing_social_accounts reads it. marketing_sync_social_account reaches the network, marketing_set_social_account_owner changes the owner, and marketing_disconnect_social_account removes an account, so the assistant must ask you before each of those.
+
+[1:32] Outro
+Next, The Claude Cowork setup guide for a network. Thanks for watching.

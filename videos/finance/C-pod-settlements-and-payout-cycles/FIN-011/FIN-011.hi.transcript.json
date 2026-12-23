@@ -1,0 +1,49 @@
+{
+  "id": "FIN-011",
+  "lang": "hi",
+  "duration": 104.82,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.67,
+      "text": "यह है Payment Release। हर पंक्ति एक पूरा हो चुका pod है, और उसके वे पेआउट जो अप्रूवल का इंतज़ार कर रहे हैं: venue billing, host payment, club admin या rented items।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.33,
+      "end": 30.87,
+      "text": "यह क्यों है? जब तक कोई व्यक्ति सबूत नहीं देख लेता, जैसे venue का बिल या pod की मीडिया, तब तक कुछ भी नहीं चुकता। यह क्यू वही चेकपॉइंट है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.53,
+      "end": 42.41,
+      "text": "Finance manager अप्रूव कर सकते हैं। Finance analyst सिर्फ़ देख सकते हैं, और अगर उन्हें कोई बटन मिल भी जाए तो सर्वर उनका अप्रूवल मना कर देता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 43.07,
+      "end": 77.19,
+      "text": "एक पंक्ति को बाएँ से दाएँ पढ़िए। Pod यानी टाइटल। Payouts चिप्स के रूप में वे प्रकार हैं जो इंतज़ार में हैं। Total requested उनका जोड़ है। Proof बताता है कि बिल अपलोड हुआ या pod की कितनी मीडिया फ़ाइलें हैं। Status pending या approved है। Pending पंक्ति आपका इंतज़ार कर रही है। Approved पंक्ति पर फ़ैसला हो चुका है। दाईं तरफ़ का Review बटन चेक करने के लिए pod खोलता है। उसे खोलने से कुछ अप्रूव नहीं होता।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 77.85,
+      "end": 95.08,
+      "text": "MCP से करने का तरीका: Claude से कहिए कि जो payment release request अभी pending हैं उन्हें payout के प्रकार के हिसाब से दिखाए। यह finance_pod_payment_releases_table चलाता है, सिर्फ़ पढ़ने के लिए, इसलिए पूछने से कुछ अप्रूव नहीं होता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 96.75,
+      "end": 103.92,
+      "text": "अगले वीडियो में Payment Release Detail: बिल, शर्तें और फंडिंग शॉर्टफॉल। धन्यवाद।"
+    }
+  ]
+}

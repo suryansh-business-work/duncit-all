@@ -1,0 +1,17 @@
+Payment Detail: रिफंड सेक्शन और Refund to Source
+
+Payment Detail का Refund सेक्शन पेमेंट से जुड़े हर रिफंड को kind के हिसाब से दिखाता है, और रंग बताता है कि पैसा अभी बाकी है या नहीं। इस वीडियो में पूरा हो चुका coin रिफंड और Pod Shop रिफंड खोला गया है, और states व Refund to source डायलॉग समझाया गया है। इस पूरी तरह refund हो चुके पेमेंट पर Refund to source एक्शन आया ही नहीं और कुछ भेजा नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:33 आप क्या कर सकते हैं
+1:23 MCP से कैसे करें
+1:45 समापन
+
+MCP tools: finance_payment_detail (सिर्फ़ पढ़ना), finance_refund_payment_to_source (बदलाव)
+सैंपल प्रॉम्प्ट: "Refund payment <id> back to its source with the note "gateway failure". Ask me first."
+
+#Duncit #Finance #refund #refundtosource #paymentdetail #MCP

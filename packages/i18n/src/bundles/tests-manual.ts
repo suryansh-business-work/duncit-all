@@ -54,6 +54,7 @@ export const TESTS_MANUAL_BUNDLE: NestedCatalogue = {
       description: 'Description',
       preconditions: 'Preconditions',
       steps: 'Steps',
+      attachments: 'Pictures and videos',
       expectedResult: 'Expected result',
       actualResult: 'Actual result',
       e2eFlow: 'Linked E2E flow',
@@ -170,6 +171,12 @@ export const TESTS_MANUAL_BUNDLE: NestedCatalogue = {
       moveDown: 'Move step {number} down',
       remove: 'Remove step {number}',
     },
+    attachments: {
+      label: 'Attach pictures and videos',
+      add: 'Add file',
+      empty: 'No pictures or videos yet. Add a screenshot or a screen recording of what you saw.',
+      open: 'Open {name}',
+    },
     save: {
       saving: 'Saving…',
       saved: 'Saved',
@@ -244,6 +251,7 @@ export const TESTS_MANUAL_BUNDLE: NestedCatalogue = {
       tooLong: 'Keep this under {max} characters.',
       actionRequired: 'Describe what the tester does.',
       stepsTooMany: 'A case can have at most {max} steps.',
+      attachmentsTooMany: 'A case can have at most {max} pictures and videos.',
       statusRequired: 'Choose a status.',
       labelLength: 'A label can be at most {max} characters.',
       labelsTooMany: 'A case can have at most {max} labels.',

@@ -218,6 +218,20 @@ describe('mcpConnectionService.verify', () => {
     await expect(mcpConnectionService.verify(second.pair.accessToken)).resolves.toBeNull();
   });
 
+  it('keeps a partner’s own studio connection working without an MCP role, and only that one', async () => {
+    const host = await seedUser(['HOST']);
+    const own = await connect(host, { resource: 'https://mcp.duncit.com/host-studio/mcp' });
+    await expect(mcpConnectionService.verify(own.pair.accessToken)).resolves.toMatchObject({ resource: 'https://mcp.duncit.com/host-studio/mcp', user: { id: host.id } });
+
+    const pods = await connect(host);
+    await expect(mcpConnectionService.verify(pods.pair.accessToken)).resolves.toBeNull();
+    const venue = await connect(host, { resource: 'https://mcp.duncit.com/venue-studio/mcp' });
+    await expect(mcpConnectionService.verify(venue.pair.accessToken)).resolves.toBeNull();
+
+    await UserModel.updateOne({ _id: host.id }, { $set: { 'metadata.role_keys': ['USER'] } });
+    await expect(mcpConnectionService.verify(own.pair.accessToken)).resolves.toBeNull();
+  });
+
   it('writes last_used_at, the address and the agent on first use, then at most once a minute', async () => {
     const user = await seedUser();
     const { id, pair } = await connect(user);
@@ -288,6 +302,15 @@ describe('mcpConnectionService.rotate', () => {
 
     await expect(mcpConnectionService.verify(pair.accessToken)).resolves.toBeNull();
     await expect(mcpConnectionService.verify(rotated.pair.accessToken)).resolves.toMatchObject({ id });
+  });
+
+  it('refreshes a partner’s studio connection, and refuses one for a resource they may not hold', async () => {
+    const owner = await seedUser(['VENUE_OWNER']);
+    const own = await connect(owner, { resource: 'https://mcp.duncit.com/venue-studio/mcp' });
+    await expect(mcpConnectionService.rotate(own.pair.refreshToken, CLIENT_ID)).resolves.toMatchObject({ scopes: ['mcp:read', 'mcp:write'] });
+
+    const gateway = await connect(owner, { resource: 'https://mcp.duncit.com/mcp' });
+    await expect(mcpConnectionService.rotate(gateway.pair.refreshToken, CLIENT_ID)).rejects.toThrow('This account can no longer use MCP');
   });
 
   it('a replayed (already swapped) refresh token ends the whole connection', async () => {

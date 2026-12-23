@@ -1,0 +1,158 @@
+{
+  "id": "FIN-026",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Failed payments"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Failed Payments lists every Razorpay checkout that did not end in a booking, so a buyer who paid and got nothing can be found and answered. This video explains the columns (Reported, User, Checkout, Pod, Amount, Razorpay IDs, Error, Attempts, Claims, Verification, Review, Refund, Resolution, Ticket), the green and yellow row colours and how to open a case. Names and phone numbers are blurred.",
+  "covers": [
+    {
+      "topic": "What Failed Payments is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why finance hunts these",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who works the queue",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "Columns and row colours",
+      "start": 36.2,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_failed_payments_table",
+      "start": 88.2,
+      "time": "1:28",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 110.23,
+  "title": "Failed Payments: the queue and row colours",
+  "description": "Failed Payments lists every Razorpay checkout that did not end in a booking, so a buyer who paid and got nothing can be found and answered. This video explains the columns (Reported, User, Checkout, Pod, Amount, Razorpay IDs, Error, Attempts, Claims, Verification, Review, Refund, Resolution, Ticket), the green and yellow row colours and how to open a case. Names and phone numbers are blurred.",
+  "labels": [
+    "Finance",
+    "failed payments",
+    "razorpay",
+    "refund",
+    "queue",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.18,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 27.04,
+      "time": "0:27",
+      "title": "Who uses it"
+    },
+    {
+      "start": 35.94,
+      "time": "0:35",
+      "title": "What you can do"
+    },
+    {
+      "start": 87.85,
+      "time": "1:27",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 102.38,
+      "time": "1:42",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_failed_payments_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List failed payments that still need review, newest first.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-026.en.1080p.mp4",
+    "FIN-026.en.720p.mp4",
+    "FIN-026.en.480p.mp4",
+    "FIN-026.en.360p.mp4",
+    "FIN-026.en.srt",
+    "FIN-026.en.vtt",
+    "FIN-026.en.transcript.txt",
+    "FIN-026.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-026.en.1080p.mp4",
+      "bytes": 14845266
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-026.en.720p.mp4",
+      "bytes": 7086026
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-026.en.480p.mp4",
+      "bytes": 3939565
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-026.en.360p.mp4",
+      "bytes": 2531323
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "All cases on production are Pending with no evidence, so green and yellow rows could not be shown; the colours are explained by voice."
+  ],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:34:45.582Z",
+  "playlist_dir": "E-failed-payments"
+}

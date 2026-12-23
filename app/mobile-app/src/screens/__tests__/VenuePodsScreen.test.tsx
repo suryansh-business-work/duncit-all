@@ -34,7 +34,7 @@ beforeEach(() => {
 });
 
 describe('VenuePodsScreen', () => {
-  const pod = (id: string, bucket: string) => ({
+  const pod = (id: string, bucket: string, is_test = false) => ({
     id,
     pod_slug: id,
     pod_title: `Pod ${id}`,
@@ -50,6 +50,7 @@ describe('VenuePodsScreen', () => {
     owner_name: 'Hall',
     bucket,
     is_active: true,
+    is_test,
     completed_at: null,
     cancelled_at: null,
     created_at: '2026-10-01T10:00:00Z',
@@ -61,6 +62,7 @@ describe('VenuePodsScreen', () => {
     ongoing: 0,
     completed: 1,
     cancelled: 1,
+    events_conducted: 0,
     total_spots: 30,
     filled_spots: 6,
     total_attendees: 6,
@@ -74,7 +76,7 @@ describe('VenuePodsScreen', () => {
     mockRequest.mockImplementation((doc: unknown) =>
       doc === VenueStudioPodsDocument
         ? Promise.resolve({
-            venuePods: [pod('a', 'UPCOMING'), pod('b', 'COMPLETED'), pod('c', 'CANCELLED')],
+            venuePods: [pod('a', 'UPCOMING', true), pod('b', 'COMPLETED'), pod('c', 'CANCELLED')],
             venuePodsSummary: summary,
           })
         : new Promise(() => undefined),
@@ -87,6 +89,7 @@ describe('VenuePodsScreen', () => {
       { auth: true },
     );
     expect(screen.queryByTestId('venue-pods-row-b')).toBeNull();
+    expect(screen.getByTestId('venue-pods-row-a-test')).toHaveTextContent('Test event');
 
     fireEvent.press(screen.getByTestId('venue-pods-tab-current'));
     expect(screen.getByTestId('venue-pods-empty')).toHaveTextContent(
@@ -97,6 +100,7 @@ describe('VenuePodsScreen', () => {
     fireEvent.press(screen.getByTestId('venue-pods-tab-past'));
     expect(screen.getByTestId('venue-pods-row-b')).toBeOnTheScreen();
     expect(screen.getByTestId('venue-pods-row-c')).toBeOnTheScreen();
+    expect(screen.queryByTestId('venue-pods-row-b-test')).toBeNull();
     expect(screen.queryByTestId('venue-pods-row-a')).toBeNull();
   });
 

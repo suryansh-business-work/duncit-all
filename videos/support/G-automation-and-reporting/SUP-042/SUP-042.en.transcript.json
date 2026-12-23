@@ -1,0 +1,56 @@
+{
+  "id": "SUP-042",
+  "lang": "en",
+  "duration": 87.31,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.03,
+      "text": "Click a row, and the report opens in full. At the top are the report number and its status, then the category, the surface and the message the member wrote."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.7,
+      "end": 26.79,
+      "text": "The page holds enough context to reproduce the problem without asking the member again: what happened, on which device, in which version, on which screen."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.44,
+      "end": 35.83,
+      "text": "An agent or a manager opens it while triaging. The reporter details come from the signed-in account, and are blurred here."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.48,
+      "end": 50.6,
+      "text": "Where it happened lists the surface, the app version, the device and operating system, the model and screen size, and the screen the member was on. This test report came from the web, so there is no app version."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.26,
+      "end": 67.6,
+      "text": "Further down are the screenshots, and a warning when the alert did not reach Slack. A status control moves the report between Open, In review, Resolved and Closed. I only read it here, because a status change is a write."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 68.27,
+      "end": 81.04,
+      "text": "With MCP, pods reported problem reads one report, and pods set feedback report status changes its status. The change needs a reason that is saved in the activity log."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 82.71,
+      "end": 84.29,
+      "text": "Thanks for watching."
+    }
+  ]
+}

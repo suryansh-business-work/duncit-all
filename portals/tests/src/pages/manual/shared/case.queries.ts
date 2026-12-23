@@ -43,6 +43,7 @@ const CASE_FIELDS = `
     action
     expected
   }
+  attachments
   e2e_flow {
     id
     name

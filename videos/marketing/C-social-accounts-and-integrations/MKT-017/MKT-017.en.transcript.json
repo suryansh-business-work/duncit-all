@@ -1,0 +1,56 @@
+{
+  "id": "MKT-017",
+  "lang": "en",
+  "duration": 111.16,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.55,
+      "text": "The Settings tab holds the rules the social inbox runs by. At the top, Meta's own rules: a DM can be answered within twenty-four hours of the person's last message, and never sent first."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.21,
+      "end": 28.08,
+      "text": "Why? Sync, AI and opt-outs must behave the same for every account, so they are set once here."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.75,
+      "end": 33.19,
+      "text": "Managers change these settings, and everyone works within them."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.84,
+      "end": 55.68,
+      "text": "Sync every sets how often posts, comments and DMs are read again. DM history sets how far back conversations come in on connect, and the token reminder emails the owner before expiry. Under AI, rate every new comment and DM, and write the reply guidelines the AI follows when it drafts."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 56.34,
+      "end": 83.76,
+      "text": "Link DMs to leads marks a lead Replied and stops its sequence. Assign new conversations picks who gets them. Stop and Start keywords switch automated messages off or on for a person. The messaging window can allow human replies up to seven days, and Auto-replies has the master switch, a daily cap and Wait for approval. Save settings is for managers; we do not press it."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 84.41,
+      "end": 102.11,
+      "text": "With MCP, ask: show social settings and list the opt-out keywords. The assistant reads marketing_social_settings. marketing_update_social_settings changes them, with the same limits as this form and a reason saved in the activity log."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 103.78,
+      "end": 110.26,
+      "text": "Next, Webhooks: callback URL and delivery log. Thanks for watching."
+    }
+  ]
+}

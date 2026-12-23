@@ -28,6 +28,7 @@ import { COMMISSION_OFFER_EMAILS } from './catalogue.commissionOffers';
 import { AI_LIMIT_EMAILS } from './catalogue.aiLimits';
 import { SURVEY_EMAILS } from './catalogue.surveys';
 import { CAREERS_EMAILS } from './catalogue.careers';
+import { VENUE_PLAN_REQUEST_EMAILS } from './catalogue.venuePlanRequests';
 
 export * from './catalogue.types';
 export * from './mjml';
@@ -49,6 +50,7 @@ export const EMAIL_CATALOGUE: readonly EmailDef[] = [
   ...VENUE_EMAILS,
   ...VENUE_OFFER_EMAILS,
   ...VENUE_AGREEMENT_EMAILS,
+  ...VENUE_PLAN_REQUEST_EMAILS,
   ...ECOMM_EMAILS,
   ...CLUB_ADMIN_EMAILS,
   ...HOST_PERFORMANCE_EMAILS,

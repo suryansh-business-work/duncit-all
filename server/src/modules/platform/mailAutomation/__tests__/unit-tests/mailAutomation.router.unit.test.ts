@@ -4,6 +4,9 @@ import { logs } from '@observability/log';
 import { getUrlConfigs } from '@config/url-configs';
 import { intelGmailAccounts } from '@modules/ai/intel/connectors/gmail/gmailAccount.service';
 import { googleDriveAccounts } from '@modules/platform/googleDrive/googleDrive.accounts';
+import { warmupAccounts } from '@modules/platform/emailWarmup/warmup.accounts';
+import { venueGoogle } from '@modules/venues/venueReputation/reputation.googleService';
+import { notetakerCalendar } from '@modules/ai/notetaker/notetaker.calendar';
 import { oauthStatePurpose } from '../../gmail.oauth';
 import { mailAutomationService } from '../../mailAutomation.service';
 import { buildGmailOAuthRouter } from '../../mailAutomation.router';
@@ -13,6 +16,16 @@ jest.mock('../../mailAutomation.service', () => ({ mailAutomationService: { comp
 jest.mock('../../gmail.oauth', () => ({ ...jest.requireActual('../../gmail.oauth'), oauthStatePurpose: jest.fn() }));
 jest.mock('@modules/ai/intel/connectors/gmail/gmailAccount.service', () => ({ intelGmailAccounts: { callbackRedirect: jest.fn() } }));
 jest.mock('@modules/platform/googleDrive/googleDrive.accounts', () => ({ GOOGLE_DRIVE_PURPOSE: 'google_drive_connect', googleDriveAccounts: { callbackRedirect: jest.fn() } }));
+jest.mock('@modules/ai/notetaker/notetaker.calendar', () => ({
+  calendarSource: (purpose: string | null) => (purpose === 'notetaker_calendar:CRM' ? 'CRM' : null),
+  notetakerCalendar: { callbackRedirect: jest.fn() },
+}));
+jest.mock('@modules/platform/emailWarmup/warmup.accounts', () => ({ warmupAccounts: { callbackRedirect: jest.fn() } }));
+jest.mock('@modules/venues/venueReputation/reputation.googleService', () => ({
+  // A plain function, so resetAllMocks keeps it: the real check reads only the purpose prefix.
+  isVenueGooglePurpose: (purpose: string | null) => !!purpose?.startsWith('venue_google_business:'),
+  venueGoogle: { callbackRedirect: jest.fn() },
+}));
 jest.mock('@observability/log', () => ({ logs: { server: { error: jest.fn() } } }));
 
 const app = express().use('/gmail', buildGmailOAuthRouter());
@@ -71,6 +84,26 @@ describe('the Gmail OAuth callback', () => {
 });
 
 describe('the flows that share the callback', () => {
+  it('hands an Email Warm-up mailbox to the warm-up pool, and to nothing else', async () => {
+    (oauthStatePurpose as jest.Mock).mockReturnValue('email_warmup_connect');
+    (warmupAccounts.callbackRedirect as jest.Mock).mockResolvedValue('https://communications.duncit.test/emails/warm-up?selectedtab=mailboxes&connected=a%40duncit.test');
+    const url = await land('?code=c&state=signed');
+    expect(url.pathname).toBe('/emails/warm-up');
+    expect(warmupAccounts.callbackRedirect).toHaveBeenCalledWith({ code: 'c', state: 'signed', denied: '' });
+    expect(googleDriveAccounts.callbackRedirect).not.toHaveBeenCalled();
+    expect(complete).not.toHaveBeenCalled();
+  });
+
+  it('hands a Notetaker calendar connection to the Notetaker, nobody else', async () => {
+    (oauthStatePurpose as jest.Mock).mockReturnValue('notetaker_calendar:CRM');
+    (notetakerCalendar.callbackRedirect as jest.Mock).mockResolvedValue('https://crm.duncit.test/notetaker?connected=ravi%40duncit.test');
+    const url = await land('?code=c&state=signed');
+    expect(url.pathname).toBe('/notetaker');
+    expect(notetakerCalendar.callbackRedirect).toHaveBeenCalledWith({ code: 'c', state: 'signed', denied: '' });
+    expect(complete).not.toHaveBeenCalled();
+    expect(venueGoogle.callbackRedirect).not.toHaveBeenCalled();
+  });
+
   it('hands a Google Drive connection to the Drive accounts with what Google sent', async () => {
     (oauthStatePurpose as jest.Mock).mockReturnValue('google_drive_connect');
     (googleDriveAccounts.callbackRedirect as jest.Mock).mockResolvedValue('https://marketing.duncit.test/studio/google-drive?tab=accounts&connected=admin%40duncit.test');
@@ -88,6 +121,26 @@ describe('the flows that share the callback', () => {
     expect((await land('?error=access_denied&state=signed')).host).toBe('intel.duncit.test');
     expect(intelGmailAccounts.callbackRedirect).toHaveBeenCalledWith({ code: '', state: 'signed', denied: 'access_denied' });
     expect(googleDriveAccounts.callbackRedirect).not.toHaveBeenCalled();
+  });
+
+  it('hands a venue Google Business Profile connection to Venue Reputation, cancelled or not', async () => {
+    (oauthStatePurpose as jest.Mock).mockReturnValue(`venue_google_business:${'a'.repeat(24)}`);
+    (venueGoogle.callbackRedirect as jest.Mock).mockResolvedValue('https://partners.duncit.test/venues/smart/reputation?google=connected');
+    const url = await land('?code=c&state=signed');
+    expect(url.pathname).toBe('/venues/smart/reputation');
+    expect(venueGoogle.callbackRedirect).toHaveBeenCalledWith({ code: 'c', state: 'signed', denied: '' });
+    await land('?error=access_denied&state=signed');
+    expect(venueGoogle.callbackRedirect).toHaveBeenLastCalledWith({ code: '', state: 'signed', denied: 'access_denied' });
+    expect(complete).not.toHaveBeenCalled();
+    expect(googleDriveAccounts.callbackRedirect).not.toHaveBeenCalled();
+    expect(intelGmailAccounts.callbackRedirect).not.toHaveBeenCalled();
+  });
+
+  it('keeps a purpose that only resembles the venue one on Mail Automation', async () => {
+    (oauthStatePurpose as jest.Mock).mockReturnValue('venue_google_business');
+    complete.mockResolvedValue({ account: { email: 'help@duncit.com' }, alreadyConnected: false });
+    expect((await land('?code=c&state=signed')).pathname).toBe('/mail-automation');
+    expect(venueGoogle.callbackRedirect).not.toHaveBeenCalled();
   });
 
   it('never reads a purpose without a state, and keeps a forged state on Mail Automation', async () => {

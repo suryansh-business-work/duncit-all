@@ -60,6 +60,7 @@ const SEED_SYSTEMS: SeedSystem[] = [
   { surface: 'PORTAL', app: 'workflows', label: 'Workflows Portal' },
   { surface: 'PORTAL', app: 'agents', label: 'Agents Portal' },
   { surface: 'PORTAL', app: 'engagement', label: 'Engagement Portal' },
+  { surface: 'PORTAL', app: 'learning', label: 'Learning Portal' },
   { surface: 'PORTAL', app: 'tech', label: 'Tech Portal' },
   { surface: 'PORTAL', app: 'website-app', label: 'Website Portal' },
   { surface: 'MWEB', app: 'mweb', label: 'mWeb' },
@@ -72,6 +73,7 @@ const SEED_SYSTEMS: SeedSystem[] = [
   { surface: 'WEBSITE', app: 'ecomm', label: 'Pet Store (ecomm.duncit.com)' },
   { surface: 'API', app: 'public-api', label: 'Public API (x-api-key)' },
   { surface: 'API', app: 'mcp-tools', label: 'MCP tools (AI clients and Ask Duncit)' },
+  { surface: 'API', app: 'global-search', label: 'Header search (reads across the consoles)' },
   { surface: 'SERVER', app: 'server', label: 'Server / webhooks' },
   { surface: 'UNKNOWN', app: '-', label: 'Unidentified caller' },
 ];
@@ -320,6 +322,26 @@ const SEED_RULES = [
     message: 'Too many attempts. Please wait a few minutes before trying again.',
   },
   {
+    // A public form behind the captcha; each request is posted on Slack and mailed to
+    // the address typed, so a script replaying it from one address is capped here.
+    name: 'Venue plan request form',
+    description:
+      'Asking to buy a venue plan (Contact for purchase on duncit.com/solutions/plans). A real venue sends one or two requests; this caps a script replaying the form from one address.',
+    priority: 6,
+    mode: 'ENFORCE',
+    surface: 'ALL',
+    app: '*',
+    channel: 'GRAPHQL',
+    operation_type: 'MUTATION',
+    operations: ['submitVenuePlanRequest'],
+    key_by: 'IP',
+    algorithm: 'SLIDING_WINDOW',
+    limit: 10,
+    window_seconds: 300,
+    block_seconds: 300,
+    message: 'Too many attempts. Please wait a few minutes before trying again.',
+  },
+  {
     // Its codes sit under "Sign-in and one-time codes" like the Venue Kit's; the
     // booking that spends them is metered here.
     name: 'Earn with Duncit meeting booking',
@@ -438,6 +460,46 @@ const SEED_RULES = [
     window_seconds: 60,
     block_seconds: 0,
     message: 'Too many reads through MCP tools in the last minute.',
+  },
+  {
+    // One search reads every kind of record the person's roles open, so the question that matters is how
+    // often someone searches, not how many reads that makes. The reads carry the `global-search` label
+    // and show on Systems on their own.
+    name: 'Header search per person',
+    description: 'How fast one signed-in person may run the header search (plain and AI). Each search reads many lists as them.',
+    priority: 7,
+    mode: 'ENFORCE',
+    surface: '*',
+    app: '*',
+    channel: 'GRAPHQL',
+    operation_type: 'QUERY',
+    operations: ['globalSearch'],
+    audience: 'AUTHENTICATED',
+    key_by: 'USER',
+    algorithm: 'SLIDING_WINDOW',
+    limit: 60,
+    window_seconds: 60,
+    block_seconds: 0,
+    message: 'Too many searches. Please wait a moment.',
+  },
+  {
+    // Every AI search is a model call that costs money, so it has a pace of its own.
+    name: 'Header AI search per person',
+    description: 'How fast one signed-in person may ask the AI mode of the header search.',
+    priority: 7,
+    mode: 'ENFORCE',
+    surface: '*',
+    app: '*',
+    channel: 'GRAPHQL',
+    operation_type: 'QUERY',
+    operations: ['globalSearchAi'],
+    audience: 'AUTHENTICATED',
+    key_by: 'USER',
+    algorithm: 'SLIDING_WINDOW',
+    limit: 12,
+    window_seconds: 60,
+    block_seconds: 0,
+    message: 'Too many AI searches. Please wait a minute.',
   },
   {
     name: 'Mutation ceiling per account',

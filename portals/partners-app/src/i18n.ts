@@ -18,6 +18,8 @@ import {
  */
 const SHARED_MWEB_PREFIXES = [
   'mweb.studioOptions.',
+  // The event figures and the pod chips — one wording in Venue Studio and here.
+  'mweb.studioPods.',
   'mweb.venueEarnings.',
   'mweb.common.podsCompleted',
   'mweb.venueManagePage.untitledVenue',
@@ -37,6 +39,8 @@ const SHARED_MWEB_PREFIXES = [
   'mweb.common.back',
   'mweb.common.continue',
   'mweb.surveyOnboarding.okay',
+  // The Learning page's player — play, subtitles, speed, audio language — in mWeb's words.
+  'mweb.tutorials.',
 ];
 
 const sharedMwebCopy = Object.fromEntries(

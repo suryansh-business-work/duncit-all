@@ -3,6 +3,7 @@ import { podWriteMethods } from './pod.write';
 import { podCancellationMethods } from './pod.cancellation';
 import { podEngagementMethods } from './pod.engagement';
 import { podVisibilityMethods } from './pod.visibility';
+import { podTestEventMethods } from './pod.testEvent';
 
 export { podNotificationLink, mapPodToPublic, loadPodClubSlugMap } from './pod.shared';
 export {
@@ -29,4 +30,5 @@ export const podService = {
   ...podCancellationMethods,
   ...podEngagementMethods,
   ...podVisibilityMethods,
+  ...podTestEventMethods,
 };

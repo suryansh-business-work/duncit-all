@@ -1,0 +1,17 @@
+Payment Detail: steps, artifacts and retry
+
+After the money arrives, the system runs steps: record the payment, issue the invoice, count the coupon, spend coins, send the receipt. This video shows the artifacts table, the Pod, Products and Gift card tabs, the pipeline steps timeline and how a failed step could be retried. No step needed a retry on this payment and nothing was retried.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:28 Who uses it
+0:37 What you can do
+1:31 Do it with MCP
+1:50 Outro
+
+MCP tools: finance_payment_detail (read-only), finance_retry_payment_steps (writes)
+Sample prompt: "Which steps failed on payment <id>? Do not retry yet."
+
+#Duncit #Finance #paymentdetail #pipelinesteps #retry #artifacts #MCP

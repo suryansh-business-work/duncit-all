@@ -1,0 +1,56 @@
+{
+  "id": "CRM-022",
+  "lang": "hi",
+  "duration": 89.51,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.46,
+      "text": "Host Leads उन लोगों और समूहों की सूची है जो Duncit पर इवेंट चला सकते हैं। यह Venue Leads जैसी दिखती है, जिसमें venue की जानकारी की जगह Type कॉलम है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.12,
+      "end": 26.9,
+      "text": "Hosts सप्लाई की तरफ़ हैं। वे pods और इवेंट चलाते हैं, इसलिए ऑनबोर्डिंग उनकी pipeline अलग सूची में रखती है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.55,
+      "end": 31.47,
+      "text": "ऑनबोर्डिंग और सेल्स, जो host leads पर काम करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.13,
+      "end": 51.19,
+      "text": "कॉलम हैं Host, Quality Score, Devices, Last activity, Type, ईमेल, शहर, status, priority और follow-up तारीख। Type बताता है कि host व्यक्ति है, संस्था है या कम्युनिटी। सूची छाँटने के लिए उसका फ़िल्टर इस्तेमाल कीजिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.86,
+      "end": 66.87,
+      "text": "टूलबार में Manage Services, Fill with AI, Template, Import और Export हैं, फिर Nearby leads, Recalculate scores और New Host Lead। यहाँ हम उन पर सिर्फ़ इशारा करते हैं, और हर एक का अपना वीडियो है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 67.53,
+      "end": 82.29,
+      "text": "MCP से Delhi की अपनी उन host leads को माँगिए जिनसे अभी संपर्क नहीं हुआ। असिस्टेंट crm_host_leads से सूची पढ़ता है और crm_host_lead से एक lead खोलता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.96,
+      "end": 88.61,
+      "text": "अगले वीडियो में host lead कैसे जोड़ें। धन्यवाद।"
+    }
+  ]
+}

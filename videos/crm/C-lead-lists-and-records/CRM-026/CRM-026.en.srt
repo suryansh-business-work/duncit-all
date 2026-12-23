@@ -1,0 +1,87 @@
+1
+00:00:05,842 --> 00:00:11,122
+Creators Leads lists content creators and
+influencers, with the platform where each
+
+2
+00:00:11,142 --> 00:00:12,580
+is mainly active.
+
+3
+00:00:13,384 --> 00:00:18,252
+Creators can host or promote events,
+so marketing and onboarding keep them in
+
+4
+00:00:18,272 --> 00:00:19,197
+one list.
+
+5
+00:00:20,000 --> 00:00:24,100
+Marketing and onboarding people looking
+for creators with a following.
+
+6
+00:00:24,900 --> 00:00:29,043
+The columns are Creator,
+Quality Score, Primary platform,
+
+7
+00:00:29,063 --> 00:00:33,838
+email, city, status, priority,
+assignee and follow-up.
+
+8
+00:00:34,500 --> 00:00:38,850
+Primary platform, such as Instagram,
+has its own filter.
+
+9
+00:00:39,643 --> 00:00:43,848
+New Creator Lead opens a form with
+Profile, Contact Details,
+
+10
+00:00:43,868 --> 00:00:47,798
+Reach and Collaboration,
+Photo, Tags and Custom Fields,
+
+11
+00:00:47,818 --> 00:00:49,393
+and Internal Tracking.
+
+12
+00:00:50,055 --> 00:00:52,355
+We only point at the button here.
+
+13
+00:00:53,149 --> 00:00:58,574
+With MCP, ask for creator leads with
+Instagram as the primary platform.
+
+14
+00:00:59,236 --> 00:01:01,662
+The assistant reads them with
+crm_creator_leads_table,
+
+15
+00:01:02,912 --> 00:01:08,179
+opens one with crm_creator_lead,
+and crm_create_creator_lead adds a new
+
+16
+00:01:08,199 --> 00:01:09,099
+one.
+
+17
+00:01:09,474 --> 00:01:12,387
+That last tool writes and asks for a
+reason.
+
+18
+00:01:14,181 --> 00:01:16,306
+Next, Community Leads.
+
+19
+00:01:16,969 --> 00:01:18,406
+Thanks for watching.

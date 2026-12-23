@@ -1,0 +1,21 @@
+Partner FAQs topic के हिसाब से
+SUP-025 · HI
+
+[0:05] यह क्या है
+Partner FAQs दूसरी FAQ list है। इसमें partners के जवाब हैं, और वह topic के हिसाब से बँटी है: Venue, Host या Products।
+
+[0:16] यह क्यों है
+Venue के सवाल member से अलग होते हैं। अलग lists यह पक्का करती हैं कि हर audience वही जवाब पढ़े जो उसी के लिए लिखे गए हैं।
+
+[0:26] कौन इस्तेमाल करता है
+Support manager इसे सँभालता है। Partners इसे partner apps और partner website में पढ़ते हैं।
+
+[0:33] आप क्या कर सकते हैं
+Topic चुनने पर list बदल जाती है। Partner FAQ जोड़ना App FAQ जैसा ही है, बस topic ज़रूरी है और शुरुआत में Venue होता है। Edit और delete वही icons हैं जो पहले थे।
+ये text App FAQs से अलग हैं, इसलिए एक list बदलने से दूसरी नहीं बदलती। मैं यहाँ सिर्फ़ पढ़ता हूँ और कुछ नहीं बदलता।
+
+[0:58] MCP से कैसे करें
+MCP में support faqs table और support public partner faqs lists पढ़ते हैं। Support create faq नया FAQ जोड़ता है। असिस्टेंट पहले tool का description देखता है, ताकि topic और audience सही भरे जाएँ।
+
+[1:16] समापन
+देखने के लिए धन्यवाद।

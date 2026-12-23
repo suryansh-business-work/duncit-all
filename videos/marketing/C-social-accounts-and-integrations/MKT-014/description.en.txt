@@ -1,0 +1,17 @@
+Connect an account and use the account picker
+
+Settings › Social Accounts › Accounts: one card per network, Connect or Connect another through the right app, the account picker after the consent screen, and the Not set up yet link to Integrations.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:24 Who uses it
+0:32 What you can do
+1:10 Do it with MCP
+1:38 Outro
+
+MCP tools: marketing_social_providers (read-only), marketing_social_accounts (read-only), marketing_social_connect_url (read-only), marketing_social_pending_connection (read-only), marketing_complete_social_connection (writes)
+Sample prompt: "Which networks are connected and which still need an account?"
+
+#Duncit #Marketing #socialaccounts #connect #Instagram #Facebook #OAuth

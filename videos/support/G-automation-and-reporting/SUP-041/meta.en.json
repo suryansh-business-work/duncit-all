@@ -1,0 +1,159 @@
+{
+  "id": "SUP-041",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Automation and reporting"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "Reported Problems lists what members send from the Report a Problem form in the app. You see the columns, the four statuses, the Slack column, and the filters you use to triage them.",
+  "covers": [
+    {
+      "topic": "Reported Problems table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: bugs arrive with screenshots and device details",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 30.3,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Status, Slack, time columns",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Filters and search; a row opens the report",
+      "start": 53.2,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: pods_reported_problems_table",
+      "start": 68.6,
+      "time": "1:08",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 90,
+  "title": "Reported Problems: triage list",
+  "description": "Reported Problems lists what members send from the Report a Problem form in the app. You see the columns, the four statuses, the Slack column, and the filters you use to triage them.",
+  "labels": [
+    "Support",
+    "reported problems",
+    "triage",
+    "bugs"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 21.17,
+      "time": "0:21",
+      "title": "Why it exists"
+    },
+    {
+      "start": 29.95,
+      "time": "0:29",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.8,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 68.34,
+      "time": "1:08",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 85.1,
+      "time": "1:25",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_reported_problems_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List open reported problems from Android in the last 7 days.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-041.en.1080p.mp4",
+    "SUP-041.en.720p.mp4",
+    "SUP-041.en.480p.mp4",
+    "SUP-041.en.360p.mp4",
+    "SUP-041.en.srt",
+    "SUP-041.en.vtt",
+    "SUP-041.en.transcript.txt",
+    "SUP-041.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-041.en.1080p.mp4",
+      "bytes": 13607339
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-041.en.720p.mp4",
+      "bytes": 6226956
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-041.en.480p.mp4",
+      "bytes": 3454824
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-041.en.360p.mp4",
+      "bytes": 2235732
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:04:20.193Z",
+  "playlist_dir": "G-automation-and-reporting"
+}

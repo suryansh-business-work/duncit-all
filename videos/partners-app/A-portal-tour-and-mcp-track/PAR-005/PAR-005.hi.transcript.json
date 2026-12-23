@@ -1,0 +1,56 @@
+{
+  "id": "PAR-005",
+  "lang": "hi",
+  "duration": 95.96,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 21.95,
+      "text": "यह Brand Studio है, Partners console में Partner Brands की जगह। इसके पेज partners-app dot duncit dot com slash ecomm-brand के अंदर हैं। यह ecomm dot duncit dot com वाला Duncit store नहीं है, वह अलग product है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 22.6,
+      "end": 36.85,
+      "text": "यह क्यों है? एक brand अपने products Duncit pods में बेचता है। यहाँ वह उन्हें list करता है, orders ship करता है, returns संभालता है और payment पाता है, अपने payment और shipping accounts के साथ।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 37.51,
+      "end": 47.5,
+      "text": "Approved brand managers इसे इस्तेमाल करते हैं। जिसके पास brand role नहीं है, उसे sidebar में Become an E-Commerce Brand Partner दिखता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 48.15,
+      "end": 57.36,
+      "text": "Insights में Dashboard है। Brands में Your Brands, Razorpay और ShipRocket के लिए Integrations, और ShipRocket Pickup Addresses हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 58.02,
+      "end": 72.66,
+      "text": "Orders में Brand Orders, Product Returns और Deletion Refunds हैं, यानी वे buyers जिन्हें brand या product delete होने पर refund मिला। Finance में Withdrawal है। Brand table देखने के लिए Your Brands खोलिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 73.32,
+      "end": 89.69,
+      "text": "MCP से पूछिए: मेरे brands और उनका go-live status दिखाओ। Assistant partner brand my ecomm brands चलाता है, जो सिर्फ़ पढ़ता है। Partner Brand tools partner brand से शुरू होते हैं, ecomm store से कभी नहीं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 91.36,
+      "end": 93.46,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

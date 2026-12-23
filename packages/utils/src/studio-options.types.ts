@@ -42,7 +42,9 @@ export type StudioOptionIcon =
   | 'pos'
   | 'tables'
   | 'devices'
-  | 'cameras';
+  | 'cameras'
+  // Venue Smart: review QR, feedback and the Google Business Profile.
+  | 'reviews';
 
 /**
  * The menu group an option sits under, on every surface: a sidebar group on

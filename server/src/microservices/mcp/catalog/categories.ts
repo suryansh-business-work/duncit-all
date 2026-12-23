@@ -34,6 +34,12 @@ export const MCP_CATEGORIES = [
   { key: 'partner-brand', label: 'Partner brands', description: 'Partner Brand products, inventory, reviews, pod-shop carts, orders and returns (partners-app.duncit.com/ecomm-brand).' },
   { key: 'ecomm-store', label: 'E-commerce store', description: 'The pet store at ecomm.duncit.com — its catalogue, orders and shipping. Separate from partner brands.' },
   { key: 'engagement', label: 'Engagement', description: 'Member referral codes, leaderboard, membership, badges and posts.' },
+  {
+    key: 'partner-engagement',
+    label: 'Partner engagement',
+    description:
+      'The Engagement console: every onboarded host, venue, club admin and Partner Brand with their pods, units sold, last activity, clickstream, app errors, tickets and calls; the dashboard, logging and placing calls, sending partners to a Marketing audience, and when a partner counts as inactive.',
+  },
   { key: 'challenges', label: 'Challenges', description: 'Challenges, challenge tools and pod challenges.' },
   { key: 'gig-jobs', label: 'Gig jobs', description: 'Gigs, freelancers and their interests.' },
   { key: 'ai', label: 'AI', description: 'The AI portal dashboard, AI features, the prompt library, usage, monitoring, automations and the Agent.' },
@@ -130,11 +136,14 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   officialStatusTypeDefs: 'platform',
   entityAuditTypeDefs: 'platform',
   tableChangeLogTypeDefs: 'platform',
+  // A search-box helper: it turns words into table filters and reads no data, so it is not an MCP tool.
+  tableAiSearchTypeDefs: null,
   backgroundJobTypeDefs: 'platform',
   portalModeTypeDefs: 'platform',
   dashboardLayoutTypeDefs: 'platform',
   shellStateTypeDefs: 'platform',
   linkPreviewTypeDefs: 'platform',
+  globalSearchTypeDefs: 'platform',
   // The upload operations every app and console sends stay Platform tools (their
   // names must not change); the Uploads console also lists them (self-service.ts).
   uploadTypeDefs: 'platform',
@@ -188,6 +197,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   venueTableTypeDefs: 'venues',
   venueCameraTypeDefs: 'venues',
   venueLiveTypeDefs: 'venues',
+  venueReputationTypeDefs: 'venues',
   // Venue Smart POS: the reads (menu, staff, registers, shifts, bills, Orders board, sales) and the staff
   // list are tools; the counter's money, PINs and settings are denied by name in denylist.ts.
   venuePosTypeDefs: 'venues',
@@ -198,6 +208,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   // Plans: prices, a venue's plan, its payments and its usage are tools; paying and recording
   // money are denied by name in denylist.ts.
   venuePlanTypeDefs: 'venues',
+  venuePlanRequestTypeDefs: 'venues',
   podVenueOfferTypeDefs: 'venues',
   podPartnerRequestTypeDefs: 'venues',
   slotTemplateTypeDefs: 'venues',
@@ -265,6 +276,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   membershipTypeDefs: 'engagement',
   badgeTypeDefs: 'engagement',
   postTypeDefs: 'engagement',
+  partnerEngagementTypeDefs: 'partner-engagement',
 
   challengeTypeDefs: 'challenges',
   challengeToolTypeDefs: 'challenges',
@@ -287,6 +299,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   // A live microphone recording from a portal chat: an agent never has one to send.
   chatVoiceTypeDefs: null,
   speechTypeDefs: 'ai',
+  notetakerTypeDefs: 'ai',
   aiFeatureTypeDefs: 'ai',
   aiLimitsTypeDefs: 'ai',
   aiOverviewTypeDefs: 'ai',
@@ -302,6 +315,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   websiteReelTypeDefs: 'website',
   // duncit.com/apps pages and the subtitles of their promo videos and Learnings (Website portal > Apps).
   appPageTypeDefs: 'website',
+  websiteBannerTypeDefs: 'website',
   videoCaptionTypeDefs: 'website',
   websiteEarnTypeDefs: 'website',
   cmsTypeDefs: 'website',
@@ -380,6 +394,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   mailPreferenceTypeDefs: 'communications',
   emailTemplateTypeDefs: 'communications',
   mailAutomationTypeDefs: 'communications',
+  emailWarmupTypeDefs: 'communications',
   aisensyTypeDefs: 'communications',
   // Every AiSensy API call and webhook post, redacted, kept 180 days.
   aisensyLogTypeDefs: 'communications',

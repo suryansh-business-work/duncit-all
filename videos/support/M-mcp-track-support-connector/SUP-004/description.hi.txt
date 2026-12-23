@@ -1,0 +1,17 @@
+MCP safety: permission, reason और confirmation
+
+हर MCP tool call server पर वही safety rules पार करती है। आप Tools list देखेंगे, जिसमें Read, Write और Destructive risk labels हैं, confirmation वाला column, write switch और injection guard वाली settings, और हर write के reason वाला activity log।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:34 कौन इस्तेमाल करता है
+0:42 आप क्या कर सकते हैं
+1:24 MCP से कैसे करें
+1:48 समापन
+
+MCP tools: mcp_describe_tool (सिर्फ़ पढ़ना), mcp_my_usage (सिर्फ़ पढ़ना), mcp_audit_tools (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Describe support_delete_faq: what does it need before it runs?"
+
+#Duncit #Support #MCP #safety #permissions #confirmation #reason

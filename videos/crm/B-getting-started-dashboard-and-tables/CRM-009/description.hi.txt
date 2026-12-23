@@ -1,0 +1,17 @@
+डैशबोर्ड: चार्ट और विजेट सजाना
+
+CRM Dashboard के निचले हिस्से में चार चार्ट हैं: Leads by Stage, Leads by Priority, Services Mix और Leads by Super Category। आप हर चार्ट पढ़ेंगे, Customise layout बटन देखेंगे, और जानेंगे कि आपका सजाया हुआ layout आपके अपने अकाउंट के लिए सेव होता है। अंत में वह MCP प्रॉम्प्ट है जो यही breakdown देता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:25 MCP से कैसे करें
+1:44 समापन
+
+MCP tools: crm_crm_leads_dashboard (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show me the lead breakdown by stage and priority for venue and host leads."
+
+#Duncit #CRM #dashboard #charts #widgets #layout #LeadsbyStage #LeadsbyPriority #MCP #gettingstarted

@@ -37,6 +37,8 @@ export const appConfig = {
         { label: 'Logs', labelKey: 'shell.nav.logs', to: '/emails/logs', icon: 'article' },
         // Who switched which email off or back on, from where, when and why.
         { label: 'Mail Preferences', labelKey: 'shell.nav.mailPreferences', to: '/emails/mail-preferences', icon: 'rule' },
+        // Company mailboxes send each other AI-written mail so Gmail learns they are wanted senders.
+        { label: 'Warm-up', labelKey: 'shell.nav.emailWarmup', to: '/emails/warm-up', icon: 'speed' },
         // Connecting the mailbox only — the reply and the queue are Support's,
         // so the rest of this feature is in the Support portal.
         { label: 'Mail Automation', labelKey: 'shell.nav.mailAutomation', to: '/mail-automation', icon: 'markEmailRead' },

@@ -1,0 +1,17 @@
+Send Money भाग 1: रिसीवर और अकाउंट चुनें
+
+Send Money किसी व्यक्ति को हाथ से भुगतान करता है: सैलरी, manual refund, reimbursement या adjustment। इस पहले वीडियो में पेज, वह चेतावनी कि पेआउट सेट न होने तक यह बंद है, और Recipient व भुगतान वाला अकाउंट चुनने का तरीका दिखाया गया है। कुछ टाइप या भेजा नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:22 यह क्यों है
+0:33 कौन इस्तेमाल करता है
+0:40 आप क्या कर सकते हैं
+1:21 MCP से कैसे करें
+1:43 समापन
+
+MCP tools: finance_send_money_options (सिर्फ़ पढ़ना), finance_send_money_recipients (सिर्फ़ पढ़ना), finance_send_money_recipient (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Find the recipient "<name>" and list their verified payout accounts (masked)."
+
+#Duncit #Finance #sendmoney #recipient #payoutaccount #MCP

@@ -25,6 +25,7 @@ import type { RootStackParamList } from '@/navigation/types';
 import { toErrorMessage } from '@/utils/errors';
 import { RefreshScrollView } from '@/components/PullToRefresh';
 import { TipsLoader } from '@/components/TipsLoader';
+import { VenueFeedbackHistoryLink } from '@/components/venue-feedback/VenueFeedbackHistoryLink';
 
 /** One icon on a soft disc and one short line — the list's empty states. */
 function EmptyLine({ text, testID }: Readonly<{ text: string; testID: string }>) {
@@ -164,6 +165,7 @@ export function PodHistoryScreen() {
 
   return (
     <StackScreen title={t('mweb.podHistory.title')} testID="pod-history-screen" right={toolbar}>
+      <VenueFeedbackHistoryLink />
       {body}
       <PodHistoryFilterSheet
         open={filterOpen}

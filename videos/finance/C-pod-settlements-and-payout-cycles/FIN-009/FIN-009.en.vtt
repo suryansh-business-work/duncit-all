@@ -1,0 +1,110 @@
+WEBVTT
+
+1
+00:00:05.856 --> 00:00:07.631
+This is Pod Finance.
+
+2
+00:00:08.294 --> 00:00:12.061
+It is a list of pods that have money
+moving through payment release:
+
+3
+00:00:12.081 --> 00:00:17.149
+each row is one pod, with how many release
+requests it has and how much was
+
+4
+00:00:17.168 --> 00:00:18.081
+requested.
+
+5
+00:00:18.881 --> 00:00:20.469
+Why does it exist?
+
+6
+00:00:21.131 --> 00:00:23.581
+Every pod has its own settlement.
+
+7
+00:00:24.244 --> 00:00:28.424
+Before you open any approval,
+you want to see which pods have money
+
+8
+00:00:28.444 --> 00:00:30.844
+waiting, and which are already done.
+
+9
+00:00:31.648 --> 00:00:37.453
+Finance managers and analysts use it,
+mostly to answer a host or venue who asks
+
+10
+00:00:37.473 --> 00:00:39.761
+where the payout for a pod stands.
+
+11
+00:00:40.557 --> 00:00:42.582
+Read the columns from the left.
+
+12
+00:00:43.257 --> 00:00:44.657
+Pod is the title.
+
+13
+00:00:45.320 --> 00:00:49.070
+Releases is how many release requests the
+pod has.
+
+14
+00:00:49.744 --> 00:00:52.632
+Requested is the total amount asked for.
+
+15
+00:00:53.295 --> 00:00:58.432
+And Release statuses shows how many are
+approved, and how many are still pending.
+
+16
+00:00:59.095 --> 00:01:04.475
+Use the search box to find a pod by its
+title, and the icons at the top right to
+
+17
+00:01:04.495 --> 00:01:08.757
+choose columns, change density,
+download, or refresh.
+
+18
+00:01:09.420 --> 00:01:12.395
+Click a row, and you open that pod in
+full.
+
+19
+00:01:13.190 --> 00:01:19.432
+The MCP way: ask Claude or ChatGPT which
+pods have payment release requests right
+
+20
+00:01:19.452 --> 00:01:22.490
+now, and how much is requested for each.
+
+21
+00:01:23.152 --> 00:01:25.053
+The assistant runs
+finance_payment_release_requests,
+
+22
+00:01:26.640 --> 00:01:30.678
+a read only tool, and gives you the same
+rows as this table.
+
+23
+00:01:32.473 --> 00:01:36.148
+Next, Pod Settlement Detail and the
+five-row split.
+
+24
+00:01:36.823 --> 00:01:38.261
+Thanks for watching.

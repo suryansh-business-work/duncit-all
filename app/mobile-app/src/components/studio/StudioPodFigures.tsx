@@ -70,6 +70,11 @@ export function StudioPodFigures({
     { testID: `${testID}-scope`, label: t(scopeLabelKey), value: String(figures.scope) },
     { testID: `${testID}-total`, label: t('mweb.studioPods.total'), value: String(figures.total) },
     {
+      testID: `${testID}-conducted`,
+      label: t('mweb.studioPods.eventsConducted'),
+      value: String(figures.events_conducted),
+    },
+    {
       testID: `${testID}-upcoming`,
       label: t('mweb.studioPods.bucketUpcoming'),
       value: String(figures.upcoming),

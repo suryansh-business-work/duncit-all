@@ -1,0 +1,20 @@
+Payroll part 1: runs, tabs and run detail
+FIN-046 · EN
+
+[0:05] What it is
+This is Payroll. HR prepares and approves the monthly salaries. Finance sees each approved run here, and releases it to pay through RazorpayX.
+
+[0:17] Why it exists
+Why does it exist? HR decides what each person is owed. Finance decides when the money leaves. Two teams means one cannot pay out alone.
+
+[0:30] Who uses it
+Finance managers release a run. Analysts can read it.
+
+[0:35] What you can do
+The tabs filter the runs: Waiting for release, Released, Paid, and All. The columns are Month, Status, Employees, which is how many people are in the run, Net pay, the total, the Scheduled pay date set by HR, and Paying on, the date finance chose. Open a run, and you see its employees and what each will receive, which is private, so a run is only opened by people who may see salaries. Today no payroll is waiting for release, and the screen says so.
+
+[1:10] Do it with MCP
+The MCP way: ask Claude which payroll runs are waiting for release, and for which month. It returns totals only, never individual salaries, and only to people who may see payroll.
+
+[1:25] Outro
+Next, Payroll part 2: release, send back and pay held. Thanks for watching.

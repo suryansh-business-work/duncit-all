@@ -11,13 +11,15 @@ interface Props {
   comingSoon?: boolean;
   /** The heading level under the section it sits in. */
   as?: 'h3' | 'h4';
+  /** Its numbered pin in the café picture on /solutions (CafeScene), when it has one. */
+  scene?: { number: number; slug: string };
 }
 
-const { href, title, text, image, comingSoon = false, as: Heading = 'h4' } = Astro.props;
+const { href, title, text, image, comingSoon = false, as: Heading = 'h4', scene } = Astro.props;
 const { t } = await getTranslator();
 ---
 
-<li data-reveal class="list-none">
+<li data-reveal class="list-none scroll-mt-28" id={scene ? `scene-${scene.slug}` : undefined} data-scene-item={scene?.slug}>
   <a
     href={href}
     class="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface shadow-soft transition duration-500 ease-soft hover:-translate-y-1.5 hover:shadow-lift focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary"
@@ -37,6 +39,16 @@ const { t } = await getTranslator();
         ) : (
           <span class="flex h-full w-full items-center justify-center text-4xl text-ink-soft" aria-hidden="true">
             <i class="fa-solid fa-layer-group" />
+          </span>
+        )
+      }
+      {
+        scene && (
+          <span
+            class="absolute top-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary font-head text-lg font-extrabold text-on-accent shadow-lift ring-4 ring-surface"
+            aria-hidden="true"
+          >
+            {scene.number}
           </span>
         )
       }

@@ -1,0 +1,63 @@
+{
+  "id": "FIN-001",
+  "lang": "en",
+  "duration": 143.66,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 20.39,
+      "text": "Welcome to the Duncit Finance Portal. This is the staff console where every rupee that moves through Duncit is handled: payouts to hosts and venues, customer payments, refunds, expenses and invoices."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21.04,
+      "end": 34.95,
+      "text": "Why does it exist? Money work used to live in spreadsheets and chat threads. Here it sits in one place, every action is checked on the server and written to a history, so the numbers can be trusted."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 35.59,
+      "end": 56.7,
+      "text": "Who uses it? Finance managers, who can read and change things, and finance analysts, who can only read. The server enforces this on every request, so a hidden button is never the only protection. The old Coins, Gift Cards and Referrals links now open the Loyalty console."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 57.35,
+      "end": 67.07,
+      "text": "Now let us sign in. Type your Duncit email and password, or use a one time code, press the arrow, and you land on the Dashboard."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 68.12,
+      "end": 96.65,
+      "text": "This is the Dashboard, with six money cards: collected, revenue, GST, pending payouts, completed payouts and pod expenses. The sidebar holds twelve groups. Click Expand all to see them: Overview, Pods and Settlements, Payments, Cancel and Refunds, the Pod Shop, the Ecomm pet store, Money Out, Rented Items, Invoices, Expenses, Settings and Calculators."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 97.3,
+      "end": 106.56,
+      "text": "Click your name at the bottom of the sidebar to open Profile. It shows your access roles, your sign in activity and the log out button."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 107.21,
+      "end": 132.85,
+      "text": "Finally, the MCP way. Connect the Duncit connector in Claude or ChatGPT and ask in plain words: who am I on Duncit, and which Finance actions can I do? The assistant runs mcp_whoami. It only reads, so nothing changes, and you see your own roles and allowed tools. Every other tool follows the same rules as this portal."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 134.52,
+      "end": 142.76,
+      "text": "Next, Finance MCP: connect Claude or ChatGPT to the Finance connector. Thanks for watching."
+    }
+  ]
+}

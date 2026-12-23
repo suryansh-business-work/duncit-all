@@ -1,0 +1,22 @@
+Host Studio tour
+PAR-003 · EN
+
+[0:05] What it is
+This is Host Studio, the workspace for people who run pods on Duncit. Its Options page groups every host tool in one list.
+
+[0:15] Why it exists
+Why does it exist? A host creates pods, answers venues and members, and gets paid. Here all of that is a click away, without hunting through the member app.
+
+[0:28] Who uses it
+Approved hosts use it every week. Someone who is not a host yet sees Be a Host in the sidebar instead, which opens the way to apply.
+
+[0:38] What you can do
+Pods holds Create a Pod, Your Pods, Requested Pods, Draft Pods and Auto Pods. Requests holds pod requests from venues, event requests from members and change requests.
+Profile has your public host page, the banner kit, banners and your categories. Finance has Host Share, your payout from every completed pod, and Withdrawal.
+The quickest way to start is Create a Pod. It opens your pods page with the new pod form ready.
+
+[1:13] Do it with MCP
+With MCP, ask: what is my host status and which pods are coming up? The assistant calls hosts my host and pods my host pods. Both only read.
+
+[1:27] Outro
+Thanks for watching.

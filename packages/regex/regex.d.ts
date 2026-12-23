@@ -79,6 +79,11 @@ export const BARCODE: RegExp;
  */
 export const YOUTUBE_URL: RegExp;
 /**
+ * A Google Meet meeting link — https://meet.google.com/abc-defg-hij, with an
+ * optional query and no fragment: the only kind the note taker bot joins.
+ */
+export const GOOGLE_MEET_URL: RegExp;
+/**
  * A human name: letters, spaces, apostrophes (straight or typographic) and
  * periods, starting with a letter. Rejects digits, underscores and emoji.
  */
@@ -137,6 +142,8 @@ export function isFssaiNumber(value: string): boolean;
 export function isBarcode(value: string): boolean;
 /** True for a YouTube video link the players can embed. */
 export function isYoutubeUrl(value: string): boolean;
+/** True for a Google Meet meeting link the note taker can join. */
+export function isGoogleMeetUrl(value: string): boolean;
 /** Person-name shape check — letters, spaces, apostrophes and periods only. */
 export function isPersonName(value: string): boolean;
 /** Referral-code shape check. Case-sensitive: upper-case before calling it. */

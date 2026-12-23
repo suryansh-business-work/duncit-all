@@ -1,0 +1,17 @@
+Host Studio का टूर
+
+Host Studio का टूर: Insights, Pods, Requests, Profile और Finance groups, Create a Pod shortcut, और hosts को requests, public page और payouts कहाँ मिलते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:40 आप क्या कर सकते हैं
+1:16 MCP से कैसे करें
+1:30 समापन
+
+MCP tools: hosts_my_host (सिर्फ़ पढ़ना), pods_my_host_pods (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "What is my host status and which pods are coming up?"
+
+#Duncit #PartnersApp #HostStudio #tour #host

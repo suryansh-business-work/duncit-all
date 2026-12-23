@@ -1,0 +1,17 @@
+Payout Cycles: इमीडिएट, वीकली और मंथ एंड
+
+Payout Cycles वह ग्लोबल शेड्यूल है जो तय करता है कि अप्रूव हो चुके venue और host पेआउट कब भेजे जाएँ। इस वीडियो में Venue payout और Host payout मोड (Immediate, Weekly, Month end), हर मोड का मतलब और Save cycle बटन दिखाया गया है, जिसे लाइव पोर्टल पर कभी दबाया नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:11 MCP से कैसे करें
+1:33 समापन
+
+MCP tools: finance_finance_settings (सिर्फ़ पढ़ना), finance_update_finance_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "What are the current venue and host payout modes? Do not change anything."
+
+#Duncit #Finance #payoutcycles #schedule #venuepayout #hostpayout #MCP

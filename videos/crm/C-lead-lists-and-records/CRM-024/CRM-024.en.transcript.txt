@@ -1,0 +1,21 @@
+Ecomm Leads list (store sellers)
+CRM-024 · EN
+
+[0:05] What it is
+Ecomm Leads is the list of product sellers the e-commerce store wants to bring in. These are store sellers, not Partner Brand leads, and the two are never mixed.
+
+[0:17] Why it exists
+The store needs sellers, so their pipeline has its own list, apart from venues and hosts.
+
+[0:23] Who uses it
+Store onboarding people recruiting product sellers.
+
+[0:28] What you can do
+The columns are Seller, Quality Score, Devices, Last activity, Brand, email, city, status, priority, assignee and follow-up. Brand is the seller's brand name. Each column has a filter icon.
+Manage Services edits the catalogue of services, and New Ecomm Lead adds a seller. There is no AI fill or Excel here. Right now the list is empty, so it says: No ecomm leads yet.
+
+[1:00] Do it with MCP
+With MCP, ask for ecomm leads by brand in Mumbai. The assistant reads the list with crm_ecomm_leads_table and opens one with crm_ecomm_lead. Both only read.
+
+[1:15] Outro
+Next, how to add an ecomm lead. Thanks for watching.

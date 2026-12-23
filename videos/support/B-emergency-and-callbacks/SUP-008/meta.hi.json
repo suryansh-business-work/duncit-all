@@ -1,0 +1,168 @@
+{
+  "id": "SUP-008",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "आपातकाल और callbacks"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "SOS Alerts table में वे सभी emergency alerts हैं जो members किसी pod पर भेजते हैं। आप देखेंगे कि columns क्या हैं, message या phone से search और status व date से filter कैसे करें, sort कैसे करें, और नया alert लाइव कैसे दिखता है।",
+  "covers": [
+    {
+      "topic": "SOS Alerts table: what it lists",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: status and age at a glance, newest first",
+      "start": 19.9,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it; live refresh and beep",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "Columns and statuses (Active, Acknowledged, Resolved)",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s04"
+    },
+    {
+      "topic": "Search by message or phone; column filters",
+      "start": 60.5,
+      "time": "1:00",
+      "seg": "s05"
+    },
+    {
+      "topic": "Sort by column; column chooser",
+      "start": 76.9,
+      "time": "1:16",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: pods_bouncer_sos_alerts",
+      "start": 93.1,
+      "time": "1:33",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 118.27,
+  "title": "SOS Alerts list: पढ़ना, search, filter",
+  "description": "SOS Alerts table में वे सभी emergency alerts हैं जो members किसी pod पर भेजते हैं। आप देखेंगे कि columns क्या हैं, message या phone से search और status व date से filter कैसे करें, sort कैसे करें, और नया alert लाइव कैसे दिखता है।",
+  "labels": [
+    "Support",
+    "SOS",
+    "safety",
+    "alerts",
+    "table",
+    "filters"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.63,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 31.19,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 44.01,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 92.77,
+      "time": "1:32",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 113.36,
+      "time": "1:53",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_bouncer_sos_alerts",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List SOS alerts raised today with status Active.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-008.hi.1080p.mp4",
+    "SUP-008.hi.720p.mp4",
+    "SUP-008.hi.480p.mp4",
+    "SUP-008.hi.360p.mp4",
+    "SUP-008.hi.srt",
+    "SUP-008.hi.vtt",
+    "SUP-008.hi.transcript.txt",
+    "SUP-008.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-008.hi.1080p.mp4",
+      "bytes": 13670377
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-008.hi.720p.mp4",
+      "bytes": 6567760
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-008.hi.480p.mp4",
+      "bytes": 3797569
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-008.hi.360p.mp4",
+      "bytes": 2451223
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T15:07:01.498Z",
+  "playlist_dir": "B-emergency-and-callbacks",
+  "needs_decision": "Live refresh and the new-alert beep were not recorded: production has no Active SOS and raising a test SOS would alert real staff. Described in the narration only."
+}

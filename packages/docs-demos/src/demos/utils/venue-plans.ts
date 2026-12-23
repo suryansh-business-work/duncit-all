@@ -1,6 +1,7 @@
 import {
   canFinishCounter,
   isFeatureComingSoon,
+  partnerMcpVideos,
   planForFlag,
   planOwnFeatures,
   resolveVenuePlans,
@@ -19,6 +20,11 @@ interface PlanCardsMock {
   live: string[];
   /** What venuePlans answered: money in paise. */
   offers: { plan: VenuePlanKey; annual_price_paise: number; on_sale: boolean }[];
+}
+
+interface McpVideosMock {
+  /** What each studio app's Learnings list answered: id and topic of each row. */
+  answer: Partial<Record<'venue' | 'host' | 'club' | 'brand', { rows: { id: string; topic: string }[] } | null>>;
 }
 
 interface PlanLockMock {
@@ -65,6 +71,22 @@ export const venuePlansDemos: PackageDemo[] = [
         held,
         Object.values(VENUE_SMART_FLAGS).filter((known) => known === flag)
       ),
+    }),
+  }),
+  defineDemo<McpVideosMock>({
+    id: 'venue-plans-mcp-videos',
+    title: 'partner-mcp — the videos duncit.com/solutions/mcp and partners.duncit.com/mcp show',
+    note: 'Only topic partners-mcp is kept, and a video listed under several studio apps shows once. The AI assistant (MCP) row is AI Smart Plus for venues, free for the other partners.',
+    mock: {
+      answer: {
+        venue: { rows: [{ id: 'connect', topic: 'partners-mcp' }, { id: 'slots', topic: 'venue-slots' }] },
+        host: { rows: [{ id: 'connect', topic: 'partners-mcp' }, { id: 'host-prompts', topic: 'partners-mcp' }] },
+        club: null,
+      },
+    },
+    compute: ({ answer }) => ({
+      videos: partnerMcpVideos(answer).map((video) => video.id),
+      venuePlan: planForFlag(VENUE_SMART_FLAGS.MCP),
     }),
   }),
 ];

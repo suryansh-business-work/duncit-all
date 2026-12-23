@@ -1,0 +1,17 @@
+Venue Leads list: columns, filters and row actions
+
+A tour of the Venue Leads list: the Venue, Quality Score, Devices, Last activity, Email, City, Status, Priority and follow-up columns, the filter icon on each column, and the Edit and Delete icons on each row. Names, phones, emails and owners are blurred. Nothing is edited or deleted.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:23 Who uses it
+0:28 What you can do
+1:09 Do it with MCP
+1:29 Outro
+
+MCP tools: crm_venue_leads (read-only), crm_venue_lead (read-only), crm_crm_lead_config (read-only)
+Sample prompt: "Which venue leads have a follow-up due this week?"
+
+#Duncit #CRM #VenueLeads #columns #filters #rowactions #devices #lastactivity #MCP

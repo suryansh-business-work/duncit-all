@@ -1,0 +1,112 @@
+WEBVTT
+
+1
+00:00:05.845 --> 00:00:07.458
+This is the host form.
+
+2
+00:00:08.120 --> 00:00:12.683
+It captures what a host can run,
+who they reach and what they can spend.
+
+3
+00:00:13.370 --> 00:00:15.120
+There are twelve sections.
+
+4
+00:00:15.915 --> 00:00:20.645
+Knowing the budget and the timeline up
+front lets onboarding plan the first event
+
+5
+00:00:20.665 --> 00:00:21.640
+with the host.
+
+6
+00:00:22.435 --> 00:00:26.322
+Onboarding adding a new host with a budget
+and a date in mind.
+
+7
+00:00:27.125 --> 00:00:32.968
+Basic Details has the super category,
+host name, host type, the organisation and
+
+8
+00:00:32.988 --> 00:00:36.013
+the city; the star marks what is required.
+
+9
+00:00:36.663 --> 00:00:41.825
+Contact Details holds a name,
+role, mobile, WhatsApp and email.
+
+10
+00:00:42.624 --> 00:00:47.362
+Event Preferences says what the host wants
+to run and for how many people.
+
+11
+00:00:48.012 --> 00:00:51.799
+Budget and Revenue holds the budget range
+and revenue model.
+
+12
+00:00:52.461 --> 00:00:56.336
+Timeline holds the preferred date,
+day and time slot.
+
+13
+00:00:57.128 --> 00:01:02.608
+Social, Reach, Website and Services
+Offered show where the host is found and
+
+14
+00:01:02.628 --> 00:01:03.553
+what they do.
+
+15
+00:01:04.215 --> 00:01:08.140
+Photo and Tags, and Custom Fields,
+are extras.
+
+16
+00:01:08.791 --> 00:01:13.065
+Internal Tracking holds status,
+priority, source and owner.
+
+17
+00:01:13.741 --> 00:01:17.028
+Create and Continue saves and keeps you on
+the lead.
+
+18
+00:01:17.819 --> 00:01:23.262
+With MCP, ask for a host lead for a yoga
+instructor in Pune with a budget of five
+
+19
+00:01:23.282 --> 00:01:24.182
+thousand.
+
+20
+00:01:24.757 --> 00:01:27.919
+The assistant reads the allowed values
+with crm_crm_lead_config,
+
+21
+00:01:29.294 --> 00:01:35.632
+then crm_create_host_lead creates it,
+and crm_update_host_lead changes it later.
+
+22
+00:01:36.282 --> 00:01:38.869
+Both write, so they ask for a reason.
+
+23
+00:01:40.678 --> 00:01:43.228
+Next, the Ecomm Leads list.
+
+24
+00:01:43.891 --> 00:01:45.328
+Thanks for watching.

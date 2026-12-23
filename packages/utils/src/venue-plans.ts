@@ -40,7 +40,7 @@ export const VENUE_PLAN_FALLBACK: readonly VenuePlanOffer[] = (
   ] as const
 ).map(([plan, annual_price_paise]) => ({ plan, annual_price_paise, gst_pct: 0, live_features: [], on_sale: plan === 'FREE' }));
 
-export type VenuePlanGroupKey = 'studio' | 'food' | 'tables' | 'counter' | 'kit' | 'cameras';
+export type VenuePlanGroupKey = 'studio' | 'food' | 'tables' | 'counter' | 'kit' | 'cameras' | 'reviews' | 'ai';
 
 export interface VenuePlanFeature {
   /** `venuePlans.features.<key>.title` and `.text`. */
@@ -101,6 +101,18 @@ export const VENUE_PLAN_GROUPS: readonly VenuePlanGroup[] = [
       paid('tableMonitoring', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.TABLE_MONITORING),
     ],
   },
+  {
+    key: 'reviews',
+    features: [
+      paid('reviewQr', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION),
+      paid('googleProfile', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION),
+      paid('feedbackInsights', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION),
+      paid('complaints', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION),
+      paid('aiReplies', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.REPUTATION_AI),
+    ],
+  },
+  // The owner's own Claude or ChatGPT on the Venue Studio MCP connector. Hosts, club admins and brands get theirs free.
+  { key: 'ai', features: [paid('mcp', 'AI_SMART_PLUS', VENUE_SMART_FLAGS.MCP)] },
 ];
 
 export const venuePlanRank = (plan: VenuePlanKey): number => VENUE_PLAN_KEYS.indexOf(plan);

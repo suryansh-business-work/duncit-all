@@ -1,0 +1,161 @@
+{
+  "id": "CRM-007",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "शुरुआत: डैशबोर्ड और टेबल"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "आपकी अपनी कॉल, stage बदलाव और मैनुअल लॉग: Today, एक दिन, महीना, तीन महीने, साल या custom तारीख़ें, और वही आँकड़े देने वाला MCP प्रॉम्प्ट।",
+  "covers": [
+    {
+      "topic": "Your recent activity कार्ड: क्या गिनता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "कार्ड क्यों है: अपना काम बिना मैनेजर से पूछे देखना",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Calls made, Lead status changes, Manual logs और Day by day",
+      "start": 39.9,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "समय के टैब: Today, Date, Month, Last 3 months, Year, Custom",
+      "start": 65.2,
+      "time": "1:05",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: मैंने कितनी कॉल और stage बदलाव किए (crm_crm_my_activity)",
+      "start": 85.3,
+      "time": "1:25",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 106.87,
+  "title": "डैशबोर्ड: आपकी हाल की गतिविधि",
+  "description": "\"Your recent activity\" कार्ड CRM Dashboard के ऊपर है। यह गिनता है कि आपने कितनी कॉल कीं, कितने lead stage बदले और कितने मैनुअल लॉग लिखे। आप तीनों कार्ड और रोज़ की सूची पढ़ेंगे, टैब से समय बदलेंगे, और अंत में वही आँकड़े देने वाला read-only MCP प्रॉम्प्ट देखेंगे।",
+  "labels": [
+    "CRM",
+    "dashboard",
+    "recent activity",
+    "calls",
+    "stage changes",
+    "manual logs",
+    "MCP",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.02,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.58,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 39.56,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 84.96,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 100.36,
+      "time": "1:40",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_my_activity",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "How many calls and stage moves did I do this week?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-007.hi.1080p.mp4",
+    "CRM-007.hi.720p.mp4",
+    "CRM-007.hi.480p.mp4",
+    "CRM-007.hi.360p.mp4",
+    "CRM-007.hi.srt",
+    "CRM-007.hi.vtt",
+    "CRM-007.hi.transcript.txt",
+    "CRM-007.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-007.hi.1080p.mp4",
+      "bytes": 11874067
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-007.hi.720p.mp4",
+      "bytes": 5815573
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-007.hi.480p.mp4",
+      "bytes": 3380823
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-007.hi.360p.mp4",
+      "bytes": 2209507
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. The signed-in account has no calls or stage moves in the periods shown, so the cards read 0; the MCP result is a labelled sample."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T12:24:50.025Z",
+  "playlist_dir": "B-getting-started-dashboard-and-tables"
+}

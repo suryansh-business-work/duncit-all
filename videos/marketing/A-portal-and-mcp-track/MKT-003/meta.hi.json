@@ -1,0 +1,176 @@
+{
+  "id": "MKT-003",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल और MCP ट्रैक"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Claude या ChatGPT को Duncit Marketing MCP connector (mcp.duncit.com/marketing/mcp) से कैसे जोड़ें, कौन इसे इस्तेमाल कर सकता है, consent screen पर read-only या read-and-write का चुनाव, और पहला प्रॉम्प्ट। Connector आपके ही रोल के साथ, आपके रूप में काम करता है।",
+  "covers": [
+    {
+      "topic": "MCP connector क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: 55 पेज खोलने की जगह शब्दों में पूछें",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन जोड़ सकता है: MCP access और Marketing portal access",
+      "start": 35.9,
+      "time": "0:35",
+      "seg": "s03"
+    },
+    {
+      "topic": "URL mcp.duncit.com/marketing/mcp जोड़ें और साइन इन करें",
+      "start": 50.3,
+      "time": "0:50",
+      "seg": "s04"
+    },
+    {
+      "topic": "Consent: सिर्फ़ पढ़ना, या पढ़ना और बदलना",
+      "start": 75.3,
+      "time": "1:15",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: mcp_whoami, mcp_search_tools, mcp_describe_tool, mcp_list_tools",
+      "start": 97.3,
+      "time": "1:37",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 129.1,
+  "title": "Claude और ChatGPT में Marketing MCP connector कैसे जोड़ें",
+  "description": "Claude या ChatGPT को Duncit Marketing MCP connector (mcp.duncit.com/marketing/mcp) से कैसे जोड़ें, कौन इसे इस्तेमाल कर सकता है, consent screen पर read-only या read-and-write का चुनाव, और पहला प्रॉम्प्ट। Connector आपके ही रोल के साथ, आपके रूप में काम करता है।",
+  "labels": [
+    "Marketing",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "AI assistant"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 22.38,
+      "time": "0:22",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 35.62,
+      "time": "0:35",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 50.04,
+      "time": "0:50",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 97.03,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 118.79,
+      "time": "1:58",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_search_tools",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_describe_tool",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_list_tools",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Who am I in Duncit and which Marketing tools can I use? Search for tools about the social calendar.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-003.hi.1080p.mp4",
+    "MKT-003.hi.720p.mp4",
+    "MKT-003.hi.480p.mp4",
+    "MKT-003.hi.360p.mp4",
+    "MKT-003.hi.srt",
+    "MKT-003.hi.vtt",
+    "MKT-003.hi.transcript.txt",
+    "MKT-003.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-003.hi.1080p.mp4",
+      "bytes": 17444547
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-003.hi.720p.mp4",
+      "bytes": 8334599
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-003.hi.480p.mp4",
+      "bytes": 4641103
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-003.hi.360p.mp4",
+      "bytes": 2981143
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "The Integrations-style connector screens of Claude and ChatGPT are not part of the portal and were described, not recorded."
+  ],
+  "needs_decision": "The Claude / ChatGPT side (adding the connector, the OAuth consent screen, the chat itself) is outside the portal and was not recorded; the video shows the portal screens the tools read, and the MCP card shows a sample result. Record the chat side separately if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T15:15:59.877Z",
+  "playlist_dir": "A-portal-and-mcp-track"
+}

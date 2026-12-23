@@ -1,0 +1,2663 @@
+{
+ "portal": "finance",
+ "playlist": {
+  "letter": "H",
+  "name": "Money Out (withdrawals, bank checks, send money, payroll)"
+ },
+ "videos": [
+  {
+   "id": "FIN-037",
+   "playlist": "H",
+   "order": 1,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-037",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Withdrawal Payments: pods and roles",
+    "hi": "Withdrawal Payments: pods और रोल"
+   },
+   "duration_seconds": {
+    "en": 109.5,
+    "hi": 114.2
+   },
+   "summary": {
+    "en": "Withdrawal Payments lists the withdrawal requests raised against each pod by hosts, venue owners, e-commerce brands and club admins. This video shows the role filter, the pod list and the detail table with withdrawer, method, role, schedule, amount, masked account, decision and payment status. Names and bank details are blurred.",
+    "hi": "Withdrawal Payments में हर pod पर hosts, venue owners, e-commerce brands और club admins द्वारा किए गए विड्रॉअल request की लिस्ट है। इस वीडियो में role फ़िल्टर, pod लिस्ट और डिटेल टेबल (withdrawer, method, role, schedule, रकम, मास्क किया अकाउंट, decision और payment की स्थिति) दिखाई गई है। नाम और बैंक जानकारी ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "withdrawals",
+    "money out",
+    "payouts",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_pod_withdrawal_groups_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_pod_withdrawal_summary",
+     "mode": "R"
+    },
+    {
+     "name": "finance_pod_withdrawals_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_withdrawal_requests",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.71,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.87,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.91,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 84.68,
+      "time": "1:24",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 101.6,
+      "time": "1:41",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.62,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.45,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.12,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 87.77,
+      "time": "1:27",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 106.33,
+      "time": "1:46",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Withdrawal Payments is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why requests are grouped by pod",
+      "start": 20,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers decide",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Role filter, pod list and detail",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_withdrawal_groups_table",
+      "start": 85,
+      "time": "1:24",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Withdrawal Payments क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Request pod के हिसाब से क्यों",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager फ़ैसला करते हैं",
+      "start": 33.7,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "Role फ़िल्टर, pod लिस्ट और डिटेल",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_withdrawal_groups_table",
+      "start": 88.1,
+      "time": "1:28",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-038",
+   "playlist": "H",
+   "order": 2,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-038",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Decide a withdrawal: approve, partial or reject",
+    "hi": "विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट"
+   },
+   "duration_seconds": {
+    "en": 103.73,
+    "hi": 109.33
+   },
+   "summary": {
+    "en": "A finance manager decides each withdrawal request: approve the full amount, approve a smaller amount with a reason, or reject it. This video shows the Decision and Review columns of a pod and explains the decision dialog and its rules. No decision was made on the live portal.",
+    "hi": "Finance manager हर विड्रॉअल request पर फ़ैसला लेता है: पूरी रकम अप्रूव, कारण के साथ कम रकम अप्रूव, या रिजेक्ट। इस वीडियो में pod के Decision और Review कॉलम दिखाए गए हैं और decision डायलॉग व उसके नियम समझाए गए हैं। लाइव पोर्टल पर कोई फ़ैसला नहीं लिया गया।"
+   },
+   "tags": [
+    "Finance",
+    "withdrawals",
+    "decision",
+    "approve",
+    "reject",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_withdrawal_review",
+     "mode": "R"
+    },
+    {
+     "name": "finance_decide_withdrawal",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.76,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.36,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.41,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 77.9,
+      "time": "1:17",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 95.61,
+      "time": "1:35",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.34,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.78,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 37.85,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 80.71,
+      "time": "1:20",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 101.59,
+      "time": "1:41",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The decision on a withdrawal",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a person decides",
+      "start": 18.1,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers only",
+      "start": 31.7,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "The decision dialog and its rules",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_decide_withdrawal",
+      "start": 78.2,
+      "time": "1:18",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "विड्रॉअल पर फ़ैसला",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "व्यक्ति क्यों तय करता है",
+      "start": 17.6,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "सिर्फ़ finance manager",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Decision डायलॉग और नियम",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_decide_withdrawal",
+      "start": 81,
+      "time": "1:21",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-039",
+   "playlist": "H",
+   "order": 3,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-039",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payout status: refresh, retry and reject",
+    "hi": "पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट"
+   },
+   "duration_seconds": {
+    "en": 101.53,
+    "hi": 105.4
+   },
+   "summary": {
+    "en": "After a withdrawal is approved, the payout travels to the bank. This video explains the Payment, Razorpay payout and Bank reference columns, what the statuses mean, and the row actions to refresh a status, retry a failed payout or reject it. Nothing was retried on the live portal.",
+    "hi": "विड्रॉअल अप्रूव होने के बाद पेआउट बैंक तक जाता है। इस वीडियो में Payment, Razorpay payout और Bank reference कॉलम, स्टेटस के मतलब, और स्टेटस रिफ्रेश करने, फ़ेल पेआउट को retry करने या रिजेक्ट करने वाले row actions समझाए गए हैं। लाइव पोर्टल पर कुछ भी retry नहीं हुआ।"
+   },
+   "tags": [
+    "Finance",
+    "withdrawals",
+    "payout status",
+    "retry",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_pod_withdrawals_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_retry_withdrawal_payout",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.04,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.55,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.27,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 76.82,
+      "time": "1:16",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 96,
+      "time": "1:36",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.25,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.44,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36.19,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 78.18,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 100,
+      "time": "1:39",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Where the money is after approval",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why finance watches the status",
+      "start": 17.3,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Statuses and row actions",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_retry_withdrawal_payout",
+      "start": 77.1,
+      "time": "1:17",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "अप्रूवल के बाद पैसा कहाँ",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Finance स्टेटस क्यों देखता है",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 29.7,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "स्टेटस और row actions",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_retry_withdrawal_payout",
+      "start": 78.5,
+      "time": "1:18",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-040",
+   "playlist": "H",
+   "order": 4,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-040",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Withdrawal Logs",
+    "hi": "Withdrawal Logs"
+   },
+   "duration_seconds": {
+    "en": 88.47,
+    "hi": 93.27
+   },
+   "summary": {
+    "en": "Withdrawal Logs records every decision and payment step on a withdrawal: who acted, what was approved and why, and what Razorpay reported. Entries cannot be edited or removed. This video explains each column. The log is empty on production today, because no withdrawal activity has been recorded.",
+    "hi": "Withdrawal Logs विड्रॉअल पर हर decision और payment step दर्ज करता है: किसने क्या किया, क्या और क्यों अप्रूव हुआ, और Razorpay ने क्या बताया। एंट्री बदली या हटाई नहीं जा सकतीं। इस वीडियो में हर कॉलम समझाया गया है। आज production पर लॉग ख़ाली है, क्योंकि अभी तक कोई विड्रॉअल गतिविधि दर्ज नहीं हुई।"
+   },
+   "tags": [
+    "Finance",
+    "withdrawal logs",
+    "audit",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payout_audit_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.4,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.63,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.97,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 67.38,
+      "time": "1:07",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 80.99,
+      "time": "1:20",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.22,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.82,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.56,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.34,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 85.72,
+      "time": "1:25",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the log keeps",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why an audit log",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance and auditors",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "The columns",
+      "start": 34.3,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payout_audit_table",
+      "start": 67.7,
+      "time": "1:07",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "लॉग क्या रखता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "ऑडिट लॉग क्यों",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance और ऑडिटर",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "कॉलम",
+      "start": 35.9,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payout_audit_table",
+      "start": 70.6,
+      "time": "1:10",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-041",
+   "playlist": "H",
+   "order": 5,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-041",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Withdrawal Settings: minimum balance per role",
+    "hi": "Withdrawal Settings: हर रोल का मिनिमम बैलेंस"
+   },
+   "duration_seconds": {
+    "en": 99.83,
+    "hi": 104.33
+   },
+   "summary": {
+    "en": "Withdrawal Settings sets the minimum withdrawable balance each partner role must reach before raising a withdrawal: host, venue owner, e-commerce brand and club admin. Each role is saved on its own. This video explains the fields and the rule that a change never affects a pending request. Nothing was saved.",
+    "hi": "Withdrawal Settings तय करता है कि हर पार्टनर role को विड्रॉअल डालने से पहले कितना न्यूनतम निकालने योग्य बैलेंस चाहिए: host, venue owner, e-commerce brand और club admin। हर role अलग सेव होता है। इस वीडियो में फ़ील्ड और यह नियम समझाया गया है कि बदलाव pending request पर असर नहीं डालता। कुछ सेव नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "withdrawal settings",
+    "minimum balance",
+    "roles",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_withdrawal_minimums",
+     "mode": "R"
+    },
+    {
+     "name": "finance_update_withdrawal_minimums",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.89,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.29,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.19,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 75.3,
+      "time": "1:15",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 92.68,
+      "time": "1:32",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.58,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.59,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.52,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 78.72,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 97.48,
+      "time": "1:37",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The floor for each role",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a minimum",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "One role at a time",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_withdrawal_minimums",
+      "start": 75.6,
+      "time": "1:15",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हर role की न्यूनतम सीमा",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "न्यूनतम सीमा क्यों",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "एक बार में एक role",
+      "start": 38.8,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_withdrawal_minimums",
+      "start": 79,
+      "time": "1:19",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-043",
+   "playlist": "H",
+   "order": 7,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-043",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Send Money part 1: choose the recipient and account",
+    "hi": "Send Money भाग 1: रिसीवर और अकाउंट चुनें"
+   },
+   "duration_seconds": {
+    "en": 107.97,
+    "hi": 111.63
+   },
+   "summary": {
+    "en": "Send Money pays a person by hand: salary, a manual refund, a reimbursement or an adjustment. This first video shows the page, the warning that it is switched off while payouts are not set up, and how to choose the Recipient and the account to pay. Nothing was typed or sent.",
+    "hi": "Send Money किसी व्यक्ति को हाथ से भुगतान करता है: सैलरी, manual refund, reimbursement या adjustment। इस पहले वीडियो में पेज, वह चेतावनी कि पेआउट सेट न होने तक यह बंद है, और Recipient व भुगतान वाला अकाउंट चुनने का तरीका दिखाया गया है। कुछ टाइप या भेजा नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "send money",
+    "recipient",
+    "payout account",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_send_money_options",
+     "mode": "R"
+    },
+    {
+     "name": "finance_send_money_recipients",
+     "mode": "R"
+    },
+    {
+     "name": "finance_send_money_recipient",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 22.1,
+      "time": "0:22",
+      "title": "Why it exists"
+     },
+     {
+      "start": 33.74,
+      "time": "0:33",
+      "title": "Who uses it"
+     },
+     {
+      "start": 40.12,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 80.45,
+      "time": "1:20",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.68,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 22.21,
+      "time": "0:22",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.86,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.37,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 81.99,
+      "time": "1:21",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 103.54,
+      "time": "1:43",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Pay a person by hand",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a manual route exists",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers only",
+      "start": 34,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "The warning and the recipient",
+      "start": 40.4,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_send_money_recipients",
+      "start": 80.7,
+      "time": "1:20",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "किसी को हाथ से भुगतान",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "मैन्युअल रास्ता क्यों है",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "सिर्फ़ finance manager",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "चेतावनी और recipient",
+      "start": 40.7,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_send_money_recipients",
+      "start": 82.3,
+      "time": "1:22",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-044",
+   "playlist": "H",
+   "order": 8,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-044",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Send Money part 2: amount, reason and confirmation",
+    "hi": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन"
+   },
+   "duration_seconds": {
+    "en": 108.03,
+    "hi": 111.67
+   },
+   "summary": {
+    "en": "The rest of the Send Money form: Amount, Payment category, Withdrawal Method (IMPS), a required Reason the recipient will see, optional notes, a supporting reference and a supporting document link, then the Send Money button and its confirmation. The button was never pressed and nothing was typed.",
+    "hi": "Send Money फ़ॉर्म का बाकी हिस्सा: Amount, Payment category, Withdrawal Method (IMPS), ज़रूरी Reason जो recipient देखेगा, वैकल्पिक notes, supporting reference और supporting document link, फिर Send Money बटन और उसका कन्फर्मेशन। बटन कभी दबाया नहीं गया और कुछ टाइप नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "send money",
+    "amount",
+    "reason",
+    "confirmation",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_send_money",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.19,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.27,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.71,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 81.9,
+      "time": "1:21",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 100.68,
+      "time": "1:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.16,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.73,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.41,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.33,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 104.66,
+      "time": "1:44",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The rest of the form",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why every field is checked",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers only",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Each field and the confirmation",
+      "start": 38,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_send_money",
+      "start": 82.2,
+      "time": "1:22",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "फ़ॉर्म का बाकी हिस्सा",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "हर फ़ील्ड की जाँच क्यों",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "सिर्फ़ finance manager",
+      "start": 31,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "हर फ़ील्ड और कन्फर्मेशन",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_send_money",
+      "start": 84.6,
+      "time": "1:24",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-045",
+   "playlist": "H",
+   "order": 9,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-045",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Send Money Logs: status and retry",
+    "hi": "Send Money Logs: स्टेटस और रिट्राई"
+   },
+   "duration_seconds": {
+    "en": 86.5,
+    "hi": 89.93
+   },
+   "summary": {
+    "en": "Send Money Logs lists every manual payment: who received it, how much and why, who sent and approved it, and where the bank stands. This video explains the columns and the Review action. The log is empty on production because nothing has been sent from Send Money yet.",
+    "hi": "Send Money Logs हर manual भुगतान दिखाता है: किसे मिला, कितना और क्यों, किसने भेजा और अप्रूव किया, और बैंक में स्थिति क्या है। इस वीडियो में कॉलम और Review एक्शन समझाए गए हैं। Production पर लॉग ख़ाली है क्योंकि Send Money से अभी तक कुछ भेजा नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "send money logs",
+    "status",
+    "retry",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payout_audit_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.79,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.49,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 66,
+      "time": "1:05",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 78.63,
+      "time": "1:18",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.32,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.6,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.17,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68.4,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 82.46,
+      "time": "1:22",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The record of manual payments",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a manual payment is tracked",
+      "start": 16.1,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance and auditors",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "The columns and status",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payout_audit_table",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "मैन्युअल भुगतानों का रिकॉर्ड",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "मैन्युअल भुगतान का हिसाब क्यों",
+      "start": 16.6,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance और ऑडिटर",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "कॉलम और स्टेटस",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payout_audit_table",
+      "start": 68.7,
+      "time": "1:08",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-046",
+   "playlist": "H",
+   "order": 10,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-046",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payroll part 1: runs, tabs and run detail",
+    "hi": "Payroll भाग 1: रन, टैब और रन डिटेल"
+   },
+   "duration_seconds": {
+    "en": 93.3,
+    "hi": 100.83
+   },
+   "summary": {
+    "en": "Payroll lists the monthly salary runs that HR has approved, in tabs: Waiting for release, Released, Paid and All. This video explains the columns (Month, Status, Employees, Net pay, Scheduled pay date, Paying on) and what a run detail shows. The list is empty on production because no payroll is waiting.",
+    "hi": "Payroll में HR के अप्रूव किए मासिक सैलरी रन की लिस्ट है, टैब में: Waiting for release, Released, Paid और All। इस वीडियो में कॉलम (Month, Status, Employees, Net pay, Scheduled pay date, Paying on) और रन डिटेल क्या दिखाता है समझाया गया है। Production पर लिस्ट ख़ाली है क्योंकि कोई payroll इंतज़ार में नहीं है।"
+   },
+   "tags": [
+    "Finance",
+    "payroll",
+    "salary run",
+    "HR",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payroll_runs",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.58,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.3,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.89,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.17,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 85.14,
+      "time": "1:25",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.14,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.36,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.24,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.99,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 92.84,
+      "time": "1:32",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Payroll shows finance",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why two sets of eyes",
+      "start": 17.9,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers release",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tabs, columns and the run detail",
+      "start": 36.2,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payroll_runs",
+      "start": 70.5,
+      "time": "1:10",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Payroll finance को क्या दिखाता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "दो नज़रें क्यों",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager रिलीज़ करते हैं",
+      "start": 32.7,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "टैब, कॉलम और रन डिटेल",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payroll_runs",
+      "start": 75.3,
+      "time": "1:15",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "What Withdrawal Payments is",
+   "language": "en",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods and roles",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why requests are grouped by pod",
+   "language": "en",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods and roles",
+   "start": 20,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers decide",
+   "language": "en",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods and roles",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Role filter, pod list and detail",
+   "language": "en",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods and roles",
+   "start": 39.2,
+   "time": "0:39",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_pod_withdrawal_groups_table",
+   "language": "en",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods and roles",
+   "start": 85,
+   "time": "1:24",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Withdrawal Payments क्या है",
+   "language": "hi",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods और रोल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Request pod के हिसाब से क्यों",
+   "language": "hi",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods और रोल",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance manager फ़ैसला करते हैं",
+   "language": "hi",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods और रोल",
+   "start": 33.7,
+   "time": "0:33",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Role फ़िल्टर, pod लिस्ट और डिटेल",
+   "language": "hi",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods और रोल",
+   "start": 41.4,
+   "time": "0:41",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_pod_withdrawal_groups_table",
+   "language": "hi",
+   "video": "FIN-037",
+   "title": "Withdrawal Payments: pods और रोल",
+   "start": 88.1,
+   "time": "1:28",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The decision on a withdrawal",
+   "language": "en",
+   "video": "FIN-038",
+   "title": "Decide a withdrawal: approve, partial or reject",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why a person decides",
+   "language": "en",
+   "video": "FIN-038",
+   "title": "Decide a withdrawal: approve, partial or reject",
+   "start": 18.1,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers only",
+   "language": "en",
+   "video": "FIN-038",
+   "title": "Decide a withdrawal: approve, partial or reject",
+   "start": 31.7,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The decision dialog and its rules",
+   "language": "en",
+   "video": "FIN-038",
+   "title": "Decide a withdrawal: approve, partial or reject",
+   "start": 38.7,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_decide_withdrawal",
+   "language": "en",
+   "video": "FIN-038",
+   "title": "Decide a withdrawal: approve, partial or reject",
+   "start": 78.2,
+   "time": "1:18",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "विड्रॉअल पर फ़ैसला",
+   "language": "hi",
+   "video": "FIN-038",
+   "title": "विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "व्यक्ति क्यों तय करता है",
+   "language": "hi",
+   "video": "FIN-038",
+   "title": "विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 17.6,
+   "time": "0:17",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "सिर्फ़ finance manager",
+   "language": "hi",
+   "video": "FIN-038",
+   "title": "विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Decision डायलॉग और नियम",
+   "language": "hi",
+   "video": "FIN-038",
+   "title": "विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 38.1,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_decide_withdrawal",
+   "language": "hi",
+   "video": "FIN-038",
+   "title": "विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट",
+   "start": 81,
+   "time": "1:21",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Where the money is after approval",
+   "language": "en",
+   "video": "FIN-039",
+   "title": "Payout status: refresh, retry and reject",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why finance watches the status",
+   "language": "en",
+   "video": "FIN-039",
+   "title": "Payout status: refresh, retry and reject",
+   "start": 17.3,
+   "time": "0:17",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-039",
+   "title": "Payout status: refresh, retry and reject",
+   "start": 29.9,
+   "time": "0:29",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Statuses and row actions",
+   "language": "en",
+   "video": "FIN-039",
+   "title": "Payout status: refresh, retry and reject",
+   "start": 36.6,
+   "time": "0:36",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_retry_withdrawal_payout",
+   "language": "en",
+   "video": "FIN-039",
+   "title": "Payout status: refresh, retry and reject",
+   "start": 77.1,
+   "time": "1:17",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "अप्रूवल के बाद पैसा कहाँ",
+   "language": "hi",
+   "video": "FIN-039",
+   "title": "पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance स्टेटस क्यों देखता है",
+   "language": "hi",
+   "video": "FIN-039",
+   "title": "पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-039",
+   "title": "पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट",
+   "start": 29.7,
+   "time": "0:29",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "स्टेटस और row actions",
+   "language": "hi",
+   "video": "FIN-039",
+   "title": "पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट",
+   "start": 36.5,
+   "time": "0:36",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_retry_withdrawal_payout",
+   "language": "hi",
+   "video": "FIN-039",
+   "title": "पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट",
+   "start": 78.5,
+   "time": "1:18",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "What the log keeps",
+   "language": "en",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why an audit log",
+   "language": "en",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance and auditors",
+   "language": "en",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 26.9,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The columns",
+   "language": "en",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 34.3,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_payout_audit_table",
+   "language": "en",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 67.7,
+   "time": "1:07",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "लॉग क्या रखता है",
+   "language": "hi",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "ऑडिट लॉग क्यों",
+   "language": "hi",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 16.5,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance और ऑडिटर",
+   "language": "hi",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 28.1,
+   "time": "0:28",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "कॉलम",
+   "language": "hi",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 35.9,
+   "time": "0:35",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_payout_audit_table",
+   "language": "hi",
+   "video": "FIN-040",
+   "title": "Withdrawal Logs",
+   "start": 70.6,
+   "time": "1:10",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The floor for each role",
+   "language": "en",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: minimum balance per role",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why a minimum",
+   "language": "en",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: minimum balance per role",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: minimum balance per role",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "One role at a time",
+   "language": "en",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: minimum balance per role",
+   "start": 37.5,
+   "time": "0:37",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_withdrawal_minimums",
+   "language": "en",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: minimum balance per role",
+   "start": 75.6,
+   "time": "1:15",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "हर role की न्यूनतम सीमा",
+   "language": "hi",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: हर रोल का मिनिमम बैलेंस",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "न्यूनतम सीमा क्यों",
+   "language": "hi",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: हर रोल का मिनिमम बैलेंस",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: हर रोल का मिनिमम बैलेंस",
+   "start": 32.9,
+   "time": "0:32",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "एक बार में एक role",
+   "language": "hi",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: हर रोल का मिनिमम बैलेंस",
+   "start": 38.8,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_withdrawal_minimums",
+   "language": "hi",
+   "video": "FIN-041",
+   "title": "Withdrawal Settings: हर रोल का मिनिमम बैलेंस",
+   "start": 79,
+   "time": "1:19",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Pay a person by hand",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why a manual route exists",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 22.4,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers only",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 34,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The warning and the recipient",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 40.4,
+   "time": "0:40",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_send_money_recipients",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 80.7,
+   "time": "1:20",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "किसी को हाथ से भुगतान",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "मैन्युअल रास्ता क्यों है",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 22.5,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "सिर्फ़ finance manager",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 34.2,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "चेतावनी और recipient",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 40.7,
+   "time": "0:40",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_send_money_recipients",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 82.3,
+   "time": "1:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The rest of the form",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why every field is checked",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers only",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Each field and the confirmation",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 38,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_send_money",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 82.2,
+   "time": "1:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "फ़ॉर्म का बाकी हिस्सा",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "हर फ़ील्ड की जाँच क्यों",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "सिर्फ़ finance manager",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 31,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "हर फ़ील्ड और कन्फर्मेशन",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 38.7,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_send_money",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 84.6,
+   "time": "1:24",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The record of manual payments",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why a manual payment is tracked",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 16.1,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance and auditors",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 26.3,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The columns and status",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 30.8,
+   "time": "0:30",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_payout_audit_table",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "मैन्युअल भुगतानों का रिकॉर्ड",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "मैन्युअल भुगतान का हिसाब क्यों",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 16.6,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance और ऑडिटर",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 26.9,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "कॉलम और स्टेटस",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 31.5,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_payout_audit_table",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 68.7,
+   "time": "1:08",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "What Payroll shows finance",
+   "language": "en",
+   "video": "FIN-046",
+   "title": "Payroll part 1: runs, tabs and run detail",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why two sets of eyes",
+   "language": "en",
+   "video": "FIN-046",
+   "title": "Payroll part 1: runs, tabs and run detail",
+   "start": 17.9,
+   "time": "0:17",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers release",
+   "language": "en",
+   "video": "FIN-046",
+   "title": "Payroll part 1: runs, tabs and run detail",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Tabs, columns and the run detail",
+   "language": "en",
+   "video": "FIN-046",
+   "title": "Payroll part 1: runs, tabs and run detail",
+   "start": 36.2,
+   "time": "0:36",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_payroll_runs",
+   "language": "en",
+   "video": "FIN-046",
+   "title": "Payroll part 1: runs, tabs and run detail",
+   "start": 70.5,
+   "time": "1:10",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Payroll finance को क्या दिखाता है",
+   "language": "hi",
+   "video": "FIN-046",
+   "title": "Payroll भाग 1: रन, टैब और रन डिटेल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "दो नज़रें क्यों",
+   "language": "hi",
+   "video": "FIN-046",
+   "title": "Payroll भाग 1: रन, टैब और रन डिटेल",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance manager रिलीज़ करते हैं",
+   "language": "hi",
+   "video": "FIN-046",
+   "title": "Payroll भाग 1: रन, टैब और रन डिटेल",
+   "start": 32.7,
+   "time": "0:32",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "टैब, कॉलम और रन डिटेल",
+   "language": "hi",
+   "video": "FIN-046",
+   "title": "Payroll भाग 1: रन, टैब और रन डिटेल",
+   "start": 38.5,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_payroll_runs",
+   "language": "hi",
+   "video": "FIN-046",
+   "title": "Payroll भाग 1: रन, टैब और रन डिटेल",
+   "start": 75.3,
+   "time": "1:15",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  }
+ ]
+}

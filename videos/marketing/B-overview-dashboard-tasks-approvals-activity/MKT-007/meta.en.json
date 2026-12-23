@@ -1,0 +1,171 @@
+{
+  "id": "MKT-007",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "The top half of the Marketing Dashboard: seven KPI cards for the last 30 days, the ranked Insights list with its severity icons, and the Inbox and Publishing pipeline cards that jump to the right list.",
+  "covers": [
+    {
+      "topic": "What the Dashboard is: a 30-day board",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: see what needs attention first",
+      "start": 14.5,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it: everyone, at the start of the day",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "The seven KPI cards",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Insights ranked by severity",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s05"
+    },
+    {
+      "topic": "Inbox and Publishing pipeline cards",
+      "start": 66,
+      "time": "1:05",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_marketing_dashboard",
+      "start": 82.2,
+      "time": "1:22",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 108.07,
+  "title": "The Marketing Dashboard: KPI cards and insights",
+  "description": "The top half of the Marketing Dashboard: seven KPI cards for the last 30 days, the ranked Insights list with its severity icons, and the Inbox and Publishing pipeline cards that jump to the right list.",
+  "labels": [
+    "Marketing",
+    "dashboard",
+    "KPI",
+    "insights",
+    "overview"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.24,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 24.77,
+      "time": "0:24",
+      "title": "Who uses it"
+    },
+    {
+      "start": 30.26,
+      "time": "0:30",
+      "title": "What you can do"
+    },
+    {
+      "start": 81.95,
+      "time": "1:21",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 100.25,
+      "time": "1:40",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_marketing_dashboard",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_marketing_analytics_overview",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show my Marketing dashboard for 30 days and list the urgent insights.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-007.en.1080p.mp4",
+    "MKT-007.en.720p.mp4",
+    "MKT-007.en.480p.mp4",
+    "MKT-007.en.360p.mp4",
+    "MKT-007.en.srt",
+    "MKT-007.en.vtt",
+    "MKT-007.en.transcript.txt",
+    "MKT-007.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-007.en.1080p.mp4",
+      "bytes": 19440579
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-007.en.720p.mp4",
+      "bytes": 8853158
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-007.en.480p.mp4",
+      "bytes": 4782664
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-007.en.360p.mp4",
+      "bytes": 3027114
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:08:45.173Z",
+  "playlist_dir": "B-overview-dashboard-tasks-approvals-activity"
+}

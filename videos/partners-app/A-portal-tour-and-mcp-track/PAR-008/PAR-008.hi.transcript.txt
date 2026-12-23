@@ -1,0 +1,21 @@
+Flagship prompt: venue owner का सुबह का brief
+PAR-008 · HI
+
+[0:05] यह क्या है
+यह venue owners के लिए एक वाक्य वाला सुबह का brief है। एक prompt वही बातें पढ़ता है जो आप वरना Venue Studio के चार पेजों से इकट्ठा करते।
+
+[0:16] यह क्यों है
+क्यों? हर सुबह owner dashboard, requests, pods और earnings देखता है। पहली चाय से पहले पाँच पेज।
+
+[0:26] कौन इस्तेमाल करता है
+एक या ज़्यादा venues वाले owners और managers इसे इस्तेमाल करते हैं।
+
+[0:31] आप क्या कर सकते हैं
+ये रहे चार sources। Dashboard bookings और earnings दिखाता है। Workshop and Event Requests दिखाता है कि किसका जवाब बाकी है।
+Pods at Your Venue आने वाले, चल रहे और पुराने pods दिखाता है, और Venue Earnings बताता है क्या pending है और क्या paid। Brief चारों को पढ़कर कुछ lines में जवाब देता है। अगर आप फिर कुछ accept करने को कहें, तो वह आपकी हाँ का इंतज़ार करता है।
+
+[1:01] MCP से कैसे करें
+पूछिए: give me today's brief for my venues। Assistant venues venue slot request count, venues my venue upcoming bookings, venues venue pods summary और finance my venue earnings summary चलाता है। चारों सिर्फ़ पढ़ते हैं।
+
+[1:18] समापन
+देखने के लिए धन्यवाद।

@@ -1,5 +1,5 @@
 import { Schema, model, type Model } from 'mongoose';
-import { WX_DEVICES, WX_KINDS, WX_SITES, type WxDevice, type WxKind, type WxSite, type WxState } from './wx.types';
+import { WX_DEVICES, WX_KINDS, WX_SITES, WX_STAT_KINDS, type WxDevice, type WxKind, type WxSite, type WxStatKind, type WxState } from './wx.types';
 import type { LiveWindow } from './wx.schedule';
 
 const timestamps = { createdAt: 'created_at', updatedAt: 'updated_at' } as const;
@@ -185,7 +185,7 @@ export const WX_COUNTERS = ['eligible', 'impressions', 'unique_impressions', 'cl
 export type WxCounter = (typeof WX_COUNTERS)[number];
 
 export type WxStatDoc = {
-  kind: WxKind;
+  kind: WxStatKind;
   entity_id: string;
   component_id: string;
   variant: string;
@@ -197,7 +197,7 @@ export type WxStatDoc = {
 } & Record<WxCounter, number>;
 
 const statSchema = new Schema<WxStatDoc>({
-  kind: { type: String, enum: WX_KINDS, required: true },
+  kind: { type: String, enum: WX_STAT_KINDS, required: true },
   entity_id: { type: String, required: true },
   component_id: { type: String, required: true },
   variant: { type: String, default: '' },

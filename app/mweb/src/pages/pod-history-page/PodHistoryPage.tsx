@@ -8,6 +8,7 @@ import {
   Box,
   Divider,
   InputAdornment,
+  Link,
   ListItemButton,
   Stack,
   TextField,
@@ -24,6 +25,7 @@ import {
 } from './queries';
 import { applyPodHistory, DEFAULT_POD_HISTORY_FILTERS, type PodHistoryFilters } from './podHistoryFilter';
 import PodHistoryToolbar from './PodHistoryToolbar';
+import { VENUE_FEEDBACK_HISTORY_PATH } from '../venue-feedback/paths';
 import TipsLoader from '../../components/TipsLoader';
 import { SURFACE_SX } from '../../theme';
 import { parseApiError } from '../../utils/parseApiError';
@@ -100,6 +102,11 @@ export default function PodHistoryPage() {
           onReset={() => setFilters(DEFAULT_POD_HISTORY_FILTERS)}
         />
       </Stack>
+
+      {/* What the member said about the venues of these pods. */}
+      <Link component={RouterLink} to={VENUE_FEEDBACK_HISTORY_PATH} variant="body2" sx={{ alignSelf: 'flex-start', fontWeight: 600 }} data-testid="pod-history-venue-feedback">
+        {t('venueFeedback.history.title')}
+      </Link>
 
       <TextField
         size="small"

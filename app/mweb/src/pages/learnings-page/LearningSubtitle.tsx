@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material';
-import { alpha } from '@mui/material/styles';
 import { useTranslation } from '../../i18n/useTranslation';
+import { glass } from './glass';
 
 interface Props {
   id: string;
@@ -9,28 +9,20 @@ interface Props {
 }
 
 /**
- * The subtitle over a Learnings video. A polite live region, so a screen reader
- * reads each new line without cutting into what it is saying. Native twin: TutorialSubtitle.
+ * The subtitle, at the bottom of the video right above its controls. A polite
+ * live region, so a screen reader reads each new line without cutting into what
+ * it is saying. Its two lines keep their room, so nothing above them jumps.
+ * Native twin: TutorialSubtitle.
  */
 export default function LearningSubtitle({ id, line }: Readonly<Props>) {
   const { t } = useTranslation();
   return (
-    <Box data-testid={`learning-subtitle-${id}`} aria-live="polite" aria-label={t('mweb.tutorials.captions')} sx={{ textAlign: 'center', minHeight: 24 }}>
+    <Box data-testid={`learning-subtitle-${id}`} aria-live="polite" aria-label={t('mweb.tutorials.captions')} sx={{ display: 'grid', alignContent: 'end', textAlign: 'center', minHeight: 48, px: 1.5 }}>
       {line && (
         <Typography
-          component="span"
+          component="p"
           variant="body2"
-          sx={(theme) => ({
-            display: 'inline',
-            px: 1,
-            py: 0.25,
-            borderRadius: 1,
-            whiteSpace: 'pre-line',
-            boxDecorationBreak: 'clone',
-            WebkitBoxDecorationBreak: 'clone',
-            color: 'common.white',
-            bgcolor: alpha(theme.palette.common.black, 0.65),
-          })}
+          sx={(theme) => ({ ...glass(theme), justifySelf: 'center', px: 1.25, py: 0.5, borderRadius: 1, whiteSpace: 'pre-line', fontWeight: 600, color: 'common.white' })}
         >
           {line}
         </Typography>

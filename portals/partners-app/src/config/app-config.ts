@@ -38,8 +38,8 @@ export const appConfig: AppConfig = {
   // Partners is a portal-gate-exempt surface: any authenticated user may sign in
   // (e.g. to apply as a host). Access is per area instead — see partner-sections.ts.
   requiredRoles: [],
-  // The role-independent tail of the sidebar: Help, Gig Jobs and Earn, from the
-  // shared Studio catalogue. buildNav() puts the open studio's groups above it.
+  // The role-independent tail of the sidebar: MCP, then Help, Gig Jobs and Earn
+  // from the shared Studio catalogue. buildNav() puts the open studio's groups above it.
   nav: sharedTail(),
 };
 

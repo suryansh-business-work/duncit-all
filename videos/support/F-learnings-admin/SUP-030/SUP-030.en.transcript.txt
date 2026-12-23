@@ -1,0 +1,21 @@
+Add a Learning, part 2: details and save
+SUP-030 · EN
+
+[0:05] What it is
+The right half of the dialog is Details: a title, a description, a topic, a language, a status, an order, and the app pages where the video should appear.
+
+[0:17] Why it exists
+A clear title, the right topic and a sensible order make the video easy to find. The language lets each member see the videos in their own language.
+
+[0:28] Who uses it
+The Support manager fills it in after choosing the media.
+
+[0:32] What you can do
+The title has a limit of one hundred and twenty characters, and the description of a thousand. The settings can make the description required. The Topic list comes from the Topics page, and when none exist there is a link to create one.
+Language is English or Hindi. Status is Draft or Published, and Draft is the safe start. A lower order number shows first. Show on app pages lists the video on the Duncit apps page. Save creates it, and I close with Cancel instead.
+
+[1:08] Do it with MCP
+With MCP, support tutorial topics lists the topics, and support create tutorial saves the Learning with the same limits as the form. It starts as a Draft, and anything missing is asked back.
+
+[1:24] Outro
+Thanks for watching.

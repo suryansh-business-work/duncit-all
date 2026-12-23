@@ -21,6 +21,9 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
       // The social column's heading. The link labels beneath it are brand
       // names (Instagram, Facebook…) and stay untranslated by design.
       followUs: 'Follow Duncit',
+      // The sign-off card at the top of every page's footer.
+      signOffHeading: 'See you out there',
+      signOffText: 'Workshops, events and cafés near you, every week. Pick one and bring a friend.',
     },
     nav: {
       closeMenu: 'Close menu',
@@ -28,6 +31,115 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
       menu: 'Menu',
       /** Every site's header link to duncit.com/apps. */
       apps: 'Apps',
+      /** The first Tab stop on every page: jumps past the header to the content. */
+      skipToContent: 'Skip to content',
+    },
+
+    /**
+     * The partner MCP connectors (Venue Studio, Host Studio, Club Admin Studio,
+     * Brand Studio): duncit.com/solutions/mcp in full and partners.duncit.com/mcp
+     * in short read the same words, so the two never describe it differently.
+     */
+    mcp: {
+      metaDescription:
+        'Connect Claude or ChatGPT to Duncit. Venue owners, hosts, club admins and brands ask in plain words about their own pods, bookings, clubs and products, read-only or with changes.',
+      partnersMetaDescription: 'Connect Claude or ChatGPT to your Duncit partner account and run your venue, pods, club or brand by asking.',
+      eyebrow: 'AI assistant (MCP)',
+      heading: 'Run Duncit from Claude or ChatGPT',
+      intro: 'Connect your own AI assistant to Duncit and ask in plain words. It sees and changes only what you can.',
+      what: {
+        kicker: 'What it is',
+        title: 'Your assistant, signed in as you',
+        text: 'MCP (Model Context Protocol) is how an AI assistant such as Claude or ChatGPT uses outside tools. With the Duncit connector it can look up your requests, pods, bookings and earnings, and make the changes you ask for.',
+        readTitle: 'Read-only',
+        readText: 'The assistant can look things up and answer. It cannot change anything.',
+        writeTitle: 'Read and write',
+        writeText: 'The assistant can also make changes for you, the same ones your Partners app allows.',
+      },
+      roles: {
+        kicker: 'For every partner',
+        title: 'A connector for each studio',
+        text: 'Each partner app has its own connector, so the assistant gets only the tools for what you run.',
+        manage: 'What it can do',
+        tryAsking: 'Try asking',
+        venue: {
+          name: 'Venue Studio',
+          text: 'Slot and host requests, the pods at your venue, bookings, food orders and earnings.',
+          plan: 'Comes with the AI Smart Plus plan.',
+          prompt1: 'Which slot requests are waiting for me this week?',
+          prompt2: 'List the bookings at my venue for Saturday.',
+          prompt3: 'How much did my venue earn last month?',
+        },
+        host: {
+          name: 'Host Studio',
+          text: 'Your pods, who joined and who checked in, your requests to venues and your earnings.',
+          plan: 'Free for every host.',
+          prompt1: 'Which of my pods this month still have seats?',
+          prompt2: 'Who checked in to my last pod?',
+          prompt3: 'What did I earn from pods in November?',
+        },
+        club: {
+          name: 'Club Admin Studio',
+          text: 'Your club, its hosts and members, and the pods and events planned for it.',
+          plan: 'Free for every club admin.',
+          prompt1: 'How many members joined my club this month?',
+          prompt2: 'Which hosts in my club have no pod planned next week?',
+          prompt3: 'List my club’s events for this weekend.',
+        },
+        brand: {
+          name: 'Brand Studio',
+          text: 'Your products, prices and stock, the pods that sell them, and your orders and shipping.',
+          plan: 'Free for every brand.',
+          prompt1: 'Which of my products are out of stock?',
+          prompt2: 'Show the orders still waiting to be shipped.',
+          prompt3: 'How many units did I sell at pods last month?',
+        },
+      },
+      steps: {
+        kicker: 'How to connect',
+        title: 'Connected in three steps',
+        copy: { title: 'Copy your address', text: 'Open the Partners app, go to MCP and copy the connector address for your studio.' },
+        add: { title: 'Add it to your assistant', text: 'In Claude or ChatGPT, add a custom connector and paste the address.' },
+        signIn: { title: 'Sign in and choose', text: 'Sign in with your normal Duncit login, then choose read-only, or read and write.' },
+      },
+      safety: {
+        kicker: 'You stay in charge',
+        title: 'Safe by design',
+        own: { title: 'Only your own records', text: 'The assistant sees and changes only what you can: your own venues, pods, clubs and products.' },
+        reason: { title: 'A reason for every change', text: 'Each change is saved with the reason the assistant gave, so you can see why it was made.' },
+        confirm: { title: 'Your yes for money and deletes', text: 'Nothing that moves money or deletes anything happens until you say yes.' },
+        revoke: { title: 'Revoke any time', text: 'Disconnect an assistant whenever you like at mcp.duncit.com.' },
+      },
+      plan: {
+        title: 'For venues, part of AI Smart Plus',
+        text: 'Venue owners get the AI assistant with the AI Smart Plus plan. Hosts, club admins and brands get it free.',
+        cta: 'See the plans',
+      },
+      demo: {
+        kicker: 'Watch',
+        title: 'See it connect',
+        text: 'Short videos from the Partners app, with subtitles.',
+        captionsEn: 'English',
+        captionsHi: 'Hindi',
+      },
+      faq: {
+        title: 'Questions',
+        cost: { q: 'What does it cost?', a: 'Nothing for hosts, club admins and brands. Venue owners get it with the AI Smart Plus plan. Your Claude or ChatGPT subscription is separate.' },
+        assistants: { q: 'Which assistants work?', a: 'Any assistant that lets you add a custom MCP connector, such as Claude and ChatGPT.' },
+        privacy: { q: 'Can the assistant see other partners’ data?', a: 'No. It signs in as you, so it sees only your own venues, pods, clubs and products, the same as your Partners app.' },
+        access: {
+          q: 'What is the difference between read-only and read and write?',
+          a: 'Read-only lets the assistant look things up. Read and write also lets it make changes, each with a reason, and it asks for your yes before anything that moves money or deletes.',
+        },
+        revoke: { q: 'How do I disconnect it?', a: 'Remove the connector in your assistant, or revoke its access at mcp.duncit.com.' },
+      },
+      cta: {
+        heading: 'Connect your assistant',
+        text: 'Open the Partners app, go to MCP and copy your address.',
+        button: 'Open Partners app › MCP',
+        help: 'Talk to us',
+        fullGuide: 'Read the full guide',
+      },
     },
 
     /**
@@ -49,6 +161,8 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         listVenue: 'List your venue',
         becomeHost: 'Become a host',
         getApp: 'Get the app',
+        /** partners.duncit.com/mcp: connecting Claude or ChatGPT. */
+        mcp: 'AI assistant',
         login: 'Partner login',
         join: 'Become a partner',
         brandAria: 'Duncit',
@@ -756,6 +870,83 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
           creator: { title: 'For creators', text: 'Creators who bring their audience together in person.' },
           community: { title: 'For communities', text: 'Groups and communities that meet offline.' },
         },
+        /** The café picture on /solutions with a numbered pin on each part of Venue Smart. */
+        scene: {
+          alt: 'A café using Duncit: an AI camera at the door and over the floor, a tablet at the counter, a QR code on a table and orders on the kitchen screen.',
+          hint: 'Tap a number to see what that part does. Each part works on its own, so you can start with one.',
+          // {number}: its number in the picture; {title}: the offering.
+          pin: '{number}: {title}',
+          open: 'See how it works',
+        },
+        /** The Venue Studio explainer videos (Apps portal > Learnings). */
+        videos: {
+          kicker: 'Watch',
+          title: 'See it working in a café',
+          text: 'Short videos from the Venue Studio app. Press play, then pick the next one from the list.',
+          list: 'Videos',
+          all: 'All Venue Studio videos',
+        },
+        /** The Venue insights screen, shown as an illustration. */
+        insights: {
+          kicker: 'Your numbers',
+          title: 'Know how your day is going',
+          text: 'What the counter, the tables and the cameras see comes together on one screen.',
+          alt: 'The Venue insights screen in Duncit Partners: people inside, visitors today, tables in use, sales today, a live camera view, the table plan and the orders waiting.',
+          note: 'An illustration of the Venue insights screen. Your own venue shows your own numbers.',
+          points: {
+            visitors: { title: 'Who came in', text: 'How many people walked in today and how many are inside right now.' },
+            tables: { title: 'Which tables are free', text: 'Every table on one plan: taken in red, free in grey.' },
+            sales: { title: 'What you sold', text: "Today's sales so far and how the day compares with yesterday." },
+            orders: { title: 'Orders waiting', text: 'Which table is waiting and for how long, so nobody is forgotten.' },
+          },
+        },
+        /** How a venue gets started, above the plans and features cards. */
+        start: {
+          kicker: 'Getting started',
+          title: 'Start in four steps',
+          text: 'Sign up free, pick the plan that fits, and switch on what you need.',
+        },
+        /** One offering's own page. */
+        detail: {
+          howTitle: 'How it works',
+          howText: 'Step by step, the way it happens in your venue.',
+          // {title}: the offering.
+          screenAlt: '{title} in the Venue Studio app',
+          screenNote: 'The real Venue Studio app, recorded with a demo café.',
+          sceneTitle: 'Where it fits in your café',
+          sceneText: 'The same café as on the solutions page, closer up.',
+          // {title}: the offering.
+          sceneCaption: '{title} works right here.',
+          sceneLink: 'See the whole café',
+          planKicker: 'Comes with the plan',
+          // {plan}: the plan's name.
+          planText: 'Part of the {plan} plan and every plan above it. Buy it in the Venue Studio app, or ask us and we will set it up with you.',
+          seePlans: 'See all plans',
+          relatedTitle: 'Goes well with',
+          relatedText: 'Other parts of Venue Smart that work together with this one.',
+        },
+      },
+      /** "Contact for purchase" on the venue plans: the dialog and its form. */
+      planRequest: {
+        open: 'Contact for purchase',
+        kicker: 'Buy a plan',
+        title: 'Talk to our venues team',
+        intro: 'Tell us a little about your venue. We will call or email you to set up your plan.',
+        plan: 'Plan',
+        name: 'Your name',
+        phone: 'Mobile number',
+        phoneHint: 'A 10-digit Indian mobile number',
+        email: 'Email',
+        description: 'What do you need?',
+        descriptionHint: 'For example: one café, 12 tables, we want billing and table QR.',
+        send: 'Send request',
+        sending: 'Sending…',
+        sent: 'Sent',
+        failed: 'We could not send your request.',
+        failedRetry: 'We could not send your request. Please try again.',
+        doneTitle: 'Thank you, we have your request',
+        doneText: 'We have emailed you a copy. Our venues team will get in touch soon.',
+        close: 'Close',
       },
       /** duncit.com/solutions — the studio apps, one card each, with the stores each one is live on. */
       studioApps: {
@@ -989,17 +1180,57 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
           'Duncit — the friendship platform that matches people by energy, not algorithms.',
       },
       home: {
-        title: 'Duncit — Friends who match your energy',
-        badge: 'Friendship, not algorithms',
-        headingLine1: 'Find your people.',
-        headingLine2Lead: 'Match your',
-        headingLine2Accent: 'energy',
-        intro:
-          'Duncit is the friendship platform for real-life connections — built around what you actually love doing.',
+        title: 'Duncit — Workshops, events and cafés near you',
         join: 'Join Duncit',
         signIn: 'Sign in',
-        scroll: 'Scroll to explore',
         getApp: 'Get the app',
+        // The opening banner: big type on Duncit coral over a workshop photo.
+        hero: {
+          tagWorkshops: 'Workshops you actually finish',
+          tagEvents: 'Events with your kind of people',
+          tagCafes: 'Cafés that host the fun',
+          headingLead: 'Go',
+          headingAccent: 'out.',
+          intro:
+            'Pottery nights, live music, game evenings and café meetups with verified people near you. Pick a plan, show up, make friends.',
+          findPlan: 'Find a plan',
+          sticker: 'Join Duncit • Make new friends • ',
+          imageAlt: 'Friends painting, shaping clay and laughing together at a creative workshop',
+          cardPottery: 'Pottery night',
+          cardMusic: 'Live music',
+          cardFestive: 'Festive meetups',
+          cardGames: 'Game evenings',
+        },
+        // The three coloured tiles under the upcoming pods.
+        whatsOn: {
+          eyebrow: "What's on",
+          heading: 'Pick your kind of fun',
+          text: 'Every plan is small, hosted and at a real place, so meeting new people never feels awkward.',
+          explore: 'Explore',
+          workshopsTitle: 'Workshops',
+          workshopsText: 'Pottery, painting, cooking and crafts, led by local hosts.',
+          workshopsAlt: 'Two women shaping clay on a pottery wheel',
+          eventsTitle: 'Events',
+          eventsText: 'Live music, festive nights, game evenings and screenings.',
+          eventsAlt: 'Friends enjoying a live concert at night',
+          cafesTitle: 'Cafés',
+          cafesText: 'Easy meetups at cafés near you, with people who share your vibe.',
+          cafesAlt: 'Three friends laughing over coffee in a café',
+        },
+        // The band for café and venue owners.
+        cafes: {
+          eyebrow: 'For cafés & venues',
+          heading: 'Fill your tables, even on a Tuesday',
+          text: 'List your café on Duncit and hosts bring workshops and events to your space. Venue Smart runs the rest on the phones you already have.',
+          point1: 'Hosts bring groups of guests to your space',
+          point2: 'POS and table orders on any phone',
+          point3: 'Camera AI that runs on the device',
+          cta: 'See Venue Smart',
+          plans: 'Compare plans',
+          sticker: 'Venue Smart',
+          counterAlt: 'A café counter ready for orders',
+          tablesAlt: 'Café tables set for guests',
+        },
         // Rides the border of the hero banner on a loop.
         marquee:
           'Real people. Real energy.  Sports, live music, nightlife, the outdoors — see what happens when the right people match your energy.',
@@ -1019,11 +1250,6 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         flowHeadingLine2: 'moment',
         flowText:
           'Discover new friends without the pressure—see what you have in common, start fun or meaningful conversations, and connect naturally.',
-        // Hero social-proof line and the floating cards beside the headline.
-        proof: 'Verified people doing real plans in real places, near you.',
-        floatVerifiedText: 'Real people, checked',
-        floatMatchedText: 'Same frequency, not the same feed',
-        floatGatheringsText: 'Small groups, real places',
         // The tilted band of activities under the hero.
         activitySports: 'Sports',
         activityMusic: 'Live music',
@@ -1577,6 +1803,7 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         tableQr: 'A QR code on every table that opens your menu',
         footfall: 'Count visitors at the door with your phone camera',
         tableMonitoring: 'See which tables are busy, with AI that runs on your phone',
+        reputation: 'Review QR, Google reviews and AI-drafted replies you approve',
       },
       /** The careers Apply button and dialog (CareersApply.astro / ApplyButton.astro). */
       apply: {
@@ -1596,25 +1823,24 @@ export const WEBSITE_BUNDLE: NestedCatalogue = {
         failedRetry: 'Network hiccup — please try again.',
       },
       /**
-       * The illustrated phone on the marketing heroes.
-       *
-       * It draws the app's own layout rather than a screenshot, so the sample
-       * pod and the sample chat are copy a visitor reads — in a Hindi build
-       * they should be Hindi, like everything around them.
+       * The phone on the marketing heroes: the app's real screens, or a short
+       * recording of the real app with a button to pause it.
        */
       appPhone: {
         alt: 'The Duncit app',
-        tonight: 'Tonight',
-        nearYou: '3 pods near you',
-        podTitle: 'Sunset football, 6pm',
-        podMeta: 'Turf 9 · 4 spots left',
-        join: 'Join',
-        chatOne: 'Weekend crew',
-        chatOneMessage: 'See you at 6! 🔥',
-        chatTwo: 'Board game night',
-        chatTwoMessage: 'Anyone bringing snacks?',
+        pauseVideo: 'Pause the app video',
+        playVideo: 'Play the app video',
         slideAlt: 'Duncit app screen {index} of {total}',
         goToSlide: 'Show app screen {index} of {total}',
+      },
+      /** The three steps beside the phone, each playing a short clip of the real app. */
+      appTour: {
+        label: 'The Duncit app in three steps',
+        steps: {
+          discover: { title: 'Find a plan near you', text: 'Workshops, games and meetups around you, every day.' },
+          pod: { title: 'See who is going', text: 'The place, the time, the people and the price, before you book.' },
+          book: { title: 'Book your spot', text: 'Pay in the app and your ticket is ready.' },
+        },
       },
       newsletter: {
         placeholder: 'you@example.com',

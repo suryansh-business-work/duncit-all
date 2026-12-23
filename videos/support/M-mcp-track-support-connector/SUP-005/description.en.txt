@@ -1,0 +1,17 @@
+Flagship prompt 1: morning queue triage
+
+One prompt reads every Support queue and sums up what needs action. You see the prompt, the five read tools it uses, and then the same numbers on the Dashboard and in the queues, to prove they match.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:20 Why it exists
+0:29 Who uses it
+0:34 What you can do
+1:07 Do it with MCP
+1:26 Outro
+
+MCP tools: pods_bouncer_sos_alerts (read-only), pods_bouncer_callback_requests (read-only), support_tickets (read-only), support_support_chat_sessions (read-only), support_faq_submissions_table (read-only)
+Sample prompt: "Triage my queues: active SOS, pending callbacks, open tickets by priority, open chats nobody claimed, new FAQ submissions. Read only, change nothing."
+
+#Duncit #Support #MCP #triage #queues #prompt

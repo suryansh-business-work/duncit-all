@@ -1,0 +1,202 @@
+# MARKETING portal: master video index
+
+24 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+
+| Playlist | Name | Recorded | Planned |
+|---|---|---|---|
+| A | Portal and MCP track | 6 | 6 |
+| B | Overview: Dashboard, Tasks, Approvals, Activity | 6 | 6 |
+| C | Social accounts and integrations | 12 | 15 |
+| D | Publishing and Pod promotions | 0 | 11 |
+| E | Direct Messages, Comments, Followers and DM Automation | 0 | 18 |
+| F | Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive | 0 | 22 |
+| G | Outreach and Automation | 0 | 4 |
+| H | Campaigns | 0 | 23 |
+| I | Website experience: Website Campaigns and Website Occasions | 0 | 10 |
+| J | App Occasions | 0 | 6 |
+| K | Competitors | 0 | 8 |
+| L | Ads and Links | 0 | 8 |
+| M | Analytics | 0 | 6 |
+
+## All videos
+
+| ID | Playlist | Title (EN) | Title (HI) | EN | HI |
+|---|---|---|---|---|---|
+| MKT-001 | A | Marketing Portal tour: sign in, roles and the manager sidebar | Marketing Portal टूर: साइन इन, रोल और मैनेजर साइडबार | 2:24 | 2:26 |
+| MKT-002 | A | The Editor sidebar: what a Marketing Editor sees and cannot do | Editor साइडबार: Marketing Editor क्या देखता है और क्या नहीं कर सकता | 1:48 | 1:53 |
+| MKT-003 | A | Connect the Marketing MCP connector in Claude and ChatGPT | Claude और ChatGPT में Marketing MCP connector कैसे जोड़ें | 1:59 | 2:09 |
+| MKT-004 | A | MCP safety: server-side permissions, reason, confirmation, never invent values | MCP safety: server permissions, reason, confirmation और कभी value invent नहीं | 1:49 | 1:58 |
+| MKT-005 | A | Flagship prompt: the weekly Marketing report in one message | Flagship prompt: एक मैसेज में Weekly Marketing report | 1:36 | 1:36 |
+| MKT-006 | A | Flagship prompt: let Claude look at our Facebook and Instagram creatives | Flagship prompt: Claude से अपने Facebook/Instagram creatives review करवाएँ | 1:28 | 1:32 |
+| MKT-007 | B | The Marketing Dashboard: KPI cards and insights | Marketing Dashboard: KPI cards और insights | 1:48 | 1:52 |
+| MKT-008 | B | Dashboard charts, breakdowns and your own layout | Dashboard charts, breakdowns और अपना layout | 1:45 | 1:52 |
+| MKT-009 | B | My Tasks and the alert bell: what is waiting for me | My Tasks और alert bell: मेरे लिए क्या pending है | 1:37 | 1:41 |
+| MKT-010 | B | Approvals: approve, reject or request changes on a run | Approvals: run को approve, reject या changes माँगें | 1:38 | 1:45 |
+| MKT-011 | B | Activity: find any automation or agent run | Activity: कोई भी automation या agent run ढूँढें | 1:38 | 1:41 |
+| MKT-012 | B | Activity run drawer: steps, cost, retry and cancel | Activity run drawer: steps, cost, retry और cancel | 1:44 | 1:47 |
+| MKT-013 | C | Integrations: add a network app, test the connection | Integrations: network app जोड़ें और connection test करें | 1:53 | 1:59 |
+| MKT-014 | C | Connect an account and use the account picker | Account connect करें और account picker इस्तेमाल करें | 1:46 | 1:50 |
+| MKT-015 | C | Account health, sync now, owner and disconnect | Account health, sync now, owner और disconnect | 1:39 | 1:44 |
+| MKT-016 | C | The Claude Cowork setup guide for a network | Network के लिए Claude Cowork setup guide | 1:36 | 1:37 |
+| MKT-017 | C | Social Settings: sync, AI triage, leads, opt-out keywords, messaging window | Social Settings: sync, AI triage, leads, opt-out keywords, messaging window | 1:51 | 1:58 |
+| MKT-018 | C | Webhooks: callback URL and delivery log | Webhooks: callback URL और delivery log | 1:41 | 1:45 |
+| MKT-019 | C | Profile Links: Duncit's own socials on every site and app | Profile Links: Duncit के अपने social links हर site और app पर | 1:31 | 1:33 |
+| MKT-020 | C | Publishing Guard: limits and the emergency stop | Publishing Guard: limits और emergency stop | 1:50 | 1:54 |
+| MKT-021 | C | Social Intelligence: look up a public profile | Social Intelligence: public profile की जानकारी | 1:44 | 1:50 |
+| MKT-022 | C | Mentions and Hashtags (Instagram) | Mentions और Hashtags (Instagram) | 1:34 | 1:36 |
+| MKT-023 | C | Manual Instagram tasks (add a story to a Highlight) | Manual Instagram tasks (Highlight में story जोड़ना) | 1:28 | 1:31 |
+| MKT-024 | C | Posts and Monitoring: synced posts, comments and AI sentiment | Posts और Monitoring: synced posts, comments और AI sentiment | 1:43 | 1:51 |
+
+## What is covered where (all playlists)
+
+| Feature or topic | Video | At |
+|---|---|---|
+| What the Marketing Portal is | MKT-001 | 0:05 |
+| Why one console for marketing | MKT-001 | 0:21 |
+| Who can sign in: super admin, marketing manager, marketing editor | MKT-001 | 0:38 |
+| Sign in with email and password | MKT-001 | 0:56 |
+| The thirteen sidebar groups (Expand all) | MKT-001 | 1:08 |
+| Badges, the alert bell and search | MKT-001 | 1:25 |
+| Profile: access roles, security and log out | MKT-001 | 1:40 |
+| MCP: none for sign in; next videos connect the connector | MKT-001 | 1:52 |
+| What the editor view is | MKT-002 | 0:05 |
+| Why: editors write, managers decide | MKT-002 | 0:17 |
+| Editor workflow: write, answer, wait for a manager | MKT-002 | 0:31 |
+| What an editor does not see: Approvals and Integrations | MKT-002 | 0:43 |
+| Campaigns for an editor: only Socials Campaign and Website Campaigns | MKT-002 | 1:01 |
+| MCP: your roles apply to your AI too | MKT-002 | 1:21 |
+| What an MCP connector is | MKT-003 | 0:05 |
+| Why: ask in words instead of clicking through 55 pages | MKT-003 | 0:21 |
+| Who may connect: MCP access plus Marketing portal access | MKT-003 | 0:34 |
+| Add the URL mcp.duncit.com/marketing/mcp and sign in | MKT-003 | 0:46 |
+| Consent: read only, or read and write | MKT-003 | 1:10 |
+| MCP: mcp_whoami, mcp_search_tools, mcp_describe_tool, mcp_list_tools | MKT-003 | 1:28 |
+| What the guard rails are | MKT-004 | 0:05 |
+| Why: an AI must never do more than you could, nor guess | MKT-004 | 0:18 |
+| Applies to every Marketing prompt | MKT-004 | 0:30 |
+| Runs as you; writes need mcp_reason; risky ones need mcp_confirm | MKT-004 | 0:37 |
+| Missing values are asked for; message text is data; rate limits | MKT-004 | 0:58 |
+| MCP: mcp_my_usage, mcp_audit_tools, mcp_self_test | MKT-004 | 1:17 |
+| What the weekly report prompt does | MKT-005 | 0:06 |
+| Why: the Monday report in thirty seconds | MKT-005 | 0:17 |
+| Who uses it: managers and team leads | MKT-005 | 0:29 |
+| What it reads: analytics overview tiles | MKT-005 | 0:34 |
+| What it reads: the campaigns dashboard funnel | MKT-005 | 0:48 |
+| MCP: dashboard, analytics overview and social, campaign dashboard | MKT-005 | 1:03 |
+| What the creative review does | MKT-006 | 0:05 |
+| Why: a visual review with no extra AI bill | MKT-006 | 0:17 |
+| Who uses it: content leads | MKT-006 | 0:29 |
+| Pick the posts on the Calendar | MKT-006 | 0:34 |
+| Carousel slides, reel frames, batches of 20 | MKT-006 | 0:46 |
+| MCP: social posts table, post media, media batch, video frames | MKT-006 | 0:59 |
+| What the Dashboard is: a 30-day board | MKT-007 | 0:05 |
+| Why: see what needs attention first | MKT-007 | 0:14 |
+| Who uses it: everyone, at the start of the day | MKT-007 | 0:25 |
+| The seven KPI cards | MKT-007 | 0:30 |
+| Insights ranked by severity | MKT-007 | 0:50 |
+| Inbox and Publishing pipeline cards | MKT-007 | 1:05 |
+| MCP: marketing_marketing_dashboard | MKT-007 | 1:22 |
+| What the lower half shows | MKT-008 | 0:05 |
+| Why: find trends and sources | MKT-008 | 0:14 |
+| Who uses it: the weekly review | MKT-008 | 0:26 |
+| Daily chart and clicks over time | MKT-008 | 0:31 |
+| Busiest links, recent campaigns, sources and countries | MKT-008 | 0:43 |
+| Engagement by network, automation, Customise layout and Download | MKT-008 | 1:02 |
+| MCP: marketing_marketing_dashboard with days 7, 30 or 90 | MKT-008 | 1:18 |
+| What My Tasks is | MKT-009 | 0:05 |
+| Why: nothing waits unseen | MKT-009 | 0:13 |
+| Who uses it: editors and managers each morning | MKT-009 | 0:23 |
+| Three cards that jump to filtered lists | MKT-009 | 0:28 |
+| Guided tour and opening your own run | MKT-009 | 0:46 |
+| The alert bell: last seven days | MKT-009 | 0:58 |
+| MCP: runs table, run summary, alerts | MKT-009 | 1:09 |
+| What Approvals is | MKT-010 | 0:05 |
+| Why: editors and agents prepare, a manager decides | MKT-010 | 0:14 |
+| Who: marketing managers and super admins only | MKT-010 | 0:26 |
+| Cards, the runs table and Ad requests | MKT-010 | 0:35 |
+| Approve, reject with a note, or request changes | MKT-010 | 0:50 |
+| MCP: runs table, run, decide run (confirm) | MKT-010 | 1:06 |
+| What Activity is | MKT-011 | 0:05 |
+| Why: who did what, and did it work | MKT-011 | 0:17 |
+| Who uses it: managers and tech-minded editors | MKT-011 | 0:27 |
+| Search and the column filters: type, status, who | MKT-011 | 0:32 |
+| Status legend, board and table | MKT-011 | 0:51 |
+| MCP: marketing_marketing_runs_table, run summary | MKT-011 | 1:09 |
+| What the run drawer is | MKT-012 | 0:05 |
+| Why: debug a failure without logs | MKT-012 | 0:25 |
+| When: after a failed or stuck run | MKT-012 | 0:35 |
+| Steps, services called, cost and tokens | MKT-012 | 0:41 |
+| Errors, retries, parent run; Retry, Cancel, Approve | MKT-012 | 0:57 |
+| MCP: marketing_marketing_run, retry (write), cancel (confirm) | MKT-012 | 1:13 |
+| What Integrations holds: one app per network | MKT-013 | 0:05 |
+| Why: no app, no connection | MKT-013 | 0:16 |
+| Who: a manager, once per network | MKT-013 | 0:28 |
+| The network tabs and their notes | MKT-013 | 0:37 |
+| The emailed-code gate, then save and test | MKT-013 | 0:56 |
+| MCP: the two URLs, never the secrets | MKT-013 | 1:22 |
+| What the Accounts tab is | MKT-014 | 0:05 |
+| Why: publish, DMs and numbers need it | MKT-014 | 0:15 |
+| Who: managers connect, everyone works | MKT-014 | 0:25 |
+| Connect another: choose the app first | MKT-014 | 0:32 |
+| The picker and Not set up yet | MKT-014 | 0:56 |
+| MCP: what is connected, and the connect link | MKT-014 | 1:10 |
+| What the status line shows | MKT-015 | 0:05 |
+| Why: an expired token stops publishing silently | MKT-015 | 0:16 |
+| Who: a manager, weekly | MKT-015 | 0:29 |
+| Sync now and Reconnect | MKT-015 | 0:34 |
+| Set owner, Open on network, Disconnect | MKT-015 | 0:49 |
+| MCP: accounts, sync, owner, disconnect | MKT-015 | 1:07 |
+| What the Setup guide is | MKT-016 | 0:05 |
+| Why: fewer mistakes in the developer console | MKT-016 | 0:15 |
+| Who: whoever sets up a network the first time | MKT-016 | 0:27 |
+| How to use it and before you start | MKT-016 | 0:32 |
+| The prompt: exact values, then test | MKT-016 | 0:54 |
+| MCP: marketing_social_setup_guide | MKT-016 | 1:11 |
+| What Settings holds: the inbox rules | MKT-017 | 0:05 |
+| Why: one place for sync, AI and opt-outs | MKT-017 | 0:20 |
+| Who: managers edit, others read | MKT-017 | 0:28 |
+| Sync, history, token reminder and AI | MKT-017 | 0:33 |
+| Leads, opt-out keywords, window and auto-replies | MKT-017 | 0:56 |
+| MCP: read and update social settings | MKT-017 | 1:24 |
+| What webhooks are | MKT-018 | 0:05 |
+| Why: live DMs and comments depend on it | MKT-018 | 0:13 |
+| Who: whoever connected Meta | MKT-018 | 0:22 |
+| Registered, missing fields, Register with Meta | MKT-018 | 0:29 |
+| The Latest deliveries log | MKT-018 | 0:51 |
+| MCP: setup, deliveries and register | MKT-018 | 1:11 |
+| What Profile Links is | MKT-019 | 0:05 |
+| Why: one edit updates every site and app | MKT-019 | 0:11 |
+| Who: the brand owner | MKT-019 | 0:23 |
+| Show switch, link and hover text | MKT-019 | 0:28 |
+| Preview, more networks and Save | MKT-019 | 0:46 |
+| MCP: read and save brand social links | MKT-019 | 1:05 |
+| What the Guard is | MKT-020 | 0:05 |
+| Why: one bad day cannot flood the feeds | MKT-020 | 0:21 |
+| Who: managers, and during incidents | MKT-020 | 0:32 |
+| The emergency stop | MKT-020 | 0:40 |
+| The four limits | MKT-020 | 1:02 |
+| MCP: read, save and stop | MKT-020 | 1:22 |
+| What Social Intelligence is | MKT-021 | 0:05 |
+| Why: judge a creator or venue with evidence | MKT-021 | 0:15 |
+| Who: marketing and CRM staff | MKT-021 | 0:27 |
+| Look up a profile | MKT-021 | 0:32 |
+| Connection health and settings | MKT-021 | 0:52 |
+| MCP: profile intelligence, health and settings | MKT-021 | 1:13 |
+| What Mentions and Hashtags are | MKT-022 | 0:05 |
+| Why: reply to mentions, spot trends | MKT-022 | 0:17 |
+| Who: the community manager | MKT-022 | 0:27 |
+| Mentions: who, where, what, Open | MKT-022 | 0:31 |
+| Hashtags: top or recent, weekly limit | MKT-022 | 0:47 |
+| MCP: mentions and hashtag search | MKT-022 | 1:08 |
+| What manual tasks are | MKT-023 | 0:05 |
+| Why: nothing falls through | MKT-023 | 0:17 |
+| Who: editors | MKT-023 | 0:27 |
+| New task | MKT-023 | 0:31 |
+| The table: done, skipped, delete | MKT-023 | 0:41 |
+| MCP: list, create, status, delete | MKT-023 | 0:58 |
+| What Posts and Monitoring show | MKT-024 | 0:05 |
+| Why: what worked and what people said | MKT-024 | 0:13 |
+| Who: content review | MKT-024 | 0:21 |
+| The posts table and the post drawer | MKT-024 | 0:25 |
+| Monitoring: flagged comments | MKT-024 | 0:48 |
+| MCP: posts, comments and AI analysis | MKT-024 | 1:09 |

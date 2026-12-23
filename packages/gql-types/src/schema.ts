@@ -228,6 +228,12 @@ export type ActiveUserStats = {
   total_unique_users: Scalars['Int']['output'];
 };
 
+export type AdIdAnswer =
+  | 'NONE'
+  /** Nobody recorded the Advertising ID answer yet. */
+  | 'UNSET'
+  | 'USES';
+
 /** PLACEMENT = generic advertiser slot; PRODUCT_AD / BRAND_AD = brand promotes a product / storefront. */
 export type AdKind =
   | 'BRAND_AD'
@@ -2665,6 +2671,8 @@ export type AppBuildAppStoreRelease = {
   started_at: Scalars['String']['output'];
   status: AppStoreReleaseStatus;
   step: AppStoreReleaseStep;
+  /** What the App Review push has done so far. Empty on a TestFlight push and on one from before steps were kept. */
+  steps: Array<AppStoreSubmitStep>;
   track: AppStoreTrack;
   /** Apple's id for the App Store version this build was attached to. APP_STORE track only. */
   version_id: Scalars['String']['output'];
@@ -3516,6 +3524,26 @@ export type AppStoreReleaseStep =
   | 'PROCESSING'
   | 'SUBMIT'
   | 'UPLOAD';
+
+export type AppStoreSubmitStep = {
+  __typename?: 'AppStoreSubmitStep';
+  /** App Store Connect's own words when the step FAILED. Empty otherwise. */
+  detail: Scalars['String']['output'];
+  key: AppStoreSubmitStepKey;
+  status: AppStoreSubmitStepStatus;
+};
+
+/** The parts of an App Review push that are reported one by one, in the order they run. */
+export type AppStoreSubmitStepKey =
+  | 'BUILD'
+  | 'LISTING'
+  | 'REVIEW'
+  | 'VERSION';
+
+export type AppStoreSubmitStepStatus =
+  | 'DONE'
+  | 'FAILED'
+  | 'PENDING';
 
 /** TESTFLIGHT uploads the IPA and waits for Apple to process it. APP_STORE also applies the store listing and submits the version to App Review. */
 export type AppStoreTrack =
@@ -10180,6 +10208,8 @@ export type ClubPod = {
   host_names: Array<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
   is_active: Scalars['Boolean']['output'];
+  /** Marked as a test event by staff; the summary leaves it out. */
+  is_test: Scalars['Boolean']['output'];
   no_of_spots: Scalars['Int']['output'];
   pod_amount: Scalars['Int']['output'];
   /** Attendee user ids — resolve names via publicUsersByIds. */
@@ -10206,6 +10236,11 @@ export type ClubPodSummary = {
   /** Finished (the COMPLETED bucket). */
   completed: Scalars['Int']['output'];
   currency_symbol: Scalars['String']['output'];
+  /**
+   * Events really completed (submitted by the host or settled by Finance). A pod
+   * whose end time merely passed is in completed but not here.
+   */
+  events_conducted: Scalars['Int']['output'];
   /** filled_spots / total_spots (0..1); 0 when there is no capacity. */
   fill_rate: Scalars['Float']['output'];
   /** Seats taken across non-cancelled pods (attendees + extra seats). */
@@ -19004,6 +19039,274 @@ export type EmployeeTargetTablePage = {
   total: Scalars['Int']['output'];
 };
 
+export type EngagementAudienceInput = {
+  /** At most 500 characters. */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** At most 120 characters. */
+  name: Scalars['String']['input'];
+  /** 1 to 1000 Engagement rows; partners with no linked account are skipped. */
+  partner_ids: Array<Scalars['ID']['input']>;
+};
+
+export type EngagementAudienceResult = {
+  __typename?: 'EngagementAudienceResult';
+  /** People added. */
+  added: Scalars['Int']['output'];
+  /** The Marketing audience list. */
+  list_id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  /** Partners left out: no linked account, or the account was closed. */
+  skipped: Scalars['Int']['output'];
+};
+
+/** A call or email logged with a partner. */
+export type EngagementCall = {
+  __typename?: 'EngagementCall';
+  /** Who logged it. */
+  by: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  duration_seconds: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  notes: Scalars['String']['output'];
+  recording_url: Scalars['String']['output'];
+  /** How it went (CONNECTED, NO_ANSWER, ...) or where a recorded call stands. */
+  status: Scalars['String']['output'];
+  target: Scalars['String']['output'];
+  type: Scalars['String']['output'];
+};
+
+export type EngagementDashboard = {
+  __typename?: 'EngagementDashboard';
+  inactive_after_days: Scalars['Int']['output'];
+  kinds: Array<EngagementKindStats>;
+  /** When the numbers were last refreshed. */
+  refreshed_at?: Maybe<Scalars['String']['output']>;
+  total: EngagementKindStats;
+};
+
+export type EngagementDay = {
+  __typename?: 'EngagementDay';
+  /** YYYY-MM-DD */
+  date: Scalars['String']['output'];
+  events: Scalars['Int']['output'];
+};
+
+export type EngagementEvent = {
+  __typename?: 'EngagementEvent';
+  at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  platform: Scalars['String']['output'];
+  screen: Scalars['String']['output'];
+  type: Scalars['String']['output'];
+};
+
+/** One kind's totals on the dashboard (kind ALL for every partner). */
+export type EngagementKindStats = {
+  __typename?: 'EngagementKindStats';
+  inactive: Scalars['Int']['output'];
+  kind: Scalars['String']['output'];
+  never_contacted: Scalars['Int']['output'];
+  open_tickets: Scalars['Int']['output'];
+  partners: Scalars['Int']['output'];
+  pods_conducted: Scalars['Int']['output'];
+  pods_last_30d: Scalars['Int']['output'];
+  pods_total: Scalars['Int']['output'];
+  revenue: Scalars['Float']['output'];
+  units_sold: Scalars['Int']['output'];
+};
+
+export type EngagementLog = {
+  __typename?: 'EngagementLog';
+  at?: Maybe<Scalars['String']['output']>;
+  component: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  level: Scalars['String']['output'];
+  /** The error message, with emails, phones and secrets masked. */
+  message: Scalars['String']['output'];
+  page: Scalars['String']['output'];
+  platform: Scalars['String']['output'];
+};
+
+/** One onboarded partner and their engagement numbers, refreshed every 30 minutes. */
+export type EngagementPartner = {
+  __typename?: 'EngagementPartner';
+  calls_count: Scalars['Int']['output'];
+  city: Scalars['String']['output'];
+  /** Club admin: how many clubs they run. */
+  clubs_count: Scalars['Int']['output'];
+  email: Scalars['String']['output'];
+  /** App errors logged for them in the last 30 days. */
+  errors_30d: Scalars['Int']['output'];
+  /** Clickstream events in the last 30 days. */
+  events_30d: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  /** No activity within the Settings window (Engagement > Settings). */
+  inactive: Scalars['Boolean']['output'];
+  is_active: Scalars['Boolean']['output'];
+  kind: EngagementPartnerKind;
+  /** The latest of account activity, a clickstream event, a pod held and a sale. */
+  last_activity_at?: Maybe<Scalars['String']['output']>;
+  last_contacted_at?: Maybe<Scalars['String']['output']>;
+  last_event_at?: Maybe<Scalars['String']['output']>;
+  /** When their last pod took place. */
+  last_pod_at?: Maybe<Scalars['String']['output']>;
+  last_sale_at?: Maybe<Scalars['String']['output']>;
+  /** When their account was last used (any app or portal). */
+  last_seen_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  next_pod_at?: Maybe<Scalars['String']['output']>;
+  onboarded_at?: Maybe<Scalars['String']['output']>;
+  open_tickets: Scalars['Int']['output'];
+  orders_count: Scalars['Int']['output'];
+  phone: Scalars['String']['output'];
+  /** Where they have used Duncit: ANDROID, IOS, WEB. */
+  platforms: Array<Scalars['String']['output']>;
+  /** Pods settled after they happened (completed). */
+  pods_conducted: Scalars['Int']['output'];
+  pods_last_30d: Scalars['Int']['output'];
+  /** Pods hosted (host), held at the venue (venue) or run in their clubs (club admin); cancelled and test pods left out. */
+  pods_total: Scalars['Int']['output'];
+  pods_upcoming: Scalars['Int']['output'];
+  /** The Host, Venue, Club Admin or Partner Brand record. */
+  ref_id: Scalars['ID']['output'];
+  ref_no: Scalars['String']['output'];
+  refreshed_at?: Maybe<Scalars['String']['output']>;
+  /** Problem reports they sent from the status page. */
+  reports_total: Scalars['Int']['output'];
+  revenue: Scalars['Float']['output'];
+  sessions_30d: Scalars['Int']['output'];
+  tickets_total: Scalars['Int']['output'];
+  /** Partner Brand: units sold, cancelled, failed and returned-to-origin orders left out. */
+  units_sold: Scalars['Int']['output'];
+  /** The partner's own Duncit account, when one is linked. */
+  user_id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type EngagementPartnerActivity = {
+  __typename?: 'EngagementPartnerActivity';
+  /** Events per day over the last 30 days. */
+  days: Array<EngagementDay>;
+  /** The latest 50 clickstream events. */
+  events: Array<EngagementEvent>;
+  /** The latest 20 sessions. */
+  sessions: Array<EngagementSession>;
+  /** The 10 screens they used most in the last 30 days. */
+  top_screens: Array<EngagementScreen>;
+};
+
+export type EngagementPartnerIssues = {
+  __typename?: 'EngagementPartnerIssues';
+  /** The latest 50 app errors and warnings. */
+  logs: Array<EngagementLog>;
+  reports: Array<EngagementReport>;
+  tickets: Array<EngagementTicket>;
+};
+
+/** Which kind of onboarded partner an Engagement row is about. */
+export type EngagementPartnerKind =
+  /** A Partner Brand (partners-app ecomm-brand). */
+  | 'BRAND'
+  | 'CLUB_ADMIN'
+  | 'HOST'
+  | 'VENUE';
+
+export type EngagementPartnerPods = {
+  __typename?: 'EngagementPartnerPods';
+  /** The last 12 months, oldest first. */
+  months: Array<EngagementPodMonth>;
+  /** The latest 50 pods. */
+  pods: Array<EngagementPod>;
+  /** Partner Brand: its 10 best-selling products. */
+  products: Array<EngagementProduct>;
+};
+
+export type EngagementPartnersPage = {
+  __typename?: 'EngagementPartnersPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<EngagementPartner>;
+  total: Scalars['Int']['output'];
+};
+
+export type EngagementPod = {
+  __typename?: 'EngagementPod';
+  attendees: Scalars['Int']['output'];
+  completed_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  starts_at?: Maybe<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+};
+
+export type EngagementPodMonth = {
+  __typename?: 'EngagementPodMonth';
+  conducted: Scalars['Int']['output'];
+  /** YYYY-MM */
+  month: Scalars['String']['output'];
+  total: Scalars['Int']['output'];
+};
+
+export type EngagementProduct = {
+  __typename?: 'EngagementProduct';
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  revenue: Scalars['Float']['output'];
+  units: Scalars['Int']['output'];
+};
+
+export type EngagementReport = {
+  __typename?: 'EngagementReport';
+  created_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  impact: Scalars['String']['output'];
+  message: Scalars['String']['output'];
+  page_url: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+};
+
+export type EngagementScreen = {
+  __typename?: 'EngagementScreen';
+  screen: Scalars['String']['output'];
+  views: Scalars['Int']['output'];
+};
+
+export type EngagementSession = {
+  __typename?: 'EngagementSession';
+  clicks: Scalars['Int']['output'];
+  ended_at?: Maybe<Scalars['String']['output']>;
+  errors: Scalars['Int']['output'];
+  events: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  platform: Scalars['String']['output'];
+  started_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type EngagementSettings = {
+  __typename?: 'EngagementSettings';
+  /** Whether an inactive partner's row is shown in red. */
+  highlight_inactive: Scalars['Boolean']['output'];
+  /** A partner with no activity for this many days is inactive. */
+  inactive_after_days: Scalars['Int']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type EngagementSettingsInput = {
+  highlight_inactive?: InputMaybe<Scalars['Boolean']['input']>;
+  /** 1 to 365. */
+  inactive_after_days?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type EngagementTicket = {
+  __typename?: 'EngagementTicket';
+  category: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  last_message_at?: Maybe<Scalars['String']['output']>;
+  priority: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+  subject: Scalars['String']['output'];
+};
+
 export type EntityAnalytics = {
   __typename?: 'EntityAnalytics';
   breakdowns: Array<AnalyticsBreakdown>;
@@ -19167,6 +19470,7 @@ export type EnvCategory =
   | 'IMAGEKIT'
   | 'JAMENDO'
   | 'MCP_SERVER'
+  | 'MEETING_WORKER'
   | 'MONGODB'
   | 'MSG91'
   | 'OPENAI'
@@ -21680,6 +21984,65 @@ export type GigViewer = {
   default_contact: GigContact;
   is_freelancer: Scalars['Boolean']['output'];
   poster_roles: Array<GigPosterRole>;
+};
+
+/** What the AI understood of a question, and what it found. */
+export type GlobalSearchAiResult = {
+  __typename?: 'GlobalSearchAiResult';
+  failed: Scalars['Int']['output'];
+  groups: Array<GlobalSearchGroup>;
+  /** The words it searched for, so the person can see what the AI did with their question. */
+  interpreted: Array<Scalars['String']['output']>;
+  question: Scalars['String']['output'];
+  searched: Scalars['Int']['output'];
+  skipped: Scalars['Int']['output'];
+  /** A short answer in the language of the question, null when there was nothing to say or the AI could not write one. */
+  summary?: Maybe<Scalars['String']['output']>;
+};
+
+/** The hits of one kind of record in one console, best match first. */
+export type GlobalSearchGroup = {
+  __typename?: 'GlobalSearchGroup';
+  /** Heading translation key suffix: shell.globalSearch.entity followed by the entity key. */
+  entity_key: Scalars['String']['output'];
+  /** English heading, shown when the key has no translation. */
+  entity_label: Scalars['String']['output'];
+  hits: Array<GlobalSearchHit>;
+  portal: Scalars['String']['output'];
+  portal_name: Scalars['String']['output'];
+  provider: Scalars['String']['output'];
+  /** How many records of this kind matched in all, not just the ones listed. */
+  total: Scalars['Int']['output'];
+};
+
+/** One record the header search found, and where it opens. */
+export type GlobalSearchHit = {
+  __typename?: 'GlobalSearchHit';
+  id: Scalars['ID']['output'];
+  /** Page inside that console, starting with a slash. */
+  path: Scalars['String']['output'];
+  /** PORTAL_REGISTRY key of the console it opens in. */
+  portal: Scalars['String']['output'];
+  /** The provider that found it, written as portal.entity, and the key of its group. */
+  provider: Scalars['String']['output'];
+  /** One line that tells two similar records apart. */
+  subtitle?: Maybe<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+  /** The full address: the console's own address plus the path. */
+  url: Scalars['String']['output'];
+};
+
+export type GlobalSearchResult = {
+  __typename?: 'GlobalSearchResult';
+  /** Kinds that failed or timed out; the box says some sources did not answer. */
+  failed: Scalars['Int']['output'];
+  groups: Array<GlobalSearchGroup>;
+  /** How many kinds of record the person's roles open, so were searched. */
+  searched: Scalars['Int']['output'];
+  /** Kinds of record their roles refuse (counted so the page can say so, never listed). */
+  skipped: Scalars['Int']['output'];
+  /** The text that was searched, cleaned. */
+  text: Scalars['String']['output'];
 };
 
 /** Whether Duncit can read Google Analytics' reports, and as whom. Never the key itself. */
@@ -26231,6 +26594,16 @@ export type LocationZoneInput = {
   zone_name: Scalars['String']['input'];
 };
 
+export type LogEngagementCallInput = {
+  /** 0 to 600. */
+  minutes?: InputMaybe<Scalars['Int']['input']>;
+  /** At most 1000 characters. */
+  notes?: InputMaybe<Scalars['String']['input']>;
+  /** CONNECTED, NO_ANSWER, BUSY, CALL_BACK, NOT_INTERESTED or WRONG_NUMBER. */
+  outcome: Scalars['String']['input'];
+  partner_id: Scalars['ID']['input'];
+};
+
 export type LogStoreRejectionInput = {
   /** Which app was rejected. Left out, the member app. */
   app?: InputMaybe<AppBuildApp>;
@@ -26588,6 +26961,8 @@ export type ManualTestCase = {
   actual_result: Scalars['String']['output'];
   assignee?: Maybe<ManualTestPerson>;
   assignee_id?: Maybe<Scalars['ID']['output']>;
+  /** Uploaded pictures and videos (http or https URLs), in the order added; empty when none. */
+  attachments: Array<Scalars['String']['output']>;
   column?: Maybe<ManualTestColumn>;
   column_id: Scalars['ID']['output'];
   created_at?: Maybe<Scalars['String']['output']>;
@@ -26625,6 +27000,8 @@ export type ManualTestCase = {
 export type ManualTestCaseInput = {
   actual_result?: InputMaybe<Scalars['String']['input']>;
   assignee_id?: InputMaybe<Scalars['ID']['input']>;
+  /** Uploaded pictures and videos (http or https URLs), at most 10. The whole list is replaced; null or [] clears it. */
+  attachments?: InputMaybe<Array<Scalars['String']['input']>>;
   column_id?: InputMaybe<Scalars['ID']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   /** Calendar day, yyyy-MM-dd. */
@@ -27911,7 +28288,7 @@ export type McpAuthorizationDecision = {
 /** What the consent page shows before the person approves an AI app. */
 export type McpAuthorizationRequest = {
   __typename?: 'McpAuthorizationRequest';
-  /** False when this account has no MCP role — it may only decline. */
+  /** False when this account may not use the connector asked for (no MCP role, and not that studio's partner) — it may only decline. */
   can_approve: Scalars['Boolean']['output'];
   client_name: Scalars['String']['output'];
   client_uri?: Maybe<Scalars['String']['output']>;
@@ -28714,6 +29091,8 @@ export type MobileAppAuditPage = {
 
 export type MobileAppPlatform = {
   __typename?: 'MobileAppPlatform';
+  /** Where this application is sold. The App Store is set to it on every release; Google Play's countries are only compared. */
+  availability: MobileAvailability;
   connection_checked_at?: Maybe<Scalars['String']['output']>;
   connection_checked_by: Scalars['String']['output'];
   connection_message: Scalars['String']['output'];
@@ -28740,6 +29119,11 @@ export type MobileAppPlatform = {
   /** Whether a key and an identifier are set. Not whether the store accepts them: test the connection for that. */
   store_configured: Scalars['Boolean']['output'];
 };
+
+/** Where an application is sold: India only (the default) or everywhere its store allows. */
+export type MobileAvailability =
+  | 'GLOBAL'
+  | 'INDIA';
 
 export type MobileBuildRef = {
   __typename?: 'MobileBuildRef';
@@ -29336,6 +29720,8 @@ export type Mutation = {
   approveVenue: Venue;
   /** Approve a refund: UPI goes back through the venue's Razorpay, cash comes out of the open till. */
   approveVenuePosRefund: VenuePosOrder;
+  /** The venue (never Duncit staff) approves one reply, which sends it to Google now. */
+  approveVenueReviewReply: VenueReviewReply;
   /** Owner approves a pending booking request — the pod goes live. round: the offer round read (refused when the terms changed since). */
   approveVenueSlotRequest: VenueSlot;
   /** Products portal: approve a partner warehouse so it goes live (usable for shipping). */
@@ -29521,6 +29907,8 @@ export type Mutation = {
   cancelMyMeeting: OnboardingMeeting;
   /** Buyer: withdraw a return nobody has decided yet. */
   cancelMyPodShopReturn: PodShopReturn;
+  /** Cancel a meeting the bot has not joined. */
+  cancelNotetakerMeeting: NotetakerMeeting;
   /**
    * Admin: cancel the pod and refund every attendee instead of replacing anyone.
    * Refunds are recorded against each payment; the money itself is returned by
@@ -29576,6 +29964,8 @@ export type Mutation = {
   checkTelephonyApps: TelephonyApps;
   /** Ask Razorpay about a waiting UPI payment. It is confirmed only on a capture of exactly the amount. */
   checkVenuePosUpiPayment: VenuePosPaymentResult;
+  /** Venue owner only: map a location of the connected Google account to this venue. */
+  chooseVenueGoogleLocation: VenueGoogleStatus;
   /** Owner or Venues console: note the plan picked. Nothing is switched on until it is paid for. */
   chooseVenuePlan: VenuePlanStatus;
   /** CI: a runner claims its shard of a dispatched run. */
@@ -29729,6 +30119,8 @@ export type Mutation = {
   connectEmailTemplateFragments: EmailFragmentConnectResult;
   /** Auth-required: link a Google account from Profile > Connected Accounts. */
   connectGoogleAccount: ConnectedAccounts;
+  /** The Google consent link that lets the bot read the caller's calendar (read only). */
+  connectNotetakerCalendar: Scalars['String']['output'];
   /** Draws an arrow from one step's exit to another step. */
   connectWorkflowNodes: Workflow;
   /** Mute or unmute yourself, hold or resume the lead, or end the call. Only the agent who placed the call may. */
@@ -29816,6 +30208,8 @@ export type Mutation = {
   createEmailTemplate: EmailTemplate;
   /** File a new claim. It starts PENDING and is worth nothing until Finance decides. */
   createEmployeeExpense: EmployeeExpense;
+  /** Engagement console: make a fixed Marketing audience of the selected partners' accounts. */
+  createEngagementAudience: EngagementAudienceResult;
   createEnvEntry: EnvEntry;
   createExpense: Expense;
   createExpenseOption: ExpenseOption;
@@ -29935,6 +30329,8 @@ export type Mutation = {
   /** Make a shared version of a finished export. It starts PRIVATE. */
   createVideoGenShare: VideoGenShare;
   createWaCampaignName: WaCampaignNameOption;
+  /** Website portal > Banners: add a top strip or a page banner. It is off until switched on. */
+  createWebsiteBanner: WebsiteBanner;
   /** A new draft. client_key makes a retry safe: the same key from the same person returns the same draft. */
   createWebsiteCampaign: WebsiteCampaign;
   createWebsiteContent: WebsiteContentItem;
@@ -30149,7 +30545,7 @@ export type Mutation = {
   deleteLegalDocument: Scalars['Boolean']['output'];
   deleteLocale: Scalars['Boolean']['output'];
   deleteLocation: Scalars['Boolean']['output'];
-  /** Delete a case with its comments. */
+  /** Delete a case with its comments and the pictures and videos uploaded to it (a file another case still shows stays). */
   deleteManualCase: Scalars['Boolean']['output'];
   /** The author, or a super admin. */
   deleteManualCaseComment: Scalars['Boolean']['output'];
@@ -30181,6 +30577,8 @@ export type Mutation = {
   deleteMyEcommBrand: Scalars['Boolean']['output'];
   deleteMyProductListing: Scalars['Boolean']['output'];
   deleteMyTutorialComment: Scalars['Boolean']['output'];
+  /** Delete the meeting with its audio, transcript and notes. */
+  deleteNotetakerMeeting: Scalars['Boolean']['output'];
   deleteNotification: Scalars['Boolean']['output'];
   /** Delete a look someone made. Built-in looks are archived instead. */
   deleteOccasionTheme: Scalars['Boolean']['output'];
@@ -30272,6 +30670,8 @@ export type Mutation = {
   deleteVenueChatMessage: Scalars['Boolean']['output'];
   /** Venue owner / venues console: delete a food coupon. Orders that used it keep their record of it. */
   deleteVenueFoodCoupon: Scalars['Boolean']['output'];
+  /** The venue (never Duncit staff) takes its reply off a Google review. */
+  deleteVenueGoogleReply: Scalars['Boolean']['output'];
   deleteVenueLead: Scalars['Boolean']['output'];
   deleteVenueSlot: Scalars['Boolean']['output'];
   /** Venue owner or a manager device: take a table off the floor plan. History stays; orders are untouched. */
@@ -30282,6 +30682,8 @@ export type Mutation = {
   deleteVideoGenShare: Scalars['Boolean']['output'];
   deleteWaCampaign: Scalars['Boolean']['output'];
   deleteWaCampaignName: Scalars['Boolean']['output'];
+  /** Website portal > Banners: delete it for good. What was counted for it stays. */
+  deleteWebsiteBanner: Scalars['Boolean']['output'];
   /** Deletes a draft that was never published and has no figures. */
   deleteWebsiteCampaignDraft: Scalars['Boolean']['output'];
   deleteWebsiteContent: Scalars['Boolean']['output'];
@@ -30344,8 +30746,12 @@ export type Mutation = {
   disconnectGoogleDriveAccount: Scalars['Boolean']['output'];
   /** Tech portal only: forget the mailbox. Tickets it already opened stay. */
   disconnectMailAutomationAccount: Scalars['Boolean']['output'];
+  /** Disconnect the caller's Google Calendar: the access is revoked at Google and auto-join stops in every console. */
+  disconnectNotetakerCalendar: Scalars['Boolean']['output'];
   /** Remove the account, its tokens and everything read from it; the network is asked to forget the token too. */
   disconnectSocialAccount: Scalars['Boolean']['output'];
+  /** Venue owner only: forget the Google account and withdraw Duncit's access. Replies already on Google stay. */
+  disconnectVenueGoogle: VenueGoogleStatus;
   disconnectWorkflowNodes: Workflow;
   /** Record that the signed-in user closed this popup, so it never returns. */
   dismissAppPopup: Scalars['Boolean']['output'];
@@ -30370,6 +30776,8 @@ export type Mutation = {
   draftIgLeadMessage: IgLead;
   /** Claude drafts the step's text, for one lead when lead_id is given. Nothing is saved. */
   draftSequenceStep: OutreachDraft;
+  /** AI: draft a reply to one Google review into the approval queue. Sends nothing to Google. */
+  draftVenueReviewReply: VenueReviewReply;
   dummyCheckout: Payment;
   /** Gift card purchase via the dummy gateway. */
   dummyGiftCardCheckout: Payment;
@@ -30426,6 +30834,24 @@ export type Mutation = {
   /** Email the ticket transcript to an address (defaults to a .docx attachment). */
   emailTicketTranscript: Scalars['Boolean']['output'];
   emailVenueLeadContact: LeadContactActionResult;
+  /** Add a Tech portal SMTP sender to the warm-up; it starts paused. Refused when its address is already a pool mailbox or the pool has 100 mailboxes. */
+  emailWarmupAddSmtpSender: WarmupMailbox;
+  /** Check a sending domain's DNS and blocklists now. */
+  emailWarmupCheckDomain: WarmupDomainHealth;
+  /** Google's consent screen for a pool mailbox; open it in the browser. */
+  emailWarmupConnectUrl: Scalars['String']['output'];
+  /** A new tag for new mail; mail already sent keeps its own. */
+  emailWarmupRegenerateTag: WarmupSettings;
+  /** Remove a mailbox and its warm-up history; a Gmail mailbox's Google grant is withdrawn. */
+  emailWarmupRemoveMailbox: Scalars['Boolean']['output'];
+  /** Run the warm-up engine once now (send what is due, check the inboxes, refresh health). */
+  emailWarmupRunNow: Scalars['Int']['output'];
+  /** Start or pause warm-up for one mailbox. A mailbox whose Google grant failed must be reconnected before it can start. */
+  emailWarmupSetEnabled: WarmupMailbox;
+  /** Set one mailbox's own daily cap and reply rate; null for either uses the settings' value. */
+  emailWarmupUpdateCaps: WarmupMailbox;
+  /** Save the warm-up schedule and limits for every mailbox; each value is checked against its allowed range. */
+  emailWarmupUpdateSettings: WarmupSettings;
   /** Stops all collection and capture on every app at once. */
   emergencyDisableClickstream: ClickstreamConfig;
   /** Turn the public link on. regenerate mints a new token and kills the old link. */
@@ -30690,6 +31116,8 @@ export type Mutation = {
    * @deprecated Recurring pods are retired.
    */
   joinFreePodDates: PodSeriesJoinResult;
+  /** Send the bot now to a scheduled meeting. */
+  joinNotetakerNow: NotetakerMeeting;
   /**
    * Open a virtual pod's meeting as a joined member.
    *
@@ -30735,6 +31163,8 @@ export type Mutation = {
   lockEnvAccess: EnvAccessStatus;
   /** Record a call made or taken on the phone's own SIM against a lead, once per client_call_id. CRM staff only. */
   logCrmDeviceCall: CommunicationLog;
+  /** Engagement console: log a call made to a partner, with how it went. */
+  logEngagementCall: UserContactAction;
   /**
    * Record a rejection the store's API could not report, with the reviewer's
    * words. The advice is written at once and the notices go out. Tech/Super
@@ -31088,6 +31518,12 @@ export type Mutation = {
   recordShortLinkJourney: Scalars['Boolean']['output'];
   /** Record a message a person sent by hand in the network's own app. Nothing is sent. */
   recordSocialFollowerMessage: SocialFollowerSend;
+  /**
+   * Record that a person made one of Google Play's App content declarations (content rating, data safety, Advertising ID)
+   * in the Play Console, or take that back. Play has no API for them, so the server only keeps the person's word.
+   * Human only: never an assistant. Tech/Super admin only.
+   */
+  recordStoreDeclaration: StoreChecklist;
   /** Record that the signed-in viewer opened this story; idempotent (Bugs 2 & 4). */
   recordStoryView: Post;
   /** The video started playing. Counted once a day per member. */
@@ -31103,6 +31539,8 @@ export type Mutation = {
   recordVenuePosCardPayment: VenuePosPaymentResult;
   /** Record cash taken at the counter; the change is worked out on the server. */
   recordVenuePosCashPayment: VenuePosPaymentResult;
+  /** Public: count a press of the Google or the Duncit feedback button on a review link. */
+  recordVenueReviewClick: Scalars['Boolean']['output'];
   recordWatchVideo: Scalars['Boolean']['output'];
   /** Counts what a page showed. Sent by the websites, only for visitors who allowed analytics. */
   recordWebsiteExperienceEvents: Scalars['Boolean']['output'];
@@ -31125,6 +31563,8 @@ export type Mutation = {
   refreshBankVerification: Verification;
   /** Read a Vobiz call's cost again from its call record (it is read automatically after each call). Returns the updated log. */
   refreshCrmCallCost?: Maybe<CommunicationLog>;
+  /** Engagement console: re-read every partner's numbers now. Returns how many rows were written. */
+  refreshEngagementPartners: Scalars['Int']['output'];
   /** Pull the latest courier tracking for an order now. */
   refreshGiftCardOrderTracking: GiftCardAdminOrder;
   /** Ops: pull the latest tracking from ShipRocket. */
@@ -31152,6 +31592,8 @@ export type Mutation = {
   refundPaymentToSource: PaymentDetail;
   /** Goods checked: back in stock, and the buyer refunded through Razorpay. */
   refundPodShopReturn: PodShopReturn;
+  /** Write the AI notes again from the finished transcript, replacing the current ones. */
+  regenerateNotetakerNotes: NotetakerMeeting;
   /** Render one slide of a pod's carousel again. */
   regeneratePodBannerSlide: PodBannerSlide;
   /** Render a fresh carousel from the pod as it is now and put it on the waiting post (managers). */
@@ -31186,6 +31628,8 @@ export type Mutation = {
   rejectVenueCounterOffer: Scalars['Boolean']['output'];
   /** Turn a refund request down. No money moves. */
   rejectVenuePosRefund: VenuePosOrder;
+  /** Discard one reply waiting for approval. Nothing is sent to Google. */
+  rejectVenueReviewReply: VenueReviewReply;
   /** Rejoin a pod the caller previously backed out of — no payment, until the pod completes. */
   rejoinPod: PodMember;
   /** Finance: release an approved payroll for a pay date (today or up to 60 days ahead). Not by the person who approved it. Salaries are paid through RazorpayX on that day. */
@@ -31656,6 +32100,8 @@ export type Mutation = {
   retryHrPayrollPayout: HrPayrollLine;
   /** Run a failed or partly completed run again, through its own workflow. */
   retryMarketingRun: MarketingRun;
+  /** Try a failed meeting again: a failed join joins again, failed notes are made again. */
+  retryNotetakerMeeting: NotetakerMeeting;
   /** Sends a FAILED or DEAD delivery again now. */
   retryOnboardingDelivery: OnboardingDelivery;
   /**
@@ -31713,6 +32159,8 @@ export type Mutation = {
   reviewEmployeeTarget: EmployeeTarget;
   /** Approve (makes a yellow case refundable) or reject (closes the case and the ticket with the note). */
   reviewFailedPayment: FailedPaymentDetail;
+  /** Mark the notes reviewed. save_to_crm (CRM meetings linked to a lead) adds them to the lead's activity log. */
+  reviewNotetakerNotes: NotetakerMeeting;
   reviewPaymentReleaseRequest: PaymentReleaseRequest;
   reviewProductListing: InventoryProduct;
   /** A person approves or rejects. Never available to AI. */
@@ -31939,6 +32387,10 @@ export type Mutation = {
   saveVenueCameraSource: VenueCameraSource;
   /** Add or change a register: its name, place, the REGISTER device that runs it and its settings (manager approval, printer, card terminal). */
   saveVenueRegister: VenueRegister;
+  /** Venue owner, a manager device or Duncit staff: change the venue's reputation settings (review place, AI switch, brand voice, reply style, complaints). */
+  saveVenueReputationSettings: VenueReputationSettings;
+  /** Write or edit a reply into the approval queue. Sends nothing to Google. */
+  saveVenueReviewReply: VenueReviewReply;
   /** Add a counter or kitchen person, or change one's name, role or whether they are active. A PIN is set separately. */
   saveVenueStaffMember: VenueStaffMember;
   /** Venue owner or a manager device: add a table (no id) or change one. Status, QR and history are untouched. */
@@ -31959,6 +32411,8 @@ export type Mutation = {
   saveWorkflowGraph: Workflow;
   /** Record an exit. A past last working day exits now and removes the Employee console; otherwise notice is served. */
   scheduleHrEmployeeExit: HrEmployee;
+  /** Schedule the bot (or send it now when scheduled_at is left out). consent_confirmed must be true. */
+  scheduleNotetakerMeeting: NotetakerMeeting;
   /**
    * Promote one pod in one call (managers), choosing what the planner would
    * otherwise decide: at (ISO 8601, defaults to the settings' slot),
@@ -32173,6 +32627,12 @@ export type Mutation = {
   setMailPreferenceByToken: MailPreference;
   /** Move the lead to a stage. LOST needs a note; any note given is kept on the lead. */
   setMarketingLeadStage: MarketingLead;
+  /**
+   * Choose where an application is sold: India only or Global. The App Store is
+   * set to it on the next release; Google Play's API cannot change a live app's
+   * countries, so there it is only checked. Tech/Super admin only.
+   */
+  setMobileAvailability: MobileApp;
   /** Choose how the signed-in member is named in club WhatsApp attendee lists. */
   setMyAttendeeNameDisplay: AttendeeNameDisplay;
   /** Partner: enable or disable an own-brand pickup address. Disabling is refused while products ship from it or while it is the primary one. */
@@ -32209,6 +32669,8 @@ export type Mutation = {
    */
   setMyVenuePricingInclusion: VenuePricingInclusion;
   setMyWhatsappPreference: WaPreference;
+  /** Send the bot on its own to the caller's calendar meetings that have a Meet link, in this console. */
+  setNotetakerCalendarAutoJoin: NotetakerAvailability;
   /** Switch what every Duncit app wears: the house look, one pinned look, or the schedule. Takes effect on the next app load. */
   setOccasionLive: OccasionSettings;
   /** Set the dates a look goes live by itself (used while the live mode is SCHEDULE). */
@@ -32234,6 +32696,12 @@ export type Mutation = {
    */
   setPodHidden: Pod;
   setPodIdeaStatus: PodIdea;
+  /**
+   * Staff: mark a pod as a test event, or as a real one again. A test event is
+   * left out of the venue and club studio figures (Events conducted, Upcoming,
+   * Live now, totals). Bookings, payments and visibility are untouched.
+   */
+  setPodTestEvent: Pod;
   /**
    * Turn one console's header features on or off. Each flag is optional so a
    * single switch can be flipped without restating the other.
@@ -32315,6 +32783,8 @@ export type Mutation = {
   setVenueKotStatus: VenueKot;
   /** Venue owner, a manager device or Duncit staff: choose how live camera pictures may travel. Anyone watching follows it at once. Only the owner and manager devices can watch; Duncit staff cannot. */
   setVenueLiveMode: VenueLiveSettings;
+  /** Venues console: move a plan request along (contacted, converted, not interested) with an optional note. */
+  setVenuePlanRequestStatus: VenuePlanRequest;
   /**
    * The venue's venue-offer pricing switches — whether a price offered for it
    * already includes its GST and Duncit's commission. Each field sent is
@@ -32333,6 +32803,10 @@ export type Mutation = {
   setVenueTableZones: VenueCameraSource;
   /** PRIVATE at once. PUBLIC at once for a manager; for anyone else it waits for a manager in Approvals. */
   setVideoGenShareVisibility: VideoGenShare;
+  /** Website portal > Banners: show it on its websites, or take it off, within seconds. */
+  setWebsiteBannerEnabled: WebsiteBanner;
+  /** Website portal > Banners: 0 to 9999; higher shows first. */
+  setWebsiteBannerPriority: WebsiteBanner;
   /** Everybody gets this variant from now on; null runs the test again. A running campaign changes at once. */
   setWebsiteCampaignWinner: WebsiteCampaign;
   /** The emergency switch: off takes every campaign, or every occasion, off all four websites within a minute. Nothing is unpublished. */
@@ -32438,6 +32912,8 @@ export type Mutation = {
    * password does not belong there.
    */
   startE2eRun: E2eRunStart;
+  /** Engagement console: a recorded call through Duncit's line to the partner's own number. */
+  startEngagementCall: UserContactAction;
   /** Public (duncit.com): begin a response; returns its secret token. */
   startExternalSurvey: ExternalSurveySession;
   /** Google's consent screen for connecting (or reconnecting) a Google account. Open the returned link in a browser and sign in; the browser comes back to Marketing › Google Drive. */
@@ -32500,6 +32976,8 @@ export type Mutation = {
    */
   stopAdRequest: AdRequest;
   stopAskDuncitMessage: Scalars['Boolean']['output'];
+  /** Make the bot leave; what it recorded is transcribed. */
+  stopNotetakerMeeting: NotetakerMeeting;
   /** Finishes the file. It is READY once it has been measured and stored. */
   stopSimulatorRecording: SimulatorRecording;
   /** Ask a live run to stop. */
@@ -32694,11 +33172,15 @@ export type Mutation = {
   submitSurveyResponse: SurveyResponse;
   /** Leave a 1-5 satisfaction rating + optional comment on a resolved/closed ticket (owner-only, one-time). */
   submitTicketFeedback: Ticket;
+  /** Signed in: give or edit feedback on a pod at the venue the person checked in to. */
+  submitVenueFeedback: VenueFeedbackGiven;
   submitVenueFinal: Venue;
   /** Public: rate a served order. Once per order. */
   submitVenueFoodFeedback: VenueFoodOrder;
   /** Public. Registers (or refreshes) the venue's interest; spends the email proof and, when given, the phone proof. */
   submitVenueKitInterest: VenueKitSubmitResult;
+  /** Public, captcha-gated when signed out. The Contact for purchase form on duncit.com/solutions/plans: saves the request, tells the venues team on Slack and emails the visitor a confirmation. */
+  submitVenuePlanRequest: SubmitVenuePlanRequestResult;
   /** venue_id targets a specific editable (DRAFT/REJECTED) venue of the owner; omitted = current draft (created if needed). */
   submitVenueStep1: Venue;
   submitVenueStep2: Venue;
@@ -32721,6 +33203,10 @@ export type Mutation = {
   suggestSocialMessage: SocialReplySuggestion;
   /** Ask Claude for a draft reply. Nothing is sent: the person edits it and presses Send. */
   suggestSocialReply: SocialReplySuggestion;
+  /** AI: next steps for one complaint, for the venue's staff. */
+  suggestVenueComplaintResolution: Scalars['String']['output'];
+  /** AI: improvement ideas from the last 90 days of Duncit feedback. The same feedback answers from the saved result. */
+  suggestVenueImprovements: VenueAiText;
   /**
    * Generates (or regenerates) the AI summary of a CALL log from its transcript:
    * summary, key points, sentiment, outcome and follow-ups. A suggested
@@ -32757,12 +33243,19 @@ export type Mutation = {
   syncMyBrandPickupLocations: BrandPickupSync;
   /** Mirror the signed-in member's device cart so the reminder email knows what is waiting. An empty list clears it. */
   syncMyProductCart: Scalars['Boolean']['output'];
+  /** Read the caller's calendar now. Returns how many meetings were added. */
+  syncNotetakerCalendar: Scalars['Int']['output'];
   /** Read the models, prices, efforts and shutdown dates from OpenAI and the public price sources now. Switches, efforts and defaults are never changed by it. */
   syncOpenAiModels: OpenAiModelCatalog;
   /** Read the account now instead of waiting for the scheduler. */
   syncSocialAccount: SocialAccount;
   /** Points the named staging hosts at whatever production holds. Never writes production. */
   syncStagingDns: DnsSyncResult;
+  /**
+   * Upload the icon, feature graphic and screenshots kept in the repository (app/.../store) to the Store Listing, then
+   * send the listing to the store. Sends only real images: a missing set is reported, never generated. Tech/Super admin only.
+   */
+  syncStoreAssets: StoreAssetSync;
   /** Put one record in step with the CRM: link it, add it if the published quality score qualifies it, fill proven blanks. */
   syncStrategicCrm: StrategicCrmSync;
   /** Send the cash sales a register made offline. Each is applied once; card and UPI sales are refused. */
@@ -33009,6 +33502,8 @@ export type Mutation = {
   updateEmployeeTarget: EmployeeTarget;
   /** Change the month-end reminder window. Values outside the allowed range are clamped. */
   updateEmployeeTargetSettings: EmployeeTargetSettings;
+  /** Engagement console: change when a partner counts as inactive. */
+  updateEngagementSettings: EngagementSettings;
   /** Set how many times an entry of each category may be tested per window. */
   updateEnvAttemptSettings: EnvAttemptSettings;
   updateEnvEntry: EnvEntry;
@@ -33096,6 +33591,10 @@ export type Mutation = {
   updateMyProductSettings: InventoryProduct;
   updateMyProfile: User;
   updateMyProfileVisibility: User;
+  /** Correct the notes by hand: summary, decisions, action items (with done), blockers and follow-ups. */
+  updateNotetakerNotes: NotetakerMeeting;
+  /** Tech/Super admin only. */
+  updateNotetakerSettings: NotetakerSettings;
   /** Replace the occasional-icon windows (Marketing → Occasions → App icons). */
   updateOccasionalIcons: Array<OccasionalIcon>;
   updateOfficialStatus: OfficialStatus;
@@ -33153,7 +33652,7 @@ export type Mutation = {
   /**
    * Pick the Slack channel each event is announced to; an empty channel turns
    * that event off. Events left out keep their channel. Each channel must be one
-   * the Duncit bot can see. Support managers for SUPPORT, Finance managers for FINANCE.
+   * the Duncit bot can see. Support managers for SUPPORT, Finance managers for FINANCE, the Venues team for VENUES.
    */
   updateSlackAlertRoutes: SlackAlertSettings;
   /** Edit the text of a message the bot posted. */
@@ -33211,6 +33710,8 @@ export type Mutation = {
   updateUser: User;
   /** Save a venue's banner kit: its owner, or a Venues console editor. */
   updateVenueBannerKit: Venue;
+  /** Move a complaint (open, in progress, resolved), assign it to a staff member or add an internal note. */
+  updateVenueComplaint: VenueOwnerFeedback;
   /** Venue owner / venues console: edit a food coupon. */
   updateVenueFoodCoupon: VenueFoodCoupon;
   /** Super Admin: change the Venue Kit plan every surface shows. */
@@ -33235,6 +33736,8 @@ export type Mutation = {
   updateVideoGenShare: VideoGenShare;
   /** Change the rate card. Applies to sends made from now on — past sends keep the rate they froze. */
   updateWaPricing: WaPricing;
+  /** Website portal > Banners: save the whole banner. Its kind and tracking id never change. */
+  updateWebsiteBanner: WebsiteBanner;
   /** Saves the working copy. Visitors keep seeing the live one until it is published again. */
   updateWebsiteCampaign: WebsiteCampaign;
   updateWebsiteContent: WebsiteContentItem;
@@ -33294,6 +33797,8 @@ export type Mutation = {
   venueDecidePodSeries: PodSeriesDecisionResult;
   /** Public: a one-shot pass to upload one feedback photo for a served, not yet rated order. */
   venueFoodFeedbackUploadPass: ImagekitAuth;
+  /** Venue owner only: Google's sign-in page. The owner authorises Google themselves. */
+  venueGoogleConnectUrl: Scalars['String']['output'];
   /** The venue takes its slot back while the offer is still enrolling; the offer returns to venues' lists and the venue pays the Pod Settings penalty. */
   venueWithdrawAutoPod: AutoPod;
   /** Verify the 6-digit Aadhaar OTP: APPROVED when the UIDAI name matches the profile, otherwise PENDING for an admin. */
@@ -34066,6 +34571,13 @@ export type MutationApproveVenuePosRefundArgs = {
 };
 
 
+export type MutationApproveVenueReviewReplyArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  reply_id: Scalars['ID']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type MutationApproveVenueSlotRequestArgs = {
   round?: InputMaybe<Scalars['Int']['input']>;
   slot_id: Scalars['ID']['input'];
@@ -34454,6 +34966,11 @@ export type MutationCancelMyPodShopReturnArgs = {
 };
 
 
+export type MutationCancelNotetakerMeetingArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationCancelPodForChangeArgs = {
   reason: Scalars['String']['input'];
   request_id: Scalars['ID']['input'];
@@ -34595,6 +35112,12 @@ export type MutationCheckSocialPostsQualityArgs = {
 export type MutationCheckVenuePosUpiPaymentArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   input: CheckVenuePosUpiPaymentInput;
+};
+
+
+export type MutationChooseVenueGoogleLocationArgs = {
+  location_name: Scalars['String']['input'];
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -34824,6 +35347,11 @@ export type MutationConnectEmailTemplateFragmentsArgs = {
 
 export type MutationConnectGoogleAccountArgs = {
   input: GoogleAuthInput;
+};
+
+
+export type MutationConnectNotetakerCalendarArgs = {
+  source: NotetakerSource;
 };
 
 
@@ -35112,6 +35640,11 @@ export type MutationCreateEmailTemplateArgs = {
 
 export type MutationCreateEmployeeExpenseArgs = {
   input: EmployeeExpenseInput;
+};
+
+
+export type MutationCreateEngagementAudienceArgs = {
+  input: EngagementAudienceInput;
 };
 
 
@@ -35541,6 +36074,11 @@ export type MutationCreateVideoGenShareArgs = {
 
 export type MutationCreateWaCampaignNameArgs = {
   input: WaCampaignNameInput;
+};
+
+
+export type MutationCreateWebsiteBannerArgs = {
+  input: WebsiteBannerInput;
 };
 
 
@@ -36216,6 +36754,11 @@ export type MutationDeleteMyTutorialCommentArgs = {
 };
 
 
+export type MutationDeleteNotetakerMeetingArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteNotificationArgs = {
   notification_doc_id: Scalars['ID']['input'];
 };
@@ -36523,6 +37066,13 @@ export type MutationDeleteVenueFoodCouponArgs = {
 };
 
 
+export type MutationDeleteVenueGoogleReplyArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  review_name: Scalars['String']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteVenueLeadArgs = {
   id: Scalars['ID']['input'];
 };
@@ -36555,6 +37105,11 @@ export type MutationDeleteWaCampaignArgs = {
 
 
 export type MutationDeleteWaCampaignNameArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteWebsiteBannerArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -36675,6 +37230,11 @@ export type MutationDisconnectSocialAccountArgs = {
 };
 
 
+export type MutationDisconnectVenueGoogleArgs = {
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type MutationDisconnectWorkflowNodesArgs = {
   exit?: InputMaybe<Scalars['String']['input']>;
   source: Scalars['String']['input'];
@@ -36733,6 +37293,14 @@ export type MutationDraftSequenceStepArgs = {
   lead_id?: InputMaybe<Scalars['ID']['input']>;
   sequence_id: Scalars['ID']['input'];
   step_index: Scalars['Int']['input'];
+};
+
+
+export type MutationDraftVenueReviewReplyArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  review_name: Scalars['String']['input'];
+  style?: InputMaybe<VenueReplyStyle>;
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -36925,6 +37493,43 @@ export type MutationEmailVenueLeadContactArgs = {
   id: Scalars['ID']['input'];
   provider_id?: InputMaybe<Scalars['ID']['input']>;
   subject: Scalars['String']['input'];
+};
+
+
+export type MutationEmailWarmupAddSmtpSenderArgs = {
+  provider_id: Scalars['ID']['input'];
+};
+
+
+export type MutationEmailWarmupCheckDomainArgs = {
+  domain: Scalars['String']['input'];
+};
+
+
+export type MutationEmailWarmupConnectUrlArgs = {
+  login_hint?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationEmailWarmupRemoveMailboxArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationEmailWarmupSetEnabledArgs = {
+  enabled: Scalars['Boolean']['input'];
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationEmailWarmupUpdateCapsArgs = {
+  id: Scalars['ID']['input'];
+  input: WarmupMailboxCapsInput;
+};
+
+
+export type MutationEmailWarmupUpdateSettingsArgs = {
+  input: WarmupSettingsInput;
 };
 
 
@@ -37516,6 +38121,11 @@ export type MutationJoinFreePodDatesArgs = {
 };
 
 
+export type MutationJoinNotetakerNowArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationJoinPodMeetingArgs = {
   pod_doc_id: Scalars['ID']['input'];
 };
@@ -37560,6 +38170,11 @@ export type MutationLinkGoogleAccountArgs = {
 
 export type MutationLogCrmDeviceCallArgs = {
   input: CrmDeviceCallInput;
+};
+
+
+export type MutationLogEngagementCallArgs = {
+  input: LogEngagementCallInput;
 };
 
 
@@ -38300,6 +38915,14 @@ export type MutationRecordSocialFollowerMessageArgs = {
 };
 
 
+export type MutationRecordStoreDeclarationArgs = {
+  ad_id?: InputMaybe<AdIdAnswer>;
+  app: AppBuildApp;
+  done?: Scalars['Boolean']['input'];
+  key: StoreDeclarationKey;
+};
+
+
 export type MutationRecordStoryViewArgs = {
   post_doc_id: Scalars['ID']['input'];
 };
@@ -38342,6 +38965,13 @@ export type MutationRecordVenuePosCardPaymentArgs = {
 export type MutationRecordVenuePosCashPaymentArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   input: RecordVenuePosCashPaymentInput;
+};
+
+
+export type MutationRecordVenueReviewClickArgs = {
+  src?: InputMaybe<Scalars['String']['input']>;
+  target: VenueReviewTarget;
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -38441,6 +39071,11 @@ export type MutationRefundPaymentToSourceArgs = {
 
 
 export type MutationRefundPodShopReturnArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationRegenerateNotetakerNotesArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -38549,6 +39184,13 @@ export type MutationRejectVenueCounterOfferArgs = {
 export type MutationRejectVenuePosRefundArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   input: RejectVenuePosRefundInput;
+};
+
+
+export type MutationRejectVenueReviewReplyArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  reply_id: Scalars['ID']['input'];
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -39439,6 +40081,11 @@ export type MutationRetryMarketingRunArgs = {
 };
 
 
+export type MutationRetryNotetakerMeetingArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationRetryOnboardingDeliveryArgs = {
   id: Scalars['ID']['input'];
 };
@@ -39596,6 +40243,12 @@ export type MutationReviewFailedPaymentArgs = {
   client_request_id?: InputMaybe<Scalars['String']['input']>;
   decision: FailedPaymentReviewDecision;
   note: Scalars['String']['input'];
+};
+
+
+export type MutationReviewNotetakerNotesArgs = {
+  id: Scalars['ID']['input'];
+  save_to_crm: Scalars['Boolean']['input'];
 };
 
 
@@ -40134,6 +40787,21 @@ export type MutationSaveVenueRegisterArgs = {
 };
 
 
+export type MutationSaveVenueReputationSettingsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: VenueReputationSettingsInput;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSaveVenueReviewReplyArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  review_name: Scalars['String']['input'];
+  text: Scalars['String']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type MutationSaveVenueStaffMemberArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   input: SaveVenueStaffMemberInput;
@@ -40181,6 +40849,11 @@ export type MutationSaveWorkflowGraphArgs = {
 export type MutationScheduleHrEmployeeExitArgs = {
   id: Scalars['ID']['input'];
   input: HrExitInput;
+};
+
+
+export type MutationScheduleNotetakerMeetingArgs = {
+  input: NotetakerScheduleInput;
 };
 
 
@@ -40748,6 +41421,13 @@ export type MutationSetMarketingLeadStageArgs = {
 };
 
 
+export type MutationSetMobileAvailabilityArgs = {
+  app: AppBuildApp;
+  availability: MobileAvailability;
+  platform: AppBuildPlatform;
+};
+
+
 export type MutationSetMyAttendeeNameDisplayArgs = {
   display: AttendeeNameDisplay;
 };
@@ -40819,6 +41499,12 @@ export type MutationSetMyVenuePricingInclusionArgs = {
 export type MutationSetMyWhatsappPreferenceArgs = {
   category: Scalars['String']['input'];
   enabled: Scalars['Boolean']['input'];
+};
+
+
+export type MutationSetNotetakerCalendarAutoJoinArgs = {
+  enabled: Scalars['Boolean']['input'];
+  source: NotetakerSource;
 };
 
 
@@ -40896,6 +41582,12 @@ export type MutationSetPodHiddenArgs = {
 export type MutationSetPodIdeaStatusArgs = {
   pod_idea_doc_id: Scalars['ID']['input'];
   status: PodIdeaStatus;
+};
+
+
+export type MutationSetPodTestEventArgs = {
+  is_test: Scalars['Boolean']['input'];
+  pod_doc_id: Scalars['ID']['input'];
 };
 
 
@@ -41158,6 +41850,11 @@ export type MutationSetVenueLiveModeArgs = {
 };
 
 
+export type MutationSetVenuePlanRequestStatusArgs = {
+  input: VenuePlanRequestStatusInput;
+};
+
+
 export type MutationSetVenuePricingInclusionArgs = {
   input: VenuePricingInclusionInput;
   venue_doc_id: Scalars['ID']['input'];
@@ -41194,6 +41891,18 @@ export type MutationSetVenueTableZonesArgs = {
 export type MutationSetVideoGenShareVisibilityArgs = {
   id: Scalars['ID']['input'];
   visibility: VideoGenVisibility;
+};
+
+
+export type MutationSetWebsiteBannerEnabledArgs = {
+  enabled: Scalars['Boolean']['input'];
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetWebsiteBannerPriorityArgs = {
+  id: Scalars['ID']['input'];
+  priority: Scalars['Int']['input'];
 };
 
 
@@ -41427,6 +42136,12 @@ export type MutationStartE2eRunArgs = {
 };
 
 
+export type MutationStartEngagementCallArgs = {
+  notes?: InputMaybe<Scalars['String']['input']>;
+  partner_id: Scalars['ID']['input'];
+};
+
+
 export type MutationStartExternalSurveyArgs = {
   input: StartExternalSurveyInput;
 };
@@ -41521,6 +42236,11 @@ export type MutationStopAdRequestArgs = {
 
 export type MutationStopAskDuncitMessageArgs = {
   message_id: Scalars['ID']['input'];
+};
+
+
+export type MutationStopNotetakerMeetingArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -42136,6 +42856,11 @@ export type MutationSubmitTicketFeedbackArgs = {
 };
 
 
+export type MutationSubmitVenueFeedbackArgs = {
+  input: VenueFeedbackInput;
+};
+
+
 export type MutationSubmitVenueFinalArgs = {
   venue_id?: InputMaybe<Scalars['ID']['input']>;
 };
@@ -42148,6 +42873,11 @@ export type MutationSubmitVenueFoodFeedbackArgs = {
 
 export type MutationSubmitVenueKitInterestArgs = {
   input: VenueKitInterestInput;
+};
+
+
+export type MutationSubmitVenuePlanRequestArgs = {
+  input: SubmitVenuePlanRequestInput;
 };
 
 
@@ -42208,6 +42938,19 @@ export type MutationSuggestSocialReplyArgs = {
 };
 
 
+export type MutationSuggestVenueComplaintResolutionArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  feedback_id: Scalars['ID']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSuggestVenueImprovementsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type MutationSummarizeCommunicationLogArgs = {
   id: Scalars['ID']['input'];
 };
@@ -42265,6 +43008,11 @@ export type MutationSyncMyProductCartArgs = {
 };
 
 
+export type MutationSyncNotetakerCalendarArgs = {
+  source: NotetakerSource;
+};
+
+
 export type MutationSyncSocialAccountArgs = {
   id: Scalars['ID']['input'];
 };
@@ -42272,6 +43020,13 @@ export type MutationSyncSocialAccountArgs = {
 
 export type MutationSyncStagingDnsArgs = {
   ids: Array<Scalars['String']['input']>;
+};
+
+
+export type MutationSyncStoreAssetsArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
+  send?: Scalars['Boolean']['input'];
 };
 
 
@@ -43035,6 +43790,11 @@ export type MutationUpdateEmployeeTargetSettingsArgs = {
 };
 
 
+export type MutationUpdateEngagementSettingsArgs = {
+  input: EngagementSettingsInput;
+};
+
+
 export type MutationUpdateEnvAttemptSettingsArgs = {
   input: EnvAttemptSettingsInput;
 };
@@ -43364,6 +44124,17 @@ export type MutationUpdateMyProfileArgs = {
 
 export type MutationUpdateMyProfileVisibilityArgs = {
   visibility: ProfileVisibility;
+};
+
+
+export type MutationUpdateNotetakerNotesArgs = {
+  id: Scalars['ID']['input'];
+  notes: NotetakerNotesInput;
+};
+
+
+export type MutationUpdateNotetakerSettingsArgs = {
+  input: NotetakerSettingsInput;
 };
 
 
@@ -43767,6 +44538,14 @@ export type MutationUpdateVenueBannerKitArgs = {
 };
 
 
+export type MutationUpdateVenueComplaintArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  feedback_id: Scalars['ID']['input'];
+  input: VenueComplaintInput;
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type MutationUpdateVenueFoodCouponArgs = {
   coupon_id: Scalars['ID']['input'];
   input: UpdateVenueFoodCouponInput;
@@ -43844,6 +44623,12 @@ export type MutationUpdateVideoGenShareArgs = {
 
 export type MutationUpdateWaPricingArgs = {
   input: UpdateWaPricingInput;
+};
+
+
+export type MutationUpdateWebsiteBannerArgs = {
+  id: Scalars['ID']['input'];
+  input: WebsiteBannerInput;
 };
 
 
@@ -44034,6 +44819,12 @@ export type MutationVenueDecidePodSeriesArgs = {
 export type MutationVenueFoodFeedbackUploadPassArgs = {
   access_key?: InputMaybe<Scalars['String']['input']>;
   order_id: Scalars['ID']['input'];
+};
+
+
+export type MutationVenueGoogleConnectUrlArgs = {
+  login_hint?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -44599,6 +45390,14 @@ export type MyReferral = {
   share_message: Scalars['String']['output'];
 };
 
+export type MyVenueFeedback = {
+  __typename?: 'MyVenueFeedback';
+  categories: Array<VenueFeedbackCategory>;
+  eligible: Array<VenueFeedbackEligible>;
+  given: Array<VenueFeedbackGiven>;
+  venue_id: Scalars['ID']['output'];
+};
+
 /** Which of the caller's own food orders to list. */
 export type MyVenueFoodOrderScope =
   /** Paid and still with the kitchen, or placed within the last hour and still waiting for payment. */
@@ -44718,6 +45517,293 @@ export type NewsletterSubscriberTablePage = {
   page_size: Scalars['Int']['output'];
   rows: Array<NewsletterSubscriber>;
   total: Scalars['Int']['output'];
+};
+
+export type NotetakerActionItem = {
+  __typename?: 'NotetakerActionItem';
+  done: Scalars['Boolean']['output'];
+  /** Empty unless somebody in the meeting said when. */
+  due: Scalars['String']['output'];
+  /** Empty unless somebody in the meeting said who. */
+  owner: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+};
+
+export type NotetakerActionItemInput = {
+  done: Scalars['Boolean']['input'];
+  due: Scalars['String']['input'];
+  owner: Scalars['String']['input'];
+  text: Scalars['String']['input'];
+};
+
+/** What a console may do right now. */
+export type NotetakerAvailability = {
+  __typename?: 'NotetakerAvailability';
+  bot_name: Scalars['String']['output'];
+  calendar_auto_join: Scalars['Boolean']['output'];
+  calendar_connected: Scalars['Boolean']['output'];
+  calendar_email: Scalars['String']['output'];
+  /** The Notetaker switch in Tech and this console's switch are both on. */
+  enabled: Scalars['Boolean']['output'];
+  /** Why not, in plain words, when it is off. */
+  reason: Scalars['String']['output'];
+  /** Whether the caller sees everyone's meetings in this console or only their own (and their team's). */
+  sees_all: Scalars['Boolean']['output'];
+};
+
+/** The tabs of a meeting list: UPCOMING = scheduled or queued, LIVE = joining, waiting or recording, COMPLETED = processing or done, FAILED = failed or cancelled. */
+export type NotetakerBucket =
+  | 'COMPLETED'
+  | 'FAILED'
+  | 'LIVE'
+  | 'UPCOMING';
+
+export type NotetakerEvent = {
+  __typename?: 'NotetakerEvent';
+  /** SCHEDULED, CONSENT, JOIN, ADMITTED, LEFT, STOPPED, FAILED, RETRIED, NOTES_EDITED, REVIEWED, SAVED_TO_CRM, CANCELLED… */
+  action: Scalars['String']['output'];
+  at: Scalars['String']['output'];
+  /** The person's name, or 'system'. */
+  by: Scalars['String']['output'];
+  note: Scalars['String']['output'];
+};
+
+export type NotetakerExportFormat =
+  | 'MARKDOWN'
+  | 'TEXT';
+
+/** The Tech console's view of the engine. */
+export type NotetakerHealth = {
+  __typename?: 'NotetakerHealth';
+  /** AI notes spend today, in USD, from the OpenAI usage log (task notetaker.notes). */
+  ai_cost_today_usd: Scalars['Float']['output'];
+  checked_at: Scalars['String']['output'];
+  failed_today: Scalars['Int']['output'];
+  host_cpu_percent: Scalars['Float']['output'];
+  host_disk_free_gb: Scalars['Float']['output'];
+  host_memory_percent: Scalars['Float']['output'];
+  meetings_today: Scalars['Int']['output'];
+  pause_reason: Scalars['String']['output'];
+  /** New joins wait while this is true. */
+  paused: Scalars['Boolean']['output'];
+  queue: Array<NotetakerQueueCount>;
+  worker_active: Scalars['Int']['output'];
+  worker_configured: Scalars['Boolean']['output'];
+  worker_cpu_percent?: Maybe<Scalars['Float']['output']>;
+  worker_disk_free_gb?: Maybe<Scalars['Float']['output']>;
+  worker_error: Scalars['String']['output'];
+  worker_max: Scalars['Int']['output'];
+  worker_memory_percent?: Maybe<Scalars['Float']['output']>;
+  worker_reachable: Scalars['Boolean']['output'];
+};
+
+export type NotetakerLink = {
+  __typename?: 'NotetakerLink';
+  entity_id: Scalars['ID']['output'];
+  /** For CRM_LEAD the CrmEntityType (VENUE, HOST, ECOMM, PROSPECT…); empty for ONBOARDING_MEETING. */
+  entity_type: Scalars['String']['output'];
+  kind: NotetakerLinkKind;
+  /** The record's name when the meeting was linked. */
+  label: Scalars['String']['output'];
+};
+
+/** What a meeting is about, when it is about one record. */
+export type NotetakerLinkKind =
+  | 'CRM_LEAD'
+  | 'ONBOARDING_MEETING';
+
+export type NotetakerMeeting = {
+  __typename?: 'NotetakerMeeting';
+  admitted_at?: Maybe<Scalars['String']['output']>;
+  auto_join: Scalars['Boolean']['output'];
+  /** The name the bot joined under. */
+  bot_name: Scalars['String']['output'];
+  calendar_event_id: Scalars['String']['output'];
+  consent_confirmed_at?: Maybe<Scalars['String']['output']>;
+  /** Who confirmed the people in the meeting know it is recorded. */
+  consent_confirmed_by: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  /** The CRM activity the reviewed notes were saved as. */
+  crm_activity_id: Scalars['String']['output'];
+  /** Seconds the bot recorded. */
+  duration_seconds?: Maybe<Scalars['Int']['output']>;
+  ended_at?: Maybe<Scalars['String']['output']>;
+  events: Array<NotetakerEvent>;
+  /** Why it failed, in plain words. Empty unless FAILED. */
+  failure_reason: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** auto, mixed (Hindi + English), hi or en. */
+  language: Scalars['String']['output'];
+  link?: Maybe<NotetakerLink>;
+  meeting_url: Scalars['String']['output'];
+  notes?: Maybe<NotetakerNotes>;
+  notes_error: Scalars['String']['output'];
+  notes_status: NotetakerNotesStatus;
+  owner_id: Scalars['ID']['output'];
+  owner_name: Scalars['String']['output'];
+  /** People in the call the last time the bot looked, itself not counted. Null when Meet did not show it. */
+  participants?: Maybe<Scalars['Int']['output']>;
+  reviewed_at?: Maybe<Scalars['String']['output']>;
+  reviewed_by: Scalars['String']['output'];
+  scheduled_at?: Maybe<Scalars['String']['output']>;
+  segments_done: Scalars['Int']['output'];
+  segments_total: Scalars['Int']['output'];
+  source: NotetakerSource;
+  started_at?: Maybe<Scalars['String']['output']>;
+  status: NotetakerStatus;
+  title: Scalars['String']['output'];
+  transcript_ready: Scalars['Boolean']['output'];
+};
+
+export type NotetakerMeetingPage = {
+  __typename?: 'NotetakerMeetingPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<NotetakerMeeting>;
+  total: Scalars['Int']['output'];
+};
+
+/** Structured notes. Every list is empty when nobody said such a thing; nothing is invented. */
+export type NotetakerNotes = {
+  __typename?: 'NotetakerNotes';
+  action_items: Array<NotetakerActionItem>;
+  blockers: Array<Scalars['String']['output']>;
+  commitments: Array<Scalars['String']['output']>;
+  /** Employee standups: work people said they finished. */
+  completed_work: Array<Scalars['String']['output']>;
+  decisions: Array<Scalars['String']['output']>;
+  follow_ups: Array<Scalars['String']['output']>;
+  objections: Array<Scalars['String']['output']>;
+  /** Employee standups: measurable outputs people stated. */
+  outputs: Array<Scalars['String']['output']>;
+  requirements: Array<Scalars['String']['output']>;
+  summary: Scalars['String']['output'];
+};
+
+export type NotetakerNotesInput = {
+  action_items: Array<NotetakerActionItemInput>;
+  blockers: Array<Scalars['String']['input']>;
+  commitments: Array<Scalars['String']['input']>;
+  completed_work: Array<Scalars['String']['input']>;
+  decisions: Array<Scalars['String']['input']>;
+  follow_ups: Array<Scalars['String']['input']>;
+  objections: Array<Scalars['String']['input']>;
+  outputs: Array<Scalars['String']['input']>;
+  requirements: Array<Scalars['String']['input']>;
+  summary: Scalars['String']['input'];
+};
+
+/** Where the AI notes are. */
+export type NotetakerNotesStatus =
+  | 'FAILED'
+  | 'GENERATING'
+  | 'NONE'
+  | 'READY';
+
+export type NotetakerQueueCount = {
+  __typename?: 'NotetakerQueueCount';
+  count: Scalars['Int']['output'];
+  status: NotetakerStatus;
+};
+
+export type NotetakerScheduleInput = {
+  /** Join on its own at scheduled_at. Off = it waits for Join now. */
+  auto_join?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Must be true: the person confirms everyone in the meeting is told it is recorded. */
+  consent_confirmed: Scalars['Boolean']['input'];
+  /** auto, mixed, hi or en. Left out: the Tech default. */
+  language?: InputMaybe<Scalars['String']['input']>;
+  link_entity_id?: InputMaybe<Scalars['ID']['input']>;
+  /** CRM_LEAD: the CrmEntityType. */
+  link_entity_type?: InputMaybe<Scalars['String']['input']>;
+  link_kind?: InputMaybe<NotetakerLinkKind>;
+  /** A Google Meet link: https://meet.google.com/abc-defg-hij */
+  meeting_url: Scalars['String']['input'];
+  /** ISO 8601. Left out or in the past: join now. */
+  scheduled_at?: InputMaybe<Scalars['String']['input']>;
+  source: NotetakerSource;
+  title: Scalars['String']['input'];
+};
+
+export type NotetakerSettings = {
+  __typename?: 'NotetakerSettings';
+  /** Alone this long (or the meeting ended) and the bot leaves. */
+  alone_minutes: Scalars['Int']['output'];
+  /** Audio is deleted this many hours after it is transcribed (0 = at once). */
+  audio_retention_hours: Scalars['Int']['output'];
+  /** The chat line the bot posts once admitted, so everyone knows it records. */
+  consent_message: Scalars['String']['output'];
+  default_language: Scalars['String']['output'];
+  enabled: Scalars['Boolean']['output'];
+  max_concurrent: Scalars['Int']['output'];
+  max_minutes: Scalars['Int']['output'];
+  max_queue: Scalars['Int']['output'];
+  min_free_disk_gb: Scalars['Int']['output'];
+  pause_cpu_percent: Scalars['Int']['output'];
+  pause_memory_percent: Scalars['Int']['output'];
+  segment_seconds: Scalars['Int']['output'];
+  sources: Array<NotetakerSourceSetting>;
+  /** Transcripts and notes are deleted after this many days (0 = kept). */
+  transcript_retention_days: Scalars['Int']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type NotetakerSettingsInput = {
+  alone_minutes: Scalars['Int']['input'];
+  audio_retention_hours: Scalars['Int']['input'];
+  consent_message: Scalars['String']['input'];
+  default_language: Scalars['String']['input'];
+  enabled: Scalars['Boolean']['input'];
+  max_concurrent: Scalars['Int']['input'];
+  max_minutes: Scalars['Int']['input'];
+  max_queue: Scalars['Int']['input'];
+  min_free_disk_gb: Scalars['Int']['input'];
+  pause_cpu_percent: Scalars['Int']['input'];
+  pause_memory_percent: Scalars['Int']['input'];
+  segment_seconds: Scalars['Int']['input'];
+  sources: Array<NotetakerSourceSettingInput>;
+  transcript_retention_days: Scalars['Int']['input'];
+};
+
+/** Which console a meeting belongs to. Each console sees only its own. */
+export type NotetakerSource =
+  | 'AI'
+  | 'CRM'
+  | 'EMPLOYEE'
+  | 'ONBOARDING';
+
+export type NotetakerSourceSetting = {
+  __typename?: 'NotetakerSourceSetting';
+  bot_name: Scalars['String']['output'];
+  enabled: Scalars['Boolean']['output'];
+  source: NotetakerSource;
+};
+
+export type NotetakerSourceSettingInput = {
+  bot_name: Scalars['String']['input'];
+  enabled: Scalars['Boolean']['input'];
+  source: NotetakerSource;
+};
+
+/** Where a meeting is. RECORDING starts only after the host admitted the bot. */
+export type NotetakerStatus =
+  | 'CANCELLED'
+  | 'COMPLETED'
+  | 'FAILED'
+  | 'JOINING'
+  | 'PROCESSING'
+  | 'QUEUED'
+  | 'RECORDING'
+  | 'SCHEDULED'
+  | 'WAITING_ADMISSION';
+
+export type NotetakerTranscriptLine = {
+  __typename?: 'NotetakerTranscriptLine';
+  end_ms: Scalars['Int']['output'];
+  /** Empty when the speaker is not known; never guessed. */
+  speaker: Scalars['String']['output'];
+  start_ms: Scalars['Int']['output'];
+  text: Scalars['String']['output'];
 };
 
 export type Notification = {
@@ -46852,6 +47938,7 @@ export type PartnerDashboardMetrics = {
   /** Count of upcoming availability slots the venue owner has published (venue section). */
   added_slots: Scalars['Int']['output'];
   host_earning: Scalars['Float']['output'];
+  /** Pods dated in the range. In the venue section: only events really conducted (completed, approved, not a test event), and its trend counts the same ones. */
   number_of_pods: Scalars['Int']['output'];
   pods_earning: Scalars['Float']['output'];
   product_earning: Scalars['Float']['output'];
@@ -46944,6 +48031,27 @@ export type PartnerIntegrationInput = {
   label: Scalars['String']['input'];
   razorpay?: InputMaybe<BrandRazorpayInput>;
   shiprocket?: InputMaybe<BrandShiprocketInput>;
+};
+
+/** A partner studio's own MCP connector, as the Partners app lists it. A partner connects an AI app to it without an MCP role. */
+export type PartnerMcpConnector = {
+  __typename?: 'PartnerMcpConnector';
+  /** Whether this person can connect an AI app to it now. */
+  accessible: Scalars['Boolean']['output'];
+  /** The tool categories it serves. */
+  categories: Array<Scalars['String']['output']>;
+  /** venue-studio, host-studio, club-studio or brand-studio. */
+  key: Scalars['String']['output'];
+  /** The studio's name, e.g. Venue Studio. */
+  label: Scalars['String']['output'];
+  /** Why not, when accessible is false: NO_ROLE (not this kind of partner), FLAG (switched off by Duncit) or PLAN (no venue of theirs on a plan that includes it). Null when accessible. */
+  locked_reason?: Maybe<Scalars['String']['output']>;
+  /** The partner role that opens it: VENUE_OWNER, HOST, CLUB_ADMIN or ECOMM_MANAGER. */
+  role: Scalars['String']['output'];
+  /** Tools this person would see on it with a read & write connection; 0 without the role. */
+  tool_count: Scalars['Int']['output'];
+  /** The connector URL to add to the AI app (Claude, ChatGPT…). */
+  url: Scalars['String']['output'];
 };
 
 /** One of the partner's products, as the E-Commerce Brand Dashboard's performance chart plots it. */
@@ -48401,6 +49509,8 @@ export type Pod = {
    * bookings already made stand, the pod is simply no longer offered.
    */
   is_hidden: Scalars['Boolean']['output'];
+  /** Staff marked this pod as a test event: business figures leave it out. Not the same as hidden. */
+  is_test: Scalars['Boolean']['output'];
   like_count: Scalars['Int']['output'];
   liked_by_me: Scalars['Boolean']['output'];
   /** Users who liked this pod — powers the 'who liked' list (explore item 8). */
@@ -50011,6 +51121,8 @@ export type PodFilterInput = {
   has_reel?: InputMaybe<Scalars['Boolean']['input']>;
   host_user_id?: InputMaybe<Scalars['ID']['input']>;
   is_active?: InputMaybe<Scalars['Boolean']['input']>;
+  /** true: only test events. false: leave test events out. Omitted: both. */
+  is_test?: InputMaybe<Scalars['Boolean']['input']>;
   location_id?: InputMaybe<Scalars['ID']['input']>;
   search?: InputMaybe<Scalars['String']['input']>;
   venue_id?: InputMaybe<Scalars['ID']['input']>;
@@ -54363,6 +55475,18 @@ export type Query = {
   emailTemplates: Array<EmailTemplate>;
   /** Admin › Email Validations › Logs: every validation every console ran. */
   emailValidationsTable: EmailValidationTablePage;
+  /** Email warm-up dashboard: pool counts, the last 7 days of placement and outcomes, mail per day for the chart (days, default 14, at most 90) and each sending domain's health. */
+  emailWarmupDashboard: WarmupDashboard;
+  /** The warm-up mailboxes (Gmail pool and SMTP senders) as a table page: status, health, day, today's quota and the last 7 days' counts. */
+  emailWarmupMailboxesTable: WarmupMailboxTablePage;
+  /** The warm-up logs as a table page: every mail and reply sent, where it landed, and why any did not go. */
+  emailWarmupMessagesTable: WarmupMessageTablePage;
+  /** Whether the Google OAuth client warm-up connects with is set up, and the redirect URI it must list. */
+  emailWarmupOAuthSetup: WarmupOAuthSetup;
+  /** The warm-up schedule and limits: daily start, ramp and cap, reply rate, sending window and timezone, languages, Gmail label and auto-pause rate. */
+  emailWarmupSettings: WarmupSettings;
+  /** The Tech portal SMTP senders that can be added to the warm-up, with whether each is already in it. */
+  emailWarmupSmtpSenders: Array<WarmupSmtpSender>;
   /** Finance: tiles across every employee's claims. */
   employeeExpenseSummary: EmployeeExpenseSummary;
   /** Finance: every employee's claims, with the employee joined on. */
@@ -54373,6 +55497,22 @@ export type Query = {
   employeeTargetSettings: EmployeeTargetSettings;
   /** Targets console: every live monthly employee target (DUNCIT TABLE CONTRACT v1), newest month first. */
   employeeTargetsTable: EmployeeTargetTablePage;
+  /** Engagement console: totals per partner kind. */
+  engagementDashboard: EngagementDashboard;
+  /** Engagement console: one partner's row. */
+  engagementPartner: EngagementPartner;
+  /** Engagement console: one partner's clickstream. */
+  engagementPartnerActivity: EngagementPartnerActivity;
+  /** Engagement console: calls and emails logged with one partner. */
+  engagementPartnerCalls: Array<EngagementCall>;
+  /** Engagement console: one partner's app errors, support tickets and problem reports. */
+  engagementPartnerIssues: EngagementPartnerIssues;
+  /** Engagement console: one partner's pods (or a brand's products). */
+  engagementPartnerPods: EngagementPartnerPods;
+  /** Engagement console: every onboarded partner (DUNCIT TABLE CONTRACT v1). inactive_only keeps the ones with no activity in the Settings window. */
+  engagementPartnersTable: EngagementPartnersPage;
+  /** Engagement console: when a partner counts as inactive. */
+  engagementSettings: EngagementSettings;
   /**
    * One Analytics console page: tiles, trends, breakdowns and a ranking. Either a preset days
    * (clamped to 7-365) or a calendar range from-to (yyyy-MM-dd in the admin zone, inclusive,
@@ -54589,6 +55729,18 @@ export type Query = {
   gigJobs: GigJobPage;
   gigJobsAdminTable: GigJobAdminTablePage;
   gigViewer: GigViewer;
+  /**
+   * Deep search across every console the signed-in person can open: each kind
+   * of record is read through its own list as them, so a person only ever finds
+   * what their roles already show them in that console.
+   */
+  globalSearch: GlobalSearchResult;
+  /**
+   * The same search, asked in plain words (Hindi, Hinglish or English). The AI
+   * only turns the question into searches; what it finds is read the same way,
+   * as the person, so it can never see more than the plain search.
+   */
+  globalSearchAi: GlobalSearchAiResult;
   /** Whether the insights of these websites can be read (entityAnalytics, entity GOOGLE_ANALYTICS), and what is left to set up. */
   googleAnalyticsConnection: GoogleAnalyticsConnection;
   /** Every Duncit website, with its tag where one is set. */
@@ -55255,6 +56407,8 @@ export type Query = {
   myOpenReport?: Maybe<ContentReportReceipt>;
   /** Partner: the Razorpay / ShipRocket connections they saved on the Integrations page, newest first. */
   myPartnerIntegrations: Array<PartnerIntegration>;
+  /** The four partner studio connectors (Venue, Host, Club Admin and Brand Studio) with their URLs, and for each whether the signed-in person can connect an AI app to it and why not. Needs a sign-in, not an MCP role. */
+  myPartnerMcpConnectors: Array<PartnerMcpConnector>;
   /** One of the caller's own payments. Null when it does not exist or is not theirs — the checkout confirmation poll reads this instead of the whole history. */
   myPayment?: Maybe<Payment>;
   myPayments: Array<Payment>;
@@ -55342,6 +56496,10 @@ export type Query = {
   /** The venue owner's chats with the hosts of pods at their venues (one venue, or all of theirs). */
   myVenueChatThreads: VenueChatThreadPage;
   myVenueEarningsSummary: EarningsSummary;
+  /** Signed in: what the person may rate at this venue and what they already said. */
+  myVenueFeedback: MyVenueFeedback;
+  /** Signed in: every venue feedback the person gave. */
+  myVenueFeedbackHistory: Array<VenueFeedbackGiven>;
   /** Public: the caller's own food orders — placed by the signed-in account, or proven by a key from this device. Newest first. */
   myVenueFoodOrders: VenueFoodOrderTablePage;
   /**  Venue health for a venue owned by the signed-in user.  */
@@ -55384,6 +56542,24 @@ export type Query = {
   nearbyVenuesForHost: Array<NearbyVenue>;
   newsletterSubscribers: Array<NewsletterSubscriber>;
   newsletterSubscribersTable: NewsletterSubscriberTablePage;
+  /** Whether the bot can be sent from this console now (switched on, worker reachable, queue not full), why not when it cannot, and the caller's calendar connection. */
+  notetakerAvailability: NotetakerAvailability;
+  /** Notes, action items and transcript as one document. */
+  notetakerExport: Scalars['String']['output'];
+  /** Tech/Super admin only. */
+  notetakerHealth: NotetakerHealth;
+  /** One meeting with its status, link, notes, action items and activity. Only its owner, the console's managers and (Employee) supervisors may read it. */
+  notetakerMeeting: NotetakerMeeting;
+  /**
+   * One console's meetings, newest first. Searches title, link label and owner. Sorts by created_at, scheduled_at,
+   * title, status or duration_seconds. The caller sees every meeting of the console only as its manager; otherwise
+   * their own (and, in Employee, their direct reports').
+   */
+  notetakerMeetingsTable: NotetakerMeetingPage;
+  /** Tech/Super admin only. */
+  notetakerSettings: NotetakerSettings;
+  /** The transcript, lines in order. search keeps only the lines that contain it (any case). */
+  notetakerTranscript: Array<NotetakerTranscriptLine>;
   notifications: Array<Notification>;
   notificationsTable: NotificationTablePage;
   /** The look the Duncit apps wear right now (public — the apps read it before sign-in). preview = a look's key shows that look instead, for Marketing's preview link. */
@@ -56215,7 +57391,7 @@ export type Query = {
   slackAlertLogSummary: SlackAlertLogSummary;
   /** Every Slack alert posted or tried, newest first, with search, sort and filters. Communications staff. */
   slackAlertLogs: SlackAlertLogPage;
-  /** One console's Slack alerts and the channels to pick from. Support staff for SUPPORT, Finance staff for FINANCE. */
+  /** One console's Slack alerts and the channels to pick from. Support staff for SUPPORT, Finance staff for FINANCE, the Venues team for VENUES. */
   slackAlertSettings: SlackAlertSettings;
   /**
    * Recent messages in one channel, OLDEST FIRST.
@@ -56378,6 +57554,15 @@ export type Query = {
   staffCalls: Array<StaffCall>;
   /** Your own chat setup, with defaults when you have never changed it. */
   staffChatState: StaffChatState;
+  /** The staff portals the signed-in staff member may watch, each with its published staff-only tutorials counted. */
+  staffLearningPortals: Array<StaffLearningPortal>;
+  /**
+   * The Learning console: published staff-only tutorials of the portals the
+   * signed-in staff member works in (one portal, or all of them when portal is
+   * left out), by portal, playlist and curated order, with their own flags.
+   * Refused for anyone who is not Duncit staff, and for a portal they do not work in.
+   */
+  staffLearnings: TutorialPage;
   /** Resolve a link for the card that renders it. */
   staffLinkPreview: StaffLinkPreview;
   /**
@@ -56419,10 +57604,20 @@ export type Query = {
   storeAdminSections: Array<StoreAdminSection>;
   storeAdminSettings: StoreSettings;
   storeAdminWarehouses: Array<StoreWarehouse>;
+  /**
+   * What the repository holds for one app and store (icon, feature graphic, screenshots), and whether the Store Listing
+   * already has it. Reads only; syncStoreAssets sends it. Tech/Super admin only.
+   */
+  storeAssetPlan: Array<StoreAssetItem>;
   storeBrands: Array<StoreBrandInfo>;
   storeCart: StoreCart;
   storeCartsTable: StoreCartTablePage;
   storeCategory?: Maybe<StoreCategoryPage>;
+  /**
+   * The pre-flight check of one application on one store: store listing, App Review details, age rating, build and icon,
+   * 16 KB alignment and Advertising ID of the Android bundle. Reads only. Tech/Super admin only.
+   */
+  storeChecklist: StoreChecklist;
   storeCheckoutQuote: StoreCheckoutQuote;
   /** COD orders of the last N days and the cash collected on them. */
   storeCodLedger: StoreCodLedger;
@@ -56487,6 +57682,12 @@ export type Query = {
   storeShipmentCouriers: Array<StoreCourierOption>;
   storeShiprocketStatus: StoreShiprocketStatus;
   storeSitemap: Array<StoreSitemapEntry>;
+  /**
+   * Every application on Android and iOS in one list: version, what the store says (in review, waiting for review, live), when it was
+   * last sent, and the pre-flight items that block. Read from Google Play and App Store Connect; refresh reads the live versions again.
+   * Reads only. Tech/Super admin only.
+   */
+  storeStatusTable: Array<StoreStatusRow>;
   storeStockAlertsTable: StoreStockAlertTablePage;
   storeSubscriptionsTable: StoreSubscriptionTablePage;
   storeSuggest: StoreSuggest;
@@ -56596,6 +57797,14 @@ export type Query = {
   surveys: Array<Survey>;
   /** Server-side table page (search/filter/sort/paginate) over surveys. */
   surveysTable: SurveyTablePage;
+  /**
+   * AI search for a portal table. Turns what a person typed into the table's own
+   * column filters plus a keyword. Reads no rows and grants no access: the
+   * filters run through the table's own query as the caller. Signed in only; the
+   * call counts against the caller's AI usage limits and the "Table search" switch
+   * in AI Features.
+   */
+  tableAiSearch: TableAiSearchResult;
   /**
    * The change log of a portal table: every change a person made to the records
    * that table shows the caller. The table is named by its <name>Table query and
@@ -56821,6 +58030,8 @@ export type Query = {
   venueCounterQuote: VenueOfferQuoteResult;
   /** Venue owner or a manager device: the venue's paired devices, grouped, with who is online. */
   venueDevices: VenueDeviceList;
+  /** Public: the venue's Duncit rating and recent Duncit feedback. */
+  venueDuncitRating: VenueDuncitRating;
   /** Venue owner or a manager device: average stay and tables in use. */
   venueFloorStats: VenueFloorStats;
   /** Venue owner / venues console: the food coupons of one venue. */
@@ -56837,6 +58048,14 @@ export type Query = {
   venueFoodStats: VenueFoodStats;
   /** Venue owner or a manager device: people in and out over a range, by hour, with people inside now and the busiest hour. tz defaults to the admin's zone. */
   venueFootfall: VenueFootfall;
+  /** The locations the connected Google account manages, to map one to this venue. */
+  venueGoogleLocations: Array<VenueGoogleLocation>;
+  /** One Google review of the mapped location, live from Google. */
+  venueGoogleReview: VenueGoogleReview;
+  /** One page of the mapped location's Google reviews, live from Google. */
+  venueGoogleReviews: VenueGoogleReviewPage;
+  /** Venue owner, a manager device or Duncit staff: where the venue's Google Business Profile link stands. */
+  venueGoogleStatus: VenueGoogleStatus;
   /**  Admin-only: health for a specific venue.  */
   venueHealth?: Maybe<HealthScore>;
   /** Fees & Minimum Spend of the given APPROVED, active venues, in the order asked (at most 200 ids). Active hosts only — empty for anyone else. */
@@ -56865,11 +58084,17 @@ export type Query = {
   venueOfferQuote: VenueOfferQuoteResult;
   /** The kitchen's Orders board: paid QR food orders and counter kitchen tickets, with Active, Ready and Served-today counts and the oldest active age. */
   venueOrdersBoard: VenueOrdersBoard;
+  /** Duncit feedback on the venue, newest first, 20 a page; filter by stars or complaint status. */
+  venueOwnerFeedback: VenueOwnerFeedbackPage;
   venueOwnerStats: VenueOwnerStats;
   /** Every payment for a venue's plans, newest first. Its owner, or the Venues console. */
   venuePlanPurchases: Array<VenuePlanPurchase>;
   /** The bill for a plan today. Its owner, or the Venues console. */
   venuePlanQuote: VenuePlanQuote;
+  /** Venues console: how many plan requests there are, in all and by status. */
+  venuePlanRequestSummary: VenuePlanRequestSummary;
+  /** Venues console: every plan request from duncit.com, newest first, with search (name, email, mobile), sort and filters (status, plan, date). */
+  venuePlanRequestsTable: VenuePlanRequestTablePage;
   /** The plan a venue is on. Its owner, or the Venues console. */
   venuePlanStatus: VenuePlanStatus;
   /** Venues console: how much the venue used, and what its AI cost Duncit. */
@@ -56908,6 +58133,16 @@ export type Query = {
   venueRentalBookingsTable: RentalBookingTablePage;
   /** Venue owner or venues console: the venue's rental numbers. */
   venueRentalStats: RentalVenueStats;
+  /** Venue owner, a manager device or Duncit staff: the reputation dashboard for a period. */
+  venueReputationDashboard: VenueReputationDashboard;
+  /** Venue owner, a manager device or Duncit staff: the venue's reputation settings. */
+  venueReputationSettings: VenueReputationSettings;
+  /** Public: what a scanned review link shows. Counts the scan. */
+  venueReviewLanding: VenueReviewLanding;
+  /** A review link and its QR for one placement (table, receipt, NFC tag...). */
+  venueReviewLink: VenueReviewLink;
+  /** Owner replies waiting for approval (default), published or rejected. */
+  venueReviewReplies: Array<VenueReviewReply>;
   /** The venue's own sales (counter bills and paid QR food orders) between two days: total, paid orders, average bill, by method, by hour, against the days before. */
   venueSalesReport: VenueSalesReport;
   /** One shift with its takings by method, expected and counted cash, and the difference. An open shift's figures are live. */
@@ -57065,6 +58300,10 @@ export type Query = {
   warehouseApprovalRequests: Array<ApprovalRequest>;
   /** A public video for its watch page; null when there is none to show. */
   watchVideo?: Maybe<WatchVideo>;
+  /** Website portal > Banners: the four websites and their known pages, for choosing where a banner goes. */
+  websiteBannerSites: Array<WebsiteBannerSite>;
+  /** Website portal > Banners: one kind's banners, highest priority first, with what was counted over the last days (7 to 400, 30 by default). */
+  websiteBanners: Array<WebsiteBanner>;
   websiteCampaign?: Maybe<WebsiteCampaign>;
   websiteCampaignAnalytics: WebsiteCampaignAnalytics;
   /** Campaigns that run between two days (yyyy-mm-dd). */
@@ -59168,6 +60407,21 @@ export type QueryEmailValidationsTableArgs = {
 };
 
 
+export type QueryEmailWarmupDashboardArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryEmailWarmupMailboxesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryEmailWarmupMessagesTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryEmployeeExpensesTableArgs = {
   query?: InputMaybe<TableQueryInput>;
 };
@@ -59179,6 +60433,37 @@ export type QueryEmployeeTargetArgs = {
 
 
 export type QueryEmployeeTargetsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryEngagementPartnerArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryEngagementPartnerActivityArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryEngagementPartnerCallsArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryEngagementPartnerIssuesArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryEngagementPartnerPodsArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryEngagementPartnersTableArgs = {
+  inactive_only?: InputMaybe<Scalars['Boolean']['input']>;
   query?: InputMaybe<TableQueryInput>;
 };
 
@@ -59819,6 +61104,19 @@ export type QueryGigJobsArgs = {
 
 export type QueryGigJobsAdminTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryGlobalSearchArgs = {
+  per_group?: InputMaybe<Scalars['Int']['input']>;
+  portals?: InputMaybe<Array<Scalars['String']['input']>>;
+  query: Scalars['String']['input'];
+};
+
+
+export type QueryGlobalSearchAiArgs = {
+  per_group?: InputMaybe<Scalars['Int']['input']>;
+  question: Scalars['String']['input'];
 };
 
 
@@ -61188,6 +62486,11 @@ export type QueryMyVenueChatThreadsArgs = {
 };
 
 
+export type QueryMyVenueFeedbackArgs = {
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type QueryMyVenueFoodOrdersArgs = {
   input: MyVenueFoodOrdersInput;
 };
@@ -61262,6 +62565,36 @@ export type QueryNearbyVenuesForHostArgs = {
 
 export type QueryNewsletterSubscribersTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryNotetakerAvailabilityArgs = {
+  source: NotetakerSource;
+};
+
+
+export type QueryNotetakerExportArgs = {
+  format: NotetakerExportFormat;
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryNotetakerMeetingArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryNotetakerMeetingsTableArgs = {
+  bucket?: InputMaybe<NotetakerBucket>;
+  link_entity_id?: InputMaybe<Scalars['ID']['input']>;
+  query?: InputMaybe<TableQueryInput>;
+  source: NotetakerSource;
+};
+
+
+export type QueryNotetakerTranscriptArgs = {
+  id: Scalars['ID']['input'];
+  search?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -63167,6 +64500,14 @@ export type QueryStaffCallsArgs = {
 };
 
 
+export type QueryStaffLearningsArgs = {
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  portal?: InputMaybe<Scalars['String']['input']>;
+  search?: InputMaybe<Scalars['String']['input']>;
+};
+
+
 export type QueryStaffLinkPreviewArgs = {
   url: Scalars['String']['input'];
 };
@@ -63229,6 +64570,12 @@ export type QueryStoreAdminSectionsArgs = {
 };
 
 
+export type QueryStoreAssetPlanArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
+};
+
+
 export type QueryStoreCartArgs = {
   cart_token?: InputMaybe<Scalars['String']['input']>;
 };
@@ -63242,6 +64589,12 @@ export type QueryStoreCartsTableArgs = {
 
 export type QueryStoreCategoryArgs = {
   slug: Scalars['String']['input'];
+};
+
+
+export type QueryStoreChecklistArgs = {
+  app: AppBuildApp;
+  platform: AppBuildPlatform;
 };
 
 
@@ -63412,6 +64765,11 @@ export type QueryStoreServiceablePincodesTableArgs = {
 
 export type QueryStoreShipmentCouriersArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type QueryStoreStatusTableArgs = {
+  refresh?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -63679,6 +65037,11 @@ export type QuerySurveysArgs = {
 
 export type QuerySurveysTableArgs = {
   query?: InputMaybe<TableQueryInput>;
+};
+
+
+export type QueryTableAiSearchArgs = {
+  input: TableAiSearchInput;
 };
 
 
@@ -64165,6 +65528,11 @@ export type QueryVenueDevicesArgs = {
 };
 
 
+export type QueryVenueDuncitRatingArgs = {
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type QueryVenueFloorStatsArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   from: Scalars['String']['input'];
@@ -64214,6 +65582,34 @@ export type QueryVenueFootfallArgs = {
   source_id?: InputMaybe<Scalars['ID']['input']>;
   to: Scalars['String']['input'];
   tz?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueGoogleLocationsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueGoogleReviewArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  review_name: Scalars['String']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueGoogleReviewsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  page_token?: InputMaybe<Scalars['String']['input']>;
+  rating?: InputMaybe<Scalars['Int']['input']>;
+  unanswered_only?: InputMaybe<Scalars['Boolean']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueGoogleStatusArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
   venue_id: Scalars['ID']['input'];
 };
 
@@ -64293,6 +65689,15 @@ export type QueryVenueOrdersBoardArgs = {
 };
 
 
+export type QueryVenueOwnerFeedbackArgs = {
+  complaint?: InputMaybe<VenueComplaintStatus>;
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  rating?: InputMaybe<Scalars['Int']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type QueryVenueOwnerStatsArgs = {
   venue_id?: InputMaybe<Scalars['ID']['input']>;
 };
@@ -64305,6 +65710,11 @@ export type QueryVenuePlanPurchasesArgs = {
 
 export type QueryVenuePlanQuoteArgs = {
   input: VenuePlanPurchaseInput;
+};
+
+
+export type QueryVenuePlanRequestsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
 };
 
 
@@ -64385,6 +65795,42 @@ export type QueryVenueRentalBookingsTableArgs = {
 
 
 export type QueryVenueRentalStatsArgs = {
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueReputationDashboardArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  from: Scalars['String']['input'];
+  to: Scalars['String']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueReputationSettingsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueReviewLandingArgs = {
+  ref?: InputMaybe<Scalars['String']['input']>;
+  src?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueReviewLinkArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  ref?: InputMaybe<Scalars['String']['input']>;
+  source: VenueReviewSource;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueReviewRepliesArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<VenueReplyStatus>;
   venue_id: Scalars['ID']['input'];
 };
 
@@ -64736,6 +66182,12 @@ export type QueryWarehouseApprovalRequestsArgs = {
 
 export type QueryWatchVideoArgs = {
   slug: Scalars['String']['input'];
+};
+
+
+export type QueryWebsiteBannersArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+  kind: WebsiteBannerKind;
 };
 
 
@@ -66600,6 +68052,8 @@ export type RejectVenuePosRefundInput = {
 export type ReleaseCheck = {
   __typename?: 'ReleaseCheck';
   detail: Scalars['String']['output'];
+  /** What to do about it, exactly. Empty when there is nothing to do. */
+  fix: Scalars['String']['output'];
   /** build, environment, identity, distribution, artifact, version, credentials, signing, listing, notes, testing or conflict. */
   key: Scalars['String']['output'];
   status: ReleaseCheckStatus;
@@ -70180,7 +71634,8 @@ export type SimulatorWorkerLoad = {
  * Finance: withdrawals, failed payouts and transfers, reversed payouts, payment
  * releases, payroll, stuck or refused refunds, payment claims, failed bookings,
  * backout refunds and expense claims. Onboarding: external (duncit.com) and
- * internal (apps and CRM leads) survey responses.
+ * internal (apps and CRM leads) survey responses. Venues: plan purchase
+ * requests from duncit.com.
  */
 export type SlackAlertEvent =
   | 'FINANCE_BACKOUT_REFUND_DUE'
@@ -70203,7 +71658,8 @@ export type SlackAlertEvent =
   | 'SUPPORT_FAQ_SUBMISSION'
   | 'SUPPORT_REPORTED_PROBLEM'
   | 'SUPPORT_SOS'
-  | 'SUPPORT_TICKET';
+  | 'SUPPORT_TICKET'
+  | 'VENUES_PLAN_REQUEST';
 
 /** One Slack alert that was posted, or tried and failed. */
 export type SlackAlertLog = {
@@ -70244,13 +71700,15 @@ export type SlackAlertLogSummary = {
   sent: Scalars['Int']['output'];
   support: Scalars['Int']['output'];
   total: Scalars['Int']['output'];
+  venues: Scalars['Int']['output'];
 };
 
 /** The console a Slack alert belongs to. */
 export type SlackAlertPortal =
   | 'FINANCE'
   | 'ONBOARDING'
-  | 'SUPPORT';
+  | 'SUPPORT'
+  | 'VENUES';
 
 /** Where one event is announced. An empty channel_id means it is not announced. */
 export type SlackAlertRoute = {
@@ -74069,6 +75527,17 @@ export type StaffIceServer = {
   username: Scalars['String']['output'];
 };
 
+/** A staff portal the signed-in person may watch the staff-only Learnings of. */
+export type StaffLearningPortal = {
+  __typename?: 'StaffLearningPortal';
+  /** Its published staff-only videos. */
+  count: Scalars['Int']['output'];
+  /** The console's name; the Learning console localises it by key when it can. */
+  label?: Maybe<Scalars['String']['output']>;
+  /** The portal key: crm, finance, support, marketing, onboarding, admin or partners. */
+  portal: Scalars['String']['output'];
+};
+
 /**
  * What a link in a message turns into on screen. An outside link gets an Open
  * Graph card; one of our own consoles gets the portal it points at and whether
@@ -74708,6 +76177,39 @@ export type StoreAdminVariantInput = {
   weight_kg?: InputMaybe<Scalars['Float']['input']>;
 };
 
+export type StoreAssetItem = {
+  __typename?: 'StoreAssetItem';
+  count: Scalars['Int']['output'];
+  detail: Scalars['String']['output'];
+  field: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  status: StoreAssetStatus;
+};
+
+export type StoreAssetStatus =
+  /** Nothing in the repository for it. Real images are needed; none are generated. */
+  | 'MISSING'
+  /** Found in the repository and not yet in the Store Listing. */
+  | 'READY'
+  /** Already in the Store Listing. */
+  | 'SYNCED'
+  /** Uploaded to the Store Listing just now. */
+  | 'UPLOADED';
+
+/** What syncStoreAssets uploaded, what is missing, and what the store said. */
+export type StoreAssetSync = {
+  __typename?: 'StoreAssetSync';
+  app: AppBuildApp;
+  app_details_sent: Scalars['Boolean']['output'];
+  items: Array<StoreAssetItem>;
+  platform: AppBuildPlatform;
+  /** The store's reason when it did not take the listing. Empty otherwise. */
+  send_error: Scalars['String']['output'];
+  /** The Store Listing went to the store. */
+  sent: Scalars['Boolean']['output'];
+  version_details_sent: Scalars['Boolean']['output'];
+};
+
 /** What a retry of the failed bookings did. */
 export type StoreBookingRetry = {
   __typename?: 'StoreBookingRetry';
@@ -74862,6 +76364,23 @@ export type StoreCategoryPage = {
   seo_description: Scalars['String']['output'];
   seo_title: Scalars['String']['output'];
   slug: Scalars['String']['output'];
+};
+
+/**
+ * The pre-flight check of one application on one store: every item the store wants before a release, pass / warn / block, each
+ * with its exact fix. Checks the newest releasable build's binary (16 KB alignment, Advertising ID, icon) when there is one.
+ */
+export type StoreChecklist = {
+  __typename?: 'StoreChecklist';
+  app: AppBuildApp;
+  build_no: Scalars['String']['output'];
+  /** False while any item blocks. The release button stays off until it is true. */
+  can_submit: Scalars['Boolean']['output'];
+  /** Android only. */
+  declarations?: Maybe<StoreDeclarations>;
+  items: Array<ReleaseCheck>;
+  platform: AppBuildPlatform;
+  version: Scalars['String']['output'];
 };
 
 export type StoreCheckoutMethod =
@@ -75070,6 +76589,19 @@ export type StoreDashboardPoint = {
   date: Scalars['String']['output'];
   orders: Scalars['Int']['output'];
   revenue: Scalars['Float']['output'];
+};
+
+export type StoreDeclarationKey =
+  | 'AD_ID'
+  | 'CONTENT_RATING'
+  | 'DATA_SAFETY';
+
+/** What a person recorded from Google Play's App content page. Play has no API for any of it. */
+export type StoreDeclarations = {
+  __typename?: 'StoreDeclarations';
+  ad_id: AdIdAnswer;
+  content_rating_at?: Maybe<Scalars['String']['output']>;
+  data_safety_at?: Maybe<Scalars['String']['output']>;
 };
 
 /** The courier's answer for one product to one pincode. */
@@ -75287,6 +76819,7 @@ export type StoreListing = {
   name: Scalars['String']['output'];
   primary_category: Scalars['String']['output'];
   privacy_policy_url: Scalars['String']['output'];
+  promotional_text: Scalars['String']['output'];
   review_first_name: Scalars['String']['output'];
   review_last_name: Scalars['String']['output'];
   review_notes: Scalars['String']['output'];
@@ -75342,6 +76875,8 @@ export type StoreListingInput = {
   primary_category?: InputMaybe<Scalars['String']['input']>;
   /** An https link. */
   privacy_policy_url?: InputMaybe<Scalars['String']['input']>;
+  /** App Store only. Up to 170 characters. */
+  promotional_text?: InputMaybe<Scalars['String']['input']>;
   /** Who Apple's reviewers ask for. */
   review_first_name?: InputMaybe<Scalars['String']['input']>;
   /** Who Apple's reviewers ask for. */
@@ -76572,6 +78107,35 @@ export type StoreStatusCount = {
   __typename?: 'StoreStatusCount';
   count: Scalars['Int']['output'];
   status: Scalars['String']['output'];
+};
+
+/**
+ * One line of the Status table: an application on one store, with what the store says about it and what the pre-flight check would stop a
+ * release on. A store or a check that could not be read puts the reason in the error field.
+ */
+export type StoreStatusRow = {
+  __typename?: 'StoreStatusRow';
+  app: AppBuildApp;
+  app_name: Scalars['String']['output'];
+  availability: Scalars['String']['output'];
+  /** The pre-flight items that block a release. */
+  blockers: Array<ReleaseCheck>;
+  build_number: Scalars['String']['output'];
+  configured: Scalars['Boolean']['output'];
+  error: Scalars['String']['output'];
+  fetched_at: Scalars['String']['output'];
+  last_submit_at?: Maybe<Scalars['String']['output']>;
+  /** The newest version everyone can update to. Empty when none is known. */
+  live_version: Scalars['String']['output'];
+  platform: AppBuildPlatform;
+  rollout_pct?: Maybe<Scalars['Int']['output']>;
+  state?: Maybe<MobileReleaseState>;
+  store: ReleaseStore;
+  /** The store's own word for the state. */
+  store_state: Scalars['String']['output'];
+  /** The release the row is about: one in flight first, then the live one. Empty when the store lists none. */
+  version: Scalars['String']['output'];
+  warning_count: Scalars['Int']['output'];
 };
 
 export type StoreStockAlertRow = {
@@ -78121,6 +79685,32 @@ export type SubmitVenueFoodFeedbackInput = {
   rating: Scalars['Int']['input'];
 };
 
+/** A visitor's request to buy a venue plan from duncit.com (Contact for purchase). */
+export type SubmitVenuePlanRequestInput = {
+  captcha_answer?: InputMaybe<Scalars['String']['input']>;
+  /** Human check, required only when nobody is signed in. See the captchaChallenge query. */
+  captcha_token?: InputMaybe<Scalars['String']['input']>;
+  /** What the visitor wants to know, 10 to 1000 characters. */
+  description: Scalars['String']['input'];
+  /** A valid email address, up to 254 characters. The confirmation is sent here. */
+  email: Scalars['String']['input'];
+  /** 2 to 80 characters. */
+  name: Scalars['String']['input'];
+  /** Only +91. */
+  phone_extension: Scalars['String']['input'];
+  /** A 10-digit Indian mobile number. */
+  phone_number: Scalars['String']['input'];
+  /** A paid plan: BASIC, SMART or AI_SMART_PLUS. FREE is refused, as there is nothing to buy. */
+  plan: VenuePlanKey;
+};
+
+export type SubmitVenuePlanRequestResult = {
+  __typename?: 'SubmitVenuePlanRequestResult';
+  /** A note for the visitor from the server. Null today: the website shows its own thank-you. */
+  message?: Maybe<Scalars['String']['output']>;
+  ok: Scalars['Boolean']['output'];
+};
+
 export type SubscribeNewsletterInput = {
   captcha_answer?: InputMaybe<Scalars['String']['input']>;
   /** Human check, required only when nobody is signed in. See the captchaChallenge query. */
@@ -78461,6 +80051,47 @@ export type SurveyTablePage = {
 export type SyncVenuePosOfflineSalesInput = {
   register_id: Scalars['ID']['input'];
   sales: Array<VenuePosOfflineSaleInput>;
+};
+
+/** One filterable column of the grid, as the grid itself describes it. */
+export type TableAiSearchColumnInput = {
+  field: Scalars['String']['input'];
+  label: Scalars['String']['input'];
+  /** The allowed values of an enum column. */
+  options?: InputMaybe<Array<TableAiSearchOptionInput>>;
+  /** text, number, date, boolean or enum. */
+  type: Scalars['String']['input'];
+};
+
+/** One column filter, in the shape TableFilterInput takes. Dates are ISO instants covering whole days. */
+export type TableAiSearchFilter = {
+  __typename?: 'TableAiSearchFilter';
+  field: Scalars['String']['output'];
+  op: Scalars['String']['output'];
+  value?: Maybe<Scalars['String']['output']>;
+  values?: Maybe<Array<Scalars['String']['output']>>;
+};
+
+export type TableAiSearchInput = {
+  columns: Array<TableAiSearchColumnInput>;
+  /** The grid's id; only used to say whose spend this is. */
+  table: Scalars['String']['input'];
+  /** What the person typed, in Hindi, Hinglish or English. */
+  text: Scalars['String']['input'];
+};
+
+export type TableAiSearchOptionInput = {
+  label: Scalars['String']['input'];
+  value: Scalars['String']['input'];
+};
+
+export type TableAiSearchResult = {
+  __typename?: 'TableAiSearchResult';
+  filters: Array<TableAiSearchFilter>;
+  /** The leftover keyword to search anywhere in a row; empty when the words became filters. */
+  search: Scalars['String']['output'];
+  /** One short sentence saying what the words were understood as. */
+  summary: Scalars['String']['output'];
 };
 
 /**
@@ -80310,6 +81941,12 @@ export type Tutorial = {
   __typename?: 'Tutorial';
   /** The duncit.com/apps ids (duncit, venue, host, club, brand, gig) it is listed under. */
   apps: Array<Scalars['String']['output']>;
+  /** PUBLIC for members; STAFF for the Learning console only. A tutorial saved before the field reads PUBLIC. */
+  audience: TutorialAudience;
+  /** The other languages it can be heard in; empty when it is only spoken in 'language'. */
+  audio_versions: Array<TutorialAudioVersion>;
+  /** Jump points inside the video, in order; empty when it has none. */
+  chapters: Array<TutorialChapter>;
   comment_count: Scalars['Int']['output'];
   created_at: Scalars['String']['output'];
   description: Scalars['String']['output'];
@@ -80329,6 +81966,10 @@ export type Tutorial = {
   not_helpful_count: Scalars['Int']['output'];
   /** Members who started it, counted once a day each. */
   play_count: Scalars['Int']['output'];
+  /** The playlist it is grouped under in the Learning console; null for none. */
+  playlist?: Maybe<Scalars['String']['output']>;
+  /** The staff portal key a STAFF tutorial is for (crm, finance, support, marketing, onboarding, admin, partners); null for PUBLIC. */
+  portal?: Maybe<Scalars['String']['output']>;
   /** Members who have it saved now. */
   save_count: Scalars['Int']['output'];
   /** The signed-in member saved it (always false on the Support table). */
@@ -80353,6 +81994,45 @@ export type TutorialActivityResult = {
   /** The tutorial's total after this call. */
   count: Scalars['Int']['output'];
   tutorial_id: Scalars['ID']['output'];
+};
+
+/** Who may watch a tutorial. */
+export type TutorialAudience =
+  /** Members: the app, mWeb and duncit.com/apps. */
+  | 'PUBLIC'
+  /** Duncit staff only, in the Learning console, for the staff of its portal. */
+  | 'STAFF';
+
+/** The same recording spoken in another language, on the same timeline, so a player can change the language at the playhead. */
+export type TutorialAudioVersion = {
+  __typename?: 'TutorialAudioVersion';
+  duration_sec: Scalars['Int']['output'];
+  language: TutorialLanguage;
+  video_url: Scalars['String']['output'];
+};
+
+export type TutorialAudioVersionInput = {
+  /** Within 2 seconds of the tutorial's own length. */
+  duration_sec?: InputMaybe<Scalars['Int']['input']>;
+  /** Not the tutorial's own language, and each language once. */
+  language: TutorialLanguage;
+  /** https link of the same recording spoken in this language, under the same rules as video_url. */
+  video_url: Scalars['String']['input'];
+};
+
+/** A jump point inside a video. */
+export type TutorialChapter = {
+  __typename?: 'TutorialChapter';
+  /** Where it starts, in seconds from the beginning. */
+  start_sec: Scalars['Int']['output'];
+  title: Scalars['String']['output'];
+};
+
+export type TutorialChapterInput = {
+  /** 0 to the video's length (exclusive), in seconds; each chapter after the one before. */
+  start_sec: Scalars['Int']['input'];
+  /** Up to 120 characters. */
+  title: Scalars['String']['input'];
 };
 
 export type TutorialComment = {
@@ -80387,9 +82067,19 @@ export type TutorialDownload = {
 export type TutorialInput = {
   /** duncit.com/apps ids to list it under; left out, an edit keeps the stored ones. */
   apps?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** PUBLIC or STAFF; left out, an edit keeps the stored one and a new tutorial is PUBLIC. The Learning console's seat may only send STAFF. */
+  audience?: InputMaybe<TutorialAudience>;
+  /** The same video spoken in other languages; left out, an edit keeps the stored ones, [] removes them. */
+  audio_versions?: InputMaybe<Array<TutorialAudioVersionInput>>;
+  /** At most 30, in order, each starting before the video ends; left out, an edit keeps the stored ones, [] removes them. */
+  chapters?: InputMaybe<Array<TutorialChapterInput>>;
   description?: InputMaybe<Scalars['String']['input']>;
   duration_sec?: InputMaybe<Scalars['Int']['input']>;
   language: TutorialLanguage;
+  /** Up to 120 characters; left out, an edit keeps the stored one, '' removes it. */
+  playlist?: InputMaybe<Scalars['String']['input']>;
+  /** Required with STAFF, and only with STAFF: crm, finance, support, marketing, onboarding, admin or partners. */
+  portal?: InputMaybe<Scalars['String']['input']>;
   sort_order?: InputMaybe<Scalars['Int']['input']>;
   status?: InputMaybe<TutorialStatus>;
   thumbnail_url?: InputMaybe<Scalars['String']['input']>;
@@ -80425,12 +82115,16 @@ export type TutorialInsightGroup = {
 /** One video's figures over the range. */
 export type TutorialInsightRow = {
   __typename?: 'TutorialInsightRow';
+  /** PUBLIC for members, STAFF for the Learning console. */
+  audience: TutorialAudience;
   comments: Scalars['Int']['output'];
   downloads: Scalars['Int']['output'];
   helpful: Scalars['Int']['output'];
   likes: Scalars['Int']['output'];
   not_helpful: Scalars['Int']['output'];
   plays: Scalars['Int']['output'];
+  /** The staff portal key of a STAFF video; null for PUBLIC. */
+  portal?: Maybe<Scalars['String']['output']>;
   saves: Scalars['Int']['output'];
   shares: Scalars['Int']['output'];
   status: TutorialStatus;
@@ -82998,7 +84692,7 @@ export type Venue = {
   owner_phone: Scalars['String']['output'];
   owner_user_id: Scalars['ID']['output'];
   pan: Scalars['String']['output'];
-  /** Count of live (non-deleted) pods hosted at this venue (resolved). */
+  /** Every pod booked at this venue that is not cancelled or a test event, whatever its stage. NOT the events held: use venuePodsSummary.events_conducted. */
   pod_count: Scalars['Int']['output'];
   postal_code: Scalars['String']['output'];
   rejected_at?: Maybe<Scalars['String']['output']>;
@@ -83069,6 +84763,13 @@ export type VenueAgreementView = {
   venue_min_guests: Scalars['Int']['output'];
   /** What the booking costs the pod with every seat sold. */
   venue_total: Scalars['Float']['output'];
+};
+
+export type VenueAiText = {
+  __typename?: 'VenueAiText';
+  at?: Maybe<Scalars['String']['output']>;
+  cached?: Maybe<Scalars['Boolean']['output']>;
+  text: Scalars['String']['output'];
 };
 
 export type VenueAutoExtend = {
@@ -83460,6 +85161,13 @@ export type VenueCategory = {
   super_category_name: Scalars['String']['output'];
 };
 
+export type VenueCategoryAverage = {
+  __typename?: 'VenueCategoryAverage';
+  average: Scalars['Float']['output'];
+  category: VenueFeedbackCategory;
+  count: Scalars['Int']['output'];
+};
+
 export type VenueCategoryInput = {
   category_id: Scalars['ID']['input'];
   sub_category_id: Scalars['ID']['input'];
@@ -83606,6 +85314,39 @@ export type VenueClosedReason =
   | 'TOO_FAR'
   | 'WEEKLY_OFF';
 
+export type VenueComplaint = {
+  __typename?: 'VenueComplaint';
+  assignee: Scalars['String']['output'];
+  notes: Array<VenueComplaintNote>;
+  resolved_at?: Maybe<Scalars['String']['output']>;
+  status: VenueComplaintStatus;
+};
+
+export type VenueComplaintCounts = {
+  __typename?: 'VenueComplaintCounts';
+  in_progress: Scalars['Int']['output'];
+  open: Scalars['Int']['output'];
+  resolved: Scalars['Int']['output'];
+};
+
+export type VenueComplaintInput = {
+  assignee?: InputMaybe<Scalars['String']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<VenueComplaintStatus>;
+};
+
+export type VenueComplaintNote = {
+  __typename?: 'VenueComplaintNote';
+  at?: Maybe<Scalars['String']['output']>;
+  by: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+};
+
+export type VenueComplaintStatus =
+  | 'IN_PROGRESS'
+  | 'OPEN'
+  | 'RESOLVED';
+
 /** The doorway's counting line, in fractions of the picture (0 to 1). */
 export type VenueCountingLine = {
   __typename?: 'VenueCountingLine';
@@ -83734,6 +85475,106 @@ export type VenueDocument = {
 export type VenueDocumentInput = {
   type: Scalars['String']['input'];
   url: Scalars['String']['input'];
+};
+
+/** The Duncit rating: Duncit feedback and food-order ratings only. Google's rating is never part of it. */
+export type VenueDuncitRating = {
+  __typename?: 'VenueDuncitRating';
+  average: Scalars['Float']['output'];
+  count: Scalars['Int']['output'];
+  distribution: Array<VenueStarCount>;
+  feedback_count: Scalars['Int']['output'];
+  food_rating_count: Scalars['Int']['output'];
+  recent: Array<VenueFeedbackPublic>;
+  venue_id: Scalars['ID']['output'];
+};
+
+/** What a venue can rate. FOOD_BEVERAGE is asked only at a venue that serves food. */
+export type VenueFeedbackCategory =
+  | 'ACCESSIBILITY'
+  | 'AMBIENCE'
+  | 'CLEANLINESS'
+  | 'FOOD_BEVERAGE'
+  | 'SERVICE'
+  | 'VALUE';
+
+export type VenueFeedbackCategoryInput = {
+  category: VenueFeedbackCategory;
+  rating: Scalars['Int']['input'];
+};
+
+export type VenueFeedbackCategoryRating = {
+  __typename?: 'VenueFeedbackCategoryRating';
+  category: VenueFeedbackCategory;
+  rating: Scalars['Int']['output'];
+};
+
+export type VenueFeedbackEligible = {
+  __typename?: 'VenueFeedbackEligible';
+  at: Scalars['String']['output'];
+  experience: VenueFeedbackExperience;
+  experience_id: Scalars['ID']['output'];
+  title: Scalars['String']['output'];
+};
+
+/** The Duncit experience feedback is about: a pod at the venue the person checked in to. */
+export type VenueFeedbackExperience =
+  | 'ATTENDANCE';
+
+export type VenueFeedbackGiven = {
+  __typename?: 'VenueFeedbackGiven';
+  categories: Array<VenueFeedbackCategoryRating>;
+  comment: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  experience: VenueFeedbackExperience;
+  experience_id: Scalars['ID']['output'];
+  follow_up_consent: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  overall: Scalars['Int']['output'];
+  tags: Array<Scalars['String']['output']>;
+  updated_at?: Maybe<Scalars['String']['output']>;
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenueFeedbackInput = {
+  categories?: InputMaybe<Array<VenueFeedbackCategoryInput>>;
+  comment?: InputMaybe<Scalars['String']['input']>;
+  experience: VenueFeedbackExperience;
+  experience_id: Scalars['ID']['input'];
+  follow_up_consent?: InputMaybe<Scalars['Boolean']['input']>;
+  overall: Scalars['Int']['input'];
+  tags?: InputMaybe<Array<Scalars['String']['input']>>;
+  venue_id: Scalars['ID']['input'];
+};
+
+export type VenueFeedbackPublic = {
+  __typename?: 'VenueFeedbackPublic';
+  comment: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  overall: Scalars['Int']['output'];
+  tags: Array<Scalars['String']['output']>;
+};
+
+export type VenueFeedbackStats = {
+  __typename?: 'VenueFeedbackStats';
+  average: Scalars['Float']['output'];
+  categories: Array<VenueCategoryAverage>;
+  complaints: VenueComplaintCounts;
+  count: Scalars['Int']['output'];
+  distribution: Array<VenueStarCount>;
+  /** Categories averaging under 3.5 from at least 3 ratings: worked out without AI. */
+  improve_categories: Array<VenueFeedbackCategory>;
+  issues: Array<VenueFeedbackTheme>;
+  positive_themes: Array<VenueFeedbackTheme>;
+  sentiment: VenueSentiment;
+  trend: Array<VenueRatingWeek>;
+};
+
+export type VenueFeedbackTheme = {
+  __typename?: 'VenueFeedbackTheme';
+  count: Scalars['Int']['output'];
+  tag: Scalars['String']['output'];
 };
 
 /** Seating over a range. */
@@ -84251,6 +86092,65 @@ export type VenueFootfallReceipt = {
   duplicate: Scalars['Boolean']['output'];
   in: Scalars['Int']['output'];
   out: Scalars['Int']['output'];
+};
+
+export type VenueGoogleLocation = {
+  __typename?: 'VenueGoogleLocation';
+  account_name: Scalars['String']['output'];
+  address: Scalars['String']['output'];
+  location_name: Scalars['String']['output'];
+  place_id: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  verified: Scalars['Boolean']['output'];
+};
+
+/** A Google review, read live from Google and not stored by Duncit. */
+export type VenueGoogleReview = {
+  __typename?: 'VenueGoogleReview';
+  comment: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  rating: Scalars['Int']['output'];
+  reply: Scalars['String']['output'];
+  reply_at?: Maybe<Scalars['String']['output']>;
+  /** A reply is waiting for approval in Duncit. */
+  reply_pending?: Maybe<Scalars['Boolean']['output']>;
+  reviewer: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+};
+
+export type VenueGoogleReviewPage = {
+  __typename?: 'VenueGoogleReviewPage';
+  average_rating?: Maybe<Scalars['Float']['output']>;
+  next_page_token?: Maybe<Scalars['String']['output']>;
+  reviews: Array<VenueGoogleReview>;
+  total_reviews?: Maybe<Scalars['Int']['output']>;
+};
+
+/** Where a venue's Google Business Profile link stands. Google numbers are shown only while CONNECTED or SYNC_FAILED. */
+export type VenueGoogleState =
+  | 'API_ACCESS_PENDING'
+  | 'AUTHORIZATION_EXPIRED'
+  | 'CONNECTED'
+  | 'NOT_CONNECTED'
+  | 'SYNC_FAILED'
+  | 'VERIFICATION_REQUIRED';
+
+export type VenueGoogleStatus = {
+  __typename?: 'VenueGoogleStatus';
+  google_email: Scalars['String']['output'];
+  /** Google's own average, as Google last reported it. Never mixed with Duncit's rating. */
+  google_rating?: Maybe<Scalars['Float']['output']>;
+  google_review_count?: Maybe<Scalars['Int']['output']>;
+  last_sync_at?: Maybe<Scalars['String']['output']>;
+  last_sync_error: Scalars['String']['output'];
+  location_chosen: Scalars['Boolean']['output'];
+  location_title: Scalars['String']['output'];
+  metrics_at?: Maybe<Scalars['String']['output']>;
+  /** Duncit has a Google OAuth client set up, so Connect Google can work. */
+  oauth_ready: Scalars['Boolean']['output'];
+  place_id: Scalars['String']['output'];
+  state: VenueGoogleState;
 };
 
 /** A venue's Fees & Minimum Spend as a host weighs it before picking the venue for a pod (rupees). */
@@ -84969,6 +86869,28 @@ export type VenueOrdersBoardSource =
   /** A guest's QR food order (moves on the kitchen screen). */
   | 'QR';
 
+/** Duncit feedback as the venue sees it. The customer's first name only, and follow-up only with their consent. */
+export type VenueOwnerFeedback = {
+  __typename?: 'VenueOwnerFeedback';
+  categories: Array<VenueFeedbackCategoryRating>;
+  comment: Scalars['String']['output'];
+  complaint?: Maybe<VenueComplaint>;
+  created_at?: Maybe<Scalars['String']['output']>;
+  customer_name: Scalars['String']['output'];
+  follow_up_consent: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  overall: Scalars['Int']['output'];
+  tags: Array<Scalars['String']['output']>;
+};
+
+export type VenueOwnerFeedbackPage = {
+  __typename?: 'VenueOwnerFeedbackPage';
+  items: Array<VenueOwnerFeedback>;
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
+
 /** Owner-scoped venue KPIs. venue_id narrows to one venue; omitted = all venues. */
 export type VenueOwnerStats = {
   __typename?: 'VenueOwnerStats';
@@ -84977,7 +86899,7 @@ export type VenueOwnerStats = {
   booked_earning: Scalars['Int']['output'];
   booked_slots: Scalars['Int']['output'];
   pending_requests: Scalars['Int']['output'];
-  /** Value of the whole upcoming published calendar (all future slot prices). */
+  /** Value of the whole upcoming published calendar (all future slot prices). Slots held by a test event are in no slot figure. */
   potential_earning: Scalars['Int']['output'];
   /** Sum of every capacity entry across the scoped venues. */
   total_capacity: Scalars['Int']['output'];
@@ -85168,6 +87090,63 @@ export type VenuePlanQuote = {
   total_paise: Scalars['Int']['output'];
 };
 
+/** A request to buy a venue plan, sent from duncit.com/solutions/plans. */
+export type VenuePlanRequest = {
+  __typename?: 'VenuePlanRequest';
+  created_at: Scalars['String']['output'];
+  /** What the visitor wrote about their venue. */
+  description: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  /** The venues team's own note; empty until somebody writes one. */
+  note: Scalars['String']['output'];
+  phone_extension: Scalars['String']['output'];
+  phone_number: Scalars['String']['output'];
+  plan: VenuePlanKey;
+  source: VenuePlanRequestSource;
+  status: VenuePlanRequestStatus;
+  updated_at: Scalars['String']['output'];
+};
+
+/** Where a plan request came from. Only the duncit.com form today. */
+export type VenuePlanRequestSource =
+  | 'WEBSITE';
+
+/** How far the venues team has taken a plan request. */
+export type VenuePlanRequestStatus =
+  | 'CONTACTED'
+  | 'CONVERTED'
+  | 'NEW'
+  | 'NOT_INTERESTED';
+
+export type VenuePlanRequestStatusCount = {
+  __typename?: 'VenuePlanRequestStatusCount';
+  count: Scalars['Int']['output'];
+  status: VenuePlanRequestStatus;
+};
+
+export type VenuePlanRequestStatusInput = {
+  id: Scalars['ID']['input'];
+  /** Up to 1000 characters. Left out, the saved note stays. */
+  note?: InputMaybe<Scalars['String']['input']>;
+  status: VenuePlanRequestStatus;
+};
+
+export type VenuePlanRequestSummary = {
+  __typename?: 'VenuePlanRequestSummary';
+  by_status: Array<VenuePlanRequestStatusCount>;
+  total: Scalars['Int']['output'];
+};
+
+export type VenuePlanRequestTablePage = {
+  __typename?: 'VenuePlanRequestTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<VenuePlanRequest>;
+  total: Scalars['Int']['output'];
+};
+
 export type VenuePlanState =
   | 'ACTIVE'
   /** The last paid plan ended. The venue is on Free until it pays again. */
@@ -85224,6 +87203,8 @@ export type VenuePod = {
   host_names: Array<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
   is_active: Scalars['Boolean']['output'];
+  /** Marked as a test event by staff; the summary leaves it out. */
+  is_test: Scalars['Boolean']['output'];
   no_of_spots: Scalars['Int']['output'];
   pod_amount: Scalars['Int']['output'];
   /** Attendee user ids — resolve names via publicUsersByIds. */
@@ -85248,8 +87229,14 @@ export type VenuePodBucket =
 export type VenuePodSummary = {
   __typename?: 'VenuePodSummary';
   cancelled: Scalars['Int']['output'];
+  /** Over: past its end, or completed. */
   completed: Scalars['Int']['output'];
   currency_symbol: Scalars['String']['output'];
+  /**
+   * Events really completed (submitted by the host or settled by Finance). A pod
+   * whose end time merely passed is in completed but not here.
+   */
+  events_conducted: Scalars['Int']['output'];
   fill_rate: Scalars['Float']['output'];
   filled_spots: Scalars['Int']['output'];
   next_pod_date_time?: Maybe<Scalars['String']['output']>;
@@ -85763,6 +87750,13 @@ export type VenuePrinterType =
   | 'BLUETOOTH'
   | 'NETWORK';
 
+export type VenueRatingWeek = {
+  __typename?: 'VenueRatingWeek';
+  average: Scalars['Float']['output'];
+  count: Scalars['Int']['output'];
+  week_start: Scalars['String']['output'];
+};
+
 export type VenueReceiptPrinter = {
   __typename?: 'VenueReceiptPrinter';
   name: Scalars['String']['output'];
@@ -85902,6 +87896,117 @@ export type VenueRentalUnit =
   | 'HOUR'
   | 'SLOT';
 
+/** An owner reply waits for a person to approve it; approving sends it to Google. There is no auto-publish. */
+export type VenueReplyStatus =
+  | 'PENDING_APPROVAL'
+  | 'PUBLISHED'
+  | 'REJECTED';
+
+export type VenueReplyStyle =
+  | 'CONCISE'
+  | 'FRIENDLY'
+  | 'PROFESSIONAL';
+
+export type VenueReputationDashboard = {
+  __typename?: 'VenueReputationDashboard';
+  ai_insight?: Maybe<VenueAiText>;
+  feedback: VenueFeedbackStats;
+  from: Scalars['String']['output'];
+  google: VenueGoogleStatus;
+  links: VenueReviewLinkStats;
+  settings: VenueReputationSettings;
+  to: Scalars['String']['output'];
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenueReputationSettings = {
+  __typename?: 'VenueReputationSettings';
+  /** The venue's own AI switch. Off, everything still works by hand. */
+  ai_enabled: Scalars['Boolean']['output'];
+  brand_voice: Scalars['String']['output'];
+  changed_by: Scalars['String']['output'];
+  /** Open a complaint for Duncit feedback of 2 stars or less. */
+  complaints_enabled: Scalars['Boolean']['output'];
+  /** The Google place the review link opens. */
+  google_place_id: Scalars['String']['output'];
+  reply_style: VenueReplyStyle;
+  updated_at?: Maybe<Scalars['String']['output']>;
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenueReputationSettingsInput = {
+  ai_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  brand_voice?: InputMaybe<Scalars['String']['input']>;
+  complaints_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  google_place_id?: InputMaybe<Scalars['String']['input']>;
+  reply_style?: InputMaybe<VenueReplyStyle>;
+};
+
+/** What a scanned review link shows: both Google's own review page and Duncit feedback, to everybody. */
+export type VenueReviewLanding = {
+  __typename?: 'VenueReviewLanding';
+  cover_image_url: Scalars['String']['output'];
+  google_review_url?: Maybe<Scalars['String']['output']>;
+  source: VenueReviewSource;
+  venue_id: Scalars['ID']['output'];
+  venue_name: Scalars['String']['output'];
+};
+
+export type VenueReviewLink = {
+  __typename?: 'VenueReviewLink';
+  /** PNG, ready to download or print. */
+  qr_data_url: Scalars['String']['output'];
+  ref: Scalars['String']['output'];
+  source: VenueReviewSource;
+  url: Scalars['String']['output'];
+};
+
+/** Review-link counters. A Google click is someone opening Google's page, not a posted review. */
+export type VenueReviewLinkStats = {
+  __typename?: 'VenueReviewLinkStats';
+  feedback_clicks: Scalars['Int']['output'];
+  google_clicks: Scalars['Int']['output'];
+  scans: Scalars['Int']['output'];
+  sources: Array<VenueReviewSourceStats>;
+};
+
+export type VenueReviewReply = {
+  __typename?: 'VenueReviewReply';
+  ai_drafted: Scalars['Boolean']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  created_by: Scalars['String']['output'];
+  decided_at?: Maybe<Scalars['String']['output']>;
+  decided_by: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  language: Scalars['String']['output'];
+  publish_error: Scalars['String']['output'];
+  review_name: Scalars['String']['output'];
+  status: VenueReplyStatus;
+  text: Scalars['String']['output'];
+};
+
+/** Where a review QR or link is placed. Scans and clicks are counted per placement. */
+export type VenueReviewSource =
+  | 'NFC'
+  | 'POD_COMPLETION'
+  | 'POS_RECEIPT'
+  | 'TABLE'
+  | 'VENUE'
+  | 'VISIT';
+
+export type VenueReviewSourceStats = {
+  __typename?: 'VenueReviewSourceStats';
+  feedback_clicks: Scalars['Int']['output'];
+  google_clicks: Scalars['Int']['output'];
+  scans: Scalars['Int']['output'];
+  source: VenueReviewSource;
+};
+
+/** A review-link button: Google's own review page, or Duncit feedback. */
+export type VenueReviewTarget =
+  | 'FEEDBACK'
+  | 'GOOGLE';
+
 export type VenueRules = {
   __typename?: 'VenueRules';
   allow_instant_booking: Scalars['Boolean']['output'];
@@ -85964,6 +88069,13 @@ export type VenueSalesReport = {
   venue_id: Scalars['ID']['output'];
   /** Against the same number of days just before; null with nothing to compare. */
   vs_previous_pct?: Maybe<Scalars['Float']['output']>;
+};
+
+export type VenueSentiment = {
+  __typename?: 'VenueSentiment';
+  negative_pct: Scalars['Float']['output'];
+  neutral_pct: Scalars['Float']['output'];
+  positive_pct: Scalars['Float']['output'];
 };
 
 export type VenueSettings = {
@@ -86285,6 +88397,12 @@ export type VenueStaffTaskStatus =
   | 'ACCEPTED'
   | 'DONE'
   | 'OPEN';
+
+export type VenueStarCount = {
+  __typename?: 'VenueStarCount';
+  count: Scalars['Int']['output'];
+  stars: Scalars['Int']['output'];
+};
 
 export type VenueStatus =
   | 'APPROVED'
@@ -88781,6 +90899,193 @@ export type WalletWithdrawalTablePage = {
   total: Scalars['Int']['output'];
 };
 
+export type WarmupDailyPoint = {
+  __typename?: 'WarmupDailyPoint';
+  date: Scalars['String']['output'];
+  inbox: Scalars['Int']['output'];
+  replies: Scalars['Int']['output'];
+  sent: Scalars['Int']['output'];
+  spam: Scalars['Int']['output'];
+};
+
+export type WarmupDashboard = {
+  __typename?: 'WarmupDashboard';
+  average_health?: Maybe<Scalars['Int']['output']>;
+  daily: Array<WarmupDailyPoint>;
+  domains: Array<WarmupDomainHealth>;
+  errors: Scalars['Int']['output'];
+  gmail: Scalars['Int']['output'];
+  mailboxes: Scalars['Int']['output'];
+  max_mailboxes: Scalars['Int']['output'];
+  needs_recovery: Scalars['Int']['output'];
+  paused: Scalars['Int']['output'];
+  ready: Scalars['Int']['output'];
+  smtp: Scalars['Int']['output'];
+  warming: Scalars['Int']['output'];
+  /** The last 7 days. */
+  week: WarmupWeek;
+};
+
+/** SPF, DKIM, DMARC, MX and blocklists of one sending domain. */
+export type WarmupDomainHealth = {
+  __typename?: 'WarmupDomainHealth';
+  blacklisted_on: Array<Scalars['String']['output']>;
+  checked_at: Scalars['String']['output'];
+  dkim_selectors: Array<Scalars['String']['output']>;
+  dmarc: Scalars['String']['output'];
+  domain: Scalars['String']['output'];
+  mx: Array<Scalars['String']['output']>;
+  /** Out of 100. */
+  score: Scalars['Int']['output'];
+  spf: Scalars['String']['output'];
+  /** Lists that refused to answer: not a listing. */
+  unchecked_lists: Array<Scalars['String']['output']>;
+};
+
+/**
+ * One address in the Email Warm-up pool (Communications › Email › Warm-up).
+ * GMAIL: a company Google Workspace mailbox connected with Google; it sends
+ * and receives. SMTP: a Tech portal email sender; it only sends.
+ */
+export type WarmupMailbox = {
+  __typename?: 'WarmupMailbox';
+  created_at: Scalars['String']['output'];
+  /** Day of warm-up, 1 on the day it was first switched on; 0 before. */
+  day: Scalars['Int']['output'];
+  email: Scalars['String']['output'];
+  /** Warm-up on or off for this address. */
+  enabled: Scalars['Boolean']['output'];
+  /** Share of its warm-up mail (last 7 days) that did not land in Spam; null until enough mail was checked. */
+  health?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['ID']['output'];
+  inbox_7d: Scalars['Int']['output'];
+  /** GMAIL or SMTP. */
+  kind: Scalars['String']['output'];
+  /** Why it stopped (a refused Google grant, an automatic pause); empty while it works. */
+  last_error: Scalars['String']['output'];
+  last_error_at: Scalars['String']['output'];
+  /** Its own daily cap; null means the settings'. */
+  max_per_day?: Maybe<Scalars['Int']['output']>;
+  replies_7d: Scalars['Int']['output'];
+  /** Its own reply rate in %; null means the settings'. */
+  reply_rate?: Maybe<Scalars['Int']['output']>;
+  scopes: Array<Scalars['String']['output']>;
+  sent_7d: Scalars['Int']['output'];
+  spam_7d: Scalars['Int']['output'];
+  started_at: Scalars['String']['output'];
+  /** WARMING, READY, NEEDS_RECOVERY, PAUSED or ERROR. */
+  status: Scalars['String']['output'];
+  /** How many new warm-up mails it sends today. */
+  today_quota: Scalars['Int']['output'];
+};
+
+export type WarmupMailboxCapsInput = {
+  max_per_day?: InputMaybe<Scalars['Int']['input']>;
+  reply_rate?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type WarmupMailboxTablePage = {
+  __typename?: 'WarmupMailboxTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WarmupMailbox>;
+  total: Scalars['Int']['output'];
+};
+
+/** One warm-up mail (a new one or a reply) and what became of it. */
+export type WarmupMessage = {
+  __typename?: 'WarmupMessage';
+  checked_at: Scalars['String']['output'];
+  /** Why, whenever the status is not SENT. */
+  error: Scalars['String']['output'];
+  from_email: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  important: Scalars['Boolean']['output'];
+  /** SEND or REPLY. */
+  kind: Scalars['String']['output'];
+  opened: Scalars['Boolean']['output'];
+  /** PENDING, INBOX, SPAM, PROMOTIONS, OTHER_TAB or NOT_FOUND. */
+  placement: Scalars['String']['output'];
+  replied: Scalars['Boolean']['output'];
+  /** It was in Spam and was moved out. */
+  rescued: Scalars['Boolean']['output'];
+  sent_at: Scalars['String']['output'];
+  /** SENT, FAILED or SKIPPED. */
+  status: Scalars['String']['output'];
+  subject: Scalars['String']['output'];
+  to_email: Scalars['String']['output'];
+};
+
+export type WarmupMessageTablePage = {
+  __typename?: 'WarmupMessageTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<WarmupMessage>;
+  total: Scalars['Int']['output'];
+};
+
+export type WarmupOAuthSetup = {
+  __typename?: 'WarmupOAuthSetup';
+  configured: Scalars['Boolean']['output'];
+  /** The redirect URI the Google OAuth client must list. */
+  redirect_uri: Scalars['String']['output'];
+};
+
+/** The warm-up schedule and behaviour every mailbox follows unless it has its own caps. */
+export type WarmupSettings = {
+  __typename?: 'WarmupSettings';
+  label_name: Scalars['String']['output'];
+  languages: Array<Scalars['String']['output']>;
+  max_per_day: Scalars['Int']['output'];
+  pause_failure_rate: Scalars['Int']['output'];
+  ramp_per_day: Scalars['Int']['output'];
+  reply_rate: Scalars['Int']['output'];
+  start_per_day: Scalars['Int']['output'];
+  /** The random code in every warm-up mail; the pool finds its mail by it. */
+  tag: Scalars['String']['output'];
+  timezone: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+  weekdays_only: Scalars['Boolean']['output'];
+  window_end: Scalars['String']['output'];
+  window_start: Scalars['String']['output'];
+};
+
+export type WarmupSettingsInput = {
+  label_name: Scalars['String']['input'];
+  languages: Array<Scalars['String']['input']>;
+  max_per_day: Scalars['Int']['input'];
+  pause_failure_rate: Scalars['Int']['input'];
+  ramp_per_day: Scalars['Int']['input'];
+  reply_rate: Scalars['Int']['input'];
+  start_per_day: Scalars['Int']['input'];
+  timezone: Scalars['String']['input'];
+  weekdays_only: Scalars['Boolean']['input'];
+  window_end: Scalars['String']['input'];
+  window_start: Scalars['String']['input'];
+};
+
+/** A Tech portal email sender that can join the pool. */
+export type WarmupSmtpSender = {
+  __typename?: 'WarmupSmtpSender';
+  from_address: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+};
+
+export type WarmupWeek = {
+  __typename?: 'WarmupWeek';
+  failed: Scalars['Int']['output'];
+  inbox: Scalars['Int']['output'];
+  not_found: Scalars['Int']['output'];
+  other_tab: Scalars['Int']['output'];
+  pending: Scalars['Int']['output'];
+  promotions: Scalars['Int']['output'];
+  replies: Scalars['Int']['output'];
+  sent: Scalars['Int']['output'];
+  skipped: Scalars['Int']['output'];
+  spam: Scalars['Int']['output'];
+};
+
 /** A public video as its watch page shows it. */
 export type WatchVideo = {
   __typename?: 'WatchVideo';
@@ -88805,6 +91110,144 @@ export type WatchVideoReport = {
   view: Scalars['ID']['input'];
   watched_ms: Scalars['Int']['input'];
 };
+
+export type WebsiteBanner = {
+  __typename?: 'WebsiteBanner';
+  animation: WebsiteStripAnimation;
+  body: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  /** Visitors may close it; it stays away from them for a day. */
+  dismissible: Scalars['Boolean']['output'];
+  /** Showing on its websites. */
+  enabled: Scalars['Boolean']['output'];
+  /** Set on websiteBanners only. */
+  figures?: Maybe<WebsiteBannerFigures>;
+  heading: Scalars['String']['output'];
+  icon: WebsiteStripIcon;
+  id: Scalars['ID']['output'];
+  image_alt: Scalars['String']['output'];
+  image_desktop: Scalars['String']['output'];
+  image_mobile: Scalars['String']['output'];
+  kind: WebsiteBannerKind;
+  link_label: Scalars['String']['output'];
+  link_url: Scalars['String']['output'];
+  marquee_direction: WebsiteMarqueeDirection;
+  marquee_speed: WebsiteMarqueeSpeed;
+  name: Scalars['String']['output'];
+  /** Page patterns; empty is every page. */
+  pages: Array<Scalars['String']['output']>;
+  position: WebsiteBannerPosition;
+  /** Higher shows first. */
+  priority: Scalars['Int']['output'];
+  sites: Array<WebsiteNavSite>;
+  style: WebsitePageBannerStyle;
+  terms_label: Scalars['String']['output'];
+  terms_url: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+  theme: WebsiteBannerTheme;
+  /** TS-XXXXXX or PB-XXXXXX. Its figures, and the utm_campaign of its link, carry it. */
+  track_id: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+};
+
+/** What the websites counted for a banner over the days asked for. Only visitors who allowed analytics are counted. */
+export type WebsiteBannerFigures = {
+  __typename?: 'WebsiteBannerFigures';
+  /** Presses anywhere on it. */
+  clicks: Scalars['Int']['output'];
+  /** Clicks per hundred impressions. */
+  ctr: Scalars['Float']['output'];
+  dismissals: Scalars['Int']['output'];
+  impressions: Scalars['Int']['output'];
+  /** Presses on its own link. */
+  link_clicks: Scalars['Int']['output'];
+  /** Presses on its terms link (strips). */
+  terms_clicks: Scalars['Int']['output'];
+};
+
+/** The whole banner. STRIP needs text; a PAGE banner in PLAIN style needs a heading, in IMAGE style a picture and its description. */
+export type WebsiteBannerInput = {
+  animation?: InputMaybe<WebsiteStripAnimation>;
+  /** PAGE (PLAIN): at most 400 characters. */
+  body?: InputMaybe<Scalars['String']['input']>;
+  dismissible?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Off by default: a new banner shows only once switched on. */
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** PAGE (PLAIN): at most 120 characters. */
+  heading?: InputMaybe<Scalars['String']['input']>;
+  icon?: InputMaybe<WebsiteStripIcon>;
+  /** PAGE (IMAGE): at most 160 characters. */
+  image_alt?: InputMaybe<Scalars['String']['input']>;
+  /** PAGE (IMAGE): an https picture link. */
+  image_desktop?: InputMaybe<Scalars['String']['input']>;
+  /** PAGE (IMAGE): an https picture link for phones; the desktop picture is used without it. */
+  image_mobile?: InputMaybe<Scalars['String']['input']>;
+  kind: WebsiteBannerKind;
+  /** At most 40 characters. A plain page banner with a link needs it. */
+  link_label?: InputMaybe<Scalars['String']['input']>;
+  /** A path (/contact), an anchor, or an https link to a Duncit site, a store or a social profile. */
+  link_url?: InputMaybe<Scalars['String']['input']>;
+  marquee_direction?: InputMaybe<WebsiteMarqueeDirection>;
+  marquee_speed?: InputMaybe<WebsiteMarqueeSpeed>;
+  /** 1 to 80 characters, for the console only. */
+  name: Scalars['String']['input'];
+  /** PAGE: at most 30 paths like / or /blog/*; empty is every page. */
+  pages?: InputMaybe<Array<Scalars['String']['input']>>;
+  position?: InputMaybe<WebsiteBannerPosition>;
+  /** 0 to 9999. Higher shows first. */
+  priority?: InputMaybe<Scalars['Int']['input']>;
+  /** At least one. */
+  sites: Array<WebsiteNavSite>;
+  style?: InputMaybe<WebsitePageBannerStyle>;
+  /** STRIP: at most 40 characters, for example T&C apply. */
+  terms_label?: InputMaybe<Scalars['String']['input']>;
+  /** STRIP: the terms and conditions page. Needs terms_label. */
+  terms_url?: InputMaybe<Scalars['String']['input']>;
+  /** STRIP: at most 160 characters. */
+  text?: InputMaybe<Scalars['String']['input']>;
+  theme?: InputMaybe<WebsiteBannerTheme>;
+};
+
+/** Website portal Banners: a strip above the header of every page, or a banner on chosen pages. */
+export type WebsiteBannerKind =
+  /** A plain or picture banner on chosen pages, at the top, middle or bottom. */
+  | 'PAGE'
+  /** An offer or announcement strip above the header. Several stack, highest priority on top. */
+  | 'STRIP';
+
+export type WebsiteBannerPage = {
+  __typename?: 'WebsiteBannerPage';
+  label: Scalars['String']['output'];
+  /** An exact path, or a pattern ending in /*. */
+  path: Scalars['String']['output'];
+};
+
+export type WebsiteBannerPosition =
+  /** Above the footer. */
+  | 'BOTTOM'
+  /** Between the page's sections. */
+  | 'MIDDLE'
+  /** Below the header. */
+  | 'TOP';
+
+export type WebsiteBannerSite = {
+  __typename?: 'WebsiteBannerSite';
+  name: Scalars['String']['output'];
+  pages: Array<WebsiteBannerPage>;
+  site: WebsiteNavSite;
+};
+
+/** A colour theme. Each one keeps its text readable (WCAG AA). */
+export type WebsiteBannerTheme =
+  | 'BRAND'
+  | 'FOREST'
+  | 'GOLD'
+  | 'MIDNIGHT'
+  | 'OCEAN'
+  | 'ROYAL'
+  /** The website's own colours. */
+  | 'SITE'
+  | 'SUNSET';
 
 export type WebsiteCampaign = {
   __typename?: 'WebsiteCampaign';
@@ -89492,12 +91935,19 @@ export type WebsiteExperienceEventInput = {
   entity_id: Scalars['ID']['input'];
   /** The first of its type for this component in this browser. */
   first?: InputMaybe<Scalars['Boolean']['input']>;
-  kind: WebsiteExperienceKind;
+  kind: WebsiteExperienceEventKind;
   /** RENDER_ERROR only. */
   message?: InputMaybe<Scalars['String']['input']>;
   type: WebsiteExperienceEventType;
   variant?: InputMaybe<Scalars['String']['input']>;
 };
+
+/** Who a website figure is about: a campaign, an occasion, or a Website portal banner. */
+export type WebsiteExperienceEventKind =
+  /** A Website portal banner (a top strip or a page banner). */
+  | 'BANNER'
+  | 'CAMPAIGN'
+  | 'OCCASION';
 
 export type WebsiteExperienceEventType =
   /** A press anywhere on it, its buttons included. */
@@ -89711,6 +92161,12 @@ export type WebsiteExperiencePlacement =
   | 'OVERLAY'
   /** A page of its own. */
   | 'PAGE'
+  /** Website portal Banners: above the footer of any page. */
+  | 'PAGE_BOTTOM'
+  /** Website portal Banners: between the sections of any page. */
+  | 'PAGE_MIDDLE'
+  /** Website portal Banners: below the header of any page. */
+  | 'PAGE_TOP'
   /** A dialog over the page. */
   | 'POPUP'
   /** A bar along the bottom of the screen. */
@@ -89871,6 +92327,15 @@ export type WebsiteExperienceVersion = {
   saved_by: Scalars['String']['output'];
   version: Scalars['Int']['output'];
 };
+
+export type WebsiteMarqueeDirection =
+  | 'LEFT'
+  | 'RIGHT';
+
+export type WebsiteMarqueeSpeed =
+  | 'FAST'
+  | 'NORMAL'
+  | 'SLOW';
 
 export type WebsiteNavArea =
   | 'FOOTER'
@@ -90139,6 +92604,12 @@ export type WebsiteOccasionWindowInput = {
   starts_at: Scalars['String']['input'];
 };
 
+export type WebsitePageBannerStyle =
+  /** A picture; the whole picture is the link. */
+  | 'IMAGE'
+  /** Heading, words and a button on a coloured card. */
+  | 'PLAIN';
+
 export type WebsitePageType =
   | 'BLOG'
   | 'CAREERS'
@@ -90243,6 +92714,28 @@ export type WebsiteReelTablePage = {
   rows: Array<WebsiteReel>;
   total: Scalars['Int']['output'];
 };
+
+/** How a strip moves. Visitors who ask for less motion always see it still. */
+export type WebsiteStripAnimation =
+  | 'BOUNCE'
+  /** The text scrolls across the strip. */
+  | 'MARQUEE'
+  | 'NONE'
+  | 'PULSE'
+  /** A light sweeps across it. */
+  | 'SHINE';
+
+export type WebsiteStripIcon =
+  | 'BOLT'
+  | 'CELEBRATION'
+  | 'GIFT'
+  | 'INFO'
+  | 'MEGAPHONE'
+  | 'NONE'
+  | 'OFFER'
+  | 'PERCENT'
+  | 'ROCKET'
+  | 'STAR';
 
 export type WhatsAppOtpRequestResult = {
   __typename?: 'WhatsAppOtpRequestResult';

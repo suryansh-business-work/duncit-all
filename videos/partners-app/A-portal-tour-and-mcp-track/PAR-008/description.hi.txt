@@ -1,0 +1,17 @@
+Flagship prompt: venue owner का सुबह का brief
+
+एक prompt जो चार tools पढ़कर venue owner को सुबह की पूरी तस्वीर देता है: बाकी requests, आने वाली bookings, pods और earnings। यही बातें Venue Studio के चार पेजों पर होती हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:01 MCP से कैसे करें
+1:18 समापन
+
+MCP tools: venues_venue_slot_request_count (सिर्फ़ पढ़ना), venues_my_venue_upcoming_bookings (सिर्फ़ पढ़ना), venues_venue_pods_summary (सिर्फ़ पढ़ना), finance_my_venue_earnings_summary (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Give me today's brief for my venues."
+
+#Duncit #PartnersApp #MCP #venueowner #morningbrief #prompt

@@ -1,0 +1,115 @@
+WEBVTT
+
+1
+00:00:05.843 --> 00:00:10.093
+Approvals lists the runs that are waiting
+for a person to say yes.
+
+2
+00:00:10.756 --> 00:00:14.006
+Nothing on this list moves until someone
+decides.
+
+3
+00:00:14.800 --> 00:00:15.700
+Why?
+
+4
+00:00:16.175 --> 00:00:20.830
+An editor submitted something,
+or an agent reached a step its policy says
+
+5
+00:00:20.850 --> 00:00:22.313
+a person must check.
+
+6
+00:00:22.988 --> 00:00:26.038
+They prepare the work, a manager decides.
+
+7
+00:00:26.830 --> 00:00:30.793
+Only marketing managers and super admins
+see this page.
+
+8
+00:00:31.468 --> 00:00:34.255
+Editors do not have it in their sidebar.
+
+9
+00:00:35.046 --> 00:00:39.551
+The cards show how much is awaiting
+approval, what is running now and what
+
+10
+00:00:39.571 --> 00:00:40.784
+failed this week.
+
+11
+00:00:41.471 --> 00:00:45.996
+Ads from brands have their own review
+queue, opened from Ad requests.
+
+12
+00:00:46.659 --> 00:00:49.871
+Today nothing is waiting,
+so the table is empty.
+
+13
+00:00:50.669 --> 00:00:55.524
+When a run is waiting, open its row to
+read what it wants to do and what it has
+
+14
+00:00:55.544 --> 00:00:56.632
+done so far.
+
+15
+00:00:57.294 --> 00:00:59.094
+Approve lets it continue.
+
+16
+00:00:59.756 --> 00:01:04.587
+Reject, or Request changes,
+asks for a note, and the requester sees
+
+17
+00:01:04.607 --> 00:01:05.544
+that note.
+
+18
+00:01:06.343 --> 00:01:11.736
+With MCP, ask: list runs waiting for
+approval and summarise each,
+
+19
+00:01:11.756 --> 00:01:13.318
+do not decide yet.
+
+20
+00:01:13.993 --> 00:01:17.568
+That reads marketing_marketing_runs_table
+and marketing_marketing_run.
+
+21
+00:01:19.168 --> 00:01:21.068
+Deciding uses
+marketing_decide_marketing_run,
+
+22
+00:01:22.468 --> 00:01:25.606
+a write that needs a reason and your
+confirmation.
+
+23
+00:01:26.281 --> 00:01:28.568
+The server decides who may approve.
+
+24
+00:01:30.370 --> 00:01:34.945
+Next, Activity: find any automation or
+agent run.
+
+25
+00:01:35.608 --> 00:01:37.045
+Thanks for watching.

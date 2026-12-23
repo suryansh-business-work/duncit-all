@@ -1,0 +1,17 @@
+Send Money Logs: status and retry
+
+Send Money Logs lists every manual payment: who received it, how much and why, who sent and approved it, and where the bank stands. This video explains the columns and the Review action. The log is empty on production because nothing has been sent from Send Money yet.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:25 Who uses it
+0:30 What you can do
+1:05 Do it with MCP
+1:18 Outro
+
+MCP tools: finance_payout_audit_table (read-only)
+Sample prompt: "Show manual payments sent this month with their bank status."
+
+#Duncit #Finance #sendmoneylogs #status #retry #MCP

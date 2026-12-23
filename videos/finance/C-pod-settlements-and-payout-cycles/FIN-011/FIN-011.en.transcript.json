@@ -1,0 +1,49 @@
+{
+  "id": "FIN-011",
+  "lang": "en",
+  "duration": 98.97,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.83,
+      "text": "This is Payment Release. Each row is a completed pod, with the payouts that are waiting for approval: venue billing, host payment, club admin, or rented items."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.48,
+      "end": 29.66,
+      "text": "Why does it exist? Nothing is paid out until a person checks the proof, such as the venue bill or the pod media. This queue is that checkpoint."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.32,
+      "end": 40.51,
+      "text": "Finance managers can approve. Finance analysts can only look, and the server refuses any approval from them, even if they find a button."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.16,
+      "end": 73.84,
+      "text": "Read a row from left to right. Pod is the title. Payouts are the kinds waiting, as chips. Total requested is the sum. Proof tells you if a bill was uploaded, or how many media files the pod has. Status is pending or approved. A pending row is waiting for you. An approved row is already decided. The Review button on the right opens the pod for checking. Opening it does not approve anything."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 74.5,
+      "end": 89.52,
+      "text": "The MCP way: ask Claude to show the payment release requests that are still pending, grouped by payout kind. It runs finance_pod_payment_releases_table, read only, so asking never approves anything."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 91.17,
+      "end": 98.07,
+      "text": "Next, Payment Release Detail: bill, terms and funding shortfall. Thanks for watching."
+    }
+  ]
+}

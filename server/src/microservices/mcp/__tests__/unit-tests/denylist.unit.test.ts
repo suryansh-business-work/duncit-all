@@ -42,6 +42,13 @@ describe('deniedReason — fields named one by one', () => {
     expect(deniedReason('moveVenueKitchenOrder')).toBe('moved by a signed-in screen with its own session');
   });
 
+  it('keeps the duncit.com plan request form with its visitor and lets the venues team work the requests', () => {
+    expect(deniedReason('submitVenuePlanRequest')).toBe('sent by a visitor who fills in a form on a website');
+    expect(deniedReason('venuePlanRequestsTable')).toBeNull();
+    expect(deniedReason('venuePlanRequestSummary')).toBeNull();
+    expect(deniedReason('setVenuePlanRequestStatus')).toBeNull();
+  });
+
   it('refuses the store’s cash-on-delivery phone codes by their word', () => {
     expect(deniedReason('storeRequestCodOtp')).toBe('one-time codes are for the person to receive');
     expect(deniedReason('storeVerifyCodOtp')).toBe('one-time codes are for the person to receive');

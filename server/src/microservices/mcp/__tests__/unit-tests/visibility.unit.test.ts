@@ -9,7 +9,7 @@ import {
   usableTools,
   type Viewer,
 } from '../../catalog/visibility';
-import { buildFixtureCatalog, FINANCE_STAFF, MEMBER, PODS_STAFF, READ_ONLY, READ_WRITE, settings, SUPER_ADMIN, toolNamed } from './fixtures';
+import { buildFixtureCatalog, FINANCE_STAFF, MEMBER, PODS_STAFF, READ_ONLY, READ_WRITE, settings, SUPER_ADMIN, toolNamed, user } from './fixtures';
 
 const catalog = buildFixtureCatalog();
 const tool = (name: string) => toolNamed(catalog, name);
@@ -96,6 +96,27 @@ describe('refusalFor', () => {
 
   it('has a person-readable message for every refusal', () => {
     for (const message of Object.values(REFUSAL_MESSAGES)) expect(message.length).toBeGreaterThan(20);
+  });
+});
+
+describe('a partner on their own studio connector, without an MCP role', () => {
+  const host = user(['HOST']);
+
+  it('may use the meta tools every connection has, but not the catalog audit or the self-test', () => {
+    const partner = viewer({ user: host });
+    const everyConnection = ['mcp_whoami', 'mcp_list_tools', 'mcp_search_tools', 'mcp_describe_tool', 'mcp_my_usage'];
+    expect(everyConnection.map((name) => refusalFor(tool(name), partner))).toEqual([null, null, null, null, null]);
+    expect(refusalFor(tool('mcp_audit_tools'), partner)).toBe('NO_PORTAL_ACCESS');
+    expect(refusalFor(tool('mcp_self_test'), partner)).toBe('NO_PORTAL_ACCESS');
+    expect(refusalFor(tool('finance_payout_summary'), partner)).toBe('NO_PORTAL_ACCESS');
+  });
+
+  it('lists its studio’s tools on that connector, and nothing on another studio’s', () => {
+    const listed = names(listTools(catalog, 'host-studio', viewer({ user: host })));
+    expect(listed).toEqual(expect.arrayContaining(['mcp_whoami', 'pods_pods_table', 'pods_create_pod']));
+    expect(listed).not.toContain('mcp_audit_tools');
+    expect(listed).not.toContain('finance_payout_summary');
+    expect(listTools(catalog, 'venue-studio', viewer({ user: host }))).toEqual([]);
   });
 });
 

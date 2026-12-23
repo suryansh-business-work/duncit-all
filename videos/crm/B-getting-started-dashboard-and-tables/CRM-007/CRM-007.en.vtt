@@ -1,0 +1,112 @@
+WEBVTT
+
+1
+00:00:05.854 --> 00:00:10.854
+This is the Your recent activity card,
+at the top of the CRM Dashboard.
+
+2
+00:00:11.517 --> 00:00:15.147
+It counts the calls you placed,
+the lead stages you moved,
+
+3
+00:00:15.167 --> 00:00:18.617
+and the manual logs you wrote,
+for the period you pick.
+
+4
+00:00:19.411 --> 00:00:20.998
+Why does it exist?
+
+5
+00:00:21.661 --> 00:00:26.066
+It shows your own work for the day,
+without asking a manager and without
+
+6
+00:00:26.086 --> 00:00:27.786
+counting rows in a list.
+
+7
+00:00:28.584 --> 00:00:29.884
+Who uses it?
+
+8
+00:00:30.472 --> 00:00:34.277
+Everyone who works leads:
+at the start of the day to plan,
+
+9
+00:00:34.297 --> 00:00:37.197
+and at the end of the day to check what
+got done.
+
+10
+00:00:37.994 --> 00:00:39.769
+The card opens on Today.
+
+11
+00:00:40.444 --> 00:00:44.569
+Calls made shows how many calls and to how
+many different people.
+
+12
+00:00:45.244 --> 00:00:49.469
+Lead status changes counts the leads you
+moved to another stage.
+
+13
+00:00:50.132 --> 00:00:54.294
+Manual logs counts the notes you added,
+edited or deleted.
+
+14
+00:00:54.944 --> 00:00:59.994
+Below them, Day by day lists the activity,
+or says there is none yet.
+
+15
+00:01:00.792 --> 00:01:03.117
+Use the tabs to change the period.
+
+16
+00:01:03.780 --> 00:01:08.372
+Month shows this month,
+Last 3 months and Year go further back,
+
+17
+00:01:08.392 --> 00:01:11.742
+and Custom lets you set your own From and
+To dates.
+
+18
+00:01:12.405 --> 00:01:15.317
+The three cards and the list update each
+time.
+
+19
+00:01:15.980 --> 00:01:17.617
+Click Today to come back.
+
+20
+00:01:19.337 --> 00:01:24.700
+With MCP, ask: how many calls and stage
+moves did I do this week?
+
+21
+00:01:25.375 --> 00:01:27.262
+The assistant runs crm_crm_my_activity.
+
+22
+00:01:29.575 --> 00:01:33.024
+It only reads, and it counts your own work
+only.
+
+23
+00:01:34.858 --> 00:01:38.221
+Next, the range filter and KPI tiles.
+
+24
+00:01:38.883 --> 00:01:40.321
+Thanks for watching.

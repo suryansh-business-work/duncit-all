@@ -76,6 +76,11 @@ describe('alertLink', () => {
     expect(consoleUrl).toHaveBeenCalledWith('onboarding', '/surveys/external/s1/responses');
   });
 
+  it('links a Venues plan request into the venues console', () => {
+    alertLink({ event: 'VENUES_PLAN_REQUEST', path: '/plan-requests' });
+    expect(consoleUrl).toHaveBeenCalledWith('venues', '/plan-requests');
+  });
+
   it('falls back to the bare path when the console is not registered', () => {
     m(consoleUrl).mockReturnValue(null);
     expect(alertLink({ event: 'SUPPORT_TICKET', path: '/tickets/1', query: { a: 'b' } })).toBe('/tickets/1');

@@ -1,0 +1,17 @@
+User Payout Cycles: कौन कब निकाल सकता है
+
+User Payout Cycles उन सभी लोगों की टेबल है जो पैसे निकाल सकते हैं: उनका रोल, पेआउट साइकल, अगली due तारीख, बैलेंस, ₹1 bank check की स्थिति और मास्क किया हुआ अकाउंट। इस वीडियो में हर कॉलम और payout-setup अलर्ट समझाया गया है। सभी नाम, संपर्क और अकाउंट जानकारी ब्लर हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:34 कौन इस्तेमाल करता है
+0:43 आप क्या कर सकते हैं
+1:25 MCP से कैसे करें
+1:45 समापन
+
+MCP tools: finance_user_payout_cycles_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List users whose payout cycle differs from the default and show their next payout date."
+
+#Duncit #Finance #userpayoutcycles #withdrawals #bankcheck #MCP

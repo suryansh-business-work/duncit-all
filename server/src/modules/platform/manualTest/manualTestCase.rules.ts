@@ -119,5 +119,7 @@ export function caseSet(data: CaseUpdateInput): Record<string, unknown> {
   if (data.surface !== undefined) set.surface = data.surface ?? '';
   if (data.labels !== undefined) set.labels = uniqueLabels(data.labels ?? []);
   if (data.steps !== undefined) set.steps = data.steps ?? [];
+  // The same file listed twice is one attachment.
+  if (data.attachments !== undefined) set.attachments = [...new Set(data.attachments ?? [])];
   return set;
 }

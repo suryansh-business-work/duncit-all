@@ -30,6 +30,7 @@ export const VenueStudioPodsDocument = gql(`
       owner_name: venue_name
       bucket
       is_active
+      is_test
       completed_at
       cancelled_at
       created_at
@@ -41,6 +42,7 @@ export const VenueStudioPodsDocument = gql(`
       ongoing
       completed
       cancelled
+      events_conducted
       total_spots
       filled_spots
       total_attendees
@@ -78,6 +80,7 @@ export const ClubStudioPodsDocument = gql(`
       owner_name: club_name
       bucket
       is_active
+      is_test
       completed_at
       cancelled_at
       created_at
@@ -89,6 +92,7 @@ export const ClubStudioPodsDocument = gql(`
       ongoing
       completed
       cancelled
+      events_conducted
       total_spots
       filled_spots
       total_attendees

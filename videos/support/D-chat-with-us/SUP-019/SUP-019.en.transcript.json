@@ -1,0 +1,56 @@
+{
+  "id": "SUP-019",
+  "lang": "en",
+  "duration": 82.62,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.62,
+      "text": "When you select an open chat, the conversation opens on the right, with a message box at the bottom. This is the composer."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.27,
+      "end": 20.96,
+      "text": "Quick, clear replies keep members in the app instead of leaving to look for help elsewhere."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.62,
+      "end": 27.33,
+      "text": "The agent who has claimed the chat. Nobody else sees the composer for it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.98,
+      "end": 45.19,
+      "text": "Type your answer and press Enter to send. Shift plus Enter starts a new line instead. The paperclip attaches up to three files. While the member types you see a typing indicator, and your messages show ticks when they are delivered and read."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.86,
+      "end": 61.32,
+      "text": "Older messages load when you scroll up, and a jump to latest button brings you back. Lines written by the AI assistant carry an AI badge, so you can tell them from an agent. I do not send anything here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.97,
+      "end": 76.35,
+      "text": "With MCP, support send support chat message sends a reply. It reaches the member live and has no confirm flag, so the assistant shows you the draft and sends only after you say yes in the chat."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 78.02,
+      "end": 79.59,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+Approvals: approve, reject or request changes on a run
+MKT-010 · EN
+
+[0:05] What it is
+Approvals lists the runs that are waiting for a person to say yes. Nothing on this list moves until someone decides.
+
+[0:14] Why it exists
+Why? An editor submitted something, or an agent reached a step its policy says a person must check. They prepare the work, a manager decides.
+
+[0:26] Who uses it
+Only marketing managers and super admins see this page. Editors do not have it in their sidebar.
+
+[0:34] What you can do
+The cards show how much is awaiting approval, what is running now and what failed this week. Ads from brands have their own review queue, opened from Ad requests. Today nothing is waiting, so the table is empty.
+When a run is waiting, open its row to read what it wants to do and what it has done so far. Approve lets it continue. Reject, or Request changes, asks for a note, and the requester sees that note.
+
+[1:06] Do it with MCP
+With MCP, ask: list runs waiting for approval and summarise each, do not decide yet. That reads marketing_marketing_runs_table and marketing_marketing_run. Deciding uses marketing_decide_marketing_run, a write that needs a reason and your confirmation. The server decides who may approve.
+
+[1:30] Outro
+Next, Activity: find any automation or agent run. Thanks for watching.

@@ -1,0 +1,17 @@
+Add a venue lead (1/2): Details, Location, Contacts, Suitability
+
+The first half of the New Venue Lead form: 1. Venue Details, 2. Location, 3. Contacts and 4. Event Suitability. Every section opens and closes, and fields marked with a star are required. The form is shown empty; nothing is typed and nothing is created.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:25 Who uses it
+0:31 What you can do
+1:13 Do it with MCP
+1:35 Outro
+
+MCP tools: crm_create_venue_lead (writes), crm_crm_lead_config (read-only), crm_crm_dynamic_fields (read-only)
+Sample prompt: "Add a venue lead: Cafe Aroma, a cafe in Gomti Nagar, Lucknow, capacity 40 to 80."
+
+#Duncit #CRM #VenueLeads #form #details #location #contacts #suitability #MCP

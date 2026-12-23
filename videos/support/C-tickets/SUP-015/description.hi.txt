@@ -1,0 +1,17 @@
+Ticket का reply: editor और attachments
+
+Open ticket के नीचे का reply box attachments वाला rich text editor है। आप देखेंगे कि reply कैसे लिखा और भेजा जाता है, Sent और Seen ticks का मतलब क्या है, और ticket के resolved या closed होने पर page क्या दिखाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:36 आप क्या कर सकते हैं
+1:13 MCP से कैसे करें
+1:31 समापन
+
+MCP tools: support_ticket (सिर्फ़ पढ़ना), support_reply_to_ticket (बदलाव)
+सैंपल प्रॉम्प्ट: "Draft a reply to ticket <id> and show it to me. Send only after I say yes."
+
+#Duncit #Support #tickets #reply #editor #attachments

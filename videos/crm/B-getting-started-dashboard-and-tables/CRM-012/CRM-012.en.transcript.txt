@@ -1,0 +1,22 @@
+Red rows, duplicate chips and the quality ring
+CRM-012 · EN
+
+[0:05] What it is
+Some rows in a lead list look different. A red edge and a red tint, a Duplicate chip, and a ring with a number are all quick warnings about the quality of a lead.
+
+[0:16] Why it exists
+Why does it exist? Calling a weak lead wastes a call, and a repeated lead gets two people chasing the same venue. The colours help you skip and merge early.
+
+[0:29] Who uses it
+Who uses it? Sales skipping leads under fifty, and data owners who merge duplicates.
+
+[0:36] What you can do
+To see them together, filter Quality Score to at most forty-nine. Every row now has a red edge and a red tint, because its score is under fifty.
+A Duplicate chip next to a name means the CRM found another lead that looks like this one. Hover over it, then merge or clear the repeat before anyone calls.
+The ring shows the quality score from zero to one hundred, with a word like Low or Good beside it. Click Clear all, and a score of sixty or more reads as Qualified.
+
+[1:14] Do it with MCP
+With MCP, ask for venue leads with a score under fifty and which ones are duplicates. The assistant runs search_crm_leads and check_lead_duplicates. Both only read.
+
+[1:29] Outro
+Next playlist: working with lead lists and records. Thanks for watching.

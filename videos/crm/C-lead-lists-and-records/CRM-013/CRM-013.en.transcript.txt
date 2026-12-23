@@ -1,0 +1,22 @@
+Venue Leads list: columns, filters and row actions
+CRM-013 · EN
+
+[0:05] What it is
+Venue Leads is the list of every venue the team is working with. Each row is one venue, with its quality score, status, priority and the next follow-up date.
+
+[0:17] Why it exists
+One place to see which venues need a call today, instead of a sheet and a chat thread.
+
+[0:23] Who uses it
+Sales and onboarding people who work venue leads every day.
+
+[0:28] What you can do
+Read from the left. Venue is the name. Quality Score is the ring with a word. Devices and Last activity show whether this venue already has a Duncit account, and when it last used it. Then email and city.
+Status and Priority sit further right, then the assignee and the next follow-up date. Every column has a filter icon: click it to narrow the list to what you need.
+At the end of each row are two icons. Edit opens the lead for changes. Delete removes it after a confirmation. We only point at them here.
+
+[1:09] Do it with MCP
+With MCP, ask which venue leads have a follow-up due this week. The assistant reads the list with crm_venue_leads, opens one lead with crm_venue_lead, and checks the status names with crm_crm_lead_config. All three only read.
+
+[1:29] Outro
+Next, the Nearby search. Thanks for watching.

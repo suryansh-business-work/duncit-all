@@ -1,0 +1,155 @@
+{
+  "id": "FIN-033",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Cancellations and refunds"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "When a backout refund is processed it is split into cash, coins and a reversal of coins the member earned on that booking. This video explains the three parts, the deduction, and the Actions column where a refund is processed. No refund was processed on the live portal.",
+  "covers": [
+    {
+      "topic": "The three parts of a backout refund",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why split it",
+      "start": 19,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Only finance managers process",
+      "start": 32.4,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "Deduction, parts and the Actions column",
+      "start": 41.5,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: pods_process_backout_refund",
+      "start": 81.8,
+      "time": "1:21",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 104.87,
+  "title": "Backout refund breakup: cash, coins and earn-revoke",
+  "description": "When a backout refund is processed it is split into cash, coins and a reversal of coins the member earned on that booking. This video explains the three parts, the deduction, and the Actions column where a refund is processed. No refund was processed on the live portal.",
+  "labels": [
+    "Finance",
+    "backout",
+    "refund breakup",
+    "coins",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.68,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 32.13,
+      "time": "0:32",
+      "title": "Who uses it"
+    },
+    {
+      "start": 41.22,
+      "time": "0:41",
+      "title": "What you can do"
+    },
+    {
+      "start": 81.45,
+      "time": "1:21",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 98.96,
+      "time": "1:38",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_process_backout_refund",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Process the CASH part of backout refund <id>. Show the amount and wait for my yes.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-033.en.1080p.mp4",
+    "FIN-033.en.720p.mp4",
+    "FIN-033.en.480p.mp4",
+    "FIN-033.en.360p.mp4",
+    "FIN-033.en.srt",
+    "FIN-033.en.vtt",
+    "FIN-033.en.transcript.txt",
+    "FIN-033.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-033.en.1080p.mp4",
+      "bytes": 12593102
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-033.en.720p.mp4",
+      "bytes": 6086827
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-033.en.480p.mp4",
+      "bytes": 3413130
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-033.en.360p.mp4",
+      "bytes": 2213654
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No backout on production is waiting for its refund (all Spot Filled requests are already Processed), so the Refund breakup dialog never appeared and could not be shown. It is explained by voice using the detail page of a processed refund. Record on staging with a Spot Filled, unprocessed request if the dialog must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:51:11.388Z",
+  "playlist_dir": "F-cancellations-and-refunds"
+}

@@ -18,6 +18,7 @@ import { OwnPublicPageNotice } from '@/components/public-page/OwnPublicPageNotic
 import { FOOD_CART_BUTTON_SPACE } from '@/components/details/venue-food/FoodCartBar';
 import { VenueFoodMenuSection } from '@/components/details/venue-food/VenueFoodMenuSection';
 import { VenueFoodOrderingScope } from '@/components/details/venue-food/VenueFoodOrderingScope';
+import { VenueDuncitRatingCard } from '@/components/venue-feedback/VenueDuncitRatingCard';
 import type { PublicVenueDetails as PublicVenue } from '@/hooks/useHostsVenues';
 import { useOwnPublicPage } from '@/hooks/useOwnPublicPage';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -124,6 +125,8 @@ export function VenueDetailsContent({ venue, gallery, onRefresh }: Readonly<Prop
         {/* Hosts only: the venue's fees and minimums, and the way to start a pod here. */}
         <VenueHostTermsCard venueId={venue.id} />
         {venue.offers_food ? <VenueFoodMenuSection venue={venue} /> : null}
+        {/* Duncit's own rating of the venue; a Google rating is never shown to guests. */}
+        <VenueDuncitRatingCard venueId={venue.id} />
 
         <SurfaceCard gap={12}>
           <SectionHeader title={t('mweb.common.location')} />

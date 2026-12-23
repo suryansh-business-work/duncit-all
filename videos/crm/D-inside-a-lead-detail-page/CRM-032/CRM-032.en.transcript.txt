@@ -1,0 +1,21 @@
+Logos and Images tab
+CRM-032 · EN
+
+[0:05] What it is
+This tab keeps the logos and images of a lead. There are two groups, Logos up to 10 and Images up to 50. This lead has none yet.
+
+[0:17] Why it exists
+Proposals and campaigns need real photos and logos of the lead.
+
+[0:22] Who uses it
+Sales and onboarding people who collect brand assets.
+
+[0:26] What you can do
+Logos take PNG, JPG, WebP or SVG. Images take PNG, JPG, WebP or GIF. Every change is saved at once, so there is no Save button. We do not upload anything here.
+You can rename, replace or delete a file once it is uploaded, and the counter shows how many slots are left.
+
+[0:51] Do it with MCP
+With MCP, crm_crm_lead_media lists the files. Adding and updating write, and deleting asks you to confirm first.
+
+[1:02] Outro
+Next, the Services and Social tabs. Thanks for watching.

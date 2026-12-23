@@ -1,0 +1,70 @@
+{
+  "id": "CRM-009",
+  "lang": "en",
+  "duration": 104.61,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.7,
+      "text": "Below the filter, the Dashboard has four charts, and a button to arrange them. Together they show your Venue and Host leads from different angles."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.35,
+      "end": 25.48,
+      "text": "Why does it exist? Different people look for different things, so each person arranges the same charts the way they use them most."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.13,
+      "end": 32.11,
+      "text": "Who uses it? Managers and sales leads who want the same view every morning."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.76,
+      "end": 43.65,
+      "text": "Leads by Stage compares Venue and Host across every pipeline stage, from New to Qualified. Tall bars on the left mean many leads are still new."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.3,
+      "end": 53.83,
+      "text": "Leads by Priority is a doughnut. It shows the Low, Medium and High mix, so you can see how many leads deserve a call first."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 54.49,
+      "end": 65.49,
+      "text": "Scroll down for Services Mix, which counts the services tagged on leads, and Leads by Super Category, which groups the same leads by the kind of venue or host."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 66.15,
+      "end": 77.03,
+      "text": "Customise layout lets you drag a chart to a new place and resize it. Your arrangement is saved for your own account, so it is the same next time you sign in."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 77.69,
+      "end": 95.64,
+      "text": "With MCP, ask for the lead breakdown by stage and priority. The assistant runs crm_crm_leads_dashboard, which returns the same breakdowns the charts draw. It only reads. Rearranging the layout has no MCP tool."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 97.31,
+      "end": 103.71,
+      "text": "Next, the table basics: search, filters and sort. Thanks for watching."
+    }
+  ]
+}

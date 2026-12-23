@@ -1,0 +1,155 @@
+{
+  "id": "FIN-045",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  "order": 9,
+  "language": "en",
+  "summary": "Send Money Logs lists every manual payment: who received it, how much and why, who sent and approved it, and where the bank stands. This video explains the columns and the Review action. The log is empty on production because nothing has been sent from Send Money yet.",
+  "covers": [
+    {
+      "topic": "The record of manual payments",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why a manual payment is tracked",
+      "start": 16.1,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance and auditors",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "The columns and status",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_payout_audit_table",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 86.5,
+  "title": "Send Money Logs: status and retry",
+  "description": "Send Money Logs lists every manual payment: who received it, how much and why, who sent and approved it, and where the bank stands. This video explains the columns and the Review action. The log is empty on production because nothing has been sent from Send Money yet.",
+  "labels": [
+    "Finance",
+    "send money logs",
+    "status",
+    "retry",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.79,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 30.49,
+      "time": "0:30",
+      "title": "What you can do"
+    },
+    {
+      "start": 66,
+      "time": "1:05",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 78.63,
+      "time": "1:18",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payout_audit_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show manual payments sent this month with their bank status.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-045.en.1080p.mp4",
+    "FIN-045.en.720p.mp4",
+    "FIN-045.en.480p.mp4",
+    "FIN-045.en.360p.mp4",
+    "FIN-045.en.srt",
+    "FIN-045.en.vtt",
+    "FIN-045.en.transcript.txt",
+    "FIN-045.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-045.en.1080p.mp4",
+      "bytes": 8692818
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-045.en.720p.mp4",
+      "bytes": 4315734
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-045.en.480p.mp4",
+      "bytes": 2521175
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-045.en.360p.mp4",
+      "bytes": 1670451
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The log is empty on production (nothing has been sent from Send Money), so only the empty state and the columns are shown; rows, statuses and the retry for a failed send are explained by voice.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T04:18:26.029Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

@@ -1,0 +1,17 @@
+User Backout Refunds: लिस्ट और डिटेल
+
+Backout का मतलब है कोई सदस्य paid pod छोड़ देता है। रिफंड तब खुलता है जब उसकी जगह कोई और भर जाए। इस वीडियो में Backout Refunds लिस्ट (Backout ID, Member, Pod, Status, Backed out, Amount, Refund status) और डिटेल पेज समझाया गया है: pod, host और club, backout कोशिशें, सदस्य, replacement, पेमेंट, कटौती के साथ refund, और टाइमलाइन। नाम ब्लर हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:33 कौन इस्तेमाल करता है
+0:43 आप क्या कर सकते हैं
+1:37 MCP से कैसे करें
+1:55 समापन
+
+MCP tools: pods_backout_refund_requests_table (सिर्फ़ पढ़ना), pods_backout_refund_request (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List backout refund requests in Spot Filled status that are not yet refunded."
+
+#Duncit #Finance #backout #refund #spotfilled #MCP

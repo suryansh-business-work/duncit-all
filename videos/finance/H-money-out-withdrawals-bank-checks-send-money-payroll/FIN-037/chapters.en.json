@@ -1,0 +1,44 @@
+[
+  {
+    "start": 0,
+    "time": "0:00",
+    "title": "Intro",
+    "key": "intro"
+  },
+  {
+    "start": 5.5,
+    "time": "0:05",
+    "title": "What it is",
+    "key": "what"
+  },
+  {
+    "start": 19.71,
+    "time": "0:19",
+    "title": "Why it exists",
+    "key": "why"
+  },
+  {
+    "start": 31.87,
+    "time": "0:31",
+    "title": "Who uses it",
+    "key": "who"
+  },
+  {
+    "start": 38.91,
+    "time": "0:38",
+    "title": "What you can do",
+    "key": "do"
+  },
+  {
+    "start": 84.68,
+    "time": "1:24",
+    "title": "Do it with MCP",
+    "key": "mcp"
+  },
+  {
+    "start": 101.6,
+    "time": "1:41",
+    "title": "Outro",
+    "key": "outro"
+  }
+]

@@ -1,0 +1,164 @@
+{
+  "id": "SUP-027",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "The Learnings page is the admin list of the how-to videos members watch in the app. You see the reach card with views, likes and comments, the most watched videos, and the table with topic, language, status, length and activity columns.",
+  "covers": [
+    {
+      "topic": "Reach card: members, views, likes, comments, published, most watched",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: what exists, in which language, how it performs",
+      "start": 21,
+      "time": "0:21",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Table columns: topic, language, status, length, activity",
+      "start": 37.2,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "Search; Insights and Settings buttons",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_tutorials_table, support_tutorial_stats",
+      "start": 62.9,
+      "time": "1:02",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 79.5,
+  "title": "Learnings Videos: table and reach card",
+  "description": "The Learnings page is the admin list of the how-to videos members watch in the app. You see the reach card with views, likes and comments, the most watched videos, and the table with topic, language, status, length and activity columns.",
+  "labels": [
+    "Support",
+    "Learnings",
+    "videos",
+    "reach",
+    "table"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 20.71,
+      "time": "0:20",
+      "title": "Why it exists"
+    },
+    {
+      "start": 29.13,
+      "time": "0:29",
+      "title": "Who uses it"
+    },
+    {
+      "start": 36.86,
+      "time": "0:36",
+      "title": "What you can do"
+    },
+    {
+      "start": 62.55,
+      "time": "1:02",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 74.6,
+      "time": "1:14",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_tutorials_table",
+      "mode": "R"
+    },
+    {
+      "name": "support_tutorial_stats",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the Learnings table sorted by views with status and language.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-027.en.1080p.mp4",
+    "SUP-027.en.720p.mp4",
+    "SUP-027.en.480p.mp4",
+    "SUP-027.en.360p.mp4",
+    "SUP-027.en.srt",
+    "SUP-027.en.vtt",
+    "SUP-027.en.transcript.txt",
+    "SUP-027.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-027.en.1080p.mp4",
+      "bytes": 13122142
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-027.en.720p.mp4",
+      "bytes": 6034369
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-027.en.480p.mp4",
+      "bytes": 3280161
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-027.en.360p.mp4",
+      "bytes": 2097680
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:25:34.711Z",
+  "playlist_dir": "F-learnings-admin"
+}

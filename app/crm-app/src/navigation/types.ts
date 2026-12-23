@@ -8,7 +8,8 @@ import type { EditableService } from '@/features/services-offered/serviceOffered
 import type { LeadKind } from '@/features/leads/leadKinds';
 import type { UserLeadsTab } from '@/features/wa-leads/tabs';
 import type { WaAdminGroup } from '@/features/wa-groups/types';
-import type { WaSelectionInput } from '@/generated/graphql/graphql';
+import type { NotetakerBucket, WaSelectionInput } from '@/generated/graphql/graphql';
+import type { MeetingLead } from '@/features/notetaker/leadLink';
 
 export type TabParamList = {
   Home: undefined;
@@ -68,6 +69,8 @@ export type AppStackParamList = {
   WaGroupCreate: { accountKey: string; accountLabel: string };
   /** CRM › Tools › Email Verifier. */
   EmailVerifier: undefined;
+  /** The header's search: the CRM menu's pages and records from every console the person may open. */
+  GlobalSearch: undefined;
   /** More › AI usage: the person's own AI limit and what they used. */
   AiUsage: undefined;
   /** The portal header's background tasks: bulk deletes, re-scores, bulk checks. */
@@ -110,4 +113,10 @@ export type AppStackParamList = {
   /** CRM › Settings › Dynamic Fields, and adding (no id) or editing one field. */
   DynamicFields: undefined;
   DynamicFieldEditor: { id?: string };
+  /** CRM › Note Taker: the meetings, on one tab (Upcoming by default). */
+  Notetaker: { tab?: NotetakerBucket } | undefined;
+  /** Send the note taker: join now when asked, about a lead when sent from one. */
+  NotetakerSchedule: { joinNow?: boolean; lead?: MeetingLead } | undefined;
+  /** One meeting: its notes, action items, transcript and activity. */
+  NotetakerMeeting: { id: string };
 };

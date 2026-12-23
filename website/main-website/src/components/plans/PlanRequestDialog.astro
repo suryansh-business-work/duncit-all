@@ -1,0 +1,120 @@
+---
+// "Contact for purchase": one dialog per page, opened by any
+// `[data-plan-request="<plan>"]` button (PlanCards, an offering's page) with
+// that plan chosen. Every field is required; the browser checks them with the
+// same rules the server keeps (@duncit/regex for the mobile number) and the
+// `plan-request` widget in @duncit/brand sends it to the Venues portal, which
+// alerts the venues team on Slack and emails the visitor a copy.
+import { captchaCopy } from '@duncit/i18n';
+import Captcha from '@duncit/captcha/Captcha.astro';
+import { PHONE_NUMBER_IN } from '@duncit/regex';
+import { venuePlanRupees, type VenuePlanOffer } from '@duncit/utils';
+import { urlConfigs } from '../../config/url-configs';
+import { getTranslator } from '../../lib/i18n';
+import '../../styles/widgets.css';
+
+interface Props {
+  offers: readonly VenuePlanOffer[];
+}
+
+const { offers } = Astro.props;
+const { t } = await getTranslator();
+const paid = offers.filter((offer) => offer.annual_price_paise > 0);
+const copy = JSON.stringify({
+  sending: t('website.main.planRequest.sending'),
+  sent: t('website.main.planRequest.sent'),
+  send: t('website.main.planRequest.send'),
+  failed: t('website.main.planRequest.failed'),
+  failedRetry: t('website.main.planRequest.failedRetry'),
+});
+---
+
+{
+  paid.length > 0 && (
+    <dialog
+      data-cms-widget="plan-request"
+      data-graphql-url={urlConfigs.graphqlUrl}
+      data-copy={copy}
+      aria-labelledby="planRequestTitle"
+      class="m-auto max-h-[92dvh] w-[min(94%,34rem)] overflow-y-auto rounded-card border border-line bg-cream p-6 text-ink shadow-lift backdrop:bg-ink/60 backdrop:backdrop-blur-sm sm:p-8"
+    >
+      <div class="mb-5 flex items-start justify-between gap-3">
+        <div>
+          <p class="kicker">{t('website.main.planRequest.kicker')}</p>
+          <h2 id="planRequestTitle" class="headline mt-2 text-[1.75rem] text-ink">{t('website.main.planRequest.title')}</h2>
+          <p class="mt-1 text-[0.95rem] text-ink-soft">{t('website.main.planRequest.intro')}</p>
+        </div>
+        <button type="button" data-plan-request-close aria-label={t('website.main.planRequest.close')} class="form-secondary h-10 w-10 shrink-0 justify-center rounded-full p-0">
+          <i class="fa-solid fa-xmark" aria-hidden="true" />
+        </button>
+      </div>
+
+      <form class="grid gap-4" novalidate>
+        <label class="form-label">
+          {t('website.main.planRequest.plan')}
+          <select name="plan" required class="form-field">
+            {paid.map((offer) => (
+              <option value={offer.plan}>
+                {t(`venuePlans.plans.${offer.plan}.name`)} · {venuePlanRupees(offer.annual_price_paise)} {t('venuePlans.perYear')}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label class="form-label">
+          {t('website.main.planRequest.name')}
+          <input name="name" required minlength="2" maxlength="80" autocomplete="name" class="form-field" />
+        </label>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="form-label">
+            {t('website.main.planRequest.phone')}
+            <span class="flex items-stretch gap-2">
+              <input type="hidden" name="phone_extension" value="+91" />
+              <span class="form-field plan-dial inline-flex items-center font-bold" aria-hidden="true">+91</span>
+              <input name="phone_number" type="tel" inputmode="numeric" required pattern={PHONE_NUMBER_IN.source} maxlength="10" autocomplete="tel-national" class="form-field plan-phone" title={t('website.main.planRequest.phoneHint')} />
+            </span>
+          </label>
+          <label class="form-label">
+            {t('website.main.planRequest.email')}
+            <input name="email" type="email" required maxlength="254" autocomplete="email" class="form-field" />
+          </label>
+        </div>
+        <label class="form-label">
+          {t('website.main.planRequest.description')}
+          <textarea name="description" required minlength="10" maxlength="1000" rows="4" class="form-field" placeholder={t('website.main.planRequest.descriptionHint')} />
+        </label>
+        <Captcha graphqlUrl={urlConfigs.graphqlUrl} copy={captchaCopy(t)} />
+        <p data-form-error class="form-error hidden" role="alert" />
+        <button type="submit" class="form-submit justify-self-start">
+          {t('website.main.planRequest.send')} <i class="fa-solid fa-paper-plane" aria-hidden="true" />
+        </button>
+      </form>
+
+      <div data-plan-request-done tabindex="-1" hidden class="rounded-card border border-line bg-surface p-6 text-center outline-none">
+        <span class="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-light text-xl text-primary-ink" aria-hidden="true">
+          <i class="fa-solid fa-check" />
+        </span>
+        <h3 class="mt-3 font-head text-xl font-extrabold tracking-tight text-ink">{t('website.main.planRequest.doneTitle')}</h3>
+        <p class="mt-1 text-[0.95rem] leading-relaxed text-ink-soft">{t('website.main.planRequest.doneText')}</p>
+        <button type="button" data-plan-request-close class="form-submit mx-auto mt-5">{t('website.main.planRequest.close')}</button>
+      </div>
+    </dialog>
+  )
+}
+
+<style>
+  /* widgets.css sizes every .form-field to the full row; the +91 box keeps its own width beside the number. */
+  .plan-dial {
+    width: auto;
+    flex: none;
+  }
+  .plan-phone {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+</style>
+
+<script>
+  import { mount } from '@duncit/brand/widgets/plan-request';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-cms-widget="plan-request"]')) mount(root);
+</script>

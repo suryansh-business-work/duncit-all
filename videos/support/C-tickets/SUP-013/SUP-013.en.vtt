@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:05.851 --> 00:00:09.276
+At the top of the Tickets page there is a
+New Ticket button.
+
+2
+00:00:09.939 --> 00:00:15.476
+It opens a dialog with a subject,
+a category, a description and attachments.
+
+3
+00:00:16.275 --> 00:00:20.455
+A member who phones in,
+or walks up to a desk, still deserves a
+
+4
+00:00:20.475 --> 00:00:21.787
+tracked request.
+
+5
+00:00:22.450 --> 00:00:27.175
+Creating the ticket gives that request an
+ID, a status and a history.
+
+6
+00:00:27.967 --> 00:00:32.197
+An agent who logs a phone call or a
+walk-in request uses it,
+
+7
+00:00:32.217 --> 00:00:35.805
+and the ticket then follows the same queue
+as any other.
+
+8
+00:00:36.594 --> 00:00:39.307
+Fill the Subject, then pick a Category.
+
+9
+00:00:39.994 --> 00:00:45.324
+The Description is a rich text box with a
+formatting bar, and Improve with AI can
+
+10
+00:00:45.344 --> 00:00:46.632
+polish the wording.
+
+11
+00:00:47.294 --> 00:00:50.232
+Attach files allows up to five files.
+
+12
+00:00:51.027 --> 00:00:56.119
+The Create button stays disabled until the
+subject and the description are filled in,
+
+13
+00:00:56.140 --> 00:00:58.640
+so an empty ticket cannot be sent.
+
+14
+00:00:59.314 --> 00:01:04.102
+I close the dialog with Cancel,
+because Create would add a real ticket.
+
+15
+00:01:04.903 --> 00:01:08.903
+With MCP, support create ticket makes the
+same ticket.
+
+16
+00:01:09.566 --> 00:01:14.503
+It needs a subject, a category and a
+description, and it needs a reason.
+
+17
+00:01:15.166 --> 00:01:18.553
+If something is missing,
+the assistant asks you.
+
+18
+00:01:19.141 --> 00:01:21.178
+It never makes values up.
+
+19
+00:01:22.900 --> 00:01:24.338
+Thanks for watching.

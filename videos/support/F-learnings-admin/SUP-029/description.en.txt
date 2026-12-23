@@ -1,0 +1,17 @@
+Add a Learning, part 1: video and thumbnail
+
+The left half of the New learning dialog is for the media. You see the Choose video button, the limits listed under it, the thumbnail picker, and where the limits come from.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:22 Who uses it
+0:27 What you can do
+0:59 Do it with MCP
+1:13 Outro
+
+MCP tools: support_create_tutorial (writes), uploads_upload_file (writes)
+Sample prompt: "Upload this video and thumbnail and create a Draft Learning with them. Ask me for title and topic."
+
+#Duncit #Support #Learnings #addlearning #videoupload #thumbnail

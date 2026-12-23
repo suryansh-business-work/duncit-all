@@ -1,0 +1,22 @@
+My Tasks और alert bell: मेरे लिए क्या pending है
+MKT-009 · HI
+
+[0:05] यह क्या है
+My Tasks आपकी निजी queue है: जो आपके इंतज़ार में है, और आपके अपने runs जो अभी चल रहे हैं।
+
+[0:13] यह क्यों है
+क्यों? ताकि कुछ भी बिना देखे न रुके। कोई approval या failed run यहाँ दिख जाता है, चाहे आप Activity कभी न खोलें।
+
+[0:24] कौन इस्तेमाल करता है
+Editors और managers इसे हर सुबह Dashboard के ठीक बाद देखते हैं।
+
+[0:29] आप क्या कर सकते हैं
+तीन cards: approvals waiting, my runs in flight, और failed this week। कोई card चुनिए और वह पूरी लिस्ट खुल जाती है जिसे वह गिनता है। नीचे की table में सिर्फ़ आपके queued, running या approval वाले runs हैं, और legend हर status समझाता है।
+Start tour तीन steps में पूरा पेज समझाता है। जब आपका कोई run लिस्ट में हो, उसकी row खोलकर हर step देखिए, उसे cancel कीजिए, या failed होने पर retry कीजिए।
+Header में bell पिछले सात दिनों की घटनाएँ जमा करती है, आवाज़ के साथ, और आप चुन सकते हैं कि कौन सी तरह की दिखें। इसे खोलते ही नई वाली seen हो जाती हैं।
+
+[1:14] MCP से कैसे करें
+MCP से पूछिए: Marketing में मेरे लिए क्या pending है? असिस्टेंट marketing_marketing_runs_table, marketing_marketing_run_summary और marketing_marketing_alerts पढ़ता है। Alerts को seen करना या alert settings सेव करना बदलाव है, reason चाहिए।
+
+[1:33] समापन
+अगले वीडियो में Approvals: run को approve, reject या changes माँगें। धन्यवाद।

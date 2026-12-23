@@ -1,0 +1,21 @@
+Callback Requests: the queue and statuses
+SUP-010 · EN
+
+[0:05] What it is
+This is the Callback Requests queue. Each row is a member who asked Duncit to call them back, with the request ID, the member, the phone, the reason, the status and when it was requested.
+
+[0:19] Why it exists
+It gives the team one queue, so no request is forgotten and nobody calls the same member twice.
+
+[0:26] Who uses it
+Agents work through it during the day. Managers and super admins see the same list. New requests appear on their own, without reloading.
+
+[0:37] What you can do
+Status has three values. Pending means nobody has called yet. Contacted means an agent called. Resolved means the request is closed. In the database the closed state is stored as CLOSED, and the portal shows it as Resolved or Closed.
+Search by reason or phone number with the search box, and use the filters for ID, phone, status or date. Click a column title to sort. Here I search for the word E2E and clear it again.
+
+[1:12] Do it with MCP
+With MCP, ask: list pending callback requests older than one hour. The assistant uses pods bouncer callback requests, a read-only tool, so nothing changes.
+
+[1:27] Outro
+Thanks for watching.

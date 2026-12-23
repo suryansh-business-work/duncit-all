@@ -1,0 +1,21 @@
+Learnings Settings, part 1: storage और upload rules
+SUP-036 · HI
+
+[0:05] यह क्या है
+Learning settings में videos के नियम रहते हैं। बाईं तरफ़ दो cards हैं: Storage, जो बताता है कि videos कहाँ रखे जाते हैं, और Validations, जो बताता है कि video कैसा होना चाहिए।
+
+[0:19] यह क्यों है
+हर video के लिए एक जैसी सीमाएँ storage की रक्षा करती हैं और quality स्थिर रखती हैं। ये यहीं तय होती हैं, इसलिए किसी को developer से पूछना नहीं पड़ता।
+
+[0:32] कौन इस्तेमाल करता है
+Support manager इन्हें बदलता है, कभी-कभार। ज़्यादातर समय defaults ठीक रहते हैं।
+
+[0:39] आप क्या कर सकते हैं
+Storage Automatic हो सकता है, जो बीस megabyte तक ImageKit और उससे ऊपर Duncit server इस्तेमाल करता है, या हमेशा server, या हमेशा ImageKit, जो बीस megabyte से बड़ी फ़ाइलें मना करता है। पहले से upload हुए videos वहीं रहते हैं।
+Validations में आप सबसे बड़ा video megabyte में, allowed formats, और सबसे छोटी तथा सबसे लंबी length seconds में तय करते हैं। तीन switches vertical video, thumbnail और description को ज़रूरी कर सकते हैं। कुछ बदलने तक Save और Reset disabled रहते हैं, और मैं कुछ नहीं बदलता।
+
+[1:17] MCP से कैसे करें
+MCP में support tutorial settings ये नियम पढ़ता है, और support update tutorial settings इन्हें बदलता है। बदलाव उसके बाद के हर upload पर लागू होता है, इसलिए सेव करने से पहले असिस्टेंट चैट में आपसे पूछता है।
+
+[1:34] समापन
+देखने के लिए धन्यवाद।

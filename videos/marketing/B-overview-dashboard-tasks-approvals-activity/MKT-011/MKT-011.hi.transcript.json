@@ -1,0 +1,56 @@
+{
+  "id": "MKT-011",
+  "lang": "hi",
+  "duration": 101.55,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 16.75,
+      "text": "Activity उस हर चीज़ का record है जो Marketing ने चलाई, नई पहले: बाहर गई posts, sync हुए accounts, खोजी गई leads और काम करने वाले agents।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.41,
+      "end": 28.54,
+      "text": "क्यों? यह दो सवालों का तुरंत जवाब देता है: यह किसने या किस चीज़ ने किया, और क्या यह काम किया। यहाँ आपसे कुछ छिपा नहीं है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.2,
+      "end": 34.71,
+      "text": "Managers और tech समझने वाले editors इसे तब खोलते हैं जब कुछ गलत लगे।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.36,
+      "end": 54.69,
+      "text": "नाम से runs खोजिए, या column menus से लिस्ट छोटी कीजिए: type, जैसे social post, sync, inbox reply, reel, lead search, outreach, agent, campaign या pod promotion; status; किसने चलाया; और किसने शुरू किया, कोई इंसान या schedule।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 55.34,
+      "end": 74.87,
+      "text": "Legend हर status समझाता है। Failed और Partly done को देखना ज़रूरी है, Needs approval किसी इंसान का इंतज़ार कर रहा है। Table के ऊपर के icons table और board के बीच बदलते हैं, लिस्ट download और refresh करते हैं। किसी भी row को खोलकर उसके steps देखिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 75.53,
+      "end": 91.43,
+      "text": "MCP से पूछिए: इस हफ़्ते के failed Marketing runs type के हिसाब से दिखाओ। असिस्टेंट status filter के साथ marketing_marketing_runs_table और गिनती के लिए marketing_marketing_run_summary पढ़ता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 93.09,
+      "end": 100.65,
+      "text": "अगले वीडियो में Activity run drawer: steps, cost, retry और cancel। धन्यवाद।"
+    }
+  ]
+}

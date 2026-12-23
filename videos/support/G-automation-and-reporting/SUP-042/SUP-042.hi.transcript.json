@@ -1,0 +1,56 @@
+{
+  "id": "SUP-042",
+  "lang": "hi",
+  "duration": 88.4,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.88,
+      "text": "किसी row पर क्लिक कीजिए, और report पूरी खुल जाती है। ऊपर report number और उसका status है, फिर category, surface और वह message जो member ने लिखा।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.54,
+      "end": 27.39,
+      "text": "Page में इतना context है कि member से दोबारा पूछे बिना problem दोहराई जा सके: क्या हुआ, किस device पर, किस version में, किस screen पर।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.05,
+      "end": 37.04,
+      "text": "Triage करते समय agent या manager इसे खोलता है। Reporter की जानकारी signed-in account से आती है, और यहाँ blur की गई है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.7,
+      "end": 51.53,
+      "text": "Where it happened में surface, app version, device और operating system, model और screen size, और वह screen है जिस पर member था। यह test report web से आई, इसलिए app version नहीं है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 52.18,
+      "end": 68.84,
+      "text": "और नीचे screenshots हैं, और एक चेतावनी जब alert Slack तक नहीं पहुँचा। Status control report को Open, In review, Resolved और Closed के बीच ले जाता है। मैं यहाँ सिर्फ़ पढ़ता हूँ, क्योंकि status बदलना write है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 69.5,
+      "end": 82.14,
+      "text": "MCP में pods reported problem एक report पढ़ता है, और pods set feedback report status उसका status बदलता है। बदलाव के लिए reason चाहिए जो activity log में सेव होता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.8,
+      "end": 85.9,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

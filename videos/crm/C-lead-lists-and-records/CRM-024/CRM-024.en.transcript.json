@@ -1,0 +1,56 @@
+{
+  "id": "CRM-024",
+  "lang": "en",
+  "duration": 81.74,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.76,
+      "text": "Ecomm Leads is the list of product sellers the e-commerce store wants to bring in. These are store sellers, not Partner Brand leads, and the two are never mixed."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.42,
+      "end": 23.63,
+      "text": "The store needs sellers, so their pipeline has its own list, apart from venues and hosts."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.29,
+      "end": 27.93,
+      "text": "Store onboarding people recruiting product sellers."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.58,
+      "end": 44.86,
+      "text": "The columns are Seller, Quality Score, Devices, Last activity, Brand, email, city, status, priority, assignee and follow-up. Brand is the seller's brand name. Each column has a filter icon."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.52,
+      "end": 60.21,
+      "text": "Manage Services edits the catalogue of services, and New Ecomm Lead adds a seller. There is no AI fill or Excel here. Right now the list is empty, so it says: No ecomm leads yet."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.87,
+      "end": 74.3,
+      "text": "With MCP, ask for ecomm leads by brand in Mumbai. The assistant reads the list with crm_ecomm_leads_table and opens one with crm_ecomm_lead. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 75.95,
+      "end": 80.84,
+      "text": "Next, how to add an ecomm lead. Thanks for watching."
+    }
+  ]
+}

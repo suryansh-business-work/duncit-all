@@ -2,15 +2,15 @@ import { ScrollView } from 'react-native';
 import { Text, XStack, YStack } from 'tamagui';
 import { tokens } from '@duncit/theme/tokens';
 
-export interface TabItem {
-  key: string;
+export interface TabItem<K extends string = string> {
+  key: K;
   label: string;
 }
 
-interface Props {
-  tabs: readonly TabItem[];
-  active: string;
-  onChange: (key: string) => void;
+interface Props<K extends string> {
+  tabs: readonly TabItem<K>[];
+  active: K;
+  onChange: (key: K) => void;
   /** Prefix for each tab's testID (`${testID}-${key}`). */
   testID: string;
 }
@@ -20,7 +20,12 @@ interface Props {
  * not fit, muted labels, the current one in ink with the accent underline
  * (the portal's indicator), a hairline under the whole row.
  */
-export function TabBar({ tabs, active, onChange, testID }: Readonly<Props>) {
+export function TabBar<K extends string = string>({
+  tabs,
+  active,
+  onChange,
+  testID,
+}: Readonly<Props<K>>) {
   return (
     <YStack borderBottomWidth={1} borderColor="$borderColor">
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>

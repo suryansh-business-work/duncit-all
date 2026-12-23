@@ -1,0 +1,126 @@
+1
+00:00:05,841 --> 00:00:09,821
+The Refund section lists every refund
+attached to this payment,
+
+2
+00:00:09,841 --> 00:00:11,216
+grouped by kind.
+
+3
+00:00:11,929 --> 00:00:14,779
+Here there are two, and both are
+completed.
+
+4
+00:00:15,580 --> 00:00:17,168
+Why does it exist?
+
+5
+00:00:17,830 --> 00:00:22,293
+Before sending money back,
+you want to know what is already refunded,
+
+6
+00:00:22,318 --> 00:00:24,868
+what is still owed, and what failed.
+
+7
+00:00:25,667 --> 00:00:28,767
+Finance managers use it to chase refunds.
+
+8
+00:00:29,442 --> 00:00:31,155
+Analysts can read it.
+
+9
+00:00:31,915 --> 00:00:36,982
+There is one row for each kind of refund,
+such as coins, a pod payment,
+
+10
+00:00:37,003 --> 00:00:41,770
+the payment itself, the Pod Shop,
+the pet store, a failed payment or a
+
+11
+00:00:41,790 --> 00:00:42,690
+rental.
+
+12
+00:00:43,190 --> 00:00:47,457
+The coloured chip at the top counts them
+by state, here Completed,
+
+13
+00:00:47,478 --> 00:00:48,378
+two.
+
+14
+00:00:48,678 --> 00:00:49,890
+Green is done.
+
+15
+00:00:50,553 --> 00:00:54,440
+Yellow means money is still owed or not
+yet confirmed back.
+
+16
+00:00:55,103 --> 00:00:57,990
+Red means it was refused and needs
+someone.
+
+17
+00:00:58,665 --> 00:01:02,603
+Open a row, and you see its entries and
+the events that happened.
+
+18
+00:01:03,303 --> 00:01:07,645
+For a pending or failed entry,
+a Refund to source button appears,
+
+19
+00:01:07,665 --> 00:01:11,390
+which asks for a required note,
+and then a confirmation.
+
+20
+00:01:12,053 --> 00:01:15,908
+This payment is fully refunded,
+so no such button appears,
+
+21
+00:01:15,928 --> 00:01:18,477
+and we only open the rows to read them.
+
+22
+00:01:19,269 --> 00:01:24,637
+The MCP way: ask Claude to refund a
+payment back to its source with a note,
+
+23
+00:01:24,657 --> 00:01:26,332
+and to ask you first.
+
+24
+00:01:26,994 --> 00:01:28,419
+The tool is
+finance_refund_payment_to_source.
+
+25
+00:01:30,619 --> 00:01:34,499
+It is a destructive write,
+so it needs your yes, and the note is
+
+26
+00:01:34,519 --> 00:01:36,657
+mandatory, as on the screen.
+
+27
+00:01:38,461 --> 00:01:40,236
+Next, Round Offs.
+
+28
+00:01:40,899 --> 00:01:42,336
+Thanks for watching.

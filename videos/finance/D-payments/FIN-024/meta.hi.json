@@ -1,0 +1,155 @@
+{
+  "id": "FIN-024",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पेमेंट्स"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "हर बिल कॉइन लगने से पहले अगले पूरे रुपये तक राउंड-अप किया जाता है। Round Offs पेज उन सभी पेमेंट की लिस्ट है जिनमें राउंडिंग ने कुछ जोड़ा, और तीन टोटल के साथ: payments rounded, round off added और round off collected। इस वीडियो में टोटल, कॉलम और Source कॉलम समझाए गए हैं। कस्टमर की जानकारी ब्लर है।",
+  "covers": [
+    {
+      "topic": "Round Offs क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "कुछ पैसे का हिसाब क्यों",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "इसे कौन इस्तेमाल करता है",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "तीन टोटल और टेबल",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_payment_round_offs_table",
+      "start": 77.8,
+      "time": "1:17",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 101.3,
+  "title": "Round Offs",
+  "description": "हर बिल कॉइन लगने से पहले अगले पूरे रुपये तक राउंड-अप किया जाता है। Round Offs पेज उन सभी पेमेंट की लिस्ट है जिनमें राउंडिंग ने कुछ जोड़ा, और तीन टोटल के साथ: payments rounded, round off added और round off collected। इस वीडियो में टोटल, कॉलम और Source कॉलम समझाए गए हैं। कस्टमर की जानकारी ब्लर है।",
+  "labels": [
+    "Finance",
+    "round off",
+    "payments",
+    "accounting",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.24,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.04,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 77.45,
+      "time": "1:17",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 93.72,
+      "time": "1:33",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payment_round_offs_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "How much round-off was collected this month, by source?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-024.hi.1080p.mp4",
+    "FIN-024.hi.720p.mp4",
+    "FIN-024.hi.480p.mp4",
+    "FIN-024.hi.360p.mp4",
+    "FIN-024.hi.srt",
+    "FIN-024.hi.vtt",
+    "FIN-024.hi.transcript.txt",
+    "FIN-024.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-024.hi.1080p.mp4",
+      "bytes": 11112551
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-024.hi.720p.mp4",
+      "bytes": 5406812
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-024.hi.480p.mp4",
+      "bytes": 3146092
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-024.hi.360p.mp4",
+      "bytes": 2066349
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:09:19.257Z",
+  "playlist_dir": "D-payments"
+}

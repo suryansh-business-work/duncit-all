@@ -27,6 +27,7 @@ import { UPLOAD_PART_DOCS } from './docs/upload-parts.docs';
 import { WORKFLOW_DOCS } from './docs/workflows.docs';
 import { VIDEO_GEN_DOCS } from './docs/video-gen.docs';
 import { WEBSITE_EXPERIENCE_DOCS } from './docs/website-experience.docs';
+import { WEBSITE_BANNER_DOCS } from './docs/website-banners.docs';
 import { STORE_ADMIN_DOCS } from './docs/store.docs';
 import { INVENTORY_DOCS } from './docs/inventory.docs';
 import { POD_WRITE_DOCS } from './docs/pods-writes.docs';
@@ -100,6 +101,7 @@ export const FIELD_DOCS: ReadonlyMap<string, FieldDoc> = new Map(
     ...CLICKSTREAM_DOCS,
     ...VIDEO_GEN_DOCS,
     ...WEBSITE_EXPERIENCE_DOCS,
+    ...WEBSITE_BANNER_DOCS,
     ...STORE_ADMIN_DOCS,
     ...INVENTORY_DOCS,
     ...POD_WRITE_DOCS,

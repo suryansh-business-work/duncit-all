@@ -1,0 +1,63 @@
+{
+  "id": "CRM-013",
+  "lang": "hi",
+  "duration": 100.25,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.94,
+      "text": "Venue Leads उन सभी venues की सूची है जिन पर टीम काम कर रही है। हर row एक venue है, उसके quality score, status, priority और अगली follow-up तारीख के साथ।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.6,
+      "end": 24.79,
+      "text": "एक ही जगह, जहाँ दिखे कि आज किन venues को कॉल करना है, शीट और चैट के बजाय।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.46,
+      "end": 30.43,
+      "text": "सेल्स और ऑनबोर्डिंग के लोग, जो हर दिन venue leads पर काम करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.08,
+      "end": 48.88,
+      "text": "बाईं ओर से पढ़िए। Venue नाम है। Quality Score शब्द वाली रिंग है। Devices और Last activity बताते हैं कि इस venue का Duncit अकाउंट है या नहीं, और उसने आख़िरी बार कब इस्तेमाल किया। फिर ईमेल और शहर।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.54,
+      "end": 62.46,
+      "text": "Status और Priority और दाईं ओर हैं, फिर असाइनी और अगली follow-up तारीख। हर कॉलम में फ़िल्टर आइकन है: उस पर क्लिक करके सूची को अपनी ज़रूरत के हिसाब से छाँटिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 63.11,
+      "end": 75.19,
+      "text": "हर row के अंत में दो आइकन हैं। Edit लीड को बदलाव के लिए खोलता है। Delete पुष्टि के बाद उसे हटा देता है। यहाँ हम उन पर सिर्फ़ इशारा करते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 75.83,
+      "end": 93.73,
+      "text": "MCP से पूछिए कि इस हफ़्ते किन venue leads का follow-up देय है। असिस्टेंट crm_venue_leads से सूची पढ़ता है, crm_venue_lead से एक lead खोलता है, और crm_crm_lead_config से status के नाम जाँचता है। तीनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 95.38,
+      "end": 99.35,
+      "text": "अगले वीडियो में Nearby सर्च। धन्यवाद।"
+    }
+  ]
+}

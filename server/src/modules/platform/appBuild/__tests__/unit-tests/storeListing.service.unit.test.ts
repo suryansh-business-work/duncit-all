@@ -105,6 +105,16 @@ describe('updateStoreListing: text fields', () => {
     expect(doc.save).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps the promotional text to the 170 characters Apple allows', async () => {
+    const doc = fakeDoc();
+    withDoc(doc);
+    await updateStoreListing({ promotional_text: 'x'.repeat(LISTING_LIMITS.promotional_text) }, 'a');
+    expect(doc.promotional_text).toHaveLength(170);
+    await expect(updateStoreListing({ promotional_text: 'x'.repeat(171) }, 'a')).rejects.toMatchObject({
+      message: 'promotional_text is 171 characters; the stores allow 170.', ...rejection(),
+    });
+  });
+
   it.each(['visit https://duncit.com', 'www.duncit.com', '2026 duncit.com', 'http://x'])('refuses a copyright carrying a web address (%s)', async (copyright) => {
     withDoc(fakeDoc());
     await expect(updateStoreListing({ copyright }, 'a')).rejects.toMatchObject({
@@ -174,6 +184,30 @@ describe('updateStoreListing: urls, lists and plain fields', () => {
     expect(doc).toMatchObject({ contact_email: 'a@b.com', review_first_name: '12', demo_account_required: true });
     await updateStoreListing({ demo_account_required: 0 }, 'a');
     expect(doc.demo_account_required).toBe(false);
+  });
+
+  it('saves the review phone without spaces and refuses one Apple would refuse at submit', async () => {
+    const doc = fakeDoc();
+    withDoc(doc);
+    await updateStoreListing({ contact_phone: '+91 98765-43210' }, 'a');
+    expect(doc.contact_phone).toBe('+919876543210');
+    await expect(updateStoreListing({ contact_phone: '98765 43210' }, 'a')).rejects.toMatchObject({
+      message: 'contact_phone must be written as +<country code><number>, for example +919876543210.',
+    });
+    expect(doc.contact_phone).toBe('+919876543210');
+    await updateStoreListing({ contact_phone: '  ' }, 'a');
+    expect(doc.contact_phone).toBe('');
+  });
+
+  it('refuses a review contact email that is not an address, and lets it be cleared', async () => {
+    const doc = fakeDoc();
+    withDoc(doc);
+    await expect(updateStoreListing({ contact_email: 'not-an-address' }, 'a')).rejects.toMatchObject({
+      message: 'contact_email must be an email address.',
+    });
+    expect(doc.contact_email).not.toBe('not-an-address');
+    await updateStoreListing({ contact_email: '' }, 'a');
+    expect(doc.contact_email).toBe('');
   });
 
   it('seals the reviewer password, and keeps it when a save sends it blank', async () => {

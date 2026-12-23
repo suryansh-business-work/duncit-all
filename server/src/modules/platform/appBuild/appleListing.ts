@@ -1,4 +1,5 @@
 import * as listings from './ascListing.gateway';
+import { upsertReviewDetail } from './ascReview.gateway';
 import { syncScreenshotSet } from './ascScreenshots.gateway';
 import { openDemoPassword } from './storeListing.secret';
 import type { IStoreListing } from './storeListing.model';
@@ -23,6 +24,7 @@ export function appleListingOf(doc: IStoreListing): listings.AppleListing {
     description: doc.description,
     keywords: doc.keywords,
     whatsNew: doc.whats_new,
+    promotionalText: doc.promotional_text,
     supportUrl: doc.support_url,
     marketingUrl: doc.marketing_url,
     review: {
@@ -58,5 +60,5 @@ export async function writeAppleVersionListing(
   if (doc.ipad_screenshots.length > 0) {
     await syncScreenshotSet(token, localizationId, 'APP_IPAD_PRO_3GEN_129', await fetchStoreAssets(doc.ipad_screenshots));
   }
-  await listings.upsertReviewDetail(token, version.id, listing.review);
+  await upsertReviewDetail(token, version.id, listing.review);
 }

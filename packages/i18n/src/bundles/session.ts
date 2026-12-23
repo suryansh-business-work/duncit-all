@@ -88,6 +88,7 @@ export const SESSION_BUNDLE: NestedCatalogue = {
         workflows: 'Duncit workflows, in one place.',
         agents: 'Duncit bots and automations, in one place.',
         engagement: 'Duncit engagement, in one place.',
+        learning: 'Duncit learning, in one place.',
         support: 'Tickets, live chat and customer support.',
         tech: 'Environment, feature flags and platform config.',
         websiteApp: 'Site content, careers, newsroom and blog.',

@@ -1,0 +1,159 @@
+{
+  "id": "FIN-011",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "पॉड सेटलमेंट और पेआउट साइकल"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Payment Release वह क्यू है जिसमें पूरे हो चुके pods के पेआउट किसी व्यक्ति के अप्रूव करने का इंतज़ार करते हैं। इस वीडियो में Pod, Payouts, Total requested, Proof, Status और Actions कॉलम, पेआउट के प्रकार, और कौन अप्रूव कर सकता है (finance manager) व कौन सिर्फ़ देख सकता है (analyst) समझाया गया है।",
+  "covers": [
+    {
+      "topic": "अप्रूवल क्यू क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "बिना व्यक्ति के कुछ नहीं चुकता",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन अप्रूव करता है, कौन सिर्फ़ देखता है",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "क्यू पढ़ें",
+      "start": 43.1,
+      "time": "0:43",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_pod_payment_releases_table",
+      "start": 77.8,
+      "time": "1:17",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 104.83,
+  "title": "Payment Release: अप्रूवल क्यू",
+  "description": "Payment Release वह क्यू है जिसमें पूरे हो चुके pods के पेआउट किसी व्यक्ति के अप्रूव करने का इंतज़ार करते हैं। इस वीडियो में Pod, Payouts, Total requested, Proof, Status और Actions कॉलम, पेआउट के प्रकार, और कौन अप्रूव कर सकता है (finance manager) व कौन सिर्फ़ देख सकता है (analyst) समझाया गया है।",
+  "labels": [
+    "Finance",
+    "payment release",
+    "approval queue",
+    "payouts",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.03,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 31.23,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 42.77,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 77.55,
+      "time": "1:17",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 96.45,
+      "time": "1:36",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_pod_payment_releases_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_payment_release_requests",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show payment-release requests that are still pending, grouped by payout kind.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-011.hi.1080p.mp4",
+    "FIN-011.hi.720p.mp4",
+    "FIN-011.hi.480p.mp4",
+    "FIN-011.hi.360p.mp4",
+    "FIN-011.hi.srt",
+    "FIN-011.hi.vtt",
+    "FIN-011.hi.transcript.txt",
+    "FIN-011.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-011.hi.1080p.mp4",
+      "bytes": 10068077
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-011.hi.720p.mp4",
+      "bytes": 5010422
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-011.hi.480p.mp4",
+      "bytes": 2983752
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-011.hi.360p.mp4",
+      "bytes": 1982579
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:23:40.500Z",
+  "playlist_dir": "C-pod-settlements-and-payout-cycles"
+}

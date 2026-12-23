@@ -1,0 +1,17 @@
+Finance Dashboard: KPIs and layout
+
+The Finance Dashboard is the home screen of the Finance Portal. This video explains the six money cards (total collected, Duncit revenue, GST collected, pending payouts, completed payouts and pod expenses), how to read the comparison with last month, and how to download the page or customise the layout. It ends with the MCP prompt that returns the same KPIs.
+
+Chapters
+0:00 Intro
+0:06 What it is
+0:17 Why it exists
+0:28 Who uses it
+0:37 What you can do
+1:22 Do it with MCP
+1:43 Outro
+
+MCP tools: finance_finance_dashboard_stats (read-only)
+Sample prompt: "Show this month's Finance KPIs against last month and flag anything that got worse."
+
+#Duncit #Finance #dashboard #KPI #GMV #GST #payouts #MCP

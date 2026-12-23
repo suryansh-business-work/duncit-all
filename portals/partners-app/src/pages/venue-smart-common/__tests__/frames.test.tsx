@@ -10,6 +10,8 @@ import VenueSmartCameraPage from '../../venue-smart-cameras-page/VenueSmartCamer
 import VenueSmartCamerasPage from '../../venue-smart-cameras-page/VenueSmartCamerasPage';
 import VenueSmartDevicesPage from '../../venue-smart-devices-page/VenueSmartDevicesPage';
 import VenueSmartInsightsPage from '../../venue-smart-insights-page/VenueSmartInsightsPage';
+import VenueSmartLiveDeskPage from '../../venue-smart-live-desk-page/VenueSmartLiveDeskPage';
+import VenueSmartReputationPage from '../../venue-smart-reputation-page/VenueSmartReputationPage';
 import VenueSmartTablePage from '../../venue-smart-tables-page/VenueSmartTablePage';
 import VenueSmartTablesPage from '../../venue-smart-tables-page/VenueSmartTablesPage';
 import { useVenueSmartHost } from '../useVenueSmartHost';
@@ -57,6 +59,8 @@ describe('Venue Smart pages on the Partners console', () => {
     ['Devices', <VenueSmartDevicesPage key="devices" />, '/venues/smart/devices', 'venue-smart-devices'],
     ['Cameras', <VenueSmartCamerasPage key="cameras" />, '/venues/smart/cameras', 'venue-smart-cameras'],
     ['Reports', <VenueSmartInsightsPage key="insights" />, '/venues/smart/insights', 'venue-smart-insights'],
+    ['Live Desk', <VenueSmartLiveDeskPage key="live-desk" />, '/venues/smart/live-desk', 'venue-smart-live-desk'],
+    ['Reviews & ratings', <VenueSmartReputationPage key="reputation" />, '/venues/smart/reputation', 'venue-smart-reputation'],
   ])('%s: the header, the venue picker, then the tool for the picked venue', async (title, ui, route, testId) => {
     mount(ui, { route });
     expect(screen.getByTestId(`${testId}-page`)).toBeTruthy();
@@ -125,6 +129,35 @@ describe('Venue Smart pages on the Partners console', () => {
     });
     expect((screen.getByTestId('venue-smart-camera-back')).getAttribute('href')).toBe('/venues/smart/cameras');
     await waitFor(() => expect(sent.find((op) => op.name === 'VenueSmartCamera')?.variables).toEqual({ id: 'cam-4' }));
+  });
+
+  it('Reviews & ratings: reads the section from the URL and clears what Google’s sign-in said once the tool has seen it', async () => {
+    const sent: SentOperation[] = [];
+    mount(<VenueSmartReputationPage />, {
+      route: '/venues/smart/reputation?venue=venue-1&selectedtab=approvals&google=failed&error=Access%20denied',
+      on: [VENUE_SMART_FLAGS.REPUTATION],
+      answers: {
+        VenuePlanStatus: { venuePlanStatus: { ...planStatus, plan: 'SMART', status: 'ACTIVE', features: [VENUE_SMART_FLAGS.REPUTATION] } },
+        VenueReputationSettings: {
+          venueReputationSettings: {
+            __typename: 'VenueReputationSettings',
+            venue_id: 'venue-1',
+            google_place_id: '',
+            ai_enabled: false,
+            brand_voice: '',
+            reply_style: 'FRIENDLY',
+            complaints_enabled: true,
+          },
+        },
+        VenueReputationReplies: STAY_PENDING,
+      },
+      sent,
+    });
+    await waitFor(() => expect(screen.getByTestId('location').textContent).toBe('/venues/smart/reputation?venue=venue-1&selectedtab=approvals'));
+    expect(screen.getByRole('tab', { name: 'Approvals' }).getAttribute('aria-selected')).toBe('true');
+    await waitFor(() => expect(sent.find((op) => op.name === 'VenueReputationReplies')?.variables).toEqual({ venue_id: 'venue-1', status: 'PENDING_APPROVAL' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Review QR' }));
+    expect(screen.getByTestId('location').textContent).toBe('/venues/smart/reputation?venue=venue-1&selectedtab=links');
   });
 
   it('reads an empty id when the route carries none', async () => {

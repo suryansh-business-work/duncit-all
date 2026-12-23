@@ -27,6 +27,7 @@ consumers:
   - 'portals/communications'
   - 'portals/logs'
   - 'portals/analytics'
+  - 'portals/learning'
 exports:
   - 'mountPortal'
   - 'mountWelcomePortal'
@@ -108,6 +109,15 @@ exports:
   - 'BRAND_CHANGE_LOGS_TABLE'
   - 'trendBarPercents'
   - 'trendPeak'
+  - 'LearningWatch'
+  - 'LearningPlayer'
+  - 'LearningChapters'
+  - 'useLearningList'
+  - 'learningKeyHandler'
+  - 'LEARNING_CAPTIONS'
+  - 'RECORD_LEARNING_PLAY'
+  - 'MARK_LEARNING_WATCHED'
+  - 'LEARNING_PAGE_SIZE'
 ---
 
 ## Why this exists
@@ -362,6 +372,71 @@ call talks through.
 <DevicePicker label={t('crm.call.voip.micLabel')} devices={mics} value={micId} onChange={setMicId} />
 ```
 
+### Learning player
+
+One copy of the Learning player for the Partners app (each studio's how-to videos) and the
+Learning console (staff training by portal). It plays a `Tutorial`: the video with its subtitle
+line over it, play / pause, the seek bar, Next, the EN / HI audio switch (carrying on from the same
+second), subtitles (`videoCaptions`, cycled EN → HI → off), the speed menu, the keyboard shortcuts of
+`@duncit/utils` `playerKeyAction` on the focused player, then the title, the description and,
+when asked for, the chapters (click one to jump to it; the one playing is marked, from
+`activeChapterIndex`). Beside it the playlist marks what was watched and counts done and left; the
+first play (`recordTutorialPlay`) and a play past 90 % or to the end (`markTutorialWatched`) are told
+to the server once each.
+
+A console keeps its own list query (and so its own filters and MCP operation) and hands the pages
+to `useLearningList`, which adds Retry and "Show more" (a failed next page keeps the rows and says
+so). `LearningWatch` draws the loading, empty and failed states and the player beside the playlist.
+The player's words are mWeb's `mweb.tutorials.*` — ship that slice in the console's fallback; the
+playlist's words are the console's own, passed in `copy`.
+
+```tsx
+const { data, loading, error, refetch, fetchMore } = useQuery<StaffLearningsData>(STAFF_LEARNINGS, {
+  variables: { portal, page: 1, page_size: LEARNING_PAGE_SIZE },
+});
+const list = useLearningList({
+  current: data?.staffLearnings,
+  loading,
+  error,
+  refetch,
+  fetchPage: (page) =>
+    fetchMore({
+      variables: { page },
+      updateQuery: (previous, { fetchMoreResult }) => ({
+        staffLearnings: { ...fetchMoreResult.staffLearnings, rows: [...previous.staffLearnings.rows, ...fetchMoreResult.staffLearnings.rows] },
+      }),
+    }),
+});
+
+<LearningWatch
+  key={portal}
+  list={list}
+  copy={{
+    heading: t('learning.portal.playlistLabel'),
+    nowPlaying: t('learning.portal.nowPlaying'),
+    showMore: t('learning.portal.showMore'),
+    loading: t('learning.portal.loading'),
+    empty: t('learning.portal.empty'),
+    progress: ({ done, remaining }) => t('learning.portal.progress', { vars: { done, remaining } }),
+    chapters: t('learning.portal.chapters'), // leave out to draw no chapters
+  }}
+/>;
+```
+
+| Export | Shape | Notes |
+| --- | --- | --- |
+| `LearningWatch` | `{ list: LearningList; copy: LearningWatchCopy }` | Player + playlist with loading / empty / failed states. Key it on whatever picks the list. |
+| `LearningPlayer` | `LearningPlayerProps` | One video on its own: `learning`, `autoPlay`, `onNext?`, `onPlay`, `onTime`, `onEnded`, `chaptersLabel?`. Mount it keyed on the video's id. |
+| `LearningChapters` | `{ label, chapters, position, onSeek }` | The chapter list the player draws. |
+| `useLearningList` | `(source: LearningListSource) => LearningList` | Retry and "Show more" over the console's own list query. |
+| `LEARNING_CAPTIONS`, `RECORD_LEARNING_PLAY`, `MARK_LEARNING_WATCHED` | `DocumentNode` | The player's operations (`LearningCaptions`, `RecordLearningPlay`, `MarkLearningWatched`). |
+| `LEARNING_PAGE_SIZE` | `30` | Videos per request: the server's largest page. |
+| `learningKeyHandler` | `(actions) => (event) => void` | The shortcuts, run only for a key pressed on the player itself. |
+| `LearningVideo`, `LearningChapter`, `LearningVideoPage`, `LearningList` | types | `chapters` is typed here until `@duncit/gql-types` has it. |
+
+The demo **Learning player** in Tech › Package Documentation plays three sample CRM training videos
+with chapters.
+
 ## Sample data
 
 A portal's `appConfig` is the main input, and a nav tree is the piece every other feature derives
@@ -580,9 +655,13 @@ non-empty one, else `http://localhost:2001/graphql` under `vite dev`, else
 | `items` | `SearchItem[]` | no | `undefined` | Explicit entries; wins over `nav`. |
 | `nav` | `AppNavItem[]` | no | `undefined` | Derived via `deriveSearchItems` when `items` is empty. |
 | `placeholder` | `string` | no | `'Search'` | Input placeholder. |
-| `autoFocus` | `boolean` | no | `undefined` | Focus on mount. |
-| `disableSlashShortcut` | `boolean` | no | `undefined` | Overlays opt out; the header instance owns `/`. |
-| `onNavigated` | `() => void` | no | `undefined` | Fires after navigating to a result. |
+| `variant` | `'field' | 'icon'` | no | `'field'` | `field` is the header box (wide screens); `icon` is the phone's search button. Both open the same dialog. |
+| `rank` | `(items, query) => SearchItem[]` | no | built-in match | This console's own ordering of its pages (the Partner app's Studio search). |
+| `portalKey` | `string` | no | `undefined` | `appConfig.key`; pages and records of this console open as a route change, every other console at its own address. |
+| `disableSlashShortcut` | `boolean` | no | `undefined` | Only one header instance owns `/` and Ctrl/Cmd+K; the others opt out. |
+| `onNavigated` | `() => void` | no | `undefined` | Fires after a result was opened. |
+
+`autoFocus` is gone: the box lives in a dialog that focuses it when it opens.
 
 ### Functions and hooks
 
@@ -1119,6 +1198,33 @@ The Profile tab of the shared `ProfilePage` (every portal, the Partners app incl
 `BrandSocialLinks` from `@duncit/ui`. The links are set in Marketing → Social Accounts → Profile Links.
 It draws nothing while loading, when every network is off, or when the query fails (logged through the
 portal logger). mWeb's account page and the apps' Account / More screens show the same links.
+
+## The header search finds everything
+
+The header search is a button that opens one dialog (`GlobalSearchDialog`, `/` or Ctrl/Cmd+K, full screen on a phone).
+It has two modes:
+
+- **Search.** Pages of this console at every menu level (`Leads › Settings › Lead Stages`), pages of the other
+  consoles the person can open (a GENERATED list, below), and records the server finds through each console's own
+  lists (`globalSearch`). Arrows move, Enter opens, Ctrl/Cmd+Enter opens a new tab. Another console's result
+  opens at that console's address; this console's is a route change.
+- **Ask AI.** A question in plain Hindi, Hinglish or English (`globalSearchAi`). The AI only plans the searches;
+  they run as the signed-in person, so it can never show more than the plain search. The words it searched for are
+  shown, with a short answer when one could be written.
+
+What a person finds is decided by the server: every kind of record is read through its console's own `<name>Table`
+list as them. Nothing here hides or shows a record. `failed` sources are reported ("N sources did not answer") so an
+empty list is never read as "nothing exists".
+
+A crash inside the dialog shows Retry and Report an Issue in the dialog (`DuncitErrorBoundary`), not in the page.
+
+### The other consoles' pages are generated
+
+Each console's menu lives in its own package, so `global-search/portal-pages.generated.ts` is written by
+`node scripts/generate-portal-pages.mjs` from every `portals/*/src/config/app-config.ts` `nav`. Run it after changing
+a console's menu; `--check` runs in CI (Shared Gates). A menu built by code cannot be read as data: Marketing and
+the Partner app are listed in `DYNAMIC_NAV` (their own pages are still searched from inside them), and Tech's
+per-app and simulator entries are left out.
 
 ## Coverage gate
 

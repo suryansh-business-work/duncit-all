@@ -1,11 +1,21 @@
 ---
-// One offering's page, from its Website portal entry: the photo as the hero,
-// the summary as the intro, the body as paragraphs, and its call to action.
-// The Venue Kit is part of the venue plans (pages/solutions/plans.astro).
-import type { SolutionItem } from '@duncit/utils';
+// One offering's page, from its Website portal entry, told in plain steps: the
+// photo as the hero, the body as numbered steps beside a recording of the real
+// Venue Studio app, where it sits in a café, the plan it comes with (its price
+// and "Contact for purchase"), and the offerings that go with it. The Venue Kit
+// is part of the venue plans (pages/solutions/plans.astro).
+import AppPhone from '@duncit/brand/AppPhone.astro';
+import { VENUE_PLANS_PATH, venuePlanRupees, type SolutionItem } from '@duncit/utils';
 import PageLayout from '../../layouts/PageLayout.astro';
+import Block from '../page/Block.astro';
 import CtaBand from '../page/CtaBand.astro';
 import PillLink from '../page/PillLink.astro';
+import PlanRequestButton from '../plans/PlanRequestButton.astro';
+import PlanRequestDialog from '../plans/PlanRequestDialog.astro';
+import SceneZoom from './SceneZoom.astro';
+import SolutionCard from './SolutionCard.astro';
+import { offeringClip, offeringPlan, relatedOfferings } from '../../lib/solution-scene';
+import { fetchSolutions, fetchVenuePlans } from '../../lib/site-data';
 import { getTranslator } from '../../lib/i18n';
 
 interface Props {
@@ -15,22 +25,80 @@ interface Props {
 const { item } = Astro.props;
 const { t } = await getTranslator();
 const s = (key: string) => t(`website.main.solutions.${key}`);
-// Plain text from the portal, one paragraph per blank-line break; Astro escapes it.
-const paragraphs = item.body
+// Plain text from the portal, one step per blank-line break; Astro escapes it.
+const steps = item.body
   .split(/\n\s*\n/)
   .map((paragraph) => paragraph.trim())
   .filter(Boolean);
 const eyebrow = item.coming_soon ? `${item.category} · ${s('comingSoon')}` : item.category;
+const clip = offeringClip(item.slug);
+const plan = offeringPlan(item.slug);
+const [solutions, offers] = await Promise.all([fetchSolutions(), plan ? fetchVenuePlans() : Promise.resolve([])]);
+const offer = offers.find((entry) => entry.plan === plan);
+const related = relatedOfferings(item, solutions);
+const planName = plan ? t(`venuePlans.plans.${plan}.name`) : '';
 ---
 
-<PageLayout
-  heading={item.title}
-  description={item.summary || undefined}
-  eyebrow={eyebrow}
-  intro={item.summary || undefined}
-  heroImage={item.image_url || undefined}
->
-  {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+<PageLayout heading={item.title} description={item.summary || undefined} eyebrow={eyebrow} intro={item.summary || undefined} heroImage={item.image_url || undefined} wide>
+  {
+    steps.length > 0 && (
+      <Block id="how" title={t('website.main.solutions.detail.howTitle')} text={t('website.main.solutions.detail.howText')}>
+        <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <ol data-reveal-group class="flex flex-col gap-4">
+            {steps.map((step, index) => (
+              <li data-reveal class="flex gap-4 rounded-card border border-line bg-surface p-5 shadow-soft">
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-light font-head font-extrabold text-primary-ink" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <p class="self-center text-base leading-relaxed text-ink">{step}</p>
+              </li>
+            ))}
+          </ol>
+          {clip && (
+            <figure data-reveal class="mx-auto flex flex-col items-center gap-3">
+              <AppPhone video={clip.video} poster={clip.poster} alt={t('website.main.solutions.detail.screenAlt', { vars: { title: item.title } })} t={t} />
+              <figcaption class="max-w-60 text-center text-sm text-ink-soft">{t('website.main.solutions.detail.screenNote')}</figcaption>
+            </figure>
+          )}
+        </div>
+      </Block>
+    )
+  }
+
+  <SceneZoom item={item} />
+
+  {
+    plan && (
+      <Block id="plan" kicker={t('website.main.solutions.detail.planKicker')} title={planName}>
+        <div data-reveal class="flex flex-col gap-6 rounded-panel border border-line bg-surface p-6 shadow-soft sm:p-8 md:flex-row md:items-center md:justify-between">
+          <div>
+            {offer && offer.annual_price_paise > 0 && (
+              <p>
+                <span class="headline text-4xl text-ink">{venuePlanRupees(offer.annual_price_paise)}</span>
+                <span class="ml-1 text-sm font-semibold text-ink-soft">{t('venuePlans.perYear')}</span>
+              </p>
+            )}
+            <p class="mt-2 max-w-xl text-[0.95rem] leading-relaxed text-ink-soft">{t('website.main.solutions.detail.planText', { vars: { plan: planName } })}</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            {plan !== 'FREE' && <PlanRequestButton plan={plan} />}
+            <PillLink href={VENUE_PLANS_PATH} label={t('website.main.solutions.detail.seePlans')} variant="ink" />
+          </div>
+        </div>
+        {plan !== 'FREE' && <PlanRequestDialog offers={offers} />}
+      </Block>
+    )
+  }
+
+  {
+    related.length > 0 && (
+      <Block id="related" title={t('website.main.solutions.detail.relatedTitle')} text={t('website.main.solutions.detail.relatedText')}>
+        <ul data-reveal-group class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((other) => <SolutionCard item={other} />)}
+        </ul>
+      </Block>
+    )
+  }
 
   <CtaBand title={item.title} kicker={item.coming_soon ? s('comingSoon') : undefined} icon="fa-compass">
     {s('ctaText')}

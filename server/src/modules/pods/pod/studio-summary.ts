@@ -1,6 +1,7 @@
 import type { FilterQuery } from 'mongoose';
 import { PodModel } from './pod.model';
 import { podSeatsTaken } from './pod.seats';
+import { NOT_TEST_EVENT } from './pod.events';
 import { bucketForPod } from '@modules/finance/finance/breakdown.service';
 import { PaymentModel } from '@modules/finance/payment/payment.model';
 import { getFinanceSettings } from '@modules/finance/finance/finance.model';
@@ -17,8 +18,8 @@ import { getFinanceSettings } from '@modules/finance/finance/finance.model';
  * from a truncated set, under a caption promising the figures counted them all.
  *
  * Computed over EVERY pod matching the filter, uncapped, while the list stays
- * capped. Callers pass an ALREADY-SCOPED filter — this function does no
- * permission work of its own.
+ * capped. Test events (pod.events.ts) are left out of every figure. Callers pass
+ * an ALREADY-SCOPED filter — this function does no permission work of its own.
  */
 export interface StudioPodSummary {
   /** How many clubs / venues the scope covers. */
@@ -26,8 +27,11 @@ export interface StudioPodSummary {
   total: number;
   upcoming: number;
   ongoing: number;
+  /** Over: past its end OR completed. A client's "Past". */
   completed: number;
   cancelled: number;
+  /** The part of `completed` that was really completed (`completed_at`) — not merely past its end time. */
+  events_conducted: number;
   total_spots: number;
   filled_spots: number;
   total_attendees: number;
@@ -46,6 +50,7 @@ export const emptyStudioPodSummary = (symbol = ''): StudioPodSummary => ({
   ongoing: 0,
   completed: 0,
   cancelled: 0,
+  events_conducted: 0,
   total_spots: 0,
   filled_spots: 0,
   total_attendees: 0,
@@ -57,6 +62,7 @@ export const emptyStudioPodSummary = (symbol = ''): StudioPodSummary => ({
 
 interface Tally {
   counts: Record<'upcoming' | 'ongoing' | 'completed' | 'cancelled', number>;
+  conducted: number;
   total_spots: number;
   filled_spots: number;
   total_attendees: number;
@@ -72,6 +78,7 @@ function fold(tally: Tally, pod: any, now: number): void {
   const bucket = bucketForPod(pod, now);
   tally.counts[bucket] += 1;
   if (bucket === 'cancelled') return;
+  if (bucket === 'completed' && pod.completed_at) tally.conducted += 1;
   tally.total_spots += pod.no_of_spots ?? 0;
   tally.filled_spots += podSeatsTaken(pod);
   tally.total_attendees += pod.pod_attendees?.length ?? 0;
@@ -95,7 +102,7 @@ export async function buildStudioPodSummary(
   const fallbackSymbol = settings.currency_symbol;
   if (scopeCount === 0) return emptyStudioPodSummary(fallbackSymbol);
 
-  const pods = await PodModel.find(filter)
+  const pods = await PodModel.find({ ...filter, ...NOT_TEST_EVENT })
     .setOptions({ includeDeleted: true })
     .select('_id pod_date_time pod_end_date_time completed_at deleted_at no_of_spots pod_attendees extra_seats')
     .lean();
@@ -103,6 +110,7 @@ export async function buildStudioPodSummary(
   const now = Date.now();
   const tally: Tally = {
     counts: { upcoming: 0, ongoing: 0, completed: 0, cancelled: 0 },
+    conducted: 0,
     total_spots: 0,
     filled_spots: 0,
     total_attendees: 0,
@@ -124,6 +132,7 @@ export async function buildStudioPodSummary(
     ongoing: tally.counts.ongoing,
     completed: tally.counts.completed,
     cancelled: tally.counts.cancelled,
+    events_conducted: tally.conducted,
     total_spots: tally.total_spots,
     filled_spots: tally.filled_spots,
     total_attendees: tally.total_attendees,

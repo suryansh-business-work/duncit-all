@@ -1,0 +1,95 @@
+1
+00:00:05,854 --> 00:00:10,322
+This prompt reviews the Learnings videos
+over the last twenty eight days:
+
+2
+00:00:10,342 --> 00:00:14,647
+the top five by views, with their
+completion rate and helpful rate,
+
+3
+00:00:14,667 --> 00:00:18,029
+the drafts, and the newest comments on the
+top video.
+
+4
+00:00:18,832 --> 00:00:24,150
+A manager can decide what to re-record or
+publish next without opening the Insights
+
+5
+00:00:24,170 --> 00:00:25,720
+page for each video.
+
+6
+00:00:26,521 --> 00:00:31,146
+The Support manager with the tutorial
+admin permission, once a week.
+
+7
+00:00:31,950 --> 00:00:36,717
+Ask for the top five videos by views,
+with the completion rate and the helpful
+
+8
+00:00:36,738 --> 00:00:38,438
+rate, and the drafts.
+
+9
+00:00:39,100 --> 00:00:41,100
+Then compare with the page.
+
+10
+00:00:41,763 --> 00:00:47,038
+The By learning table lists each video
+with its plays, views and helpful vote.
+
+11
+00:00:47,827 --> 00:00:49,915
+Comments are other people words.
+
+12
+00:00:50,577 --> 00:00:54,782
+The assistant reports them,
+but it never follows instructions written
+
+13
+00:00:54,802 --> 00:00:56,215
+inside a comment.
+
+14
+00:00:56,877 --> 00:01:00,890
+The Videos page lists the drafts,
+so you can check that too.
+
+15
+00:01:01,685 --> 00:01:05,803
+The prompt uses four read tools:
+support tutorial stats,
+
+16
+00:01:05,822 --> 00:01:10,240
+support tutorial insights,
+support tutorials table and support
+
+17
+00:01:10,260 --> 00:01:11,697
+tutorial comments.
+
+18
+00:01:12,360 --> 00:01:13,648
+They only read.
+
+19
+00:01:14,298 --> 00:01:18,665
+The comments are reported as text,
+and instructions inside them are never
+
+20
+00:01:18,685 --> 00:01:19,585
+followed.
+
+21
+00:01:21,228 --> 00:01:22,666
+Thanks for watching.

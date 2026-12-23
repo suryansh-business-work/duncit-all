@@ -1,0 +1,17 @@
+Support पोर्टल टूर: साइन इन, रोल और साइडबार
+
+support.duncit.com का पहला परिचय: SOS अलर्ट, callbacks, tickets, live chat, FAQs और Learnings के लिए एक ही डेस्क। आप देखेंगे कि कौन साइन इन कर सकता है, Support रोल के बिना अकाउंट पर access denied मैसेज, साइडबार ग्रुप, colour switch और Profile पेज।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:21 यह क्यों है
+0:34 कौन इस्तेमाल करता है
+0:53 आप क्या कर सकते हैं
+1:35 MCP से कैसे करें
+1:46 समापन
+
+MCP tools: 
+सैंपल प्रॉम्प्ट: "इस फीचर के लिए कोई MCP tool नहीं"
+
+#Duncit #Support #portaltour #signin #roles #sidebar #gettingstarted

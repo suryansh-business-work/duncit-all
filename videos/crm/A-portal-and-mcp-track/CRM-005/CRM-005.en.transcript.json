@@ -1,0 +1,56 @@
+{
+  "id": "CRM-005",
+  "lang": "en",
+  "duration": 113.38,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 20.99,
+      "text": "This is the first of two flagship prompts. You tell your AI assistant to find new leads, it searches the ones you already have, discovers new public ones, and queues them here, in Lead Research, for you to review."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21.65,
+      "end": 31.28,
+      "text": "Why this way? New leads never go straight into the CRM. Each one arrives with a quality score and source links, so you decide."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.94,
+      "end": 39.9,
+      "text": "Who uses it? Sales and onboarding people looking for venues, hosts, creators or communities in a city."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.55,
+      "end": 60.36,
+      "text": "The Review queue lists what was found. Each row shows the lead type, a quality score with a word like Good or Excellent, a Qualified label, the city, and the origin. AI assistant means it came from an MCP prompt. Status tells you if it is already added."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 61.01,
+      "end": 81.06,
+      "text": "Open Discoveries to see each search. A card shows how many leads were found, queued, refused or already queued, and how many searches ran. Show candidates lists them, Run again repeats the search. If a search cannot run, the warning box says why."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 81.72,
+      "end": 102.9,
+      "text": "With MCP, say: search twenty Venue Leads in Gomti Nagar above sixty. The assistant searches your CRM, discovers new ones, checks the job, saves the candidates and records the evidence. Only add_qualified_leads puts them in the CRM, and only after you say yes."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 104.57,
+      "end": 112.48,
+      "text": "Next, the second flagship prompt: a morning CRM briefing in one question. Thanks for watching."
+    }
+  ]
+}

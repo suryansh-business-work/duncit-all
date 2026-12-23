@@ -1,5 +1,15 @@
 export { copyToClipboard } from './clipboard';
 export {
+  HERE_PAGE_LIMIT,
+  MIN_SEARCH_CHARS,
+  OTHER_PAGE_LIMIT,
+  RECORDS_PER_GROUP,
+  SEARCH_DEBOUNCE_MS,
+  matchPages,
+  scorePage,
+  type SearchablePage,
+} from './global-search';
+export {
   clubAdminVenueOptions,
   clubCountsByCategory,
   filterClubs,
@@ -1366,16 +1376,22 @@ export {
   hasStartedTutorial,
   hasTutorialFilters,
   hasWatchedEnough,
+  isSameRecordingLength,
+  nextTutorialAudio,
   nextTutorialRating,
   parseTutorialFilters,
+  toTutorialAudioChoice,
+  TUTORIAL_AUDIO_MAX_DRIFT_SEC,
   TUTORIAL_CAPTION_LABEL_KEYS,
   TUTORIAL_COMMENT_MAX,
   TUTORIAL_FILTER_PARAMS,
+  TUTORIAL_LANGUAGE_LABEL_KEYS,
   TUTORIAL_LANGUAGE_OPTIONS,
   TUTORIAL_LANGUAGES,
   TUTORIAL_PAGE_SIZE,
   TUTORIAL_WATCHED_RATIO,
   TUTORIALS_PATH,
+  tutorialAudio,
   tutorialFeedVariables,
   tutorialFilterParams,
   tutorialInsightFigures,
@@ -1385,6 +1401,8 @@ export {
   withFocusedFirst,
   withTutorialRating,
   withTutorialSave,
+  type TutorialAudio,
+  type TutorialAudioVersionLike,
   type TutorialEngagement,
   type TutorialFilters,
   type TutorialInsightFigure,
@@ -1393,6 +1411,7 @@ export {
   type TutorialMenuItem,
   type TutorialOptionFlags,
   type TutorialShow,
+  type TutorialSpoken,
 } from './tutorials';
 export {
   allZero,
@@ -3006,6 +3025,18 @@ export {
   type VenuePlanKey,
   type VenuePlanOffer,
 } from './venue-plans';
+// The partner MCP connectors on the websites: the Partners app page and the Learnings on connecting.
+export {
+  PARTNER_MCP_APPS,
+  PARTNER_MCP_APP_PATH,
+  PARTNER_MCP_PAGE_PATH,
+  PARTNER_MCP_PAGE_SIZE,
+  PARTNER_MCP_TOPIC,
+  partnerMcpVideos,
+  partnerMcpVideosQuery,
+  type PartnerMcpAnswer,
+  type PartnerMcpApp,
+} from './partner-mcp';
 export {
   SOLUTION_AUDIENCES,
   SOLUTION_AUDIENCE_KEYS,
@@ -3680,6 +3711,19 @@ export {
   type VenueCameraKind,
   type VenueSmartFlagKey,
 } from './venue-smart-flags';
+// Reviews & ratings: a guest's Duncit feedback on a venue (mWeb + the Duncit app).
+export {
+  VENUE_FEEDBACK_CATEGORIES,
+  VENUE_FEEDBACK_LIMITS,
+  VENUE_FEEDBACK_TAGS,
+  VENUE_FEEDBACK_WINDOW_DAYS,
+  toVenueFeedbackInput,
+  venueFeedbackDefaults,
+  venueFeedbackTagKey,
+  type VenueFeedbackCategoryKey,
+  type VenueFeedbackFormValues,
+  type VenueFeedbackTag,
+} from './venue-feedback';
 // CRM › Leads › CRM Leads Funnel + Settings › Lead Stages (CRM portal + Duncit CRM app).
 export {
   CRM_FUNNEL_MIN_WIDTH,
@@ -3764,6 +3808,7 @@ export {
 } from './external-survey-records';
 export { POD_VIEWER_LABEL_KEY, podViewerName, type PodViewerIdentity } from './pod-viewers';
 export {
+  activeChapterIndex,
   activeCue,
   bufferedFraction,
   CAPTION_CUE_MAX_CHARS,
@@ -3789,6 +3834,7 @@ export {
   type CaptionTrackLike,
   type PlayerKeyAction,
   type PlaylistProgress,
+  type VideoChapterLike,
 } from './video-player';
 export { commissionLabel, commissionText, commissionValue, isCommissionText } from './commission';
 // Venue Smart (Venue Studio app + Partners portal): the floor plan, devices, cameras and reports, read the same way on both.
@@ -4020,3 +4066,13 @@ export {
   type NearbyCentreSource,
   type NearbyType,
 } from './strategic-nearby';
+// Meeting Notetaker: what a meeting allows (portals' @duncit/notetaker + Duncit CRM app).
+export {
+  isNotetakerInCall,
+  notetakerClockOf,
+  notetakerExportFileOf,
+  notetakerMeetingActions,
+  shouldPollNotetakerMeeting,
+  type NotetakerMeetingActions,
+  type NotetakerMeetingFacts,
+} from './notetaker-meeting';

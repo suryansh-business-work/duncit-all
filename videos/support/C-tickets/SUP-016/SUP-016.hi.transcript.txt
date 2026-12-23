@@ -1,0 +1,21 @@
+Ticket status और priority: resolve, close, re-open
+SUP-016 · HI
+
+[0:05] यह क्या है
+Ticket header में दो box हैं: Priority और Status। उनके पास एक icon है: ticket खुला हो तो Resolve, और resolved या closed होने पर Re-open।
+
+[0:16] यह क्यों है
+Status member और टीम को बताता है कि ticket कहाँ खड़ा है। Priority सिर्फ़ queue का क्रम तय करती है, ताकि ज़रूरी tickets पहले निपटें।
+
+[0:27] कौन इस्तेमाल करता है
+Ticket पूरा करने वाला agent उसे resolve करता है। Manager उसे close कर सकता है, या member के वापस लिखने पर re-open कर सकता है। Re-open सिर्फ़ settings में तय समय-सीमा के अंदर हो सकता है।
+
+[0:41] आप क्या कर सकते हैं
+Priority box खोलिए तो High, Medium और Low दिखते हैं। Status box खोलिए तो Open, Pending, Resolved और Closed दिखते हैं। मैं दोनों lists खोलकर बिना चुने बंद कर देता हूँ, क्योंकि यहाँ चुनाव असली ticket बदल देता है।
+Resolve पहले confirmation माँगता है। Ticket Resolved होने पर composer की जगह एक notice और Close बटन आता है, और Close भी confirm माँगता है। गोल तीर वाला icon Re-open है। वह इस closed ticket पर दिख रहा है, और मैं उसे सिर्फ़ दिखा रहा हूँ।
+
+[1:19] MCP से कैसे करें
+MCP में चार write tools हैं: support update ticket priority, support update ticket status, support resolve ticket और support reopen ticket। हर एक को reason चाहिए, जो activity log में सेव होता है, और हर एक member की दिखने वाली स्थिति बदलता है।
+
+[1:38] समापन
+देखने के लिए धन्यवाद।

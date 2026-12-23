@@ -33,7 +33,7 @@ import {
   type NestedCatalogue,
   type Translator,
 } from '@duncit/app-settings';
-import { NATIVE_BRAND_STUDIO_SLICE, NATIVE_STUDIO_SETUP_SLICE, VENUE_PRICING_BUNDLE, VENUE_RENTALS_BUNDLE } from '@duncit/i18n';
+import { NATIVE_BRAND_STUDIO_SLICE, NATIVE_STUDIO_SETUP_SLICE, VENUE_FEEDBACK_BUNDLE, VENUE_PRICING_BUNDLE, VENUE_RENTALS_BUNDLE } from '@duncit/i18n';
 
 /**
  * mWeb's LOCAL FALLBACK bundle (CLAUDE.md rule 38).
@@ -101,6 +101,8 @@ export const MWEB_FALLBACK: NestedCatalogue = {
   ...FULFILMENT_BUNDLE,
   // studioMenu.*: the Studio's groups, ⓘ text and search — the same keys native and the Partner app render.
   ...STUDIO_MENU_BUNDLE,
+  // venueFeedback.*: Reviews & ratings, the guest's side (review QR page, feedback form, Duncit rating, history).
+  ...VENUE_FEEDBACK_BUNDLE,
 };
 
 /**

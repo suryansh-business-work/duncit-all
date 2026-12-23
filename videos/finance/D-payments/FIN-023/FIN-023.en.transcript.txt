@@ -1,0 +1,20 @@
+Payment Detail: the refund section and Refund to Source
+FIN-023 · EN
+
+[0:05] What it is
+The Refund section lists every refund attached to this payment, grouped by kind. Here there are two, and both are completed.
+
+[0:15] Why it exists
+Why does it exist? Before sending money back, you want to know what is already refunded, what is still owed, and what failed.
+
+[0:25] Who uses it
+Finance managers use it to chase refunds. Analysts can read it.
+
+[0:31] What you can do
+There is one row for each kind of refund, such as coins, a pod payment, the payment itself, the Pod Shop, the pet store, a failed payment or a rental. The coloured chip at the top counts them by state, here Completed, two. Green is done. Yellow means money is still owed or not yet confirmed back. Red means it was refused and needs someone. Open a row, and you see its entries and the events that happened. For a pending or failed entry, a Refund to source button appears, which asks for a required note, and then a confirmation. This payment is fully refunded, so no such button appears, and we only open the rows to read them.
+
+[1:18] Do it with MCP
+The MCP way: ask Claude to refund a payment back to its source with a note, and to ask you first. The tool is finance_refund_payment_to_source. It is a destructive write, so it needs your yes, and the note is mandatory, as on the screen.
+
+[1:38] Outro
+Next, Round Offs. Thanks for watching.

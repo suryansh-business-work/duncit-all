@@ -1,0 +1,21 @@
+Social Intelligence: look up a public profile
+MKT-021 · EN
+
+[0:05] What it is
+Social Intelligence reads a public Instagram business or creator profile through Duncit's official connection, and analyses its recent posts.
+
+[0:15] Why it exists
+Why? Before you work with a creator or a venue, you can judge them fairly, on evidence. Personal and private accounts can never be read.
+
+[0:26] Who uses it
+Marketing and CRM staff use it while they research partners.
+
+[0:32] What you can do
+Type an Instagram username or link, add a city or locality if you like, and press Look up to read the profile, its findings and recent posts. A read is reused for some hours at no cost; Read again from Instagram spends a request. We do not run a lookup here.
+Connection health shows the accounts profiles are read through, the requests in the last seven days, how many were answered, reused reads, and this hour against the budget. Settings sets how many posts are read per profile, how long a read is reused, the hourly cap, and the engagement rate worth flagging.
+
+[1:13] Do it with MCP
+With MCP, ask the assistant to research a public business handle: recent posts, events and engagement. It runs get_social_profile_intelligence, and reads marketing_marketing_social_intel_health and marketing_marketing_social_intel_settings. marketing_save_marketing_social_intel_settings changes the settings.
+
+[1:37] Outro
+Next, Mentions and Hashtags (Instagram). Thanks for watching.

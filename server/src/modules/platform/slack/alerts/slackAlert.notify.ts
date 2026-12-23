@@ -39,7 +39,12 @@ export interface SlackAlertOutcome {
 const SUMMARY_LOG_MAX = 500;
 
 /** The PORTAL_REGISTRY key of each console a post links into. */
-const CONSOLE_KEY: Readonly<Record<SlackAlertPortal, string>> = { SUPPORT: 'support', FINANCE: 'finance', ONBOARDING: 'onboarding' };
+const CONSOLE_KEY: Readonly<Record<SlackAlertPortal, string>> = {
+  SUPPORT: 'support',
+  FINANCE: 'finance',
+  ONBOARDING: 'onboarding',
+  VENUES: 'venues',
+};
 
 /** The full portal URL a post links to. Exported for the tests and the logs page. */
 export function alertLink(notice: Pick<SlackAlertNotice, 'event' | 'path' | 'query'>): string {

@@ -1,0 +1,56 @@
+{
+  "id": "SUP-010",
+  "lang": "en",
+  "duration": 92.35,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.96,
+      "text": "This is the Callback Requests queue. Each row is a member who asked Duncit to call them back, with the request ID, the member, the phone, the reason, the status and when it was requested."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.61,
+      "end": 25.85,
+      "text": "It gives the team one queue, so no request is forgotten and nobody calls the same member twice."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.51,
+      "end": 37.32,
+      "text": "Agents work through it during the day. Managers and super admins see the same list. New requests appear on their own, without reloading."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.98,
+      "end": 56.89,
+      "text": "Status has three values. Pending means nobody has called yet. Contacted means an agent called. Resolved means the request is closed. In the database the closed state is stored as CLOSED, and the portal shows it as Resolved or Closed."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 57.56,
+      "end": 72.5,
+      "text": "Search by reason or phone number with the search box, and use the filters for ID, phone, status or date. Click a column title to sort. Here I search for the word E2E and clear it again."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 73.16,
+      "end": 86.08,
+      "text": "With MCP, ask: list pending callback requests older than one hour. The assistant uses pods bouncer callback requests, a read-only tool, so nothing changes."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 87.75,
+      "end": 89.33,
+      "text": "Thanks for watching."
+    }
+  ]
+}

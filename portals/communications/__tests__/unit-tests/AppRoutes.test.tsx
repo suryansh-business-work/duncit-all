@@ -35,6 +35,7 @@ vi.mock('../../src/pages/email-fragments-page', () => ({ default: stub('email-fr
 vi.mock('../../src/pages/email-logs-page', () => ({ default: stub('email-logs') }));
 vi.mock('../../src/pages/mail-automation', () => ({ default: stub('mail-automation') }));
 vi.mock('../../src/pages/mail-preferences-page', () => ({ default: stub('mail-preferences') }));
+vi.mock('../../src/pages/email-warmup', () => ({ default: stub('email-warmup') }));
 // The two WhatsApp pages print the query string they were opened with, so the
 // redirect from the old /whatsapp is seen to carry it. The redirect itself is real.
 vi.mock('../../src/pages/whatsapp-page/aisensy-page', async () => ({ default: await withQuery('whatsapp-aisensy') }));
@@ -68,6 +69,7 @@ describe('App routes', () => {
     ['/emails/fragments', 'page:email-fragments'],
     ['/emails/logs', 'page:email-logs'],
     ['/emails/mail-preferences', 'page:mail-preferences'],
+    ['/emails/warm-up', 'page:email-warmup'],
     ['/mail-automation', 'page:mail-automation'],
     ['/whatsapp/aisensy', 'page:whatsapp-aisensy'],
     ['/whatsapp/openwa', 'page:whatsapp-openwa'],

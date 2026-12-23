@@ -1,0 +1,17 @@
+Answering a live chat: typing and attachments
+
+The composer at the bottom of an open chat sends text and files to the member in real time. You see how Enter and Shift plus Enter work, the attachment limit, the typing and read indicators, and the AI label on automatic lines.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:21 Who uses it
+0:27 What you can do
+1:01 Do it with MCP
+1:17 Outro
+
+MCP tools: support_send_support_chat_message (writes)
+Sample prompt: "Draft a reply for chat <id>; send only after I confirm."
+
+#Duncit #Support #chat #livechat #composer #attachments

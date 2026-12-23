@@ -15,7 +15,9 @@ export const SUPPORT_BUNDLE: NestedCatalogue = {
   support: {
     dashboard: {
       title: 'Support Dashboard',
-      subtitle: 'Live overview of safety alerts, callbacks, tickets and chats awaiting your team.',
+      subtitle:
+        'What is waiting for your team right now, then how the desk did in the period: tickets, chats, callbacks and SOS alerts, reply and resolve times, ratings and who did the work.',
+      liveNow: 'Waiting right now',
       activeSos: 'Active SOS alerts',
       pendingCallbacks: 'Pending callbacks',
       openTickets: 'Open tickets',
@@ -280,6 +282,12 @@ export const SUPPORT_BUNDLE: NestedCatalogue = {
       chooseVideo: 'Choose video',
       replaceVideo: 'Replace video',
       videoHint: 'A vertical video of about 2–3 minutes works best.',
+      audioVideo: 'The same video in {language} (optional)',
+      audioChoose: 'Choose {language} video',
+      audioReplace: 'Replace {language} video',
+      audioRemove: 'Remove {language} video',
+      audioHint: 'Viewers can switch to {language} while it plays. Use the same recording, as long as the main video.',
+      errAudioLength: 'The {language} video must be as long as the main video, within {max} seconds.',
       notVideo: 'Pick a video file.',
       videoTooLarge: 'This video is {size} MB. The limit is {max} MB.',
       uploading: 'Uploading… {pct}%',

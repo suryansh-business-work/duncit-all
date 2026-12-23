@@ -1,0 +1,669 @@
+{
+ "portal": "support",
+ "playlist": {
+  "letter": "D",
+  "name": "Chat with Us"
+ },
+ "videos": [
+  {
+   "id": "SUP-018",
+   "playlist": "D",
+   "order": 1,
+   "path": "D-chat-with-us/SUP-018",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Chat console tour: inbox, tabs, search",
+    "hi": "Chat console tour: inbox, tabs, search"
+   },
+   "duration_seconds": {
+    "en": 93.47,
+    "hi": 99.03
+   },
+   "summary": {
+    "en": "Chat with Us is the real time console for member chats. You see the inbox on the left, the Open and Resolved tabs, the search box, the paging, and the empty panel on the right where a chat opens.",
+    "hi": "Chat with Us member chats का real time console है। आप बाईं तरफ़ का inbox, Open और Resolved tabs, search box, paging, और दाईं तरफ़ का खाली panel देखेंगे जहाँ chat खुलती है।"
+   },
+   "tags": [
+    "Support",
+    "chat",
+    "live chat",
+    "inbox",
+    "search"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_support_chat_sessions",
+     "mode": "R"
+    },
+    {
+     "name": "support_support_chat_messages",
+     "mode": "R"
+    },
+    {
+     "name": "support_claim_support_chat",
+     "mode": "W"
+    },
+    {
+     "name": "support_mark_support_chat_read",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.46,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.56,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 39.65,
+      "time": "0:39",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.94,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 88.57,
+      "time": "1:28",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.47,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.76,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 43.16,
+      "time": "0:43",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.81,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 94.13,
+      "time": "1:34",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Chat inbox and the chat panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: unread, New and unclaimed chats stand out",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; Slack deep link",
+      "start": 30.9,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Open and Resolved tabs",
+      "start": 39.9,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search and paging; selecting a chat claims it",
+      "start": 54.3,
+      "time": "0:54",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_support_chat_sessions, support_support_chat_messages, support_claim_support_chat, support_mark_support_chat_read",
+      "start": 71.2,
+      "time": "1:11",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Chat inbox and the chat panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: unread, New and unclaimed chats stand out",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; Slack deep link",
+      "start": 34.1,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "Open and Resolved tabs",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search and paging; selecting a chat claims it",
+      "start": 57.7,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_support_chat_sessions, support_support_chat_messages, support_claim_support_chat, support_mark_support_chat_read",
+      "start": 76.1,
+      "time": "1:16",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-019",
+   "playlist": "D",
+   "order": 2,
+   "path": "D-chat-with-us/SUP-019",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Answering a live chat: typing and attachments",
+    "hi": "Live chat का जवाब: typing और attachments"
+   },
+   "duration_seconds": {
+    "en": 82.6,
+    "hi": 84.97
+   },
+   "summary": {
+    "en": "The composer at the bottom of an open chat sends text and files to the member in real time. You see how Enter and Shift plus Enter work, the attachment limit, the typing and read indicators, and the AI label on automatic lines.",
+    "hi": "Open chat के नीचे का composer member को real time में text और files भेजता है। आप देखेंगे कि Enter और Shift के साथ Enter कैसे काम करते हैं, attachment की सीमा, typing और read संकेत, और automatic lines पर AI label।"
+   },
+   "tags": [
+    "Support",
+    "chat",
+    "live chat",
+    "composer",
+    "attachments"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_send_support_chat_message",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.97,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.32,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.68,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 61.67,
+      "time": "1:01",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 77.72,
+      "time": "1:17",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.52,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.83,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.26,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 64.22,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.05,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The chat panel and its composer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: quick replies keep members in the app",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.6,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Enter to send, Shift+Enter, three attachments, typing and ticks",
+      "start": 28,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Older messages, jump to latest, AI badge",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_send_support_chat_message",
+      "start": 62,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The chat panel and its composer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: quick replies keep members in the app",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Enter to send, Shift+Enter, three attachments, typing and ticks",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Older messages, jump to latest, AI badge",
+      "start": 47.7,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_send_support_chat_message",
+      "start": 64.5,
+      "time": "1:04",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Chat inbox and the chat panel",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: unread, New and unclaimed chats stand out",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it; Slack deep link",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 30.9,
+   "time": "0:30",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Open and Resolved tabs",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 39.9,
+   "time": "0:39",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Search and paging; selecting a chat claims it",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 54.3,
+   "time": "0:54",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_support_chat_sessions, support_support_chat_messages, support_claim_support_chat, support_mark_support_chat_read",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 71.2,
+   "time": "1:11",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Chat inbox and the chat panel",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: unread, New and unclaimed chats stand out",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it; Slack deep link",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 34.1,
+   "time": "0:34",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Open and Resolved tabs",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 43.5,
+   "time": "0:43",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Search and paging; selecting a chat claims it",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 57.7,
+   "time": "0:57",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_support_chat_sessions, support_support_chat_messages, support_claim_support_chat, support_mark_support_chat_read",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 76.1,
+   "time": "1:16",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "The chat panel and its composer",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: quick replies keep members in the app",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 15.3,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 21.6,
+   "time": "0:21",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Enter to send, Shift+Enter, three attachments, typing and ticks",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 28,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Older messages, jump to latest, AI badge",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 45.9,
+   "time": "0:45",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_send_support_chat_message",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 62,
+   "time": "1:01",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "The chat panel and its composer",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: quick replies keep members in the app",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 15.8,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Enter to send, Shift+Enter, three attachments, typing and ticks",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Older messages, jump to latest, AI badge",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 47.7,
+   "time": "0:47",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_send_support_chat_message",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 64.5,
+   "time": "1:04",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  }
+ ]
+}

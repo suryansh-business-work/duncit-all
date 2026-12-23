@@ -1,0 +1,17 @@
+Closing a callback: duration and conclusion
+
+The callback detail shows the member, the reason and the recorded outcome. You see how an agent enters the call length in minutes and a short conclusion, uses Mark contacted on a Pending request, and Closes it so the outcome is saved.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:28 Who uses it
+0:41 What you can do
+1:10 Do it with MCP
+1:30 Outro
+
+MCP tools: pods_bouncer_callback_request (read-only), pods_mark_bouncer_callback_contacted (writes), pods_close_bouncer_callback (writes)
+Sample prompt: "Mark callback <id> contacted: 4 minutes, conclusion "sent venue address". Ask me anything missing."
+
+#Duncit #Support #callbacks #outcome #close #duration

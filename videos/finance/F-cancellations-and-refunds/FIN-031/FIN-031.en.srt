@@ -1,0 +1,111 @@
+1
+00:00:05,853 --> 00:00:09,678
+This is Host Cancel: pods cancelled by
+their host.
+
+2
+00:00:10,341 --> 00:00:14,328
+Every successful payment is refunded at
+the moment of cancel.
+
+3
+00:00:15,130 --> 00:00:16,393
+Why two views?
+
+4
+00:00:17,055 --> 00:00:19,393
+The two causes behave differently.
+
+5
+00:00:20,080 --> 00:00:22,980
+A host cancel has paid guests to refund.
+
+6
+00:00:23,655 --> 00:00:28,418
+A venue cancel happens before the pod goes
+live, so nobody has paid.
+
+7
+00:00:29,210 --> 00:00:34,290
+Finance and support staff use both,
+to explain a cancellation to a host or a
+
+8
+00:00:34,310 --> 00:00:37,498
+venue and to catch refunds that did not
+happen.
+
+9
+00:00:38,289 --> 00:00:43,331
+In Host Cancel, read the Reason the host
+gave, the number of Attendees,
+
+10
+00:00:43,351 --> 00:00:47,114
+and Attendee refunds, which shows how many
+were refunded.
+
+11
+00:00:47,764 --> 00:00:52,639
+If it says zero refunded but guests had
+paid, that row needs attention.
+
+12
+00:00:53,302 --> 00:00:57,781
+The venue columns show the money that the
+venue had booked, which the cancellation
+
+13
+00:00:57,802 --> 00:00:58,701
+cost.
+
+14
+00:00:59,189 --> 00:01:01,177
+Now switch to Venue Cancel.
+
+15
+00:01:01,839 --> 00:01:06,964
+These are pods that ended because the
+venue declined or did not answer in time.
+
+16
+00:01:07,627 --> 00:01:12,864
+A venue can only decline before the pod
+goes live, so nobody has paid yet.
+
+17
+00:01:13,539 --> 00:01:18,081
+Attendee refunds here should always be
+zero, and any other number is worth
+
+18
+00:01:18,101 --> 00:01:19,002
+checking.
+
+19
+00:01:19,489 --> 00:01:23,539
+Open a row to see the decline reason and
+what the booking was worth.
+
+20
+00:01:24,341 --> 00:01:29,491
+The MCP way: ask Claude for the pods
+cancelled by hosts this month,
+
+21
+00:01:29,604 --> 00:01:31,329
+with their refund status.
+
+22
+00:01:31,991 --> 00:01:35,616
+It runs finance_pod_cancellations,
+read only.
+
+23
+00:01:37,421 --> 00:01:41,296
+Next, User Backout Refunds:
+list and detail.
+
+24
+00:01:41,959 --> 00:01:43,396
+Thanks for watching.

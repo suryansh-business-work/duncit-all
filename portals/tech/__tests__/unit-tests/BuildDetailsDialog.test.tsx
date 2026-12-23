@@ -134,6 +134,43 @@ describe('iOS build details', () => {
     expect(within(dialog).queryByText(/Password for/)).not.toBeInTheDocument();
   });
 
+  it('shows how far an App Review push got, with Apple’s words on the step it refused', () => {
+    ops.q.IosSigningForBuild = { data: { iosSigningForBuild: null } };
+    show(
+      ios({
+        app_store_releases: [
+          appStoreRelease({
+            track: 'APP_STORE',
+            status: 'FAILED',
+            error: 'Screenshots are missing.',
+            steps: [
+              { key: 'VERSION', status: 'DONE', detail: '' },
+              { key: 'BUILD', status: 'DONE', detail: '' },
+              { key: 'LISTING', status: 'FAILED', detail: 'Screenshots are missing.' },
+              { key: 'REVIEW', status: 'PENDING', detail: '' },
+            ],
+          }),
+        ],
+      }),
+    );
+    const items = within(screen.getByTestId('app-store-submit-steps')).getAllByRole('listitem');
+    expect(items.map((item) => item.textContent)).toEqual([
+      'DoneApp Store version created',
+      'DoneBuild attached',
+      'FailedStore listing savedScreenshots are missing.',
+      'Not done yetSubmitted for review',
+    ]);
+    expect(within(items[0]).getByTitle('Done')).toBeInTheDocument();
+    expect(within(items[2]).getByTitle('Failed')).toBeInTheDocument();
+    expect(within(items[3]).getByTitle('Not done yet')).toBeInTheDocument();
+  });
+
+  it('lists no steps for a TestFlight push', () => {
+    ops.q.IosSigningForBuild = { data: { iosSigningForBuild: null } };
+    show(ios({ app_store_releases: [appStoreRelease()] }));
+    expect(screen.queryByTestId('app-store-submit-steps')).not.toBeInTheDocument();
+  });
+
   it('shows the one-time password that comes with a .p12', async () => {
     ops.q.IosSigningForBuild = { data: { iosSigningForBuild: signing } };
     ops.mut.DownloadIosSigningFile = vi.fn().mockResolvedValue({

@@ -1,0 +1,159 @@
+{
+  "id": "PAR-004",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल टूर और MCP ट्रैक"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Club Admin Studio का टूर: Insights, Clubs, Requests और Finance, Your Clubs और उसके pods व hosts पेज, Pod Monitoring (AI) और Auto Pods।",
+  "covers": [
+    {
+      "topic": "What Club Admin Studio is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: club, pods and hosts together",
+      "start": 17.9,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it: club admins",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Your Clubs and the club pages",
+      "start": 39.5,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "Monitoring, Auto Pods, Change Requests, Withdrawal",
+      "start": 56.3,
+      "time": "0:56",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: clubs_my_admin_clubs_table",
+      "start": 76.7,
+      "time": "1:16",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 96.53,
+  "title": "Club Admin Studio का टूर",
+  "description": "Club Admin Studio का टूर: Insights, Clubs, Requests और Finance, Your Clubs और उसके pods व hosts पेज, Pod Monitoring (AI) और Auto Pods।",
+  "labels": [
+    "Partners App",
+    "Club Admin Studio",
+    "tour",
+    "club admin"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.64,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.94,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 39.23,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 76.36,
+      "time": "1:16",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 91.62,
+      "time": "1:31",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "clubs_my_admin_clubs_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show my clubs with their followers and pods.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-004.hi.1080p.mp4",
+    "PAR-004.hi.720p.mp4",
+    "PAR-004.hi.480p.mp4",
+    "PAR-004.hi.360p.mp4",
+    "PAR-004.hi.srt",
+    "PAR-004.hi.vtt",
+    "PAR-004.hi.transcript.txt",
+    "PAR-004.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-004.hi.1080p.mp4",
+      "bytes": 10577357
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-004.hi.720p.mp4",
+      "bytes": 5085205
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-004.hi.480p.mp4",
+      "bytes": 2939900
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-004.hi.360p.mp4",
+      "bytes": 1939903
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T09:14:52.279Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track"
+}

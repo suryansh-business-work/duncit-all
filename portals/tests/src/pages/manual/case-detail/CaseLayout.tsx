@@ -1,6 +1,7 @@
 import { Grid, Stack } from '@mui/material';
 import { useTranslation } from '@duncit/shell';
 import type { ManualCase } from '../shared/types';
+import CaseAttachments from './attachments';
 import CaseDetails from './details';
 import CaseHeader from './CaseHeader';
 import CaseMeta from './CaseMeta';
@@ -46,6 +47,7 @@ export default function CaseLayout({ record }: Readonly<Props>) {
               title={t('testsManual.field.actualResult')}
               emptyText={t('testsManual.detail.emptyActual')}
             />
+            <CaseAttachments record={record} />
             <CaseTabs caseId={record.id} />
           </Stack>
         </Grid>

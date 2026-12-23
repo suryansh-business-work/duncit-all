@@ -14,6 +14,7 @@ describe('CRM_NAV — the portal sidebar', () => {
       'leads',
       'tools',
       'reminders',
+      'notetaker',
       'data',
       'emailTemplates',
       'aiCallPrompts',
@@ -23,7 +24,7 @@ describe('CRM_NAV — the portal sidebar', () => {
 
   it('gives every page a destination and a shell.nav label (Dynamic Content: its crm.callWorkflow name), each page once', () => {
     const pages = leaves(CRM_NAV);
-    expect(pages).toHaveLength(26);
+    expect(pages).toHaveLength(27);
     for (const page of pages) {
       expect(page.target).toBeDefined();
       expect(page.labelKey).toMatch(/^(shell\.nav\.|crm\.callWorkflow\.nav$)/);
@@ -94,7 +95,7 @@ describe('moreSections — the More tab', () => {
       'settings',
     ]);
     expect(sections[0]?.labelKey).toBeUndefined();
-    expect(sections[0]?.items.map((item) => item.key)).toEqual(['dashboard']);
+    expect(sections[0]?.items.map((item) => item.key)).toEqual(['dashboard', 'notetaker']);
     expect(sections[1]?.labelKey).toBe('shell.nav.leads');
   });
 
@@ -147,6 +148,8 @@ describe('openNavTarget', () => {
     expect(nav.navigate).toHaveBeenLastCalledWith('MoveLeads');
     openNavTarget(nav as never, item('templates').target);
     expect(nav.navigate).toHaveBeenLastCalledWith('EmailTemplates');
+    openNavTarget(nav as never, item('notetaker').target);
+    expect(nav.navigate).toHaveBeenLastCalledWith('Notetaker');
   });
 
   it('does nothing for a group, which has no target', () => {

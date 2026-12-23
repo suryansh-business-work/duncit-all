@@ -89,6 +89,7 @@ export const podResolvers = {
     // than one of them, and these are non-null.
     is_hidden: (parent: HiddenPodParent): boolean => !!parent.is_hidden,
     hidden_by_club: (parent: HiddenPodParent): boolean => !!parent.hidden_by_club,
+    is_test: (parent: { is_test?: boolean | null }): boolean => !!parent.is_test,
     // The multi-ticket discount was removed. App versions already in the stores
     // still select these non-null fields, so they always answer "off".
     ticket_discount_enabled: (): boolean => false,
@@ -546,6 +547,14 @@ export const podResolvers = {
     ) => {
       const user = requireRole(ctx, ADMIN_WRITE);
       return podService.setHidden(args.pod_doc_id, args.hidden, args.reason, user.id);
+    },
+    setPodTestEvent: async (
+      _p: unknown,
+      args: { pod_doc_id: string; is_test: boolean },
+      ctx: GraphQLContext
+    ) => {
+      const user = requireRole(ctx, ADMIN_WRITE);
+      return podService.setTestEvent(args.pod_doc_id, args.is_test, user.id);
     },
     // Open to everyone: a signed-in view is counted against its viewer, any
     // other one against the pod's anonymous row (pod.views).

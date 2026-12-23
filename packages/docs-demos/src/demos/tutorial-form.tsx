@@ -53,6 +53,7 @@ export default defineDemos('tutorial-form', [
       ...blankTutorialValues('joining', ['venue', 'venue', 'duncit']),
       title: 'Add your first space',
       video_url: 'https://ik.imagekit.io/duncit/learnings/space.mp4',
+      audio_versions: [{ language: 'hi', video_url: 'https://ik.imagekit.io/duncit/learnings/space-hi.mp4', duration_sec: 95 }],
       duration_sec: 95,
     },
     compute: (mock) => {

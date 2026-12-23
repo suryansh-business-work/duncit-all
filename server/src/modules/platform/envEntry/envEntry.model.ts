@@ -20,6 +20,8 @@ export const ENV_CATEGORIES = [
   'SERVAM',
   // The self-hosted speech-to-text service (modules/ai/speech).
   'WHISPER',
+  // The Meeting Notetaker's Google Meet bot (modules/ai/notetaker, services/meeting-worker).
+  'MEETING_WORKER',
   'RAZORPAY',
   'SHIPROCKET',
   'SLACK',

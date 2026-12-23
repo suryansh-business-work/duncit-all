@@ -1,0 +1,21 @@
+Ticket transcript: download or email
+SUP-017 · EN
+
+[0:05] What it is
+On every ticket, the three dots in the header open the Export transcript menu. It turns the whole conversation into a file, or sends it to an email address.
+
+[0:17] Why it exists
+Teams need a copy for compliance, for a handover to another team, or to send the member a record of what was agreed.
+
+[0:25] Who uses it
+An agent or a manager uses it when someone asks for it. It is a read action on the ticket, but the email choice sends the text outside Duncit, so think before you press it.
+
+[0:37] What you can do
+The menu has three choices. Download dot txt gives a plain text file. Download dot docx gives a Word file with the formatting. Email transcript asks for an address and sends the conversation as a Word file. I only look at the menu and close it.
+After an email is sent, a message at the bottom confirms who it went to. If the address is wrong, nothing can be taken back, so check the recipient first.
+
+[1:09] Do it with MCP
+With MCP, support ticket transcript reads the conversation as text. Support email ticket transcript sends it to an address, outside Duncit. It has no confirm flag, so say yes in chat first.
+
+[1:27] Outro
+Thanks for watching.

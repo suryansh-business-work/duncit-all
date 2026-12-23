@@ -17,8 +17,8 @@ const { title, kicker, icon = 'fa-bolt', class: className = '' } = Astro.props;
   data-reveal="scale"
   class:list={['not-prose relative isolate mt-20 overflow-hidden rounded-panel bg-ink px-6 py-10 text-cream sm:mt-24 sm:px-12 sm:py-14', className]}
 >
-  <div class="pointer-events-none absolute -top-24 -right-16 -z-10 h-72 w-72 rounded-full bg-primary/35 blur-[70px] motion-safe:animate-drift" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute -bottom-28 -left-10 -z-10 h-64 w-64 rounded-full bg-secondary/30 blur-[70px] motion-safe:animate-drift [animation-delay:-9s]" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -top-24 -right-16 -z-10 h-72 w-72 rounded-full bg-primary/35 motion-safe:animate-drift" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-28 -left-10 -z-10 h-64 w-64 rounded-full bg-secondary/30 motion-safe:animate-drift [animation-delay:-9s]" aria-hidden="true"></div>
   <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
     <div class="max-w-2xl">
       {

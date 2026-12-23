@@ -1,0 +1,21 @@
+Learning जोड़ना, part 2: details और save
+SUP-030 · HI
+
+[0:05] यह क्या है
+Dialog का दायाँ हिस्सा Details है: title, description, topic, language, status, order, और वे app pages जहाँ video दिखना चाहिए।
+
+[0:16] यह क्यों है
+साफ़ title, सही topic और ठीक क्रम से video आसानी से मिलता है। Language से हर member को video उसकी अपनी भाषा में दिखता है।
+
+[0:27] कौन इस्तेमाल करता है
+Media चुनने के बाद Support manager इसे भरता है।
+
+[0:31] आप क्या कर सकते हैं
+Title की सीमा एक सौ बीस अक्षर है, और description की एक हज़ार। Settings description को ज़रूरी कर सकती हैं। Topic की list Topics page से आती है, और कोई न हो तो बनाने का link मिलता है।
+Language English या Hindi होती है। Status Draft या Published होता है, और Draft सुरक्षित शुरुआत है। कम order number पहले दिखता है। Show on app pages video को Duncit apps page पर दिखाता है। Save इसे बनाता है, और मैं उसकी जगह Cancel से बंद करता हूँ।
+
+[1:06] MCP से कैसे करें
+MCP में support tutorial topics topics की list देता है, और support create tutorial Learning को form जैसी ही सीमाओं के साथ सेव करता है। यह Draft से शुरू होता है, और जो कम हो वह वापस पूछा जाता है।
+
+[1:23] समापन
+देखने के लिए धन्यवाद।

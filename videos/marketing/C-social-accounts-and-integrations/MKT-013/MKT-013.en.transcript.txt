@@ -1,0 +1,21 @@
+Integrations: add a network app, test the connection
+MKT-013 · EN
+
+[0:05] What it is
+Integrations is where each social network's app is added: its app ID and secret, saved once, so the portal can talk to that network.
+
+[0:15] Why it exists
+Why? A network only lets Duncit connect an account through a registered app. Until the app is here, the Connect button on Social Accounts has nothing to go through.
+
+[0:28] Who uses it
+Only managers see this page. It is a one-time setup per network, and again only when a secret changes.
+
+[0:37] What you can do
+The tabs run Instagram, Meta for Facebook and Instagram, Threads, YouTube, LinkedIn and X, then Google search for lead research and Claude for the AI. Each tab says exactly which keys it needs and where to find them in that network's developer console.
+The keys are behind a gate. A one-time code is emailed to the root admin for every session, so the keys stay with the person who owns them. After the code, you fill the app ID and secret, press Test connection, and copy the redirect URL and webhook URL to register in the network's app. We stop at the gate here: never share or screenshot these keys.
+
+[1:22] Do it with MCP
+With MCP, ask: which redirect URL and webhook URL do I register in the Meta app? The assistant runs marketing_social_redirect_uri and marketing_social_webhook_url. Both only read. Any field named secret, token or credential is refused, so keys never pass through an AI.
+
+[1:46] Outro
+Next, Connect an account and use the account picker. Thanks for watching.

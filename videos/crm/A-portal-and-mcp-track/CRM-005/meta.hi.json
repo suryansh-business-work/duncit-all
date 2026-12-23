@@ -1,0 +1,176 @@
+{
+  "id": "CRM-005",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल और MCP ट्रैक"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Lead Research की review queue और Discoveries, और छह MCP tool के साथ खोजें, रिव्यू करें, फिर जोड़ें का फ़्लो; add_qualified_leads के लिए आपकी हाँ ज़रूरी है।",
+  "covers": [
+    {
+      "topic": "फ्लैगशिप प्रॉम्प्ट 1: यह क्या करता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Lead Research review queue: score, qualification, origin, status",
+      "start": 44.5,
+      "time": "0:44",
+      "seg": "s04"
+    },
+    {
+      "topic": "Discoveries: हर सर्च में क्या मिला",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: खोजें, रिव्यू करें, फिर जोड़ें (छह tool, एक हाँ)",
+      "start": 88.8,
+      "time": "1:28",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 120.7,
+  "title": "फ्लैगशिप प्रॉम्प्ट 1: AI से नई लीड खोजें, रिव्यू करें, फिर जोड़ें",
+  "description": "AI असिस्टेंट को एक वाक्य कहिए, और वह आपकी मौजूदा leads में खोजता है, नई public leads ढूँढता है और उन्हें रिव्यू के लिए Lead Research में कतार में लगाता है। इस वीडियो में Lead Research पेज (Review queue और Discoveries), हर कॉलम का मतलब और प्रॉम्प्ट के पीछे के छह MCP tool हैं। आपके हाँ कहे बिना कुछ भी CRM में नहीं जाता। नाम और संपर्क धुंधले हैं।",
+  "labels": [
+    "CRM",
+    "MCP",
+    "Lead Research",
+    "discovery",
+    "review queue",
+    "quality score",
+    "flagship prompt",
+    "add_qualified_leads"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 22.07,
+      "time": "0:22",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 33.64,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 44.16,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 88.51,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 111.72,
+      "time": "1:51",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "search_crm_leads",
+      "mode": "R"
+    },
+    {
+      "name": "discover_external_leads",
+      "mode": "W"
+    },
+    {
+      "name": "get_lead_search_job_status",
+      "mode": "R"
+    },
+    {
+      "name": "save_lead_candidates",
+      "mode": "W"
+    },
+    {
+      "name": "verify_lead_evidence",
+      "mode": "W"
+    },
+    {
+      "name": "add_qualified_leads",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Search 20 Venue Leads in Gomti Nagar above 60.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-005.hi.1080p.mp4",
+    "CRM-005.hi.720p.mp4",
+    "CRM-005.hi.480p.mp4",
+    "CRM-005.hi.360p.mp4",
+    "CRM-005.hi.srt",
+    "CRM-005.hi.vtt",
+    "CRM-005.hi.transcript.txt",
+    "CRM-005.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-005.hi.1080p.mp4",
+      "bytes": 17368466
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-005.hi.720p.mp4",
+      "bytes": 8136213
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-005.hi.480p.mp4",
+      "bytes": 4530927
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-005.hi.360p.mp4",
+      "bytes": 2912906
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 12
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. No discovery was started, nothing was reviewed, added or rejected, and no MCP write tool was called: the MCP result card is a labelled sample.",
+    "needs_decision: a real end-to-end run (discover, review, add) would write production data and use search quota, so it is shown from the portal screens plus a sample card. See B-012: on production the latest discovery failed because the Gemini key is not set and Serper refuses the query pattern."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:41:29.469Z",
+  "playlist_dir": "A-portal-and-mcp-track"
+}

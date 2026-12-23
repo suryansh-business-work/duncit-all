@@ -1,0 +1,21 @@
+Ticket transcript: download या email
+SUP-017 · HI
+
+[0:05] यह क्या है
+हर ticket पर header के तीन dots Export transcript menu खोलते हैं। यह पूरी बातचीत को फ़ाइल में बदलता है, या किसी email address पर भेजता है।
+
+[0:16] यह क्यों है
+टीमों को compliance के लिए, किसी दूसरी टीम को handover देने के लिए, या member को तय बातों का रिकॉर्ड भेजने के लिए एक कॉपी चाहिए होती है।
+
+[0:26] कौन इस्तेमाल करता है
+जब कोई माँगे तब agent या manager इसे इस्तेमाल करता है। यह ticket पर read action है, पर email वाला विकल्प बातचीत Duncit के बाहर भेजता है, इसलिए दबाने से पहले सोचिए।
+
+[0:40] आप क्या कर सकते हैं
+Menu में तीन विकल्प हैं। Download dot txt सादा text file देता है। Download dot docx formatting के साथ Word file देता है। Email transcript एक address माँगता है और बातचीत को Word file के रूप में भेजता है। मैं सिर्फ़ menu देखकर उसे बंद करता हूँ।
+Email भेजने के बाद नीचे एक message बताता है कि वह किसे गया। अगर address गलत हो तो कुछ वापस नहीं लिया जा सकता, इसलिए पहले recipient जाँच लीजिए।
+
+[1:13] MCP से कैसे करें
+MCP में support ticket transcript बातचीत को text के रूप में पढ़ता है। Support email ticket transcript उसे किसी address पर भेजता है, Duncit के बाहर। इसमें confirm flag नहीं है, इसलिए पहले चैट में हाँ कहिए।
+
+[1:30] समापन
+देखने के लिए धन्यवाद।

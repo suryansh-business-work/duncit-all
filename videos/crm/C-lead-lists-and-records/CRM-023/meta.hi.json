@@ -1,0 +1,169 @@
+{
+  "id": "CRM-023",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "लीड लिस्ट और रिकॉर्ड"
+  },
+  "order": 11,
+  "language": "hi",
+  "summary": "New Host Lead फ़ॉर्म के सभी बारह सेक्शन और MCP create व update tool।",
+  "covers": [
+    {
+      "topic": "New Host Lead फ़ॉर्म: यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "1. Basic Details और 2. Contact Details",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "3 से 5: preferences, budget, timeline",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "6 से 12: social, reach, services, tracking",
+      "start": 59.3,
+      "time": "0:59",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: host lead बनाना या बदलना",
+      "start": 80.3,
+      "time": "1:20",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 107.97,
+  "title": "होस्ट लीड जोड़ें",
+  "description": "New Host Lead फ़ॉर्म, सेक्शन-दर-सेक्शन: 1. Basic Details, 2. Contact Details, 3. Event Preferences, 4. Budget & Revenue, 5. Timeline, 6. Social, 7. Reach, 8. Website, 9. Services Offered, 10. Photo & Tags, 11. Custom Fields और 12. Internal Tracking। फ़ॉर्म ख़ाली दिखाया गया है; कुछ टाइप या बनाया नहीं गया।",
+  "labels": [
+    "CRM",
+    "Host Leads",
+    "form",
+    "budget",
+    "timeline",
+    "reach",
+    "tracking",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.89,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.84,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.08,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 79.98,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 102.28,
+      "time": "1:42",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_create_host_lead",
+      "mode": "W"
+    },
+    {
+      "name": "crm_update_host_lead",
+      "mode": "W"
+    },
+    {
+      "name": "crm_crm_lead_config",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Create a host lead for a yoga instructor in Pune with budget 5000.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-023.hi.1080p.mp4",
+    "CRM-023.hi.720p.mp4",
+    "CRM-023.hi.480p.mp4",
+    "CRM-023.hi.360p.mp4",
+    "CRM-023.hi.srt",
+    "CRM-023.hi.vtt",
+    "CRM-023.hi.transcript.txt",
+    "CRM-023.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-023.hi.1080p.mp4",
+      "bytes": 16520734
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-023.hi.720p.mp4",
+      "bytes": 7493388
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-023.hi.480p.mp4",
+      "bytes": 4159240
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-023.hi.360p.mp4",
+      "bytes": 2643258
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. The form is opened empty and Create is only pointed at."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:43:59.839Z",
+  "playlist_dir": "C-lead-lists-and-records"
+}

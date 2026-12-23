@@ -1,0 +1,56 @@
+{
+  "id": "MKT-018",
+  "lang": "en",
+  "duration": 101.45,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 12.72,
+      "text": "A webhook is Meta calling Duncit the moment something happens: a new DM, a comment, a mention."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.38,
+      "end": 22.33,
+      "text": "Why? With it, DMs and comments arrive within seconds. Without it, they wait for the next scheduled sync."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.99,
+      "end": 29.32,
+      "text": "The manager who connected Meta checks it once after connecting, and whenever messages stop arriving."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.98,
+      "end": 51.09,
+      "text": "Each app shows what Meta has registered and the address Meta calls. Here Instagram events are registered, but one field, mentions, is missing. Register with Meta points the app at Duncit again, after a confirm, because it overwrites the app's setting. We do not press it here."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.75,
+      "end": 70.49,
+      "text": "Latest deliveries lists every event that arrived: when, which object, the fields, the status, what became of it, the attempts and any error. Stored, duplicate, our own message or an unknown account are all counted. Refresh reloads the list."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 71.15,
+      "end": 91.62,
+      "text": "With MCP, ask: did Meta deliver any webhooks today? Show failures. The assistant reads marketing_social_webhook_setup and marketing_social_webhook_deliveries. marketing_register_social_webhook overwrites the Meta app's setting, so it asks you to confirm first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 93.27,
+      "end": 100.55,
+      "text": "Next, Profile Links: Duncit's own socials on every site and app. Thanks for watching."
+    }
+  ]
+}

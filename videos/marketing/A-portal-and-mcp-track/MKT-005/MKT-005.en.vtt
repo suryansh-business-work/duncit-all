@@ -1,0 +1,104 @@
+WEBVTT
+
+1
+00:00:06.288 --> 00:00:10.706
+This is the first flagship prompt:
+one message that reads the Marketing
+
+2
+00:00:10.726 --> 00:00:16.268
+dashboard, the analytics overview and the
+campaigns dashboard, and writes the weekly
+
+3
+00:00:16.288 --> 00:00:17.188
+report.
+
+4
+00:00:17.849 --> 00:00:18.749
+Why?
+
+5
+00:00:19.224 --> 00:00:23.474
+Collecting these numbers by hand every
+Monday takes half an hour.
+
+6
+00:00:24.124 --> 00:00:28.824
+The prompt takes thirty seconds and quotes
+the same figures the portal shows.
+
+7
+00:00:29.623 --> 00:00:33.923
+Marketing managers and team leads use it
+before the weekly review.
+
+8
+00:00:34.724 --> 00:00:36.474
+Here is what it reads.
+
+9
+00:00:37.137 --> 00:00:41.474
+The analytics overview for the window:
+followers, follower growth,
+
+10
+00:00:41.512 --> 00:00:45.154
+engagement and its rate,
+posts published from Duncit,
+
+11
+00:00:45.174 --> 00:00:48.124
+new leads, runs and their success rate.
+
+12
+00:00:48.927 --> 00:00:53.357
+Then the campaigns dashboard:
+campaigns, sent, delivered,
+
+13
+00:00:53.377 --> 00:00:56.315
+opened, clicked, failed and conversions.
+
+14
+00:00:56.990 --> 00:01:01.945
+Ask a follow up such as why did clicks
+drop, and compare the answer with these
+
+15
+00:01:01.965 --> 00:01:02.865
+pages.
+
+16
+00:01:03.509 --> 00:01:08.389
+The sample prompt: give me last week's
+Marketing report, the KPIs,
+
+17
+00:01:08.409 --> 00:01:12.922
+top three insights, best network,
+and how each campaign did.
+
+18
+00:01:13.596 --> 00:01:15.522
+The assistant runs
+marketing_marketing_dashboard,
+
+19
+00:01:16.784 --> 00:01:20.234
+the analytics overview and social tools
+and marketing_campaign_dashboard.
+
+20
+00:01:22.259 --> 00:01:25.522
+All read only, so no confirmation is
+needed.
+
+21
+00:01:27.333 --> 00:01:33.021
+Next, Flagship prompt: let Claude look at
+our Facebook and Instagram creatives.
+
+22
+00:01:33.683 --> 00:01:35.121
+Thanks for watching.

@@ -1,0 +1,17 @@
+Ticket status and priority: resolve, close, re-open
+
+The status and priority boxes in the ticket header decide where a ticket stands and where it sits in the queue. You see the four statuses, the three priorities, the Resolve icon with its confirm dialog, Close from the resolved notice, and the Re-open icon.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:28 Who uses it
+0:40 What you can do
+1:18 Do it with MCP
+1:36 Outro
+
+MCP tools: support_update_ticket_priority (writes), support_update_ticket_status (writes), support_resolve_ticket (writes), support_reopen_ticket (writes)
+Sample prompt: "Set ticket <id> to High priority, then resolve it. Reason: refund confirmed."
+
+#Duncit #Support #tickets #status #priority #resolve #reopen

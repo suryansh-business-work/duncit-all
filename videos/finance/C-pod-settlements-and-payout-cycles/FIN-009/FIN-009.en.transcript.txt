@@ -1,0 +1,20 @@
+Pod Finance: pods with payment-release activity
+FIN-009 · EN
+
+[0:05] What it is
+This is Pod Finance. It is a list of pods that have money moving through payment release: each row is one pod, with how many release requests it has and how much was requested.
+
+[0:18] Why it exists
+Why does it exist? Every pod has its own settlement. Before you open any approval, you want to see which pods have money waiting, and which are already done.
+
+[0:31] Who uses it
+Finance managers and analysts use it, mostly to answer a host or venue who asks where the payout for a pod stands.
+
+[0:40] What you can do
+Read the columns from the left. Pod is the title. Releases is how many release requests the pod has. Requested is the total amount asked for. And Release statuses shows how many are approved, and how many are still pending. Use the search box to find a pod by its title, and the icons at the top right to choose columns, change density, download, or refresh. Click a row, and you open that pod in full.
+
+[1:12] Do it with MCP
+The MCP way: ask Claude or ChatGPT which pods have payment release requests right now, and how much is requested for each. The assistant runs finance_payment_release_requests, a read only tool, and gives you the same rows as this table.
+
+[1:32] Outro
+Next, Pod Settlement Detail and the five-row split. Thanks for watching.

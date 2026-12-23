@@ -1,0 +1,56 @@
+{
+  "id": "CRM-030",
+  "lang": "hi",
+  "duration": 70.94,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.98,
+      "text": "सारांश टैब लीड की शर्तें बताते हैं। venue के लिए Commercial में pricing models, expected charges, security deposit, GST और invoice हैं। इस लीड में अभी मान खाली हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.64,
+      "end": 24.74,
+      "text": "शर्तें कॉल के बाद नहीं, कॉल से पहले पढ़नी चाहिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.4,
+      "end": 29.34,
+      "text": "सेल्स के लोग जो कॉल या प्रस्ताव की तैयारी कर रहे हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30,
+      "end": 39.94,
+      "text": "Commercial खोलिए। हर मान का एक लेबल है, और डैश का मतलब है अभी कुछ दर्ज नहीं। इन्हें लीड फ़ॉर्म में भरा जाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.59,
+      "end": 50.59,
+      "text": "फिर Quality Score खोलिए, जहाँ स्कोर का सारांश है, gates के साथ और क्या pending है। Host लीड में यहाँ Plans और Timeline दिखते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 51.24,
+      "end": 64.36,
+      "text": "MCP से venue के expected charges और deposit पूछिए। असिस्टेंट लीड को crm_venue_lead से पढ़ता है, host के लिए crm_host_lead, और सिर्फ़ वही मान बताता है जो दर्ज हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 66.01,
+      "end": 70.04,
+      "text": "अगले वीडियो में Contacts टैब। धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+---
+// "Where it sits in your café": the café picture from /solutions, zoomed in on
+// the spot of this offering with its pin, so each offering page gets its own
+// picture in the same style without a separate image to keep. Left out for an
+// offering the picture does not show.
+import type { SolutionItem } from '@duncit/utils';
+import Block from '../page/Block.astro';
+import PillLink from '../page/PillLink.astro';
+import { CAFE_SCENE, sceneSpot } from '../../lib/solution-scene';
+import { getTranslator } from '../../lib/i18n';
+
+interface Props {
+  item: SolutionItem;
+}
+
+const { item } = Astro.props;
+const { t } = await getTranslator();
+const spot = sceneSpot(item.slug);
+---
+
+{
+  spot && (
+    <Block id="in-your-cafe" title={t('website.main.solutions.detail.sceneTitle')} text={t('website.main.solutions.detail.sceneText')}>
+      <figure data-reveal class="overflow-hidden rounded-panel border border-line bg-surface shadow-soft">
+        <div class="relative aspect-[16/9] overflow-hidden">
+          <img
+            src={CAFE_SCENE.src}
+            width={CAFE_SCENE.width}
+            height={CAFE_SCENE.height}
+            alt={t('website.main.solutions.scene.alt')}
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 h-full w-full scale-[1.8] object-cover"
+            style={{ 'transform-origin': `${spot.x}% ${spot.y}%` }}
+          />
+          <span
+            class="absolute inline-flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-lg text-on-accent shadow-lift ring-4 ring-surface"
+            style={`left:${spot.x}%;top:${spot.y}%`}
+            aria-hidden="true"
+          >
+            <i class="fa-solid fa-location-dot" />
+          </span>
+        </div>
+        <figcaption class="flex flex-col gap-3 border-t border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <span class="text-[0.95rem] font-semibold text-ink">{t('website.main.solutions.detail.sceneCaption', { vars: { title: item.title } })}</span>
+          <PillLink href="/solutions#venue" label={t('website.main.solutions.detail.sceneLink')} variant="ink" />
+        </figcaption>
+      </figure>
+    </Block>
+  )
+}

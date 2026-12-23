@@ -10,18 +10,18 @@
  * Light by default, like every other page panel — the black version was the
  * one section on a light page that inverted the wrong way in dark mode.
  */
-import AppPhone from './AppPhone.astro';
+import AppTour from './AppTour.astro';
 import { fetchAppScreenshots } from './app-screenshots';
 import { cmsBlockProps } from './cms-block';
 import { siteT, type SiteTranslate } from './site-i18n';
-import { DUNCIT_ANDROID_APP_URL, DUNCIT_IOS_APP_URL } from './site-branding';
+import { appStoreHref } from './app-store-links';
 
 interface Store {
   /** Font Awesome brand class. */
   icon: string;
   eyebrow: string;
   name: string;
-  /** Empty store URLs use the matching public app listing when available. */
+  /** Empty store URLs use the matching public app listing when available. With `mainSiteUrl` the Android and iOS buttons use its short links instead. */
   url?: string | null;
 }
 
@@ -37,14 +37,16 @@ interface Props {
   /** The web app (mWeb). Set, it adds a third "use it in the browser" door —
    * nothing to install, so it is open on every phone the stores are not. */
   webUrl?: string | null;
-  /** A real screenshot when there is one; the drawn app screen until then. */
+  /** One real screenshot for the phone; without it (and without `graphqlUrl` screens) the phone plays the app tour. */
   screenshot?: string | null;
   /**
    * The API to read the app's real screens from (Tech > Store Listing > Websites).
    * Given, the phone plays them as a slider; without them it keeps `screenshot`
-   * or its drawn screen.
+   * or plays the three-step app tour.
    */
   graphqlUrl?: string | null;
+  /** The main website (Tech > Environment > Product Domains): its /android and /ios short links open the right store and count the click. */
+  mainSiteUrl?: string | null;
   id?: string;
   class?: string;
   t?: SiteTranslate;
@@ -60,25 +62,19 @@ const {
   webUrl = null,
   screenshot = null,
   graphqlUrl = null,
+  mainSiteUrl = null,
   id = 'download',
   class: className = '',
   t = siteT,
 } = Astro.props;
 const storesWithFallbacks = stores.map((store) => ({
   ...store,
-  url: store.url || (store.icon === 'fa-google-play'
-    ? DUNCIT_ANDROID_APP_URL
-    : store.icon === 'fa-apple'
-      ? DUNCIT_IOS_APP_URL
-      : store.url),
+  url: appStoreHref(store.icon, store.url, mainSiteUrl),
 }));
 const slides = await fetchAppScreenshots(graphqlUrl);
 ---
 
 <section id={id} class:list={['app-download', className]} data-cms-block="app-download" data-cms-props={cmsBlockProps(Astro.props)}>
-  <div class="app-download-glow is-one" aria-hidden="true"></div>
-  <div class="app-download-glow is-two" aria-hidden="true"></div>
-
   <div class="app-download-inner">
     <div class="app-download-copy">
       <span class="app-download-eyebrow">
@@ -140,7 +136,7 @@ const slides = await fetchAppScreenshots(graphqlUrl);
       </div>
     </div>
 
-    <AppPhone src={screenshot} slides={slides} t={t} />
+    <AppTour src={screenshot} slides={slides} t={t} />
   </div>
 </section>
 
@@ -151,37 +147,19 @@ const slides = await fetchAppScreenshots(graphqlUrl);
     padding: 5rem 1.5rem;
     background: var(--color-cream, #faf6f0);
   }
-  .app-download-glow {
-    position: absolute;
-    width: 24rem;
-    height: 24rem;
-    border-radius: 999px;
-    filter: blur(64px);
-  }
-  .app-download-glow.is-one {
-    top: -8rem;
-    left: -6rem;
-    background: color-mix(in srgb, var(--color-primary, #ff5757) 15%, transparent);
-  }
-  .app-download-glow.is-two {
-    bottom: -8rem;
-    right: -6rem;
-    background: color-mix(in srgb, var(--color-secondary, #5865f2) 15%, transparent);
-  }
-
   .app-download-inner {
     position: relative;
     z-index: 1;
     display: grid;
     gap: 3rem;
     align-items: center;
-    max-width: 64rem;
+    max-width: 72rem;
     margin-inline: auto;
     text-align: center;
   }
   @media (min-width: 1024px) {
     .app-download-inner {
-      grid-template-columns: 1.1fr auto;
+      grid-template-columns: 1fr auto;
       text-align: start;
     }
   }

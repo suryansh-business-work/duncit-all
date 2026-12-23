@@ -1,0 +1,21 @@
+Account connect करें और account picker इस्तेमाल करें
+MKT-014 · HI
+
+[0:05] यह क्या है
+Social Accounts के Accounts tab में हर network का एक card है। Connect, उस network की अपनी consent screen से brand account को जोड़ता है।
+
+[0:16] यह क्यों है
+क्यों? Connected account के बिना न कुछ publish होता है, न कोई DM या comment आता है, न numbers sync होते हैं।
+
+[0:25] कौन इस्तेमाल करता है
+Manager एक बार accounts connect करता है। उसके बाद पूरी टीम उन्हीं से publish और reply करती है।
+
+[0:32] आप क्या कर सकते हैं
+Connect another एक और account जोड़ता है। जब दो apps इसे ला सकते हैं, जैसे Instagram app या Meta app जो Page के साथ उसका Instagram लाता है, तो एक menu पूछता है कौन सा, ताकि account उसी app से post और message करे। एक चुनने पर network की consent screen खुलती है, जो आपको खुद करनी है। यहाँ हम menu बंद कर देते हैं।
+Consent screen के बाद आप एक picker पर लौटते हैं: कौन से Pages या accounts जोड़ने हैं, उन पर tick करें, और सिर्फ़ वही आते हैं। जिस network का app नहीं है वह Not set up yet दिखाता है, सीधे Integrations के link के साथ।
+
+[1:15] MCP से कैसे करें
+MCP से पूछिए: कौन से networks connected हैं और किसे अभी account चाहिए? असिस्टेंट marketing_social_providers और marketing_social_accounts पढ़ता है। marketing_social_connect_url सिर्फ़ एक link देता है जो आप खोलते हैं, marketing_social_pending_connection picker पढ़ता है, और marketing_complete_social_connection उसे पूरा करता है। Consent हमेशा आपका ही है।
+
+[1:43] समापन
+अगले वीडियो में Account health, sync now, owner और disconnect। धन्यवाद।

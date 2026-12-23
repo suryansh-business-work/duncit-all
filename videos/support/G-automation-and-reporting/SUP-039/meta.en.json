@@ -1,0 +1,164 @@
+{
+  "id": "SUP-039",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Automation and reporting"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Configure opens a three step wizard for one mailbox. This video covers steps one and two: the pause switch, and the reply message with its ticket number placeholder, the AI switch and the preview.",
+  "covers": [
+    {
+      "topic": "Configure wizard: three steps",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: acknowledgement carries the ticket number",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: Support manager; dialog is not dismissable by an outside click",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Step 1: pause switch; only the first message is answered",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "Step 2: template, placeholders, AI switch, preview",
+      "start": 55.1,
+      "time": "0:55",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: communications_mail_automation_preview, communications_update_mail_automation_rule",
+      "start": 77.3,
+      "time": "1:17",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 98.83,
+  "title": "Mail Automation rule, part 1: mailbox and reply",
+  "description": "Configure opens a three step wizard for one mailbox. This video covers steps one and two: the pause switch, and the reply message with its ticket number placeholder, the AI switch and the preview.",
+  "labels": [
+    "Support",
+    "mail automation",
+    "configure",
+    "reply template"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.78,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26.57,
+      "time": "0:26",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.16,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 77.02,
+      "time": "1:17",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 93.95,
+      "time": "1:33",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "communications_mail_automation_preview",
+      "mode": "R"
+    },
+    {
+      "name": "communications_update_mail_automation_rule",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Preview this reply template for mailbox <id>: ... Do not save.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-039.en.1080p.mp4",
+    "SUP-039.en.720p.mp4",
+    "SUP-039.en.480p.mp4",
+    "SUP-039.en.360p.mp4",
+    "SUP-039.en.srt",
+    "SUP-039.en.vtt",
+    "SUP-039.en.transcript.txt",
+    "SUP-039.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-039.en.1080p.mp4",
+      "bytes": 12675524
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-039.en.720p.mp4",
+      "bytes": 5933353
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-039.en.480p.mp4",
+      "bytes": 3348508
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-039.en.360p.mp4",
+      "bytes": 2162117
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:41:29.319Z",
+  "playlist_dir": "G-automation-and-reporting",
+  "needs_decision": "The wizard is opened on a paused production mailbox and closed with Close. Nothing was saved, and the reply preview was not run because it calls the AI model."
+}

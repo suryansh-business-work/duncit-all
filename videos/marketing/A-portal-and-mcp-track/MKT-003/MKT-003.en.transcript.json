@@ -1,0 +1,56 @@
+{
+  "id": "MKT-003",
+  "lang": "en",
+  "duration": 119.76,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 20.54,
+      "text": "An MCP connector lets Claude or ChatGPT work inside the Marketing Portal as you. You ask in plain words, and the assistant reads dashboards, posts and campaigns through the same server rules as this screen."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21.19,
+      "end": 33.37,
+      "text": "Why use it? The portal has about fifty five pages. Instead of clicking through them for a weekly number, you ask once and get the answer with the figures behind it."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 34.03,
+      "end": 45.72,
+      "text": "Who can use it? Anyone with MCP access and access to this portal. Your roles are the ones shown on your Profile, and the connector never gets more than those."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 46.37,
+      "end": 69.96,
+      "text": "In Claude or ChatGPT, add a custom connector with the address mcp dot duncit dot com slash marketing slash mcp. It opens the normal Duncit sign in, the same login you use here. There is one connector per console, and a gateway at mcp dot duncit dot com slash mcp that reaches every console you may use."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 70.61,
+      "end": 88.33,
+      "text": "On the consent screen you choose read only, or read and write. Pick read only to start. Then try a first prompt: who am I in Duncit, and which Marketing tools can I use? The answer should match what this dashboard and your profile show."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 88.99,
+      "end": 108.29,
+      "text": "Behind that prompt the assistant runs mcp_whoami, then mcp_search_tools to find tools about the social calendar, and mcp_describe_tool to read a tool's fields before it uses it. On the gateway it runs a tool with mcp_call_tool. All of these only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 109.96,
+      "end": 118.86,
+      "text": "Next, MCP safety: permissions, reason, confirmation, never invent values. Thanks for watching."
+    }
+  ]
+}

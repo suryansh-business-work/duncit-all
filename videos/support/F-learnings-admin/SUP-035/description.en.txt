@@ -1,0 +1,17 @@
+Insights, part 2: chart, top table, breakdowns
+
+Below the cards, Learning insights has a day by day chart, a table with one row per video, and breakdowns by topic and by language. You see how to read each and how the Figure box changes the chart.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:25 Who uses it
+0:31 What you can do
+0:59 Do it with MCP
+1:14 Outro
+
+MCP tools: support_tutorial_insights (read-only), support_tutorials_table (read-only)
+Sample prompt: "Which language and topic get the most views in the last 28 days?"
+
+#Duncit #Support #Learnings #insights #chart #breakdown

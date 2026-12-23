@@ -28,6 +28,7 @@ import { leadVerificationTab } from '../../components/lead-verification-tab/lead
 import { leadExternalSurveysTab } from '../../components/external-surveys/leadExternalSurveysTab';
 import { leadQualityTab } from '../../components/lead-quality-tab';
 import { nearbyTab } from '../../components/strategic-network/nearbyTab';
+import { leadMeetingsTab } from '../../components/notetaker/leadMeetingsTab';
 import { strategicNetworkTab } from '../../components/strategic-network/strategicNetworkTab';
 import { profileRows } from './prospectDetails';
 
@@ -144,6 +145,7 @@ export function buildProspectLeadTabs(
       icon: <ForumIcon fontSize="small" />,
       render: () => <CommsLogsSection entityType={entity} entityId={lead.id} />,
     },
+    leadMeetingsTab(entity, lead.id, displayName, t),
     socialChatsTab(entity, lead.id, t),
   ];
 }

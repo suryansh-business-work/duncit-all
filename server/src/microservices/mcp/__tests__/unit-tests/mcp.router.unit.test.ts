@@ -7,6 +7,7 @@ jest.mock('../../auth/consent.service', () => ({
   ConsentGrantError: class ConsentGrantError extends Error {},
   mcpConsentService: { open: jest.fn(), challengeFor: jest.fn(), consume: jest.fn() },
 }));
+jest.mock('../../auth/studio-access', () => ({ studioRefusalFor: jest.fn() }));
 jest.mock('../../settings/settings.service', () => ({ mcpSettingsService: { get: jest.fn() } }));
 jest.mock('../../usage/usage.recorder', () => ({ recordToolCall: jest.fn().mockResolvedValue(undefined) }));
 jest.mock('@observability/log', () => ({ logs: { server: { info: jest.fn(), warn: jest.fn(), error: jest.fn() } } }));
@@ -19,13 +20,17 @@ import type { AuthUser, GraphQLContext } from '@context';
 import { logs } from '@observability/log';
 import type { VerifiedConnection } from '../../auth/connections.service';
 import { mcpConnectionService } from '../../auth/connections.service';
+import { studioRefusalFor } from '../../auth/studio-access';
 import { buildMcpRouter, MCP_PATH, tokenFits } from '../../http/mcp.router';
 import { mcpSettingsService } from '../../settings/settings.service';
 import { recordToolCall } from '../../usage/usage.recorder';
-import { FINANCE_STAFF, FIXTURE_RESOLVERS, FIXTURE_TYPE_DEFS, MEMBER, PODS_STAFF, settings } from './fixtures';
+import { FINANCE_STAFF, FIXTURE_RESOLVERS, FIXTURE_TYPE_DEFS, MEMBER, PODS_STAFF, settings, user } from './fixtures';
 
 const urlConfigs = getUrlConfigs as jest.Mock;
 const verify = mcpConnectionService.verify as jest.Mock;
+const studioLock = studioRefusalFor as jest.Mock;
+const HOST = user(['HOST']);
+const VENUE_OWNER = user(['VENUE_OWNER']);
 const record = recordToolCall as jest.Mock;
 const logError = logs.server.error as jest.Mock;
 
@@ -59,6 +64,7 @@ const rpcCall = (path: string, method: string, params: Record<string, unknown> =
 beforeEach(() => {
   urlConfigs.mockReset().mockResolvedValue({ mcpUrl: MCP_URL, mcpPortalUrl: MCP_URL });
   verify.mockReset();
+  studioLock.mockReset().mockResolvedValue(null);
   (mcpSettingsService.get as jest.Mock).mockReset().mockResolvedValue(settings());
   record.mockClear();
 });
@@ -246,5 +252,54 @@ describe('buildMcpRouter — serving a connector', () => {
     verify.mockResolvedValue(connection(`${MCP_URL}/pods/mcp`));
     const res = await request(app()).get('/pods/mcp').set('Authorization', 'Bearer dmcp_at_good').set('Accept', 'text/event-stream');
     expect(res.status).toBe(405);
+  });
+});
+
+describe('buildMcpRouter — a partner studio connector', () => {
+  it('sends the studio paths to the MCP router', () => {
+    expect(MCP_PATH.test('/venue-studio/mcp')).toBe(true);
+    expect(MCP_PATH.test('/.well-known/oauth-protected-resource/host-studio/mcp')).toBe(true);
+  });
+
+  it('serves a host their own studio, with its pods tools and none of finance', async () => {
+    verify.mockResolvedValue(connection(`${MCP_URL}/host-studio/mcp`, HOST));
+    const res = await rpcCall('/host-studio/mcp', 'tools/list');
+    expect(res.status).toBe(200);
+    const names = (rpcMessage(res.text).result?.tools as Array<{ name: string }>).map((tool) => tool.name);
+    expect(names).toEqual(expect.arrayContaining(['pods_create_pod', 'mcp_whoami']));
+    expect(names).not.toContain('finance_payout_summary');
+    expect(studioLock).toHaveBeenCalledWith('host-studio', HOST);
+  });
+
+  it.each(['/mcp', '/app/mcp', '/partners/mcp', '/pods/mcp', '/venue-studio/mcp'])('refuses a host-studio token on %s', async (path) => {
+    verify.mockResolvedValue(connection(`${MCP_URL}/host-studio/mcp`, HOST));
+    const res = await rpcCall(path, 'tools/list');
+    expect(res.status).toBe(401);
+    expect(res.body.error).toBe('invalid_token');
+    expect(studioLock).not.toHaveBeenCalled();
+  });
+
+  it('refuses a studio the person is not that kind of partner for, before any plan check', async () => {
+    verify.mockResolvedValue(connection(`${MCP_URL}/venue-studio/mcp`, HOST));
+    const res = await rpcCall('/venue-studio/mcp', 'tools/list');
+    expect(res.status).toBe(403);
+    expect(res.body).toEqual({ error: 'insufficient_scope', error_description: 'Your account has no access to this console.' });
+    expect(studioLock).not.toHaveBeenCalled();
+  });
+
+  it('refuses every call while the studio is locked (flag off or no plan), saying why', async () => {
+    verify.mockResolvedValue(connection(`${MCP_URL}/venue-studio/mcp`, VENUE_OWNER));
+    studioLock.mockResolvedValue('Venue Studio cannot be connected to an AI app right now.');
+    const res = await rpcCall('/venue-studio/mcp', 'tools/call', { name: 'mcp_whoami', arguments: {} });
+    expect(res.status).toBe(403);
+    expect(res.body).toEqual({ error: 'insufficient_scope', error_description: 'Venue Studio cannot be connected to an AI app right now.' });
+    expect(studioLock).toHaveBeenCalledWith('venue-studio', VENUE_OWNER);
+    expect(record).not.toHaveBeenCalled();
+  });
+
+  it('asks the lock for every connector, and a console connector is never locked by it', async () => {
+    verify.mockResolvedValue(connection(`${MCP_URL}/pods/mcp`));
+    expect((await rpcCall('/pods/mcp', 'tools/list')).status).toBe(200);
+    expect(studioLock).toHaveBeenCalledWith('pods', PODS_STAFF);
   });
 });

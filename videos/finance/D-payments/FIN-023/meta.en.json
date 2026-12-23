@@ -1,0 +1,159 @@
+{
+  "id": "FIN-023",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Payments"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "The Refund section of the payment detail lists every refund attached to the payment, by kind, with colour that says whether money is still owed. This video opens a completed coin refund and a Pod Shop refund, explains the states and the Refund to source dialog. The Refund to source action never appeared on this fully refunded payment and nothing was sent.",
+  "covers": [
+    {
+      "topic": "Every refund on the payment",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "See the state before sending money back",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance managers",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Open the kinds and read the colours",
+      "start": 31.9,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_refund_payment_to_source",
+      "start": 79.2,
+      "time": "1:19",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 103.33,
+  "title": "Payment Detail: the refund section and Refund to Source",
+  "description": "The Refund section of the payment detail lists every refund attached to the payment, by kind, with colour that says whether money is still owed. This video opens a completed coin refund and a Pod Shop refund, explains the states and the Refund to source dialog. The Refund to source action never appeared on this fully refunded payment and nothing was sent.",
+  "labels": [
+    "Finance",
+    "refund",
+    "refund to source",
+    "payment detail",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.24,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.33,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 31.57,
+      "time": "0:31",
+      "title": "What you can do"
+    },
+    {
+      "start": 78.93,
+      "time": "1:18",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 98.12,
+      "time": "1:38",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payment_detail",
+      "mode": "R"
+    },
+    {
+      "name": "finance_refund_payment_to_source",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Refund payment <id> back to its source with the note \"gateway failure\". Ask me first.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-023.en.1080p.mp4",
+    "FIN-023.en.720p.mp4",
+    "FIN-023.en.480p.mp4",
+    "FIN-023.en.360p.mp4",
+    "FIN-023.en.srt",
+    "FIN-023.en.vtt",
+    "FIN-023.en.transcript.txt",
+    "FIN-023.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-023.en.1080p.mp4",
+      "bytes": 11933546
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-023.en.720p.mp4",
+      "bytes": 5809787
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-023.en.480p.mp4",
+      "bytes": 3297372
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-023.en.360p.mp4",
+      "bytes": 2131999
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The Refund to source button only appears for pending or failed refund entries; this production payment is fully refunded, so the button and its note dialog could not be shown and are explained by voice. Record on staging with a payment that has a pending or failed refund if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:59:22.982Z",
+  "playlist_dir": "D-payments"
+}

@@ -1,0 +1,21 @@
+Insights, part 2: chart, top table, breakdowns
+SUP-035 · EN
+
+[0:05] What it is
+The Day by day chart shows one bar for each day in the range you picked. The Figure box on its right chooses what the bars count, such as views.
+
+[0:16] Why it exists
+A trend shows more than a total. You see the days when a new video was released, and whether interest holds or fades.
+
+[0:25] Who uses it
+The Support manager uses it weekly, to decide what to record or retire next.
+
+[0:31] What you can do
+Scroll down to the By learning table. It has one row per video, with plays, views, likes, comments, saves, shares, downloads and the helpful vote. Search finds a title, and each column can be sorted.
+Further down, two cards break the same numbers down by topic and by language, so you can see, for example, whether Hindi videos get more views than English ones.
+
+[0:59] Do it with MCP
+With MCP, ask which language and topic get the most views. Support tutorial insights gives the breakdowns and support tutorials table gives the rows. Both only read.
+
+[1:14] Outro
+Thanks for watching.

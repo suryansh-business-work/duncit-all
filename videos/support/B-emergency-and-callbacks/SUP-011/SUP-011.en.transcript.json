@@ -1,0 +1,56 @@
+{
+  "id": "SUP-011",
+  "lang": "en",
+  "duration": 95.4,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.16,
+      "text": "Open a request from the queue and you get the callback detail: the member, the request ID and status, the pod if there is one, and the reason the member gave."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.82,
+      "end": 27.87,
+      "text": "Managers need a record of how long the call took and what was decided. The outcome is saved on the request, so the next agent does not need to ask again."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.52,
+      "end": 41.16,
+      "text": "The agent uses it right after calling the member. The phone number at the top is a tap to call link. The status chip here says Closed, because this request is finished."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.82,
+      "end": 57.21,
+      "text": "On a request that is not closed, two fields appear. Enter the call length in minutes, which is stored as seconds, and a short conclusion. Then Mark contacted, which only works on a Pending request, or Close."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 57.87,
+      "end": 70.59,
+      "text": "Once the request is closed, the Outcome line shows what the agent wrote. Read it here, then press Back to return to the queue. A closed request cannot be edited again."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 71.25,
+      "end": 89.14,
+      "text": "With MCP, pods bouncer callback request reads the record. Pods mark bouncer callback contacted and pods close bouncer callback change it. They need a reason, and the assistant must ask you for the duration and the conclusion, never guess them."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 90.8,
+      "end": 92.38,
+      "text": "Thanks for watching."
+    }
+  ]
+}

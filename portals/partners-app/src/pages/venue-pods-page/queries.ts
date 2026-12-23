@@ -34,6 +34,7 @@ export const VENUE_PODS = gql`
       venue_name
       bucket
       is_active
+      is_test
       completed_at
       cancelled_at
       created_at
@@ -92,6 +93,8 @@ export interface VenuePodRow {
   venue_name: string;
   bucket: VenuePodBucket;
   is_active: boolean;
+  /** Duncit staff marked it as a test: listed here, counted nowhere. */
+  is_test: boolean;
   completed_at: string | null;
   cancelled_at: string | null;
   created_at: string;

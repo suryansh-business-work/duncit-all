@@ -1,0 +1,17 @@
+MCP safety: permissions, reason and confirmation
+
+The three guard rails on every Partners MCP call: server-side permissions, a reason on every change, and a yes before anything destructive or about money. Plus the tools that do not exist on purpose.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:33 Who uses it
+0:42 What you can do
+1:27 Do it with MCP
+1:45 Outro
+
+MCP tools: mcp_describe_tool (read-only), venues_venue_cancel_pod (writes)
+Sample prompt: "Describe the venue cancel pod tool and what it needs."
+
+#Duncit #PartnersApp #MCP #safety #permissions #confirmation

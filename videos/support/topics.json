@@ -1,0 +1,5005 @@
+{
+ "portal": "support",
+ "topics": [
+  {
+   "topic": "What the Support Portal is",
+   "language": "en",
+   "video": "SUP-001",
+   "title": "Support Portal tour: sign in, roles and the sidebar",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Why one desk for every member request",
+   "language": "en",
+   "video": "SUP-001",
+   "title": "Support Portal tour: sign in, roles and the sidebar",
+   "start": 19.7,
+   "time": "0:19",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Who can sign in: access denied without a Support role",
+   "language": "en",
+   "video": "SUP-001",
+   "title": "Support Portal tour: sign in, roles and the sidebar",
+   "start": 33.5,
+   "time": "0:33",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Sign in with email and password",
+   "language": "en",
+   "video": "SUP-001",
+   "title": "Support Portal tour: sign in, roles and the sidebar",
+   "start": 49.8,
+   "time": "0:49",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Sidebar: pages and groups (FAQs, Learnings, Reported Problems)",
+   "language": "en",
+   "video": "SUP-001",
+   "title": "Support Portal tour: sign in, roles and the sidebar",
+   "start": 59.7,
+   "time": "0:59",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Light and dark switch; Profile and sign out",
+   "language": "en",
+   "video": "SUP-001",
+   "title": "Support Portal tour: sign in, roles and the sidebar",
+   "start": 76.1,
+   "time": "1:16",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "MCP: no tool for this feature",
+   "language": "en",
+   "video": "SUP-001",
+   "title": "Support Portal tour: sign in, roles and the sidebar",
+   "start": 88.9,
+   "time": "1:28",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "What the Support Portal is",
+   "language": "hi",
+   "video": "SUP-001",
+   "title": "Support पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Why one desk for every member request",
+   "language": "hi",
+   "video": "SUP-001",
+   "title": "Support पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 21.3,
+   "time": "0:21",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Who can sign in: access denied without a Support role",
+   "language": "hi",
+   "video": "SUP-001",
+   "title": "Support पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 35.3,
+   "time": "0:35",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Sign in with email and password",
+   "language": "hi",
+   "video": "SUP-001",
+   "title": "Support पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 53.7,
+   "time": "0:53",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Sidebar: pages and groups (FAQs, Learnings, Reported Problems)",
+   "language": "hi",
+   "video": "SUP-001",
+   "title": "Support पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 65.2,
+   "time": "1:05",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Light and dark switch; Profile and sign out",
+   "language": "hi",
+   "video": "SUP-001",
+   "title": "Support पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 81.4,
+   "time": "1:21",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+   "language": "hi",
+   "video": "SUP-001",
+   "title": "Support पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 95.5,
+   "time": "1:35",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Dashboard: the six live count cards",
+   "language": "en",
+   "video": "SUP-002",
+   "title": "The Dashboard: six queue cards",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Why the dashboard exists: what needs attention first",
+   "language": "en",
+   "video": "SUP-002",
+   "title": "The Dashboard: six queue cards",
+   "start": 19.7,
+   "time": "0:19",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Who uses it and live refresh",
+   "language": "en",
+   "video": "SUP-002",
+   "title": "The Dashboard: six queue cards",
+   "start": 34,
+   "time": "0:34",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Click a card to jump to its queue",
+   "language": "en",
+   "video": "SUP-002",
+   "title": "The Dashboard: six queue cards",
+   "start": 47.3,
+   "time": "0:47",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Download and Customise layout (drag and resize widgets)",
+   "language": "en",
+   "video": "SUP-002",
+   "title": "The Dashboard: six queue cards",
+   "start": 61,
+   "time": "1:00",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "MCP: no tool for this feature",
+   "language": "en",
+   "video": "SUP-002",
+   "title": "The Dashboard: six queue cards",
+   "start": 74.3,
+   "time": "1:14",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Dashboard: the six live count cards",
+   "language": "hi",
+   "video": "SUP-002",
+   "title": "Dashboard: छह queue cards",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Why the dashboard exists: what needs attention first",
+   "language": "hi",
+   "video": "SUP-002",
+   "title": "Dashboard: छह queue cards",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Who uses it and live refresh",
+   "language": "hi",
+   "video": "SUP-002",
+   "title": "Dashboard: छह queue cards",
+   "start": 34.5,
+   "time": "0:34",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Click a card to jump to its queue",
+   "language": "hi",
+   "video": "SUP-002",
+   "title": "Dashboard: छह queue cards",
+   "start": 48.2,
+   "time": "0:48",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "Download and Customise layout (drag and resize widgets)",
+   "language": "hi",
+   "video": "SUP-002",
+   "title": "Dashboard: छह queue cards",
+   "start": 62,
+   "time": "1:01",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+   "language": "hi",
+   "video": "SUP-002",
+   "title": "Dashboard: छह queue cards",
+   "start": 75.8,
+   "time": "1:15",
+   "playlist": "A",
+   "playlist_name": "Getting started"
+  },
+  {
+   "topic": "SOS Alerts table: what it lists",
+   "language": "en",
+   "video": "SUP-008",
+   "title": "SOS Alerts list: read, search, filter",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Why: status and age at a glance, newest first",
+   "language": "en",
+   "video": "SUP-008",
+   "title": "SOS Alerts list: read, search, filter",
+   "start": 20.1,
+   "time": "0:20",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Who uses it; live refresh and beep",
+   "language": "en",
+   "video": "SUP-008",
+   "title": "SOS Alerts list: read, search, filter",
+   "start": 30.8,
+   "time": "0:30",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Columns and statuses (Active, Acknowledged, Resolved)",
+   "language": "en",
+   "video": "SUP-008",
+   "title": "SOS Alerts list: read, search, filter",
+   "start": 43.3,
+   "time": "0:43",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Search by message or phone; column filters",
+   "language": "en",
+   "video": "SUP-008",
+   "title": "SOS Alerts list: read, search, filter",
+   "start": 58.5,
+   "time": "0:58",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Sort by column; column chooser",
+   "language": "en",
+   "video": "SUP-008",
+   "title": "SOS Alerts list: read, search, filter",
+   "start": 73.7,
+   "time": "1:13",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "MCP: pods_bouncer_sos_alerts",
+   "language": "en",
+   "video": "SUP-008",
+   "title": "SOS Alerts list: read, search, filter",
+   "start": 88.6,
+   "time": "1:28",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "SOS Alerts table: what it lists",
+   "language": "hi",
+   "video": "SUP-008",
+   "title": "SOS Alerts list: पढ़ना, search, filter",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Why: status and age at a glance, newest first",
+   "language": "hi",
+   "video": "SUP-008",
+   "title": "SOS Alerts list: पढ़ना, search, filter",
+   "start": 19.9,
+   "time": "0:19",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Who uses it; live refresh and beep",
+   "language": "hi",
+   "video": "SUP-008",
+   "title": "SOS Alerts list: पढ़ना, search, filter",
+   "start": 31.5,
+   "time": "0:31",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Columns and statuses (Active, Acknowledged, Resolved)",
+   "language": "hi",
+   "video": "SUP-008",
+   "title": "SOS Alerts list: पढ़ना, search, filter",
+   "start": 44.3,
+   "time": "0:44",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Search by message or phone; column filters",
+   "language": "hi",
+   "video": "SUP-008",
+   "title": "SOS Alerts list: पढ़ना, search, filter",
+   "start": 60.5,
+   "time": "1:00",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Sort by column; column chooser",
+   "language": "hi",
+   "video": "SUP-008",
+   "title": "SOS Alerts list: पढ़ना, search, filter",
+   "start": 76.9,
+   "time": "1:16",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "MCP: pods_bouncer_sos_alerts",
+   "language": "hi",
+   "video": "SUP-008",
+   "title": "SOS Alerts list: पढ़ना, search, filter",
+   "start": 93.1,
+   "time": "1:33",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "SOS detail card: member, pod, status, message",
+   "language": "en",
+   "video": "SUP-009",
+   "title": "Handling an SOS: call, map, acknowledge, resolve",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Why: reach the member fast and keep a status trail",
+   "language": "en",
+   "video": "SUP-009",
+   "title": "Handling an SOS: call, map, acknowledge, resolve",
+   "start": 20,
+   "time": "0:20",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Who uses it; red border while Active",
+   "language": "en",
+   "video": "SUP-009",
+   "title": "Handling an SOS: call, map, acknowledge, resolve",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Tap-to-call, host and Open in Maps",
+   "language": "en",
+   "video": "SUP-009",
+   "title": "Handling an SOS: call, map, acknowledge, resolve",
+   "start": 46.7,
+   "time": "0:46",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Acknowledge and Mark resolved (Active alerts only)",
+   "language": "en",
+   "video": "SUP-009",
+   "title": "Handling an SOS: call, map, acknowledge, resolve",
+   "start": 61.5,
+   "time": "1:01",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "MCP: pods_bouncer_sos_alert, pods_acknowledge_bouncer_sos, pods_resolve_bouncer_sos",
+   "language": "en",
+   "video": "SUP-009",
+   "title": "Handling an SOS: call, map, acknowledge, resolve",
+   "start": 83.2,
+   "time": "1:23",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "SOS detail card: member, pod, status, message",
+   "language": "hi",
+   "video": "SUP-009",
+   "title": "SOS handle करना: call, map, acknowledge, resolve",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Why: reach the member fast and keep a status trail",
+   "language": "hi",
+   "video": "SUP-009",
+   "title": "SOS handle करना: call, map, acknowledge, resolve",
+   "start": 20.8,
+   "time": "0:20",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Who uses it; red border while Active",
+   "language": "hi",
+   "video": "SUP-009",
+   "title": "SOS handle करना: call, map, acknowledge, resolve",
+   "start": 32.6,
+   "time": "0:32",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Tap-to-call, host and Open in Maps",
+   "language": "hi",
+   "video": "SUP-009",
+   "title": "SOS handle करना: call, map, acknowledge, resolve",
+   "start": 47.9,
+   "time": "0:47",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Acknowledge and Mark resolved (Active alerts only)",
+   "language": "hi",
+   "video": "SUP-009",
+   "title": "SOS handle करना: call, map, acknowledge, resolve",
+   "start": 62.2,
+   "time": "1:02",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "MCP: pods_bouncer_sos_alert, pods_acknowledge_bouncer_sos, pods_resolve_bouncer_sos",
+   "language": "hi",
+   "video": "SUP-009",
+   "title": "SOS handle करना: call, map, acknowledge, resolve",
+   "start": 84.9,
+   "time": "1:24",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Callback Requests table: what it lists",
+   "language": "en",
+   "video": "SUP-010",
+   "title": "Callback Requests: the queue and statuses",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Why one queue for callbacks",
+   "language": "en",
+   "video": "SUP-010",
+   "title": "Callback Requests: the queue and statuses",
+   "start": 19.6,
+   "time": "0:19",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Who uses it; live refresh",
+   "language": "en",
+   "video": "SUP-010",
+   "title": "Callback Requests: the queue and statuses",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Statuses: Pending, Contacted, Resolved (stored as CLOSED)",
+   "language": "en",
+   "video": "SUP-010",
+   "title": "Callback Requests: the queue and statuses",
+   "start": 38,
+   "time": "0:37",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Search, filter and sort",
+   "language": "en",
+   "video": "SUP-010",
+   "title": "Callback Requests: the queue and statuses",
+   "start": 57.6,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "MCP: pods_bouncer_callback_requests",
+   "language": "en",
+   "video": "SUP-010",
+   "title": "Callback Requests: the queue and statuses",
+   "start": 73.2,
+   "time": "1:13",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Callback Requests table: what it lists",
+   "language": "hi",
+   "video": "SUP-010",
+   "title": "Callback Requests: queue और status",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Why one queue for callbacks",
+   "language": "hi",
+   "video": "SUP-010",
+   "title": "Callback Requests: queue और status",
+   "start": 19.8,
+   "time": "0:19",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Who uses it; live refresh",
+   "language": "hi",
+   "video": "SUP-010",
+   "title": "Callback Requests: queue और status",
+   "start": 27.7,
+   "time": "0:27",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Statuses: Pending, Contacted, Resolved (stored as CLOSED)",
+   "language": "hi",
+   "video": "SUP-010",
+   "title": "Callback Requests: queue और status",
+   "start": 39,
+   "time": "0:39",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Search, filter and sort",
+   "language": "hi",
+   "video": "SUP-010",
+   "title": "Callback Requests: queue और status",
+   "start": 58.3,
+   "time": "0:58",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "MCP: pods_bouncer_callback_requests",
+   "language": "hi",
+   "video": "SUP-010",
+   "title": "Callback Requests: queue और status",
+   "start": 74.5,
+   "time": "1:14",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Callback detail: member, status, pod, reason",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Why: record how long and what was decided",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 16.8,
+   "time": "0:16",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Enter minutes and conclusion; Mark contacted and Close",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 41.8,
+   "time": "0:41",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Read the recorded Outcome; back to the queue",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 57.9,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "MCP: pods_bouncer_callback_request, pods_mark_bouncer_callback_contacted, pods_close_bouncer_callback",
+   "language": "en",
+   "video": "SUP-011",
+   "title": "Closing a callback: duration and conclusion",
+   "start": 71.2,
+   "time": "1:11",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Callback detail: member, status, pod, reason",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Why: record how long and what was decided",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 16.9,
+   "time": "0:16",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 29.1,
+   "time": "0:29",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Enter minutes and conclusion; Mark contacted and Close",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 42.7,
+   "time": "0:42",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Read the recorded Outcome; back to the queue",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 60.3,
+   "time": "1:00",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "MCP: pods_bouncer_callback_request, pods_mark_bouncer_callback_contacted, pods_close_bouncer_callback",
+   "language": "hi",
+   "video": "SUP-011",
+   "title": "Callback बंद करना: duration और conclusion",
+   "start": 74.2,
+   "time": "1:14",
+   "playlist": "B",
+   "playlist_name": "Emergency and callbacks"
+  },
+  {
+   "topic": "Tickets queue and the source chips (App, Website, Mailbox, Store)",
+   "language": "en",
+   "video": "SUP-012",
+   "title": "The Tickets list: filters, sort, search",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why one queue for every channel",
+   "language": "en",
+   "video": "SUP-012",
+   "title": "The Tickets list: filters, sort, search",
+   "start": 18.8,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it; live refresh",
+   "language": "en",
+   "video": "SUP-012",
+   "title": "The Tickets list: filters, sort, search",
+   "start": 29.8,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Columns, statuses and priorities",
+   "language": "en",
+   "video": "SUP-012",
+   "title": "The Tickets list: filters, sort, search",
+   "start": 39.3,
+   "time": "0:39",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Priority sort order, subject search and filters",
+   "language": "en",
+   "video": "SUP-012",
+   "title": "The Tickets list: filters, sort, search",
+   "start": 60.1,
+   "time": "1:00",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Column chooser (hidden Created column)",
+   "language": "en",
+   "video": "SUP-012",
+   "title": "The Tickets list: filters, sort, search",
+   "start": 76,
+   "time": "1:16",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_tickets, support_ticket",
+   "language": "en",
+   "video": "SUP-012",
+   "title": "The Tickets list: filters, sort, search",
+   "start": 86.6,
+   "time": "1:26",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Tickets queue and the source chips (App, Website, Mailbox, Store)",
+   "language": "hi",
+   "video": "SUP-012",
+   "title": "Tickets list: filter, sort, search",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why one queue for every channel",
+   "language": "hi",
+   "video": "SUP-012",
+   "title": "Tickets list: filter, sort, search",
+   "start": 18.3,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it; live refresh",
+   "language": "hi",
+   "video": "SUP-012",
+   "title": "Tickets list: filter, sort, search",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Columns, statuses and priorities",
+   "language": "hi",
+   "video": "SUP-012",
+   "title": "Tickets list: filter, sort, search",
+   "start": 40.4,
+   "time": "0:40",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Priority sort order, subject search and filters",
+   "language": "hi",
+   "video": "SUP-012",
+   "title": "Tickets list: filter, sort, search",
+   "start": 61.6,
+   "time": "1:01",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Column chooser (hidden Created column)",
+   "language": "hi",
+   "video": "SUP-012",
+   "title": "Tickets list: filter, sort, search",
+   "start": 78.1,
+   "time": "1:18",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_tickets, support_ticket",
+   "language": "hi",
+   "video": "SUP-012",
+   "title": "Tickets list: filter, sort, search",
+   "start": 89.1,
+   "time": "1:29",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "New Ticket dialog opens from the Tickets page",
+   "language": "en",
+   "video": "SUP-013",
+   "title": "Creating a ticket for a member",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: phone and walk-in requests also get a tracked ticket",
+   "language": "en",
+   "video": "SUP-013",
+   "title": "Creating a ticket for a member",
+   "start": 16.2,
+   "time": "0:16",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it: agents logging phone or walk-in requests",
+   "language": "en",
+   "video": "SUP-013",
+   "title": "Creating a ticket for a member",
+   "start": 27.9,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Subject, Category, rich text Description, Improve with AI, attachments",
+   "language": "en",
+   "video": "SUP-013",
+   "title": "Creating a ticket for a member",
+   "start": 36.6,
+   "time": "0:36",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Create stays disabled until the form is complete; Cancel closes it",
+   "language": "en",
+   "video": "SUP-013",
+   "title": "Creating a ticket for a member",
+   "start": 51,
+   "time": "0:50",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_create_ticket",
+   "language": "en",
+   "video": "SUP-013",
+   "title": "Creating a ticket for a member",
+   "start": 64.9,
+   "time": "1:04",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "New Ticket dialog opens from the Tickets page",
+   "language": "hi",
+   "video": "SUP-013",
+   "title": "Member के लिए ticket बनाना",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: phone and walk-in requests also get a tracked ticket",
+   "language": "hi",
+   "video": "SUP-013",
+   "title": "Member के लिए ticket बनाना",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it: agents logging phone or walk-in requests",
+   "language": "hi",
+   "video": "SUP-013",
+   "title": "Member के लिए ticket बनाना",
+   "start": 31,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Subject, Category, rich text Description, Improve with AI, attachments",
+   "language": "hi",
+   "video": "SUP-013",
+   "title": "Member के लिए ticket बनाना",
+   "start": 40.5,
+   "time": "0:40",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Create stays disabled until the form is complete; Cancel closes it",
+   "language": "hi",
+   "video": "SUP-013",
+   "title": "Member के लिए ticket बनाना",
+   "start": 55.9,
+   "time": "0:55",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_create_ticket",
+   "language": "hi",
+   "video": "SUP-013",
+   "title": "Member के लिए ticket बनाना",
+   "start": 70.6,
+   "time": "1:10",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Ticket page: header, priority and status boxes",
+   "language": "en",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel and user details",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: full context before answering",
+   "language": "en",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel and user details",
+   "start": 19.4,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it; opening marks the ticket read",
+   "language": "en",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel and user details",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Chips and the Ticket raised by card (Verified chips)",
+   "language": "en",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel and user details",
+   "start": 37.8,
+   "time": "0:37",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "View in Admin; thread, day separators, system notes",
+   "language": "en",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel and user details",
+   "start": 58,
+   "time": "0:57",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Member feedback panel; read-only notice",
+   "language": "en",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel and user details",
+   "start": 75.8,
+   "time": "1:15",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_ticket, support_mark_ticket_read",
+   "language": "en",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel and user details",
+   "start": 88.5,
+   "time": "1:28",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Ticket page: header, priority and status boxes",
+   "language": "hi",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel और user details",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: full context before answering",
+   "language": "hi",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel और user details",
+   "start": 19.9,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it; opening marks the ticket read",
+   "language": "hi",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel और user details",
+   "start": 30.9,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Chips and the Ticket raised by card (Verified chips)",
+   "language": "hi",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel और user details",
+   "start": 39.8,
+   "time": "0:39",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "View in Admin; thread, day separators, system notes",
+   "language": "hi",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel और user details",
+   "start": 59.3,
+   "time": "0:59",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Member feedback panel; read-only notice",
+   "language": "hi",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel और user details",
+   "start": 76.8,
+   "time": "1:16",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_ticket, support_mark_ticket_read",
+   "language": "hi",
+   "video": "SUP-014",
+   "title": "Ticket detail tour: info panel और user details",
+   "start": 90.3,
+   "time": "1:30",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Reply composer area at the bottom of a ticket",
+   "language": "en",
+   "video": "SUP-015",
+   "title": "Replying to a ticket: editor and attachments",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: a clear reply in the app and by email",
+   "language": "en",
+   "video": "SUP-015",
+   "title": "Replying to a ticket: editor and attachments",
+   "start": 18.2,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who writes replies",
+   "language": "en",
+   "video": "SUP-015",
+   "title": "Replying to a ticket: editor and attachments",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Write, attach, Send; Sent and Seen ticks",
+   "language": "en",
+   "video": "SUP-015",
+   "title": "Replying to a ticket: editor and attachments",
+   "start": 34.7,
+   "time": "0:34",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Resolved notice with Close; Closed is read only",
+   "language": "en",
+   "video": "SUP-015",
+   "title": "Replying to a ticket: editor and attachments",
+   "start": 52.3,
+   "time": "0:52",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_ticket, support_reply_to_ticket",
+   "language": "en",
+   "video": "SUP-015",
+   "title": "Replying to a ticket: editor and attachments",
+   "start": 69.8,
+   "time": "1:09",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Reply composer area at the bottom of a ticket",
+   "language": "hi",
+   "video": "SUP-015",
+   "title": "Ticket का reply: editor और attachments",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: a clear reply in the app and by email",
+   "language": "hi",
+   "video": "SUP-015",
+   "title": "Ticket का reply: editor और attachments",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who writes replies",
+   "language": "hi",
+   "video": "SUP-015",
+   "title": "Ticket का reply: editor और attachments",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Write, attach, Send; Sent and Seen ticks",
+   "language": "hi",
+   "video": "SUP-015",
+   "title": "Ticket का reply: editor और attachments",
+   "start": 36.5,
+   "time": "0:36",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Resolved notice with Close; Closed is read only",
+   "language": "hi",
+   "video": "SUP-015",
+   "title": "Ticket का reply: editor और attachments",
+   "start": 55.9,
+   "time": "0:55",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_ticket, support_reply_to_ticket",
+   "language": "hi",
+   "video": "SUP-015",
+   "title": "Ticket का reply: editor और attachments",
+   "start": 73.9,
+   "time": "1:13",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Priority and Status boxes, Resolve and Re-open icons",
+   "language": "en",
+   "video": "SUP-016",
+   "title": "Ticket status and priority: resolve, close, re-open",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: status for everyone, priority for the queue order",
+   "language": "en",
+   "video": "SUP-016",
+   "title": "Ticket status and priority: resolve, close, re-open",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who changes status; re-open window",
+   "language": "en",
+   "video": "SUP-016",
+   "title": "Ticket status and priority: resolve, close, re-open",
+   "start": 28.6,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Priority list (High, Medium, Low) and Status list (Open, Pending, Resolved, Closed)",
+   "language": "en",
+   "video": "SUP-016",
+   "title": "Ticket status and priority: resolve, close, re-open",
+   "start": 41.2,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Resolve with confirm; Close from the notice; Re-open",
+   "language": "en",
+   "video": "SUP-016",
+   "title": "Ticket status and priority: resolve, close, re-open",
+   "start": 59,
+   "time": "0:58",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_update_ticket_priority, support_update_ticket_status, support_resolve_ticket, support_reopen_ticket",
+   "language": "en",
+   "video": "SUP-016",
+   "title": "Ticket status and priority: resolve, close, re-open",
+   "start": 78.6,
+   "time": "1:18",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Priority and Status boxes, Resolve and Re-open icons",
+   "language": "hi",
+   "video": "SUP-016",
+   "title": "Ticket status और priority: resolve, close, re-open",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: status for everyone, priority for the queue order",
+   "language": "hi",
+   "video": "SUP-016",
+   "title": "Ticket status और priority: resolve, close, re-open",
+   "start": 17.1,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who changes status; re-open window",
+   "language": "hi",
+   "video": "SUP-016",
+   "title": "Ticket status और priority: resolve, close, re-open",
+   "start": 27.8,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Priority list (High, Medium, Low) and Status list (Open, Pending, Resolved, Closed)",
+   "language": "hi",
+   "video": "SUP-016",
+   "title": "Ticket status और priority: resolve, close, re-open",
+   "start": 42.3,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Resolve with confirm; Close from the notice; Re-open",
+   "language": "hi",
+   "video": "SUP-016",
+   "title": "Ticket status और priority: resolve, close, re-open",
+   "start": 60,
+   "time": "1:00",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_update_ticket_priority, support_update_ticket_status, support_resolve_ticket, support_reopen_ticket",
+   "language": "hi",
+   "video": "SUP-016",
+   "title": "Ticket status और priority: resolve, close, re-open",
+   "start": 79.5,
+   "time": "1:19",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Export transcript menu on a ticket",
+   "language": "en",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download or email",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: compliance, handover, a copy for the member",
+   "language": "en",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download or email",
+   "start": 17.3,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it; email leaves Duncit",
+   "language": "en",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download or email",
+   "start": 25.4,
+   "time": "0:25",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Download .txt, Download .docx, Email transcript",
+   "language": "en",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download or email",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Confirmation message; check the recipient",
+   "language": "en",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download or email",
+   "start": 58.7,
+   "time": "0:58",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_ticket_transcript, support_email_ticket_transcript",
+   "language": "en",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download or email",
+   "start": 70.2,
+   "time": "1:10",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Export transcript menu on a ticket",
+   "language": "hi",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download या email",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Why: compliance, handover, a copy for the member",
+   "language": "hi",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download या email",
+   "start": 16.8,
+   "time": "0:16",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Who uses it; email leaves Duncit",
+   "language": "hi",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download या email",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Download .txt, Download .docx, Email transcript",
+   "language": "hi",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download या email",
+   "start": 40.6,
+   "time": "0:40",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Confirmation message; check the recipient",
+   "language": "hi",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download या email",
+   "start": 61.4,
+   "time": "1:01",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "MCP: support_ticket_transcript, support_email_ticket_transcript",
+   "language": "hi",
+   "video": "SUP-017",
+   "title": "Ticket transcript: download या email",
+   "start": 73.5,
+   "time": "1:13",
+   "playlist": "C",
+   "playlist_name": "Tickets"
+  },
+  {
+   "topic": "Chat inbox and the chat panel",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: unread, New and unclaimed chats stand out",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it; Slack deep link",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 30.9,
+   "time": "0:30",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Open and Resolved tabs",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 39.9,
+   "time": "0:39",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Search and paging; selecting a chat claims it",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 54.3,
+   "time": "0:54",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_support_chat_sessions, support_support_chat_messages, support_claim_support_chat, support_mark_support_chat_read",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 71.2,
+   "time": "1:11",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Chat inbox and the chat panel",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: unread, New and unclaimed chats stand out",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it; Slack deep link",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 34.1,
+   "time": "0:34",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Open and Resolved tabs",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 43.5,
+   "time": "0:43",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Search and paging; selecting a chat claims it",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 57.7,
+   "time": "0:57",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_support_chat_sessions, support_support_chat_messages, support_claim_support_chat, support_mark_support_chat_read",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 76.1,
+   "time": "1:16",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "The chat panel and its composer",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: quick replies keep members in the app",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 15.3,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 21.6,
+   "time": "0:21",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Enter to send, Shift+Enter, three attachments, typing and ticks",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 28,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Older messages, jump to latest, AI badge",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 45.9,
+   "time": "0:45",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_send_support_chat_message",
+   "language": "en",
+   "video": "SUP-019",
+   "title": "Answering a live chat: typing and attachments",
+   "start": 62,
+   "time": "1:01",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "The chat panel and its composer",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: quick replies keep members in the app",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 15.8,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Enter to send, Shift+Enter, three attachments, typing and ticks",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Older messages, jump to latest, AI badge",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 47.7,
+   "time": "0:47",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_send_support_chat_message",
+   "language": "hi",
+   "video": "SUP-019",
+   "title": "Live chat का जवाब: typing और attachments",
+   "start": 64.5,
+   "time": "1:04",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "App FAQs page and its banner",
+   "language": "en",
+   "video": "SUP-023",
+   "title": "App FAQs: read and add a FAQ",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why: a good answer removes a ticket",
+   "language": "en",
+   "video": "SUP-023",
+   "title": "App FAQs: read and add a FAQ",
+   "start": 18.3,
+   "time": "0:18",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-023",
+   "title": "App FAQs: read and add a FAQ",
+   "start": 27.9,
+   "time": "0:27",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "New FAQ dialog: super category, question, answer",
+   "language": "en",
+   "video": "SUP-023",
+   "title": "App FAQs: read and add a FAQ",
+   "start": 36.8,
+   "time": "0:36",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Sort order, Active switch, validation, Cancel",
+   "language": "en",
+   "video": "SUP-023",
+   "title": "App FAQs: read and add a FAQ",
+   "start": 50.3,
+   "time": "0:50",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_faqs_table, support_create_faq",
+   "language": "en",
+   "video": "SUP-023",
+   "title": "App FAQs: read and add a FAQ",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "App FAQs page and its banner",
+   "language": "hi",
+   "video": "SUP-023",
+   "title": "App FAQs: पढ़ना और FAQ जोड़ना",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why: a good answer removes a ticket",
+   "language": "hi",
+   "video": "SUP-023",
+   "title": "App FAQs: पढ़ना और FAQ जोड़ना",
+   "start": 19.5,
+   "time": "0:19",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-023",
+   "title": "App FAQs: पढ़ना और FAQ जोड़ना",
+   "start": 28.8,
+   "time": "0:28",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "New FAQ dialog: super category, question, answer",
+   "language": "hi",
+   "video": "SUP-023",
+   "title": "App FAQs: पढ़ना और FAQ जोड़ना",
+   "start": 38.8,
+   "time": "0:38",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Sort order, Active switch, validation, Cancel",
+   "language": "hi",
+   "video": "SUP-023",
+   "title": "App FAQs: पढ़ना और FAQ जोड़ना",
+   "start": 51.3,
+   "time": "0:51",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_faqs_table, support_create_faq",
+   "language": "hi",
+   "video": "SUP-023",
+   "title": "App FAQs: पढ़ना और FAQ जोड़ना",
+   "start": 69.6,
+   "time": "1:09",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Edit pencil and Delete bin on a FAQ row",
+   "language": "en",
+   "video": "SUP-024",
+   "title": "Edit, hide and delete a FAQ",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why edit and hide: answers go stale",
+   "language": "en",
+   "video": "SUP-024",
+   "title": "Edit, hide and delete a FAQ",
+   "start": 13.1,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who: the Support manager",
+   "language": "en",
+   "video": "SUP-024",
+   "title": "Edit, hide and delete a FAQ",
+   "start": 24.9,
+   "time": "0:24",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Edit dialog; Active off hides a FAQ",
+   "language": "en",
+   "video": "SUP-024",
+   "title": "Edit, hide and delete a FAQ",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Delete asks to confirm; hide instead of delete",
+   "language": "en",
+   "video": "SUP-024",
+   "title": "Edit, hide and delete a FAQ",
+   "start": 47.4,
+   "time": "0:47",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_update_faq, support_delete_faq",
+   "language": "en",
+   "video": "SUP-024",
+   "title": "Edit, hide and delete a FAQ",
+   "start": 60.8,
+   "time": "1:00",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Edit pencil and Delete bin on a FAQ row",
+   "language": "hi",
+   "video": "SUP-024",
+   "title": "FAQ edit, hide और delete",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why edit and hide: answers go stale",
+   "language": "hi",
+   "video": "SUP-024",
+   "title": "FAQ edit, hide और delete",
+   "start": 13.5,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who: the Support manager",
+   "language": "hi",
+   "video": "SUP-024",
+   "title": "FAQ edit, hide और delete",
+   "start": 26.2,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Edit dialog; Active off hides a FAQ",
+   "language": "hi",
+   "video": "SUP-024",
+   "title": "FAQ edit, hide और delete",
+   "start": 34.3,
+   "time": "0:34",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Delete asks to confirm; hide instead of delete",
+   "language": "hi",
+   "video": "SUP-024",
+   "title": "FAQ edit, hide और delete",
+   "start": 50,
+   "time": "0:49",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_update_faq, support_delete_faq",
+   "language": "hi",
+   "video": "SUP-024",
+   "title": "FAQ edit, hide और delete",
+   "start": 63.8,
+   "time": "1:03",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Partner FAQs page and the topic switch",
+   "language": "en",
+   "video": "SUP-025",
+   "title": "Partner FAQs by topic",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why partners get their own list",
+   "language": "en",
+   "video": "SUP-025",
+   "title": "Partner FAQs by topic",
+   "start": 16.6,
+   "time": "0:16",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-025",
+   "title": "Partner FAQs by topic",
+   "start": 26.3,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Topic switch Venue, Host, Products",
+   "language": "en",
+   "video": "SUP-025",
+   "title": "Partner FAQs by topic",
+   "start": 33.8,
+   "time": "0:33",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Separate texts from App FAQs",
+   "language": "en",
+   "video": "SUP-025",
+   "title": "Partner FAQs by topic",
+   "start": 48.2,
+   "time": "0:48",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_faqs_table, support_public_partner_faqs, support_create_faq",
+   "language": "en",
+   "video": "SUP-025",
+   "title": "Partner FAQs by topic",
+   "start": 57.9,
+   "time": "0:57",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Partner FAQs page and the topic switch",
+   "language": "hi",
+   "video": "SUP-025",
+   "title": "Partner FAQs topic के हिसाब से",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why partners get their own list",
+   "language": "hi",
+   "video": "SUP-025",
+   "title": "Partner FAQs topic के हिसाब से",
+   "start": 16.5,
+   "time": "0:16",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-025",
+   "title": "Partner FAQs topic के हिसाब से",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Topic switch Venue, Host, Products",
+   "language": "hi",
+   "video": "SUP-025",
+   "title": "Partner FAQs topic के हिसाब से",
+   "start": 34.2,
+   "time": "0:34",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Separate texts from App FAQs",
+   "language": "hi",
+   "video": "SUP-025",
+   "title": "Partner FAQs topic के हिसाब से",
+   "start": 48.6,
+   "time": "0:48",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_faqs_table, support_public_partner_faqs, support_create_faq",
+   "language": "hi",
+   "video": "SUP-025",
+   "title": "Partner FAQs topic के हिसाब से",
+   "start": 59.3,
+   "time": "0:59",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "FAQ Submissions table",
+   "language": "en",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: unanswered questions",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why: real wording shows the missing FAQ",
+   "language": "en",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: unanswered questions",
+   "start": 20.1,
+   "time": "0:20",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who uses it; the Dashboard count",
+   "language": "en",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: unanswered questions",
+   "start": 31.3,
+   "time": "0:31",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Statuses New, Converted, Ignored",
+   "language": "en",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: unanswered questions",
+   "start": 39.8,
+   "time": "0:39",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Creating the FAQ is done on the FAQ pages",
+   "language": "en",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: unanswered questions",
+   "start": 54.8,
+   "time": "0:54",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_faq_submissions_table, support_update_faq_submission_status",
+   "language": "en",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: unanswered questions",
+   "start": 65.9,
+   "time": "1:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "FAQ Submissions table",
+   "language": "hi",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: बिना जवाब के सवाल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why: real wording shows the missing FAQ",
+   "language": "hi",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: बिना जवाब के सवाल",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who uses it; the Dashboard count",
+   "language": "hi",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: बिना जवाब के सवाल",
+   "start": 31.9,
+   "time": "0:31",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Statuses New, Converted, Ignored",
+   "language": "hi",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: बिना जवाब के सवाल",
+   "start": 41.1,
+   "time": "0:41",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Creating the FAQ is done on the FAQ pages",
+   "language": "hi",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: बिना जवाब के सवाल",
+   "start": 58.3,
+   "time": "0:58",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_faq_submissions_table, support_update_faq_submission_status",
+   "language": "hi",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: बिना जवाब के सवाल",
+   "start": 68.6,
+   "time": "1:08",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Reach card: members, views, likes, comments, published, most watched",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: what exists, in which language, how it performs",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 21,
+   "time": "0:21",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 29.4,
+   "time": "0:29",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Table columns: topic, language, status, length, activity",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 37.2,
+   "time": "0:37",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Search; Insights and Settings buttons",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 51.3,
+   "time": "0:51",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorials_table, support_tutorial_stats",
+   "language": "en",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table and reach card",
+   "start": 62.9,
+   "time": "1:02",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Reach card: members, views, likes, comments, published, most watched",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: what exists, in which language, how it performs",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 21,
+   "time": "0:21",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Table columns: topic, language, status, length, activity",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 38.6,
+   "time": "0:38",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Search; Insights and Settings buttons",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 53.4,
+   "time": "0:53",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorials_table, support_tutorial_stats",
+   "language": "hi",
+   "video": "SUP-027",
+   "title": "Learnings Videos: table और reach card",
+   "start": 65.2,
+   "time": "1:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Row menu: Watch, Insights, Copy share link, Publish",
+   "language": "en",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: check first, publish last",
+   "language": "en",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 17,
+   "time": "0:16",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 26.6,
+   "time": "0:26",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Watch and Insights entries",
+   "language": "en",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 32.4,
+   "time": "0:32",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Copy link only for Published; Publish and Unpublish",
+   "language": "en",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 43.3,
+   "time": "0:43",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_set_tutorial_status, support_tutorials_table",
+   "language": "en",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 59.3,
+   "time": "0:59",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Row menu: Watch, Insights, Copy share link, Publish",
+   "language": "hi",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: check first, publish last",
+   "language": "hi",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Watch and Insights entries",
+   "language": "hi",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 34.8,
+   "time": "0:34",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Copy link only for Published; Publish and Unpublish",
+   "language": "hi",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 47,
+   "time": "0:47",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_set_tutorial_status, support_tutorials_table",
+   "language": "hi",
+   "video": "SUP-028",
+   "title": "Learnings row menu: preview, link, publish",
+   "start": 63.3,
+   "time": "1:03",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "New learning dialog, media half",
+   "language": "en",
+   "video": "SUP-029",
+   "title": "Add a Learning, part 1: video and thumbnail",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why one upload path with shared limits",
+   "language": "en",
+   "video": "SUP-029",
+   "title": "Add a Learning, part 1: video and thumbnail",
+   "start": 14.4,
+   "time": "0:14",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-029",
+   "title": "Add a Learning, part 1: video and thumbnail",
+   "start": 22.9,
+   "time": "0:22",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Choose video and the limits line",
+   "language": "en",
+   "video": "SUP-029",
+   "title": "Add a Learning, part 1: video and thumbnail",
+   "start": 28,
+   "time": "0:27",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Thumbnail picker; limits checked twice; Settings link",
+   "language": "en",
+   "video": "SUP-029",
+   "title": "Add a Learning, part 1: video and thumbnail",
+   "start": 42.2,
+   "time": "0:42",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_create_tutorial, uploads_upload_file",
+   "language": "en",
+   "video": "SUP-029",
+   "title": "Add a Learning, part 1: video and thumbnail",
+   "start": 59.3,
+   "time": "0:59",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "New learning dialog, media half",
+   "language": "hi",
+   "video": "SUP-029",
+   "title": "Learning जोड़ना, part 1: video और thumbnail",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why one upload path with shared limits",
+   "language": "hi",
+   "video": "SUP-029",
+   "title": "Learning जोड़ना, part 1: video और thumbnail",
+   "start": 14.3,
+   "time": "0:14",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-029",
+   "title": "Learning जोड़ना, part 1: video और thumbnail",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Choose video and the limits line",
+   "language": "hi",
+   "video": "SUP-029",
+   "title": "Learning जोड़ना, part 1: video और thumbnail",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Thumbnail picker; limits checked twice; Settings link",
+   "language": "hi",
+   "video": "SUP-029",
+   "title": "Learning जोड़ना, part 1: video और thumbnail",
+   "start": 43.4,
+   "time": "0:43",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_create_tutorial, uploads_upload_file",
+   "language": "hi",
+   "video": "SUP-029",
+   "title": "Learning जोड़ना, part 1: video और thumbnail",
+   "start": 61.8,
+   "time": "1:01",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "New learning dialog, details half",
+   "language": "en",
+   "video": "SUP-030",
+   "title": "Add a Learning, part 2: details and save",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: findable titles, topics and order",
+   "language": "en",
+   "video": "SUP-030",
+   "title": "Add a Learning, part 2: details and save",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-030",
+   "title": "Add a Learning, part 2: details and save",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Title, description, topic",
+   "language": "en",
+   "video": "SUP-030",
+   "title": "Add a Learning, part 2: details and save",
+   "start": 33,
+   "time": "0:32",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Language, status, order, app pages; Cancel",
+   "language": "en",
+   "video": "SUP-030",
+   "title": "Add a Learning, part 2: details and save",
+   "start": 49.2,
+   "time": "0:49",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_create_tutorial, support_tutorial_topics",
+   "language": "en",
+   "video": "SUP-030",
+   "title": "Add a Learning, part 2: details and save",
+   "start": 69.2,
+   "time": "1:09",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "New learning dialog, details half",
+   "language": "hi",
+   "video": "SUP-030",
+   "title": "Learning जोड़ना, part 2: details और save",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: findable titles, topics and order",
+   "language": "hi",
+   "video": "SUP-030",
+   "title": "Learning जोड़ना, part 2: details और save",
+   "start": 16.9,
+   "time": "0:16",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-030",
+   "title": "Learning जोड़ना, part 2: details और save",
+   "start": 27.3,
+   "time": "0:27",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Title, description, topic",
+   "language": "hi",
+   "video": "SUP-030",
+   "title": "Learning जोड़ना, part 2: details और save",
+   "start": 31.5,
+   "time": "0:31",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Language, status, order, app pages; Cancel",
+   "language": "hi",
+   "video": "SUP-030",
+   "title": "Learning जोड़ना, part 2: details और save",
+   "start": 46.3,
+   "time": "0:46",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_create_tutorial, support_tutorial_topics",
+   "language": "hi",
+   "video": "SUP-030",
+   "title": "Learning जोड़ना, part 2: details और save",
+   "start": 67.2,
+   "time": "1:07",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Language column; a Learning can carry a second voice",
+   "language": "en",
+   "video": "SUP-031",
+   "title": "Other-language audio: Hindi and English",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: one recording, two voices",
+   "language": "en",
+   "video": "SUP-031",
+   "title": "Other-language audio: Hindi and English",
+   "start": 16,
+   "time": "0:16",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-031",
+   "title": "Other-language audio: Hindi and English",
+   "start": 24.9,
+   "time": "0:24",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Audio upload with a length check",
+   "language": "en",
+   "video": "SUP-031",
+   "title": "Other-language audio: Hindi and English",
+   "start": 29.9,
+   "time": "0:29",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Replacing the main video clears the audio",
+   "language": "en",
+   "video": "SUP-031",
+   "title": "Other-language audio: Hindi and English",
+   "start": 45.8,
+   "time": "0:45",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_update_tutorial",
+   "language": "en",
+   "video": "SUP-031",
+   "title": "Other-language audio: Hindi and English",
+   "start": 54.8,
+   "time": "0:54",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Language column; a Learning can carry a second voice",
+   "language": "hi",
+   "video": "SUP-031",
+   "title": "दूसरी भाषा का audio: Hindi और English",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: one recording, two voices",
+   "language": "hi",
+   "video": "SUP-031",
+   "title": "दूसरी भाषा का audio: Hindi और English",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-031",
+   "title": "दूसरी भाषा का audio: Hindi और English",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Audio upload with a length check",
+   "language": "hi",
+   "video": "SUP-031",
+   "title": "दूसरी भाषा का audio: Hindi और English",
+   "start": 33.3,
+   "time": "0:33",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Replacing the main video clears the audio",
+   "language": "hi",
+   "video": "SUP-031",
+   "title": "दूसरी भाषा का audio: Hindi और English",
+   "start": 49.5,
+   "time": "0:49",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_update_tutorial",
+   "language": "hi",
+   "video": "SUP-031",
+   "title": "दूसरी भाषा का audio: Hindi और English",
+   "start": 60.3,
+   "time": "1:00",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Row actions on a Learning",
+   "language": "en",
+   "video": "SUP-032",
+   "title": "Edit and delete a Learning",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: fix, refresh or retire a video",
+   "language": "en",
+   "video": "SUP-032",
+   "title": "Edit and delete a Learning",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-032",
+   "title": "Edit and delete a Learning",
+   "start": 25.3,
+   "time": "0:25",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Edit dialog; limits not re-checked for saved videos",
+   "language": "en",
+   "video": "SUP-032",
+   "title": "Edit and delete a Learning",
+   "start": 32.3,
+   "time": "0:32",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Delete asks to confirm; Draft is the safer choice",
+   "language": "en",
+   "video": "SUP-032",
+   "title": "Edit and delete a Learning",
+   "start": 49.1,
+   "time": "0:49",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_update_tutorial, support_delete_tutorial",
+   "language": "en",
+   "video": "SUP-032",
+   "title": "Edit and delete a Learning",
+   "start": 63.2,
+   "time": "1:03",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Row actions on a Learning",
+   "language": "hi",
+   "video": "SUP-032",
+   "title": "Learning edit और delete",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: fix, refresh or retire a video",
+   "language": "hi",
+   "video": "SUP-032",
+   "title": "Learning edit और delete",
+   "start": 15.7,
+   "time": "0:15",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-032",
+   "title": "Learning edit और delete",
+   "start": 25,
+   "time": "0:25",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Edit dialog; limits not re-checked for saved videos",
+   "language": "hi",
+   "video": "SUP-032",
+   "title": "Learning edit और delete",
+   "start": 33.2,
+   "time": "0:33",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Delete asks to confirm; Draft is the safer choice",
+   "language": "hi",
+   "video": "SUP-032",
+   "title": "Learning edit और delete",
+   "start": 50.5,
+   "time": "0:50",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_update_tutorial, support_delete_tutorial",
+   "language": "hi",
+   "video": "SUP-032",
+   "title": "Learning edit और delete",
+   "start": 64.6,
+   "time": "1:04",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Topics table: name, key, order, status",
+   "language": "en",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: easy browsing",
+   "language": "en",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 27.4,
+   "time": "0:27",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "New topic dialog: name, key, order, show to members",
+   "language": "en",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 33.2,
+   "time": "0:33",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Edit and delete; a topic with learnings cannot be deleted",
+   "language": "en",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 48.2,
+   "time": "0:48",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_topics_table, support_create_tutorial_topic, support_update_tutorial_topic, support_delete_tutorial_topic",
+   "language": "en",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 61.3,
+   "time": "1:01",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Topics table: name, key, order, status",
+   "language": "hi",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: easy browsing",
+   "language": "hi",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 18.6,
+   "time": "0:18",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "New topic dialog: name, key, order, show to members",
+   "language": "hi",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 34.7,
+   "time": "0:34",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Edit and delete; a topic with learnings cannot be deleted",
+   "language": "hi",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 50,
+   "time": "0:50",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_topics_table, support_create_tutorial_topic, support_update_tutorial_topic, support_delete_tutorial_topic",
+   "language": "hi",
+   "video": "SUP-033",
+   "title": "Learnings Topics",
+   "start": 66.4,
+   "time": "1:06",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Insights page: Learning and Days filters",
+   "language": "en",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters and KPI cards",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: what members watch and finish",
+   "language": "en",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters and KPI cards",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters and KPI cards",
+   "start": 27.1,
+   "time": "0:27",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Plays, views, members, watched to the end",
+   "language": "en",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters and KPI cards",
+   "start": 30.8,
+   "time": "0:30",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Likes, comments, saves, shares, downloads, helpful; Days choices",
+   "language": "en",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters and KPI cards",
+   "start": 45.6,
+   "time": "0:45",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_insights, support_tutorial_stats",
+   "language": "en",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters and KPI cards",
+   "start": 64.1,
+   "time": "1:04",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Insights page: Learning and Days filters",
+   "language": "hi",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters और KPI cards",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: what members watch and finish",
+   "language": "hi",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters और KPI cards",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters और KPI cards",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Plays, views, members, watched to the end",
+   "language": "hi",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters और KPI cards",
+   "start": 32.1,
+   "time": "0:32",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Likes, comments, saves, shares, downloads, helpful; Days choices",
+   "language": "hi",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters और KPI cards",
+   "start": 47.6,
+   "time": "0:47",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_insights, support_tutorial_stats",
+   "language": "hi",
+   "video": "SUP-034",
+   "title": "Insights, part 1: filters और KPI cards",
+   "start": 64.6,
+   "time": "1:04",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Day by day chart and the Figure box",
+   "language": "en",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: trends show more than totals",
+   "language": "en",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 16.5,
+   "time": "0:16",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 25.5,
+   "time": "0:25",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "By learning table: per video numbers",
+   "language": "en",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 32,
+   "time": "0:31",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "By topic and By language cards",
+   "language": "en",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 48.4,
+   "time": "0:48",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_insights, support_tutorials_table",
+   "language": "en",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 60,
+   "time": "0:59",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Day by day chart and the Figure box",
+   "language": "hi",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: trends show more than totals",
+   "language": "hi",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 16.9,
+   "time": "0:16",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "By learning table: per video numbers",
+   "language": "hi",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 34.6,
+   "time": "0:34",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "By topic and By language cards",
+   "language": "hi",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 53,
+   "time": "0:53",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_insights, support_tutorials_table",
+   "language": "hi",
+   "video": "SUP-035",
+   "title": "Insights, part 2: chart, top table, breakdowns",
+   "start": 65.7,
+   "time": "1:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Storage and Validations cards",
+   "language": "en",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage and upload rules",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: one set of limits, set here",
+   "language": "en",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage and upload rules",
+   "start": 19.2,
+   "time": "0:19",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage and upload rules",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Storage: Automatic, VPS, ImageKit",
+   "language": "en",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage and upload rules",
+   "start": 36.2,
+   "time": "0:36",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Size, formats, length range, three requirement switches",
+   "language": "en",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage and upload rules",
+   "start": 53.7,
+   "time": "0:53",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings",
+   "language": "en",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage and upload rules",
+   "start": 74.1,
+   "time": "1:14",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Storage and Validations cards",
+   "language": "hi",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage और upload rules",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: one set of limits, set here",
+   "language": "hi",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage और upload rules",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage और upload rules",
+   "start": 32.5,
+   "time": "0:32",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Storage: Automatic, VPS, ImageKit",
+   "language": "hi",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage और upload rules",
+   "start": 39.8,
+   "time": "0:39",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Size, formats, length range, three requirement switches",
+   "language": "hi",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage और upload rules",
+   "start": 57.2,
+   "time": "0:57",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings",
+   "language": "hi",
+   "video": "SUP-036",
+   "title": "Learnings Settings, part 1: storage और upload rules",
+   "start": 77.9,
+   "time": "1:17",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "The seven member action switches",
+   "language": "en",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: decided here, enforced on the server",
+   "language": "en",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 15.7,
+   "time": "0:15",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who decides",
+   "language": "en",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Share, download, save, helpful, comment, report",
+   "language": "en",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 36.1,
+   "time": "0:36",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Comments and reports; moderation is MCP only",
+   "language": "en",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 48.5,
+   "time": "0:48",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings, support_tutorial_options",
+   "language": "en",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 63.9,
+   "time": "1:03",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "The seven member action switches",
+   "language": "hi",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Why: decided here, enforced on the server",
+   "language": "hi",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 14.8,
+   "time": "0:14",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Who decides",
+   "language": "hi",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Share, download, save, helpful, comment, report",
+   "language": "hi",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 36.9,
+   "time": "0:36",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Comments and reports; moderation is MCP only",
+   "language": "hi",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 49.1,
+   "time": "0:49",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings, support_tutorial_options",
+   "language": "hi",
+   "video": "SUP-037",
+   "title": "Learnings Settings, part 2: member actions",
+   "start": 66.5,
+   "time": "1:06",
+   "playlist": "F",
+   "playlist_name": "Learnings admin"
+  },
+  {
+   "topic": "Mailbox table: state, queue, time, writer",
+   "language": "en",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes and recent threads",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: no mail waits unseen",
+   "language": "en",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes and recent threads",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who: Support manager; Tech portal connects the mailbox",
+   "language": "en",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes and recent threads",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "State, queue, promised time, reply writer",
+   "language": "en",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes and recent threads",
+   "start": 36.1,
+   "time": "0:36",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Recently answered threads and their reply status",
+   "language": "en",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes and recent threads",
+   "start": 54.4,
+   "time": "0:54",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_mail_automation_accounts, communications_mail_automation_threads",
+   "language": "en",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes and recent threads",
+   "start": 70,
+   "time": "1:09",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Mailbox table: state, queue, time, writer",
+   "language": "hi",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes और recent threads",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: no mail waits unseen",
+   "language": "hi",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes और recent threads",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who: Support manager; Tech portal connects the mailbox",
+   "language": "hi",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes और recent threads",
+   "start": 29.3,
+   "time": "0:29",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "State, queue, promised time, reply writer",
+   "language": "hi",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes और recent threads",
+   "start": 36.1,
+   "time": "0:36",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Recently answered threads and their reply status",
+   "language": "hi",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes और recent threads",
+   "start": 55.1,
+   "time": "0:55",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_mail_automation_accounts, communications_mail_automation_threads",
+   "language": "hi",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes और recent threads",
+   "start": 71.5,
+   "time": "1:11",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Configure wizard: three steps",
+   "language": "en",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox and reply",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: acknowledgement carries the ticket number",
+   "language": "en",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox and reply",
+   "start": 17.1,
+   "time": "0:17",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who: Support manager; dialog is not dismissable by an outside click",
+   "language": "en",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox and reply",
+   "start": 26.9,
+   "time": "0:26",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Step 1: pause switch; only the first message is answered",
+   "language": "en",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox and reply",
+   "start": 37.5,
+   "time": "0:37",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Step 2: template, placeholders, AI switch, preview",
+   "language": "en",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox and reply",
+   "start": 55.1,
+   "time": "0:55",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_mail_automation_preview, communications_update_mail_automation_rule",
+   "language": "en",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox and reply",
+   "start": 77.3,
+   "time": "1:17",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Configure wizard: three steps",
+   "language": "hi",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox और reply",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: acknowledgement carries the ticket number",
+   "language": "hi",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox और reply",
+   "start": 16.9,
+   "time": "0:16",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who: Support manager; dialog is not dismissable by an outside click",
+   "language": "hi",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox और reply",
+   "start": 28,
+   "time": "0:27",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Step 1: pause switch; only the first message is answered",
+   "language": "hi",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox और reply",
+   "start": 38.4,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Step 2: template, placeholders, AI switch, preview",
+   "language": "hi",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox और reply",
+   "start": 57.8,
+   "time": "0:57",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_mail_automation_preview, communications_update_mail_automation_rule",
+   "language": "hi",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox और reply",
+   "start": 82.2,
+   "time": "1:22",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Step 3 of the wizard",
+   "language": "en",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type and SLA",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: right queue and a promise to the member",
+   "language": "en",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type and SLA",
+   "start": 17,
+   "time": "0:17",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who decides",
+   "language": "en",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type and SLA",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Ticket type, min and max hours",
+   "language": "en",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type and SLA",
+   "start": 34.5,
+   "time": "0:34",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Save only on the last step; Close",
+   "language": "en",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type and SLA",
+   "start": 51.8,
+   "time": "0:51",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_update_mail_automation_rule",
+   "language": "en",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type and SLA",
+   "start": 67.3,
+   "time": "1:07",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Step 3 of the wizard",
+   "language": "hi",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type और SLA",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: right queue and a promise to the member",
+   "language": "hi",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type और SLA",
+   "start": 17.9,
+   "time": "0:17",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who decides",
+   "language": "hi",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type और SLA",
+   "start": 29,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Ticket type, min and max hours",
+   "language": "hi",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type और SLA",
+   "start": 35.7,
+   "time": "0:35",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Save only on the last step; Close",
+   "language": "hi",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type और SLA",
+   "start": 54.6,
+   "time": "0:54",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_update_mail_automation_rule",
+   "language": "hi",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type और SLA",
+   "start": 70,
+   "time": "1:10",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Reported Problems table",
+   "language": "en",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: bugs arrive with screenshots and device details",
+   "language": "en",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 21.5,
+   "time": "0:21",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 30.3,
+   "time": "0:30",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Status, Slack, time columns",
+   "language": "en",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 38.1,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Filters and search; a row opens the report",
+   "language": "en",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 53.2,
+   "time": "0:53",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: pods_reported_problems_table",
+   "language": "en",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 68.6,
+   "time": "1:08",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Reported Problems table",
+   "language": "hi",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: bugs arrive with screenshots and device details",
+   "language": "hi",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 20.7,
+   "time": "0:20",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 30.8,
+   "time": "0:30",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Status, Slack, time columns",
+   "language": "hi",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 38.7,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Filters and search; a row opens the report",
+   "language": "hi",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 55.8,
+   "time": "0:55",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: pods_reported_problems_table",
+   "language": "hi",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 71,
+   "time": "1:10",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Detail of one reported problem",
+   "language": "en",
+   "video": "SUP-042",
+   "title": "Reported Problem detail and status",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: enough context to reproduce",
+   "language": "en",
+   "video": "SUP-042",
+   "title": "Reported Problem detail and status",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who uses it; reporter details blurred",
+   "language": "en",
+   "video": "SUP-042",
+   "title": "Reported Problem detail and status",
+   "start": 27.4,
+   "time": "0:27",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Surface, app version, device, model, screen",
+   "language": "en",
+   "video": "SUP-042",
+   "title": "Reported Problem detail and status",
+   "start": 36.5,
+   "time": "0:36",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Screenshots, Slack warning, status control",
+   "language": "en",
+   "video": "SUP-042",
+   "title": "Reported Problem detail and status",
+   "start": 51.3,
+   "time": "0:51",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: pods_reported_problem, pods_set_feedback_report_status",
+   "language": "en",
+   "video": "SUP-042",
+   "title": "Reported Problem detail and status",
+   "start": 68.3,
+   "time": "1:08",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Detail of one reported problem",
+   "language": "hi",
+   "video": "SUP-042",
+   "title": "Reported Problem detail और status",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: enough context to reproduce",
+   "language": "hi",
+   "video": "SUP-042",
+   "title": "Reported Problem detail और status",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who uses it; reporter details blurred",
+   "language": "hi",
+   "video": "SUP-042",
+   "title": "Reported Problem detail और status",
+   "start": 28.1,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Surface, app version, device, model, screen",
+   "language": "hi",
+   "video": "SUP-042",
+   "title": "Reported Problem detail और status",
+   "start": 37.7,
+   "time": "0:37",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Screenshots, Slack warning, status control",
+   "language": "hi",
+   "video": "SUP-042",
+   "title": "Reported Problem detail और status",
+   "start": 52.2,
+   "time": "0:52",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: pods_reported_problem, pods_set_feedback_report_status",
+   "language": "hi",
+   "video": "SUP-042",
+   "title": "Reported Problem detail और status",
+   "start": 69.5,
+   "time": "1:09",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Settings page and its four cards",
+   "language": "en",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: the app form",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: no app release needed",
+   "language": "en",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: the app form",
+   "start": 19.7,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who changes it",
+   "language": "en",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: the app form",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Categories, Shown switch, add and remove",
+   "language": "en",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: the app form",
+   "start": 35.3,
+   "time": "0:35",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "The prompt, screenshot limit, Save, Slack route",
+   "language": "en",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: the app form",
+   "start": 53.4,
+   "time": "0:53",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: pods_report_problem_config, pods_update_report_problem_config",
+   "language": "en",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: the app form",
+   "start": 79.1,
+   "time": "1:19",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Settings page and its four cards",
+   "language": "hi",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: app का form",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: no app release needed",
+   "language": "hi",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: app का form",
+   "start": 19.7,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who changes it",
+   "language": "hi",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: app का form",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Categories, Shown switch, add and remove",
+   "language": "hi",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: app का form",
+   "start": 34.8,
+   "time": "0:34",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "The prompt, screenshot limit, Save, Slack route",
+   "language": "hi",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: app का form",
+   "start": 53.6,
+   "time": "0:53",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: pods_report_problem_config, pods_update_report_problem_config",
+   "language": "hi",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: app का form",
+   "start": 81,
+   "time": "1:20",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Six events, one channel box each",
+   "language": "en",
+   "video": "SUP-044",
+   "title": "Slack alerts: one channel per queue",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: the right channel at once; records saved first",
+   "language": "en",
+   "video": "SUP-044",
+   "title": "Slack alerts: one channel per queue",
+   "start": 21.7,
+   "time": "0:21",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who sets the routes",
+   "language": "en",
+   "video": "SUP-044",
+   "title": "Slack alerts: one channel per queue",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Off or a channel; one route is set",
+   "language": "en",
+   "video": "SUP-044",
+   "title": "Slack alerts: one channel per queue",
+   "start": 43.9,
+   "time": "0:43",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Send test and Save",
+   "language": "en",
+   "video": "SUP-044",
+   "title": "Slack alerts: one channel per queue",
+   "start": 57.7,
+   "time": "0:57",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_slack_alert_settings, communications_update_slack_alert_routes, communications_send_slack_alert_test",
+   "language": "en",
+   "video": "SUP-044",
+   "title": "Slack alerts: one channel per queue",
+   "start": 72.5,
+   "time": "1:12",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Six events, one channel box each",
+   "language": "hi",
+   "video": "SUP-044",
+   "title": "Slack alerts: हर queue का channel",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: the right channel at once; records saved first",
+   "language": "hi",
+   "video": "SUP-044",
+   "title": "Slack alerts: हर queue का channel",
+   "start": 21.5,
+   "time": "0:21",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who sets the routes",
+   "language": "hi",
+   "video": "SUP-044",
+   "title": "Slack alerts: हर queue का channel",
+   "start": 38.9,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Off or a channel; one route is set",
+   "language": "hi",
+   "video": "SUP-044",
+   "title": "Slack alerts: हर queue का channel",
+   "start": 44.6,
+   "time": "0:44",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Send test and Save",
+   "language": "hi",
+   "video": "SUP-044",
+   "title": "Slack alerts: हर queue का channel",
+   "start": 59,
+   "time": "0:58",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_slack_alert_settings, communications_update_slack_alert_routes, communications_send_slack_alert_test",
+   "language": "hi",
+   "video": "SUP-044",
+   "title": "Slack alerts: हर queue का channel",
+   "start": 75.3,
+   "time": "1:15",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP Guide page: what MCP is for",
+   "language": "en",
+   "video": "SUP-003",
+   "title": "Connect the Support MCP in Claude or ChatGPT",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: ask in plain words, every call is on record",
+   "language": "en",
+   "video": "SUP-003",
+   "title": "Connect the Support MCP in Claude or ChatGPT",
+   "start": 19,
+   "time": "0:19",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who: agents and managers with the MCP user role",
+   "language": "en",
+   "video": "SUP-003",
+   "title": "Connect the Support MCP in Claude or ChatGPT",
+   "start": 31.7,
+   "time": "0:31",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Connector URLs and the Claude and ChatGPT steps",
+   "language": "en",
+   "video": "SUP-003",
+   "title": "Connect the Support MCP in Claude or ChatGPT",
+   "start": 42.5,
+   "time": "0:42",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Connect page URLs; Connections list",
+   "language": "en",
+   "video": "SUP-003",
+   "title": "Connect the Support MCP in Claude or ChatGPT",
+   "start": 63.7,
+   "time": "1:03",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: mcp_whoami, mcp_list_tools",
+   "language": "en",
+   "video": "SUP-003",
+   "title": "Connect the Support MCP in Claude or ChatGPT",
+   "start": 80,
+   "time": "1:19",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP Guide page: what MCP is for",
+   "language": "hi",
+   "video": "SUP-003",
+   "title": "Support MCP को Claude या ChatGPT में जोड़ें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: ask in plain words, every call is on record",
+   "language": "hi",
+   "video": "SUP-003",
+   "title": "Support MCP को Claude या ChatGPT में जोड़ें",
+   "start": 20.6,
+   "time": "0:20",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who: agents and managers with the MCP user role",
+   "language": "hi",
+   "video": "SUP-003",
+   "title": "Support MCP को Claude या ChatGPT में जोड़ें",
+   "start": 32.4,
+   "time": "0:32",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Connector URLs and the Claude and ChatGPT steps",
+   "language": "hi",
+   "video": "SUP-003",
+   "title": "Support MCP को Claude या ChatGPT में जोड़ें",
+   "start": 44.5,
+   "time": "0:44",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Connect page URLs; Connections list",
+   "language": "hi",
+   "video": "SUP-003",
+   "title": "Support MCP को Claude या ChatGPT में जोड़ें",
+   "start": 67.8,
+   "time": "1:07",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: mcp_whoami, mcp_list_tools",
+   "language": "hi",
+   "video": "SUP-003",
+   "title": "Support MCP को Claude या ChatGPT में जोड़ें",
+   "start": 84.7,
+   "time": "1:24",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Tools page: risk and confirmation columns",
+   "language": "en",
+   "video": "SUP-004",
+   "title": "MCP safety: permissions, reason, confirmation",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: server enforces; Read, Write, Destructive",
+   "language": "en",
+   "video": "SUP-004",
+   "title": "MCP safety: permissions, reason, confirmation",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who needs to know",
+   "language": "en",
+   "video": "SUP-004",
+   "title": "MCP safety: permissions, reason, confirmation",
+   "start": 31,
+   "time": "0:31",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Four rules: permissions, reason, confirmation, no guessing",
+   "language": "en",
+   "video": "SUP-004",
+   "title": "MCP safety: permissions, reason, confirmation",
+   "start": 38.5,
+   "time": "0:38",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Settings: write switch and injection guard; Activity log with reasons",
+   "language": "en",
+   "video": "SUP-004",
+   "title": "MCP safety: permissions, reason, confirmation",
+   "start": 60.4,
+   "time": "1:00",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+   "language": "en",
+   "video": "SUP-004",
+   "title": "MCP safety: permissions, reason, confirmation",
+   "start": 79,
+   "time": "1:18",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Tools page: risk and confirmation columns",
+   "language": "hi",
+   "video": "SUP-004",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: server enforces; Read, Write, Destructive",
+   "language": "hi",
+   "video": "SUP-004",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 20.5,
+   "time": "0:20",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who needs to know",
+   "language": "hi",
+   "video": "SUP-004",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 35.2,
+   "time": "0:35",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Four rules: permissions, reason, confirmation, no guessing",
+   "language": "hi",
+   "video": "SUP-004",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 43.1,
+   "time": "0:43",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Settings: write switch and injection guard; Activity log with reasons",
+   "language": "hi",
+   "video": "SUP-004",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 65.9,
+   "time": "1:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+   "language": "hi",
+   "video": "SUP-004",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 84.8,
+   "time": "1:24",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "The five queues the prompt reads",
+   "language": "en",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: morning queue triage",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: ten clicks saved, SOS first",
+   "language": "en",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: morning queue triage",
+   "start": 20.6,
+   "time": "0:20",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: morning queue triage",
+   "start": 30.2,
+   "time": "0:30",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "The same counts on the Dashboard",
+   "language": "en",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: morning queue triage",
+   "start": 34.7,
+   "time": "0:34",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "SOS Alerts, Tickets, Chat with Us match the counts",
+   "language": "en",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: morning queue triage",
+   "start": 51,
+   "time": "0:50",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: pods_bouncer_sos_alerts, pods_bouncer_callback_requests, support_tickets, support_support_chat_sessions, support_faq_submissions_table",
+   "language": "en",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: morning queue triage",
+   "start": 67.3,
+   "time": "1:07",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "The five queues the prompt reads",
+   "language": "hi",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: सुबह की queue triage",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: ten clicks saved, SOS first",
+   "language": "hi",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: सुबह की queue triage",
+   "start": 21.7,
+   "time": "0:21",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: सुबह की queue triage",
+   "start": 31.3,
+   "time": "0:31",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "The same counts on the Dashboard",
+   "language": "hi",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: सुबह की queue triage",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "SOS Alerts, Tickets, Chat with Us match the counts",
+   "language": "hi",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: सुबह की queue triage",
+   "start": 52.5,
+   "time": "0:52",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: pods_bouncer_sos_alerts, pods_bouncer_callback_requests, support_tickets, support_support_chat_sessions, support_faq_submissions_table",
+   "language": "hi",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: सुबह की queue triage",
+   "start": 70.4,
+   "time": "1:10",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "The numbers the prompt reads: plays, views, completion",
+   "language": "en",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: decide what to re-record or publish",
+   "language": "en",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 18.8,
+   "time": "0:18",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "By learning table proves the answer",
+   "language": "en",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 31.9,
+   "time": "0:31",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Videos page lists the drafts",
+   "language": "en",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 47.8,
+   "time": "0:47",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: support_tutorial_stats, support_tutorial_insights, support_tutorials_table, support_tutorial_comments",
+   "language": "en",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 61.6,
+   "time": "1:01",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "The numbers the prompt reads: plays, views, completion",
+   "language": "hi",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: decide what to re-record or publish",
+   "language": "hi",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 18.9,
+   "time": "0:18",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "By learning table proves the answer",
+   "language": "hi",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Videos page lists the drafts",
+   "language": "hi",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 49.1,
+   "time": "0:49",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: support_tutorial_stats, support_tutorial_insights, support_tutorials_table, support_tutorial_comments",
+   "language": "hi",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 63.8,
+   "time": "1:03",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Moderation category on the MCP Tools page",
+   "language": "en",
+   "video": "SUP-007",
+   "title": "MCP only: reports and Learnings comments (moderation)",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: every decision has a reason on record",
+   "language": "en",
+   "video": "SUP-007",
+   "title": "MCP only: reports and Learnings comments (moderation)",
+   "start": 19.1,
+   "time": "0:19",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who: Legal or moderation staff",
+   "language": "en",
+   "video": "SUP-007",
+   "title": "MCP only: reports and Learnings comments (moderation)",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Read tools versus action tools",
+   "language": "en",
+   "video": "SUP-007",
+   "title": "MCP only: reports and Learnings comments (moderation)",
+   "start": 40.8,
+   "time": "0:40",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Take down and mail need confirmation",
+   "language": "en",
+   "video": "SUP-007",
+   "title": "MCP only: reports and Learnings comments (moderation)",
+   "start": 55.2,
+   "time": "0:55",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: moderation_content_reports_table, moderation_content_report, moderation_content_report_stats, moderation_mark_reported_content_ok, moderation_take_down_reported_content, moderation_send_content_report_mail",
+   "language": "en",
+   "video": "SUP-007",
+   "title": "MCP only: reports and Learnings comments (moderation)",
+   "start": 71.6,
+   "time": "1:11",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Moderation category on the MCP Tools page",
+   "language": "hi",
+   "video": "SUP-007",
+   "title": "सिर्फ़ MCP: reports और Learnings comments (moderation)",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: every decision has a reason on record",
+   "language": "hi",
+   "video": "SUP-007",
+   "title": "सिर्फ़ MCP: reports और Learnings comments (moderation)",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who: Legal or moderation staff",
+   "language": "hi",
+   "video": "SUP-007",
+   "title": "सिर्फ़ MCP: reports और Learnings comments (moderation)",
+   "start": 31.4,
+   "time": "0:31",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Read tools versus action tools",
+   "language": "hi",
+   "video": "SUP-007",
+   "title": "सिर्फ़ MCP: reports और Learnings comments (moderation)",
+   "start": 42.9,
+   "time": "0:42",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Take down and mail need confirmation",
+   "language": "hi",
+   "video": "SUP-007",
+   "title": "सिर्फ़ MCP: reports और Learnings comments (moderation)",
+   "start": 57.8,
+   "time": "0:57",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: moderation_content_reports_table, moderation_content_report, moderation_content_report_stats, moderation_mark_reported_content_ok, moderation_take_down_reported_content, moderation_send_content_report_mail",
+   "language": "hi",
+   "video": "SUP-007",
+   "title": "सिर्फ़ MCP: reports और Learnings comments (moderation)",
+   "start": 76.2,
+   "time": "1:16",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  }
+ ]
+}

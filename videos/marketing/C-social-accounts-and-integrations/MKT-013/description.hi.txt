@@ -1,0 +1,17 @@
+Integrations: network app जोड़ें और connection test करें
+
+Settings › Integrations, managers के लिए: हर network (Instagram, Meta, Threads, YouTube, LinkedIn, X) का एक tab, साथ में Google search और Claude, जहाँ हर network का app ID और secret सेव और test होता है। Keys एक email वाले one-time code के पीछे हैं। MCP सिर्फ़ register करने वाले दो URLs पढ़ता है; secrets कभी AI से होकर नहीं जाते।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:31 कौन इस्तेमाल करता है
+0:41 आप क्या कर सकते हैं
+1:26 MCP से कैसे करें
+1:51 समापन
+
+MCP tools: marketing_social_redirect_uri (सिर्फ़ पढ़ना), marketing_social_webhook_url (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which redirect URL and webhook URL do I register in the Meta app?"
+
+#Duncit #Marketing #integrations #appID #Metaapp #socialsetup #settings

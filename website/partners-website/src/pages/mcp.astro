@@ -1,0 +1,141 @@
+---
+// partners.duncit.com/mcp: the short version of duncit.com/solutions/mcp for
+// partners. Connect Claude or ChatGPT to your own studio, in the same shared
+// words (`website.mcp.*`), with the Partners app's MCP page as the one ask. The
+// videos are the published Learnings on connecting, read while the site is
+// built (lib/site-data.ts); with none, the section is left out.
+import { PARTNER_MCP_APP_PATH, PARTNER_MCP_PAGE_PATH, VENUE_PLANS_PATH, VENUE_SMART_FLAGS } from '@duncit/utils';
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SectionHead from '../components/home/SectionHead.astro';
+import McpVideos from '../components/mcp/McpVideos.astro';
+import { fetchMcpVideos } from '../lib/site-data';
+import { urlConfigs } from '../config/url-configs';
+import { getSiteTranslator } from '@duncit/brand/site-i18n';
+
+const { t } = await getSiteTranslator(urlConfigs.graphqlUrl);
+const videos = await fetchMcpVideos();
+const mainSite = urlConfigs.mainSiteUrl.replace(/\/+$/, '');
+const connect = `${urlConfigs.partnersAppUrl.replace(/\/+$/, '')}${PARTNER_MCP_APP_PATH}`;
+const roles = [
+  { icon: 'fa-store', name: t('website.mcp.roles.venue.name'), text: t('website.mcp.roles.venue.text'), plan: t('website.mcp.roles.venue.plan'), prompt: t('website.mcp.roles.venue.prompt1'), flag: VENUE_SMART_FLAGS.MCP },
+  { icon: 'fa-user-group', name: t('website.mcp.roles.host.name'), text: t('website.mcp.roles.host.text'), plan: t('website.mcp.roles.host.plan'), prompt: t('website.mcp.roles.host.prompt1') },
+  { icon: 'fa-people-roof', name: t('website.mcp.roles.club.name'), text: t('website.mcp.roles.club.text'), plan: t('website.mcp.roles.club.plan'), prompt: t('website.mcp.roles.club.prompt1') },
+  { icon: 'fa-bag-shopping', name: t('website.mcp.roles.brand.name'), text: t('website.mcp.roles.brand.text'), plan: t('website.mcp.roles.brand.plan'), prompt: t('website.mcp.roles.brand.prompt1') },
+];
+const steps = [
+  { icon: 'fa-copy', title: t('website.mcp.steps.copy.title'), text: t('website.mcp.steps.copy.text') },
+  { icon: 'fa-plug', title: t('website.mcp.steps.add.title'), text: t('website.mcp.steps.add.text') },
+  { icon: 'fa-right-to-bracket', title: t('website.mcp.steps.signIn.title'), text: t('website.mcp.steps.signIn.text') },
+];
+const safety = [
+  { icon: 'fa-user-lock', title: t('website.mcp.safety.own.title'), text: t('website.mcp.safety.own.text') },
+  { icon: 'fa-clipboard-list', title: t('website.mcp.safety.reason.title'), text: t('website.mcp.safety.reason.text') },
+  { icon: 'fa-hand', title: t('website.mcp.safety.confirm.title'), text: t('website.mcp.safety.confirm.text') },
+  { icon: 'fa-plug-circle-xmark', title: t('website.mcp.safety.revoke.title'), text: t('website.mcp.safety.revoke.text') },
+];
+const card = 'lift h-full rounded-[1.75rem] border border-line bg-surface p-7';
+const tile = 'grid h-12 w-12 place-items-center rounded-2xl bg-primary-dark text-lg text-on-primary';
+const primaryButton =
+  'group inline-flex h-14 items-center gap-2.5 rounded-full bg-primary-dark px-7 font-head text-base font-bold text-on-primary shadow-xl shadow-primary/30 transition-transform duration-300 ease-soft hover:-translate-y-0.5';
+const secondaryButton = 'inline-flex h-14 items-center gap-2.5 rounded-full border-2 border-ink px-7 font-head text-base font-bold text-ink transition-colors hover:bg-lilac';
+---
+
+<Layout title={`${t('website.mcp.heading')} — ${t('website.partners.brand.footerName')}`} description={t('website.mcp.partnersMetaDescription')}>
+  <div class="min-h-screen bg-frame p-3 sm:p-4">
+    <SiteHeader />
+    <main class="mt-3 sm:mt-4">
+      <section class="relative isolate overflow-hidden rounded-[2rem] bg-cream px-5 py-20 sm:rounded-[2.75rem] sm:px-8 lg:py-28" aria-labelledby="mcp-heading">
+        <div class="absolute -right-24 -top-24 -z-10 h-80 w-80 animate-drift rounded-full bg-primary opacity-20" aria-hidden="true"></div>
+        <div class="mx-auto max-w-6xl" data-reveal-group>
+          <span data-reveal class="kicker">{t('website.mcp.eyebrow')}</span>
+          <h1 id="mcp-heading" data-reveal class="mt-4 max-w-4xl text-5xl text-ink sm:text-7xl">{t('website.mcp.heading')}</h1>
+          <p data-reveal class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">{t('website.mcp.intro')}</p>
+          <div data-reveal class="mt-9 flex flex-wrap gap-3">
+            <a href={connect} class={primaryButton}>
+              {t('website.mcp.cta.button')}
+              <i class="fa-solid fa-arrow-right transition-transform duration-300 ease-soft group-hover:-rotate-45" aria-hidden="true"></i>
+            </a>
+            <a href={`${mainSite}${PARTNER_MCP_PAGE_PATH}`} class={secondaryButton}>{t('website.mcp.cta.fullGuide')}</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-3 rounded-[2rem] bg-cream px-5 py-20 sm:rounded-[2.75rem] sm:px-8 lg:py-28" aria-labelledby="mcp-roles-heading">
+        <div class="mx-auto max-w-6xl">
+          <SectionHead id="mcp-roles-heading" kicker={t('website.mcp.roles.kicker')} title={t('website.mcp.roles.title')} lead={t('website.mcp.roles.text')} />
+          <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+            {
+              roles.map((role) => (
+                <li data-reveal>
+                  <div class={`${card} flex flex-col gap-4`}>
+                    <span class={tile}><i class:list={['fa-solid', role.icon]} aria-hidden="true" /></span>
+                    <h3 class="text-2xl text-ink">{role.name}</h3>
+                    <p class="text-[0.9375rem] leading-relaxed text-ink-soft">{role.text}</p>
+                    <p class="rounded-2xl bg-lilac px-4 py-2.5 text-[0.9375rem] font-semibold text-ink"><q>{role.prompt}</q></p>
+                    <p class="mt-auto text-sm font-bold text-ink">
+                      {role.plan}{' '}
+                      {role.flag && (
+                        <span data-venue-smart-soon={role.flag} class="inline-block whitespace-nowrap rounded-full border border-line px-2 py-0.5 align-middle text-xs font-bold text-ink-soft">
+                          {t('venuePlans.comingSoon')}
+                        </span>
+                      )}
+                    </p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+          <p data-reveal class="mt-8 text-[0.9375rem] text-ink-soft">
+            {t('website.mcp.plan.text')} <a class="font-bold text-primary-ink underline" href={`${mainSite}${VENUE_PLANS_PATH}`}>{t('website.mcp.plan.cta')}</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="relative isolate mt-3 overflow-hidden rounded-[2rem] bg-lilac px-5 py-20 sm:rounded-[2.75rem] sm:px-8 lg:py-28" aria-labelledby="mcp-steps-heading">
+        <div class="mx-auto max-w-6xl">
+          <SectionHead id="mcp-steps-heading" kicker={t('website.mcp.steps.kicker')} title={t('website.mcp.steps.title')} lead={t('website.mcp.cta.text')} />
+          <ol class="grid gap-5 md:grid-cols-3" data-reveal-group>
+            {
+              steps.map((step, index) => (
+                <li data-reveal>
+                  <div class={card}>
+                    <div class="flex items-center justify-between">
+                      <span class={tile}><i class:list={['fa-solid', step.icon]} aria-hidden="true" /></span>
+                      <span class="font-head text-4xl font-extrabold tracking-tight text-ink-soft opacity-40" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                    </div>
+                    <h3 class="mt-8 text-2xl text-ink">{step.title}</h3>
+                    <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">{step.text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <section class="mt-3 rounded-[2rem] bg-cream px-5 py-20 sm:rounded-[2.75rem] sm:px-8 lg:py-28" aria-labelledby="mcp-safety-heading">
+        <div class="mx-auto max-w-6xl">
+          <SectionHead id="mcp-safety-heading" kicker={t('website.mcp.safety.kicker')} title={t('website.mcp.safety.title')} lead={t('website.mcp.what.text')} />
+          <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+            {
+              safety.map((item) => (
+                <li data-reveal>
+                  <div class={card}>
+                    <span class={tile}><i class:list={['fa-solid', item.icon]} aria-hidden="true" /></span>
+                    <h3 class="mt-6 text-xl text-ink">{item.title}</h3>
+                    <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">{item.text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <McpVideos videos={videos} t={t} />
+    </main>
+    <SiteFooter />
+  </div>
+</Layout>

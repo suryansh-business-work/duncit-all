@@ -1,0 +1,17 @@
+Connect the Partners MCP to Claude or ChatGPT
+
+What the Partners MCP connector is, the address to add in Claude or ChatGPT, signing in with your normal Duncit login, read-only or read and write, and the first three tools to try: mcp whoami, mcp list tools and mcp search tools.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:20 Why it exists
+0:30 Who uses it
+0:46 What you can do
+1:20 Do it with MCP
+1:39 Outro
+
+MCP tools: mcp_whoami (read-only), mcp_list_tools (read-only), mcp_search_tools (read-only)
+Sample prompt: "Who am I here, and what can I do?"
+
+#Duncit #PartnersApp #MCP #Claude #ChatGPT #connector #AI

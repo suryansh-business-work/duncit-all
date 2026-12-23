@@ -1,0 +1,63 @@
+{
+  "id": "SUP-001",
+  "lang": "hi",
+  "duration": 111.3,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 20.66,
+      "text": "Duncit Support पोर्टल में आपका स्वागत है, support.duncit.com पर। यह एक ही डेस्क है जहाँ SOS अलर्ट, callback requests, tickets, live chats, FAQs और Learnings videos मिलते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21.32,
+      "end": 34.59,
+      "text": "यह क्यों है? Members कई जगह से लिखते, कॉल करते और SOS दबाते हैं। यहाँ हर request एक ही queue में आती है, इसलिए agents को मेल और चैट ऐप में ढूँढना नहीं पड़ता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 35.25,
+      "end": 53.06,
+      "text": "कौन साइन इन कर सकता है? Support agents, support managers और super admins। रोल की जाँच सर्वर पर होती है। यहाँ बिना Support रोल वाला अकाउंट अंदर आने की कोशिश करता है, और उसे access denied मैसेज के साथ रोक दिया जाता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 53.72,
+      "end": 64.53,
+      "text": "अब support manager के तौर पर साइन इन करते हैं। अपना Duncit ईमेल और पासवर्ड डालिए, तीर वाला बटन दबाइए, और आप Dashboard पर पहुँच जाते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 65.19,
+      "end": 80.7,
+      "text": "साइडबार में सब कुछ है। Dashboard, SOS Alerts, Callback Requests, Tickets और Chat with Us अकेले पेज हैं। FAQs, Learnings और Reported Problems ग्रुप हैं जो खुलकर और पेज दिखाते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 81.36,
+      "end": 94.88,
+      "text": "Mail Automation और Slack alerts नीचे हैं। ऊपर दाईं तरफ light और dark बदलिए, फिर अपने नाम पर क्लिक करके Profile खोलिए, जहाँ आप अपना अकाउंट मैनेज करते हैं और साइन आउट करते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 95.53,
+      "end": 105.04,
+      "text": "साइन इन, साइडबार या Profile के लिए कोई MCP tool नहीं है। Read-only mcp whoami tool सिर्फ़ आपके रोल दिखाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 106.7,
+      "end": 108.8,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

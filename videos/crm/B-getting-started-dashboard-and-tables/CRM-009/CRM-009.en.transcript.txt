@@ -1,0 +1,23 @@
+Dashboard: charts and rearranging widgets
+CRM-009 · EN
+
+[0:05] What it is
+Below the filter, the Dashboard has four charts, and a button to arrange them. Together they show your Venue and Host leads from different angles.
+
+[0:16] Why it exists
+Why does it exist? Different people look for different things, so each person arranges the same charts the way they use them most.
+
+[0:25] Who uses it
+Who uses it? Managers and sales leads who want the same view every morning.
+
+[0:32] What you can do
+Leads by Stage compares Venue and Host across every pipeline stage, from New to Qualified. Tall bars on the left mean many leads are still new.
+Leads by Priority is a doughnut. It shows the Low, Medium and High mix, so you can see how many leads deserve a call first.
+Scroll down for Services Mix, which counts the services tagged on leads, and Leads by Super Category, which groups the same leads by the kind of venue or host.
+Customise layout lets you drag a chart to a new place and resize it. Your arrangement is saved for your own account, so it is the same next time you sign in.
+
+[1:17] Do it with MCP
+With MCP, ask for the lead breakdown by stage and priority. The assistant runs crm_crm_leads_dashboard, which returns the same breakdowns the charts draw. It only reads. Rearranging the layout has no MCP tool.
+
+[1:37] Outro
+Next, the table basics: search, filters and sort. Thanks for watching.

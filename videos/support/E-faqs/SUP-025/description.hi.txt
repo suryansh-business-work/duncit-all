@@ -1,0 +1,17 @@
+Partner FAQs topic के हिसाब से
+
+Partner FAQs वे जवाब हैं जो venues, hosts और product partners को दिखते हैं। आप देखेंगे कि topic switch क्या है, partners की अलग list क्यों है, और वह member FAQs से कैसे अलग है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:33 आप क्या कर सकते हैं
+0:58 MCP से कैसे करें
+1:16 समापन
+
+MCP tools: support_faqs_table (सिर्फ़ पढ़ना), support_public_partner_faqs (सिर्फ़ पढ़ना), support_create_faq (बदलाव)
+सैंपल प्रॉम्प्ट: "Show partner FAQs for topic Venue."
+
+#Duncit #Support #FAQs #partnerFAQs #topics

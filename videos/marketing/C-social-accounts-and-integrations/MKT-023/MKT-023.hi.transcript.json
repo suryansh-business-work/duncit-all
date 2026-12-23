@@ -1,0 +1,56 @@
+{
+  "id": "MKT-023",
+  "lang": "hi",
+  "duration": 91.63,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 16.51,
+      "text": "Tasks उन कामों की list है जो Instagram की API हमारे लिए नहीं कर सकती, जैसे Highlight में story जोड़ना। ये सिर्फ़ Instagram app में हो सकते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.17,
+      "end": 27.97,
+      "text": "क्यों? सिर्फ़ phone वाले काम आसानी से भूल जाते हैं। इन्हें यहाँ लिखने से कुछ नहीं छूटता, और टीम देख सकती है कि हर काम कब हुआ।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.63,
+      "end": 32.33,
+      "text": "Editors tasks लिखते हैं और उन्हें phone पर करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.99,
+      "end": 43.72,
+      "text": "New task एक छोटा form खोलता है: क्या करना है, और किस account पर। हम इसे सिर्फ़ देखने के लिए खोलते हैं, और बिना सेव किए बंद कर देते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.38,
+      "end": 60.71,
+      "text": "Table हर task को उसके account, status, किसने लिखा और कब के साथ दिखाती है। Phone पर हो जाने के बाद उसे done या skipped mark करें। एक task confirm के बाद delete भी हो सकता है। अभी list खाली है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.37,
+      "end": 81.54,
+      "text": "MCP से पूछिए: Diwali story को Highlight में जोड़ने का task बनाओ। असिस्टेंट marketing_social_manual_tasks_table पढ़ता है, marketing_create_social_manual_task और marketing_set_social_manual_task_status से लिखता है, और marketing_delete_social_manual_task आपसे confirm माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.2,
+      "end": 90.73,
+      "text": "अगले वीडियो में Posts और Monitoring: synced posts, comments और AI sentiment। धन्यवाद।"
+    }
+  ]
+}

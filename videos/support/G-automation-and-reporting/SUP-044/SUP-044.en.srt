@@ -1,0 +1,89 @@
+1
+00:00:05,852 --> 00:00:10,882
+Slack alerts has six rows,
+one for each event: SOS Alerts,
+
+2
+00:00:10,902 --> 00:00:15,932
+Callback Requests, Tickets,
+Chat with Us, FAQ Submissions and Reported
+
+3
+00:00:15,952 --> 00:00:16,852
+Problems.
+
+4
+00:00:17,465 --> 00:00:20,915
+Each row has a channel box and a Send test
+button.
+
+5
+00:00:21,705 --> 00:00:25,055
+The right channel hears about the right
+queue at once.
+
+6
+00:00:25,705 --> 00:00:31,368
+A new SOS can go to an emergency channel,
+and a reported problem to a bug channel.
+
+7
+00:00:32,030 --> 00:00:37,442
+Records are always saved in the portal
+first, so nothing is lost if Slack is off.
+
+8
+00:00:38,244 --> 00:00:43,107
+The Support manager sets the routes,
+and so can Communications staff.
+
+9
+00:00:43,907 --> 00:00:48,445
+Each box offers Off, or a channel from the
+connected workspace.
+
+10
+00:00:49,095 --> 00:00:51,607
+Off means the alert is not posted.
+
+11
+00:00:52,257 --> 00:00:56,895
+Here only Reported Problems is routed,
+to a report a problem channel.
+
+12
+00:00:57,694 --> 00:01:03,019
+Send test posts a sample alert to that
+channel, so you can check the route works.
+
+13
+00:01:03,682 --> 00:01:08,994
+Save sends only the events you changed,
+and stays disabled until you change one.
+
+14
+00:01:09,657 --> 00:01:11,756
+I do not press anything here.
+
+15
+00:01:12,522 --> 00:01:18,022
+With MCP, communications slack alert
+settings reads the route of each event.
+
+16
+00:01:18,697 --> 00:01:22,922
+Update slack alert routes changes them and
+needs your confirmation.
+
+17
+00:01:23,597 --> 00:01:28,134
+The test tool posts a real message in
+Slack, so say yes first.
+
+18
+00:01:29,937 --> 00:01:32,137
+That is the last Support video.
+
+19
+00:01:32,800 --> 00:01:34,237
+Thanks for watching.

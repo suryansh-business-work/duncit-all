@@ -1,0 +1,21 @@
+Learnings Settings, part 2: member actions
+SUP-037 · HI
+
+[0:05] यह क्या है
+What members can do सात switches का card है। हर एक app और mobile web में Learning की एक action जोड़ता या हटाता है।
+
+[0:14] यह क्यों है
+ये चुनाव यहाँ होते हैं, code में नहीं। एक बंद करने पर वह app और mobile web में छिप जाता है, और server भी उसे मना कर देता है, इसलिए किसी दूसरे रास्ते से नहीं हो सकता।
+
+[0:27] कौन इस्तेमाल करता है
+Support manager तय करता है। Members इसे video के नीचे बटनों के आने या गायब होने के रूप में महसूस करते हैं।
+
+[0:36] आप क्या कर सकते हैं
+Share with a tracked link, Save learnings, Helpful या not helpful, Comment, Report a video और See a video numbers यहाँ चालू हैं। Download the video बंद है।
+Comment members को video के नीचे लिखने देता है, और Report a video उन्हें किसी video को flag करने देता है। Support portal में comment moderation की कोई screen नहीं है, जिसे MCP track में बताया गया है। मैं कोई switch नहीं छूता।
+
+[1:06] MCP से कैसे करें
+MCP में support tutorial settings बताता है कि कौन सी actions चालू हैं। Support update tutorial settings उन्हें बदलता है, और यह हर member पर असर डालता है, इसलिए असिस्टेंट पहले चैट में आपसे पूछता है।
+
+[1:22] समापन
+देखने के लिए धन्यवाद।

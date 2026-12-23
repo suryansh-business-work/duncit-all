@@ -284,3 +284,23 @@ export function playlistProgress(ids: readonly string[], watched: ReadonlySet<st
     prevId: ids[index - 1] ?? null,
   };
 }
+
+/** A named point in a video, as a Learning's `chapters` lists them. */
+export interface VideoChapterLike {
+  start_sec: number;
+  title: string;
+}
+
+/**
+ * The chapter the playhead is in: the last one that has started by `position`
+ * seconds, or -1 before the first one starts (or with none, or no position).
+ * `chapters` must be sorted by start, as the server returns them.
+ */
+export function activeChapterIndex(chapters: readonly VideoChapterLike[], position: number): number {
+  if (!Number.isFinite(position)) return -1;
+  let found = -1;
+  chapters.forEach((chapter, index) => {
+    if (chapter.start_sec <= position) found = index;
+  });
+  return found;
+}

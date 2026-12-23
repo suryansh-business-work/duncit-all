@@ -1,0 +1,94 @@
+1
+00:00:05,850 --> 00:00:09,000
+Learning settings is where the rules for
+videos live.
+
+2
+00:00:09,663 --> 00:00:14,580
+The left side has two cards:
+Storage, which says where videos are kept,
+
+3
+00:00:14,600 --> 00:00:18,400
+and Validations, which says what a video
+must look like.
+
+4
+00:00:19,202 --> 00:00:23,940
+The same limits for every video protect
+storage and keep the quality steady.
+
+5
+00:00:24,615 --> 00:00:28,427
+They are set here, so nobody has to ask a
+developer.
+
+6
+00:00:29,219 --> 00:00:32,282
+The Support manager changes them,
+rarely.
+
+7
+00:00:32,982 --> 00:00:35,432
+Most of the time the defaults are fine.
+
+8
+00:00:36,225 --> 00:00:40,943
+Storage can be Automatic,
+which uses ImageKit up to twenty megabytes
+
+9
+00:00:40,963 --> 00:00:46,343
+and the Duncit server above that,
+or always the server, or always ImageKit,
+
+10
+00:00:46,363 --> 00:00:49,413
+which refuses files over twenty megabytes.
+
+11
+00:00:50,063 --> 00:00:52,925
+Videos already uploaded stay where they
+are.
+
+12
+00:00:53,724 --> 00:00:58,729
+Under Validations you set the largest
+video in megabytes, the allowed formats,
+
+13
+00:00:58,749 --> 00:01:01,787
+and the shortest and longest length in
+seconds.
+
+14
+00:01:02,449 --> 00:01:07,411
+Three switches can require a vertical
+video, a thumbnail and a description.
+
+15
+00:01:08,087 --> 00:01:13,324
+Save and Reset stay disabled until
+something changes, and I change nothing.
+
+16
+00:01:14,126 --> 00:01:20,069
+With MCP, support tutorial settings reads
+these rules, and support update tutorial
+
+17
+00:01:20,089 --> 00:01:21,676
+settings changes them.
+
+18
+00:01:22,351 --> 00:01:27,769
+A change affects every upload from then
+on, so the assistant asks you in the chat
+
+19
+00:01:27,789 --> 00:01:28,926
+before saving.
+
+20
+00:01:30,720 --> 00:01:32,158
+Thanks for watching.

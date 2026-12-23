@@ -1,0 +1,17 @@
+Marketing Dashboard: KPI cards और insights
+
+Marketing Dashboard का ऊपरी हिस्सा: पिछले 30 दिनों के सात KPI cards, severity icons वाली Insights की लिस्ट, और Inbox व Publishing pipeline cards जो सही लिस्ट पर ले जाते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:26 MCP से कैसे करें
+1:45 समापन
+
+MCP tools: marketing_marketing_dashboard (सिर्फ़ पढ़ना), marketing_marketing_analytics_overview (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show my Marketing dashboard for 30 days and list the urgent insights."
+
+#Duncit #Marketing #dashboard #KPI #insights #overview

@@ -1,0 +1,169 @@
+{
+  "id": "MKT-020",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "सोशल अकाउंट और इंटीग्रेशन"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "Social Accounts › Guard, managers के लिए: reason के साथ emergency stop, और वे limits जिन पर हर post schedule या send होने से पहले जाँचा जाता है: हर account पर 24 घंटे में posts, posts के बीच minutes, copies देखने के दिन और caption की समानता।",
+  "covers": [
+    {
+      "topic": "Guard क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: एक खराब दिन feeds नहीं भर सकता",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: managers, और incidents के समय",
+      "start": 32.7,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "Emergency stop",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "चार limits",
+      "start": 64.5,
+      "time": "1:04",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: पढ़ना, सेव करना और रोकना",
+      "start": 86.6,
+      "time": "1:26",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 114.87,
+  "title": "Publishing Guard: limits और emergency stop",
+  "description": "Social Accounts › Guard, managers के लिए: reason के साथ emergency stop, और वे limits जिन पर हर post schedule या send होने से पहले जाँचा जाता है: हर account पर 24 घंटे में posts, posts के बीच minutes, copies देखने के दिन और caption की समानता।",
+  "labels": [
+    "Marketing",
+    "publishing guard",
+    "emergency stop",
+    "limits",
+    "duplicates"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 21.83,
+      "time": "0:21",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 32.41,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 41.08,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 86.34,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 107.11,
+      "time": "1:47",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_publish_guard",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_save_social_publish_guard",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_set_social_publishing_stopped",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Is publishing stopped? What are the limits?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-020.hi.1080p.mp4",
+    "MKT-020.hi.720p.mp4",
+    "MKT-020.hi.480p.mp4",
+    "MKT-020.hi.360p.mp4",
+    "MKT-020.hi.srt",
+    "MKT-020.hi.vtt",
+    "MKT-020.hi.transcript.txt",
+    "MKT-020.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-020.hi.1080p.mp4",
+      "bytes": 20361856
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-020.hi.720p.mp4",
+      "bytes": 9057804
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-020.hi.480p.mp4",
+      "bytes": 4834341
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-020.hi.360p.mp4",
+      "bytes": 3031995
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:42:54.993Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

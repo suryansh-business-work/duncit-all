@@ -1,0 +1,17 @@
+Startup Dashboard: founder KPIs and date range
+
+The Startup Dashboard shows the founder metrics of Duncit in sections: revenue, customers, orders, payments, pods and more, each tile with a trend line. This video shows the From and To date range, the Founder Overview section, the other sections below it and how Download and Customise layout work. Sensitive company money tiles are blurred in this recording.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:32 Who uses it
+0:40 What you can do
+1:33 Do it with MCP
+1:49 Outro
+
+MCP tools: finance_founder_dashboard (read-only)
+Sample prompt: "Give me the founder dashboard for the last 12 months and list the three metrics that moved most."
+
+#Duncit #Finance #startupdashboard #founderKPI #daterange #MRR #MCP

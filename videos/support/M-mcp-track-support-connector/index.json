@@ -1,0 +1,1688 @@
+{
+ "portal": "support",
+ "playlist": {
+  "letter": "M",
+  "name": "MCP track (Support connector)"
+ },
+ "videos": [
+  {
+   "id": "SUP-003",
+   "playlist": "M",
+   "order": 1,
+   "path": "M-mcp-track-support-connector/SUP-003",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Connect the Support MCP in Claude or ChatGPT",
+    "hi": "Support MCP को Claude या ChatGPT में जोड़ें"
+   },
+   "duration_seconds": {
+    "en": 101.87,
+    "hi": 108.3
+   },
+   "summary": {
+    "en": "The Duncit MCP portal explains how to connect an AI app to the Support tools. You see the connector URLs, the step by step guide for Claude and ChatGPT, the list of connections, and the first two tools to try: who am I and list my tools.",
+    "hi": "Duncit MCP portal बताता है कि AI app को Support tools से कैसे जोड़ें। आप connector URLs, Claude और ChatGPT की step by step guide, connections की list, और आज़माने के लिए पहले दो tools देखेंगे: मैं कौन हूँ और मेरे tools की list।"
+   },
+   "tags": [
+    "Support",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "mcp_whoami"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_list_tools",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.72,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.41,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 42.2,
+      "time": "0:42",
+      "title": "What you can do"
+     },
+     {
+      "start": 79.66,
+      "time": "1:19",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 96.98,
+      "time": "1:36",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.3,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.12,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 44.25,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.43,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 103.38,
+      "time": "1:43",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "MCP Guide page: what MCP is for",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: ask in plain words, every call is on record",
+      "start": 19,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: agents and managers with the MCP user role",
+      "start": 31.7,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Connector URLs and the Claude and ChatGPT steps",
+      "start": 42.5,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Connect page URLs; Connections list",
+      "start": 63.7,
+      "time": "1:03",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_whoami, mcp_list_tools",
+      "start": 80,
+      "time": "1:19",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "MCP Guide page: what MCP is for",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: ask in plain words, every call is on record",
+      "start": 20.6,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: agents and managers with the MCP user role",
+      "start": 32.4,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Connector URLs and the Claude and ChatGPT steps",
+      "start": 44.5,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "Connect page URLs; Connections list",
+      "start": 67.8,
+      "time": "1:07",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_whoami, mcp_list_tools",
+      "start": 84.7,
+      "time": "1:24",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-004",
+   "playlist": "M",
+   "order": 2,
+   "path": "M-mcp-track-support-connector/SUP-004",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "MCP safety: permissions, reason, confirmation",
+    "hi": "MCP safety: permission, reason और confirmation"
+   },
+   "duration_seconds": {
+    "en": 104.87,
+    "hi": 113.67
+   },
+   "summary": {
+    "en": "Every MCP tool call passes the same safety rules on the server. You see the Tools list with its Read, Write and Destructive risk labels, the needs confirmation column, the settings with the write switch and the injection guard, and the activity log with a reason for every write.",
+    "hi": "हर MCP tool call server पर वही safety rules पार करती है। आप Tools list देखेंगे, जिसमें Read, Write और Destructive risk labels हैं, confirmation वाला column, write switch और injection guard वाली settings, और हर write के reason वाला activity log।"
+   },
+   "tags": [
+    "Support",
+    "MCP",
+    "safety",
+    "permissions",
+    "confirmation",
+    "reason"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_describe_tool",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_my_usage",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_audit_tools",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.08,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.7,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.23,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 78.67,
+      "time": "1:18",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.96,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.2,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 34.9,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.79,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.55,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 108.76,
+      "time": "1:48",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Tools page: risk and confirmation columns",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: server enforces; Read, Write, Destructive",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who needs to know",
+      "start": 31,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Four rules: permissions, reason, confirmation, no guessing",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Settings: write switch and injection guard; Activity log with reasons",
+      "start": 60.4,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+      "start": 79,
+      "time": "1:18",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Tools page: risk and confirmation columns",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: server enforces; Read, Write, Destructive",
+      "start": 20.5,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who needs to know",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s03"
+     },
+     {
+      "topic": "Four rules: permissions, reason, confirmation, no guessing",
+      "start": 43.1,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "Settings: write switch and injection guard; Activity log with reasons",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+      "start": 84.8,
+      "time": "1:24",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-005",
+   "playlist": "M",
+   "order": 3,
+   "path": "M-mcp-track-support-connector/SUP-005",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Flagship prompt 1: morning queue triage",
+    "hi": "Flagship prompt 1: सुबह की queue triage"
+   },
+   "duration_seconds": {
+    "en": 91.43,
+    "hi": 94.63
+   },
+   "summary": {
+    "en": "One prompt reads every Support queue and sums up what needs action. You see the prompt, the five read tools it uses, and then the same numbers on the Dashboard and in the queues, to prove they match.",
+    "hi": "एक prompt हर Support queue पढ़कर बताता है कि किस पर काम चाहिए। आप prompt, उसके पाँच read tools, और फिर वही numbers Dashboard और queues में देखेंगे, यह साबित करने के लिए कि वे मेल खाते हैं।"
+   },
+   "tags": [
+    "Support",
+    "MCP",
+    "triage",
+    "queues",
+    "prompt"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_bouncer_sos_alerts",
+     "mode": "R"
+    },
+    {
+     "name": "pods_bouncer_callback_requests",
+     "mode": "R"
+    },
+    {
+     "name": "support_tickets",
+     "mode": "R"
+    },
+    {
+     "name": "support_support_chat_sessions",
+     "mode": "R"
+    },
+    {
+     "name": "support_faq_submissions_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.26,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.87,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.43,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 67.04,
+      "time": "1:07",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.52,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.43,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.97,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.52,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.07,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 89.74,
+      "time": "1:29",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The five queues the prompt reads",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: ten clicks saved, SOS first",
+      "start": 20.6,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "The same counts on the Dashboard",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "SOS Alerts, Tickets, Chat with Us match the counts",
+      "start": 51,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_sos_alerts, pods_bouncer_callback_requests, support_tickets, support_support_chat_sessions, support_faq_submissions_table",
+      "start": 67.3,
+      "time": "1:07",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The five queues the prompt reads",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: ten clicks saved, SOS first",
+      "start": 21.7,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 31.3,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "The same counts on the Dashboard",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "SOS Alerts, Tickets, Chat with Us match the counts",
+      "start": 52.5,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_bouncer_sos_alerts, pods_bouncer_callback_requests, support_tickets, support_support_chat_sessions, support_faq_submissions_table",
+      "start": 70.4,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-006",
+   "playlist": "M",
+   "order": 4,
+   "path": "M-mcp-track-support-connector/SUP-006",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Flagship prompt 2: Learnings health check",
+    "hi": "Flagship prompt 2: Learnings health check"
+   },
+   "duration_seconds": {
+    "en": 85.8,
+    "hi": 88.1
+   },
+   "summary": {
+    "en": "A read only review of how the Learnings videos are doing. You see the prompt, the four read tools behind it, and the Insights page that proves the answer: the top videos, the completion and helpful rates, and the drafts.",
+    "hi": "Learnings videos कैसा कर रहे हैं, इसकी सिर्फ़ पढ़ने वाली समीक्षा। आप prompt, उसके पीछे के चार read tools, और जवाब को साबित करने वाला Insights page देखेंगे: top videos, पूरा देखने और helpful की दरें, और drafts।"
+   },
+   "tags": [
+    "Support",
+    "MCP",
+    "Learnings",
+    "insights",
+    "prompt"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_tutorial_stats",
+     "mode": "R"
+    },
+    {
+     "name": "support_tutorial_insights",
+     "mode": "R"
+    },
+    {
+     "name": "support_tutorials_table",
+     "mode": "R"
+    },
+    {
+     "name": "support_tutorial_comments",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.49,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.18,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.61,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 61.34,
+      "time": "1:01",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 80.89,
+      "time": "1:20",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.57,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.52,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.88,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 63.49,
+      "time": "1:03",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.21,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The numbers the prompt reads: plays, views, completion",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: decide what to re-record or publish",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "By learning table proves the answer",
+      "start": 31.9,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Videos page lists the drafts",
+      "start": 47.8,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_stats, support_tutorial_insights, support_tutorials_table, support_tutorial_comments",
+      "start": 61.6,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The numbers the prompt reads: plays, views, completion",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: decide what to re-record or publish",
+      "start": 18.9,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "By learning table proves the answer",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Videos page lists the drafts",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_tutorial_stats, support_tutorial_insights, support_tutorials_table, support_tutorial_comments",
+      "start": 63.8,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-007",
+   "playlist": "M",
+   "order": 5,
+   "path": "M-mcp-track-support-connector/SUP-007",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "MCP only: reports and Learnings comments (moderation)",
+    "hi": "सिर्फ़ MCP: reports और Learnings comments (moderation)"
+   },
+   "duration_seconds": {
+    "en": 96.13,
+    "hi": 101.5
+   },
+   "summary": {
+    "en": "The Support portal has no screen for reported content, so MCP is the only way to handle it from this connector. You see the Moderation tools in the MCP portal, which ones only read and which ones act, and why take down and mail need your confirmation.",
+    "hi": "Support portal में reported content की कोई screen नहीं है, इसलिए इस connector से इसे संभालने का एकमात्र तरीका MCP है। आप MCP portal में Moderation tools देखेंगे, कौन से सिर्फ़ पढ़ते हैं और कौन से काम करते हैं, और take down तथा mail के लिए आपकी confirmation क्यों चाहिए।"
+   },
+   "tags": [
+    "Support",
+    "MCP",
+    "moderation",
+    "content reports",
+    "take down"
+   ],
+   "mcp_tools": [
+    {
+     "name": "moderation_content_reports_table",
+     "mode": "R"
+    },
+    {
+     "name": "moderation_content_report",
+     "mode": "R"
+    },
+    {
+     "name": "moderation_content_report_stats",
+     "mode": "R"
+    },
+    {
+     "name": "moderation_mark_reported_content_ok",
+     "mode": "W"
+    },
+    {
+     "name": "moderation_take_down_reported_content",
+     "mode": "W"
+    },
+    {
+     "name": "moderation_send_content_report_mail",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.77,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.82,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 40.54,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 71.25,
+      "time": "1:11",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 91.22,
+      "time": "1:31",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.87,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.1,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.57,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.93,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 96.61,
+      "time": "1:36",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Moderation category on the MCP Tools page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: every decision has a reason on record",
+      "start": 19.1,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Legal or moderation staff",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read tools versus action tools",
+      "start": 40.8,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Take down and mail need confirmation",
+      "start": 55.2,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: moderation_content_reports_table, moderation_content_report, moderation_content_report_stats, moderation_mark_reported_content_ok, moderation_take_down_reported_content, moderation_send_content_report_mail",
+      "start": 71.6,
+      "time": "1:11",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Moderation category on the MCP Tools page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: every decision has a reason on record",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Legal or moderation staff",
+      "start": 31.4,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read tools versus action tools",
+      "start": 42.9,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Take down and mail need confirmation",
+      "start": 57.8,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: moderation_content_reports_table, moderation_content_report, moderation_content_report_stats, moderation_mark_reported_content_ok, moderation_take_down_reported_content, moderation_send_content_report_mail",
+      "start": 76.2,
+      "time": "1:16",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "MCP Guide page: what MCP is for",
+   "language": "en",
+   "video": "SUP-003",
+   "title": "Connect the Support MCP in Claude or ChatGPT",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: ask in plain words, every call is on record",
+   "language": "en",
+   "video": "SUP-003",
+   "title": "Connect the Support MCP in Claude or ChatGPT",
+   "start": 19,
+   "time": "0:19",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who: agents and managers with the MCP user role",
+   "language": "en",
+   "video": "SUP-003",
+   "title": "Connect the Support MCP in Claude or ChatGPT",
+   "start": 31.7,
+   "time": "0:31",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Connector URLs and the Claude and ChatGPT steps",
+   "language": "en",
+   "video": "SUP-003",
+   "title": "Connect the Support MCP in Claude or ChatGPT",
+   "start": 42.5,
+   "time": "0:42",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Connect page URLs; Connections list",
+   "language": "en",
+   "video": "SUP-003",
+   "title": "Connect the Support MCP in Claude or ChatGPT",
+   "start": 63.7,
+   "time": "1:03",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: mcp_whoami, mcp_list_tools",
+   "language": "en",
+   "video": "SUP-003",
+   "title": "Connect the Support MCP in Claude or ChatGPT",
+   "start": 80,
+   "time": "1:19",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP Guide page: what MCP is for",
+   "language": "hi",
+   "video": "SUP-003",
+   "title": "Support MCP को Claude या ChatGPT में जोड़ें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: ask in plain words, every call is on record",
+   "language": "hi",
+   "video": "SUP-003",
+   "title": "Support MCP को Claude या ChatGPT में जोड़ें",
+   "start": 20.6,
+   "time": "0:20",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who: agents and managers with the MCP user role",
+   "language": "hi",
+   "video": "SUP-003",
+   "title": "Support MCP को Claude या ChatGPT में जोड़ें",
+   "start": 32.4,
+   "time": "0:32",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Connector URLs and the Claude and ChatGPT steps",
+   "language": "hi",
+   "video": "SUP-003",
+   "title": "Support MCP को Claude या ChatGPT में जोड़ें",
+   "start": 44.5,
+   "time": "0:44",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Connect page URLs; Connections list",
+   "language": "hi",
+   "video": "SUP-003",
+   "title": "Support MCP को Claude या ChatGPT में जोड़ें",
+   "start": 67.8,
+   "time": "1:07",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: mcp_whoami, mcp_list_tools",
+   "language": "hi",
+   "video": "SUP-003",
+   "title": "Support MCP को Claude या ChatGPT में जोड़ें",
+   "start": 84.7,
+   "time": "1:24",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Tools page: risk and confirmation columns",
+   "language": "en",
+   "video": "SUP-004",
+   "title": "MCP safety: permissions, reason, confirmation",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: server enforces; Read, Write, Destructive",
+   "language": "en",
+   "video": "SUP-004",
+   "title": "MCP safety: permissions, reason, confirmation",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who needs to know",
+   "language": "en",
+   "video": "SUP-004",
+   "title": "MCP safety: permissions, reason, confirmation",
+   "start": 31,
+   "time": "0:31",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Four rules: permissions, reason, confirmation, no guessing",
+   "language": "en",
+   "video": "SUP-004",
+   "title": "MCP safety: permissions, reason, confirmation",
+   "start": 38.5,
+   "time": "0:38",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Settings: write switch and injection guard; Activity log with reasons",
+   "language": "en",
+   "video": "SUP-004",
+   "title": "MCP safety: permissions, reason, confirmation",
+   "start": 60.4,
+   "time": "1:00",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+   "language": "en",
+   "video": "SUP-004",
+   "title": "MCP safety: permissions, reason, confirmation",
+   "start": 79,
+   "time": "1:18",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Tools page: risk and confirmation columns",
+   "language": "hi",
+   "video": "SUP-004",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: server enforces; Read, Write, Destructive",
+   "language": "hi",
+   "video": "SUP-004",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 20.5,
+   "time": "0:20",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who needs to know",
+   "language": "hi",
+   "video": "SUP-004",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 35.2,
+   "time": "0:35",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Four rules: permissions, reason, confirmation, no guessing",
+   "language": "hi",
+   "video": "SUP-004",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 43.1,
+   "time": "0:43",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Settings: write switch and injection guard; Activity log with reasons",
+   "language": "hi",
+   "video": "SUP-004",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 65.9,
+   "time": "1:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+   "language": "hi",
+   "video": "SUP-004",
+   "title": "MCP safety: permission, reason और confirmation",
+   "start": 84.8,
+   "time": "1:24",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "The five queues the prompt reads",
+   "language": "en",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: morning queue triage",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: ten clicks saved, SOS first",
+   "language": "en",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: morning queue triage",
+   "start": 20.6,
+   "time": "0:20",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: morning queue triage",
+   "start": 30.2,
+   "time": "0:30",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "The same counts on the Dashboard",
+   "language": "en",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: morning queue triage",
+   "start": 34.7,
+   "time": "0:34",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "SOS Alerts, Tickets, Chat with Us match the counts",
+   "language": "en",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: morning queue triage",
+   "start": 51,
+   "time": "0:50",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: pods_bouncer_sos_alerts, pods_bouncer_callback_requests, support_tickets, support_support_chat_sessions, support_faq_submissions_table",
+   "language": "en",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: morning queue triage",
+   "start": 67.3,
+   "time": "1:07",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "The five queues the prompt reads",
+   "language": "hi",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: सुबह की queue triage",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: ten clicks saved, SOS first",
+   "language": "hi",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: सुबह की queue triage",
+   "start": 21.7,
+   "time": "0:21",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: सुबह की queue triage",
+   "start": 31.3,
+   "time": "0:31",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "The same counts on the Dashboard",
+   "language": "hi",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: सुबह की queue triage",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "SOS Alerts, Tickets, Chat with Us match the counts",
+   "language": "hi",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: सुबह की queue triage",
+   "start": 52.5,
+   "time": "0:52",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: pods_bouncer_sos_alerts, pods_bouncer_callback_requests, support_tickets, support_support_chat_sessions, support_faq_submissions_table",
+   "language": "hi",
+   "video": "SUP-005",
+   "title": "Flagship prompt 1: सुबह की queue triage",
+   "start": 70.4,
+   "time": "1:10",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "The numbers the prompt reads: plays, views, completion",
+   "language": "en",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: decide what to re-record or publish",
+   "language": "en",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 18.8,
+   "time": "0:18",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "By learning table proves the answer",
+   "language": "en",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 31.9,
+   "time": "0:31",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Videos page lists the drafts",
+   "language": "en",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 47.8,
+   "time": "0:47",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: support_tutorial_stats, support_tutorial_insights, support_tutorials_table, support_tutorial_comments",
+   "language": "en",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 61.6,
+   "time": "1:01",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "The numbers the prompt reads: plays, views, completion",
+   "language": "hi",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: decide what to re-record or publish",
+   "language": "hi",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 18.9,
+   "time": "0:18",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "By learning table proves the answer",
+   "language": "hi",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Videos page lists the drafts",
+   "language": "hi",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 49.1,
+   "time": "0:49",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: support_tutorial_stats, support_tutorial_insights, support_tutorials_table, support_tutorial_comments",
+   "language": "hi",
+   "video": "SUP-006",
+   "title": "Flagship prompt 2: Learnings health check",
+   "start": 63.8,
+   "time": "1:03",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Moderation category on the MCP Tools page",
+   "language": "en",
+   "video": "SUP-007",
+   "title": "MCP only: reports and Learnings comments (moderation)",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: every decision has a reason on record",
+   "language": "en",
+   "video": "SUP-007",
+   "title": "MCP only: reports and Learnings comments (moderation)",
+   "start": 19.1,
+   "time": "0:19",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who: Legal or moderation staff",
+   "language": "en",
+   "video": "SUP-007",
+   "title": "MCP only: reports and Learnings comments (moderation)",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Read tools versus action tools",
+   "language": "en",
+   "video": "SUP-007",
+   "title": "MCP only: reports and Learnings comments (moderation)",
+   "start": 40.8,
+   "time": "0:40",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Take down and mail need confirmation",
+   "language": "en",
+   "video": "SUP-007",
+   "title": "MCP only: reports and Learnings comments (moderation)",
+   "start": 55.2,
+   "time": "0:55",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: moderation_content_reports_table, moderation_content_report, moderation_content_report_stats, moderation_mark_reported_content_ok, moderation_take_down_reported_content, moderation_send_content_report_mail",
+   "language": "en",
+   "video": "SUP-007",
+   "title": "MCP only: reports and Learnings comments (moderation)",
+   "start": 71.6,
+   "time": "1:11",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Moderation category on the MCP Tools page",
+   "language": "hi",
+   "video": "SUP-007",
+   "title": "सिर्फ़ MCP: reports और Learnings comments (moderation)",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Why: every decision has a reason on record",
+   "language": "hi",
+   "video": "SUP-007",
+   "title": "सिर्फ़ MCP: reports और Learnings comments (moderation)",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Who: Legal or moderation staff",
+   "language": "hi",
+   "video": "SUP-007",
+   "title": "सिर्फ़ MCP: reports और Learnings comments (moderation)",
+   "start": 31.4,
+   "time": "0:31",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Read tools versus action tools",
+   "language": "hi",
+   "video": "SUP-007",
+   "title": "सिर्फ़ MCP: reports और Learnings comments (moderation)",
+   "start": 42.9,
+   "time": "0:42",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "Take down and mail need confirmation",
+   "language": "hi",
+   "video": "SUP-007",
+   "title": "सिर्फ़ MCP: reports और Learnings comments (moderation)",
+   "start": 57.8,
+   "time": "0:57",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  },
+  {
+   "topic": "MCP: moderation_content_reports_table, moderation_content_report, moderation_content_report_stats, moderation_mark_reported_content_ok, moderation_take_down_reported_content, moderation_send_content_report_mail",
+   "language": "hi",
+   "video": "SUP-007",
+   "title": "सिर्फ़ MCP: reports और Learnings comments (moderation)",
+   "start": 76.2,
+   "time": "1:16",
+   "playlist": "M",
+   "playlist_name": "MCP track (Support connector)"
+  }
+ ]
+}

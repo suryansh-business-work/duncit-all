@@ -1,0 +1,56 @@
+{
+  "id": "MKT-002",
+  "lang": "en",
+  "duration": 108.27,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.45,
+      "text": "A Marketing Editor uses the same portal as a manager, with a shorter sidebar. Everything an editor cannot act on is left out, not greyed out."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.11,
+      "end": 30.85,
+      "text": "Why? Editors write the posts and answer people. Managers decide what goes out and hold the keys to every network, so a mistake or a lost password cannot reach Duncit's accounts."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.51,
+      "end": 43.3,
+      "text": "An editor's day: write posts on the calendar, work through messages and comments, then wait. A post from an editor shows Awaiting approval until a manager approves it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 43.96,
+      "end": 61.08,
+      "text": "Here is what disappears for an editor. Under Overview, Approvals. Under Settings, Integrations, where the app keys of each network live. Social accounts stays, so an editor can still see which accounts are connected."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 61.73,
+      "end": 81.22,
+      "text": "Campaigns shrinks too. A manager sees the dashboard, audiences, email, WhatsApp, app campaigns and settings. An editor sees only Socials Campaign and Website Campaigns. Buttons that only a manager may press are hidden inside pages as well."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 81.88,
+      "end": 98.38,
+      "text": "There is no separate MCP tool for this. When an editor connects Claude or ChatGPT, every tool runs as that editor, with the editor's roles, checked on the server. So the assistant is refused exactly where the editor is."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 100.05,
+      "end": 107.37,
+      "text": "Next, Connect the Marketing MCP connector in Claude and ChatGPT. Thanks for watching."
+    }
+  ]
+}

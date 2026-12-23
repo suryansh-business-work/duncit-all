@@ -26,8 +26,13 @@ import { ASK_DUNCIT_PROMPTS } from './askDuncit.prompts';
 import { FINANCE_PROMPTS } from './finance.prompts';
 import { INTEL_PROMPTS } from './intel.prompts';
 import { SPEECH_PROMPTS } from './speech.prompts';
+import { NOTETAKER_PROMPTS } from './notetaker.prompts';
 import { WORKFLOW_PROMPTS } from './workflow.prompts';
 import { VIDEO_CAPTION_PROMPTS } from './videoCaptions.prompts';
+import { TABLE_AI_SEARCH_PROMPTS } from './tableAiSearch.prompts';
+import { SEARCH_PROMPTS } from './search.prompts';
+import { EMAIL_WARMUP_PROMPTS } from './emailWarmup.prompts';
+import { VENUE_REPUTATION_PROMPTS } from './venueReputation.prompts';
 
 /**
  * Every CODE prompt the product runs on — the "Code Inside Prompt" half of the
@@ -69,10 +74,15 @@ export const CODE_PROMPTS: readonly InAppPromptDef[] = [
   ...POD_PROMO_PROMPTS,
   ...LIBRARY_PROMPTS,
   ...SPEECH_PROMPTS,
+  ...NOTETAKER_PROMPTS,
   ...WORKFLOW_PROMPTS,
   ...ASK_DUNCIT_PROMPTS,
   ...FINANCE_PROMPTS,
   ...INTEL_PROMPTS,
+  ...TABLE_AI_SEARCH_PROMPTS,
+  ...SEARCH_PROMPTS,
+  ...EMAIL_WARMUP_PROMPTS,
+  ...VENUE_REPUTATION_PROMPTS,
 ];
 
 export const CODE_PROMPT_BY_KEY = new Map(CODE_PROMPTS.map((p) => [p.key, p]));

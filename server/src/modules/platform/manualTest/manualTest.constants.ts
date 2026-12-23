@@ -60,6 +60,9 @@ export const MANUAL_TEST_LIMITS = {
   richTextMax: 50_000,
   stepsMax: 100,
   stepTextMax: 1000,
+  /** Pictures and screen recordings attached to one case. */
+  attachmentsMax: 10,
+  attachmentUrlMax: 2000,
   labelsMax: 20,
   labelMax: 40,
   columnNameMax: 40,

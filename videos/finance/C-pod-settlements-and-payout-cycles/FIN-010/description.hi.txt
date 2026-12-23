@@ -1,0 +1,17 @@
+Pod Settlement Detail और पाँच-पंक्ति स्प्लिट
+
+एक pod की settlement पेज साबित करता है कि pod का हर रुपया कहाँ गया। इस वीडियो में Settled चिप, Frozen snapshot बैज, bookings और Customer paid लाइन, और पाँच पंक्तियाँ दिखाई गई हैं: Host Earning, Venue Take, Club Admin Take, Duncit Commission and Fees और Govt Charges (GST)। यह भी बताया गया है कि GST टैक्स है और Duncit का पैसा नहीं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:36 कौन इस्तेमाल करता है
+0:48 आप क्या कर सकते हैं
+1:31 MCP से कैसे करें
+1:50 समापन
+
+MCP tools: pods_money_split (सिर्फ़ पढ़ना), finance_pod_finance_breakdown (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Explain where the money of pod "<title>" goes in the five rows and say if it is reconciled."
+
+#Duncit #Finance #podsettlement #earningssplit #GST #frozensnapshot #MCP

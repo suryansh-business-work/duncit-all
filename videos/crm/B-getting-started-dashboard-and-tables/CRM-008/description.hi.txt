@@ -1,0 +1,17 @@
+डैशबोर्ड: रेंज फ़िल्टर और KPI टाइल
+
+CRM Dashboard आपके चुने हुए समय के लिए Venue और Host leads का होम पेज ओवरव्यू है। आप रेंज को This week, This year और All time में बदलेंगे, पाँच टाइल (Venue leads, Host leads, Total leads, Won percent और Services offered) पढ़ेंगे, और देखेंगे कि stage और priority चार्ट फ़िल्टर के साथ कैसे बदलते हैं। अंत में वह read-only MCP प्रॉम्प्ट है जो यही सवाल एक वाक्य में हल कर देता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:40 आप क्या कर सकते हैं
+1:44 MCP से कैसे करें
+2:03 समापन
+
+MCP tools: crm_venue_leads (सिर्फ़ पढ़ना), crm_host_leads (सिर्फ़ पढ़ना), crm_crm_leads_dashboard (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "How many venue and host leads do we have this month and how many are won?"
+
+#Duncit #CRM #dashboard #KPItiles #rangefilter #conversion #MCP #gettingstarted

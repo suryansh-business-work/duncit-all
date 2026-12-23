@@ -1,0 +1,168 @@
+{
+  "id": "CRM-032",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "लीड के अंदर (डिटेल पेज)"
+  },
+  "order": 20,
+  "language": "hi",
+  "summary": "लीड मीडिया गैलरी और उसकी सीमाएँ कैसे काम करती हैं, और मीडिया के MCP tool।",
+  "covers": [
+    {
+      "topic": "मीडिया गैलरी",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Logos और Images ग्रुप",
+      "start": 27.2,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "सीमा और फ़ॉर्मेट",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: लीड का मीडिया",
+      "start": 54,
+      "time": "0:54",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 71.23,
+  "title": "लोगो और इमेज टैब",
+  "description": "लीड की मीडिया गैलरी: Logos 0 of 10 और Images 0 of 50, अपलोड करते ही सेव। खाली दिखाई गई; कुछ अपलोड नहीं किया गया।",
+  "labels": [
+    "CRM",
+    "Logos",
+    "Images",
+    "media",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.75,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.06,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 26.87,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 53.75,
+      "time": "0:53",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 65.28,
+      "time": "1:05",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_lead_media",
+      "mode": "R"
+    },
+    {
+      "name": "crm_add_crm_lead_media",
+      "mode": "W"
+    },
+    {
+      "name": "crm_update_crm_lead_media",
+      "mode": "W"
+    },
+    {
+      "name": "crm_delete_crm_lead_media",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List the media of this lead.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-032.hi.1080p.mp4",
+    "CRM-032.hi.720p.mp4",
+    "CRM-032.hi.480p.mp4",
+    "CRM-032.hi.360p.mp4",
+    "CRM-032.hi.srt",
+    "CRM-032.hi.vtt",
+    "CRM-032.hi.transcript.txt",
+    "CRM-032.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-032.hi.1080p.mp4",
+      "bytes": 10008560
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-032.hi.720p.mp4",
+      "bytes": 4590637
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-032.hi.480p.mp4",
+      "bytes": 2489016
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-032.hi.360p.mp4",
+      "bytes": 1594981
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0: anchor \"lead\" not found in the hi narration",
+      "s04#0: anchor \"Logos & Images\" not found in the hi narration",
+      "s05#0: anchor \"Upload images\" not found in the hi narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T04:54:28.112Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

@@ -1,0 +1,118 @@
+1
+00:00:05,853 --> 00:00:08,628
+This is the first of two flagship prompts.
+
+2
+00:00:09,291 --> 00:00:14,383
+You tell your AI assistant to find new
+leads, it searches the ones you already
+
+3
+00:00:14,403 --> 00:00:19,633
+have, discovers new public ones,
+and queues them here, in Lead Research,
+
+4
+00:00:19,653 --> 00:00:20,891
+for you to review.
+
+5
+00:00:21,690 --> 00:00:22,903
+Why this way?
+
+6
+00:00:23,553 --> 00:00:26,215
+New leads never go straight into the CRM.
+
+7
+00:00:26,678 --> 00:00:31,178
+Each one arrives with a quality score and
+source links, so you decide.
+
+8
+00:00:31,975 --> 00:00:33,275
+Who uses it?
+
+9
+00:00:33,863 --> 00:00:39,043
+Sales and onboarding people looking for
+venues, hosts, creators or communities in
+
+10
+00:00:39,063 --> 00:00:39,963
+a city.
+
+11
+00:00:40,595 --> 00:00:43,058
+The Review queue lists what was found.
+
+12
+00:00:43,733 --> 00:00:48,100
+Each row shows the lead type,
+a quality score with a word like Good or
+
+13
+00:00:48,120 --> 00:00:52,345
+Excellent, a Qualified label,
+the city, and the origin.
+
+14
+00:00:52,995 --> 00:00:56,858
+AI assistant means it came from an MCP
+prompt.
+
+15
+00:00:57,520 --> 00:01:00,258
+Status tells you if it is already added.
+
+16
+00:01:01,051 --> 00:01:03,739
+Open Discoveries to see each search.
+
+17
+00:01:04,451 --> 00:01:09,881
+A card shows how many leads were found,
+queued, refused or already queued,
+
+18
+00:01:09,901 --> 00:01:11,926
+and how many searches ran.
+
+19
+00:01:12,589 --> 00:01:16,576
+Show candidates lists them,
+Run again repeats the search.
+
+20
+00:01:17,264 --> 00:01:20,964
+If a search cannot run,
+the warning box says why.
+
+21
+00:01:21,764 --> 00:01:27,302
+With MCP, say: search twenty Venue Leads
+in Gomti Nagar above sixty.
+
+22
+00:01:27,977 --> 00:01:33,169
+The assistant searches your CRM,
+discovers new ones, checks the job,
+
+23
+00:01:33,189 --> 00:01:36,264
+saves the candidates and records the
+evidence.
+
+24
+00:01:36,914 --> 00:01:42,802
+Only add_qualified_leads puts them in the
+CRM, and only after you say yes.
+
+25
+00:01:44,612 --> 00:01:50,262
+Next, the second flagship prompt:
+a morning CRM briefing in one question.
+
+26
+00:01:50,937 --> 00:01:52,375
+Thanks for watching.

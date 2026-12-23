@@ -1,0 +1,17 @@
+The Tickets list: filters, sort, search
+
+The Tickets list is the queue of every written support request, whether it came from the app, the website, a mailbox or the store. You see the columns, the source chips, the four statuses, the priority order, search, filters and the column chooser.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:29 Who uses it
+0:38 What you can do
+1:26 Do it with MCP
+1:42 Outro
+
+MCP tools: support_tickets (read-only), support_ticket (read-only)
+Sample prompt: "Show open tickets, High priority first, from the Mailbox source."
+
+#Duncit #Support #tickets #queue #filters #priority #search

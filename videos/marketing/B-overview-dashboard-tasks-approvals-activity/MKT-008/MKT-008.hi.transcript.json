@@ -1,0 +1,63 @@
+{
+  "id": "MKT-008",
+  "lang": "hi",
+  "duration": 112.92,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.59,
+      "text": "KPI cards के नीचे Dashboard charts और breakdowns में बदल जाता है: चीज़ें दिन-ब-दिन कैसे बदलीं, और कहाँ से आईं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.24,
+      "end": 28.18,
+      "text": "क्यों? एक अकेला आँकड़ा पूरी तस्वीर छिपा देता है। Charts उछाल या गिरावट दिखाते हैं, और breakdowns बताते हैं कि किस link, देश या नेटवर्क की वजह से।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.84,
+      "end": 33.46,
+      "text": "यह हफ़्ते के review का पेज है, managers और team leads के लिए।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.11,
+      "end": 45.59,
+      "text": "पहला chart हर दिन का engagement, नई leads और link clicks दिखाता है, और पूरे पेज के लिए Open analytics है। Clicks over time तीस दिनों को bars में दिखाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.25,
+      "end": 65.63,
+      "text": "Busiest links आपके short links को clicks के हिसाब से रखता है, और Recent campaigns opens और clicks दिखाता है, View all के साथ। नीचे, clicks कहाँ से आए, देश, और क्या सेट है: active short links, saved audience lists, scheduled और failed campaigns।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 66.29,
+      "end": 84.18,
+      "text": "सबसे नीचे नेटवर्क के हिसाब से engagement और automation runs, पूरे हुए या failed। ऊपर वापस, Customise layout से आप cards को खींचकर छोटा बड़ा कर सकते हैं, और layout आपके लिए याद रहता है। Download बोर्ड को सेव करता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 84.84,
+      "end": 103.89,
+      "text": "MCP से पूछिए: सात और तीस दिन के dashboard clicks की तुलना करो। असिस्टेंट marketing_marketing_dashboard दो बार चलाता है, days सात और तीस के साथ। यह सिर्फ़ पढ़ता है। Layout स्क्रीन की पसंद है, इसलिए कोई tool उसे नहीं बदलता।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 105.55,
+      "end": 112.02,
+      "text": "अगले वीडियो में My Tasks और alert bell: मेरे लिए क्या pending है। धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "FIN-016",
+  "lang": "en",
+  "duration": 107.66,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 20.15,
+      "text": "This is User Payout Cycles. It is a table of people who can withdraw money, with the schedule that applies to each of them. For privacy, every name, contact and account is blurred in this video."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.8,
+      "end": 32.71,
+      "text": "Why does it exist? Most people follow the default cycle, but some have an exception. This view shows the exceptions, and who is actually ready to be paid."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 33.36,
+      "end": 41.2,
+      "text": "Finance managers and analysts look at it. Only a finance manager can open a row to change a cycle."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.86,
+      "end": 82.2,
+      "text": "At the top, an alert says bank checks and payouts are not set up yet, and tells you which value to add in the Tech portal. Below it, the count shows how many people are listed. Then the columns. Role says host, venue owner or club admin. Payout cycle says whether the person follows the default or has their own. Next due is the next payout date. Balance is what is waiting. The one rupee check tells you if the bank account passed its test. Account is masked, and Finance note holds the reason for any exception."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 82.86,
+      "end": 99.67,
+      "text": "The MCP way: ask Claude to list the users whose payout cycle differs from the default, with their next payout date. It runs finance_user_payout_cycles_table, read only, and respects the same access rules as this screen."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 101.33,
+      "end": 106.76,
+      "text": "Next, Change one person's payout cycle. Thanks for watching."
+    }
+  ]
+}

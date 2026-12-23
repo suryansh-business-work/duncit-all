@@ -12,6 +12,14 @@ export const websiteExperienceTypeDefs = /* GraphQL */ `
     OCCASION
   }
 
+  "Who a website figure is about: a campaign, an occasion, or a Website portal banner."
+  enum WebsiteExperienceEventKind {
+    CAMPAIGN
+    OCCASION
+    "A Website portal banner (a top strip or a page banner)."
+    BANNER
+  }
+
   "Worked out from what a person decided and the clock."
   enum WebsiteExperienceStatus {
     "Never published. Nobody outside sees it."
@@ -52,6 +60,12 @@ export const websiteExperienceTypeDefs = /* GraphQL */ `
     STICKY_BOTTOM
     "A page of its own."
     PAGE
+    "Website portal Banners: below the header of any page."
+    PAGE_TOP
+    "Website portal Banners: between the sections of any page."
+    PAGE_MIDDLE
+    "Website portal Banners: above the footer of any page."
+    PAGE_BOTTOM
   }
 
   enum WebsiteExperienceDevice {
@@ -606,7 +620,7 @@ export const websiteExperienceTypeDefs = /* GraphQL */ `
 
   input WebsiteExperienceEventInput {
     type: WebsiteExperienceEventType!
-    kind: WebsiteExperienceKind!
+    kind: WebsiteExperienceEventKind!
     entity_id: ID!
     component_id: String!
     variant: String

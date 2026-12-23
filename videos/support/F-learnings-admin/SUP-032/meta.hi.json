@@ -1,0 +1,164 @@
+{
+  "id": "SUP-032",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "सेव हुई Learning को उसकी row से edit या delete किया जा सकता है। आप देखेंगे कि Edit और Delete icons कहाँ हैं, क्या बदला जा सकता है, और delete से पहले दूसरी बार क्यों सोचना चाहिए।",
+  "covers": [
+    {
+      "topic": "Row actions on a Learning",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: fix, refresh or retire a video",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 25,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Edit dialog; limits not re-checked for saved videos",
+      "start": 33.2,
+      "time": "0:33",
+      "seg": "s04"
+    },
+    {
+      "topic": "Delete asks to confirm; Draft is the safer choice",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_update_tutorial, support_delete_tutorial",
+      "start": 64.6,
+      "time": "1:04",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 86.87,
+  "title": "Learning edit और delete",
+  "description": "सेव हुई Learning को उसकी row से edit या delete किया जा सकता है। आप देखेंगे कि Edit और Delete icons कहाँ हैं, क्या बदला जा सकता है, और delete से पहले दूसरी बार क्यों सोचना चाहिए।",
+  "labels": [
+    "Support",
+    "Learnings",
+    "edit learning",
+    "delete learning"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.37,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.74,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 32.87,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 64.26,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 81.98,
+      "time": "1:21",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_update_tutorial",
+      "mode": "W"
+    },
+    {
+      "name": "support_delete_tutorial",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Rename Learning <id>. Then delete Learning <id2> (ask me first).",
+  "mcp_confirm_shown": true,
+  "files": [
+    "SUP-032.hi.1080p.mp4",
+    "SUP-032.hi.720p.mp4",
+    "SUP-032.hi.480p.mp4",
+    "SUP-032.hi.360p.mp4",
+    "SUP-032.hi.srt",
+    "SUP-032.hi.vtt",
+    "SUP-032.hi.transcript.txt",
+    "SUP-032.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-032.hi.1080p.mp4",
+      "bytes": 11833094
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-032.hi.720p.mp4",
+      "bytes": 5532572
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-032.hi.480p.mp4",
+      "bytes": 3124447
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-032.hi.360p.mp4",
+      "bytes": 2035446
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:30:28.123Z",
+  "playlist_dir": "F-learnings-admin",
+  "needs_decision": "No Learning was edited or deleted: they are live videos that members watch. The row and the menu are shown only."
+}

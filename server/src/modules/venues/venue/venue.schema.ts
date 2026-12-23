@@ -572,7 +572,7 @@ export const venueTypeDefs = /* GraphQL */ `
     venue_no: String
     status: VenueStatus!
     is_active: Boolean!
-    "Count of live (non-deleted) pods hosted at this venue (resolved)."
+    "Every pod booked at this venue that is not cancelled or a test event, whatever its stage. NOT the events held: use venuePodsSummary.events_conducted."
     pod_count: Int!
     reviewer_notes: String!
     submitted_at: String
@@ -744,6 +744,8 @@ export const venueTypeDefs = /* GraphQL */ `
     venue_name: String!
     bucket: VenuePodBucket!
     is_active: Boolean!
+    "Marked as a test event by staff; the summary leaves it out."
+    is_test: Boolean!
     completed_at: String
     "Set when the pod was cancelled (soft-deleted)."
     cancelled_at: String
@@ -758,8 +760,14 @@ export const venueTypeDefs = /* GraphQL */ `
     total: Int!
     upcoming: Int!
     ongoing: Int!
+    "Over: past its end, or completed."
     completed: Int!
     cancelled: Int!
+    """
+    Events really completed (submitted by the host or settled by Finance). A pod
+    whose end time merely passed is in completed but not here.
+    """
+    events_conducted: Int!
     total_spots: Int!
     filled_spots: Int!
     total_attendees: Int!

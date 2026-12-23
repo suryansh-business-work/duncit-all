@@ -1,0 +1,166 @@
+{
+  "id": "CRM-017",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "लीड लिस्ट और रिकॉर्ड"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "New Venue Lead फ़ॉर्म के सेक्शन 5 से 15 और Create बटन।",
+  "covers": [
+    {
+      "topic": "फ़ॉर्म का दूसरा हिस्सा",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "5. Availability, 6. Commercial, 7. Amenities",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "8. Media, 9. Website, 10. Social, 11. Services",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "12 से 15: linked hosts, logo, custom fields, tracking",
+      "start": 55,
+      "time": "0:55",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: फ़ॉर्म की फ़ील्ड",
+      "start": 74.2,
+      "time": "1:14",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 100.17,
+  "title": "वेन्यू लीड जोड़ें (2/2): अवेलेबिलिटी से ट्रैकिंग तक",
+  "description": "New Venue Lead फ़ॉर्म का दूसरा हिस्सा: 5. Availability, 6. Commercial, 7. Amenities, 8. Media, 9. Website, 10. Social, 11. Services Offered, 12. Linked Host Leads, 13. Logo & Tags, 14. Custom Fields और 15. Internal Lead Tracking, और Create व Create & Continue बटन। फ़ॉर्म ख़ाली दिखाया गया है; कुछ टाइप या बनाया नहीं गया।",
+  "labels": [
+    "CRM",
+    "Venue Leads",
+    "form",
+    "availability",
+    "commercial",
+    "amenities",
+    "media",
+    "tracking",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.62,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.01,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.26,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 73.95,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 92.28,
+      "time": "1:32",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_create_venue_lead",
+      "mode": "W"
+    },
+    {
+      "name": "crm_crm_dynamic_fields",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which extra fields can a venue lead have, and which are required?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-017.hi.1080p.mp4",
+    "CRM-017.hi.720p.mp4",
+    "CRM-017.hi.480p.mp4",
+    "CRM-017.hi.360p.mp4",
+    "CRM-017.hi.srt",
+    "CRM-017.hi.vtt",
+    "CRM-017.hi.transcript.txt",
+    "CRM-017.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-017.hi.1080p.mp4",
+      "bytes": 16818896
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-017.hi.720p.mp4",
+      "bytes": 6928688
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-017.hi.480p.mp4",
+      "bytes": 3725379
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-017.hi.360p.mp4",
+      "bytes": 2357014
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. The form is opened empty and the Create buttons are only pointed at. The section names are the ones on the live form (the plan said Branding for 13. Logo & Tags)."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:38:58.692Z",
+  "playlist_dir": "C-lead-lists-and-records"
+}

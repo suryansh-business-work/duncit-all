@@ -1,0 +1,63 @@
+{
+  "id": "SUP-008",
+  "lang": "en",
+  "duration": 113.82,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.42,
+      "text": "This is the SOS Alerts list. Every time a member presses the emergency button at a pod, a row appears here with the alert ID, the member, the pod, the phone number and the status."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.08,
+      "end": 30.15,
+      "text": "An SOS is time critical. So the queue shows the status and the age of every alert at a glance, and the newest alert is always at the top."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.8,
+      "end": 42.62,
+      "text": "Every agent, manager and super admin can open it. When a new alert arrives, the table refreshes by itself and plays a beep, so nobody has to keep reloading."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 43.28,
+      "end": 57.86,
+      "text": "Read the columns: ID, User, Pod, Phone, Status and Raised. Status is Active, Acknowledged or Resolved. Names and phone numbers are blurred in this video to protect members."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 58.52,
+      "end": 73.07,
+      "text": "Use the search box to find an alert by its message or phone number. Use the filter icons to narrow by ID, phone, status or date. Here I search for the word Test, then clear it."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 73.73,
+      "end": 87.91,
+      "text": "Click a column title to sort. The table starts sorted by newest first. A row click opens the alert, which the next video covers. The column button lets you hide or show columns."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 88.57,
+      "end": 107.52,
+      "text": "With MCP, ask your assistant: list SOS alerts raised today with status Active. It calls pods bouncer sos alerts, a read-only tool, so nothing changes. SOS tools live in the pods category but are served on the Support connector."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 109.22,
+      "end": 110.8,
+      "text": "Thanks for watching."
+    }
+  ]
+}

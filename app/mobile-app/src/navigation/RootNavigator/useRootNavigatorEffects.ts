@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import { reportJourneyStep } from '@/services/short-link-attribution';
 import { consumePendingBooking } from '../pendingBooking';
+import { consumePendingVenueFeedback } from '../pendingVenueFeedback';
 import { navigationRef } from '../navigationRef';
 
 /** Short-link journey reports and the parked-booking replay, keyed on the
@@ -35,6 +36,11 @@ export function useRootNavigatorEffects(token: string | null, surveyCompleted: b
     const bookingId = consumePendingBooking();
     if (bookingId) {
       navigationRef.navigate('Booking', { bookingId });
+    }
+    // A review link's "Give Duncit feedback", pressed signed out.
+    const venueId = consumePendingVenueFeedback();
+    if (venueId) {
+      navigationRef.navigate('VenueFeedback', { venueId });
     }
   }, [token, surveyCompleted]);
 }

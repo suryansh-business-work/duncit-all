@@ -51,6 +51,15 @@ describe('entityReaders', () => {
     const others = ANALYTICS_ENTITIES.filter((e) => e !== 'CONTACTS');
     for (const entity of others) expect(entityReaders(entity)).not.toContain('MARKETING_MANAGER');
   });
+
+  it('SUPPORT adds the Support Manager and Support Agent, and no other page adds the Support Manager', () => {
+    expect(entityReaders('SUPPORT')).toEqual(expect.arrayContaining(['SUPPORT_MANAGER', 'SUPPORT_USER']));
+    const others = ANALYTICS_ENTITIES.filter((e) => e !== 'SUPPORT');
+    for (const entity of others) expect(entityReaders(entity)).not.toContain('SUPPORT_MANAGER');
+    // The agent reads only the pages its console mounts: Support here, Users through Admin.
+    const agentPages = ANALYTICS_ENTITIES.filter((e) => entityReaders(e).includes('SUPPORT_USER'));
+    expect([...agentPages].sort((a, b) => a.localeCompare(b))).toEqual(['SUPPORT', 'USERS']);
+  });
 });
 
 describe('entityAnalytics resolver gate', () => {
@@ -59,6 +68,8 @@ describe('entityAnalytics resolver gate', () => {
     ['CONTACTS', 'MARKETING_MANAGER'],
     ['CONTACTS', 'ANALYTICS_MANAGER'],
     ['COMMUNICATIONS', 'SUPER_ADMIN'],
+    ['SUPPORT', 'SUPPORT_MANAGER'],
+    ['SUPPORT', 'SUPPORT_USER'],
   ] as const)('%s is served to %s, with the period passed through', async (entity, role) => {
     await expect(read(entity, [role])).resolves.toEqual({ entity: 'stub' });
     // Only the Users page is held to the reader's place; every other page reads unscoped (null).
@@ -71,6 +82,8 @@ describe('entityAnalytics resolver gate', () => {
     ['MARKETING', 'MARKETING_MANAGER'],
     ['USERS', 'COMMUNICATIONS_MANAGER'],
     ['CONTACTS', 'SUPPORT_USER'],
+    ['PODS', 'SUPPORT_MANAGER'],
+    ['SUPPORT', 'COMMUNICATIONS_MANAGER'],
   ] as const)('%s is refused to %s before anything is loaded', (entity, role) => {
     expect(codeOf(() => read(entity, [role]))).toBe('FORBIDDEN');
     expect(load).not.toHaveBeenCalled();

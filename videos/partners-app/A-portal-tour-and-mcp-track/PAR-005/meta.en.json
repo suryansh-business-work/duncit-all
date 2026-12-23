@@ -1,0 +1,159 @@
+{
+  "id": "PAR-005",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal tour and MCP track"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "A tour of Brand Studio at partners-app.duncit.com/ecomm-brand, where brand partners list, ship and settle their own products sold through Duncit pods. This is the Partner Brand side, not the ecomm.duncit.com store.",
+  "covers": [
+    {
+      "topic": "What Brand Studio is, and what it is not",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: list, ship and settle your products",
+      "start": 23.9,
+      "time": "0:23",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it: brand managers",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s03"
+    },
+    {
+      "topic": "Groups: Insights and Brands",
+      "start": 48,
+      "time": "0:48",
+      "seg": "s04"
+    },
+    {
+      "topic": "Groups: Orders and Finance; Your Brands",
+      "start": 58.2,
+      "time": "0:58",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: partner_brand_my_ecomm_brands",
+      "start": 72.7,
+      "time": "1:12",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 94.57,
+  "title": "Partner Brand Studio tour",
+  "description": "A tour of Brand Studio at partners-app.duncit.com/ecomm-brand, where brand partners list, ship and settle their own products sold through Duncit pods. This is the Partner Brand side, not the ecomm.duncit.com store.",
+  "labels": [
+    "Partners App",
+    "Partner Brand",
+    "Brand Studio",
+    "tour"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 23.56,
+      "time": "0:23",
+      "title": "Why it exists"
+    },
+    {
+      "start": 37.93,
+      "time": "0:37",
+      "title": "Who uses it"
+    },
+    {
+      "start": 47.73,
+      "time": "0:47",
+      "title": "What you can do"
+    },
+    {
+      "start": 72.36,
+      "time": "1:12",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 89.67,
+      "time": "1:29",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "partner_brand_my_ecomm_brands",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show my brands and their go-live status.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-005.en.1080p.mp4",
+    "PAR-005.en.720p.mp4",
+    "PAR-005.en.480p.mp4",
+    "PAR-005.en.360p.mp4",
+    "PAR-005.en.srt",
+    "PAR-005.en.vtt",
+    "PAR-005.en.transcript.txt",
+    "PAR-005.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-005.en.1080p.mp4",
+      "bytes": 10703017
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-005.en.720p.mp4",
+      "bytes": 5092381
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-005.en.480p.mp4",
+      "bytes": 2923186
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-005.en.360p.mp4",
+      "bytes": 1918261
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T09:38:39.638Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track"
+}

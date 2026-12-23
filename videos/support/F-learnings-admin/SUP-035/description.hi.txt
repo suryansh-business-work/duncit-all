@@ -1,0 +1,17 @@
+Insights, part 2: chart, top table, breakdowns
+
+Cards के नीचे Learning insights में दिन-दर-दिन का chart, हर video की एक row वाली table, और topic तथा language के breakdowns हैं। आप देखेंगे कि हर एक को कैसे पढ़ें और Figure box chart कैसे बदलता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:05 MCP से कैसे करें
+1:20 समापन
+
+MCP tools: support_tutorial_insights (सिर्फ़ पढ़ना), support_tutorials_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which language and topic get the most views in the last 28 days?"
+
+#Duncit #Support #Learnings #insights #chart #breakdown

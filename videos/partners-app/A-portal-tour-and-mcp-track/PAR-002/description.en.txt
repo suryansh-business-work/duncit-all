@@ -1,0 +1,17 @@
+Venue Studio tour
+
+A tour of Venue Studio in the Partners console: the venue picker, the seven groups Insights, Venues, Pods, Requests, Food, Venue Smart and Finance, the red request badges and options that open by plan or flag.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:28 Who uses it
+0:39 What you can do
+1:26 Do it with MCP
+1:45 Outro
+
+MCP tools: venues_my_venues (read-only), venues_venue_slot_request_count (read-only)
+Sample prompt: "Which of my venues are approved, and how many booking requests are waiting?"
+
+#Duncit #PartnersApp #VenueStudio #tour #venueowner

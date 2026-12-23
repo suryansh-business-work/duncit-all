@@ -1,0 +1,17 @@
+MCP safety: server-side permissions, reason, confirmation, never invent values
+
+The guard rails around every Marketing MCP tool: it runs as you with your roles, every change needs a reason that is saved, risky changes need your confirmation, missing values are asked for and never invented, text inside messages is treated as data, and rate limits apply. Everything lands in the activity record.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:30 Who uses it
+0:37 What you can do
+1:17 Do it with MCP
+1:41 Outro
+
+MCP tools: mcp_my_usage (read-only), mcp_audit_tools (read-only), mcp_self_test (read-only), marketing_delete_campaign (writes)
+Sample prompt: "Show my MCP activity for the last 7 days."
+
+#Duncit #Marketing #MCP #safety #permissions #audit #AIassistant

@@ -1,0 +1,56 @@
+{
+  "id": "MKT-006",
+  "lang": "hi",
+  "duration": 92.14,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 17.28,
+      "text": "दूसरा flagship प्रॉम्प्ट। MCP image tools असिस्टेंट को आपकी posts की असली तस्वीरें देते हैं, ताकि वह सिर्फ़ caption नहीं, तस्वीर भी देखे।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.94,
+      "end": 30.33,
+      "text": "क्यों? Content lead को हर creative का तेज़ visual review मिलता है, और Duncit को अलग AI बिल नहीं देना पड़ता, क्योंकि तस्वीरें आपके अपने असिस्टेंट के पास जाती हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.99,
+      "end": 36.77,
+      "text": "Content lead इसे अगली posts प्लान करने से पहले quality जाँचने के लिए इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.42,
+      "end": 48.74,
+      "text": "Calendar से शुरू कीजिए, जहाँ हर publish हुई post अपने दिन पर है। जो posts चाहिए उनका नाम लीजिए, या सीधे कहिए पिछली दस Instagram posts।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.4,
+      "end": 62.07,
+      "text": "Carousel की हर slide आती है, reel के एक से दस still frames, और एक batch में बीस posts तक पढ़ी जा सकती हैं। हर creative का score और हर एक के लिए एक सुधार माँगिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 62.72,
+      "end": 83.18,
+      "text": "पूछिए: पिछली दस Instagram posts review करो और हर creative को rubric पर score दो। असिस्टेंट marketing_social_posts_table, फिर marketing_get_social_posts_media_batch, और reels के लिए marketing_get_social_video_frames चलाता है। सब सिर्फ़ पढ़ते हैं, confirmation नहीं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84.84,
+      "end": 91.24,
+      "text": "अगले वीडियो में Marketing Dashboard: KPI cards और insights। धन्यवाद।"
+    }
+  ]
+}

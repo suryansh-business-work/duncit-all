@@ -1,0 +1,21 @@
+Member के लिए ticket बनाना
+SUP-013 · HI
+
+[0:05] यह क्या है
+Tickets page के ऊपर एक New Ticket बटन है। यह एक dialog खोलता है जिसमें subject, category, description और attachments होते हैं।
+
+[0:19] यह क्यों है
+जो member फ़ोन करता है या डेस्क पर आता है, उसकी request भी ट्रैक होनी चाहिए। Ticket बनाने से उस request को ID, status और history मिलती है।
+
+[0:30] कौन इस्तेमाल करता है
+फ़ोन call या walk-in request दर्ज करने वाला agent इसे इस्तेमाल करता है, और फिर वह ticket बाकी सभी की तरह उसी queue में चलता है।
+
+[0:40] आप क्या कर सकते हैं
+पहले Subject भरिए, फिर Category चुनिए। Description एक rich text box है जिसमें formatting bar है, और Improve with AI शब्दों को सँवार सकता है। Attach files से पाँच तक फ़ाइलें जुड़ सकती हैं।
+जब तक subject और description नहीं भरे जाते, Create बटन disabled रहता है, इसलिए खाली ticket नहीं बन सकता। मैं Cancel से dialog बंद करता हूँ, क्योंकि Create असली ticket जोड़ देगा।
+
+[1:10] MCP से कैसे करें
+MCP में support create ticket वही ticket बनाता है। इसे subject, category और description चाहिए, और एक reason भी। कुछ कम हो तो असिस्टेंट आपसे पूछता है। वह कभी खुद से values नहीं बनाता।
+
+[1:27] समापन
+देखने के लिए धन्यवाद।

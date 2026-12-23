@@ -1,0 +1,603 @@
+{
+ "portal": "finance",
+ "playlist": {
+  "letter": "G",
+  "name": "Pod Shop and Ecomm"
+ },
+ "videos": [
+  {
+   "id": "FIN-035",
+   "playlist": "G",
+   "order": 1,
+   "path": "G-pod-shop-and-ecomm/FIN-035",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Pod Shop: payment logs and order refunds",
+    "hi": "Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड"
+   },
+   "duration_seconds": {
+    "en": 106.9,
+    "hi": 110.13
+   },
+   "summary": {
+    "en": "Pod Shop is the product store inside Duncit pods. This video shows its Payment Logs (totals, checkout type, coins used, cash paid, refund state) and its Order Refunds (refunded to the original payment, coins refunded, manual payout needed). Pet-store payments are never listed here. Names and IDs are blurred.",
+    "hi": "Pod Shop Duncit pods के अंदर का प्रोडक्ट स्टोर है। इस वीडियो में इसके Payment Logs (टोटल, checkout type, इस्तेमाल हुए कॉइन, चुकाया हुआ कैश, refund की स्थिति) और Order Refunds (मूल पेमेंट पर refund, लौटाए कॉइन, manual payout की ज़रूरत) दिखाए गए हैं। Pet-store के पेमेंट यहाँ कभी नहीं आते। नाम और ID ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "pod shop",
+    "payment logs",
+    "order refunds",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_shop_payments_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_shop_order_refunds_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.66,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 32.63,
+      "time": "0:32",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.07,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 83.25,
+      "time": "1:23",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.32,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.55,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.18,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.39,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 85.61,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 102.71,
+      "time": "1:42",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Pod Shop money looks like",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why the shop is separate",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance and operations",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Payment logs, then order refunds",
+      "start": 38.4,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_shop_order_refunds_table",
+      "start": 83.6,
+      "time": "1:23",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Pod Shop का पैसा कैसा दिखता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "शॉप अलग क्यों",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance और operations",
+      "start": 33.5,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "पेमेंट लॉग, फिर ऑर्डर रिफंड",
+      "start": 39.7,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_shop_order_refunds_table",
+      "start": 85.9,
+      "time": "1:25",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-036",
+   "playlist": "G",
+   "order": 2,
+   "path": "G-pod-shop-and-ecomm/FIN-036",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Ecomm store: payment logs and order refunds",
+    "hi": "Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड"
+   },
+   "duration_seconds": {
+    "en": 106.57,
+    "hi": 108.57
+   },
+   "summary": {
+    "en": "Ecomm (Pet Store) is the pet store checkout. This video shows its Payment Logs, where the payment method is Prepaid or Cash on Delivery, and its Order Refunds, where pet-store refunds are not sent to Razorpay and Finance pays them back to the original method by hand. Pod Shop payments and Partner Brand orders are never listed here.",
+    "hi": "Ecomm (Pet Store) pet store का चेकआउट है। इस वीडियो में इसके Payment Logs दिखाए गए हैं, जहाँ payment method Prepaid या Cash on Delivery है, और इसके Order Refunds, जहाँ pet-store के refund Razorpay को नहीं भेजे जाते और Finance उन्हें मूल तरीके पर हाथ से लौटाता है। Pod Shop के पेमेंट और Partner Brand के ऑर्डर यहाँ कभी नहीं आते।"
+   },
+   "tags": [
+    "Finance",
+    "ecomm",
+    "pet store",
+    "COD",
+    "prepaid",
+    "order refunds",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_shop_payments_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_shop_order_refunds_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.88,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.88,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.76,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 79.51,
+      "time": "1:19",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.81,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.34,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.39,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 80.49,
+      "time": "1:20",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 101.99,
+      "time": "1:41",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Ecomm money looks like",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why the pet store is its own thing",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance staff",
+      "start": 31.2,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Payment method, then refunds",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_shop_order_refunds_table",
+      "start": 79.8,
+      "time": "1:19",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Ecomm का पैसा कैसा दिखता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Pet store अलग क्यों",
+      "start": 17.6,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance स्टाफ़",
+      "start": 29.7,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Payment method, फिर refund",
+      "start": 40.3,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_shop_order_refunds_table",
+      "start": 80.8,
+      "time": "1:20",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "What Pod Shop money looks like",
+   "language": "en",
+   "video": "FIN-035",
+   "title": "Pod Shop: payment logs and order refunds",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Why the shop is separate",
+   "language": "en",
+   "video": "FIN-035",
+   "title": "Pod Shop: payment logs and order refunds",
+   "start": 20,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Finance and operations",
+   "language": "en",
+   "video": "FIN-035",
+   "title": "Pod Shop: payment logs and order refunds",
+   "start": 32.9,
+   "time": "0:32",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Payment logs, then order refunds",
+   "language": "en",
+   "video": "FIN-035",
+   "title": "Pod Shop: payment logs and order refunds",
+   "start": 38.4,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "MCP: finance_shop_order_refunds_table",
+   "language": "en",
+   "video": "FIN-035",
+   "title": "Pod Shop: payment logs and order refunds",
+   "start": 83.6,
+   "time": "1:23",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Pod Shop का पैसा कैसा दिखता है",
+   "language": "hi",
+   "video": "FIN-035",
+   "title": "Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "शॉप अलग क्यों",
+   "language": "hi",
+   "video": "FIN-035",
+   "title": "Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Finance और operations",
+   "language": "hi",
+   "video": "FIN-035",
+   "title": "Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 33.5,
+   "time": "0:33",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "पेमेंट लॉग, फिर ऑर्डर रिफंड",
+   "language": "hi",
+   "video": "FIN-035",
+   "title": "Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 39.7,
+   "time": "0:39",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "MCP: finance_shop_order_refunds_table",
+   "language": "hi",
+   "video": "FIN-035",
+   "title": "Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 85.9,
+   "time": "1:25",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "What Ecomm money looks like",
+   "language": "en",
+   "video": "FIN-036",
+   "title": "Ecomm store: payment logs and order refunds",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Why the pet store is its own thing",
+   "language": "en",
+   "video": "FIN-036",
+   "title": "Ecomm store: payment logs and order refunds",
+   "start": 18.2,
+   "time": "0:18",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Finance staff",
+   "language": "en",
+   "video": "FIN-036",
+   "title": "Ecomm store: payment logs and order refunds",
+   "start": 31.2,
+   "time": "0:31",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Payment method, then refunds",
+   "language": "en",
+   "video": "FIN-036",
+   "title": "Ecomm store: payment logs and order refunds",
+   "start": 39.1,
+   "time": "0:39",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "MCP: finance_shop_order_refunds_table",
+   "language": "en",
+   "video": "FIN-036",
+   "title": "Ecomm store: payment logs and order refunds",
+   "start": 79.8,
+   "time": "1:19",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Ecomm का पैसा कैसा दिखता है",
+   "language": "hi",
+   "video": "FIN-036",
+   "title": "Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Pet store अलग क्यों",
+   "language": "hi",
+   "video": "FIN-036",
+   "title": "Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 17.6,
+   "time": "0:17",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Finance स्टाफ़",
+   "language": "hi",
+   "video": "FIN-036",
+   "title": "Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 29.7,
+   "time": "0:29",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "Payment method, फिर refund",
+   "language": "hi",
+   "video": "FIN-036",
+   "title": "Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 40.3,
+   "time": "0:40",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  },
+  {
+   "topic": "MCP: finance_shop_order_refunds_table",
+   "language": "hi",
+   "video": "FIN-036",
+   "title": "Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड",
+   "start": 80.8,
+   "time": "1:20",
+   "playlist": "G",
+   "playlist_name": "Pod Shop and Ecomm"
+  }
+ ]
+}

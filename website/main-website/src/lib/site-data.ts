@@ -14,7 +14,9 @@ import {
   type VenuePlanOffer,
 } from '@duncit/utils';
 import { urlConfigs } from '../config/url-configs';
+import { APP_VIDEOS, type AppVideo } from '../scripts/apps/queries';
 import { getTranslator } from './i18n';
+import { withSolutionPicture } from './venue-features';
 
 /** Build-time GraphQL helpers for the static site. Every call degrades to a
  * safe fallback so an unreachable API can never break a deploy; the site
@@ -177,7 +179,7 @@ export async function fetchSolutions(): Promise<SolutionItem[]> {
       }
     }
   `);
-  if (data?.publicWebsiteContent) return data.publicWebsiteContent;
+  if (data?.publicWebsiteContent) return data.publicWebsiteContent.map(withSolutionPicture);
   const { t } = await getTranslator();
   return [
     venueKitFallbackSolution({
@@ -187,6 +189,19 @@ export async function fetchSolutions(): Promise<SolutionItem[]> {
       cta_label: t('venueKit.page.planCta'),
     }),
   ];
+}
+
+/** How many of an app's Learning videos a solutions page plays; the rest are on the app's own page. */
+const EXPLAINER_VIDEO_LIMIT = 6;
+
+/**
+ * An app's published Learning videos (Apps portal > Learnings), with the query the
+ * app pages use. Empty when it has none or the API cannot be reached: the page then
+ * leaves its videos section out rather than showing an empty player.
+ */
+export async function fetchAppVideos(appId: string): Promise<AppVideo[]> {
+  const data = await gqlFetch<{ publicAppVideos: { rows: AppVideo[] } | null }>(APP_VIDEOS, { app_id: appId, page: 1, page_size: EXPLAINER_VIDEO_LIMIT });
+  return data?.publicAppVideos?.rows ?? [];
 }
 
 export type { SiteStudioApp };

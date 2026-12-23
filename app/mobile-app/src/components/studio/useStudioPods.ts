@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { ClubStudioPodsDocument, VenueStudioPodsDocument } from '@/graphql/studio-pods';
+import { useRefreshRegistration } from '@/components/PullToRefresh';
 import { graphqlRequest } from '@/services/graphql.client';
 import {
   EMPTY_STUDIO_FIGURES,
@@ -28,6 +29,7 @@ function toFigures(summary: StudioPodSummaryResult): StudioPodFiguresData {
     ongoing: summary.ongoing,
     completed: summary.completed,
     cancelled: summary.cancelled,
+    events_conducted: summary.events_conducted,
     total_spots: summary.total_spots,
     filled_spots: summary.filled_spots,
     total_attendees: summary.total_attendees,
@@ -73,6 +75,8 @@ function useStudioPodsSource(fetcher: () => Promise<StudioPodsPayload>): StudioP
   const [attempt, setAttempt] = useState(0);
 
   const refetch = useCallback(() => setAttempt((value) => value + 1), []);
+  // Pulling the screen down asks again, like every other studio reader.
+  useRefreshRegistration(refetch);
 
   useEffect(() => {
     let active = true;

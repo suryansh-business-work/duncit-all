@@ -1,0 +1,17 @@
+Learnings Settings, part 1: storage and upload rules
+
+The left side of Learning settings holds the rules every upload must follow. You see where videos are kept, the size limit, the allowed formats, the length range, and the three switches for vertical video, thumbnail and description.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:28 Who uses it
+0:35 What you can do
+1:13 Do it with MCP
+1:30 Outro
+
+MCP tools: support_tutorial_settings (read-only), support_update_tutorial_settings (writes)
+Sample prompt: "Show the Learnings upload rules. Do not change them."
+
+#Duncit #Support #Learnings #settings #storage #uploadrules

@@ -1,0 +1,56 @@
+{
+  "id": "SUP-041",
+  "lang": "en",
+  "duration": 90,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 20.82,
+      "text": "Reported Problems is the list of everything members report from the app. Each row has an ID, a category, what happened, who reported it, which platform it came from, a status, and whether the Slack alert was sent."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 21.47,
+      "end": 29.6,
+      "text": "Bugs and complaints reach Support with a screenshot and the device details, so they are triaged without asking the member for more."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.25,
+      "end": 37.44,
+      "text": "Agents triage the list every day. Names and the free text of each report are blurred in this video."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.1,
+      "end": 52.52,
+      "text": "Status is Open, In review, Resolved or Closed. The Slack column says Sent or Not sent, so you see if the team was alerted. The reported time is on the right, and the newest comes first."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53.17,
+      "end": 67.98,
+      "text": "Every column has a filter, and the search box finds a word. Use them to see, for example, only the open problems from Android. A click on a row opens the full report, which the next video covers."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 68.64,
+      "end": 83.75,
+      "text": "With MCP, pods reported problems table returns the same list. Ask for the open ones from Android in the last seven days. It only reads, and the tool name starts with pods though the page is in Support."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 85.4,
+      "end": 86.98,
+      "text": "Thanks for watching."
+    }
+  ]
+}

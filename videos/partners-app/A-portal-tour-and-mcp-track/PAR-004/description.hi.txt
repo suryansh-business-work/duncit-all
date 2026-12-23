@@ -1,0 +1,17 @@
+Club Admin Studio का टूर
+
+Club Admin Studio का टूर: Insights, Clubs, Requests और Finance, Your Clubs और उसके pods व hosts पेज, Pod Monitoring (AI) और Auto Pods।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:39 आप क्या कर सकते हैं
+1:16 MCP से कैसे करें
+1:31 समापन
+
+MCP tools: clubs_my_admin_clubs_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show my clubs with their followers and pods."
+
+#Duncit #PartnersApp #ClubAdminStudio #tour #clubadmin

@@ -1,0 +1,17 @@
+The Dashboard: six queue cards
+
+The Support Dashboard shows six live counts: Active SOS alerts, Pending callbacks, Open tickets, Open chats, New FAQ submissions and Learning views. You see what each card means, how a click jumps to its queue, and how the widgets can be arranged.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:33 Who uses it
+0:47 What you can do
+1:14 Do it with MCP
+1:26 Outro
+
+MCP tools: 
+Sample prompt: "No MCP tool for this feature"
+
+#Duncit #Support #dashboard #queues #SOS #tickets #chats #gettingstarted

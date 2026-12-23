@@ -1,0 +1,155 @@
+{
+  "id": "FIN-034",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Cancellations and refunds"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "User Refund Logs lists every refund paid back to a buyer, from the admin console, a cancelled pod, or a backout whose spot was filled. This video explains the columns: Refunded on, When, Customer, Description, Subtotal, Fee, GST, Total, Refund amount, Kind, Reason, Status, Razorpay refund and IDs. Names and IDs are blurred.",
+  "covers": [
+    {
+      "topic": "What the log is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "One record of money that went back",
+      "start": 19,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Accountants and finance staff",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Read the columns",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_user_refunds_table",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 95.53,
+  "title": "User Refund Logs",
+  "description": "User Refund Logs lists every refund paid back to a buyer, from the admin console, a cancelled pod, or a backout whose spot was filled. This video explains the columns: Refunded on, When, Customer, Description, Subtotal, Fee, GST, Total, Refund amount, Kind, Reason, Status, Razorpay refund and IDs. Names and IDs are blurred.",
+  "labels": [
+    "Finance",
+    "refund logs",
+    "refunds",
+    "razorpay",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.65,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 29.46,
+      "time": "0:29",
+      "title": "Who uses it"
+    },
+    {
+      "start": 38.18,
+      "time": "0:38",
+      "title": "What you can do"
+    },
+    {
+      "start": 75.5,
+      "time": "1:15",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 88.28,
+      "time": "1:28",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_user_refunds_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show refunds paid in the last 7 days with the total refunded.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-034.en.1080p.mp4",
+    "FIN-034.en.720p.mp4",
+    "FIN-034.en.480p.mp4",
+    "FIN-034.en.360p.mp4",
+    "FIN-034.en.srt",
+    "FIN-034.en.vtt",
+    "FIN-034.en.transcript.txt",
+    "FIN-034.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-034.en.1080p.mp4",
+      "bytes": 13143948
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-034.en.720p.mp4",
+      "bytes": 6320957
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-034.en.480p.mp4",
+      "bytes": 3487652
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-034.en.360p.mp4",
+      "bytes": 2225175
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:02:23.238Z",
+  "playlist_dir": "F-cancellations-and-refunds"
+}

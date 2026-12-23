@@ -1,0 +1,17 @@
+Flagship prompt 1: find new leads with AI, review, then add
+
+One sentence to your AI assistant searches the leads you already have, discovers new public ones and queues them in Lead Research for review. This video shows the Lead Research page (Review queue and Discoveries), what each column means, and the six MCP tools behind the prompt. Nothing reaches the CRM until you say yes. Names and contacts are blurred.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:21 Why it exists
+0:31 Who uses it
+0:40 What you can do
+1:21 Do it with MCP
+1:44 Outro
+
+MCP tools: search_crm_leads (read-only), discover_external_leads (writes), get_lead_search_job_status (read-only), save_lead_candidates (writes), verify_lead_evidence (writes), add_qualified_leads (writes)
+Sample prompt: "Search 20 Venue Leads in Gomti Nagar above 60."
+
+#Duncit #CRM #MCP #LeadResearch #discovery #reviewqueue #qualityscore #flagshipprompt #addqualifiedleads

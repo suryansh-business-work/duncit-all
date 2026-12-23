@@ -1,0 +1,56 @@
+{
+  "id": "CRM-022",
+  "lang": "en",
+  "duration": 84.33,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.36,
+      "text": "Host Leads is the list of people and groups who could run events on Duncit. It looks like Venue Leads, with a Type column in place of the venue details."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.02,
+      "end": 24.81,
+      "text": "Hosts are the supply side. They run the pods and events, so onboarding keeps their pipeline in its own list."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.46,
+      "end": 28.51,
+      "text": "Onboarding and sales working host leads."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.18,
+      "end": 47.52,
+      "text": "The columns are Host, Quality Score, Devices, Last activity, Type, email, city, status, priority and the follow-up date. Type tells you if the host is a person, an organisation or a community. Use its filter to narrow the list."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.17,
+      "end": 62.42,
+      "text": "The toolbar has Manage Services, Fill with AI, Template, Import and Export, then Nearby leads, Recalculate scores and New Host Lead. We only point at them here, and each gets its own video."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 63.07,
+      "end": 77,
+      "text": "With MCP, ask for your host leads in Delhi that are not yet contacted. The assistant reads the list with crm_host_leads and opens one lead with crm_host_lead. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 78.68,
+      "end": 83.43,
+      "text": "Next, how to add a host lead. Thanks for watching."
+    }
+  ]
+}

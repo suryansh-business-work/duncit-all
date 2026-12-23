@@ -44,6 +44,11 @@ describe('slackAlertSettings', () => {
     expect(slackAlertService.settings).toHaveBeenCalledWith('ONBOARDING');
   });
 
+  it.each(['SUPER_ADMIN', 'COMMUNICATIONS_MANAGER', 'ALL_VENUES_ACCESS', 'ONBOARDING_MANAGER', 'CITY_ADMIN'])('lets %s read Venues', async (role) => {
+    await expect(Query.slackAlertSettings({}, { portal: 'VENUES' }, ctx([role]))).resolves.toBe('settings');
+    expect(slackAlertService.settings).toHaveBeenCalledWith('VENUES');
+  });
+
   it.each([
     ['SUPPORT', 'FINANCE_MANAGER'],
     ['SUPPORT', 'USER'],
@@ -51,6 +56,9 @@ describe('slackAlertSettings', () => {
     ['FINANCE', 'TECH_MANAGER'],
     ['ONBOARDING', 'SUPPORT_MANAGER'],
     ['SUPPORT', 'ONBOARDING_MANAGER'],
+    ['VENUES', 'SUPPORT_MANAGER'],
+    ['VENUES', 'ALL_HOSTS_ACCESS'],
+    ['SUPPORT', 'ALL_VENUES_ACCESS'],
   ] as const)('refuses %s to %s', (portal, role) => {
     expect(() => Query.slackAlertSettings({}, { portal }, ctx([role]))).toThrow(forbidden);
     expect(slackAlertService.settings).not.toHaveBeenCalled();
@@ -88,6 +96,8 @@ describe('updateSlackAlertRoutes and sendSlackAlertTest', () => {
     ['FINANCE', 'COMMUNICATIONS_MANAGER'],
     ['FINANCE', 'FINANCE_MANAGER'],
     ['ONBOARDING', 'ONBOARDING_MANAGER'],
+    ['VENUES', 'ALL_VENUES_ACCESS'],
+    ['VENUES', 'COMMUNICATIONS_MANAGER'],
   ] as const)('lets %s be changed by %s, stamping the actor', async (portal, role) => {
     await expect(Mutation.updateSlackAlertRoutes({}, { portal, routes }, ctx([role]))).resolves.toBe('updated');
     expect(slackAlertService.update).toHaveBeenCalledWith(portal, routes, 'staff-7');
@@ -101,6 +111,8 @@ describe('updateSlackAlertRoutes and sendSlackAlertTest', () => {
     ['SUPPORT', 'FINANCE_MANAGER'],
     ['SUPPORT', 'USER'],
     ['ONBOARDING', 'FINANCE_MANAGER'],
+    ['VENUES', 'FINANCE_MANAGER'],
+    ['VENUES', 'USER'],
   ] as const)('refuses %s changes by %s', (portal, role) => {
     expect(() => Mutation.updateSlackAlertRoutes({}, { portal, routes }, ctx([role]))).toThrow(forbidden);
     expect(() => Mutation.sendSlackAlertTest({}, { portal, event: 'X' }, ctx([role]))).toThrow(forbidden);

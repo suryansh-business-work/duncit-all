@@ -1,0 +1,159 @@
+{
+  "id": "FIN-039",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out: विदड्रॉल, बैंक चेक, सेंड मनी, पेरोल"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "विड्रॉअल अप्रूव होने के बाद पेआउट बैंक तक जाता है। इस वीडियो में Payment, Razorpay payout और Bank reference कॉलम, स्टेटस के मतलब, और स्टेटस रिफ्रेश करने, फ़ेल पेआउट को retry करने या रिजेक्ट करने वाले row actions समझाए गए हैं। लाइव पोर्टल पर कुछ भी retry नहीं हुआ।",
+  "covers": [
+    {
+      "topic": "अप्रूवल के बाद पैसा कहाँ",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Finance स्टेटस क्यों देखता है",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance manager",
+      "start": 29.7,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "स्टेटस और row actions",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_retry_withdrawal_payout",
+      "start": 78.5,
+      "time": "1:18",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 105.4,
+  "title": "पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट",
+  "description": "विड्रॉअल अप्रूव होने के बाद पेआउट बैंक तक जाता है। इस वीडियो में Payment, Razorpay payout और Bank reference कॉलम, स्टेटस के मतलब, और स्टेटस रिफ्रेश करने, फ़ेल पेआउट को retry करने या रिजेक्ट करने वाले row actions समझाए गए हैं। लाइव पोर्टल पर कुछ भी retry नहीं हुआ।",
+  "labels": [
+    "Finance",
+    "withdrawals",
+    "payout status",
+    "retry",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.25,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29.44,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 36.19,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 78.18,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 100,
+      "time": "1:39",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_pod_withdrawals_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_retry_withdrawal_payout",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Which withdrawal payouts failed this week? Retry nothing until I confirm.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-039.hi.1080p.mp4",
+    "FIN-039.hi.720p.mp4",
+    "FIN-039.hi.480p.mp4",
+    "FIN-039.hi.360p.mp4",
+    "FIN-039.hi.srt",
+    "FIN-039.hi.vtt",
+    "FIN-039.hi.transcript.txt",
+    "FIN-039.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-039.hi.1080p.mp4",
+      "bytes": 9636068
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-039.hi.720p.mp4",
+      "bytes": 4855739
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-039.hi.480p.mp4",
+      "bytes": 2885867
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-039.hi.360p.mp4",
+      "bytes": 1933259
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No payout on production is pending or failed (payouts are not set up and the only one is Paid), so the Refresh, Retry and Reject row actions never appeared. They are explained by voice. Record on staging with a failed payout if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:02:47.532Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

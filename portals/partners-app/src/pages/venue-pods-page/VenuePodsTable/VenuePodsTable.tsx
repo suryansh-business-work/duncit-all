@@ -12,7 +12,7 @@ import {
   type VenuePodRow,
 } from '../queries';
 import { useTranslation } from '@duncit/shell';
-import { actionsColumn, BUCKET_OPTIONS, getRowId, renderBucket, renderPod } from './cells';
+import { actionsColumn, BUCKET_OPTIONS, getRowId, podCell, renderBucket } from './cells';
 
 interface Props {
   /** Every venuePods row; the table searches, filters, sorts and pages them in memory. */
@@ -48,7 +48,7 @@ export default function VenuePodsTable({
         flex: 1,
         minWidth: 200,
         type: 'text',
-        cellRenderer: renderPod,
+        cellRenderer: podCell(t),
         valueGetter: (row) => `${row.pod_title} ${row.host_names.join(' ')}`,
       },
       {
@@ -106,7 +106,7 @@ export default function VenuePodsTable({
       },
       actionsColumn(onCancel, onRequestChange, requestChangeLabel, t),
     ],
-    [onCancel, onRequestChange, requestChangeLabel],
+    [onCancel, onRequestChange, requestChangeLabel, t],
   );
 
   const fetchRows = useCallback(

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Stack, Typography } from '@mui/material';
+import { Dialog, DialogContent, DialogTitle, Stack, TextField, Typography } from '@mui/material';
 import { DuncitButton } from '@duncit/buttons';
-import { ConfirmProvider, NotifyProvider, useConfirm, useNotify } from '@duncit/dialogs';
+import { ConfirmProvider, FormDialogActions, NotifyProvider, useConfirm, useNotify } from '@duncit/dialogs';
 import { defineDemo, defineDemos } from '../types';
 
 interface ConfirmMock {
@@ -47,6 +47,43 @@ function ConfirmStage({ mock }: Readonly<{ mock: ConfirmMock }>) {
   );
 }
 
+interface FormMock {
+  title: string;
+  label: string;
+}
+
+/** A form dialog whose footer is FormDialogActions: Save submits the form, Cancel closes it. */
+function FormStage({ mock }: Readonly<{ mock: FormMock }>) {
+  const [open, setOpen] = useState(false);
+  const [saved, setSaved] = useState<string>('—');
+  const [value, setValue] = useState('');
+  return (
+    <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+      <DuncitButton variant="contained" onClick={() => setOpen(true)}>
+        {mock.title}
+      </DuncitButton>
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+        Saved: <strong>{saved}</strong>
+      </Typography>
+      <Dialog open={open} onClose={() => setOpen(false)} fullWidth maxWidth="xs">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            setSaved(value || '—');
+            setOpen(false);
+          }}
+        >
+          <DialogTitle>{mock.title}</DialogTitle>
+          <DialogContent>
+            <TextField fullWidth margin="dense" label={mock.label} value={value} onChange={(event) => setValue(event.target.value)} />
+          </DialogContent>
+          <FormDialogActions onCancel={() => setOpen(false)} />
+        </form>
+      </Dialog>
+    </Stack>
+  );
+}
+
 export default defineDemos('dialogs', [
   defineDemo<ConfirmMock>({
     id: 'confirm',
@@ -66,5 +103,12 @@ export default defineDemos('dialogs', [
         </ConfirmProvider>
       </NotifyProvider>
     ),
+  }),
+  defineDemo<FormMock>({
+    id: 'form-dialog-actions',
+    title: 'FormDialogActions — the Cancel + Save footer',
+    note: 'Open it, type a note and press Save: the footer submits the surrounding form, and Cancel closes without saving.',
+    mock: { title: 'Update the request', label: 'Note' },
+    render: (mock) => <FormStage mock={mock} />,
   }),
 ]);

@@ -1,0 +1,56 @@
+{
+  "id": "SUP-025",
+  "lang": "hi",
+  "duration": 81.03,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.87,
+      "text": "Partner FAQs दूसरी FAQ list है। इसमें partners के जवाब हैं, और वह topic के हिसाब से बँटी है: Venue, Host या Products।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.52,
+      "end": 25.84,
+      "text": "Venue के सवाल member से अलग होते हैं। अलग lists यह पक्का करती हैं कि हर audience वही जवाब पढ़े जो उसी के लिए लिखे गए हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.49,
+      "end": 33.58,
+      "text": "Support manager इसे सँभालता है। Partners इसे partner apps और partner website में पढ़ते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.23,
+      "end": 47.95,
+      "text": "Topic चुनने पर list बदल जाती है। Partner FAQ जोड़ना App FAQ जैसा ही है, बस topic ज़रूरी है और शुरुआत में Venue होता है। Edit और delete वही icons हैं जो पहले थे।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.62,
+      "end": 58.59,
+      "text": "ये text App FAQs से अलग हैं, इसलिए एक list बदलने से दूसरी नहीं बदलती। मैं यहाँ सिर्फ़ पढ़ता हूँ और कुछ नहीं बदलता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.25,
+      "end": 74.77,
+      "text": "MCP में support faqs table और support public partner faqs lists पढ़ते हैं। Support create faq नया FAQ जोड़ता है। असिस्टेंट पहले tool का description देखता है, ताकि topic और audience सही भरे जाएँ।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.43,
+      "end": 78.53,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

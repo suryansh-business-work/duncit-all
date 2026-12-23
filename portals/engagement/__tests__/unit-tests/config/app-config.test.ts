@@ -34,9 +34,9 @@ describe('Engagement app config', () => {
     expect((await loadConfig()).loginImage).toBe('https://example.com/login.jpg');
   });
 
-  it('is blank: the dashboard is its only screen and it lists no modules', async () => {
+  it('has the dashboard, the partner list and its settings, and lists no modules', async () => {
     const config = await loadConfig();
-    expect(config.nav.map((item) => item.to)).toEqual(['/']);
+    expect(config.nav.map((item) => item.to)).toEqual(['/', '/partners', '/settings']);
     expect(config.modules).toEqual([]);
   });
 

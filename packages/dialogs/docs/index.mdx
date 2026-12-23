@@ -220,6 +220,26 @@ api === useNotify();        // true  ← stable identity, safe in a useEffect de
 | `onClose` | `() => void` | no | — | Cancel/backdrop/escape handler. |
 | `onCancel` | `() => void` | no | — | Alias used only when `onClose` is absent. |
 
+### `FormDialogActions`
+
+The Cancel + Save footer of a form dialog. Save is `type="submit"`, so render it inside the `<form>` that wraps the dialog content.
+
+```tsx
+<Dialog open={open} onClose={onClose}>
+  <form onSubmit={handleSubmit(save)}>
+    <DialogContent>{/* fields */}</DialogContent>
+    <FormDialogActions onCancel={onClose} submitting={saving} />
+  </form>
+</Dialog>
+```
+
+| Prop | Type | Required | Default | Meaning |
+| --- | --- | --- | --- | --- |
+| `onCancel` | `() => void` | yes | — | Closes the dialog without saving. |
+| `submitting` | `boolean` | no | `false` | Disables both buttons and shows Save's spinner. |
+| `submitLabel` | `string` | no | `'Save'` | Save button label. |
+| `cancelLabel` | `string` | no | `'Cancel'` | Cancel button label. |
+
 ### `ConfirmProvider` / `useConfirm`
 
 | Export | Signature | Notes |

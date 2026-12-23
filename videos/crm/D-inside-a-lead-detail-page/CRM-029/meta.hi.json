@@ -1,0 +1,159 @@
+{
+  "id": "CRM-029",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "लीड के अंदर (डिटेल पेज)"
+  },
+  "order": 17,
+  "language": "hi",
+  "summary": "Change stage मेन्यू कैसे काम करता है और सिर्फ़-आगे का नियम, साथ में stage पढ़ने और बदलने के MCP tool।",
+  "covers": [
+    {
+      "topic": "स्टेज मेन्यू क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Change stage खोलना",
+      "start": 27.5,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "सिर्फ़ आगे",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: stage पढ़ना और बदलना",
+      "start": 49.8,
+      "time": "0:49",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 70.87,
+  "title": "लीड स्टेज सुरक्षित तरीके से बदलना",
+  "description": "लीड हीरो पर Change stage मेन्यू: यह स्टेज कैसे दिखाता है और लीड सिर्फ़ आगे क्यों बढ़ती है। मेन्यू खोला और बंद किया गया; production पर कोई स्टेज नहीं चुना गया।",
+  "labels": [
+    "CRM",
+    "Lead stage",
+    "Change stage",
+    "pipeline",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.25,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.11,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 27.21,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 49.51,
+      "time": "0:49",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 64.77,
+      "time": "1:04",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_lead_status",
+      "mode": "R"
+    },
+    {
+      "name": "crm_set_crm_lead_status",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Move this lead to Qualified.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-029.hi.1080p.mp4",
+    "CRM-029.hi.720p.mp4",
+    "CRM-029.hi.480p.mp4",
+    "CRM-029.hi.360p.mp4",
+    "CRM-029.hi.srt",
+    "CRM-029.hi.vtt",
+    "CRM-029.hi.transcript.txt",
+    "CRM-029.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-029.hi.1080p.mp4",
+      "bytes": 11229757
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-029.hi.720p.mp4",
+      "bytes": 5069110
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-029.hi.480p.mp4",
+      "bytes": 2730059
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-029.hi.360p.mp4",
+      "bytes": 1738076
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0: anchor \"lead\" not found in the hi narration",
+      "s05#0: anchor \"Change stage\" not found in the hi narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T04:10:33.312Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

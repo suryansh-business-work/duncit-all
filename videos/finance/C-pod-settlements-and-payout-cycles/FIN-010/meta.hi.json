@@ -1,0 +1,162 @@
+{
+  "id": "FIN-010",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "पॉड सेटलमेंट और पेआउट साइकल"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "एक pod की settlement पेज साबित करता है कि pod का हर रुपया कहाँ गया। इस वीडियो में Settled चिप, Frozen snapshot बैज, bookings और Customer paid लाइन, और पाँच पंक्तियाँ दिखाई गई हैं: Host Earning, Venue Take, Club Admin Take, Duncit Commission and Fees और Govt Charges (GST)। यह भी बताया गया है कि GST टैक्स है और Duncit का पैसा नहीं।",
+  "covers": [
+    {
+      "topic": "Settlement पेज क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "यह हर रुपये का हिसाब क्यों देता है",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s02"
+    },
+    {
+      "topic": "पैसों के सवाल कौन सुलझाता है",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s03"
+    },
+    {
+      "topic": "पाँचों पंक्तियाँ खोलिए",
+      "start": 48.3,
+      "time": "0:48",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: pods_money_split",
+      "start": 92,
+      "time": "1:32",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 117.2,
+  "title": "Pod Settlement Detail और पाँच-पंक्ति स्प्लिट",
+  "description": "एक pod की settlement पेज साबित करता है कि pod का हर रुपया कहाँ गया। इस वीडियो में Settled चिप, Frozen snapshot बैज, bookings और Customer paid लाइन, और पाँच पंक्तियाँ दिखाई गई हैं: Host Earning, Venue Take, Club Admin Take, Duncit Commission and Fees और Govt Charges (GST)। यह भी बताया गया है कि GST टैक्स है और Duncit का पैसा नहीं।",
+  "labels": [
+    "Finance",
+    "pod settlement",
+    "earnings split",
+    "GST",
+    "frozen snapshot",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.86,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 36.24,
+      "time": "0:36",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 48.05,
+      "time": "0:48",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 91.74,
+      "time": "1:31",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 110.75,
+      "time": "1:50",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_money_split",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_finance_breakdown",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Explain where the money of pod \"<title>\" goes in the five rows and say if it is reconciled.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-010.hi.1080p.mp4",
+    "FIN-010.hi.720p.mp4",
+    "FIN-010.hi.480p.mp4",
+    "FIN-010.hi.360p.mp4",
+    "FIN-010.hi.srt",
+    "FIN-010.hi.vtt",
+    "FIN-010.hi.transcript.txt",
+    "FIN-010.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-010.hi.1080p.mp4",
+      "bytes": 11117910
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-010.hi.720p.mp4",
+      "bytes": 5525629
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-010.hi.480p.mp4",
+      "bytes": 3297967
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-010.hi.360p.mp4",
+      "bytes": 2199124
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "Test pod shows a negative Host Earning and Venue Take above 100 percent; it is real test data on production and is used on purpose to show how the rows reconcile."
+  ],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T17:02:30.461Z",
+  "playlist_dir": "C-pod-settlements-and-payout-cycles"
+}

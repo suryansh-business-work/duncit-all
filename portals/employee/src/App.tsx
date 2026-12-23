@@ -9,6 +9,7 @@ import PayslipsPage, { PayslipDetailPage } from './pages/payslips';
 import LeavePage from './pages/leave';
 import CalendarPage from './pages/calendar';
 import BankAccountPage from './pages/bank-account';
+import { NotetakerConsole, NotetakerMeetingPage } from '@duncit/notetaker';
 import AppShell from './components/AppShell';
 import { getToken } from './lib/session';
 
@@ -31,6 +32,8 @@ export default function App() {
       <Route path="/leave" element={authed(<LeavePage />)} />
       <Route path="/leave/team" element={authed(<LeavePage />)} />
       <Route path="/calendar" element={authed(<CalendarPage />)} />
+      <Route path="/notetaker" element={authed(<NotetakerConsole source="EMPLOYEE" />)} />
+      <Route path="/notetaker/:id" element={authed(<NotetakerMeetingPage />)} />
       <Route path="/bank-account" element={authed(<BankAccountPage />)} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

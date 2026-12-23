@@ -1,0 +1,170 @@
+{
+  "id": "CRM-016",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "लीड लिस्ट और रिकॉर्ड"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "New Venue Lead फ़ॉर्म के सेक्शन 1 से 4 और ज़रूरी फ़ील्ड, और MCP create tool।",
+  "covers": [
+    {
+      "topic": "New Venue Lead फ़ॉर्म: यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "1. Venue Details और ज़रूरी फ़ील्ड",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "2. Location",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "3. Contacts और 4. Event Suitability",
+      "start": 60,
+      "time": "0:59",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: venue lead बनाना",
+      "start": 74.3,
+      "time": "1:14",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 100.97,
+  "title": "वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी",
+  "description": "नए Venue Lead फ़ॉर्म का पहला हिस्सा: 1. Venue Details, 2. Location, 3. Contacts और 4. Event Suitability। हर सेक्शन खुलता और बंद होता है, और तारे वाले फ़ील्ड ज़रूरी हैं। फ़ॉर्म ख़ाली दिखाया गया है; कुछ टाइप नहीं किया गया और कुछ बनाया नहीं गया।",
+  "labels": [
+    "CRM",
+    "Venue Leads",
+    "form",
+    "details",
+    "location",
+    "contacts",
+    "suitability",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.53,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.35,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 31.92,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 73.98,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 95.19,
+      "time": "1:35",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_create_venue_lead",
+      "mode": "W"
+    },
+    {
+      "name": "crm_crm_lead_config",
+      "mode": "R"
+    },
+    {
+      "name": "crm_crm_dynamic_fields",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Add a venue lead: Cafe Aroma, a cafe in Gomti Nagar, Lucknow, capacity 40 to 80.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-016.hi.1080p.mp4",
+    "CRM-016.hi.720p.mp4",
+    "CRM-016.hi.480p.mp4",
+    "CRM-016.hi.360p.mp4",
+    "CRM-016.hi.srt",
+    "CRM-016.hi.vtt",
+    "CRM-016.hi.transcript.txt",
+    "CRM-016.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-016.hi.1080p.mp4",
+      "bytes": 12117696
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-016.hi.720p.mp4",
+      "bytes": 5831299
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-016.hi.480p.mp4",
+      "bytes": 3370490
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-016.hi.360p.mp4",
+      "bytes": 2181462
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 12
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. The form is opened empty. Nothing is typed, so no draft, field error or record is created; field-level errors are described, not shown.",
+    "needs_decision: the plan shows a map pin and field errors. Showing them needs typing or Create on production, so they are described only."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:11:02.300Z",
+  "playlist_dir": "C-lead-lists-and-records"
+}

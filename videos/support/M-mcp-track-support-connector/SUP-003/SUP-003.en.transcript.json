@@ -1,0 +1,56 @@
+{
+  "id": "SUP-003",
+  "lang": "en",
+  "duration": 101.88,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.37,
+      "text": "An MCP connector lets Claude or ChatGPT work in the Support portal as you, with your own permissions. This Guide page in the Duncit MCP portal shows how to connect one."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.02,
+      "end": 31.05,
+      "text": "Instead of clicking through ten pages, an agent can ask in plain words: what is waiting in my queues? The assistant does the clicking for you, and every call is on record."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.71,
+      "end": 41.84,
+      "text": "Agents and managers use it. You need the MCP user role, and then the connector shows exactly the tools your account is allowed to use."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 42.5,
+      "end": 63.08,
+      "text": "The connector URLs card shows the gateway URL, which reaches every console you have, and one URL per console. Pick the tab for your app, Claude or ChatGPT, and follow the numbered steps: open Settings, Connectors, add a custom connector, paste the URL, and sign in when asked."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 63.73,
+      "end": 79.3,
+      "text": "The Connect page lists the exact URL for every console, including Support, with its tool count. The Connections page shows who has connected which app, and when it was last used. Those names are blurred here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 79.96,
+      "end": 95.62,
+      "text": "Your first prompt can be: who am I on this connector, and which Support tools can I use? The assistant calls mcp whoami to show your account and roles, and mcp list tools to list the tools. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 97.28,
+      "end": 98.86,
+      "text": "Thanks for watching."
+    }
+  ]
+}

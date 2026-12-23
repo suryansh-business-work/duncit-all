@@ -17,6 +17,7 @@ export const makeVenuePodRow = (over: Partial<VenuePodRow> = {}): VenuePodRow =>
   venue_name: 'Hall A',
   bucket: 'UPCOMING',
   is_active: true,
+  is_test: false,
   completed_at: null,
   cancelled_at: null,
   created_at: '2026-07-01T00:00:00.000Z',

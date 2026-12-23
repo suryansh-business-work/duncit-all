@@ -4,7 +4,9 @@ import {
   DEFAULT_TUTORIAL_OPTIONS,
   NO_TUTORIAL_FILTERS,
   TUTORIAL_CAPTION_LABEL_KEYS,
+  TUTORIAL_AUDIO_MAX_DRIFT_SEC,
   TUTORIAL_FILTER_PARAMS,
+  TUTORIAL_LANGUAGE_LABEL_KEYS,
   TUTORIAL_LANGUAGE_OPTIONS,
   TUTORIAL_PAGE_SIZE,
   TUTORIALS_PATH,
@@ -12,8 +14,12 @@ import {
   hasStartedTutorial,
   hasTutorialFilters,
   hasWatchedEnough,
+  isSameRecordingLength,
+  nextTutorialAudio,
   nextTutorialRating,
   parseTutorialFilters,
+  toTutorialAudioChoice,
+  tutorialAudio,
   tutorialFeedVariables,
   tutorialFilterParams,
   tutorialInsightFigures,
@@ -217,6 +223,47 @@ const item = (over: Partial<TutorialEngagement> = {}): TutorialEngagement => ({
   saved_by_me: false,
   helpful_by_me: null,
   ...over,
+});
+
+describe('the language a tutorial is heard in', () => {
+  const english = { language: 'en', video_url: 'en.mp4', audio_versions: [{ language: 'hi', video_url: 'hi.mp4' }] };
+
+  it('takes the first wanted language the video has', () => {
+    expect(tutorialAudio(english, ['hi', 'en'])).toEqual({ available: ['en', 'hi'], language: 'hi', video_url: 'hi.mp4' });
+    expect(tutorialAudio(english, [null, '', 'hi-IN'])).toMatchObject({ language: 'hi' });
+    expect(tutorialAudio(english, [null, '', 'en_GB', 'hi'])).toMatchObject({ language: 'en', video_url: 'en.mp4' });
+  });
+
+  it('falls back to the language it was recorded in', () => {
+    expect(tutorialAudio(english, [null, '', 'ta'])).toMatchObject({ language: 'en', video_url: 'en.mp4' });
+    expect(tutorialAudio({ language: 'hi', video_url: 'hi.mp4', audio_versions: [] }, ['en'])).toEqual({ available: ['hi'], language: 'hi', video_url: 'hi.mp4' });
+  });
+
+  it('plays the recording itself over a version saved under the same language', () => {
+    const twice = { ...english, audio_versions: [{ language: 'en', video_url: 'old.mp4' }] };
+    expect(tutorialAudio(twice, ['en'])).toEqual({ available: ['en'], language: 'en', video_url: 'en.mp4' });
+  });
+
+  it('steps through the languages and back to the first', () => {
+    expect(nextTutorialAudio({ available: ['en', 'hi'], language: 'en' })).toBe('hi');
+    expect(nextTutorialAudio({ available: ['en', 'hi'], language: 'hi' })).toBe('en');
+  });
+
+  it('reads a saved choice back, and nothing it does not know', () => {
+    expect(toTutorialAudioChoice('hi')).toBe('hi');
+    for (const junk of ['off', 'ta', null, 7]) expect(toTutorialAudioChoice(junk)).toBeNull();
+  });
+
+  it('names every language with a key', () => {
+    expect(TUTORIAL_LANGUAGE_LABEL_KEYS).toEqual({ en: 'mweb.tutorials.languageEnglish', hi: 'mweb.tutorials.languageHindi' });
+  });
+
+  it('holds two recordings to the same length, once both are known', () => {
+    expect(isSameRecordingLength(60, 60 + TUTORIAL_AUDIO_MAX_DRIFT_SEC)).toBe(true);
+    expect(isSameRecordingLength(60, 60 - TUTORIAL_AUDIO_MAX_DRIFT_SEC - 1)).toBe(false);
+    expect(isSameRecordingLength(0, 60)).toBe(true);
+    expect(isSameRecordingLength(60, 0)).toBe(true);
+  });
 });
 
 describe('playback', () => {

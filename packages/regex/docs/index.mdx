@@ -40,6 +40,7 @@ exports:
   - 'FSSAI_NUMBER'
   - 'BARCODE'
   - 'YOUTUBE_URL'
+  - 'GOOGLE_MEET_URL'
   - 'REFERRAL_CODE'
   - 'COUPON_CODE'
   - 'PHYSICAL_GIFT_CARD_NUMBER'
@@ -264,6 +265,7 @@ above holds for everything you can import.
 | `FSSAI_NUMBER` | `/^\d{14}$/` | `isFssaiNumber` | a venue's FSSAI licence number — 14 digits |
 | `BARCODE` | `/^[!-~]{1,64}$/` | `isBarcode` | a product's barcode value — `8901234567890`, `ABC-123`; 1–64 printable characters, no spaces |
 | `YOUTUBE_URL` | watch / shorts / embed / live / youtu.be link | `isYoutubeUrl` | group 1 = the 11-character video id |
+| `GOOGLE_MEET_URL` | `/^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}(\?[^\s#]*)?$/` | `isGoogleMeetUrl` | a Google Meet meeting link — `https://meet.google.com/abc-defg-hij`, optional `?authuser=0`; the only kind the note taker joins (mirrored by the server's notetaker input) |
 | `COUPON_CODE` | `/^[A-Z0-9][A-Z0-9_-]{2,29}$/` | `isCouponCode` | a coupon code as stored — `WELCOME10`, `DIWALI_2026`; 3–30 chars, upper case |
 | `PHYSICAL_GIFT_CARD_NUMBER` | `/^[1-9]\d{8}$/` | `isPhysicalGiftCardNumber` | a printed gift card's number — `123456789`; 9 digits, first 1–9. The pattern tests the digits-only value; the validator drops every non-digit first |
 | `PHYSICAL_GIFT_CARD_PASSCODE` | `/^\d{16}$/` | `isPhysicalGiftCardPasscode` | the passcode under a printed card's scratch panel — `1234-5678-9012-3456` as printed; 16 digits. Digits-only value, like the card number |

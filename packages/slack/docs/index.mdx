@@ -336,16 +336,16 @@ without a type per block kind. That means a typo in a hand-written block object 
 
 ## Slack alerts (`alerts.ts` and `./mui`)
 
-Support and Finance each pick one Slack channel per event. When a channel is picked, every new
+Support, Finance, Onboarding and Venues each pick one Slack channel per event. When a channel is picked, every new
 record of that kind is posted there with its details and a button that opens it in the portal
-(`support.duncit.com/sos/<id>`, `finance.duncit.com/payment-logs/<id>` and so on). Records are
+(`support.duncit.com/sos/<id>`, `finance.duncit.com/payment-logs/<id>`, `venues.duncit.com/plan-requests` and so on). Records are
 always saved first; Slack is only told.
 
 The root exports the framework-free half:
 
 | Export | What it is |
 | --- | --- |
-| `SUPPORT_ALERT_EVENTS`, `FINANCE_ALERT_EVENTS`, `ONBOARDING_ALERT_EVENTS`, `slackAlertEventsOf(portal)` | The six Support, thirteen Finance and two Onboarding (external and internal survey responses) events, in the order the settings list them. They mirror the GraphQL enum `SlackAlertEvent`. |
+| `SUPPORT_ALERT_EVENTS`, `FINANCE_ALERT_EVENTS`, `ONBOARDING_ALERT_EVENTS`, `VENUES_ALERT_EVENTS`, `slackAlertEventsOf(portal)` | The six Support, thirteen Finance, two Onboarding (external and internal survey responses) and one Venues (plan purchase requests from duncit.com) events, in the order the settings list them. They mirror the GraphQL enum `SlackAlertEvent`. |
 | `slackAlertChannelOptions(channels, savedRoute)` | The picker's channels. A saved channel the bot can no longer see stays at the top, so the picker never silently reads Off. |
 | `slackAlertDraft(events, routes)` | The saved channel of each event (`''` = Off): the form's starting values. |
 | `slackAlertChanges(events, draft, saved)` | Only the events whose channel changed, as the `updateSlackAlertRoutes` input. |
@@ -362,20 +362,23 @@ import { SlackAlertRouteCard } from '@duncit/slack/mui';
 
 // One queue's own settings page.
 <SlackAlertRouteCard portal="SUPPORT" events={['SUPPORT_REPORTED_PROBLEM']} />
+
+// Venues › Plan requests › Slack alerts: where a duncit.com plan request is posted.
+<SlackAlertRouteCard portal="VENUES" />
 ```
 
 The card is a React Hook Form + Zod form. A channel must be Off or one the bot listed; the server
 checks the same thing. It warns before anyone waits for an alert that never comes: Slack not
 connected, Slack unreachable, the bot not in the picked channel, or a saved channel that is gone.
 **Send test** posts a sample only to a saved channel. `canEdit` only hides controls: the server
-decides who may save (`SUPER_ADMIN`, `COMMUNICATIONS_MANAGER`, plus Support staff for Support or
-Finance managers for Finance).
+decides who may save (`SUPER_ADMIN`, `COMMUNICATIONS_MANAGER`, plus Support staff for Support,
+Finance managers for Finance, the onboarding manager for Onboarding and the Venues console team for Venues).
 
 Copy lives in the `slackAlerts.*` bundle of `@duncit/i18n`. The card layers it under the portal's
 own provider, so an admin translation still wins and no portal has to ship the keys itself.
 
 The operations are `gql` templates in `src/mui/queries.ts` (not built from SDL strings) so the MCP
-portal-parity test reads them as part of the Support and Finance consoles. Every Slack alert,
+portal-parity test reads them as part of the Support, Finance and Venues consoles. Every Slack alert,
 including ones Slack refused, is listed in the Communications portal under Slack › Slack logs.
 
 ## Coverage gate

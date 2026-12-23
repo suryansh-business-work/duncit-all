@@ -1,0 +1,21 @@
+MCP safety: permission, reason और confirmation
+SUP-004 · HI
+
+[0:05] यह क्या है
+MCP portal का Tools page हर वह tool दिखाता है जिसे AI app call कर सकता है, वह क्या करता है, उसकी category, risk, क्या उसे आपकी confirmation चाहिए, और क्या आप उसे इस्तेमाल कर सकते हैं।
+
+[0:20] यह क्यों है
+AI को कभी उस इंसान से ज़्यादा नहीं करना चाहिए जो sign in है, और कभी values नहीं गढ़नी चाहिए। यह server लागू करता है, screen नहीं, इसलिए बटन छिपाना कभी अकेली सुरक्षा नहीं होती।
+
+[0:34] कौन इस्तेमाल करता है
+हर agent को पहले write से पहले यह पता होना चाहिए। Managers इसे activity log में देखते हैं।
+
+[0:42] आप क्या कर सकते हैं
+चार नियम हैं। Permissions server पर sign in इंसान के लिए जाँची जाती हैं। हर write को एक reason चाहिए, जो log में सेव होता है। कुछ tools को साफ़ confirmation भी चाहिए, और असिस्टेंट को पहले आपसे पूछना होता है। और कोई value कम हो तो असिस्टेंट पूछता है, अंदाज़ा नहीं लगाता।
+Settings में kill switches हैं। Allow write tools एक साथ हर write रोक सकता है, जबकि पढ़ना चलता रहता है। Injection guard उन arguments को रोकता है जो छिपे निर्देश जैसे दिखते हैं। फिर Activity page हर call को दिए गए reason के साथ दिखाता है।
+
+[1:24] MCP से कैसे करें
+MCP से आज़माइए। असिस्टेंट से कहिए कि support delete faq के बारे में बताए। वह mcp describe tool चलाता है, और बताता है कि यह destructive है और इसे reason और confirmation चाहिए। Mcp my usage आपकी अपनी calls दिखाता है, और mcp audit tools tool descriptions जाँचता है।
+
+[1:48] समापन
+देखने के लिए धन्यवाद।

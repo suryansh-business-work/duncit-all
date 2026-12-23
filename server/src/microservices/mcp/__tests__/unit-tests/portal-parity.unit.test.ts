@@ -69,6 +69,9 @@ const APP_CHROME: ReadonlySet<string> = new Set([
   'MUTATION:setMyLocale',
   'MUTATION:updateMyProfile',
   'MUTATION:updateMyProfileVisibility',
+  // The header search: every record the person may open, and its AI mode.
+  'QUERY:globalSearch',
+  'QUERY:globalSearchAi',
   // Ask Duncit.
   'QUERY:agentAvailability',
   'QUERY:askBots',
@@ -99,7 +102,7 @@ const APP_CHROME: ReadonlySet<string> = new Set([
  */
 /** The verification trail table both Onboarding and admin mount (@duncit/verification/logs). */
 const VERIFICATION_LOGS = 'packages/verification/src/logs-mui';
-/** The Slack alerts card Support and Finance mount (@duncit/slack/mui). */
+/** The Slack alerts card Support, Finance and Venues mount (@duncit/slack/mui). */
 const SLACK_ALERTS = 'packages/slack/src/mui/queries.ts';
 /** The Learning editor Support's Learnings and the Website console's Apps › Learning videos both render. */
 const TUTORIAL_FORM = 'packages/tutorial-form/src';
@@ -110,6 +113,9 @@ const STRATEGIC = 'packages/strategic-network/src';
 const STRATEGIC_RESULTS = `${STRATEGIC}/queries.ts`;
 /** Its nearby lists: the Nearby tab of every lead on the CRM portal. */
 const STRATEGIC_NEARBY = `${STRATEGIC}/nearby`;
+
+// The Learning player (@duncit/shell): captions, play and watched, sent by the Partners app and the Learning console.
+const LEARNING_PLAYER = 'packages/shell/src/learning-player';
 
 const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; atLeast: number; chrome?: ReadonlySet<string> }> = [
   // A user's Chats tab is the CRM console's own section, mounted from its source.
@@ -127,6 +133,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   // The Duncit CRM app is the same console on a phone, so its operations count too.
   { connector: 'crm', sources: ['portals/crm/src', 'app/crm-app/src', STRATEGIC_NEARBY], atLeast: 150, chrome: APP_CHROME },
   { connector: 'ecomm-portal', sources: ['portals/ecomm-portal/src'], atLeast: 45 },
+  { connector: 'engagement', sources: ['portals/engagement/src'], atLeast: 13 },
   { connector: 'employee', sources: ['portals/employee/src'], atLeast: 12 },
   // Settings › Slack alerts mounts the card from @duncit/slack/mui.
   { connector: 'finance', sources: ['portals/finance/src', SLACK_ALERTS], atLeast: 50 },
@@ -134,6 +141,8 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'hosts', sources: ['portals/hosts/src', `${ENTITY_CONSOLES}/hosts`, STUDIO_FLAGS], atLeast: 5 },
   { connector: 'hr', sources: ['portals/hr/src'], atLeast: 30 },
   { connector: 'intel', sources: ['portals/intel/src', MODEL_PICKERS], atLeast: 25 },
+  // Staff-only Learnings: the portals list, the videos, their subtitles, a play and a watch.
+  { connector: 'learning', sources: ['portals/learning/src', LEARNING_PLAYER], atLeast: 5 },
   { connector: 'legal', sources: ['portals/legal/src'], atLeast: 25 },
   { connector: 'localization', sources: ['portals/localization/src'], atLeast: 5 },
   { connector: 'logs', sources: ['portals/logs/src'], atLeast: 1 },
@@ -143,7 +152,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'mcp', sources: ['portals/mcp/src'], atLeast: 6 },
   // Verification › Logs is the trail table from @duncit/verification/logs.
   { connector: 'onboarding', sources: ['portals/onboarding/src', VERIFICATION_LOGS, STRATEGIC], atLeast: 40 },
-  { connector: 'partners', sources: ['portals/partners-app/src', CLUB_WHATSAPP, CLUB_HOSTS], atLeast: 65 },
+  { connector: 'partners', sources: ['portals/partners-app/src', CLUB_WHATSAPP, CLUB_HOSTS, LEARNING_PLAYER], atLeast: 65 },
   { connector: 'pods', sources: ['portals/pods/src', `${ENTITY_CONSOLES}/pods`], atLeast: 25 },
   { connector: 'products', sources: ['portals/products/src', STUDIO_FLAGS], atLeast: 35 },
   { connector: 'regional-club-admin', sources: ['portals/regional-club-admin/src'], atLeast: 5 },
@@ -152,7 +161,8 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'tech', sources: ['portals/tech/src', MODEL_PICKERS], atLeast: 70 },
   { connector: 'tests', sources: ['portals/tests/src'], atLeast: 45 },
   { connector: 'uploads', sources: ['portals/uploads/src'], atLeast: 8 },
-  { connector: 'venues', sources: ['portals/venues/src', `${ENTITY_CONSOLES}/venues`, STUDIO_FLAGS], atLeast: 10 },
+  // Plan requests › Slack alerts mounts the card from @duncit/slack/mui.
+  { connector: 'venues', sources: ['portals/venues/src', `${ENTITY_CONSOLES}/venues`, STUDIO_FLAGS, SLACK_ALERTS], atLeast: 10 },
   { connector: 'workflows', sources: ['portals/workflows/src'], atLeast: 35 },
   { connector: 'website-app', sources: ['portals/website-app/src', TUTORIAL_FORM], atLeast: 30 },
 ];
@@ -440,7 +450,6 @@ describe('a console-shared operation', () => {
  */
 const UNREAD_FRONTENDS: Readonly<Record<string, string>> = {
   'portals/developers': 'manages a person’s own API keys; apiKeyTypeDefs is kept out of MCP whole',
-  'portals/engagement': 'has no screens yet, so it sends no GraphQL operation',
 };
 
 const operationsOf = (source: string): string[] => [
@@ -477,7 +486,4 @@ describe('every front end in the repository', () => {
     expect(operations.filter((operation) => !skipped.has(operation))).toEqual([]);
   });
 
-  it('the Engagement portal sends no GraphQL document', () => {
-    expect(operationsOf('portals/engagement/src')).toEqual([]);
-  });
 });

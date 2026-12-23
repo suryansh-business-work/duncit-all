@@ -1,0 +1,162 @@
+{
+  "id": "SUP-040",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Automation and reporting"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Step three of the Mail Automation wizard chooses the kind of ticket an email becomes and the time promised to the sender. You see the ticket types, the minimum and maximum hours, the sentence they produce, and why Save is only on this step.",
+  "covers": [
+    {
+      "topic": "Step 3 of the wizard",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: right queue and a promise to the member",
+      "start": 17,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who decides",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Ticket type, min and max hours",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Save only on the last step; Close",
+      "start": 51.8,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: communications_update_mail_automation_rule",
+      "start": 67.3,
+      "time": "1:07",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 87.63,
+  "title": "Mail Automation rule, part 2: ticket type and SLA",
+  "description": "Step three of the Mail Automation wizard chooses the kind of ticket an email becomes and the time promised to the sender. You see the ticket types, the minimum and maximum hours, the sentence they produce, and why Save is only on this step.",
+  "labels": [
+    "Support",
+    "mail automation",
+    "SLA",
+    "ticket type"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.72,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.12,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 34.22,
+      "time": "0:34",
+      "title": "What you can do"
+    },
+    {
+      "start": 66.99,
+      "time": "1:06",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 82.72,
+      "time": "1:22",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "communications_update_mail_automation_rule",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Set mailbox <id> to Support tickets with SLA 4-24 hours. Ask me first.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-040.en.1080p.mp4",
+    "SUP-040.en.720p.mp4",
+    "SUP-040.en.480p.mp4",
+    "SUP-040.en.360p.mp4",
+    "SUP-040.en.srt",
+    "SUP-040.en.vtt",
+    "SUP-040.en.transcript.txt",
+    "SUP-040.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-040.en.1080p.mp4",
+      "bytes": 10404019
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-040.en.720p.mp4",
+      "bytes": 4928901
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-040.en.480p.mp4",
+      "bytes": 2812186
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-040.en.360p.mp4",
+      "bytes": 1835300
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s05#0 hover: not found: {\"text\":\"Save\",\"nth\":0,\"exact\":true}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:53:15.161Z",
+  "playlist_dir": "G-automation-and-reporting",
+  "needs_decision": "The wizard is walked to step three on a paused production mailbox and closed with Close. Nothing was saved."
+}

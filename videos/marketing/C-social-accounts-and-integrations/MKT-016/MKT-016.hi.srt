@@ -1,0 +1,105 @@
+1
+00:00:05,855 --> 00:00:11,148
+हर network card पर एक Setup guide है:
+एक तैयार prompt जिससे Claude Cowork आपके
+
+2
+00:00:11,168 --> 00:00:14,414
+अपने browser में network का app सेट कर
+देता है।
+
+3
+00:00:15,117 --> 00:00:16,017
+क्यों?
+
+4
+00:00:16,444 --> 00:00:21,311
+Developer consoles लंबे होते हैं और उनके
+menus बदलते रहते हैं।
+
+5
+00:00:21,849 --> 00:00:27,651
+Prompt में सही URLs, permissions और field
+names होते हैं, इसलिए कम steps गलत होते
+
+6
+00:00:27,671 --> 00:00:28,571
+हैं।
+
+7
+00:00:28,939 --> 00:00:33,120
+यह किसी network के पहले setup के लिए है,
+manager के द्वारा।
+
+8
+00:00:33,917 --> 00:00:39,117
+Prompt कॉपी करें, Claude desktop app
+खोलें, Claude in Chrome के साथ Cowork पर
+
+9
+00:00:39,137 --> 00:00:41,235
+जाएँ, और paste करें।
+
+10
+00:00:41,830 --> 00:00:46,891
+पास रहें: sign-in, passwords,
+codes और consent screens आपके हैं,
+
+11
+00:00:46,911 --> 00:00:48,977
+और Claude रुककर पूछता है।
+
+12
+00:00:49,469 --> 00:00:54,611
+शुरू करने से पहले Instagram account
+professional होना चाहिए और किसी Facebook
+
+13
+00:00:54,631 --> 00:00:56,451
+Page से जुड़ा होना चाहिए।
+
+14
+00:00:57,254 --> 00:01:01,794
+Prompt में developer console,
+official guide, Integrations page,
+
+15
+00:01:01,814 --> 00:01:05,443
+redirect URL, permissions और webhook
+fields हैं।
+
+16
+00:01:06,000 --> 00:01:10,818
+Claude के खत्म करने पर वापस आएँ,
+Integrations में Test connection दबाएँ,
+
+17
+00:01:10,838 --> 00:01:12,682
+और account connect करें।
+
+18
+00:01:13,473 --> 00:01:17,469
+MCP से पूछिए: YouTube app के setup steps
+दो।
+
+19
+00:01:18,064 --> 00:01:22,850
+असिस्टेंट marketing_social_setup_guide
+चलाता है, जो सिर्फ़ पढ़ता है।
+
+20
+00:01:23,377 --> 00:01:25,672
+Guide में कोई secret नहीं होता।
+
+21
+00:01:27,476 --> 00:01:32,329
+अगले वीडियो में Social Settings:
+sync, AI triage, leads,
+
+22
+00:01:32,349 --> 00:01:34,863
+opt-out keywords, messaging window।
+
+23
+00:01:35,458 --> 00:01:36,619
+धन्यवाद।

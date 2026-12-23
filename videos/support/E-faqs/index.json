@@ -1,0 +1,1321 @@
+{
+ "portal": "support",
+ "playlist": {
+  "letter": "E",
+  "name": "FAQs"
+ },
+ "videos": [
+  {
+   "id": "SUP-023",
+   "playlist": "E",
+   "order": 1,
+   "path": "E-faqs/SUP-023",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "App FAQs: read and add a FAQ",
+    "hi": "App FAQs: पढ़ना और FAQ जोड़ना"
+   },
+   "duration_seconds": {
+    "en": 84.8,
+    "hi": 88.6
+   },
+   "summary": {
+    "en": "App FAQs are the questions and answers members see in the app help centre. You see the table, the banner that explains how they appear, the search box and the New FAQ dialog with its fields and its Active switch.",
+    "hi": "App FAQs वे सवाल-जवाब हैं जो members को app के help centre में दिखते हैं। आप देखेंगे कि table, उसे समझाने वाला banner, search box, और fields तथा Active switch वाला New FAQ dialog कैसे काम करते हैं।"
+   },
+   "tags": [
+    "Support",
+    "FAQs",
+    "app FAQs",
+    "new FAQ",
+    "help centre"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_faqs_table",
+     "mode": "R"
+    },
+    {
+     "name": "support_create_faq",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.97,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.6,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.55,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 66.04,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 79.91,
+      "time": "1:19",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.22,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.51,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.46,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 69.34,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.7,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "App FAQs page and its banner",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a good answer removes a ticket",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 27.9,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "New FAQ dialog: super category, question, answer",
+      "start": 36.8,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Sort order, Active switch, validation, Cancel",
+      "start": 50.3,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_faqs_table, support_create_faq",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "App FAQs page and its banner",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a good answer removes a ticket",
+      "start": 19.5,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "New FAQ dialog: super category, question, answer",
+      "start": 38.8,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Sort order, Active switch, validation, Cancel",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_faqs_table, support_create_faq",
+      "start": 69.6,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-024",
+   "playlist": "E",
+   "order": 2,
+   "path": "E-faqs/SUP-024",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Edit, hide and delete a FAQ",
+    "hi": "FAQ edit, hide और delete"
+   },
+   "duration_seconds": {
+    "en": 82.37,
+    "hi": 86.3
+   },
+   "summary": {
+    "en": "Each FAQ row has an Edit pencil and a Delete bin. You see where they are, why hiding is safer than deleting, and what the confirm step looks like, without changing any real FAQ.",
+    "hi": "हर FAQ row पर Edit pencil और Delete bin होता है। आप देखेंगे कि वे कहाँ हैं, delete से hide करना सुरक्षित क्यों है, और confirm step कैसा दिखता है, बिना किसी असली FAQ को बदले।"
+   },
+   "tags": [
+    "Support",
+    "FAQs",
+    "edit FAQ",
+    "hide FAQ",
+    "delete FAQ"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_update_faq",
+     "mode": "W"
+    },
+    {
+     "name": "support_delete_faq",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.83,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.59,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.86,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.47,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 77.46,
+      "time": "1:17",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.2,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.91,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.01,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 63.53,
+      "time": "1:03",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 81.41,
+      "time": "1:21",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Edit pencil and Delete bin on a FAQ row",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why edit and hide: answers go stale",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: the Support manager",
+      "start": 24.9,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Edit dialog; Active off hides a FAQ",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete asks to confirm; hide instead of delete",
+      "start": 47.4,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_faq, support_delete_faq",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Edit pencil and Delete bin on a FAQ row",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why edit and hide: answers go stale",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: the Support manager",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Edit dialog; Active off hides a FAQ",
+      "start": 34.3,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete asks to confirm; hide instead of delete",
+      "start": 50,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_update_faq, support_delete_faq",
+      "start": 63.8,
+      "time": "1:03",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-025",
+   "playlist": "E",
+   "order": 3,
+   "path": "E-faqs/SUP-025",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Partner FAQs by topic",
+    "hi": "Partner FAQs topic के हिसाब से"
+   },
+   "duration_seconds": {
+    "en": 80.27,
+    "hi": 81.03
+   },
+   "summary": {
+    "en": "Partner FAQs are the answers shown to venues, hosts and product partners. You see the topic switch, why partners get their own list, and how it differs from the member FAQs.",
+    "hi": "Partner FAQs वे जवाब हैं जो venues, hosts और product partners को दिखते हैं। आप देखेंगे कि topic switch क्या है, partners की अलग list क्यों है, और वह member FAQs से कैसे अलग है।"
+   },
+   "tags": [
+    "Support",
+    "FAQs",
+    "partner FAQs",
+    "topics"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_faqs_table",
+     "mode": "R"
+    },
+    {
+     "name": "support_public_partner_faqs",
+     "mode": "R"
+    },
+    {
+     "name": "support_create_faq",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.34,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.02,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.45,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 57.62,
+      "time": "0:57",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 75.37,
+      "time": "1:15",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.22,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.19,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 33.93,
+      "time": "0:33",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 58.95,
+      "time": "0:58",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 76.13,
+      "time": "1:16",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Partner FAQs page and the topic switch",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why partners get their own list",
+      "start": 16.6,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Topic switch Venue, Host, Products",
+      "start": 33.8,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "Separate texts from App FAQs",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_faqs_table, support_public_partner_faqs, support_create_faq",
+      "start": 57.9,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Partner FAQs page and the topic switch",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why partners get their own list",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Topic switch Venue, Host, Products",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Separate texts from App FAQs",
+      "start": 48.6,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_faqs_table, support_public_partner_faqs, support_create_faq",
+      "start": 59.3,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-026",
+   "playlist": "E",
+   "order": 4,
+   "path": "E-faqs/SUP-026",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "FAQ Submissions: unanswered questions",
+    "hi": "FAQ Submissions: बिना जवाब के सवाल"
+   },
+   "duration_seconds": {
+    "en": 86.57,
+    "hi": 89.67
+   },
+   "summary": {
+    "en": "FAQ Submissions collects the questions visitors type on the website when the FAQs do not answer them. You see the columns, the three statuses and how a manager turns real wording into a new FAQ.",
+    "hi": "FAQ Submissions वे सवाल इकट्ठा करता है जो visitors website पर तब लिखते हैं जब FAQs में जवाब नहीं मिलता। आप देखेंगे कि columns, तीन status और manager असली शब्दों से नया FAQ कैसे बनाता है।"
+   },
+   "tags": [
+    "Support",
+    "FAQs",
+    "FAQ submissions",
+    "website questions"
+   ],
+   "mcp_tools": [
+    {
+     "name": "support_faq_submissions_table",
+     "mode": "R"
+    },
+    {
+     "name": "support_update_faq_submission_status",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.76,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.98,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 39.49,
+      "time": "0:39",
+      "title": "What you can do"
+     },
+     {
+      "start": 65.57,
+      "time": "1:05",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 81.67,
+      "time": "1:21",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.61,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.81,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68.3,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 84.77,
+      "time": "1:24",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "FAQ Submissions table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: real wording shows the missing FAQ",
+      "start": 20.1,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; the Dashboard count",
+      "start": 31.3,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Statuses New, Converted, Ignored",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Creating the FAQ is done on the FAQ pages",
+      "start": 54.8,
+      "time": "0:54",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_faq_submissions_table, support_update_faq_submission_status",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "FAQ Submissions table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: real wording shows the missing FAQ",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; the Dashboard count",
+      "start": 31.9,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Statuses New, Converted, Ignored",
+      "start": 41.1,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Creating the FAQ is done on the FAQ pages",
+      "start": 58.3,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: support_faq_submissions_table, support_update_faq_submission_status",
+      "start": 68.6,
+      "time": "1:08",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "App FAQs page and its banner",
+   "language": "en",
+   "video": "SUP-023",
+   "title": "App FAQs: read and add a FAQ",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why: a good answer removes a ticket",
+   "language": "en",
+   "video": "SUP-023",
+   "title": "App FAQs: read and add a FAQ",
+   "start": 18.3,
+   "time": "0:18",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-023",
+   "title": "App FAQs: read and add a FAQ",
+   "start": 27.9,
+   "time": "0:27",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "New FAQ dialog: super category, question, answer",
+   "language": "en",
+   "video": "SUP-023",
+   "title": "App FAQs: read and add a FAQ",
+   "start": 36.8,
+   "time": "0:36",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Sort order, Active switch, validation, Cancel",
+   "language": "en",
+   "video": "SUP-023",
+   "title": "App FAQs: read and add a FAQ",
+   "start": 50.3,
+   "time": "0:50",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_faqs_table, support_create_faq",
+   "language": "en",
+   "video": "SUP-023",
+   "title": "App FAQs: read and add a FAQ",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "App FAQs page and its banner",
+   "language": "hi",
+   "video": "SUP-023",
+   "title": "App FAQs: पढ़ना और FAQ जोड़ना",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why: a good answer removes a ticket",
+   "language": "hi",
+   "video": "SUP-023",
+   "title": "App FAQs: पढ़ना और FAQ जोड़ना",
+   "start": 19.5,
+   "time": "0:19",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-023",
+   "title": "App FAQs: पढ़ना और FAQ जोड़ना",
+   "start": 28.8,
+   "time": "0:28",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "New FAQ dialog: super category, question, answer",
+   "language": "hi",
+   "video": "SUP-023",
+   "title": "App FAQs: पढ़ना और FAQ जोड़ना",
+   "start": 38.8,
+   "time": "0:38",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Sort order, Active switch, validation, Cancel",
+   "language": "hi",
+   "video": "SUP-023",
+   "title": "App FAQs: पढ़ना और FAQ जोड़ना",
+   "start": 51.3,
+   "time": "0:51",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_faqs_table, support_create_faq",
+   "language": "hi",
+   "video": "SUP-023",
+   "title": "App FAQs: पढ़ना और FAQ जोड़ना",
+   "start": 69.6,
+   "time": "1:09",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Edit pencil and Delete bin on a FAQ row",
+   "language": "en",
+   "video": "SUP-024",
+   "title": "Edit, hide and delete a FAQ",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why edit and hide: answers go stale",
+   "language": "en",
+   "video": "SUP-024",
+   "title": "Edit, hide and delete a FAQ",
+   "start": 13.1,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who: the Support manager",
+   "language": "en",
+   "video": "SUP-024",
+   "title": "Edit, hide and delete a FAQ",
+   "start": 24.9,
+   "time": "0:24",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Edit dialog; Active off hides a FAQ",
+   "language": "en",
+   "video": "SUP-024",
+   "title": "Edit, hide and delete a FAQ",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Delete asks to confirm; hide instead of delete",
+   "language": "en",
+   "video": "SUP-024",
+   "title": "Edit, hide and delete a FAQ",
+   "start": 47.4,
+   "time": "0:47",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_update_faq, support_delete_faq",
+   "language": "en",
+   "video": "SUP-024",
+   "title": "Edit, hide and delete a FAQ",
+   "start": 60.8,
+   "time": "1:00",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Edit pencil and Delete bin on a FAQ row",
+   "language": "hi",
+   "video": "SUP-024",
+   "title": "FAQ edit, hide और delete",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why edit and hide: answers go stale",
+   "language": "hi",
+   "video": "SUP-024",
+   "title": "FAQ edit, hide और delete",
+   "start": 13.5,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who: the Support manager",
+   "language": "hi",
+   "video": "SUP-024",
+   "title": "FAQ edit, hide और delete",
+   "start": 26.2,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Edit dialog; Active off hides a FAQ",
+   "language": "hi",
+   "video": "SUP-024",
+   "title": "FAQ edit, hide और delete",
+   "start": 34.3,
+   "time": "0:34",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Delete asks to confirm; hide instead of delete",
+   "language": "hi",
+   "video": "SUP-024",
+   "title": "FAQ edit, hide और delete",
+   "start": 50,
+   "time": "0:49",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_update_faq, support_delete_faq",
+   "language": "hi",
+   "video": "SUP-024",
+   "title": "FAQ edit, hide और delete",
+   "start": 63.8,
+   "time": "1:03",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Partner FAQs page and the topic switch",
+   "language": "en",
+   "video": "SUP-025",
+   "title": "Partner FAQs by topic",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why partners get their own list",
+   "language": "en",
+   "video": "SUP-025",
+   "title": "Partner FAQs by topic",
+   "start": 16.6,
+   "time": "0:16",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-025",
+   "title": "Partner FAQs by topic",
+   "start": 26.3,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Topic switch Venue, Host, Products",
+   "language": "en",
+   "video": "SUP-025",
+   "title": "Partner FAQs by topic",
+   "start": 33.8,
+   "time": "0:33",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Separate texts from App FAQs",
+   "language": "en",
+   "video": "SUP-025",
+   "title": "Partner FAQs by topic",
+   "start": 48.2,
+   "time": "0:48",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_faqs_table, support_public_partner_faqs, support_create_faq",
+   "language": "en",
+   "video": "SUP-025",
+   "title": "Partner FAQs by topic",
+   "start": 57.9,
+   "time": "0:57",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Partner FAQs page and the topic switch",
+   "language": "hi",
+   "video": "SUP-025",
+   "title": "Partner FAQs topic के हिसाब से",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why partners get their own list",
+   "language": "hi",
+   "video": "SUP-025",
+   "title": "Partner FAQs topic के हिसाब से",
+   "start": 16.5,
+   "time": "0:16",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-025",
+   "title": "Partner FAQs topic के हिसाब से",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Topic switch Venue, Host, Products",
+   "language": "hi",
+   "video": "SUP-025",
+   "title": "Partner FAQs topic के हिसाब से",
+   "start": 34.2,
+   "time": "0:34",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Separate texts from App FAQs",
+   "language": "hi",
+   "video": "SUP-025",
+   "title": "Partner FAQs topic के हिसाब से",
+   "start": 48.6,
+   "time": "0:48",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_faqs_table, support_public_partner_faqs, support_create_faq",
+   "language": "hi",
+   "video": "SUP-025",
+   "title": "Partner FAQs topic के हिसाब से",
+   "start": 59.3,
+   "time": "0:59",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "FAQ Submissions table",
+   "language": "en",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: unanswered questions",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why: real wording shows the missing FAQ",
+   "language": "en",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: unanswered questions",
+   "start": 20.1,
+   "time": "0:20",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who uses it; the Dashboard count",
+   "language": "en",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: unanswered questions",
+   "start": 31.3,
+   "time": "0:31",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Statuses New, Converted, Ignored",
+   "language": "en",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: unanswered questions",
+   "start": 39.8,
+   "time": "0:39",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Creating the FAQ is done on the FAQ pages",
+   "language": "en",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: unanswered questions",
+   "start": 54.8,
+   "time": "0:54",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_faq_submissions_table, support_update_faq_submission_status",
+   "language": "en",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: unanswered questions",
+   "start": 65.9,
+   "time": "1:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "FAQ Submissions table",
+   "language": "hi",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: बिना जवाब के सवाल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Why: real wording shows the missing FAQ",
+   "language": "hi",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: बिना जवाब के सवाल",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Who uses it; the Dashboard count",
+   "language": "hi",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: बिना जवाब के सवाल",
+   "start": 31.9,
+   "time": "0:31",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Statuses New, Converted, Ignored",
+   "language": "hi",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: बिना जवाब के सवाल",
+   "start": 41.1,
+   "time": "0:41",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "Creating the FAQ is done on the FAQ pages",
+   "language": "hi",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: बिना जवाब के सवाल",
+   "start": 58.3,
+   "time": "0:58",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  },
+  {
+   "topic": "MCP: support_faq_submissions_table, support_update_faq_submission_status",
+   "language": "hi",
+   "video": "SUP-026",
+   "title": "FAQ Submissions: बिना जवाब के सवाल",
+   "start": 68.6,
+   "time": "1:08",
+   "playlist": "E",
+   "playlist_name": "FAQs"
+  }
+ ]
+}

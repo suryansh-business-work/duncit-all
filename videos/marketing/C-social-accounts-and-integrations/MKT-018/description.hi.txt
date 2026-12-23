@@ -1,0 +1,17 @@
+Webhooks: callback URL और delivery log
+
+Social Accounts › Webhooks: हर app के लिए Meta ने क्या register किया है, missing fields, Register with Meta, और outcome, attempts और errors वाला Latest deliveries log।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:14 MCP से कैसे करें
+1:37 समापन
+
+MCP tools: marketing_social_webhook_setup (सिर्फ़ पढ़ना), marketing_social_webhook_deliveries (सिर्फ़ पढ़ना), marketing_register_social_webhook (बदलाव)
+सैंपल प्रॉम्प्ट: "Did Meta deliver any webhooks today? Show failures."
+
+#Duncit #Marketing #webhooks #Meta #deliveries #DMs #comments

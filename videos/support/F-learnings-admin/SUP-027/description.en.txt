@@ -1,0 +1,17 @@
+Learnings Videos: table and reach card
+
+The Learnings page is the admin list of the how-to videos members watch in the app. You see the reach card with views, likes and comments, the most watched videos, and the table with topic, language, status, length and activity columns.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:20 Why it exists
+0:29 Who uses it
+0:36 What you can do
+1:02 Do it with MCP
+1:14 Outro
+
+MCP tools: support_tutorials_table (read-only), support_tutorial_stats (read-only)
+Sample prompt: "Show the Learnings table sorted by views with status and language."
+
+#Duncit #Support #Learnings #videos #reach #table

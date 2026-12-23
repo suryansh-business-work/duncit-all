@@ -223,6 +223,11 @@ export const linkingConfig: NonNullable<LinkingOptions<RootStackParamList>['conf
     VenueFoodOrder: 'venue/:venueId/food-order/:orderId',
     // A dish's own page and Your Food Orders, on mWeb's exact paths.
     VenueFoodItem: 'venue/:venueId/food/:itemId',
+    // Reviews & ratings, on mWeb's exact paths: the review QR's landing (open
+    // signed out too), the feedback form beside the venue page, and the history.
+    VenueReviewLanding: 'review/:venueId',
+    VenueFeedback: 'venue/:venueId/feedback',
+    VenueFeedbackHistory: 'venue-feedback',
     MyFoodOrders: 'food-orders',
     MyRentedItems: 'rented-items',
     // Gig Jobs on mWeb's exact paths — the poster's interest notification links to /gigs/:id.

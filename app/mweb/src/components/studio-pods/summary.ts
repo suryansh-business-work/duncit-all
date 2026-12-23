@@ -60,6 +60,7 @@ export const EMPTY_STUDIO_SUMMARY: StudioPodSummary = {
   ongoing: 0,
   completed: 0,
   cancelled: 0,
+  events_conducted: 0,
   total_spots: 0,
   filled_spots: 0,
   total_attendees: 0,

@@ -1,0 +1,56 @@
+{
+  "id": "MKT-015",
+  "lang": "hi",
+  "duration": 104.58,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 17.24,
+      "text": "हर connected account की एक status line है: followers, आखिरी बार कब sync हुआ, किस app से आया, उसका owner, और उसका connection आखिरी बार कब check हुआ।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.9,
+      "end": 30.07,
+      "text": "क्यों? जब connection expire होता है, scheduled posts चुपचाप जाना बंद कर देते हैं। Status line और owner को आने वाला reminder email इसे पहले पकड़ लेते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.73,
+      "end": 35.91,
+      "text": "Manager हफ़्ते में एक बार यहाँ देखता है, और जब भी कोई post fail हो।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.57,
+      "end": 51.16,
+      "text": "Sync now account के posts, comments और messages तुरंत दोबारा पढ़ता है, scheduled sync का इंतज़ार किए बिना। उसके बगल में Reconnect उसी account को दोबारा sign in करता है जब उसका connection खत्म होने वाला हो।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.81,
+      "end": 71.22,
+      "text": "Set owner वह teammate चुनता है जिसे expiry reminders मिलते हैं। Open on network, Instagram या Facebook पर profile खोलता है। Disconnect एक confirm के बाद account हटा देता है, और उसके scheduled posts रुक जाते हैं। यहाँ हम सिर्फ़ उस पर pointer रखते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 71.87,
+      "end": 96.6,
+      "text": "MCP से पूछिए: किन accounts पर ध्यान चाहिए और हर token कब expire होगा? marketing_social_accounts इसे पढ़ता है। marketing_sync_social_account network तक जाता है, marketing_set_social_account_owner owner बदलता है, और marketing_disconnect_social_account account हटाता है, इसलिए इनमें से हर एक से पहले असिस्टेंट को आपसे पूछना चाहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 98.26,
+      "end": 103.68,
+      "text": "अगले वीडियो में Network के लिए Claude Cowork setup guide। धन्यवाद।"
+    }
+  ]
+}

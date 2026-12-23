@@ -1,0 +1,99 @@
+1
+00:00:05,857 --> 00:00:07,570
+This is Payment Trace.
+
+2
+00:00:08,232 --> 00:00:12,907
+It is one search box that follows a
+reference across the whole system.
+
+3
+00:00:13,710 --> 00:00:15,298
+Why does it exist?
+
+4
+00:00:15,960 --> 00:00:20,928
+Support hands you a Razorpay ID,
+a customer reads out an invoice number,
+
+5
+00:00:20,948 --> 00:00:23,323
+and you need the full story either way.
+
+6
+00:00:24,099 --> 00:00:26,649
+Finance and support staff use it.
+
+7
+00:00:27,262 --> 00:00:33,042
+Every payment ID inside Finance opens this
+page, so it is also where links from other
+
+8
+00:00:33,062 --> 00:00:34,199
+screens land.
+
+9
+00:00:35,003 --> 00:00:40,108
+You can paste a Duncit reference,
+an invoice number, or a Razorpay payment,
+
+10
+00:00:40,128 --> 00:00:41,928
+order or refund ID.
+
+11
+00:00:42,603 --> 00:00:44,816
+It must be an exact match.
+
+12
+00:00:45,478 --> 00:00:46,553
+Press Trace.
+
+13
+00:00:47,215 --> 00:00:51,178
+The address now carries the reference,
+so you can share the link.
+
+14
+00:00:51,853 --> 00:00:55,515
+The result starts with the payments the ID
+belongs to.
+
+15
+00:00:56,116 --> 00:01:01,258
+Below them come the Steps the system ran,
+the Events, the Webhooks that Razorpay
+
+16
+00:01:01,278 --> 00:01:06,191
+sent, any Cases, the Refunds,
+and any Shop or Food orders.
+
+17
+00:01:06,840 --> 00:01:11,616
+If nothing matches, the page says so
+plainly, and does not guess.
+
+18
+00:01:12,412 --> 00:01:17,855
+The MCP way: ask Claude to trace a
+Razorpay payment ID and summarise the
+
+19
+00:01:17,875 --> 00:01:20,200
+steps, webhooks and refunds.
+
+20
+00:01:20,862 --> 00:01:26,187
+It runs finance_payment_trace,
+read only, with the same exact-match rule.
+
+21
+00:01:27,991 --> 00:01:31,629
+Next, Failed Payments: the queue and row
+colours.
+
+22
+00:01:32,304 --> 00:01:33,741
+Thanks for watching.

@@ -1,0 +1,56 @@
+{
+  "id": "MKT-022",
+  "lang": "en",
+  "duration": 94.01,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.87,
+      "text": "Two listening tabs. Mentions shows everyone who tagged one of our Instagram accounts. Hashtags shows the public posts that carry a hashtag."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.52,
+      "end": 27.11,
+      "text": "Why? A mention is someone talking about Duncit, worth a reply. A hashtag shows what people in a scene are posting."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.77,
+      "end": 30.95,
+      "text": "The community manager checks these every day."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.61,
+      "end": 47.04,
+      "text": "Mentions lists them newest first: when, which of our accounts, who, whether in a caption or a comment, what they wrote, and Open to reply on Instagram. Refresh reads them again, and the search box filters the list."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.69,
+      "end": 67.4,
+      "text": "On Hashtags, type one hashtag, with or without the hash sign, and choose top posts or those of the last twenty-four hours. The search goes through an Instagram account connected through Facebook, and Instagram allows each account thirty different hashtags a week, so we do not run one here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 68.05,
+      "end": 84.81,
+      "text": "With MCP, ask: show new Instagram mentions of the brand this week. The assistant reads marketing_social_mentions. marketing_social_hashtag_search also only reads, but each new hashtag spends the weekly allowance."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 86.47,
+      "end": 93.11,
+      "text": "Next, Manual Instagram tasks (add a story to a Highlight). Thanks for watching."
+    }
+  ]
+}

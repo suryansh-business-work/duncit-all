@@ -1,0 +1,168 @@
+{
+  "id": "SUP-025",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "FAQs"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Partner FAQs are the answers shown to venues, hosts and product partners. You see the topic switch, why partners get their own list, and how it differs from the member FAQs.",
+  "covers": [
+    {
+      "topic": "Partner FAQs page and the topic switch",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why partners get their own list",
+      "start": 16.6,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Topic switch Venue, Host, Products",
+      "start": 33.8,
+      "time": "0:33",
+      "seg": "s04"
+    },
+    {
+      "topic": "Separate texts from App FAQs",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_faqs_table, support_public_partner_faqs, support_create_faq",
+      "start": 57.9,
+      "time": "0:57",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 80.27,
+  "title": "Partner FAQs by topic",
+  "description": "Partner FAQs are the answers shown to venues, hosts and product partners. You see the topic switch, why partners get their own list, and how it differs from the member FAQs.",
+  "labels": [
+    "Support",
+    "FAQs",
+    "partner FAQs",
+    "topics"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.34,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26.02,
+      "time": "0:26",
+      "title": "Who uses it"
+    },
+    {
+      "start": 33.45,
+      "time": "0:33",
+      "title": "What you can do"
+    },
+    {
+      "start": 57.62,
+      "time": "0:57",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 75.37,
+      "time": "1:15",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_faqs_table",
+      "mode": "R"
+    },
+    {
+      "name": "support_public_partner_faqs",
+      "mode": "R"
+    },
+    {
+      "name": "support_create_faq",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show partner FAQs for topic Venue.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-025.en.1080p.mp4",
+    "SUP-025.en.720p.mp4",
+    "SUP-025.en.480p.mp4",
+    "SUP-025.en.360p.mp4",
+    "SUP-025.en.srt",
+    "SUP-025.en.vtt",
+    "SUP-025.en.transcript.txt",
+    "SUP-025.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-025.en.1080p.mp4",
+      "bytes": 8607587
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-025.en.720p.mp4",
+      "bytes": 4169994
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-025.en.480p.mp4",
+      "bytes": 2430476
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-025.en.360p.mp4",
+      "bytes": 1571206
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T19:00:05.101Z",
+  "playlist_dir": "E-faqs",
+  "needs_decision": "No partner FAQ was added, edited or deleted: partners read them live."
+}

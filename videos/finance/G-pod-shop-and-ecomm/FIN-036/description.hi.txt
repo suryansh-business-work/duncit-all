@@ -1,0 +1,17 @@
+Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड
+
+Ecomm (Pet Store) pet store का चेकआउट है। इस वीडियो में इसके Payment Logs दिखाए गए हैं, जहाँ payment method Prepaid या Cash on Delivery है, और इसके Order Refunds, जहाँ pet-store के refund Razorpay को नहीं भेजे जाते और Finance उन्हें मूल तरीके पर हाथ से लौटाता है। Pod Shop के पेमेंट और Partner Brand के ऑर्डर यहाँ कभी नहीं आते।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:39 आप क्या कर सकते हैं
+1:20 MCP से कैसे करें
+1:41 समापन
+
+MCP tools: finance_shop_payments_table (सिर्फ़ पढ़ना), finance_shop_order_refunds_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show Ecomm prepaid orders refunded this week. Do not include Partner Brand orders."
+
+#Duncit #Finance #ecomm #petstore #COD #prepaid #orderrefunds #MCP

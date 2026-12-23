@@ -50,6 +50,7 @@ import { bannerRoutes } from './pages/banner-kit-page/bannerRoutes';
 import { venueSmartRoutes } from './pages/venue-smart-common/venueSmartRoutes';
 import { clubHostRoutes } from './pages/club-admin-hosts-page/clubHostRoutes';
 import { hostOptionRoutes } from './pages/host-options-pages/hostOptionRoutes';
+import { partnerToolRoutes } from './pages/partnerToolRoutes';
 import HostPublishPage from './pages/publish-page/HostPublishPage';
 import {
   ClubsHub,
@@ -192,6 +193,7 @@ export default function App() {
       <Route path="/support" element={authed(<HelpHub />)} />
       <Route path="/policies" element={authed(<HelpHub />)} />
       <Route path="/policies/:slug" element={authed(<PartnerPoliciesPage />)} />
+      {partnerToolRoutes(authed)}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

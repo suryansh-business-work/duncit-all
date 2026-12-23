@@ -1,0 +1,159 @@
+{
+  "id": "FIN-041",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "Withdrawal Settings sets the minimum withdrawable balance each partner role must reach before raising a withdrawal: host, venue owner, e-commerce brand and club admin. Each role is saved on its own. This video explains the fields and the rule that a change never affects a pending request. Nothing was saved.",
+  "covers": [
+    {
+      "topic": "The floor for each role",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why a minimum",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance managers",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "One role at a time",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_withdrawal_minimums",
+      "start": 75.6,
+      "time": "1:15",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 99.83,
+  "title": "Withdrawal Settings: minimum balance per role",
+  "description": "Withdrawal Settings sets the minimum withdrawable balance each partner role must reach before raising a withdrawal: host, venue owner, e-commerce brand and club admin. Each role is saved on its own. This video explains the fields and the rule that a change never affects a pending request. Nothing was saved.",
+  "labels": [
+    "Finance",
+    "withdrawal settings",
+    "minimum balance",
+    "roles",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.89,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 31.29,
+      "time": "0:31",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.19,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 75.3,
+      "time": "1:15",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 92.68,
+      "time": "1:32",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_withdrawal_minimums",
+      "mode": "R"
+    },
+    {
+      "name": "finance_update_withdrawal_minimums",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "What is the minimum withdrawal for each role right now?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-041.en.1080p.mp4",
+    "FIN-041.en.720p.mp4",
+    "FIN-041.en.480p.mp4",
+    "FIN-041.en.360p.mp4",
+    "FIN-041.en.srt",
+    "FIN-041.en.vtt",
+    "FIN-041.en.transcript.txt",
+    "FIN-041.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-041.en.1080p.mp4",
+      "bytes": 12026290
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-041.en.720p.mp4",
+      "bytes": 5790603
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-041.en.480p.mp4",
+      "bytes": 3241547
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-041.en.360p.mp4",
+      "bytes": 2077583
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The Save buttons were only pointed at, never pressed, because each one changes the rule for real partners on production. Record on staging if a saved change must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:27:23.689Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

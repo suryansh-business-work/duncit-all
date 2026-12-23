@@ -9,6 +9,7 @@ import {
   listBundles,
   openEdit,
   playAccessToken,
+  readPlayCountries,
   releaseBundle,
   setTrackRelease,
   uploadBundle,
@@ -96,6 +97,31 @@ describe('edit calls', () => {
     body = JSON.parse(outbound.mock.calls[1][2].body);
     expect(body.releases[0].releaseNotes).toEqual([{ language: 'en-US', text: 'Fixes' }]);
     expect(outbound.mock.calls[1][1]).toMatch(/\/tracks\/internal$/);
+  });
+});
+
+describe('readPlayCountries', () => {
+  const cfg = { account: { client_email: 'sa@x' }, packageName: 'com.x' } as never;
+
+  it('reads the production track’s countries inside an edit and throws the edit away', async () => {
+    replyOnce(200, { id: 'e1' });
+    replyOnce(200, { countries: ['IN', 'US'], includeRestOfWorld: true });
+    replyOnce(200, {});
+    await expect(readPlayCountries(cfg)).resolves.toEqual({ countries: ['IN', 'US'], restOfWorld: true });
+    expect(outbound.mock.calls[1][1]).toMatch(/\/edits\/e1\/countryAvailability\/production$/);
+    expect(outbound.mock.calls[2][2].method).toBe('DELETE');
+  });
+
+  it('answers no countries and no rest of world when Google lists none, and still discards the edit when the read fails', async () => {
+    replyOnce(200, { id: 'e2' });
+    replyOnce(200, {});
+    replyOnce(200, {});
+    await expect(readPlayCountries(cfg)).resolves.toEqual({ countries: [], restOfWorld: false });
+    replyOnce(200, { id: 'e3' });
+    replyOnce(403, { error: { message: 'no access' } });
+    replyOnce(200, {});
+    await expect(readPlayCountries(cfg)).rejects.toMatchObject({ status: 403 });
+    expect(outbound.mock.calls.at(-1)?.[2].method).toBe('DELETE');
   });
 });
 

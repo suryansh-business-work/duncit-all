@@ -184,6 +184,16 @@ describe('the reel', () => {
     expect(videosOf('pause')).toContain('learning-video-t1');
   });
 
+  it('loads only the videos near the one on screen, and the rest when they come near', async () => {
+    renderLearnings(page(['t1', 't2', 't3', 't4', 't5'].map((id) => card({ id }))));
+    const far = await screen.findByTestId('learning-video-t5');
+    expect(far).not.toHaveAttribute('src');
+    expect(far).toHaveAttribute('preload', 'none');
+    scrollTo(4);
+    await waitFor(() => expect(far).toHaveAttribute('src', expect.stringContaining('a.mp4')));
+    expect(screen.getByTestId('learning-video-t1')).not.toHaveAttribute('src');
+  });
+
   it('steps with the previous and next buttons, stopping at both ends', async () => {
     renderLearnings(page(three()));
     const feed = await screen.findByTestId('learnings-feed');

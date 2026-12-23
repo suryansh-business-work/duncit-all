@@ -1,0 +1,56 @@
+{
+  "id": "SUP-015",
+  "lang": "en",
+  "duration": 92.85,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 17.51,
+      "text": "At the bottom of an Open or Pending ticket sits the reply composer. It is a rich text editor, with a bar for bold, lists and links, and a paperclip for attachments."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.17,
+      "end": 26.17,
+      "text": "A clear, well formatted answer reaches the member in the app and by email. Formatting makes steps and links easy to follow."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.84,
+      "end": 34.05,
+      "text": "The agent answering the queue writes the replies. The member sees them as messages in the same thread."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.72,
+      "end": 51.64,
+      "text": "You type the answer, format it, attach files if you need to, and press Send. The message shows one tick when it is sent, and two blue ticks once the member has seen it. On a long thread a jump to latest button takes you to the newest message."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 52.3,
+      "end": 69.17,
+      "text": "When a ticket is Resolved, the composer is replaced by a notice and a Close button. A Closed ticket is read only, and shows that it is closed. This internal test ticket is closed, so no reply can be written here, and I send nothing."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 69.83,
+      "end": 86.58,
+      "text": "With MCP, support ticket reads the conversation, and support reply to ticket sends the answer. The reply reaches a real member and has no confirm flag, so the assistant shows you the draft and sends only after you say yes in the chat."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 88.25,
+      "end": 89.82,
+      "text": "Thanks for watching."
+    }
+  ]
+}

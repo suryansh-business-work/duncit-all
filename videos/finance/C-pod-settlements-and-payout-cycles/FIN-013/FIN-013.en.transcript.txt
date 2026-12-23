@@ -1,0 +1,20 @@
+Review one payout: approve, partial or reject
+FIN-013 · EN
+
+[0:05] What it is
+On a pending payout, the Review button opens a dialog. This is where one payout line is decided: approve it in full, approve a smaller amount, or reject it.
+
+[0:18] Why it exists
+Why does it exist? Every approval, and every cut, leaves a visible reason. Later, anyone can see who decided what, and why.
+
+[0:30] Who uses it
+Only finance managers can decide. The server rejects everyone else, no matter what the screen shows them.
+
+[0:38] What you can do
+Click Review on the payout line. The dialog has a Decision, Approve or Reject. A Release type, Full or Partial. An Approved amount, which can never be higher than what was requested. And a Reason. The reason is required for a partial release or a rejection, and when payouts exceed the collection, a funding note is needed as well. Then there are two buttons, Cancel and Submit Review. In this recording we close the dialog and never submit, because this is the live portal and a submission would really decide money.
+
+[1:17] Do it with MCP
+The MCP way: ask Claude to approve a payment release for the full amount, and to show you the details first. The tool is finance_review_payment_release_request. It is a write, so the assistant must show you the details and wait for your clear yes before it submits.
+
+[1:37] Outro
+Next, Approve all with a funding note. Thanks for watching.

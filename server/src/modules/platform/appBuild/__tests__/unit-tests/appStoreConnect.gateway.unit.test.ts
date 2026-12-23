@@ -90,6 +90,31 @@ describe('asc verbs', () => {
     expect(call(2)[2].body).toBeUndefined();
   });
 
+  it('sends /v2 paths to the v2 API and a whole document, with included, as it is', async () => {
+    reply(200, { data: [] });
+    await asc.get('jwt', '/v2/appAvailabilities/a1/territoryAvailabilities');
+    expect(call(0)[1]).toBe('https://api.appstoreconnect.apple.com/v2/appAvailabilities/a1/territoryAvailabilities');
+    const document = { data: { type: 'appAvailabilities' }, included: [{ type: 'territoryAvailabilities' }] };
+    await asc.document('jwt', '/v2/appAvailabilities', document);
+    expect(call(1)[1]).toBe('https://api.appstoreconnect.apple.com/v2/appAvailabilities');
+    expect(call(1)[2]).toMatchObject({ method: 'POST', body: JSON.stringify(document) });
+  });
+
+  it('names every problem Apple lists, the associated ones included, each once', async () => {
+    reply(409, {
+      errors: [
+        {
+          detail: 'The version is not in a valid state.',
+          meta: { associatedErrors: { '/v1/appStoreVersions/1': [{ detail: 'Screenshots are missing.' }, { title: 'Age rating unset' }] } },
+        },
+        { detail: 'Screenshots are missing.' },
+      ],
+    });
+    await expect(asc.get('t', '/x')).rejects.toMatchObject({
+      message: 'App Store Connect refused the request (HTTP 409): The version is not in a valid state. · Screenshots are missing. · Age rating unset',
+    });
+  });
+
   it('treats 204 as an empty answer without reading a body', async () => {
     fetchMock.mockResolvedValue({ status: 204, ok: true, json: () => Promise.reject(new Error('no body')) });
     await expect(asc.delete('t', '/x')).resolves.toEqual({});

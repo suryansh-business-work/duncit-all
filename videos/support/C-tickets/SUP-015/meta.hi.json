@@ -1,0 +1,167 @@
+{
+  "id": "SUP-015",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Tickets"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Open ticket के नीचे का reply box attachments वाला rich text editor है। आप देखेंगे कि reply कैसे लिखा और भेजा जाता है, Sent और Seen ticks का मतलब क्या है, और ticket के resolved या closed होने पर page क्या दिखाता है।",
+  "covers": [
+    {
+      "topic": "Reply composer area at the bottom of a ticket",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: a clear reply in the app and by email",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who writes replies",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Write, attach, Send; Sent and Seen ticks",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "Resolved notice with Close; Closed is read only",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_ticket, support_reply_to_ticket",
+      "start": 73.9,
+      "time": "1:13",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 96.7,
+  "title": "Ticket का reply: editor और attachments",
+  "description": "Open ticket के नीचे का reply box attachments वाला rich text editor है। आप देखेंगे कि reply कैसे लिखा और भेजा जाता है, Sent और Seen ticks का मतलब क्या है, और ticket के resolved या closed होने पर page क्या दिखाता है।",
+  "labels": [
+    "Support",
+    "tickets",
+    "reply",
+    "editor",
+    "attachments"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.47,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.07,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 36.16,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 73.61,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 91.79,
+      "time": "1:31",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_ticket",
+      "mode": "R"
+    },
+    {
+      "name": "support_reply_to_ticket",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Draft a reply to ticket <id> and show it to me. Send only after I say yes.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-015.hi.1080p.mp4",
+    "SUP-015.hi.720p.mp4",
+    "SUP-015.hi.480p.mp4",
+    "SUP-015.hi.360p.mp4",
+    "SUP-015.hi.srt",
+    "SUP-015.hi.vtt",
+    "SUP-015.hi.transcript.txt",
+    "SUP-015.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-015.hi.1080p.mp4",
+      "bytes": 9924086
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-015.hi.720p.mp4",
+      "bytes": 4881690
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-015.hi.480p.mp4",
+      "bytes": 2841955
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-015.hi.360p.mp4",
+      "bytes": 1852839
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "MarkTicketRead": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:34:44.712Z",
+  "playlist_dir": "C-tickets",
+  "needs_decision": "No reply was written or sent. Production has no Open or Pending ticket, so the composer cannot be shown: a reply reaches a real member by email and in the app. The closed internal test ticket shows the read-only notice, and the composer is described in the narration."
+}

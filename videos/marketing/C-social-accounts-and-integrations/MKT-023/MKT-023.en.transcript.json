@@ -1,0 +1,56 @@
+{
+  "id": "MKT-023",
+  "lang": "en",
+  "duration": 88.8,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.71,
+      "text": "Tasks is the list of jobs Instagram's API cannot do for us, such as adding a story to a Highlight. Those can only be done in the Instagram app."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.37,
+      "end": 27.27,
+      "text": "Why? Phone-only jobs are easy to forget. Writing them here means nothing falls through, and the team can see when each was done."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.94,
+      "end": 31.2,
+      "text": "Editors write the tasks and do them on the phone."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.86,
+      "end": 41.11,
+      "text": "New task opens a short form: what to do, and on which account. We open it only to look, and close it without saving."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.77,
+      "end": 57.63,
+      "text": "The table lists each task with its account, status, who wrote it and when. Once done on the phone, mark it done or skipped. A task can also be deleted, after a confirm. The list is empty right now."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 58.28,
+      "end": 78.54,
+      "text": "With MCP, ask: create a task to add the Diwali story to the Highlight. The assistant reads marketing_social_manual_tasks_table, writes with marketing_create_social_manual_task and marketing_set_social_manual_task_status, and marketing_delete_social_manual_task asks you to confirm."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.2,
+      "end": 87.9,
+      "text": "Next, Posts and Monitoring: synced posts, comments and AI sentiment. Thanks for watching."
+    }
+  ]
+}

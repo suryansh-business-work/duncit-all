@@ -13,7 +13,7 @@ export interface EarningBar {
   start: string;
   unit: 'WEEK' | 'MONTH';
   earning: number;
-  /** Pods in the bar (venue, host, club); 0 on the brand chart. */
+  /** Pods in the bar (host, club), or events conducted (venue); 0 on the brand chart. */
   pods: number;
   /** Orders placed in the bar (brand); 0 on the pod charts. */
   orders: number;
@@ -24,7 +24,7 @@ export interface StudioEarnings {
   currency: string;
   total: number;
   bars: readonly EarningBar[];
-  /** Pods the earnings came from (venue, host, club). */
+  /** Pods in the period (host, club), or events conducted in it (venue). */
   pods?: number;
   /** Brand sales: orders, items and what shoppers paid. */
   orders?: number;

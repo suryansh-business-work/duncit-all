@@ -1,0 +1,158 @@
+{
+  "id": "CRM-025",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "लीड लिस्ट और रिकॉर्ड"
+  },
+  "order": 13,
+  "language": "hi",
+  "summary": "New Ecomm Lead फ़ॉर्म के सभी सात सेक्शन और MCP create व update tool।",
+  "covers": [
+    {
+      "topic": "Ecomm lead फ़ॉर्म: यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Basic Details और Contact Details",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "कैटलॉग, टैक्स, services, tracking",
+      "start": 42.4,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: ecomm lead बनाना",
+      "start": 63,
+      "time": "1:03",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 85.9,
+  "title": "ईकॉम लीड जोड़ें",
+  "description": "New Ecomm Lead फ़ॉर्म, सेक्शन-दर-सेक्शन: 1. Basic Details, 2. Contact Details, 3. Products & Catalogue, 4. Tax & Online Presence, 5. Services Offered, 6. Photo, Tags & Custom Fields और 7. Internal Tracking। फ़ॉर्म ख़ाली दिखाया गया है; कुछ टाइप या बनाया नहीं गया। यह स्टोर सेलर फ़ॉर्म है, Partner Brand नहीं।",
+  "labels": [
+    "CRM",
+    "Ecomm Leads",
+    "form",
+    "catalogue",
+    "tax",
+    "online presence",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.02,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.53,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 26.83,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 62.73,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 80.62,
+      "time": "1:20",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_create_ecomm_lead",
+      "mode": "W"
+    },
+    {
+      "name": "crm_update_ecomm_lead",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Create an ecomm lead for a handmade candle brand.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-025.hi.1080p.mp4",
+    "CRM-025.hi.720p.mp4",
+    "CRM-025.hi.480p.mp4",
+    "CRM-025.hi.360p.mp4",
+    "CRM-025.hi.srt",
+    "CRM-025.hi.vtt",
+    "CRM-025.hi.transcript.txt",
+    "CRM-025.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-025.hi.1080p.mp4",
+      "bytes": 13623026
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-025.hi.720p.mp4",
+      "bytes": 6094107
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-025.hi.480p.mp4",
+      "bytes": 3362366
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-025.hi.360p.mp4",
+      "bytes": 2120848
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. The form is opened empty; nothing is typed and Create is only pointed at. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:18:44.597Z",
+  "playlist_dir": "C-lead-lists-and-records"
+}

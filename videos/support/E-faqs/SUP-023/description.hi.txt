@@ -1,0 +1,17 @@
+App FAQs: पढ़ना और FAQ जोड़ना
+
+App FAQs वे सवाल-जवाब हैं जो members को app के help centre में दिखते हैं। आप देखेंगे कि table, उसे समझाने वाला banner, search box, और fields तथा Active switch वाला New FAQ dialog कैसे काम करते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:38 आप क्या कर सकते हैं
+1:09 MCP से कैसे करें
+1:23 समापन
+
+MCP tools: support_faqs_table (सिर्फ़ पढ़ना), support_create_faq (बदलाव)
+सैंपल प्रॉम्प्ट: "Add a FAQ to General: question ..., answer ..., Active. Ask for missing parts."
+
+#Duncit #Support #FAQs #appFAQs #newFAQ #helpcentre

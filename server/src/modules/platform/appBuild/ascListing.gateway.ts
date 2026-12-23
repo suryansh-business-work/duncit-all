@@ -1,4 +1,5 @@
-import { asc, AscError } from './appStoreConnect.gateway';
+import { asc } from './appStoreConnect.gateway';
+import type { AppleReviewContact } from './ascReview.gateway';
 
 /**
  * The App Store listing, as far as one release needs it: the app-level record
@@ -8,17 +9,6 @@ import { asc, AscError } from './appStoreConnect.gateway';
  * whatever App Store Connect already has, so a listing first typed into the
  * website by hand is updated in place rather than duplicated.
  */
-
-export interface AppleReviewContact {
-  contactFirstName: string;
-  contactLastName: string;
-  contactEmail: string;
-  contactPhone: string;
-  demoAccountName: string;
-  demoAccountPassword: string;
-  demoAccountRequired: boolean;
-  notes: string;
-}
 
 export interface AppleListing {
   locale: string;
@@ -30,6 +20,7 @@ export interface AppleListing {
   description: string;
   keywords: string;
   whatsNew: string;
+  promotionalText: string;
   supportUrl: string;
   marketingUrl: string;
   review: AppleReviewContact;
@@ -38,6 +29,7 @@ export interface AppleListing {
 /**
  * States in which a version or app-info record can still be written to.
  * Anything else is live, on its way to being live, or already replaced.
+ * READY_FOR_REVIEW is a version a failed push left in an unsent submission.
  */
 const EDITABLE_STATES = new Set([
   'PREPARE_FOR_SUBMISSION',
@@ -45,6 +37,7 @@ const EDITABLE_STATES = new Set([
   'REJECTED',
   'METADATA_REJECTED',
   'INVALID_BINARY',
+  'READY_FOR_REVIEW',
 ]);
 
 /** The state attribute under whichever name this API version reports it. */
@@ -52,7 +45,7 @@ const stateOf = (record: any): string =>
   String(record?.attributes?.appVersionState ?? record?.attributes?.state ?? record?.attributes?.appStoreState ?? '');
 
 /** Attributes with the empty ones dropped: Apple keeps a field it was not sent, and refuses some blanks. */
-const compact = (attributes: Record<string, string | boolean>): Record<string, string | boolean> =>
+export const compact = (attributes: Record<string, string | boolean>): Record<string, string | boolean> =>
   Object.fromEntries(Object.entries(attributes).filter(([, v]) => v !== ''));
 
 const findByLocale = (records: unknown, locale: string): any =>
@@ -66,22 +59,14 @@ interface AscRecord {
 
 const recordsOf = (data: unknown): AscRecord[] => (Array.isArray(data) ? data : []);
 
-async function appInfos(token: string, appId: string): Promise<AscRecord[]> {
-  const res = await asc.get(token, `/apps/${appId}/appInfos?limit=10`);
-  return recordsOf(res.data);
-}
-
-/** The app-info record that can be edited — the draft when there is one, else the only one. */
-export async function editableAppInfo(token: string, appId: string): Promise<string> {
-  const infos = await appInfos(token, appId);
-  const editable = infos.find((i) => EDITABLE_STATES.has(stateOf(i))) ?? infos[0];
-  if (!editable) throw new Error('App Store Connect has no app information record for this app yet.');
-  return String(editable.id);
-}
-
-/** The draft app-info record, or null when the live one is all there is (a live app's name changes with its next version). */
+/**
+ * The app-info record that can be written, or null when the live one is all
+ * there is: Apple refuses a name or subtitle on it (409), and opens a draft
+ * beside it only along with the app's next version.
+ */
 export async function draftAppInfo(token: string, appId: string): Promise<string | null> {
-  const draft = (await appInfos(token, appId)).find((i) => EDITABLE_STATES.has(stateOf(i)));
+  const res = await asc.get(token, `/apps/${appId}/appInfos?limit=10`);
+  const draft = recordsOf(res.data).find((i) => EDITABLE_STATES.has(stateOf(i)));
   return draft ? String(draft.id) : null;
 }
 
@@ -180,6 +165,64 @@ export async function attachBuild(token: string, versionId: string, buildId: str
   await asc.patch(token, `/appStoreVersions/${versionId}/relationships/build`, { type: 'builds', id: buildId });
 }
 
+/** Apple holds a build of this version but has not finished processing it: not a failure, try again later. */
+export class BuildNotReadyError extends Error {
+  constructor(versionString: string) {
+    super(`Apple is still processing the build of version ${versionString} — checking again shortly.`);
+    this.name = 'BuildNotReadyError';
+  }
+}
+
+/** The build the version carries now, or null. */
+async function attachedBuildId(token: string, versionId: string): Promise<string | null> {
+  const res = await asc.get(token, `/appStoreVersions/${versionId}/build`);
+  return res.data?.id ? String(res.data.id) : null;
+}
+
+/** The newest processed build of a version string, and whether any is still processing. */
+async function latestBuildOf(token: string, appId: string, versionString: string): Promise<{ ready: string | null; processing: boolean }> {
+  const query = new URLSearchParams({
+    'filter[app]': appId,
+    'filter[preReleaseVersion.version]': versionString,
+    'fields[builds]': 'processingState,version',
+    sort: '-uploadedDate',
+    limit: '10',
+  });
+  const builds = recordsOf((await asc.get(token, `/builds?${query}`)).data);
+  const ready = builds.find((b) => b.attributes?.processingState === 'VALID');
+  return { ready: ready ? String(ready.id) : null, processing: builds.some((b) => b.attributes?.processingState === 'PROCESSING') };
+}
+
+/**
+ * Make sure the version carries a build. The build a push just processed
+ * (`preferredBuildId`) is attached when the version has another or none; with
+ * no preferred build the version keeps the one it has, else takes the newest
+ * processed build of its version string. A build Apple is still processing
+ * throws BuildNotReadyError, so the push waits instead of failing; none at all
+ * is an error that says so.
+ */
+export async function ensureBuildAttached(
+  token: string,
+  appId: string,
+  versionId: string,
+  versionString: string,
+  preferredBuildId = ''
+): Promise<void> {
+  const attached = await attachedBuildId(token, versionId);
+  if (attached && (!preferredBuildId || attached === preferredBuildId)) return;
+  if (preferredBuildId) {
+    await attachBuild(token, versionId, preferredBuildId);
+    return;
+  }
+  const latest = await latestBuildOf(token, appId, versionString);
+  if (latest.ready) {
+    await attachBuild(token, versionId, latest.ready);
+    return;
+  }
+  if (latest.processing) throw new BuildNotReadyError(versionString);
+  throw new Error(`App Store Connect holds no build of version ${versionString} yet — upload one first.`);
+}
+
 /** Description, keywords, what's new and URLs for the listing's locale. Returns the localization id. */
 export async function upsertVersionLocalization(
   token: string,
@@ -191,6 +234,7 @@ export async function upsertVersionLocalization(
     description: listing.description,
     keywords: listing.keywords,
     whatsNew: listing.whatsNew,
+    promotionalText: listing.promotionalText,
     supportUrl: listing.supportUrl,
     marketingUrl: listing.marketingUrl,
   });
@@ -209,37 +253,6 @@ export async function upsertVersionLocalization(
     relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: versionId } } },
   });
   return String(created.data.id);
-}
-
-/** Who App Review contacts and how they sign in. One record per version. */
-export async function upsertReviewDetail(token: string, versionId: string, review: AppleReviewContact): Promise<void> {
-  // Apple answers 404, not an empty body, for a version with no review detail yet.
-  const current = await asc.get(token, `/appStoreVersions/${versionId}/appStoreReviewDetail`).catch((err) => {
-    if (err instanceof AscError && err.status === 404) return { data: null };
-    throw err;
-  });
-  const attributes = {
-    ...compact({
-      contactFirstName: review.contactFirstName,
-      contactLastName: review.contactLastName,
-      contactEmail: review.contactEmail,
-      contactPhone: review.contactPhone,
-      demoAccountName: review.demoAccountName,
-      demoAccountPassword: review.demoAccountPassword,
-      notes: review.notes,
-    }),
-    demoAccountRequired: review.demoAccountRequired,
-  };
-  const id = current.data?.id ? String(current.data.id) : '';
-  if (id) {
-    await asc.patch(token, `/appStoreReviewDetails/${id}`, { type: 'appStoreReviewDetails', id, attributes });
-    return;
-  }
-  await asc.post(token, '/appStoreReviewDetails', {
-    type: 'appStoreReviewDetails',
-    attributes,
-    relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: versionId } } },
-  });
 }
 
 /** Apple's top-level iOS category ids, for the listing form's picker. */

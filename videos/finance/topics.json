@@ -3720,6 +3720,106 @@
    "time": "1:19",
    "playlist": "H",
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Pay a person by hand",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why a manual route exists",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 22.4,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers only",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 34,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The warning and the recipient",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 40.4,
+   "time": "0:40",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_send_money_recipients",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 80.7,
+   "time": "1:20",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "किसी को हाथ से भुगतान",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "मैन्युअल रास्ता क्यों है",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 22.5,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "सिर्फ़ finance manager",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 34.2,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "चेतावनी और recipient",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 40.7,
+   "time": "0:40",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_send_money_recipients",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 82.3,
+   "time": "1:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   }
  ]
 }

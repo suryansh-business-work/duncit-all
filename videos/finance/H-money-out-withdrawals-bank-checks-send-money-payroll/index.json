@@ -983,6 +983,205 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "FIN-043",
+   "playlist": "H",
+   "order": 7,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-043",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Send Money part 1: choose the recipient and account",
+    "hi": "Send Money भाग 1: रिसीवर और अकाउंट चुनें"
+   },
+   "duration_seconds": {
+    "en": 107.97,
+    "hi": 111.63
+   },
+   "summary": {
+    "en": "Send Money pays a person by hand: salary, a manual refund, a reimbursement or an adjustment. This first video shows the page, the warning that it is switched off while payouts are not set up, and how to choose the Recipient and the account to pay. Nothing was typed or sent.",
+    "hi": "Send Money किसी व्यक्ति को हाथ से भुगतान करता है: सैलरी, manual refund, reimbursement या adjustment। इस पहले वीडियो में पेज, वह चेतावनी कि पेआउट सेट न होने तक यह बंद है, और Recipient व भुगतान वाला अकाउंट चुनने का तरीका दिखाया गया है। कुछ टाइप या भेजा नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "send money",
+    "recipient",
+    "payout account",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_send_money_options",
+     "mode": "R"
+    },
+    {
+     "name": "finance_send_money_recipients",
+     "mode": "R"
+    },
+    {
+     "name": "finance_send_money_recipient",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 22.1,
+      "time": "0:22",
+      "title": "Why it exists"
+     },
+     {
+      "start": 33.74,
+      "time": "0:33",
+      "title": "Who uses it"
+     },
+     {
+      "start": 40.12,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 80.45,
+      "time": "1:20",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.68,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 22.21,
+      "time": "0:22",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.86,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.37,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 81.99,
+      "time": "1:21",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 103.54,
+      "time": "1:43",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Pay a person by hand",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a manual route exists",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers only",
+      "start": 34,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "The warning and the recipient",
+      "start": 40.4,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_send_money_recipients",
+      "start": 80.7,
+      "time": "1:20",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "किसी को हाथ से भुगतान",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "मैन्युअल रास्ता क्यों है",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "सिर्फ़ finance manager",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "चेतावनी और recipient",
+      "start": 40.7,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_send_money_recipients",
+      "start": 82.3,
+      "time": "1:22",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -1483,6 +1682,106 @@
    "title": "Withdrawal Settings: हर रोल का मिनिमम बैलेंस",
    "start": 79,
    "time": "1:19",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Pay a person by hand",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why a manual route exists",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 22.4,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers only",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 34,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The warning and the recipient",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 40.4,
+   "time": "0:40",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_send_money_recipients",
+   "language": "en",
+   "video": "FIN-043",
+   "title": "Send Money part 1: choose the recipient and account",
+   "start": 80.7,
+   "time": "1:20",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "किसी को हाथ से भुगतान",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "मैन्युअल रास्ता क्यों है",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 22.5,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "सिर्फ़ finance manager",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 34.2,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "चेतावनी और recipient",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 40.7,
+   "time": "0:40",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_send_money_recipients",
+   "language": "hi",
+   "video": "FIN-043",
+   "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+   "start": 82.3,
+   "time": "1:22",
    "playlist": "H",
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   }

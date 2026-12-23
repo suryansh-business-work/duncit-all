@@ -1,0 +1,49 @@
+{
+  "id": "FIN-043",
+  "lang": "en",
+  "duration": 107.98,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 21.73,
+      "text": "This is Send Money. It pays a person by hand: a salary, a manual refund, a reimbursement, or an adjustment. It sends to one of their verified bank accounts, or to an account or UPI ID that you enter."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 22.4,
+      "end": 33.37,
+      "text": "Why does it exist? Not every payment comes out of a pod. Sometimes finance has to pay someone directly, and it must leave a trail."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 34.04,
+      "end": 39.76,
+      "text": "Only finance managers can send money, and the server checks it on every request."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.42,
+      "end": 80.09,
+      "text": "At the top, a warning says that Send Money is switched off because payouts are not set up, and where to fix it: in the Tech portal, open the Razorpay entry and fill in the RazorpayX account number. Below it starts the form. The first field is Recipient. You search by name, email or phone, and pick the person from the list. Once you pick them, their verified payout accounts appear, masked, and you choose which one to pay. Or you can enter a bank account or a UPI ID by hand. We do not search here, because the list holds real people."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 80.75,
+      "end": 98.31,
+      "text": "The MCP way: ask Claude to find a recipient and list their verified payout accounts, masked. It uses finance_send_money_options, finance_send_money_recipients and finance_send_money_recipient, all read only. Nothing is sent."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 99.98,
+      "end": 107.08,
+      "text": "Next, Send Money part 2: amount, reason and confirmation. Thanks for watching."
+    }
+  ]
+}

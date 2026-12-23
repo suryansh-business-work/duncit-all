@@ -1,6 +1,6 @@
 # FINANCE portal: master video index
 
-36 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+37 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -11,7 +11,7 @@
 | E | Failed payments | 4 | 4 |
 | F | Cancellations and refunds | 4 | 5 |
 | G | Pod Shop and Ecomm | 2 | 2 |
-| H | Money Out (withdrawals, bank checks, send money, payroll) | 5 | 11 |
+| H | Money Out (withdrawals, bank checks, send money, payroll) | 6 | 11 |
 | I | Rented items | 0 | 3 |
 | J | Invoices | 0 | 2 |
 | K | Expenses | 0 | 6 |
@@ -58,6 +58,7 @@
 | FIN-039 | H | Payout status: refresh, retry and reject | पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट | 1:41 | 1:45 |
 | FIN-040 | H | Withdrawal Logs | Withdrawal Logs | 1:28 | 1:33 |
 | FIN-041 | H | Withdrawal Settings: minimum balance per role | Withdrawal Settings: हर रोल का मिनिमम बैलेंस | 1:39 | 1:44 |
+| FIN-043 | H | Send Money part 1: choose the recipient and account | Send Money भाग 1: रिसीवर और अकाउंट चुनें | 1:47 | 1:51 |
 
 ## What is covered where (all playlists)
 
@@ -249,3 +250,8 @@
 | Finance managers | FIN-041 | 0:31 |
 | One role at a time | FIN-041 | 0:37 |
 | MCP: finance_withdrawal_minimums | FIN-041 | 1:15 |
+| Pay a person by hand | FIN-043 | 0:05 |
+| Why a manual route exists | FIN-043 | 0:22 |
+| Finance managers only | FIN-043 | 0:34 |
+| The warning and the recipient | FIN-043 | 0:40 |
+| MCP: finance_send_money_recipients | FIN-043 | 1:20 |

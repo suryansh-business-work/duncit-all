@@ -1,0 +1,17 @@
+Send Money part 1: choose the recipient and account
+
+Send Money pays a person by hand: salary, a manual refund, a reimbursement or an adjustment. This first video shows the page, the warning that it is switched off while payouts are not set up, and how to choose the Recipient and the account to pay. Nothing was typed or sent.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:22 Why it exists
+0:33 Who uses it
+0:40 What you can do
+1:20 Do it with MCP
+1:39 Outro
+
+MCP tools: finance_send_money_options (read-only), finance_send_money_recipients (read-only), finance_send_money_recipient (read-only)
+Sample prompt: "Find the recipient "<name>" and list their verified payout accounts (masked)."
+
+#Duncit #Finance #sendmoney #recipient #payoutaccount #MCP

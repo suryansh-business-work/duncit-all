@@ -1,6 +1,6 @@
 # FINANCE playlist H: Money Out (withdrawals, bank checks, send money, payroll)
 
-5 of 11 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+6 of 11 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -9,6 +9,7 @@
 | FIN-039 | Payout status: refresh, retry and reject | पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट | 1:41 | 1:45 | After a withdrawal is approved, the payout travels to the bank. This video explains the Payment, Razorpay payout and Bank reference columns, what the statuses mean, and the row actions to refresh a status, retry a failed payout or reject it. Nothing was retried on the live portal. |
 | FIN-040 | Withdrawal Logs | Withdrawal Logs | 1:28 | 1:33 | Withdrawal Logs records every decision and payment step on a withdrawal: who acted, what was approved and why, and what Razorpay reported. Entries cannot be edited or removed. This video explains each column. The log is empty on production today, because no withdrawal activity has been recorded. |
 | FIN-041 | Withdrawal Settings: minimum balance per role | Withdrawal Settings: हर रोल का मिनिमम बैलेंस | 1:39 | 1:44 | Withdrawal Settings sets the minimum withdrawable balance each partner role must reach before raising a withdrawal: host, venue owner, e-commerce brand and club admin. Each role is saved on its own. This video explains the fields and the rule that a change never affects a pending request. Nothing was saved. |
+| FIN-043 | Send Money part 1: choose the recipient and account | Send Money भाग 1: रिसीवर और अकाउंट चुनें | 1:47 | 1:51 | Send Money pays a person by hand: salary, a manual refund, a reimbursement or an adjustment. This first video shows the page, the warning that it is switched off while payouts are not set up, and how to choose the Recipient and the account to pay. Nothing was typed or sent. |
 
 ## What is covered where
 
@@ -39,6 +40,11 @@
 | Finance managers | FIN-041 | 0:31 |
 | One role at a time | FIN-041 | 0:37 |
 | MCP: finance_withdrawal_minimums | FIN-041 | 1:15 |
+| Pay a person by hand | FIN-043 | 0:05 |
+| Why a manual route exists | FIN-043 | 0:22 |
+| Finance managers only | FIN-043 | 0:34 |
+| The warning and the recipient | FIN-043 | 0:40 |
+| MCP: finance_send_money_recipients | FIN-043 | 1:20 |
 
 ## Videos
 
@@ -216,4 +222,39 @@ Shown where (EN):
 - 0:31 Finance managers
 - 0:37 One role at a time
 - 1:15 MCP: finance_withdrawal_minimums
+
+### FIN-043: Send Money part 1: choose the recipient and account
+
+Hindi title: Send Money भाग 1: रिसीवर और अकाउंट चुनें
+
+Length: EN 1:47, HI 1:51. Tags: Finance, send money, recipient, payout account, MCP.
+
+Send Money pays a person by hand: salary, a manual refund, a reimbursement or an adjustment. This first video shows the page, the warning that it is switched off while payouts are not set up, and how to choose the Recipient and the account to pay. Nothing was typed or sent.
+
+MCP tools: finance_send_money_options (R), finance_send_money_recipients (R), finance_send_money_recipient (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:22 Why it exists
+- 0:33 Who uses it
+- 0:40 What you can do
+- 1:20 Do it with MCP
+- 1:39 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:22 यह क्यों है
+- 0:33 कौन इस्तेमाल करता है
+- 0:40 आप क्या कर सकते हैं
+- 1:21 MCP से कैसे करें
+- 1:43 समापन
+
+Shown where (EN):
+- 0:05 Pay a person by hand
+- 0:22 Why a manual route exists
+- 0:34 Finance managers only
+- 0:40 The warning and the recipient
+- 1:20 MCP: finance_send_money_recipients
 

@@ -1,0 +1,165 @@
+{
+  "id": "FIN-043",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  "order": 7,
+  "language": "en",
+  "summary": "Send Money pays a person by hand: salary, a manual refund, a reimbursement or an adjustment. This first video shows the page, the warning that it is switched off while payouts are not set up, and how to choose the Recipient and the account to pay. Nothing was typed or sent.",
+  "covers": [
+    {
+      "topic": "Pay a person by hand",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why a manual route exists",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance managers only",
+      "start": 34,
+      "time": "0:34",
+      "seg": "s03"
+    },
+    {
+      "topic": "The warning and the recipient",
+      "start": 40.4,
+      "time": "0:40",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_send_money_recipients",
+      "start": 80.7,
+      "time": "1:20",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 107.97,
+  "title": "Send Money part 1: choose the recipient and account",
+  "description": "Send Money pays a person by hand: salary, a manual refund, a reimbursement or an adjustment. This first video shows the page, the warning that it is switched off while payouts are not set up, and how to choose the Recipient and the account to pay. Nothing was typed or sent.",
+  "labels": [
+    "Finance",
+    "send money",
+    "recipient",
+    "payout account",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 22.1,
+      "time": "0:22",
+      "title": "Why it exists"
+    },
+    {
+      "start": 33.74,
+      "time": "0:33",
+      "title": "Who uses it"
+    },
+    {
+      "start": 40.12,
+      "time": "0:40",
+      "title": "What you can do"
+    },
+    {
+      "start": 80.45,
+      "time": "1:20",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 99.68,
+      "time": "1:39",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_send_money_options",
+      "mode": "R"
+    },
+    {
+      "name": "finance_send_money_recipients",
+      "mode": "R"
+    },
+    {
+      "name": "finance_send_money_recipient",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Find the recipient \"<name>\" and list their verified payout accounts (masked).",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-043.en.1080p.mp4",
+    "FIN-043.en.720p.mp4",
+    "FIN-043.en.480p.mp4",
+    "FIN-043.en.360p.mp4",
+    "FIN-043.en.srt",
+    "FIN-043.en.vtt",
+    "FIN-043.en.transcript.txt",
+    "FIN-043.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-043.en.1080p.mp4",
+      "bytes": 11347408
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-043.en.720p.mp4",
+      "bytes": 5566777
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-043.en.480p.mp4",
+      "bytes": 3244181
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-043.en.360p.mp4",
+      "bytes": 2109749
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#1 hover: not found: {\"text\":\"Recipient\",\"nth\":0,\"exact\":true}"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "Send Money is switched off on production because payouts are not set up, and the recipient search lists real people, so nothing was typed or searched. The recipient search results and the account list are explained by voice. Record on staging with a test recipient if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:43:39.168Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

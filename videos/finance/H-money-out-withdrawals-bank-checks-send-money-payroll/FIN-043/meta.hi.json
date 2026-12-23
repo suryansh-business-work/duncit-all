@@ -1,0 +1,165 @@
+{
+  "id": "FIN-043",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out: विदड्रॉल, बैंक चेक, सेंड मनी, पेरोल"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "Send Money किसी व्यक्ति को हाथ से भुगतान करता है: सैलरी, manual refund, reimbursement या adjustment। इस पहले वीडियो में पेज, वह चेतावनी कि पेआउट सेट न होने तक यह बंद है, और Recipient व भुगतान वाला अकाउंट चुनने का तरीका दिखाया गया है। कुछ टाइप या भेजा नहीं गया।",
+  "covers": [
+    {
+      "topic": "किसी को हाथ से भुगतान",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "मैन्युअल रास्ता क्यों है",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s02"
+    },
+    {
+      "topic": "सिर्फ़ finance manager",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s03"
+    },
+    {
+      "topic": "चेतावनी और recipient",
+      "start": 40.7,
+      "time": "0:40",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_send_money_recipients",
+      "start": 82.3,
+      "time": "1:22",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 111.63,
+  "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
+  "description": "Send Money किसी व्यक्ति को हाथ से भुगतान करता है: सैलरी, manual refund, reimbursement या adjustment। इस पहले वीडियो में पेज, वह चेतावनी कि पेआउट सेट न होने तक यह बंद है, और Recipient व भुगतान वाला अकाउंट चुनने का तरीका दिखाया गया है। कुछ टाइप या भेजा नहीं गया।",
+  "labels": [
+    "Finance",
+    "send money",
+    "recipient",
+    "payout account",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 22.21,
+      "time": "0:22",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 33.86,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 40.37,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 81.99,
+      "time": "1:21",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 103.54,
+      "time": "1:43",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_send_money_options",
+      "mode": "R"
+    },
+    {
+      "name": "finance_send_money_recipients",
+      "mode": "R"
+    },
+    {
+      "name": "finance_send_money_recipient",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Find the recipient \"<name>\" and list their verified payout accounts (masked).",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-043.hi.1080p.mp4",
+    "FIN-043.hi.720p.mp4",
+    "FIN-043.hi.480p.mp4",
+    "FIN-043.hi.360p.mp4",
+    "FIN-043.hi.srt",
+    "FIN-043.hi.vtt",
+    "FIN-043.hi.transcript.txt",
+    "FIN-043.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-043.hi.1080p.mp4",
+      "bytes": 11595155
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-043.hi.720p.mp4",
+      "bytes": 5737265
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-043.hi.480p.mp4",
+      "bytes": 3344409
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-043.hi.360p.mp4",
+      "bytes": 2172068
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#1 hover: not found: {\"text\":\"Recipient\",\"nth\":0,\"exact\":true}"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "Send Money is switched off on production because payouts are not set up, and the recipient search lists real people, so nothing was typed or searched. The recipient search results and the account list are explained by voice. Record on staging with a test recipient if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:44:13.065Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

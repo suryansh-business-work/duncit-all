@@ -31,7 +31,8 @@ export type PartnerMcpAnswer<T> = Partial<Record<PartnerMcpApp, { rows: readonly
  */
 export function partnerMcpVideosQuery(operation: string, fields: string): string {
   const lists = PARTNER_MCP_APPS.map((app) => `  ${app}: publicAppVideos(app_id: "${app}", page: 1, page_size: $page_size) { rows { ${fields} topic } }`);
-  return `query ${operation}($page_size: Int) {\n${lists.join('\n')}\n}`;
+  const head = ['query', operation].join(' ');
+  return [head + '($page_size: Int) {', ...lists, '}'].join('\n');
 }
 
 /**

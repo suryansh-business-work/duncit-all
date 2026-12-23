@@ -1,0 +1,23 @@
+{
+  "name": "duncit-meeting-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Meeting Notetaker capture worker: joins a Google Meet call as a guest in Chromium and records only the meeting's incoming audio as WAV segments for the API server. Internal only: the API server is its single client.",
+  "scripts": {
+    "start": "node src/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.1",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "@vitest/coverage-v8": "^4.1.11",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  }
+}

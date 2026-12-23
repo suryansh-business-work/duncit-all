@@ -110,7 +110,7 @@ describe('Duncit feedback: working on a complaint', () => {
     const saved = feedback({ complaint: { status: 'IN_PROGRESS', assignee: 'Asha', notes: [...notes, { text: 'Offered a free chai', by: 'Owner', at: '2026-12-14T10:00:00.000Z' }] } });
     open({ VenueReputationUpdateComplaint: m({ updateVenueComplaint: saved }) }, sent);
     const complaint = within(await item()).getByTestId('reputation-complaint');
-    pick(within(complaint).getByRole('combobox', { name: 'Status' }), 'In progress');
+    pick(within(complaint).getByRole('combobox', { name: 'Complaint' }), 'In progress');
     fireEvent.change(within(complaint).getByRole('textbox', { name: /Assigned to/ }), { target: { value: ' Asha ' } });
     fireEvent.change(within(complaint).getByRole('textbox', { name: /Internal note/ }), { target: { value: 'Offered a free chai' } });
     fireEvent.click(within(complaint).getByRole('button', { name: 'Update complaint' }));

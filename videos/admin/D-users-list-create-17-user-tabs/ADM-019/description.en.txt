@@ -1,0 +1,17 @@
+Data issues: red rows, filters and Validate email
+
+A column that flags accounts with missing or clashing contact data. You see the red rows and the chips, the Data Issues filter with its six choices, and the Validate email button on a user page, which is pointed at and never pressed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:22 Who uses it
+0:27 What you can do
+0:59 Do it with MCP
+1:16 Outro
+
+MCP tools: users_users_table (read-only)
+Sample prompt: "List users with a duplicate phone number and tell me which accounts share each number."
+
+#Duncit #Admin #AllUsers #dataissues #redrows #validateemail

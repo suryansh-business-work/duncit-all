@@ -1,0 +1,17 @@
+User details overview: header, summary and tabs
+
+One page with everything about a person, in 17 tabs. You see the header with its buttons, the summary card, the tab bar with its search box, how the web address changes with the tab, and the back arrow.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:23 Who uses it
+0:27 What you can do
+1:03 Do it with MCP
+1:21 Outro
+
+MCP tools: users_user (read-only)
+Sample prompt: "Summarise user asha@example.com: status, roles, city, last activity and platforms."
+
+#Duncit #Admin #userdetails #tabs #summary #users

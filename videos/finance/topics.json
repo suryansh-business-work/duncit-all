@@ -4662,7 +4662,7 @@
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   },
   {
-   "topic": "MCP: finance_payroll_runs",
+   "topic": "MCP: hr_hr_payroll_runs_table",
    "language": "en",
    "video": "FIN-046",
    "title": "Payroll part 1: runs, tabs and run detail",
@@ -4712,7 +4712,7 @@
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   },
   {
-   "topic": "MCP: finance_payroll_runs",
+   "topic": "MCP: hr_hr_payroll_runs_table",
    "language": "hi",
    "video": "FIN-046",
    "title": "Payroll भाग 1: रन, टैब और रन डिटेल",

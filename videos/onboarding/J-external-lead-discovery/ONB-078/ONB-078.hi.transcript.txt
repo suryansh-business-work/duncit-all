@@ -1,0 +1,21 @@
+रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट
+ONB-078 · HI
+
+[0:05] यह क्या है
+Anchor के workspace में उसकी research history, live numbers वाला status card, और Refresh research, Download और Shortlists actions हैं।
+
+[0:18] यह क्यों है
+Researches server पर चलती हैं, इसलिए staff को उन्हें follow करना, रोकना या दोहराना होता है।
+
+[0:26] किस काम आता है
+Onboarding managers।
+
+[0:28] आप क्या कर सकते हैं
+Show select हर पुरानी research को तारीख़ और radius के साथ दिखाता है, या अब तक के सारे connections। AI research card status और found, checked, duplicates, added to CRM और outside the radius जैसी गिनतियाँ, AI cost के साथ दिखाता है। यह वाली फ़ेल हुई, और कारण सरल शब्दों में लिखा है।
+जो research रुक गई उसके लिए Carry on दिखता है। Refresh research उसे मौजूदा data के साथ दोहराता है, और Download report देता है। Shortlists सेव की हुई shortlists दिखाता है। मैं इन्हें देखता हूँ और किसी को नहीं दबाता।
+
+[1:09] MCP से कैसे करें
+असिस्टेंट progress को strategic get research status से पढ़ता है और report export करता है। Refresh और retry reason के साथ writes हैं। Cancel, यानी strategic cancel research, रुककर पहले आपकी हाँ माँगता है।
+
+[1:26] समापन
+देखने के लिए धन्यवाद।

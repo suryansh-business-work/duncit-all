@@ -5280,6 +5280,366 @@
    "time": "1:05",
    "playlist": "E",
    "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "What the details pane is",
+   "language": "en",
+   "video": "MKT-044",
+   "title": "Chat details: assignee, status, chat score and sentiment",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: ownership and mood at a glance",
+   "language": "en",
+   "video": "MKT-044",
+   "title": "Chat details: assignee, status, chat score and sentiment",
+   "start": 13.8,
+   "time": "0:13",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: team handoffs",
+   "language": "en",
+   "video": "MKT-044",
+   "title": "Chat details: assignee, status, chat score and sentiment",
+   "start": 22.4,
+   "time": "0:22",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Header, chat score and Score again",
+   "language": "en",
+   "video": "MKT-044",
+   "title": "Chat details: assignee, status, chat score and sentiment",
+   "start": 26.1,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Sentiment, assignee and status",
+   "language": "en",
+   "video": "MKT-044",
+   "title": "Chat details: assignee, status, chat score and sentiment",
+   "start": 42.3,
+   "time": "0:42",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: assign, status, score, analyse",
+   "language": "en",
+   "video": "MKT-044",
+   "title": "Chat details: assignee, status, chat score and sentiment",
+   "start": 58.1,
+   "time": "0:58",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Details pane क्या है",
+   "language": "hi",
+   "video": "MKT-044",
+   "title": "Chat details: assignee, status, chat score और sentiment",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: ownership और mood एक नज़र में",
+   "language": "hi",
+   "video": "MKT-044",
+   "title": "Chat details: assignee, status, chat score और sentiment",
+   "start": 14.6,
+   "time": "0:14",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: टीम handoffs",
+   "language": "hi",
+   "video": "MKT-044",
+   "title": "Chat details: assignee, status, chat score और sentiment",
+   "start": 25.2,
+   "time": "0:25",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Header, chat score और Score again",
+   "language": "hi",
+   "video": "MKT-044",
+   "title": "Chat details: assignee, status, chat score और sentiment",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Sentiment, assignee और status",
+   "language": "hi",
+   "video": "MKT-044",
+   "title": "Chat details: assignee, status, chat score और sentiment",
+   "start": 45.5,
+   "time": "0:45",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: assign, status, score, analyse",
+   "language": "hi",
+   "video": "MKT-044",
+   "title": "Chat details: assignee, status, chat score और sentiment",
+   "start": 62.9,
+   "time": "1:02",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "What mapping is",
+   "language": "en",
+   "video": "MKT-045",
+   "title": "Map a chat to a CRM lead, or create a lead",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: one history across DMs and CRM",
+   "language": "en",
+   "video": "MKT-045",
+   "title": "Map a chat to a CRM lead, or create a lead",
+   "start": 12.4,
+   "time": "0:12",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: Super Admins and Marketing Managers",
+   "language": "en",
+   "video": "MKT-045",
+   "title": "Map a chat to a CRM lead, or create a lead",
+   "start": 22.2,
+   "time": "0:22",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Match, map, change, unmap",
+   "language": "en",
+   "video": "MKT-045",
+   "title": "Map a chat to a CRM lead, or create a lead",
+   "start": 26.3,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Create a lead, add to CRM, open in CRM",
+   "language": "en",
+   "video": "MKT-045",
+   "title": "Map a chat to a CRM lead, or create a lead",
+   "start": 44.2,
+   "time": "0:44",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: lead options, map, create, promote",
+   "language": "en",
+   "video": "MKT-045",
+   "title": "Map a chat to a CRM lead, or create a lead",
+   "start": 59.7,
+   "time": "0:59",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Mapping क्या है",
+   "language": "hi",
+   "video": "MKT-045",
+   "title": "Chat को CRM lead से map करें या lead बनाएँ",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: DMs और CRM में एक history",
+   "language": "hi",
+   "video": "MKT-045",
+   "title": "Chat को CRM lead से map करें या lead बनाएँ",
+   "start": 12.5,
+   "time": "0:12",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: Super Admins और Marketing Managers",
+   "language": "hi",
+   "video": "MKT-045",
+   "title": "Chat को CRM lead से map करें या lead बनाएँ",
+   "start": 22.4,
+   "time": "0:22",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Match, map, बदलना, unmap",
+   "language": "hi",
+   "video": "MKT-045",
+   "title": "Chat को CRM lead से map करें या lead बनाएँ",
+   "start": 26.9,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Lead बनाना, CRM में जोड़ना, CRM में खोलना",
+   "language": "hi",
+   "video": "MKT-045",
+   "title": "Chat को CRM lead से map करें या lead बनाएँ",
+   "start": 45.3,
+   "time": "0:45",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: lead options, map, create, promote",
+   "language": "hi",
+   "video": "MKT-045",
+   "title": "Chat को CRM lead से map करें या lead बनाएँ",
+   "start": 61.7,
+   "time": "1:01",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "What export and AI review are",
+   "language": "en",
+   "video": "MKT-047",
+   "title": "Export chats and AI review of a period",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Why: audit and learning",
+   "language": "en",
+   "video": "MKT-047",
+   "title": "Export chats and AI review of a period",
+   "start": 14.8,
+   "time": "0:14",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Who: managers export",
+   "language": "en",
+   "video": "MKT-047",
+   "title": "Export chats and AI review of a period",
+   "start": 20.4,
+   "time": "0:20",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Export chats",
+   "language": "en",
+   "video": "MKT-047",
+   "title": "Export chats and AI review of a period",
+   "start": 23.4,
+   "time": "0:23",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "AI review of the chats",
+   "language": "en",
+   "video": "MKT-047",
+   "title": "Export chats and AI review of a period",
+   "start": 42.3,
+   "time": "0:42",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: export, review, summaries",
+   "language": "en",
+   "video": "MKT-047",
+   "title": "Export chats and AI review of a period",
+   "start": 60.1,
+   "time": "1:00",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Export और AI review क्या हैं",
+   "language": "hi",
+   "video": "MKT-047",
+   "title": "Chats export और period का AI review",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "क्यों: audit और सीख",
+   "language": "hi",
+   "video": "MKT-047",
+   "title": "Chats export और period का AI review",
+   "start": 16,
+   "time": "0:15",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "कौन: managers export करते हैं",
+   "language": "hi",
+   "video": "MKT-047",
+   "title": "Chats export और period का AI review",
+   "start": 22.6,
+   "time": "0:22",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Export chats",
+   "language": "hi",
+   "video": "MKT-047",
+   "title": "Chats export और period का AI review",
+   "start": 26,
+   "time": "0:26",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "Chats का AI review",
+   "language": "hi",
+   "video": "MKT-047",
+   "title": "Chats export और period का AI review",
+   "start": 45.4,
+   "time": "0:45",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  {
+   "topic": "MCP: export, review, summaries",
+   "language": "hi",
+   "video": "MKT-047",
+   "title": "Chats export और period का AI review",
+   "start": 63.5,
+   "time": "1:03",
+   "playlist": "E",
+   "playlist_name": "Direct Messages, Comments, Followers and DM Automation"
   }
  ]
 }

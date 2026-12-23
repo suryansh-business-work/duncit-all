@@ -1,0 +1,17 @@
+यूज़र बनाएँ: रोल, पासवर्ड और वेलकम मैसेज
+
+वह form जो किसी के लिए हाथ से अकाउंट खोलता है। आप Create User dialog देखेंगे: नाम, ईमेल, phone code और number, जन्म तारीख़, generate बटन वाला temporary password, roles, और city और zone। Form में example text भरा जाता है और Cancel से बंद किया जाता है, इसलिए कोई अकाउंट नहीं बनता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+1:02 MCP से कैसे करें
+1:29 समापन
+
+MCP tools: users_roles (सिर्फ़ पढ़ना), users_create_user (बदलाव)
+सैंपल प्रॉम्प्ट: "Create a member Asha Verma, asha@example.com, +91 phone, role USER, city Lucknow. I will give you the temporary password."
+
+#Duncit #Admin #AllUsers #createuser #roles #password #welcomemessage

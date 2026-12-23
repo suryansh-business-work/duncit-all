@@ -1,6 +1,6 @@
 # CRM playlist E: Calling and communication
 
-8 of 9 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+9 of 9 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -12,6 +12,7 @@
 | CRM-051 | Communications tab: call and email log, recordings | कम्युनिकेशन टैब: कॉल और ईमेल लॉग, रिकॉर्डिंग | 1:32 | 1:36 | Read a lead contact history: calls, emails, recordings and costs. |
 | CRM-052 | Transcript, AI summary and follow-up reminder | ट्रांसक्रिप्ट, AI सारांश और फ़ॉलो-अप रिमाइंडर | 1:37 | 1:41 | Turn a call into a transcript, a summary and a next step. |
 | CRM-053 | Ask AI about a lead: chat with context | लीड के बारे में AI से पूछें: संदर्भ के साथ चैट | 1:35 | 1:35 | Get a quick AI brief on one lead before you call. |
+| CRM-054 | Ask AI action cards | Ask AI एक्शन कार्ड | 1:46 | 1:49 | AI proposes, you decide: review, edit or dismiss an action card. |
 
 ## What is covered where
 
@@ -56,6 +57,11 @@
 | Ask a question | CRM-053 | 0:35 |
 | Voice typing and a new conversation | CRM-053 | 0:59 |
 | MCP: ask about a lead | CRM-053 | 1:11 |
+| Action cards | CRM-054 | 0:05 |
+| Ask for an action | CRM-054 | 0:25 |
+| Create, Edit, Dismiss | CRM-054 | 0:52 |
+| Other card types and clearing the thread | CRM-054 | 1:06 |
+| MCP: card status | CRM-054 | 1:22 |
 
 ## Videos
 
@@ -337,4 +343,39 @@ Shown where (EN):
 - 0:35 Ask a question
 - 0:59 Voice typing and a new conversation
 - 1:11 MCP: ask about a lead
+
+### CRM-054: Ask AI action cards
+
+Hindi title: Ask AI एक्शन कार्ड
+
+Length: EN 1:46, HI 1:49. Tags: CRM, Ask AI, action cards, reminder, human approval, MCP.
+
+AI proposes, you decide: review, edit or dismiss an action card.
+
+MCP tools: crm_set_crm_lead_ai_action_status (W), crm_clear_crm_lead_ai_thread (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:13 Why it exists
+- 0:21 Who uses it
+- 0:25 What you can do
+- 1:22 Do it with MCP
+- 1:40 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:16 यह क्यों है
+- 0:23 कौन इस्तेमाल करता है
+- 0:30 आप क्या कर सकते हैं
+- 1:27 MCP से कैसे करें
+- 1:44 समापन
+
+Shown where (EN):
+- 0:05 Action cards
+- 0:25 Ask for an action
+- 0:52 Create, Edit, Dismiss
+- 1:06 Other card types and clearing the thread
+- 1:22 MCP: card status
 

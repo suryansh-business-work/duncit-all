@@ -1,34 +1,34 @@
 {
   "id": "PAR-014",
   "lang": "en",
-  "duration": 85.32,
+  "duration": 82.61,
   "segments": [
     {
       "id": "s01",
       "chapter": "what",
-      "start": 5.8,
-      "end": 15.25,
+      "start": 5.81,
+      "end": 15.26,
       "text": "Verification holds the proofs Duncit needs before paying you. Each card shows a status chip, like Not Verified or Verified."
     },
     {
       "id": "s02",
       "chapter": "why",
-      "start": 15.9,
-      "end": 25.08,
+      "start": 15.92,
+      "end": 25.09,
       "text": "Why? Duncit pays only verified people. It protects members, partners and the money that moves between them."
     },
     {
       "id": "s03",
       "chapter": "who",
-      "start": 25.73,
-      "end": 32.23,
+      "start": 25.74,
+      "end": 32.25,
       "text": "All partners, before their first withdrawal. It is the same page in every studio."
     },
     {
       "id": "s04",
       "chapter": "do",
-      "start": 32.89,
-      "end": 44.93,
+      "start": 32.9,
+      "end": 44.94,
       "text": "Identity takes a photo or PDF of an ID document, up to 4 megabytes, through Upload document. An admin reviews it, and AI Monitoring checks the file."
     },
     {
@@ -41,22 +41,22 @@
     {
       "id": "s06",
       "chapter": "do",
-      "start": 55.88,
-      "end": 66.57,
-      "text": "Phone number and WhatsApp number each use Send code: a code arrives, you type it in, and the chip turns Verified. Your numbers stay blurred here."
+      "start": 55.87,
+      "end": 63.88,
+      "text": "Phone number and WhatsApp number each use Send code: a code arrives, you type it in, and the chip turns Verified."
     },
     {
       "id": "s07",
       "chapter": "mcp",
-      "start": 67.23,
-      "end": 79.05,
+      "start": 64.53,
+      "end": 76.35,
       "text": "There is no MCP tool for verification on the Partners connector. Documents and codes are for the person only; the read-only account health tool only shows your standing."
     },
     {
       "id": "s08",
       "chapter": "outro",
-      "start": 80.72,
-      "end": 82.3,
+      "start": 78.01,
+      "end": 79.59,
       "text": "Thanks for watching."
     }
   ]

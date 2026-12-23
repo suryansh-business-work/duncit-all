@@ -1,0 +1,56 @@
+{
+  "id": "MKT-045",
+  "lang": "hi",
+  "duration": 91.02,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.01,
+      "text": "Lead and mapping, एक chat को CRM की lead से जोड़ता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.52,
+      "end": 21.77,
+      "text": "क्यों? ताकि lead की एक ही history हो, चाहे व्यक्ति ने Instagram या WhatsApp पर लिखा हो या CRM टीम ने call किया हो।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.43,
+      "end": 26.3,
+      "text": "Super Admins और Marketing Managers chats map करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.95,
+      "end": 44.68,
+      "text": "यह हिस्सा उसी handle, phone या email वाली lead ढूँढता है, Venue, Host, Ecomm, Creator, Community और WhatsApp leads में। Map उसे जोड़ता है; बाद में आप बदल या unmap कर सकते हैं। Matching कभी सिर्फ़ नाम से नहीं होती।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.34,
+      "end": 61,
+      "text": "कोई match न हो तो chat से lead बनाएँ। जो lead सिर्फ़ marketing pipeline में है उसे CRM में जोड़ा जा सकता है, और mapped chat पर Open in CRM है। List में In the lead pipeline tag वाली chats ऐसी ही leads हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.65,
+      "end": 82.81,
+      "text": "MCP से पूछिए: इस chat की lead ढूँढो और map करो, नई मत बनाओ। असिस्टेंट marketing_social_chat_lead_options पढ़ता है और marketing_map_social_conversation से map करता है। Unmap, lead बनाना, और marketing_promote_marketing_lead_to_crm, जो confirm माँगता है, अलग tools हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84.49,
+      "end": 90.12,
+      "text": "अगले वीडियो में Tracked links: chat से किसने click किया। धन्यवाद।"
+    }
+  ]
+}

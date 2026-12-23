@@ -1,0 +1,21 @@
+Map a chat to a CRM lead, or create a lead
+MKT-045 · EN
+
+[0:05] What it is
+Lead and mapping links a chat to a lead in the CRM.
+
+[0:12] Why it exists
+Why? So the lead has one history, whether the person wrote on Instagram, WhatsApp or was called by the CRM team.
+
+[0:21] Who uses it
+Super Admins and Marketing Managers map chats.
+
+[0:26] What you can do
+The section looks for a lead with the same handle, phone or email, across Venue, Host, Ecomm, Creator, Community and WhatsApp leads. Map links it; you can change it or unmap it later. Matching is never by name alone.
+With no match, create a lead from the chat. A lead that is only in the marketing pipeline can be added to the CRM, and a mapped chat has Open in CRM. Chats tagged In the lead pipeline in the list are such leads.
+
+[0:59] Do it with MCP
+With MCP, ask: find the lead for this chat and map it, do not create one. The assistant reads marketing_social_chat_lead_options and maps with marketing_map_social_conversation. Unmap, create a lead, and marketing_promote_marketing_lead_to_crm, which asks you to confirm, are separate tools.
+
+[1:23] Outro
+Next, Tracked links: who clicked from a chat. Thanks for watching.

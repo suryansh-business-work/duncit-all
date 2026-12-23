@@ -1,0 +1,177 @@
+{
+  "id": "MKT-044",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Chat details pane: refresh के साथ व्यक्ति का header, chat score और Score again, sentiment, assignee और status, messaging window और AI auto-reply। Score again और Analyse AI इस्तेमाल करते हैं और दबाए नहीं गए।",
+  "covers": [
+    {
+      "topic": "Details pane क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: ownership और mood एक नज़र में",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: टीम handoffs",
+      "start": 25.2,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Header, chat score और Score again",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Sentiment, assignee और status",
+      "start": 45.5,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: assign, status, score, analyse",
+      "start": 62.9,
+      "time": "1:02",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 97.77,
+  "title": "Chat details: assignee, status, chat score और sentiment",
+  "description": "Chat details pane: refresh के साथ व्यक्ति का header, chat score और Score again, sentiment, assignee और status, messaging window और AI auto-reply। Score again और Analyse AI इस्तेमाल करते हैं और दबाए नहीं गए।",
+  "labels": [
+    "Marketing",
+    "chat details",
+    "assignee",
+    "chat score",
+    "sentiment"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.33,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.93,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.87,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 62.58,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 89.89,
+      "time": "1:29",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_assign_social_conversation",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_set_social_conversation_status",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_score_social_conversation",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_analyse_social_conversation",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_refresh_social_participant",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Score my unread chats and assign the hot ones to me.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-044.hi.1080p.mp4",
+    "MKT-044.hi.720p.mp4",
+    "MKT-044.hi.480p.mp4",
+    "MKT-044.hi.360p.mp4",
+    "MKT-044.hi.srt",
+    "MKT-044.hi.vtt",
+    "MKT-044.hi.transcript.txt",
+    "MKT-044.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-044.hi.1080p.mp4",
+      "bytes": 19465390
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-044.hi.720p.mp4",
+      "bytes": 8578082
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-044.hi.480p.mp4",
+      "bytes": 4553563
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-044.hi.360p.mp4",
+      "bytes": 2834650
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T23:01:32.986Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

@@ -1,0 +1,163 @@
+{
+  "id": "CRM-055",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "लीड क्वालिटी"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "एक लीड का स्कोर पढ़ें: band, gates और हर criterion ने क्या कमाया।",
+  "covers": [
+    {
+      "topic": "Quality Score टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "स्कोर रिंग, band और गिनती",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Mandatory gates",
+      "start": 46.1,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "Breakdown टेबल",
+      "start": 59.7,
+      "time": "0:59",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: स्कोर समझाएँ",
+      "start": 76.3,
+      "time": "1:16",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 102.23,
+  "title": "क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट",
+  "description": "लीड का Quality Score टैब: 100 में से स्कोर और उसका band, Qualified है या नहीं, mandatory gates, और हर criterion का breakdown: maximum, earned और status।",
+  "labels": [
+    "CRM",
+    "lead quality",
+    "score",
+    "gates",
+    "breakdown",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.56,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.54,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.79,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.99,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 95.4,
+      "time": "1:35",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "get_lead_quality_details",
+      "mode": "R"
+    },
+    {
+      "name": "crm_crm_lead_quality",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Explain why this lead scored 83.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-055.hi.1080p.mp4",
+    "CRM-055.hi.720p.mp4",
+    "CRM-055.hi.480p.mp4",
+    "CRM-055.hi.360p.mp4",
+    "CRM-055.hi.srt",
+    "CRM-055.hi.vtt",
+    "CRM-055.hi.transcript.txt",
+    "CRM-055.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-055.hi.1080p.mp4",
+      "bytes": 17530633
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-055.hi.720p.mp4",
+      "bytes": 7570238
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-055.hi.480p.mp4",
+      "bytes": 4091388
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-055.hi.360p.mp4",
+      "bytes": 2572611
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T23:17:38.754Z",
+  "playlist_dir": "F-lead-quality"
+}

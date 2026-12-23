@@ -1,0 +1,17 @@
+Chat details: assignee, status, chat score और sentiment
+
+Chat details pane: refresh के साथ व्यक्ति का header, chat score और Score again, sentiment, assignee और status, messaging window और AI auto-reply। Score again और Analyse AI इस्तेमाल करते हैं और दबाए नहीं गए।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:28 आप क्या कर सकते हैं
+1:02 MCP से कैसे करें
+1:29 समापन
+
+MCP tools: marketing_assign_social_conversation (बदलाव), marketing_set_social_conversation_status (बदलाव), marketing_score_social_conversation (बदलाव), marketing_analyse_social_conversation (बदलाव), marketing_refresh_social_participant (बदलाव)
+सैंपल प्रॉम्प्ट: "Score my unread chats and assign the hot ones to me."
+
+#Duncit #Marketing #chatdetails #assignee #chatscore #sentiment

@@ -1,6 +1,6 @@
 # MARKETING playlist E: Direct Messages, Comments, Followers and DM Automation
 
-5 of 18 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+8 of 18 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -9,6 +9,9 @@
 | MKT-041 | Working a chat: thread and composer basics | Chat पर काम: thread और composer basics | 1:33 | 1:35 | Working one chat: the thread with each message's menu (copy, delete where the network allows), the chat header, the messaging window state and why a closed window stops replies, and the composer basics. |
 | MKT-042 | Composer extras: files, location, AI suggest reply and fill-in-the-blanks | Composer extras: files, location, AI suggest reply और fill-in-the-blanks | 1:35 | 1:40 | The composer's helpers: attach a file with each network's type and size checks, send a location, AI Suggest reply, the fill-in-the-blanks dialog when a message has missing parts, and tracked duncit.com links. |
 | MKT-043 | AI pause banners, the auto-reply switch and reply options | AI pause banners, auto-reply switch और reply options | 1:30 | 1:30 | The AI answering one chat: the AI auto-reply section of a chat, why the AI pauses (asked for a person, an attempt to change its rules, a sensitive or unsure message, a limit reached) and Resume, the per-chat switch, and the reply options. |
+| MKT-044 | Chat details: assignee, status, chat score and sentiment | Chat details: assignee, status, chat score और sentiment | 1:32 | 1:37 | The chat details pane: the person header with refresh, chat score and Score again, sentiment, assignee and status, the messaging window and AI auto-reply. Score again and Analyse use AI and are not pressed. |
+| MKT-045 | Map a chat to a CRM lead, or create a lead | Chat को CRM lead से map करें या lead बनाएँ | 1:29 | 1:31 | Lead and mapping in a chat: match a chat to a Venue, Host, Ecomm, Creator, Community or WhatsApp lead by handle, phone or email, map, change or unmap it, create a lead, add a pipeline lead to the CRM and open it in the CRM. |
+| MKT-047 | Export chats and AI review of a period | Chats export और period का AI review | 1:28 | 1:32 | Leaving the portal with chats or summarising them: the Export chats dialog (period, CSV, JSON or text, logged with your name, managers only) and the AI review of the chats for a period with its saved summaries. |
 
 ## What is covered where
 
@@ -44,6 +47,24 @@
 | Pause reasons and Resume | MKT-043 | 0:29 |
 | Reply options and the automation page | MKT-043 | 0:49 |
 | MCP: automation and the chat switch | MKT-043 | 1:04 |
+| What the details pane is | MKT-044 | 0:05 |
+| Why: ownership and mood at a glance | MKT-044 | 0:13 |
+| Who: team handoffs | MKT-044 | 0:22 |
+| Header, chat score and Score again | MKT-044 | 0:26 |
+| Sentiment, assignee and status | MKT-044 | 0:42 |
+| MCP: assign, status, score, analyse | MKT-044 | 0:58 |
+| What mapping is | MKT-045 | 0:05 |
+| Why: one history across DMs and CRM | MKT-045 | 0:12 |
+| Who: Super Admins and Marketing Managers | MKT-045 | 0:22 |
+| Match, map, change, unmap | MKT-045 | 0:26 |
+| Create a lead, add to CRM, open in CRM | MKT-045 | 0:44 |
+| MCP: lead options, map, create, promote | MKT-045 | 0:59 |
+| What export and AI review are | MKT-047 | 0:05 |
+| Why: audit and learning | MKT-047 | 0:14 |
+| Who: managers export | MKT-047 | 0:20 |
+| Export chats | MKT-047 | 0:23 |
+| AI review of the chats | MKT-047 | 0:42 |
+| MCP: export, review, summaries | MKT-047 | 1:00 |
 
 ## Videos
 
@@ -226,4 +247,112 @@ Shown where (EN):
 - 0:29 Pause reasons and Resume
 - 0:49 Reply options and the automation page
 - 1:04 MCP: automation and the chat switch
+
+### MKT-044: Chat details: assignee, status, chat score and sentiment
+
+Hindi title: Chat details: assignee, status, chat score और sentiment
+
+Length: EN 1:32, HI 1:37. Tags: Marketing, chat details, assignee, chat score, sentiment.
+
+The chat details pane: the person header with refresh, chat score and Score again, sentiment, assignee and status, the messaging window and AI auto-reply. Score again and Analyse use AI and are not pressed.
+
+MCP tools: marketing_assign_social_conversation (W), marketing_set_social_conversation_status (W), marketing_score_social_conversation (W), marketing_analyse_social_conversation (W), marketing_refresh_social_participant (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:13 Why it exists
+- 0:22 Who uses it
+- 0:25 What you can do
+- 0:57 Do it with MCP
+- 1:24 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:14 यह क्यों है
+- 0:24 कौन इस्तेमाल करता है
+- 0:28 आप क्या कर सकते हैं
+- 1:02 MCP से कैसे करें
+- 1:29 समापन
+
+Shown where (EN):
+- 0:05 What the details pane is
+- 0:13 Why: ownership and mood at a glance
+- 0:22 Who: team handoffs
+- 0:26 Header, chat score and Score again
+- 0:42 Sentiment, assignee and status
+- 0:58 MCP: assign, status, score, analyse
+
+### MKT-045: Map a chat to a CRM lead, or create a lead
+
+Hindi title: Chat को CRM lead से map करें या lead बनाएँ
+
+Length: EN 1:29, HI 1:31. Tags: Marketing, CRM, lead mapping, DMs, leads.
+
+Lead and mapping in a chat: match a chat to a Venue, Host, Ecomm, Creator, Community or WhatsApp lead by handle, phone or email, map, change or unmap it, create a lead, add a pipeline lead to the CRM and open it in the CRM.
+
+MCP tools: marketing_social_chat_lead_options (R), marketing_map_social_conversation (W), marketing_unmap_social_conversation (W), marketing_create_lead_from_social_conversation (W), marketing_promote_marketing_lead_to_crm (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:12 Why it exists
+- 0:21 Who uses it
+- 0:26 What you can do
+- 0:59 Do it with MCP
+- 1:23 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:12 यह क्यों है
+- 0:22 कौन इस्तेमाल करता है
+- 0:26 आप क्या कर सकते हैं
+- 1:01 MCP से कैसे करें
+- 1:24 समापन
+
+Shown where (EN):
+- 0:05 What mapping is
+- 0:12 Why: one history across DMs and CRM
+- 0:22 Who: Super Admins and Marketing Managers
+- 0:26 Match, map, change, unmap
+- 0:44 Create a lead, add to CRM, open in CRM
+- 0:59 MCP: lead options, map, create, promote
+
+### MKT-047: Export chats and AI review of a period
+
+Hindi title: Chats export और period का AI review
+
+Length: EN 1:28, HI 1:32. Tags: Marketing, export, AI review, audit, DMs.
+
+Leaving the portal with chats or summarising them: the Export chats dialog (period, CSV, JSON or text, logged with your name, managers only) and the AI review of the chats for a period with its saved summaries.
+
+MCP tools: marketing_export_social_chats (W), marketing_create_social_chat_summary (W), marketing_social_chat_summaries (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:14 Why it exists
+- 0:20 Who uses it
+- 0:23 What you can do
+- 0:59 Do it with MCP
+- 1:21 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:15 यह क्यों है
+- 0:22 कौन इस्तेमाल करता है
+- 0:25 आप क्या कर सकते हैं
+- 1:03 MCP से कैसे करें
+- 1:25 समापन
+
+Shown where (EN):
+- 0:05 What export and AI review are
+- 0:14 Why: audit and learning
+- 0:20 Who: managers export
+- 0:23 Export chats
+- 0:42 AI review of the chats
+- 1:00 MCP: export, review, summaries
 

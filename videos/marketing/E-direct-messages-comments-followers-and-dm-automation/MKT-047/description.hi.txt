@@ -1,0 +1,17 @@
+Chats export और period का AI review
+
+Chats के साथ portal से बाहर जाना या उनका सार: Export chats dialog (period, CSV, JSON या text, आपके नाम से logged, सिर्फ़ managers) और किसी period की chats का AI review, saved summaries के साथ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+1:03 MCP से कैसे करें
+1:25 समापन
+
+MCP tools: marketing_export_social_chats (बदलाव), marketing_create_social_chat_summary (बदलाव), marketing_social_chat_summaries (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Review last week's Instagram chats; send nothing."
+
+#Duncit #Marketing #export #AIreview #audit #DMs

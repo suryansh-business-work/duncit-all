@@ -1,0 +1,21 @@
+Research history, progress, refresh and export
+ONB-078 · EN
+
+[0:05] What it is
+An anchor's workspace holds its research history, a status card with live numbers, and the actions Refresh research, Download and Shortlists.
+
+[0:19] Why it exists
+Researches run on the server, so staff need to follow, stop or repeat them.
+
+[0:25] What it is used for
+Onboarding managers.
+
+[0:27] What you can do
+The Show select lists every earlier research by date and radius, or all connections so far. The AI research card shows the status, and counts such as found, checked, duplicates, added to CRM and outside the radius, with the AI cost. This one failed, and it says why in plain words.
+Carry on appears for a research that stopped. Refresh research repeats it with current data, and Download gives a report. Shortlists lists the saved shortlists. I look at these and press none of them.
+
+[1:06] Do it with MCP
+The assistant reads the progress with strategic get research status and exports a report. Refresh and retry are writes with a saved reason. Cancel, strategic cancel research, stops and asks for your yes first.
+
+[1:23] Outro
+Thanks for watching.

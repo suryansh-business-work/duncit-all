@@ -1,0 +1,56 @@
+{
+  "id": "MKT-044",
+  "lang": "hi",
+  "duration": 97.75,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.96,
+      "text": "Chat के दाईं ओर उसका details pane है: कौन है, chat का score क्या है, उसका mood, और उसका मालिक कौन।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.63,
+      "end": 24.57,
+      "text": "क्यों? एक नज़र में पता चलता है कि chat hot है या नहीं, व्यक्ति कैसा महसूस करता है, और क्या कोई पहले से इसे देख रहा है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.23,
+      "end": 28.51,
+      "text": "इसी से टीम chats एक दूसरे को सौंपती है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.17,
+      "end": 44.84,
+      "text": "Header में व्यक्ति है, copy, network पर खोलने और उनकी photo और नाम refresh करने के साथ। Chat score सौ में से एक label देता है, AI की वजह और कब पढ़ा गया के साथ। Score again AI से फिर पूछता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.5,
+      "end": 62.22,
+      "text": "Sentiment में mood, urgency, emotion और वह कैसे बदला, यह दिखता है, दोबारा पढ़ने के लिए Analyse के साथ। Assignee और status तय करते हैं कि chat किसकी है और खुली है या done। इस chat का अभी कोई नहीं है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 62.88,
+      "end": 88.51,
+      "text": "MCP से पूछिए: मेरी unread chats score करो और hot वाली मुझे assign करो। असिस्टेंट marketing_score_social_conversation और marketing_analyse_social_conversation इस्तेमाल करता है, जो AI इस्तेमाल करते हैं, फिर marketing_assign_social_conversation और marketing_set_social_conversation_status। marketing_refresh_social_participant photo और नाम refresh करता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 90.19,
+      "end": 96.85,
+      "text": "अगले वीडियो में Chat को CRM lead से map करें या lead बनाएँ। धन्यवाद।"
+    }
+  ]
+}

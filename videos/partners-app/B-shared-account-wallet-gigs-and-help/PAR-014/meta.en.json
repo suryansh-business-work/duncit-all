@@ -48,12 +48,12 @@
     },
     {
       "topic": "MCP: no tool for this feature",
-      "start": 67.2,
-      "time": "1:07",
+      "start": 64.5,
+      "time": "1:04",
       "seg": "s07"
     }
   ],
-  "duration_seconds": 85.33,
+  "duration_seconds": 82.6,
   "title": "Verification 1: identity, address, e-mail, phone",
   "description": "The first cards of the Verification page: Identity document upload, Address, Email, Phone and WhatsApp codes, the status chips and why admin approval matters before payouts.",
   "labels": [
@@ -70,33 +70,33 @@
       "title": "Intro"
     },
     {
-      "start": 5.5,
+      "start": 5.51,
       "time": "0:05",
       "title": "What it is"
     },
     {
-      "start": 15.6,
+      "start": 15.62,
       "time": "0:15",
       "title": "Why it exists"
     },
     {
-      "start": 25.43,
+      "start": 25.44,
       "time": "0:25",
       "title": "Who uses it"
     },
     {
-      "start": 32.59,
+      "start": 32.6,
       "time": "0:32",
       "title": "What you can do"
     },
     {
-      "start": 66.93,
-      "time": "1:06",
+      "start": 64.23,
+      "time": "1:04",
       "title": "Do it with MCP"
     },
     {
-      "start": 80.42,
-      "time": "1:20",
+      "start": 77.71,
+      "time": "1:17",
       "title": "Outro"
     }
   ],
@@ -122,25 +122,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "PAR-014.en.1080p.mp4",
-      "bytes": 11837766
+      "bytes": 11886139
     },
     {
       "label": "720p",
       "height": 720,
       "file": "PAR-014.en.720p.mp4",
-      "bytes": 5448790
+      "bytes": 5395238
     },
     {
       "label": "480p",
       "height": 480,
       "file": "PAR-014.en.480p.mp4",
-      "bytes": 3085442
+      "bytes": 3046140
     },
     {
       "label": "360p",
       "height": 360,
       "file": "PAR-014.en.360p.mp4",
-      "bytes": 1979389
+      "bytes": 1945226
     }
   ],
   "fps": 30,
@@ -156,6 +156,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-23T15:09:38.110Z",
+  "generated_at": "2026-12-23T23:19:14.401Z",
   "playlist_dir": "B-shared-account-wallet-gigs-and-help"
 }

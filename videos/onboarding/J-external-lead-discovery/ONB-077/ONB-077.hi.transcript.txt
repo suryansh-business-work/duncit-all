@@ -1,0 +1,21 @@
+रिजल्ट्स वर्कस्पेस
+ONB-077 · HI
+
+[0:05] यह क्या है
+एक anchor का results workspace उसकी details, research status, एक map और उसके आसपास के partners की table दिखाता है।
+
+[0:19] यह क्यों है
+Staff नए candidates को अंदाज़े से नहीं, fit और दूरी से परखते हैं।
+
+[0:25] किस काम आता है
+Onboarding managers।
+
+[0:27] आप क्या कर सकते हैं
+सबसे ऊपर centre, address, जगह कैसे मिली, और location दोबारा जाँचने, directions, partner record या CRM lead खोलने के links हैं। उसके बाद research card है।
+आगे map है, search circle के साथ, और आसपास के partners की table है, type, दूरी, driving time, past events, pricing, capacity और दोनों scores के साथ। यह research किसी को ढूँढने से पहले रुक गई, इसलिए table कहती है कि अभी कुछ नहीं मिला। Research पूरी होने पर candidates इसे भर देते हैं।
+
+[1:04] MCP से कैसे करें
+असिस्टेंट results को strategic get research results, nearby partners, connections और map network से पढ़ता है। चारों सिर्फ़ पढ़ते हैं। दूरी जैसी मिलती है वैसी आती है, और वह बताता है कि सीधी रेखा है या route।
+
+[1:22] समापन
+देखने के लिए धन्यवाद।

@@ -1,0 +1,93 @@
+1
+00:00:05,846 --> 00:00:10,564
+The status buttons sit in the header of
+every user page: Deactivate,
+
+2
+00:00:10,584 --> 00:00:11,859
+Block and Delete.
+
+3
+00:00:12,656 --> 00:00:13,556
+Why?
+
+4
+00:00:14,031 --> 00:00:17,994
+To stop a bad account fast,
+or to bring a good one back.
+
+5
+00:00:18,798 --> 00:00:21,236
+Support and City Admins use them.
+
+6
+00:00:22,027 --> 00:00:26,465
+Deactivate switches an account off,
+and the button becomes Activate.
+
+7
+00:00:27,127 --> 00:00:30,602
+Block suspends it, and the button becomes
+Unblock.
+
+8
+00:00:31,290 --> 00:00:35,970
+Be careful: both work at once,
+when you press them, with no question
+
+9
+00:00:35,990 --> 00:00:36,890
+asked.
+
+10
+00:00:37,377 --> 00:00:39,040
+We only point at them.
+
+11
+00:00:39,838 --> 00:00:41,351
+Delete is different.
+
+12
+00:00:42,025 --> 00:00:47,413
+It asks first: this action permanently
+removes the account and cannot be undone.
+
+13
+00:00:48,088 --> 00:00:51,388
+Only press Delete User on a throwaway
+account.
+
+14
+00:00:52,050 --> 00:00:53,451
+Here we cancel.
+
+15
+00:00:54,243 --> 00:00:55,456
+Do it with MCP.
+
+16
+00:00:55,680 --> 00:00:59,306
+Ask the assistant to suspend a user and
+give the reason.
+
+17
+00:00:59,968 --> 00:01:05,085
+It calls users update user,
+which asks for no confirmation by itself,
+
+18
+00:01:05,105 --> 00:01:07,618
+so the assistant should ask you first.
+
+19
+00:01:08,280 --> 00:01:13,973
+Deleting is separate: users delete user is
+destructive, and always waits for your
+
+20
+00:01:13,993 --> 00:01:14,893
+yes.
+
+21
+00:01:16,511 --> 00:01:17,949
+Thanks for watching.

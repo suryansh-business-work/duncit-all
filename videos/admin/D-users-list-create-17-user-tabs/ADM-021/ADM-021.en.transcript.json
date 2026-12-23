@@ -1,0 +1,56 @@
+{
+  "id": "ADM-021",
+  "lang": "en",
+  "duration": 86.4,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.85,
+      "text": "This is the user details page. It holds everything about one person in one place: a header, a summary card, and seventeen tabs."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.51,
+      "end": 23.34,
+      "text": "Why? Support never has to open five consoles to answer one question about a person."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.99,
+      "end": 27.43,
+      "text": "Support, finance and city admins use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.08,
+      "end": 43.36,
+      "text": "The header shows the name and status, with the buttons Call, Email, Deactivate, Block and Delete. The summary card lists the email, phone, city, zone, last activity, and the platforms the person uses."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.02,
+      "end": 59.61,
+      "text": "Below are the tabs. Click one, and the web address changes to selected tab, so you can share a link to exactly that tab. The browser back button works, too. The search box finds a tab by name."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 63.99,
+      "end": 80.13,
+      "text": "Do it with MCP. Ask the assistant to summarise a user: status, roles, city, last activity and platforms. It calls users user, which only reads, and gives you the same details as the summary card."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.8,
+      "end": 83.37,
+      "text": "Thanks for watching."
+    }
+  ]
+}

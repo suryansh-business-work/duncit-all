@@ -1,0 +1,56 @@
+{
+  "id": "MKT-047",
+  "lang": "en",
+  "duration": 88.96,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.18,
+      "text": "Two buttons at the top: Export takes chats out of the portal as a file, and AI review summarises the chats of a period."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.83,
+      "end": 19.71,
+      "text": "Why? For audits, and to learn what people keep asking."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.37,
+      "end": 22.71,
+      "text": "Only managers can export."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.36,
+      "end": 41.64,
+      "text": "Export chats asks for a period, from today to all time or custom dates, and a file type: a spreadsheet, JSON or text. The file holds people's private messages, and every export is logged with your name. We close it without downloading."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.3,
+      "end": 59.48,
+      "text": "AI review picks a day or custom dates, and the AI writes a summary of those chats: what people asked, what went well and what to fix. Each review is saved, so it can be read again later. We close it without starting one."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.13,
+      "end": 80.31,
+      "text": "With MCP, ask: review last week's Instagram chats, and send nothing. The assistant uses marketing_create_social_chat_summary, which uses AI, and reads marketing_social_chat_summaries. marketing_export_social_chats asks you to confirm, and is logged."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.97,
+      "end": 88.06,
+      "text": "Next, The Comments queue: tabs, cards and table. Thanks for watching."
+    }
+  ]
+}

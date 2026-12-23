@@ -1,0 +1,56 @@
+{
+  "id": "ADM-023",
+  "lang": "hi",
+  "duration": 85.66,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.97,
+      "text": "Profile tab इस व्यक्ति का editable form है। यह summary card के नीचे सबसे पहले खुलता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.63,
+      "end": 19.55,
+      "text": "क्यों? आप ग़लत नाम, contact या जगह एक ही save में ठीक कर सकते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.21,
+      "end": 25.24,
+      "text": "Support इसे व्यक्ति के अनुरोध के बाद डेटा सुधारने के लिए इस्तेमाल करता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.91,
+      "end": 48.91,
+      "text": "First name, last name, ईमेल, phone और WhatsApp number बदलिए। ईमेल, phone और WhatsApp यहाँ सीधे सेव हो जाते हैं, जबकि app में व्यक्ति को one time code चाहिए। फिर address, zone, assigned city और zones, और bio। Save Changes तब तक बंद रहता है जब तक आप कुछ बदलते नहीं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.56,
+      "end": 62.15,
+      "text": "Update Photo एक picker खोलता है। आप device से या Pexels से फ़ोटो चुन सकते हैं। फ़ोटो चुनते ही सेव हो जाती है। हम बिना चुने picker बंद कर देते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 62.8,
+      "end": 79.41,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि city और zone बदल दे। वह users update user चलाता है, एक write जिसे reason चाहिए। State और pincode इस tool से सेव नहीं होते, उनके लिए form इस्तेमाल कीजिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.06,
+      "end": 83.16,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

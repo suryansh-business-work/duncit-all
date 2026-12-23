@@ -1,0 +1,22 @@
+Ask AI action cards
+CRM-054 · EN
+
+[0:05] What it is
+Ask AI can also propose actions. Each one arrives as a card that you approve, edit or dismiss.
+
+[0:13] Why it exists
+The AI suggests, a person decides. Nothing is saved or sent by itself.
+
+[0:21] Who uses it
+Sales staff who want the boring steps drafted for them.
+
+[0:25] What you can do
+Ask for something to be done. Here: a reminder to call this lead tomorrow at eleven. The answer repeats the details and adds a New reminder card below it.
+The card shows the title, the due date and the notes. Create reminder saves it on the lead. Edit lets you change it first. Dismiss throws it away. We dismiss it here.
+Other cards work the same way: a drafted email opens for review before sending, and a change to an existing reminder is applied only when you press Apply change. The circle arrow clears the whole conversation at once.
+
+[1:22] Do it with MCP
+With MCP, ask: mark that proposed reminder as done. crm_set_crm_lead_ai_action_status marks a card done or dismissed, and crm_clear_crm_lead_ai_thread clears the conversation after you confirm.
+
+[1:40] Outro
+Next, the Quality Score tab. Thanks for watching.

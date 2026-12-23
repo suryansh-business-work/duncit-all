@@ -1,0 +1,21 @@
+Approve or reject a host request
+ONB-011 · EN
+
+[0:05] What it is
+The decision on an acknowledged request: approve it, with optional notes shared with the host, or reject it with a reason.
+
+[0:14] Why it exists
+Extra access should be a deliberate, recorded choice, and the host is told why.
+
+[0:20] What it is used for
+Onboarding managers, after the acknowledge call.
+
+[0:24] What you can do
+On an Acknowledged row, the menu offers Approve. The dialog asks for optional notes, which the host can read. Rejecting needs a reason, so the button stays off until you type one.
+A wrong request can be deleted through a confirm dialog. Everything here asks you to confirm first, and I cancel each dialog, because these decisions reach a real host.
+
+[1:09] Do it with MCP
+The assistant can approve, reject or delete a request. All three are consequential, so each one stops and asks you first, and each saves a reason in the activity log. Reject also needs the reason for the host.
+
+[1:27] Outro
+Thanks for watching.

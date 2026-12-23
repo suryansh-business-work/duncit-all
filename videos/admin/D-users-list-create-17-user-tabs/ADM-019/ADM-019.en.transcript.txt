@@ -1,0 +1,21 @@
+Data issues: red rows, filters and Validate email
+ADM-019 · EN
+
+[0:05] What it is
+The Data Issues column flags accounts that have missing or clashing contact data. The row turns red, and a chip says what is wrong.
+
+[0:15] Why it exists
+Why? Bad contact data breaks one time passwords, campaigns and refunds.
+
+[0:22] Who uses it
+Support and onboarding teams check it before any outreach.
+
+[0:27] What you can do
+Open the filter on the column. You can choose no name, no email, no phone, duplicate email, duplicate phone, or contact mismatch. Pick one and apply, and only those accounts stay in the table.
+Clear the filter, then open one person. Next to the email there is a Validate email button. It checks that the address can receive mail. We only point at it here, because it runs a real check.
+
+[0:59] Do it with MCP
+Do it with MCP. Ask for users with a duplicate phone number, and which accounts share each number. The assistant calls users users table with the data issues filter, which only reads, and groups the answer.
+
+[1:16] Outro
+Thanks for watching.

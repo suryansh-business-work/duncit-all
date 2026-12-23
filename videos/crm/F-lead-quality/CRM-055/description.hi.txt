@@ -1,0 +1,17 @@
+क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट
+
+लीड का Quality Score टैब: 100 में से स्कोर और उसका band, Qualified है या नहीं, mandatory gates, और हर criterion का breakdown: maximum, earned और status।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:35 समापन
+
+MCP tools: get_lead_quality_details (सिर्फ़ पढ़ना), crm_crm_lead_quality (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Explain why this lead scored 83."
+
+#Duncit #CRM #leadquality #score #gates #breakdown #MCP

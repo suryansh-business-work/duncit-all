@@ -1581,6 +1581,202 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "CRM-054",
+   "playlist": "E",
+   "order": 9,
+   "path": "E-calling-and-communication/CRM-054",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Ask AI action cards",
+    "hi": "Ask AI एक्शन कार्ड"
+   },
+   "duration_seconds": {
+    "en": 106.07,
+    "hi": 109.97
+   },
+   "summary": {
+    "en": "AI proposes, you decide: review, edit or dismiss an action card.",
+    "hi": "AI सुझाता है, आप तय करते हैं: action card देखें, बदलें या dismiss करें।"
+   },
+   "tags": [
+    "CRM",
+    "Ask AI",
+    "action cards",
+    "reminder",
+    "human approval",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_set_crm_lead_ai_action_status",
+     "mode": "W"
+    },
+    {
+     "name": "crm_clear_crm_lead_ai_thread",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.98,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.08,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.54,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 82.06,
+      "time": "1:22",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 100.25,
+      "time": "1:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.43,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.84,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.18,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 87.39,
+      "time": "1:27",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 104.47,
+      "time": "1:44",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Action cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Ask for an action",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Create, Edit, Dismiss",
+      "start": 52.1,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "Other card types and clearing the thread",
+      "start": 66.8,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: card status",
+      "start": 82.4,
+      "time": "1:22",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Action card",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कोई action माँगें",
+      "start": 30.5,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Create, Edit, Dismiss",
+      "start": 55.8,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "दूसरे कार्ड और बातचीत साफ़ करना",
+      "start": 70.7,
+      "time": "1:10",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: कार्ड का status",
+      "start": 87.7,
+      "time": "1:27",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -2361,6 +2557,106 @@
    "title": "लीड के बारे में AI से पूछें: संदर्भ के साथ चैट",
    "start": 73.4,
    "time": "1:13",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Action cards",
+   "language": "en",
+   "video": "CRM-054",
+   "title": "Ask AI action cards",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Ask for an action",
+   "language": "en",
+   "video": "CRM-054",
+   "title": "Ask AI action cards",
+   "start": 25.8,
+   "time": "0:25",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Create, Edit, Dismiss",
+   "language": "en",
+   "video": "CRM-054",
+   "title": "Ask AI action cards",
+   "start": 52.1,
+   "time": "0:52",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Other card types and clearing the thread",
+   "language": "en",
+   "video": "CRM-054",
+   "title": "Ask AI action cards",
+   "start": 66.8,
+   "time": "1:06",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: card status",
+   "language": "en",
+   "video": "CRM-054",
+   "title": "Ask AI action cards",
+   "start": 82.4,
+   "time": "1:22",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Action card",
+   "language": "hi",
+   "video": "CRM-054",
+   "title": "Ask AI एक्शन कार्ड",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "कोई action माँगें",
+   "language": "hi",
+   "video": "CRM-054",
+   "title": "Ask AI एक्शन कार्ड",
+   "start": 30.5,
+   "time": "0:30",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Create, Edit, Dismiss",
+   "language": "hi",
+   "video": "CRM-054",
+   "title": "Ask AI एक्शन कार्ड",
+   "start": 55.8,
+   "time": "0:55",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "दूसरे कार्ड और बातचीत साफ़ करना",
+   "language": "hi",
+   "video": "CRM-054",
+   "title": "Ask AI एक्शन कार्ड",
+   "start": 70.7,
+   "time": "1:10",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: कार्ड का status",
+   "language": "hi",
+   "video": "CRM-054",
+   "title": "Ask AI एक्शन कार्ड",
+   "start": 87.7,
+   "time": "1:27",
    "playlist": "E",
    "playlist_name": "Calling and communication"
   }

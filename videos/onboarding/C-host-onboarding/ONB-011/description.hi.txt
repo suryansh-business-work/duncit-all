@@ -1,0 +1,17 @@
+होस्ट अनुरोध को अप्रूव या रिजेक्ट करें
+
+Acknowledged request पर फ़ैसला: approve करना, host के साथ share होने वाले optional notes के साथ, या reason देकर reject करना।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:22 किस काम आता है
+0:26 आप क्या कर सकते हैं
+1:12 MCP से कैसे करें
+1:31 समापन
+
+MCP tools: hosts_approve_host_request (बदलाव), hosts_reject_host_request (बदलाव), hosts_delete_host_request (बदलाव)
+सैंपल प्रॉम्प्ट: "Approve host request HR-DEMO-2 with the note 'Category verified on call'."
+
+#Duncit #Onboarding #hostrequests #approve #reject #delete

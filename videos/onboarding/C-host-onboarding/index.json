@@ -417,6 +417,217 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "ONB-011",
+   "playlist": "C",
+   "order": 3,
+   "path": "C-host-onboarding/ONB-011",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Approve or reject a host request",
+    "hi": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें"
+   },
+   "duration_seconds": {
+    "en": 92.27,
+    "hi": 96.17
+   },
+   "summary": {
+    "en": "The decision on an acknowledged request: approve it, with optional notes shared with the host, or reject it with a reason.",
+    "hi": "Acknowledged request पर फ़ैसला: approve करना, host के साथ share होने वाले optional notes के साथ, या reason देकर reject करना।"
+   },
+   "tags": [
+    "Onboarding",
+    "host requests",
+    "approve",
+    "reject",
+    "delete"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_approve_host_request",
+     "mode": "W"
+    },
+    {
+     "name": "hosts_reject_host_request",
+     "mode": "W"
+    },
+    {
+     "name": "hosts_delete_host_request",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.19,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.34,
+      "time": "0:20",
+      "title": "What it is used for"
+     },
+     {
+      "start": 24.48,
+      "time": "0:24",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.68,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.38,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.06,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.89,
+      "time": "0:22",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 26.91,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 72.25,
+      "time": "1:12",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91.28,
+      "time": "1:31",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The decision on a request",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a recorded choice",
+      "start": 14.5,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.6,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Approve with notes",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reject needs a reason, delete confirms",
+      "start": 43.1,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request",
+      "start": 70,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The decision on a request",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a recorded choice",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Approve with notes",
+      "start": 27.2,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Reject needs a reason, delete confirms",
+      "start": 45.5,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request",
+      "start": 72.5,
+      "time": "1:12",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -657,6 +868,126 @@
    "title": "होस्ट अनुरोध को एकनॉलेज करें",
    "start": 71.3,
    "time": "1:11",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The decision on a request",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: a recorded choice",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 14.5,
+   "time": "0:14",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 20.6,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Approve with notes",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 24.8,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Reject needs a reason, delete confirms",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 43.1,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 70,
+   "time": "1:09",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The decision on a request",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: a recorded choice",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 15.4,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 23.2,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Approve with notes",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 27.2,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Reject needs a reason, delete confirms",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 45.5,
+   "time": "0:45",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 72.5,
+   "time": "1:12",
    "playlist": "C",
    "playlist_name": "Host onboarding"
   }

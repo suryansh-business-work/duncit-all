@@ -1,0 +1,162 @@
+{
+  "id": "ADM-021",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "एक व्यक्ति के बारे में सब कुछ एक पेज पर, 17 tabs में। आप बटनों वाला header, summary card, search box वाला tab bar, tab के साथ web address का बदलना, और back तीर देखेंगे।",
+  "covers": [
+    {
+      "topic": "Header and summary card",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one page per person",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 24.6,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Header buttons and the summary card",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Switch tabs; the address follows the tab",
+      "start": 45.4,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_user",
+      "start": 65.1,
+      "time": "1:05",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 88.8,
+  "title": "यूज़र डिटेल्स ओवरव्यू: हेडर, समरी और टैब",
+  "description": "एक व्यक्ति के बारे में सब कुछ एक पेज पर, 17 tabs में। आप बटनों वाला header, summary card, search box वाला tab bar, tab के साथ web address का बदलना, और back तीर देखेंगे।",
+  "labels": [
+    "Admin",
+    "user details",
+    "tabs",
+    "summary",
+    "users"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.93,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.32,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.13,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 64.76,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 83.91,
+      "time": "1:23",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_user",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Summarise user asha@example.com: status, roles, city, last activity and platforms.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-021.hi.1080p.mp4",
+    "ADM-021.hi.720p.mp4",
+    "ADM-021.hi.480p.mp4",
+    "ADM-021.hi.360p.mp4",
+    "ADM-021.hi.srt",
+    "ADM-021.hi.vtt",
+    "ADM-021.hi.transcript.txt",
+    "ADM-021.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-021.hi.1080p.mp4",
+      "bytes": 12269229
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-021.hi.720p.mp4",
+      "bytes": 5757341
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-021.hi.480p.mp4",
+      "bytes": 3033933
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-021.hi.360p.mp4",
+      "bytes": 1909752
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:56:10.386Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "The owner own account page is used, with its real details on screen (no blur, as allowed). Header buttons are pointed at, not pressed. Finding ADM-B03: Created and Updated show a dash on this card."
+}

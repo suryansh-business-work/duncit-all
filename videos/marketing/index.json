@@ -1,6 +1,6 @@
 {
  "portal": "marketing",
- "recorded": 43,
+ "recorded": 46,
  "planned": 143,
  "playlists": [
   {
@@ -30,7 +30,7 @@
   {
    "letter": "E",
    "name": "Direct Messages, Comments, Followers and DM Automation",
-   "recorded": 5,
+   "recorded": 8,
    "planned": 18
   },
   {
@@ -9248,6 +9248,655 @@
       "topic": "MCP: automation और chat switch",
       "start": 65.6,
       "time": "1:05",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-044",
+   "playlist": "E",
+   "order": 6,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-044",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Chat details: assignee, status, chat score and sentiment",
+    "hi": "Chat details: assignee, status, chat score और sentiment"
+   },
+   "duration_seconds": {
+    "en": 92.2,
+    "hi": 97.77
+   },
+   "summary": {
+    "en": "The chat details pane: the person header with refresh, chat score and Score again, sentiment, assignee and status, the messaging window and AI auto-reply. Score again and Analyse use AI and are not pressed.",
+    "hi": "Chat details pane: refresh के साथ व्यक्ति का header, chat score और Score again, sentiment, assignee और status, messaging window और AI auto-reply। Score again और Analyse AI इस्तेमाल करते हैं और दबाए नहीं गए।"
+   },
+   "tags": [
+    "Marketing",
+    "chat details",
+    "assignee",
+    "chat score",
+    "sentiment"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_assign_social_conversation",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_set_social_conversation_status",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_score_social_conversation",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_analyse_social_conversation",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_refresh_social_participant",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.48,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.13,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.8,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 57.76,
+      "time": "0:57",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.3,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.33,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.93,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.87,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 62.58,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 89.89,
+      "time": "1:29",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the details pane is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: ownership and mood at a glance",
+      "start": 13.8,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: team handoffs",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Header, chat score and Score again",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Sentiment, assignee and status",
+      "start": 42.3,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: assign, status, score, analyse",
+      "start": 58.1,
+      "time": "0:58",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Details pane क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: ownership और mood एक नज़र में",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: टीम handoffs",
+      "start": 25.2,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Header, chat score और Score again",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Sentiment, assignee और status",
+      "start": 45.5,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: assign, status, score, analyse",
+      "start": 62.9,
+      "time": "1:02",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-045",
+   "playlist": "E",
+   "order": 7,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-045",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Map a chat to a CRM lead, or create a lead",
+    "hi": "Chat को CRM lead से map करें या lead बनाएँ"
+   },
+   "duration_seconds": {
+    "en": 89.8,
+    "hi": 91.03
+   },
+   "summary": {
+    "en": "Lead and mapping in a chat: match a chat to a Venue, Host, Ecomm, Creator, Community or WhatsApp lead by handle, phone or email, map, change or unmap it, create a lead, add a pipeline lead to the CRM and open it in the CRM.",
+    "hi": "Chat में Lead and mapping: handle, phone या email से chat को Venue, Host, Ecomm, Creator, Community या WhatsApp lead से मिलाना, map, बदलना या unmap करना, lead बनाना, pipeline lead को CRM में जोड़ना और CRM में खोलना।"
+   },
+   "tags": [
+    "Marketing",
+    "CRM",
+    "lead mapping",
+    "DMs",
+    "leads"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_chat_lead_options",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_map_social_conversation",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_unmap_social_conversation",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_create_lead_from_social_conversation",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_promote_marketing_lead_to_crm",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.09,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.88,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.05,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.41,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 83.06,
+      "time": "1:23",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.22,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.13,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.64,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 61.35,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 84.19,
+      "time": "1:24",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What mapping is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one history across DMs and CRM",
+      "start": 12.4,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Super Admins and Marketing Managers",
+      "start": 22.2,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Match, map, change, unmap",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Create a lead, add to CRM, open in CRM",
+      "start": 44.2,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: lead options, map, create, promote",
+      "start": 59.7,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Mapping क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: DMs और CRM में एक history",
+      "start": 12.5,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: Super Admins और Marketing Managers",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Match, map, बदलना, unmap",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Lead बनाना, CRM में जोड़ना, CRM में खोलना",
+      "start": 45.3,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: lead options, map, create, promote",
+      "start": 61.7,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-047",
+   "playlist": "E",
+   "order": 9,
+   "path": "E-direct-messages-comments-followers-and-dm-automation/MKT-047",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Export chats and AI review of a period",
+    "hi": "Chats export और period का AI review"
+   },
+   "duration_seconds": {
+    "en": 88.97,
+    "hi": 92.23
+   },
+   "summary": {
+    "en": "Leaving the portal with chats or summarising them: the Export chats dialog (period, CSV, JSON or text, logged with your name, managers only) and the AI review of the chats for a period with its saved summaries.",
+    "hi": "Chats के साथ portal से बाहर जाना या उनका सार: Export chats dialog (period, CSV, JSON या text, आपके नाम से logged, सिर्फ़ managers) और किसी period की chats का AI review, saved summaries के साथ।"
+   },
+   "tags": [
+    "Marketing",
+    "export",
+    "AI review",
+    "audit",
+    "DMs"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_export_social_chats",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_create_social_chat_summary",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_social_chat_summaries",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.53,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.07,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.06,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.83,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 81.67,
+      "time": "1:21",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.68,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.33,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.71,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 63.24,
+      "time": "1:03",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 85.31,
+      "time": "1:25",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What export and AI review are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: audit and learning",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: managers export",
+      "start": 20.4,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Export chats",
+      "start": 23.4,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "AI review of the chats",
+      "start": 42.3,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: export, review, summaries",
+      "start": 60.1,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Export और AI review क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: audit और सीख",
+      "start": 16,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: managers export करते हैं",
+      "start": 22.6,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Export chats",
+      "start": 26,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Chats का AI review",
+      "start": 45.4,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: export, review, summaries",
+      "start": 63.5,
+      "time": "1:03",
       "seg": "s06"
      }
     ]

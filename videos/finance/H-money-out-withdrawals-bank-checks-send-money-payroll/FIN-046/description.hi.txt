@@ -11,7 +11,7 @@ Payroll में HR के अप्रूव किए मासिक सै�
 1:14 MCP से कैसे करें
 1:32 समापन
 
-MCP tools: finance_payroll_runs (सिर्फ़ पढ़ना)
+MCP tools: hr_hr_payroll_runs_table (सिर्फ़ पढ़ना)
 सैंपल प्रॉम्प्ट: "Which payroll runs are waiting for release, and for which month?"
 
 #Duncit #Finance #payroll #salaryrun #HR #MCP

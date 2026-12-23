@@ -1,13 +1,13 @@
 # ADMIN portal: master video index
 
-18 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+23 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal tour and MCP track | 5 | 5 |
 | B | Getting started tools | 4 | 4 |
 | C | Dashboards and analytics | 8 | 8 |
-| D | Users (list, create, 17 user tabs) | 1 | 23 |
+| D | Users (list, create, 17 user tabs) | 6 | 23 |
 | E | Roles and access | 0 | 5 |
 | F | Partners and studio apps | 0 | 2 |
 | G | Catalog and locations | 0 | 9 |
@@ -36,6 +36,11 @@
 | ADM-016 | C | Real-Time Dashboard: TV mode and the shared page | Real-Time Dashboard: TV मोड और शेयर्ड पेज | 1:23 | 1:25 |
 | ADM-017 | C | Email Validations dashboard | Email Validations डैशबोर्ड | 1:24 | 1:52 |
 | ADM-018 | D | All Users: find anyone with the table | All Users: टेबल से किसी को भी खोजें | 1:21 | 1:29 |
+| ADM-019 | D | Data issues: red rows, filters and Validate email | Data issues: रेड रो, फ़िल्टर और Validate email | 1:21 | 1:27 |
+| ADM-020 | D | Create a user: roles, password and welcome message | यूज़र बनाएँ: रोल, पासवर्ड और वेलकम मैसेज | 1:28 | 1:34 |
+| ADM-021 | D | User details overview: header, summary and tabs | यूज़र डिटेल्स ओवरव्यू: हेडर, समरी और टैब | 1:26 | 1:28 |
+| ADM-022 | D | Activate, deactivate, block and delete an account | अकाउंट Activate, Deactivate, Block और Delete करें | 1:21 | 1:27 |
+| ADM-023 | D | Profile tab: edit details and update the photo | Profile टैब: डिटेल्स एडिट करें और फ़ोटो बदलें | 1:22 | 1:25 |
 
 ## What is covered where (all playlists)
 
@@ -153,3 +158,33 @@
 | Search and read the columns | ADM-018 | 0:26 |
 | Open a person, go back, download | ADM-018 | 0:43 |
 | MCP: users_users_table | ADM-018 | 1:00 |
+| The Data Issues column and red rows | ADM-019 | 0:05 |
+| Why bad contact data hurts | ADM-019 | 0:15 |
+| Who checks it | ADM-019 | 0:22 |
+| Filter by contact mismatch | ADM-019 | 0:27 |
+| Validate email on the user page | ADM-019 | 0:43 |
+| MCP: users_users_table | ADM-019 | 0:59 |
+| The Create User button | ADM-020 | 0:05 |
+| Why accounts are made by hand | ADM-020 | 0:14 |
+| Who can create users | ADM-020 | 0:22 |
+| First name, last name and email with validation | ADM-020 | 0:31 |
+| Phone, password, roles, city and zone | ADM-020 | 0:45 |
+| MCP: users_roles, users_create_user | ADM-020 | 1:00 |
+| Header and summary card | ADM-021 | 0:05 |
+| Why one page per person | ADM-021 | 0:16 |
+| Who uses it | ADM-021 | 0:23 |
+| Header buttons and the summary card | ADM-021 | 0:28 |
+| Switch tabs; the address follows the tab | ADM-021 | 0:44 |
+| MCP: users_user | ADM-021 | 1:03 |
+| The status buttons | ADM-022 | 0:05 |
+| Why: stop or restore fast | ADM-022 | 0:12 |
+| Who uses them | ADM-022 | 0:18 |
+| Deactivate and Block act at once | ADM-022 | 0:21 |
+| Delete confirmation, cancelled | ADM-022 | 0:39 |
+| MCP: users_update_user, users_delete_user | ADM-022 | 0:54 |
+| The Profile tab | ADM-023 | 0:05 |
+| Why: fix data in one save | ADM-023 | 0:13 |
+| Who edits profiles | ADM-023 | 0:19 |
+| The profile form fields | ADM-023 | 0:24 |
+| Update Photo picker | ADM-023 | 0:46 |
+| MCP: users_update_user | ADM-023 | 1:01 |

@@ -8,7 +8,7 @@
 | PAR-011 | Earn with Duncit: the five ways in | Earn with Duncit: कमाने के पाँच तरीके | 1:40 | 1:46 | The Earn with Duncit page: hosting a pod, registering a venue, listing your product as a Partner Brand, managing a club and freelancing, with each card's state and Be a Host. |
 | PAR-012 | Wallet: balance, payout cycle and withdrawal | Wallet: balance, payout cycle और withdrawal | 1:31 | 1:36 | The partner Wallet: available balance, the minimum before you can withdraw, the payout cycle, and how a withdrawal to a verified bank account or UPI works. |
 | PAR-013 | Wallet: statement, withdrawals and transactions | Wallet: statement, withdrawals और transactions | 1:17 | 1:22 | The money trail in the partner Wallet: the Withdrawals list with status chips, the Transactions list of payouts and withdrawals, and the statement download for a date range. |
-| PAR-014 | Verification 1: identity, address, e-mail, phone | Verification 1: identity, address, e-mail, phone | 1:25 | 1:28 | The first cards of the Verification page: Identity document upload, Address, Email, Phone and WhatsApp codes, the status chips and why admin approval matters before payouts. |
+| PAR-014 | Verification 1: identity, address, e-mail, phone | Verification 1: identity, address, e-mail, phone | 1:22 | 1:25 | The first cards of the Verification page: Identity document upload, Address, Email, Phone and WhatsApp codes, the status chips and why admin approval matters before payouts. |
 | PAR-015 | Verification 2: Aadhaar, PAN and bank or UPI | Verification 2: Aadhaar, PAN और bank या UPI | 1:22 | 1:27 | The KYC cards of the Verification page: Aadhaar, PAN, and the bank account or UPI check with one rupee, and why payouts need them. |
 | PAR-016 | Help: FAQs and Policies | Help: FAQs और Policies | 1:12 | 1:14 | The Help pages of the Partners console: FAQs with search and topic chips, and Policies with every partner policy in one list. |
 | PAR-017 | Help: send a support request | Help: support request भेजें | 1:16 | 1:20 | The Support page of the Partners console: your name and email prefilled, a category, a subject and a message, and the Send to support button. |
@@ -52,7 +52,7 @@
 | Identity document upload | PAR-014 | 0:32 |
 | Address and Email | PAR-014 | 0:45 |
 | Phone and WhatsApp codes | PAR-014 | 0:55 |
-| MCP: no tool for this feature | PAR-014 | 1:07 |
+| MCP: no tool for this feature | PAR-014 | 1:04 |
 | What the KYC cards are | PAR-015 | 0:05 |
 | Why: rules for payouts | PAR-015 | 0:13 |
 | Who: partners who withdraw | PAR-015 | 0:23 |
@@ -231,7 +231,7 @@ Shown where (EN):
 
 Hindi title: Verification 1: identity, address, e-mail, phone
 
-Length: EN 1:25, HI 1:28. Tags: Partners App, verification, identity, address, phone.
+Length: EN 1:22, HI 1:25. Tags: Partners App, verification, identity, address, phone.
 
 The first cards of the Verification page: Identity document upload, Address, Email, Phone and WhatsApp codes, the status chips and why admin approval matters before payouts.
 
@@ -241,8 +241,8 @@ Chapters (EN):
 - 0:15 Why it exists
 - 0:25 Who uses it
 - 0:32 What you can do
-- 1:06 Do it with MCP
-- 1:20 Outro
+- 1:04 Do it with MCP
+- 1:17 Outro
 
 Chapters (HI):
 - 0:00 परिचय
@@ -250,8 +250,8 @@ Chapters (HI):
 - 0:16 यह क्यों है
 - 0:27 कौन इस्तेमाल करता है
 - 0:34 आप क्या कर सकते हैं
-- 1:10 MCP से कैसे करें
-- 1:23 समापन
+- 1:07 MCP से कैसे करें
+- 1:20 समापन
 
 Shown where (EN):
 - 0:05 What the Verification page is
@@ -260,7 +260,7 @@ Shown where (EN):
 - 0:32 Identity document upload
 - 0:45 Address and Email
 - 0:55 Phone and WhatsApp codes
-- 1:07 MCP: no tool for this feature
+- 1:04 MCP: no tool for this feature
 
 ### PAR-015: Verification 2: Aadhaar, PAN and bank or UPI
 

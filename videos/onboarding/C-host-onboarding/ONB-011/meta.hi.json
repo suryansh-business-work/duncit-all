@@ -1,0 +1,173 @@
+{
+  "id": "ONB-011",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "होस्ट ऑनबोर्डिंग"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Acknowledged request पर फ़ैसला: approve करना, host के साथ share होने वाले optional notes के साथ, या reason देकर reject करना।",
+  "covers": [
+    {
+      "topic": "The decision on a request",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: a recorded choice",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Approve with notes",
+      "start": 27.2,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Reject needs a reason, delete confirms",
+      "start": 45.5,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request",
+      "start": 72.5,
+      "time": "1:12",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 96.17,
+  "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+  "description": "Acknowledged request पर फ़ैसला: approve करना, host के साथ share होने वाले optional notes के साथ, या reason देकर reject करना।",
+  "labels": [
+    "Onboarding",
+    "host requests",
+    "approve",
+    "reject",
+    "delete"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.06,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.89,
+      "time": "0:22",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 26.91,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 72.25,
+      "time": "1:12",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 91.28,
+      "time": "1:31",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "hosts_approve_host_request",
+      "mode": "W"
+    },
+    {
+      "name": "hosts_reject_host_request",
+      "mode": "W"
+    },
+    {
+      "name": "hosts_delete_host_request",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Approve host request HR-DEMO-2 with the note 'Category verified on call'.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ONB-011.hi.1080p.mp4",
+    "ONB-011.hi.720p.mp4",
+    "ONB-011.hi.480p.mp4",
+    "ONB-011.hi.360p.mp4",
+    "ONB-011.hi.srt",
+    "ONB-011.hi.vtt",
+    "ONB-011.hi.transcript.txt",
+    "ONB-011.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-011.hi.1080p.mp4",
+      "bytes": 8616307
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-011.hi.720p.mp4",
+      "bytes": 4398584
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-011.hi.480p.mp4",
+      "bytes": 2622663
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-011.hi.360p.mp4",
+      "bytes": 1731214
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#0 click: not found: {\"selector\":\"button[aria-label*=\\\"actions\\\" i]\",\"nth\":0,\"exact\":false}",
+      "s05#0 click: not found: {\"selector\":\"button[aria-label*=\\\"actions\\\" i]\",\"nth\":0,\"exact\":false}",
+      "s05#2 hover: not found: {\"text\":\"Reject\",\"nth\":0,\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T23:07:08.273Z",
+  "playlist_dir": "C-host-onboarding",
+  "needs_decision": "Approve, Reject and Delete were opened as dialogs and cancelled: each one changes a real host or tells them, so no live request was decided."
+}

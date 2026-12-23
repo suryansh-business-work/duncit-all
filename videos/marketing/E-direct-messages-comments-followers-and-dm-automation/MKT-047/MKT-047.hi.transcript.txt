@@ -1,0 +1,21 @@
+Chats export और period का AI review
+MKT-047 · HI
+
+[0:05] यह क्या है
+ऊपर दो buttons: Export chats को file के रूप में portal से बाहर ले जाता है, और AI review किसी period की chats का सार बनाता है।
+
+[0:15] यह क्यों है
+क्यों? Audit के लिए, और यह जानने के लिए कि लोग बार-बार क्या पूछते हैं।
+
+[0:22] कौन इस्तेमाल करता है
+सिर्फ़ managers export कर सकते हैं।
+
+[0:25] आप क्या कर सकते हैं
+Export chats एक period माँगता है, आज से लेकर सब समय या custom तारीखें, और file type: spreadsheet, JSON या text। File में लोगों के private messages होते हैं, और हर export आपके नाम से log होता है। हम बिना download किए बंद करते हैं।
+AI review एक दिन या custom तारीखें चुनता है, और AI उन chats का सार लिखता है: लोगों ने क्या पूछा, क्या अच्छा रहा और क्या ठीक करना है। हर review सेव होता है, ताकि बाद में फिर पढ़ा जा सके। हम बिना शुरू किए बंद करते हैं।
+
+[1:03] MCP से कैसे करें
+MCP से पूछिए: पिछले हफ़्ते की Instagram chats का review करो, कुछ मत भेजो। असिस्टेंट marketing_create_social_chat_summary इस्तेमाल करता है, जो AI है, और marketing_social_chat_summaries पढ़ता है। marketing_export_social_chats confirm माँगता है, और log होता है।
+
+[1:25] समापन
+अगले वीडियो में Comments queue: tabs, cards और table। धन्यवाद।

@@ -1,0 +1,17 @@
+Profile टैब: डिटेल्स एडिट करें और फ़ोटो बदलें
+
+किसी व्यक्ति की profile का editable form। आप first और last name, ईमेल, phone और WhatsApp, address, zone, assigned city और zones, Save Changes बटन, और Update Photo picker देखेंगे। कुछ भी सेव नहीं होता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:19 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+1:02 MCP से कैसे करें
+1:20 समापन
+
+MCP tools: users_update_user (बदलाव)
+सैंपल प्रॉम्प्ट: "Change Asha's city to Kanpur and zone to Zone 2."
+
+#Duncit #Admin #userdetails #profile #edit #photo

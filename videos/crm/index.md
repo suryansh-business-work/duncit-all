@@ -1,6 +1,6 @@
 # CRM portal: master video index
 
-69 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+71 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -8,8 +8,8 @@
 | B | Getting started: dashboard and tables | 6 | 6 |
 | C | Lead lists and records | 10 | 15 |
 | D | Inside a lead (detail page) | 17 | 18 |
-| E | Calling and communication | 8 | 9 |
-| F | Lead quality | 0 | 9 |
+| E | Calling and communication | 9 | 9 |
+| F | Lead quality | 1 | 9 |
 | G | Lead Research | 0 | 5 |
 | H | Pipeline analytics | 0 | 8 |
 | I | WhatsApp Leads | 0 | 12 |
@@ -69,6 +69,8 @@
 | CRM-051 | E | Communications tab: call and email log, recordings | कम्युनिकेशन टैब: कॉल और ईमेल लॉग, रिकॉर्डिंग | 1:32 | 1:36 |
 | CRM-052 | E | Transcript, AI summary and follow-up reminder | ट्रांसक्रिप्ट, AI सारांश और फ़ॉलो-अप रिमाइंडर | 1:37 | 1:41 |
 | CRM-053 | E | Ask AI about a lead: chat with context | लीड के बारे में AI से पूछें: संदर्भ के साथ चैट | 1:35 | 1:35 |
+| CRM-054 | E | Ask AI action cards | Ask AI एक्शन कार्ड | 1:46 | 1:49 |
+| CRM-055 | F | Quality Score tab: ring, breakdown and gates | क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट | 1:40 | 1:42 |
 | CRM-096 | J | Email Verifier: single check | ईमेल वेरिफायर: सिंगल चेक | 2:01 | 2:12 |
 | CRM-097 | J | Email Verifier: bulk upload and history | ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री | 1:46 | 1:48 |
 | CRM-098 | J | Move leads between types | लीड एक टाइप से दूसरे में मूव करें | 1:54 | 2:02 |
@@ -310,6 +312,16 @@
 | Ask a question | CRM-053 | 0:35 |
 | Voice typing and a new conversation | CRM-053 | 0:59 |
 | MCP: ask about a lead | CRM-053 | 1:11 |
+| Action cards | CRM-054 | 0:05 |
+| Ask for an action | CRM-054 | 0:25 |
+| Create, Edit, Dismiss | CRM-054 | 0:52 |
+| Other card types and clearing the thread | CRM-054 | 1:06 |
+| MCP: card status | CRM-054 | 1:22 |
+| The Quality Score tab | CRM-055 | 0:05 |
+| Score ring, band and counts | CRM-055 | 0:28 |
+| Mandatory gates | CRM-055 | 0:43 |
+| The breakdown table | CRM-055 | 0:57 |
+| MCP: explain a score | CRM-055 | 1:13 |
 | What Email Verifier does | CRM-096 | 0:05 |
 | Check one email and Verify | CRM-096 | 0:27 |
 | Verification history | CRM-096 | 0:49 |

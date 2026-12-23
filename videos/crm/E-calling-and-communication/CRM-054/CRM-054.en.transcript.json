@@ -1,0 +1,63 @@
+{
+  "id": "CRM-054",
+  "lang": "en",
+  "duration": 106.07,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.63,
+      "text": "Ask AI can also propose actions. Each one arrives as a card that you approve, edit or dismiss."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.29,
+      "end": 20.73,
+      "text": "The AI suggests, a person decides. Nothing is saved or sent by itself."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.38,
+      "end": 25.17,
+      "text": "Sales staff who want the boring steps drafted for them."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.84,
+      "end": 37.73,
+      "text": "Ask for something to be done. Here: a reminder to call this lead tomorrow at eleven. The answer repeats the details and adds a New reminder card below it."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 52.07,
+      "end": 66.18,
+      "text": "The card shows the title, the due date and the notes. Create reminder saves it on the lead. Edit lets you change it first. Dismiss throws it away. We dismiss it here."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 66.85,
+      "end": 81.7,
+      "text": "Other cards work the same way: a drafted email opens for review before sending, and a change to an existing reminder is applied only when you press Apply change. The circle arrow clears the whole conversation at once."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 82.36,
+      "end": 98.89,
+      "text": "With MCP, ask: mark that proposed reminder as done. crm_set_crm_lead_ai_action_status marks a card done or dismissed, and crm_clear_crm_lead_ai_thread clears the conversation after you confirm."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 100.55,
+      "end": 105.17,
+      "text": "Next, the Quality Score tab. Thanks for watching."
+    }
+  ]
+}

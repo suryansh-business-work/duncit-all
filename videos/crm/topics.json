@@ -4242,6 +4242,206 @@
    "playlist_name": "Calling and communication"
   },
   {
+   "topic": "Action cards",
+   "language": "en",
+   "video": "CRM-054",
+   "title": "Ask AI action cards",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Ask for an action",
+   "language": "en",
+   "video": "CRM-054",
+   "title": "Ask AI action cards",
+   "start": 25.8,
+   "time": "0:25",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Create, Edit, Dismiss",
+   "language": "en",
+   "video": "CRM-054",
+   "title": "Ask AI action cards",
+   "start": 52.1,
+   "time": "0:52",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Other card types and clearing the thread",
+   "language": "en",
+   "video": "CRM-054",
+   "title": "Ask AI action cards",
+   "start": 66.8,
+   "time": "1:06",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: card status",
+   "language": "en",
+   "video": "CRM-054",
+   "title": "Ask AI action cards",
+   "start": 82.4,
+   "time": "1:22",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Action card",
+   "language": "hi",
+   "video": "CRM-054",
+   "title": "Ask AI एक्शन कार्ड",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "कोई action माँगें",
+   "language": "hi",
+   "video": "CRM-054",
+   "title": "Ask AI एक्शन कार्ड",
+   "start": 30.5,
+   "time": "0:30",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "Create, Edit, Dismiss",
+   "language": "hi",
+   "video": "CRM-054",
+   "title": "Ask AI एक्शन कार्ड",
+   "start": 55.8,
+   "time": "0:55",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "दूसरे कार्ड और बातचीत साफ़ करना",
+   "language": "hi",
+   "video": "CRM-054",
+   "title": "Ask AI एक्शन कार्ड",
+   "start": 70.7,
+   "time": "1:10",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "MCP: कार्ड का status",
+   "language": "hi",
+   "video": "CRM-054",
+   "title": "Ask AI एक्शन कार्ड",
+   "start": 87.7,
+   "time": "1:27",
+   "playlist": "E",
+   "playlist_name": "Calling and communication"
+  },
+  {
+   "topic": "The Quality Score tab",
+   "language": "en",
+   "video": "CRM-055",
+   "title": "Quality Score tab: ring, breakdown and gates",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "Score ring, band and counts",
+   "language": "en",
+   "video": "CRM-055",
+   "title": "Quality Score tab: ring, breakdown and gates",
+   "start": 28,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "Mandatory gates",
+   "language": "en",
+   "video": "CRM-055",
+   "title": "Quality Score tab: ring, breakdown and gates",
+   "start": 43.5,
+   "time": "0:43",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "The breakdown table",
+   "language": "en",
+   "video": "CRM-055",
+   "title": "Quality Score tab: ring, breakdown and gates",
+   "start": 57.5,
+   "time": "0:57",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "MCP: explain a score",
+   "language": "en",
+   "video": "CRM-055",
+   "title": "Quality Score tab: ring, breakdown and gates",
+   "start": 73.5,
+   "time": "1:13",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "Quality Score टैब",
+   "language": "hi",
+   "video": "CRM-055",
+   "title": "क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "स्कोर रिंग, band और गिनती",
+   "language": "hi",
+   "video": "CRM-055",
+   "title": "क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट",
+   "start": 30.1,
+   "time": "0:30",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "Mandatory gates",
+   "language": "hi",
+   "video": "CRM-055",
+   "title": "क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट",
+   "start": 46.1,
+   "time": "0:46",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "Breakdown टेबल",
+   "language": "hi",
+   "video": "CRM-055",
+   "title": "क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट",
+   "start": 59.7,
+   "time": "0:59",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "MCP: स्कोर समझाएँ",
+   "language": "hi",
+   "video": "CRM-055",
+   "title": "क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट",
+   "start": 76.3,
+   "time": "1:16",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
    "topic": "What Email Verifier does",
    "language": "en",
    "video": "CRM-096",

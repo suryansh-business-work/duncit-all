@@ -1,0 +1,17 @@
+The results workspace
+
+The results workspace of one anchor shows its details, the research status, a map and a table of the partners around it.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:24 What it is used for
+0:26 What you can do
+1:02 Do it with MCP
+1:19 Outro
+
+MCP tools: strategic_get_research_results (read-only), strategic_get_nearby_partners (read-only), strategic_get_connections (read-only), strategic_get_map_network (read-only)
+Sample prompt: "Show the top 10 results of the latest research for ANCHOR-DEMO-1 with compatibility and distance."
+
+#Duncit #Onboarding #ExternalLeadDiscovery #results #map #compatibility

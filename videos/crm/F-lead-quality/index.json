@@ -1,0 +1,307 @@
+{
+ "portal": "crm",
+ "playlist": {
+  "letter": "F",
+  "name": "Lead quality"
+ },
+ "videos": [
+  {
+   "id": "CRM-055",
+   "playlist": "F",
+   "order": 1,
+   "path": "F-lead-quality/CRM-055",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Quality Score tab: ring, breakdown and gates",
+    "hi": "क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट"
+   },
+   "duration_seconds": {
+    "en": 100.1,
+    "hi": 102.23
+   },
+   "summary": {
+    "en": "Read one lead's score: band, gates and what each criterion earned.",
+    "hi": "एक लीड का स्कोर पढ़ें: band, gates और हर criterion ने क्या कमाया।"
+   },
+   "tags": [
+    "CRM",
+    "lead quality",
+    "score",
+    "gates",
+    "breakdown",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "get_lead_quality_details",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_lead_quality",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.4,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.03,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.71,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 73.18,
+      "time": "1:13",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 92.93,
+      "time": "1:32",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.56,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.54,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.79,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.99,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 95.4,
+      "time": "1:35",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Quality Score tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Score ring, band and counts",
+      "start": 28,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Mandatory gates",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "The breakdown table",
+      "start": 57.5,
+      "time": "0:57",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: explain a score",
+      "start": 73.5,
+      "time": "1:13",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Quality Score टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "स्कोर रिंग, band और गिनती",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Mandatory gates",
+      "start": 46.1,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "Breakdown टेबल",
+      "start": 59.7,
+      "time": "0:59",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: स्कोर समझाएँ",
+      "start": 76.3,
+      "time": "1:16",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The Quality Score tab",
+   "language": "en",
+   "video": "CRM-055",
+   "title": "Quality Score tab: ring, breakdown and gates",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "Score ring, band and counts",
+   "language": "en",
+   "video": "CRM-055",
+   "title": "Quality Score tab: ring, breakdown and gates",
+   "start": 28,
+   "time": "0:28",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "Mandatory gates",
+   "language": "en",
+   "video": "CRM-055",
+   "title": "Quality Score tab: ring, breakdown and gates",
+   "start": 43.5,
+   "time": "0:43",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "The breakdown table",
+   "language": "en",
+   "video": "CRM-055",
+   "title": "Quality Score tab: ring, breakdown and gates",
+   "start": 57.5,
+   "time": "0:57",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "MCP: explain a score",
+   "language": "en",
+   "video": "CRM-055",
+   "title": "Quality Score tab: ring, breakdown and gates",
+   "start": 73.5,
+   "time": "1:13",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "Quality Score टैब",
+   "language": "hi",
+   "video": "CRM-055",
+   "title": "क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "स्कोर रिंग, band और गिनती",
+   "language": "hi",
+   "video": "CRM-055",
+   "title": "क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट",
+   "start": 30.1,
+   "time": "0:30",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "Mandatory gates",
+   "language": "hi",
+   "video": "CRM-055",
+   "title": "क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट",
+   "start": 46.1,
+   "time": "0:46",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "Breakdown टेबल",
+   "language": "hi",
+   "video": "CRM-055",
+   "title": "क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट",
+   "start": 59.7,
+   "time": "0:59",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  },
+  {
+   "topic": "MCP: स्कोर समझाएँ",
+   "language": "hi",
+   "video": "CRM-055",
+   "title": "क्वालिटी स्कोर टैब: रिंग, ब्रेकडाउन और गेट",
+   "start": 76.3,
+   "time": "1:16",
+   "playlist": "F",
+   "playlist_name": "Lead quality"
+  }
+ ]
+}

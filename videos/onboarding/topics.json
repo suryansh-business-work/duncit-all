@@ -1202,6 +1202,366 @@
    "playlist_name": "Host onboarding"
   },
   {
+   "topic": "The decision on a request",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: a recorded choice",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 14.5,
+   "time": "0:14",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 20.6,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Approve with notes",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 24.8,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Reject needs a reason, delete confirms",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 43.1,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request",
+   "language": "en",
+   "video": "ONB-011",
+   "title": "Approve or reject a host request",
+   "start": 70,
+   "time": "1:09",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The decision on a request",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: a recorded choice",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 15.4,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 23.2,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Approve with notes",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 27.2,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Reject needs a reason, delete confirms",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 45.5,
+   "time": "0:45",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request",
+   "language": "hi",
+   "video": "ONB-011",
+   "title": "होस्ट अनुरोध को अप्रूव या रिजेक्ट करें",
+   "start": 72.5,
+   "time": "1:12",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The results workspace",
+   "language": "en",
+   "video": "ONB-077",
+   "title": "The results workspace",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: judge by fit and distance",
+   "language": "en",
+   "video": "ONB-077",
+   "title": "The results workspace",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-077",
+   "title": "The results workspace",
+   "start": 24.4,
+   "time": "0:24",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The details and the links",
+   "language": "en",
+   "video": "ONB-077",
+   "title": "The results workspace",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The map and the partners table",
+   "language": "en",
+   "video": "ONB-077",
+   "title": "The results workspace",
+   "start": 41.1,
+   "time": "0:41",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_get_research_results, strategic_get_nearby_partners, strategic_get_connections, strategic_get_map_network",
+   "language": "en",
+   "video": "ONB-077",
+   "title": "The results workspace",
+   "start": 62.9,
+   "time": "1:02",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The results workspace",
+   "language": "hi",
+   "video": "ONB-077",
+   "title": "रिजल्ट्स वर्कस्पेस",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: judge by fit and distance",
+   "language": "hi",
+   "video": "ONB-077",
+   "title": "रिजल्ट्स वर्कस्पेस",
+   "start": 19.5,
+   "time": "0:19",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-077",
+   "title": "रिजल्ट्स वर्कस्पेस",
+   "start": 25.3,
+   "time": "0:25",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The details and the links",
+   "language": "hi",
+   "video": "ONB-077",
+   "title": "रिजल्ट्स वर्कस्पेस",
+   "start": 27.8,
+   "time": "0:27",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The map and the partners table",
+   "language": "hi",
+   "video": "ONB-077",
+   "title": "रिजल्ट्स वर्कस्पेस",
+   "start": 41.5,
+   "time": "0:41",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_get_research_results, strategic_get_nearby_partners, strategic_get_connections, strategic_get_map_network",
+   "language": "hi",
+   "video": "ONB-077",
+   "title": "रिजल्ट्स वर्कस्पेस",
+   "start": 65.2,
+   "time": "1:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The anchor workspace",
+   "language": "en",
+   "video": "ONB-078",
+   "title": "Research history, progress, refresh and export",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: follow, stop or repeat",
+   "language": "en",
+   "video": "ONB-078",
+   "title": "Research history, progress, refresh and export",
+   "start": 19.5,
+   "time": "0:19",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-078",
+   "title": "Research history, progress, refresh and export",
+   "start": 25.8,
+   "time": "0:25",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "History, status and counts",
+   "language": "en",
+   "video": "ONB-078",
+   "title": "Research history, progress, refresh and export",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Carry on, refresh, download and shortlists",
+   "language": "en",
+   "video": "ONB-078",
+   "title": "Research history, progress, refresh and export",
+   "start": 50.7,
+   "time": "0:50",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_get_research_status, strategic_refresh_research, strategic_retry_research, strategic_cancel_research, strategic_export_report",
+   "language": "en",
+   "video": "ONB-078",
+   "title": "Research history, progress, refresh and export",
+   "start": 66.6,
+   "time": "1:06",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "The anchor workspace",
+   "language": "hi",
+   "video": "ONB-078",
+   "title": "रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Why: follow, stop or repeat",
+   "language": "hi",
+   "video": "ONB-078",
+   "title": "रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट",
+   "start": 19.2,
+   "time": "0:19",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-078",
+   "title": "रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट",
+   "start": 26.6,
+   "time": "0:26",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "History, status and counts",
+   "language": "hi",
+   "video": "ONB-078",
+   "title": "रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट",
+   "start": 29,
+   "time": "0:29",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "Carry on, refresh, download and shortlists",
+   "language": "hi",
+   "video": "ONB-078",
+   "title": "रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट",
+   "start": 51.7,
+   "time": "0:51",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
+   "topic": "MCP: strategic_get_research_status, strategic_refresh_research, strategic_retry_research, strategic_cancel_research, strategic_export_report",
+   "language": "hi",
+   "video": "ONB-078",
+   "title": "रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट",
+   "start": 69.8,
+   "time": "1:09",
+   "playlist": "J",
+   "playlist_name": "External Lead Discovery"
+  },
+  {
    "topic": "The Repeating research drawer",
    "language": "en",
    "video": "ONB-080",

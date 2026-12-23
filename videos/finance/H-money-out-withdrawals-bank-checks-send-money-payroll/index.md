@@ -69,7 +69,7 @@
 | Why two sets of eyes | FIN-046 | 0:17 |
 | Finance managers release | FIN-046 | 0:30 |
 | Tabs, columns and the run detail | FIN-046 | 0:36 |
-| MCP: finance_payroll_runs | FIN-046 | 1:10 |
+| MCP: hr_hr_payroll_runs_table | FIN-046 | 1:10 |
 | Three actions on a run | FIN-047 | 0:05 |
 | Why release is a separate step | FIN-047 | 0:13 |
 | Finance managers only | FIN-047 | 0:23 |
@@ -401,7 +401,7 @@ Length: EN 1:33, HI 1:40. Tags: Finance, payroll, salary run, HR, MCP.
 
 Payroll lists the monthly salary runs that HR has approved, in tabs: Waiting for release, Released, Paid and All. This video explains the columns (Month, Status, Employees, Net pay, Scheduled pay date, Paying on) and what a run detail shows. The list is empty on production because no payroll is waiting.
 
-MCP tools: finance_payroll_runs (R)
+MCP tools: hr_hr_payroll_runs_table (R)
 
 Chapters (EN):
 - 0:00 Intro
@@ -426,7 +426,7 @@ Shown where (EN):
 - 0:17 Why two sets of eyes
 - 0:30 Finance managers release
 - 0:36 Tabs, columns and the run detail
-- 1:10 MCP: finance_payroll_runs
+- 1:10 MCP: hr_hr_payroll_runs_table
 
 ### FIN-047: Payroll part 2: release, send back and pay held
 

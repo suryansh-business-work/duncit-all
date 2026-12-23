@@ -1,0 +1,63 @@
+{
+  "id": "CRM-055",
+  "lang": "hi",
+  "duration": 102.22,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 17.2,
+      "text": "हर लीड को 100 में से एक quality score मिलता है, जो उसके lead type के published scoring model से निकलता है। उसे देखने के लिए Quality Score टैब खोलिए।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.86,
+      "end": 23.18,
+      "text": "मेहनत पहले मज़बूत लीड पर लगती है, और कमज़ोर लीड आसानी से दिखती हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.84,
+      "end": 29.43,
+      "text": "सेल्स स्टाफ़ जो लीड की रैंकिंग करते हैं, और डेटा owner जो डेटा सही रखते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.09,
+      "end": 45.47,
+      "text": "रिंग 83 दिखाती है, Excellent band में। Qualified का मतलब है कि यह हर gate और 61 का minimum score पार कर चुकी है। नीचे गिनती है: 15 item verified, 3 pending, कोई fail नहीं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.14,
+      "end": 59.09,
+      "text": "Mandatory gates ज़रूरी जाँचें हैं, जैसे असली Instagram profile, verified contact और सही पता। कोई भी gate fail हो, तो स्कोर कितना भी हो, लीड qualify नहीं करती।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 59.74,
+      "end": 75.63,
+      "text": "टेबल में हर criterion है: उसके maximum points, इस लीड ने कितने कमाए, और status। किसी row को खोलकर हर item देखिए। Contact Verification ने 20 में से 16 कमाए, क्योंकि email अभी pending है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 76.29,
+      "end": 94.03,
+      "text": "MCP में पूछिए: यह लीड 83 क्यों आई, समझाओ। get_lead_quality_details वही टेबल, gates और हर item उसके सबूत के साथ देता है। crm_crm_lead_quality यह भी बताता है कि किस model version से स्कोर हुआ।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 95.7,
+      "end": 101.32,
+      "text": "अगले वीडियो में findings, history और potential score। धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "ADM-020",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (लिस्ट, क्रिएट, 17 user tabs)"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "वह form जो किसी के लिए हाथ से अकाउंट खोलता है। आप Create User dialog देखेंगे: नाम, ईमेल, phone code और number, जन्म तारीख़, generate बटन वाला temporary password, roles, और city और zone। Form में example text भरा जाता है और Cancel से बंद किया जाता है, इसलिए कोई अकाउंट नहीं बनता।",
+  "covers": [
+    {
+      "topic": "The Create User button",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why accounts are made by hand",
+      "start": 14.3,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who can create users",
+      "start": 22.6,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "First name, last name and email with validation",
+      "start": 32.4,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Phone, password, roles, city and zone",
+      "start": 45.5,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_roles, users_create_user",
+      "start": 62.4,
+      "time": "1:02",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 94.17,
+  "title": "यूज़र बनाएँ: रोल, पासवर्ड और वेलकम मैसेज",
+  "description": "वह form जो किसी के लिए हाथ से अकाउंट खोलता है। आप Create User dialog देखेंगे: नाम, ईमेल, phone code और number, जन्म तारीख़, generate बटन वाला temporary password, roles, और city और zone। Form में example text भरा जाता है और Cancel से बंद किया जाता है, इसलिए कोई अकाउंट नहीं बनता।",
+  "labels": [
+    "Admin",
+    "All Users",
+    "create user",
+    "roles",
+    "password",
+    "welcome message"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.04,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.29,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 32.1,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 62.1,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 89.25,
+      "time": "1:29",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_roles",
+      "mode": "R"
+    },
+    {
+      "name": "users_create_user",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Create a member Asha Verma, asha@example.com, +91 phone, role USER, city Lucknow. I will give you the temporary password.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-020.hi.1080p.mp4",
+    "ADM-020.hi.720p.mp4",
+    "ADM-020.hi.480p.mp4",
+    "ADM-020.hi.360p.mp4",
+    "ADM-020.hi.srt",
+    "ADM-020.hi.vtt",
+    "ADM-020.hi.transcript.txt",
+    "ADM-020.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-020.hi.1080p.mp4",
+      "bytes": 12455801
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-020.hi.720p.mp4",
+      "bytes": 5992026
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-020.hi.480p.mp4",
+      "bytes": 3353196
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-020.hi.360p.mp4",
+      "bytes": 2174046
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:42:58.668Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "The form is filled with example text only and closed with Cancel: pressing Create User would email a welcome message and a temporary password to a real address. The MCP card says so, and the assistant must ask for the password and never invent one."
+}

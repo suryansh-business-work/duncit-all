@@ -1,0 +1,99 @@
+WEBVTT
+
+1
+00:00:05.845 --> 00:00:10.082
+Create User is a form that opens an
+account for someone by hand.
+
+2
+00:00:10.758 --> 00:00:13.520
+It sits at the top right of All Users.
+
+3
+00:00:14.317 --> 00:00:15.217
+Why?
+
+4
+00:00:15.692 --> 00:00:20.372
+Staff, partners and test accounts
+sometimes need an account without going
+
+5
+00:00:20.392 --> 00:00:21.780
+through the app signup.
+
+6
+00:00:22.574 --> 00:00:26.699
+Super Admins, City Admins and Zonal Admins
+use it.
+
+7
+00:00:27.299 --> 00:00:30.874
+City and Zonal Admins can only give the
+User role.
+
+8
+00:00:31.679 --> 00:00:34.754
+Fill in the first name,
+last name and email.
+
+9
+00:00:35.417 --> 00:00:39.454
+The email gets a welcome message,
+so use a real inbox.
+
+10
+00:00:40.104 --> 00:00:44.192
+If the address is not valid,
+the form says so at once.
+
+11
+00:00:45.079 --> 00:00:48.254
+Add the phone code and number,
+and the date of birth.
+
+12
+00:00:48.929 --> 00:00:53.421
+The temporary password is filled in for
+you, at least eight characters,
+
+13
+00:00:53.441 --> 00:00:55.404
+and you can generate a new one.
+
+14
+00:00:56.066 --> 00:01:00.104
+Then choose at least one role,
+and set the city and zone.
+
+15
+00:01:00.897 --> 00:01:02.147
+Do it with MCP.
+
+16
+00:01:02.385 --> 00:01:07.172
+Ask the assistant to create a member with
+a name, email, phone and role.
+
+17
+00:01:07.835 --> 00:01:11.777
+It reads the roles first,
+then asks you for the missing values,
+
+18
+00:01:11.797 --> 00:01:14.660
+such as the phone and the temporary
+password.
+
+19
+00:01:15.310 --> 00:01:16.959
+It never invents them.
+
+20
+00:01:17.610 --> 00:01:22.522
+The write sends a real welcome message,
+so say yes only when you mean it.
+
+21
+00:01:24.278 --> 00:01:25.716
+Thanks for watching.

@@ -35,7 +35,7 @@
       "seg": "s04"
     },
     {
-      "topic": "MCP: finance_payroll_runs",
+      "topic": "MCP: hr_hr_payroll_runs_table",
       "start": 70.5,
       "time": "1:10",
       "seg": "s05"
@@ -90,7 +90,7 @@
   ],
   "mcp_tools": [
     {
-      "name": "finance_payroll_runs",
+      "name": "hr_hr_payroll_runs_table",
       "mode": "R"
     }
   ],
@@ -115,25 +115,25 @@
       "label": "1080p",
       "height": 1080,
       "file": "FIN-046.en.1080p.mp4",
-      "bytes": 8774921
+      "bytes": 8785047
     },
     {
       "label": "720p",
       "height": 720,
       "file": "FIN-046.en.720p.mp4",
-      "bytes": 4403026
+      "bytes": 4405139
     },
     {
       "label": "480p",
       "height": 480,
       "file": "FIN-046.en.480p.mp4",
-      "bytes": 2613054
+      "bytes": 2614263
     },
     {
       "label": "360p",
       "height": 360,
       "file": "FIN-046.en.360p.mp4",
-      "bytes": 1760019
+      "bytes": 1759529
     }
   ],
   "fps": 30,
@@ -152,6 +152,6 @@
     "ok": true,
     "errors": []
   },
-  "generated_at": "2026-12-23T04:34:20.020Z",
+  "generated_at": "2026-12-23T22:59:33.644Z",
   "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
 }

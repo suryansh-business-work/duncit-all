@@ -1,9 +1,11 @@
 # ONBOARDING playlist J: External Lead Discovery
 
-2 of 8 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+4 of 8 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
+| ONB-077 | The results workspace | रिजल्ट्स वर्कस्पेस | 1:24 | 1:27 | The results workspace of one anchor shows its details, the research status, a map and a table of the partners around it. |
+| ONB-078 | Research history, progress, refresh and export | रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट | 1:28 | 1:31 | An anchor's workspace holds its research history, a status card with live numbers, and the actions Refresh research, Download and Shortlists. |
 | ONB-080 | Research schedules | रिसर्च शेड्यूल | 1:15 | 1:18 | The Repeating research drawer lists the researches that run again on their own, so you can see every schedule in one place. |
 | ONB-081 | Score weights | स्कोर वेट | 1:12 | 1:14 | The Compatibility weights drawer holds six weights: category and interests, distance, past events, price and budget, capacity, and contact and booking. They must add up to one hundred. |
 
@@ -11,6 +13,18 @@
 
 | Feature or topic | Video | At |
 |---|---|---|
+| The results workspace | ONB-077 | 0:05 |
+| Why: judge by fit and distance | ONB-077 | 0:19 |
+| Who uses it | ONB-077 | 0:24 |
+| The details and the links | ONB-077 | 0:26 |
+| The map and the partners table | ONB-077 | 0:41 |
+| MCP: strategic_get_research_results, strategic_get_nearby_partners, strategic_get_connections, strategic_get_map_network | ONB-077 | 1:02 |
+| The anchor workspace | ONB-078 | 0:05 |
+| Why: follow, stop or repeat | ONB-078 | 0:19 |
+| Who uses it | ONB-078 | 0:25 |
+| History, status and counts | ONB-078 | 0:28 |
+| Carry on, refresh, download and shortlists | ONB-078 | 0:50 |
+| MCP: strategic_get_research_status, strategic_refresh_research, strategic_retry_research, strategic_cancel_research, strategic_export_report | ONB-078 | 1:06 |
 | The Repeating research drawer | ONB-080 | 0:05 |
 | Why: fresh without manual starts | ONB-080 | 0:14 |
 | Who uses it | ONB-080 | 0:20 |
@@ -25,6 +39,78 @@
 | MCP: onboarding_strategic_settings, onboarding_update_strategic_settings | ONB-081 | 0:52 |
 
 ## Videos
+
+### ONB-077: The results workspace
+
+Hindi title: रिजल्ट्स वर्कस्पेस
+
+Length: EN 1:24, HI 1:27. Tags: Onboarding, External Lead Discovery, results, map, compatibility.
+
+The results workspace of one anchor shows its details, the research status, a map and a table of the partners around it.
+
+MCP tools: strategic_get_research_results (R), strategic_get_nearby_partners (R), strategic_get_connections (R), strategic_get_map_network (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:19 Why it exists
+- 0:24 What it is used for
+- 0:26 What you can do
+- 1:02 Do it with MCP
+- 1:19 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:19 यह क्यों है
+- 0:25 किस काम आता है
+- 0:27 आप क्या कर सकते हैं
+- 1:04 MCP से कैसे करें
+- 1:22 समापन
+
+Shown where (EN):
+- 0:05 The results workspace
+- 0:19 Why: judge by fit and distance
+- 0:24 Who uses it
+- 0:26 The details and the links
+- 0:41 The map and the partners table
+- 1:02 MCP: strategic_get_research_results, strategic_get_nearby_partners, strategic_get_connections, strategic_get_map_network
+
+### ONB-078: Research history, progress, refresh and export
+
+Hindi title: रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट
+
+Length: EN 1:28, HI 1:31. Tags: Onboarding, External Lead Discovery, history, progress, refresh, export.
+
+An anchor's workspace holds its research history, a status card with live numbers, and the actions Refresh research, Download and Shortlists.
+
+MCP tools: strategic_get_research_status (R), strategic_refresh_research (W), strategic_retry_research (W), strategic_cancel_research (W), strategic_export_report (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:19 Why it exists
+- 0:25 What it is used for
+- 0:27 What you can do
+- 1:06 Do it with MCP
+- 1:23 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:18 यह क्यों है
+- 0:26 किस काम आता है
+- 0:28 आप क्या कर सकते हैं
+- 1:09 MCP से कैसे करें
+- 1:26 समापन
+
+Shown where (EN):
+- 0:05 The anchor workspace
+- 0:19 Why: follow, stop or repeat
+- 0:25 Who uses it
+- 0:28 History, status and counts
+- 0:50 Carry on, refresh, download and shortlists
+- 1:06 MCP: strategic_get_research_status, strategic_refresh_research, strategic_retry_research, strategic_cancel_research, strategic_export_report
 
 ### ONB-080: Research schedules
 

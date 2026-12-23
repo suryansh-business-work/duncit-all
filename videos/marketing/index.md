@@ -1,6 +1,6 @@
 # MARKETING portal: master video index
 
-43 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+46 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | B | Overview: Dashboard, Tasks, Approvals, Activity | 6 | 6 |
 | C | Social accounts and integrations | 15 | 15 |
 | D | Publishing and Pod promotions | 11 | 11 |
-| E | Direct Messages, Comments, Followers and DM Automation | 5 | 18 |
+| E | Direct Messages, Comments, Followers and DM Automation | 8 | 18 |
 | F | Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive | 0 | 22 |
 | G | Outreach and Automation | 0 | 4 |
 | H | Campaigns | 0 | 23 |
@@ -65,6 +65,9 @@
 | MKT-041 | E | Working a chat: thread and composer basics | Chat पर काम: thread और composer basics | 1:33 | 1:35 |
 | MKT-042 | E | Composer extras: files, location, AI suggest reply and fill-in-the-blanks | Composer extras: files, location, AI suggest reply और fill-in-the-blanks | 1:35 | 1:40 |
 | MKT-043 | E | AI pause banners, the auto-reply switch and reply options | AI pause banners, auto-reply switch और reply options | 1:30 | 1:30 |
+| MKT-044 | E | Chat details: assignee, status, chat score and sentiment | Chat details: assignee, status, chat score और sentiment | 1:32 | 1:37 |
+| MKT-045 | E | Map a chat to a CRM lead, or create a lead | Chat को CRM lead से map करें या lead बनाएँ | 1:29 | 1:31 |
+| MKT-047 | E | Export chats and AI review of a period | Chats export और period का AI review | 1:28 | 1:32 |
 
 ## What is covered where (all playlists)
 
@@ -334,3 +337,21 @@
 | Pause reasons and Resume | MKT-043 | 0:29 |
 | Reply options and the automation page | MKT-043 | 0:49 |
 | MCP: automation and the chat switch | MKT-043 | 1:04 |
+| What the details pane is | MKT-044 | 0:05 |
+| Why: ownership and mood at a glance | MKT-044 | 0:13 |
+| Who: team handoffs | MKT-044 | 0:22 |
+| Header, chat score and Score again | MKT-044 | 0:26 |
+| Sentiment, assignee and status | MKT-044 | 0:42 |
+| MCP: assign, status, score, analyse | MKT-044 | 0:58 |
+| What mapping is | MKT-045 | 0:05 |
+| Why: one history across DMs and CRM | MKT-045 | 0:12 |
+| Who: Super Admins and Marketing Managers | MKT-045 | 0:22 |
+| Match, map, change, unmap | MKT-045 | 0:26 |
+| Create a lead, add to CRM, open in CRM | MKT-045 | 0:44 |
+| MCP: lead options, map, create, promote | MKT-045 | 0:59 |
+| What export and AI review are | MKT-047 | 0:05 |
+| Why: audit and learning | MKT-047 | 0:14 |
+| Who: managers export | MKT-047 | 0:20 |
+| Export chats | MKT-047 | 0:23 |
+| AI review of the chats | MKT-047 | 0:42 |
+| MCP: export, review, summaries | MKT-047 | 1:00 |

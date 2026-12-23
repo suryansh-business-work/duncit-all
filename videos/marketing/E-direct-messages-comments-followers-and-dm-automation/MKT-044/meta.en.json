@@ -1,0 +1,177 @@
+{
+  "id": "MKT-044",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Direct Messages, Comments, Followers and DM Automation"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "The chat details pane: the person header with refresh, chat score and Score again, sentiment, assignee and status, the messaging window and AI auto-reply. Score again and Analyse use AI and are not pressed.",
+  "covers": [
+    {
+      "topic": "What the details pane is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: ownership and mood at a glance",
+      "start": 13.8,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: team handoffs",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Header, chat score and Score again",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Sentiment, assignee and status",
+      "start": 42.3,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: assign, status, score, analyse",
+      "start": 58.1,
+      "time": "0:58",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 92.2,
+  "title": "Chat details: assignee, status, chat score and sentiment",
+  "description": "The chat details pane: the person header with refresh, chat score and Score again, sentiment, assignee and status, the messaging window and AI auto-reply. Score again and Analyse use AI and are not pressed.",
+  "labels": [
+    "Marketing",
+    "chat details",
+    "assignee",
+    "chat score",
+    "sentiment"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.48,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.13,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 25.8,
+      "time": "0:25",
+      "title": "What you can do"
+    },
+    {
+      "start": 57.76,
+      "time": "0:57",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 84.3,
+      "time": "1:24",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_assign_social_conversation",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_set_social_conversation_status",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_score_social_conversation",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_analyse_social_conversation",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_refresh_social_participant",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Score my unread chats and assign the hot ones to me.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-044.en.1080p.mp4",
+    "MKT-044.en.720p.mp4",
+    "MKT-044.en.480p.mp4",
+    "MKT-044.en.360p.mp4",
+    "MKT-044.en.srt",
+    "MKT-044.en.vtt",
+    "MKT-044.en.transcript.txt",
+    "MKT-044.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-044.en.1080p.mp4",
+      "bytes": 18230765
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-044.en.720p.mp4",
+      "bytes": 8121447
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-044.en.480p.mp4",
+      "bytes": 4298232
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-044.en.360p.mp4",
+      "bytes": 2659002
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T22:46:41.337Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

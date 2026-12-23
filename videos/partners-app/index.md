@@ -24,7 +24,7 @@
 | PAR-011 | B | Earn with Duncit: the five ways in | Earn with Duncit: कमाने के पाँच तरीके | 1:40 | 1:46 |
 | PAR-012 | B | Wallet: balance, payout cycle and withdrawal | Wallet: balance, payout cycle और withdrawal | 1:31 | 1:36 |
 | PAR-013 | B | Wallet: statement, withdrawals and transactions | Wallet: statement, withdrawals और transactions | 1:17 | 1:22 |
-| PAR-014 | B | Verification 1: identity, address, e-mail, phone | Verification 1: identity, address, e-mail, phone | 1:25 | 1:28 |
+| PAR-014 | B | Verification 1: identity, address, e-mail, phone | Verification 1: identity, address, e-mail, phone | 1:22 | 1:25 |
 | PAR-015 | B | Verification 2: Aadhaar, PAN and bank or UPI | Verification 2: Aadhaar, PAN और bank या UPI | 1:22 | 1:27 |
 | PAR-016 | B | Help: FAQs and Policies | Help: FAQs और Policies | 1:12 | 1:14 |
 | PAR-017 | B | Help: send a support request | Help: support request भेजें | 1:16 | 1:20 |
@@ -125,7 +125,7 @@
 | Identity document upload | PAR-014 | 0:32 |
 | Address and Email | PAR-014 | 0:45 |
 | Phone and WhatsApp codes | PAR-014 | 0:55 |
-| MCP: no tool for this feature | PAR-014 | 1:07 |
+| MCP: no tool for this feature | PAR-014 | 1:04 |
 | What the KYC cards are | PAR-015 | 0:05 |
 | Why: rules for payouts | PAR-015 | 0:13 |
 | Who: partners who withdraw | PAR-015 | 0:23 |

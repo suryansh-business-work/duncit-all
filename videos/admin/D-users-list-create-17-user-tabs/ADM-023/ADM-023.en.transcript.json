@@ -1,0 +1,56 @@
+{
+  "id": "ADM-023",
+  "lang": "en",
+  "duration": 82.47,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.01,
+      "text": "The Profile tab is the editable form of this person. It opens first, below the summary card."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.67,
+      "end": 19.1,
+      "text": "Why? You can fix a wrong name, contact or place in one save."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.75,
+      "end": 24.23,
+      "text": "Support uses it to correct data after a request from the person."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.89,
+      "end": 46.29,
+      "text": "Edit the first name, last name, email, phone and WhatsApp number. Email, phone and WhatsApp save straight away here, although in the app the person needs a one time code. Then the address, the zone, the assigned city and zones, and the bio. Save Changes stays off until you change something."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.95,
+      "end": 60.49,
+      "text": "Update Photo opens a picker. You can pick a picture from the device or from Pexels. The photo is saved as soon as you choose it. We close the picker without choosing."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.15,
+      "end": 76.21,
+      "text": "Do it with MCP. Ask the assistant to change a city and zone. It calls users update user, a write that needs a reason. State and pincode are not saved by this tool, so use the form for those."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 77.87,
+      "end": 79.45,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-078",
+  "lang": "hi",
+  "duration": 91.61,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.08,
+      "text": "Anchor के workspace में उसकी research history, live numbers वाला status card, और Refresh research, Download और Shortlists actions हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.2,
+      "end": 25.94,
+      "text": "Researches server पर चलती हैं, इसलिए staff को उन्हें follow करना, रोकना या दोहराना होता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.6,
+      "end": 28.37,
+      "text": "Onboarding managers।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.03,
+      "end": 51.02,
+      "text": "Show select हर पुरानी research को तारीख़ और radius के साथ दिखाता है, या अब तक के सारे connections। AI research card status और found, checked, duplicates, added to CRM और outside the radius जैसी गिनतियाँ, AI cost के साथ दिखाता है। यह वाली फ़ेल हुई, और कारण सरल शब्दों में लिखा है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.68,
+      "end": 69.17,
+      "text": "जो research रुक गई उसके लिए Carry on दिखता है। Refresh research उसे मौजूदा data के साथ दोहराता है, और Download report देता है। Shortlists सेव की हुई shortlists दिखाता है। मैं इन्हें देखता हूँ और किसी को नहीं दबाता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 69.83,
+      "end": 85.36,
+      "text": "असिस्टेंट progress को strategic get research status से पढ़ता है और report export करता है। Refresh और retry reason के साथ writes हैं। Cancel, यानी strategic cancel research, रुककर पहले आपकी हाँ माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 87.01,
+      "end": 89.11,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

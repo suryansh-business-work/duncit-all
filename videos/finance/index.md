@@ -326,7 +326,7 @@
 | Why two sets of eyes | FIN-046 | 0:17 |
 | Finance managers release | FIN-046 | 0:30 |
 | Tabs, columns and the run detail | FIN-046 | 0:36 |
-| MCP: finance_payroll_runs | FIN-046 | 1:10 |
+| MCP: hr_hr_payroll_runs_table | FIN-046 | 1:10 |
 | Three actions on a run | FIN-047 | 0:05 |
 | Why release is a separate step | FIN-047 | 0:13 |
 | Finance managers only | FIN-047 | 0:23 |

@@ -889,8 +889,8 @@
     "hi": "Verification 1: identity, address, e-mail, phone"
    },
    "duration_seconds": {
-    "en": 85.33,
-    "hi": 88.47
+    "en": 82.6,
+    "hi": 85.37
    },
    "summary": {
     "en": "The first cards of the Verification page: Identity document upload, Address, Email, Phone and WhatsApp codes, the status chips and why admin approval matters before payouts.",
@@ -912,33 +912,33 @@
       "title": "Intro"
      },
      {
-      "start": 5.5,
+      "start": 5.51,
       "time": "0:05",
       "title": "What it is"
      },
      {
-      "start": 15.6,
+      "start": 15.62,
       "time": "0:15",
       "title": "Why it exists"
      },
      {
-      "start": 25.43,
+      "start": 25.44,
       "time": "0:25",
       "title": "Who uses it"
      },
      {
-      "start": 32.59,
+      "start": 32.6,
       "time": "0:32",
       "title": "What you can do"
      },
      {
-      "start": 66.93,
-      "time": "1:06",
+      "start": 64.23,
+      "time": "1:04",
       "title": "Do it with MCP"
      },
      {
-      "start": 80.42,
-      "time": "1:20",
+      "start": 77.71,
+      "time": "1:17",
       "title": "Outro"
      }
     ],
@@ -964,18 +964,18 @@
       "title": "कौन इस्तेमाल करता है"
      },
      {
-      "start": 34.85,
+      "start": 34.86,
       "time": "0:34",
       "title": "आप क्या कर सकते हैं"
      },
      {
-      "start": 70.25,
-      "time": "1:10",
+      "start": 67.13,
+      "time": "1:07",
       "title": "MCP से कैसे करें"
      },
      {
-      "start": 83.57,
-      "time": "1:23",
+      "start": 80.45,
+      "time": "1:20",
       "title": "समापन"
      }
     ]
@@ -1020,8 +1020,8 @@
      },
      {
       "topic": "MCP: no tool for this feature",
-      "start": 67.2,
-      "time": "1:07",
+      "start": 64.5,
+      "time": "1:04",
       "seg": "s07"
      }
     ],
@@ -1064,8 +1064,8 @@
      },
      {
       "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
-      "start": 70.5,
-      "time": "1:10",
+      "start": 67.4,
+      "time": "1:07",
       "seg": "s07"
      }
     ]
@@ -2545,8 +2545,8 @@
    "language": "en",
    "video": "PAR-014",
    "title": "Verification 1: identity, address, e-mail, phone",
-   "start": 67.2,
-   "time": "1:07",
+   "start": 64.5,
+   "time": "1:04",
    "playlist": "B",
    "playlist_name": "Shared: account, wallet, gigs and help"
   },
@@ -2615,8 +2615,8 @@
    "language": "hi",
    "video": "PAR-014",
    "title": "Verification 1: identity, address, e-mail, phone",
-   "start": 70.5,
-   "time": "1:10",
+   "start": 67.4,
+   "time": "1:07",
    "playlist": "B",
    "playlist_name": "Shared: account, wallet, gigs and help"
   },

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-077",
+  "lang": "hi",
+  "duration": 87.68,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.34,
+      "text": "एक anchor का results workspace उसकी details, research status, एक map और उसके आसपास के partners की table दिखाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.51,
+      "end": 24.67,
+      "text": "Staff नए candidates को अंदाज़े से नहीं, fit और दूरी से परखते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.33,
+      "end": 27.1,
+      "text": "Onboarding managers।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.76,
+      "end": 40.84,
+      "text": "सबसे ऊपर centre, address, जगह कैसे मिली, और location दोबारा जाँचने, directions, partner record या CRM lead खोलने के links हैं। उसके बाद research card है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.49,
+      "end": 64.49,
+      "text": "आगे map है, search circle के साथ, और आसपास के partners की table है, type, दूरी, driving time, past events, pricing, capacity और दोनों scores के साथ। यह research किसी को ढूँढने से पहले रुक गई, इसलिए table कहती है कि अभी कुछ नहीं मिला। Research पूरी होने पर candidates इसे भर देते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 65.16,
+      "end": 81.42,
+      "text": "असिस्टेंट results को strategic get research results, nearby partners, connections और map network से पढ़ता है। चारों सिर्फ़ पढ़ते हैं। दूरी जैसी मिलती है वैसी आती है, और वह बताता है कि सीधी रेखा है या route।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.08,
+      "end": 85.18,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

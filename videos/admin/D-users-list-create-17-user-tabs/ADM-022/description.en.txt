@@ -1,0 +1,17 @@
+Activate, deactivate, block and delete an account
+
+The status buttons in the user header. You see Deactivate and Activate, Block and Unblock, and the Delete confirmation dialog, which is opened and cancelled. Deactivate and Block are only pointed at: they act at once, with no confirmation.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:18 Who uses it
+0:21 What you can do
+0:53 Do it with MCP
+1:16 Outro
+
+MCP tools: users_update_user (writes), users_delete_user (writes)
+Sample prompt: "Suspend user dummy@example.com. I will tell you the reason."
+
+#Duncit #Admin #userdetails #status #deactivate #block #delete

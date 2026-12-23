@@ -1,0 +1,177 @@
+{
+  "id": "MKT-045",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "डायरेक्ट मैसेज, कमेंट, फॉलोअर और DM ऑटोमेशन"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "Chat में Lead and mapping: handle, phone या email से chat को Venue, Host, Ecomm, Creator, Community या WhatsApp lead से मिलाना, map, बदलना या unmap करना, lead बनाना, pipeline lead को CRM में जोड़ना और CRM में खोलना।",
+  "covers": [
+    {
+      "topic": "Mapping क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: DMs और CRM में एक history",
+      "start": 12.5,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: Super Admins और Marketing Managers",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Match, map, बदलना, unmap",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Lead बनाना, CRM में जोड़ना, CRM में खोलना",
+      "start": 45.3,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: lead options, map, create, promote",
+      "start": 61.7,
+      "time": "1:01",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 91.03,
+  "title": "Chat को CRM lead से map करें या lead बनाएँ",
+  "description": "Chat में Lead and mapping: handle, phone या email से chat को Venue, Host, Ecomm, Creator, Community या WhatsApp lead से मिलाना, map, बदलना या unmap करना, lead बनाना, pipeline lead को CRM में जोड़ना और CRM में खोलना।",
+  "labels": [
+    "Marketing",
+    "CRM",
+    "lead mapping",
+    "DMs",
+    "leads"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.22,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.13,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 26.64,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 61.35,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 84.19,
+      "time": "1:24",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_chat_lead_options",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_map_social_conversation",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_unmap_social_conversation",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_create_lead_from_social_conversation",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_promote_marketing_lead_to_crm",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Find the lead for this chat and map it; do not create one.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-045.hi.1080p.mp4",
+    "MKT-045.hi.720p.mp4",
+    "MKT-045.hi.480p.mp4",
+    "MKT-045.hi.360p.mp4",
+    "MKT-045.hi.srt",
+    "MKT-045.hi.vtt",
+    "MKT-045.hi.transcript.txt",
+    "MKT-045.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-045.hi.1080p.mp4",
+      "bytes": 18036534
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-045.hi.720p.mp4",
+      "bytes": 8034937
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-045.hi.480p.mp4",
+      "bytes": 4235281
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-045.hi.360p.mp4",
+      "bytes": 2656971
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Opening the lead picker lists real CRM leads, and mapping, creating or promoting a lead writes to the CRM, so the video stops at the Lead and mapping section of a chat that is not mapped and explains the steps. Record with test leads on staging if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T23:11:23.323Z",
+  "playlist_dir": "E-direct-messages-comments-followers-and-dm-automation"
+}

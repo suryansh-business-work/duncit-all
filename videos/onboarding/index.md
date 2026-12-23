@@ -1,19 +1,19 @@
 # ONBOARDING portal: master video index
 
-25 of 95 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+28 of 95 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal basics and MCP track | 5 | 5 |
 | B | Dashboard and profile | 3 | 3 |
-| C | Host onboarding | 2 | 13 |
+| C | Host onboarding | 3 | 13 |
 | D | Venue onboarding | 0 | 10 |
 | E | Brands and club admins | 0 | 8 |
 | F | Meetings | 0 | 10 |
 | G | Internal surveys | 0 | 6 |
 | H | External surveys | 0 | 11 |
 | I | Strategic Onboarding | 0 | 7 |
-| J | External Lead Discovery | 2 | 8 |
+| J | External Lead Discovery | 4 | 8 |
 | K | Verification, content and settings | 7 | 7 |
 | L | APIs and integrations | 6 | 6 |
 | M | Onboarding Note Taker | 0 | 1 |
@@ -32,6 +32,9 @@
 | ONB-008 | B | Your profile page | आपका प्रोफ़ाइल पेज | 1:01 | 1:08 |
 | ONB-009 | C | Host additional requests: list, search and statuses | होस्ट अतिरिक्त अनुरोध: सूची, खोज और स्टेटस | 1:31 | 1:33 |
 | ONB-010 | C | Acknowledge a host request | होस्ट अनुरोध को एकनॉलेज करें | 1:28 | 1:32 |
+| ONB-011 | C | Approve or reject a host request | होस्ट अनुरोध को अप्रूव या रिजेक्ट करें | 1:32 | 1:36 |
+| ONB-077 | J | The results workspace | रिजल्ट्स वर्कस्पेस | 1:24 | 1:27 |
+| ONB-078 | J | Research history, progress, refresh and export | रिसर्च हिस्ट्री, प्रोग्रेस, रिफ्रेश और एक्सपोर्ट | 1:28 | 1:31 |
 | ONB-080 | J | Research schedules | रिसर्च शेड्यूल | 1:15 | 1:18 |
 | ONB-081 | J | Score weights | स्कोर वेट | 1:12 | 1:14 |
 | ONB-082 | K | Verification logs | वेरिफिकेशन लॉग | 1:19 | 1:22 |
@@ -112,6 +115,24 @@
 | Open Acknowledge from the row menu | ONB-010 | 0:26 |
 | Fill the contact, stop before saving | ONB-010 | 0:54 |
 | MCP: hosts_acknowledge_host_request, hosts_host_requests_table | ONB-010 | 1:08 |
+| The decision on a request | ONB-011 | 0:05 |
+| Why: a recorded choice | ONB-011 | 0:14 |
+| Who uses it | ONB-011 | 0:20 |
+| Approve with notes | ONB-011 | 0:24 |
+| Reject needs a reason, delete confirms | ONB-011 | 0:43 |
+| MCP: hosts_approve_host_request, hosts_reject_host_request, hosts_delete_host_request | ONB-011 | 1:09 |
+| The results workspace | ONB-077 | 0:05 |
+| Why: judge by fit and distance | ONB-077 | 0:19 |
+| Who uses it | ONB-077 | 0:24 |
+| The details and the links | ONB-077 | 0:26 |
+| The map and the partners table | ONB-077 | 0:41 |
+| MCP: strategic_get_research_results, strategic_get_nearby_partners, strategic_get_connections, strategic_get_map_network | ONB-077 | 1:02 |
+| The anchor workspace | ONB-078 | 0:05 |
+| Why: follow, stop or repeat | ONB-078 | 0:19 |
+| Who uses it | ONB-078 | 0:25 |
+| History, status and counts | ONB-078 | 0:28 |
+| Carry on, refresh, download and shortlists | ONB-078 | 0:50 |
+| MCP: strategic_get_research_status, strategic_refresh_research, strategic_retry_research, strategic_cancel_research, strategic_export_report | ONB-078 | 1:06 |
 | The Repeating research drawer | ONB-080 | 0:05 |
 | Why: fresh without manual starts | ONB-080 | 0:14 |
 | Who uses it | ONB-080 | 0:20 |

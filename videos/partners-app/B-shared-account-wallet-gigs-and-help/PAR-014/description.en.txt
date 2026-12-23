@@ -8,8 +8,8 @@ Chapters
 0:15 Why it exists
 0:25 Who uses it
 0:32 What you can do
-1:06 Do it with MCP
-1:20 Outro
+1:04 Do it with MCP
+1:17 Outro
 
 MCP tools: 
 Sample prompt: "No MCP tool for this feature"

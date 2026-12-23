@@ -1,0 +1,88 @@
+WEBVTT
+
+1
+00:00:05.842 --> 00:00:11.154
+The Data Issues column flags accounts that
+have missing or clashing contact data.
+
+2
+00:00:11.817 --> 00:00:15.067
+The row turns red, and a chip says what is
+wrong.
+
+3
+00:00:15.865 --> 00:00:16.765
+Why?
+
+4
+00:00:17.240 --> 00:00:22.178
+Bad contact data breaks one time
+passwords, campaigns and refunds.
+
+5
+00:00:22.983 --> 00:00:26.708
+Support and onboarding teams check it
+before any outreach.
+
+6
+00:00:27.509 --> 00:00:29.522
+Open the filter on the column.
+
+7
+00:00:30.184 --> 00:00:35.089
+You can choose no name,
+no email, no phone, duplicate email,
+
+8
+00:00:35.109 --> 00:00:38.122
+duplicate phone, or contact mismatch.
+
+9
+00:00:38.797 --> 00:00:42.797
+Pick one and apply, and only those
+accounts stay in the table.
+
+10
+00:00:43.937 --> 00:00:46.774
+Clear the filter, then open one person.
+
+11
+00:00:47.450 --> 00:00:50.637
+Next to the email there is a Validate
+email button.
+
+12
+00:00:51.300 --> 00:00:53.950
+It checks that the address can receive
+mail.
+
+13
+00:00:54.612 --> 00:00:58.649
+We only point at it here,
+because it runs a real check.
+
+14
+00:00:59.933 --> 00:01:01.196
+Do it with MCP.
+
+15
+00:01:01.446 --> 00:01:05.926
+Ask for users with a duplicate phone
+number, and which accounts share each
+
+16
+00:01:05.946 --> 00:01:06.846
+number.
+
+17
+00:01:07.321 --> 00:01:11.833
+The assistant calls users users table with
+the data issues filter,
+
+18
+00:01:11.871 --> 00:01:14.721
+which only reads, and groups the answer.
+
+19
+00:01:16.530 --> 00:01:17.968
+Thanks for watching.

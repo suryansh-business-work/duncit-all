@@ -156,9 +156,9 @@ export const notetakerTypeDefs = /* GraphQL */ `
 
   "What a console may do right now."
   type NotetakerAvailability {
-    "The Notetaker switch in Tech and this console's switch are both on."
+    "The Notetaker switch in Tech and this console's switch are both on, and the meeting worker is set up and answering."
     enabled: Boolean!
-    "Why not, in plain words, when it is off."
+    "Why not, in plain words, when it is off or the worker is not ready."
     reason: String!
     bot_name: String!
     calendar_connected: Boolean!

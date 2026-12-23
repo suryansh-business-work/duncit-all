@@ -7,6 +7,7 @@ import { assertAnySource, assertSource, seesAll, visibleFilter } from '../noteta
 import { notetakerService } from '../notetaker.service';
 import { notetakerCalendar } from '../notetaker.calendar';
 import { notetakerHealth } from '../notetaker.health';
+import { workerUnavailableReason } from '../notetaker.worker.client';
 import { notetakerSettingsService } from '../notetakerSettings.service';
 import { meetingLines, searchLines } from '../notetaker.transcript';
 import { exportMeeting, toView } from '../notetaker.view';
@@ -27,9 +28,11 @@ async function availability(ctx: GraphQLContext, source: NotetakerSource) {
   const [{ settings, row, on }, calendar] = await Promise.all([notetakerSettingsService.source(source), notetakerCalendar.get(user.id)]);
   let reason = '';
   if (!settings.enabled) reason = 'The Notetaker is switched off. Ask Tech to switch it on.';
-  else if (!row.enabled) reason = 'The Notetaker is switched off for this console. Ask Tech to switch it on.';
+  // Join now and Schedule follow this flag, in every portal and the app: with no worker answering they stay off, and say why.
+  else if (row.enabled) reason = await workerUnavailableReason();
+  else reason = 'The Notetaker is switched off for this console. Ask Tech to switch it on.';
   return {
-    enabled: on,
+    enabled: on && reason === '',
     reason,
     bot_name: row.bot_name,
     calendar_connected: !!calendar,

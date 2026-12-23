@@ -64,6 +64,13 @@ export const SOURCE_ROLES: Record<NotetakerSource, { use: readonly string[]; all
   EMPLOYEE: { use: ['EMPLOYEE', 'HR_MANAGER'], all: ['HR_MANAGER'] },
 };
 
+/**
+ * How long a meeting may wait in the queue past its time. Past it, the bot could only
+ * arrive late (or, with a recurring link, in a different meeting), so the meeting fails
+ * with the reason it waited and the person can try again.
+ */
+export const QUEUE_EXPIRY_MS = 30 * 60_000;
+
 /** The speech integration the recorded audio is transcribed under. */
 export const NOTETAKER_SPEECH = 'notetaker';
 /** The OpenAI task the notes are written under (switch, limits and cost log). */

@@ -6,7 +6,8 @@
 const mockEnv: Record<string, string> = {};
 jest.mock('@config/runtimeEnv', () => ({ getRuntimeEnvValue: jest.fn(async (key: string) => mockEnv[key] ?? '') }));
 
-import { isWorkerConfigured, meetingWorker, WorkerRefusal } from '../../notetaker.worker.client';
+import { logs } from '@observability/log';
+import { isWorkerConfigured, meetingWorker, WorkerRefusal, workerUnavailableReason } from '../../notetaker.worker.client';
 
 const fetchMock = jest.fn();
 const realFetch = global.fetch;
@@ -88,5 +89,41 @@ describe('meeting worker client', () => {
   it('reports a worker that does not answer as UNREACHABLE', async () => {
     fetchMock.mockRejectedValueOnce(new Error('connect ECONNREFUSED'));
     await expect(meetingWorker.load()).rejects.toMatchObject({ code: 'UNREACHABLE', status: 503, message: 'The meeting worker did not answer: connect ECONNREFUSED' });
+  });
+});
+
+describe('is the worker ready to be sent a meeting', () => {
+  it('says the worker is not set up, without calling it, when the address or key is missing', async () => {
+    mockEnv.MEETING_WORKER_SECRET = '';
+    expect(await workerUnavailableReason()).toBe('The meeting worker is not set up yet. Ask Tech to set it up.');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('is ready when the worker answers its load within the short ready timeout', async () => {
+    const timeout = jest.spyOn(AbortSignal, 'timeout');
+    fetchMock.mockResolvedValueOnce(reply({ active: 3, max: 1, cpu_percent: 99, memory_percent: 99, disk_free_gb: 0 }));
+    expect(await workerUnavailableReason()).toBe('');
+    expect(timeout).toHaveBeenCalledWith(3000);
+    expect(fetchMock.mock.calls[0][0]).toBe('http://meeting-worker:8080/load');
+    timeout.mockRestore();
+  });
+
+  it('says the worker is not answering, and logs why, when it is down or refuses', async () => {
+    const warn = jest.spyOn(logs.server, 'warn').mockImplementation(() => undefined);
+    fetchMock.mockRejectedValueOnce(new Error('connect ECONNREFUSED'));
+    expect(await workerUnavailableReason()).toBe('The meeting worker is not answering right now. Try again in a few minutes.');
+    fetchMock.mockResolvedValueOnce(reply({ code: 'UNAUTHORIZED', message: 'Bad key.' }, 401));
+    expect(await workerUnavailableReason()).toBe('The meeting worker is not answering right now. Try again in a few minutes.');
+    expect(warn).toHaveBeenCalledTimes(2);
+    expect(warn).toHaveBeenCalledWith('notetaker', 'worker-not-ready', { error: expect.any(WorkerRefusal) });
+    warn.mockRestore();
+  });
+
+  it('keeps the long timeout for every other call', async () => {
+    const timeout = jest.spyOn(AbortSignal, 'timeout');
+    fetchMock.mockResolvedValueOnce(reply({ id: 's' }));
+    await meetingWorker.session('s');
+    expect(timeout).toHaveBeenCalledWith(20000);
+    timeout.mockRestore();
   });
 });

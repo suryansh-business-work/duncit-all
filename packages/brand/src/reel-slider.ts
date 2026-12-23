@@ -73,10 +73,18 @@ export function slideOffset(index: number, active: number, total: number): numbe
 export const wrapIndex = (active: number, delta: number, total: number): number =>
   total > 0 ? (((active + delta) % total) + total) % total : 0;
 
-/** ImageKit renders a still of any video it hosts at `<url>/ik-thumbnail.jpg`. */
+/** The VPS media store serves files from `/media/`; it has no thumbnail route. */
+const VPS_MEDIA_PATH = /^\/media\//;
+
+/**
+ * ImageKit renders a still of any video it hosts at `<url>/ik-thumbnail.jpg`.
+ * A video on the VPS media store has no such still, so it gets no poster
+ * instead of a request that can only fail.
+ */
 export function reelPoster(videoUrl: string): string {
   try {
     const url = new URL(videoUrl);
+    if (VPS_MEDIA_PATH.test(url.pathname)) return '';
     url.pathname = `${url.pathname.replace(/\/$/, '')}/ik-thumbnail.jpg`;
     return url.toString();
   } catch {

@@ -49,6 +49,8 @@ export async function visibleFilter(user: AuthUser, source: NotetakerSource): Pr
 
 /** A meeting the caller may read; a meeting they may not is reported as missing, never as someone else's. */
 export async function readableMeeting(user: AuthUser, id: string): Promise<LeanNotetakerMeeting> {
+  // Deny by default: someone who uses no console's notetaker is refused before any meeting is looked up.
+  assertAnySource(user);
   if (!isObjectIdOrHexString(id)) throw notFound();
   const meeting = await NotetakerMeetingModel.findById(id).lean<LeanNotetakerMeeting>();
   if (!meeting) throw notFound();

@@ -294,11 +294,13 @@ export const notetakerTypeDefs = /* GraphQL */ `
     their own (and, in Employee, their direct reports').
     """
     notetakerMeetingsTable(source: NotetakerSource!, bucket: NotetakerBucket, link_entity_id: ID, query: TableQueryInput): NotetakerMeetingPage!
+    "One meeting with its status, link, notes, action items and activity. Only its owner, the console's managers and (Employee) supervisors may read it."
     notetakerMeeting(id: ID!): NotetakerMeeting!
     "The transcript, lines in order. search keeps only the lines that contain it (any case)."
     notetakerTranscript(id: ID!, search: String): [NotetakerTranscriptLine!]!
     "Notes, action items and transcript as one document."
     notetakerExport(id: ID!, format: NotetakerExportFormat!): String!
+    "Whether the bot can be sent from this console now (switched on, worker reachable, queue not full), why not when it cannot, and the caller's calendar connection."
     notetakerAvailability(source: NotetakerSource!): NotetakerAvailability!
     "Tech/Super admin only."
     notetakerSettings: NotetakerSettings!
@@ -317,7 +319,9 @@ export const notetakerTypeDefs = /* GraphQL */ `
     cancelNotetakerMeeting(id: ID!): NotetakerMeeting!
     "Try a failed meeting again: a failed join joins again, failed notes are made again."
     retryNotetakerMeeting(id: ID!): NotetakerMeeting!
+    "Write the AI notes again from the finished transcript, replacing the current ones."
     regenerateNotetakerNotes(id: ID!): NotetakerMeeting!
+    "Correct the notes by hand: summary, decisions, action items (with done), blockers and follow-ups."
     updateNotetakerNotes(id: ID!, notes: NotetakerNotesInput!): NotetakerMeeting!
     "Mark the notes reviewed. save_to_crm (CRM meetings linked to a lead) adds them to the lead's activity log."
     reviewNotetakerNotes(id: ID!, save_to_crm: Boolean!): NotetakerMeeting!
@@ -325,6 +329,7 @@ export const notetakerTypeDefs = /* GraphQL */ `
     deleteNotetakerMeeting(id: ID!): Boolean!
     "The Google consent link that lets the bot read the caller's calendar (read only)."
     connectNotetakerCalendar(source: NotetakerSource!): String!
+    "Disconnect the caller's Google Calendar: the access is revoked at Google and auto-join stops in every console."
     disconnectNotetakerCalendar: Boolean!
     "Send the bot on its own to the caller's calendar meetings that have a Meet link, in this console."
     setNotetakerCalendarAutoJoin(source: NotetakerSource!, enabled: Boolean!): NotetakerAvailability!

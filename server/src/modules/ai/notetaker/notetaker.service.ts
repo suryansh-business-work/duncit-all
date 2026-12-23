@@ -18,7 +18,7 @@ import { MeetingModel } from '@modules/survey/meeting.model';
 import { LANGUAGES, LIVE_STATUSES, MEET_URL, NOTETAKER_SOURCES, type NotetakerSource } from './notetaker.constants';
 import { NotetakerMeetingModel, type LeanNotetakerMeeting, type NotetakerMeetingFields } from './notetaker.model';
 import { notetakerSettingsService } from './notetakerSettings.service';
-import { assertSource, readableMeeting, writableMeeting } from './notetaker.access';
+import { assertAnySource, assertSource, readableMeeting, writableMeeting } from './notetaker.access';
 import { event, updateWithEvent } from './notetaker.events';
 import { makeNotes, purgeMeeting } from './notetaker.finish';
 import { notesReply } from './notetaker.notes';
@@ -109,6 +109,8 @@ async function crmSave(user: AuthUser, meeting: LeanNotetakerMeeting, by: string
 
 export const notetakerService = {
   async schedule(user: AuthUser, raw: unknown): Promise<LeanNotetakerMeeting> {
+    // Someone who uses no console's notetaker is refused before their input is even read.
+    assertAnySource(user);
     const input = await validate(scheduleInput, raw);
     assertSource(user, input.source);
     const { settings, row, on } = await notetakerSettingsService.source(input.source);

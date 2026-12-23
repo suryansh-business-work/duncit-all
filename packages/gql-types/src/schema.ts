@@ -30746,6 +30746,7 @@ export type Mutation = {
   disconnectGoogleDriveAccount: Scalars['Boolean']['output'];
   /** Tech portal only: forget the mailbox. Tickets it already opened stay. */
   disconnectMailAutomationAccount: Scalars['Boolean']['output'];
+  /** Disconnect the caller's Google Calendar: the access is revoked at Google and auto-join stops in every console. */
   disconnectNotetakerCalendar: Scalars['Boolean']['output'];
   /** Remove the account, its tokens and everything read from it; the network is asked to forget the token too. */
   disconnectSocialAccount: Scalars['Boolean']['output'];
@@ -31591,6 +31592,7 @@ export type Mutation = {
   refundPaymentToSource: PaymentDetail;
   /** Goods checked: back in stock, and the buyer refunded through Razorpay. */
   refundPodShopReturn: PodShopReturn;
+  /** Write the AI notes again from the finished transcript, replacing the current ones. */
   regenerateNotetakerNotes: NotetakerMeeting;
   /** Render one slide of a pod's carousel again. */
   regeneratePodBannerSlide: PodBannerSlide;
@@ -33589,6 +33591,7 @@ export type Mutation = {
   updateMyProductSettings: InventoryProduct;
   updateMyProfile: User;
   updateMyProfileVisibility: User;
+  /** Correct the notes by hand: summary, decisions, action items (with done), blockers and follow-ups. */
   updateNotetakerNotes: NotetakerMeeting;
   /** Tech/Super admin only. */
   updateNotetakerSettings: NotetakerSettings;
@@ -56539,11 +56542,13 @@ export type Query = {
   nearbyVenuesForHost: Array<NearbyVenue>;
   newsletterSubscribers: Array<NewsletterSubscriber>;
   newsletterSubscribersTable: NewsletterSubscriberTablePage;
+  /** Whether the bot can be sent from this console now (switched on, worker reachable, queue not full), why not when it cannot, and the caller's calendar connection. */
   notetakerAvailability: NotetakerAvailability;
   /** Notes, action items and transcript as one document. */
   notetakerExport: Scalars['String']['output'];
   /** Tech/Super admin only. */
   notetakerHealth: NotetakerHealth;
+  /** One meeting with its status, link, notes, action items and activity. Only its owner, the console's managers and (Employee) supervisors may read it. */
   notetakerMeeting: NotetakerMeeting;
   /**
    * One console's meetings, newest first. Searches title, link label and owner. Sorts by created_at, scheduled_at,

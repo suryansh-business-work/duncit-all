@@ -159,6 +159,15 @@ describe('who sees and changes what', () => {
     expect((await Q.notetakerMeeting(null, { id: String(theirs._id) }, ctx(TECH))).id).toBe(String(theirs._id));
   });
 
+  it('refuses someone who uses no console’s notetaker before looking a meeting up, whether it exists or not', async () => {
+    const meeting = await createMeeting({ source: 'CRM', owner_id: new Types.ObjectId(OWNER_CRM.id) });
+    for (const id of [String(meeting._id), String(new Types.ObjectId()), 'not-an-id']) {
+      expect(await errorOf(Q.notetakerMeeting(null, { id }, ctx(MEMBER)))).toMatchObject({ extensions: { code: 'FORBIDDEN' } });
+      expect(await errorOf(M.cancelNotetakerMeeting(null, { id }, ctx(MEMBER)))).toMatchObject({ extensions: { code: 'FORBIDDEN' } });
+    }
+    expect((await reloadMeeting(meeting._id)).status).toBe(meeting.status);
+  });
+
   it('lets an Employee manager read, not change, a direct report’s meeting', async () => {
     const managerUser = new Types.ObjectId();
     const reportUser = new Types.ObjectId();

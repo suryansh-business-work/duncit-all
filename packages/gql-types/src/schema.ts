@@ -30545,7 +30545,7 @@ export type Mutation = {
   deleteLegalDocument: Scalars['Boolean']['output'];
   deleteLocale: Scalars['Boolean']['output'];
   deleteLocation: Scalars['Boolean']['output'];
-  /** Delete a case with its comments. */
+  /** Delete a case with its comments and the pictures and videos uploaded to it (a file another case still shows stays). */
   deleteManualCase: Scalars['Boolean']['output'];
   /** The author, or a super admin. */
   deleteManualCaseComment: Scalars['Boolean']['output'];

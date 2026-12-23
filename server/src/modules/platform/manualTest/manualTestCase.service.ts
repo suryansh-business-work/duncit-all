@@ -22,7 +22,9 @@ import {
   type CaseRecord,
   type LinkedFlow,
 } from './manualTest.pub';
+import type { DeleteAttribution } from '@modules/platform/uploadedFile/uploadedFile.recorder';
 import { manualTestColumnService } from './manualTestColumn.service';
+import { removeCaseFiles } from './manualTestCase.files';
 import { assertFlowLink, assertStaff, bottomRank, caseSet, isExecution, nextCaseKey } from './manualTestCase.rules';
 import { caseCreateSchema, caseUpdateSchema, type CaseCreateInput, type CaseUpdateInput } from './manualTest.validator';
 
@@ -154,16 +156,17 @@ export const manualTestCaseService = {
     return detail(doc);
   },
 
-  /** Delete a case and its comments together. */
-  async remove(id: string): Promise<boolean> {
+  /** Delete a case and its comments together, then the files uploaded to it. */
+  async remove(id: string, who: DeleteAttribution = {}): Promise<boolean> {
     requireId(id, 'Case');
-    const key = await withTransaction(async (session) => {
-      const deleted = await ManualTestCaseModel.findOneAndDelete({ _id: id }, { session }).select('key').lean();
+    const { key, attachments } = await withTransaction(async (session) => {
+      const deleted = await ManualTestCaseModel.findOneAndDelete({ _id: id }, { session }).select('key attachments').lean();
       if (!deleted) throw notFound('Case');
       await ManualTestCommentModel.deleteMany({ case_id: id }, { session });
-      return deleted.key;
+      return deleted;
     });
-    logs.server.info('manualTest', 'deleteCase', { key });
+    const files = await removeCaseFiles(key, attachments ?? [], who);
+    logs.server.info('manualTest', 'deleteCase', { key, files });
     return true;
   },
 

@@ -301,7 +301,7 @@ export const manualTestTypeDefs = gql`
     column, is refused (CONFLICT) so the board reloads.
     """
     moveManualCase(id: ID!, column_id: ID!, before_id: ID, after_id: ID, expected_updated_at: String): ManualTestCard!
-    "Delete a case with its comments."
+    "Delete a case with its comments and the pictures and videos uploaded to it (a file another case still shows stays)."
     deleteManualCase(id: ID!): Boolean!
     addManualCaseComment(case_id: ID!, body: String!): ManualTestComment!
     "The author only."

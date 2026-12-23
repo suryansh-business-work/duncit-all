@@ -1,8 +1,8 @@
 import { useEffect, useMemo } from 'react';
 import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Dialog, DialogActions, DialogContent, DialogTitle, Stack } from '@mui/material';
-import { DuncitButton } from '@duncit/buttons';
+import { Dialog, DialogContent, DialogTitle, Stack } from '@mui/material';
+import { FormDialogActions } from '@duncit/dialogs';
 import { RhfSelect, RhfTextField } from '@duncit/forms';
 import { useTranslation } from '@duncit/shell';
 import { PLAN_REQUEST_STATUSES, planRequestStatusLabels } from '../labels';
@@ -50,14 +50,7 @@ export default function PlanRequestStatusForm({ name, initial, submitting, onClo
             />
           </Stack>
         </DialogContent>
-        <DialogActions>
-          <DuncitButton onClick={onClose} disabled={submitting}>
-            {t('shell.common.cancel')}
-          </DuncitButton>
-          <DuncitButton type="submit" variant="contained" loading={submitting} disabled={submitting}>
-            {t('shell.common.save')}
-          </DuncitButton>
-        </DialogActions>
+        <FormDialogActions onCancel={onClose} submitting={submitting} />
       </form>
     </Dialog>
   );

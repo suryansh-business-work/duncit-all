@@ -29,6 +29,8 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | CRM-028 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | CRM-029 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | CRM-030 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| CRM-031 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| CRM-032 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | FIN-001 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, PII blurred in page | live prod read-only; re-rendered after render-port clash (own render copy, ports 9531/9535); analyst view + Loyalty redirect in voice only; findings FIN-B01, FIN-B02 |
 | FIN-006 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only; renditions rebuilt after lock fix |
 | FIN-007 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only; sensitive money tiles blurred; finding FIN-B03/FIN-S01 |
@@ -68,6 +70,7 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | FIN-043 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Send Money is switched off on production because payouts are not set up, and the recipient search lists real people, so nothing was typed or searched. The recipient search results and the account list are explained by voice. Record on staging with a test recipient if they must be shown.; live prod read-only; Send Money off on prod |
 | FIN-044 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Send Money button and the confirmation dialog were not opened: the page is switched off on production and a send moves real money. The fields are shown empty and the confirmation is explained by voice. Record on staging if they must be shown filled.; live prod read-only; Send Money never pressed |
 | FIN-045 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The log is empty on production (nothing has been sent from Send Money), so only the empty state and the columns are shown; rows, statuses and the retry for a failed send are explained by voice.; live prod read-only; log empty on prod |
+| FIN-046 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: No payroll run exists on production (the list is empty), so a run detail with employees could not be shown, and showing one would also expose salaries. The tabs and columns are shown; the run detail is explained by voice. Record on staging with a test run if it must be shown.; live prod read-only; no payroll run on prod |
 | MKT-001 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | MKT-002 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: No MARKETING_EDITOR login was available; the editor sidebar is explained over the manager sidebar (the items an editor loses are highlighted), not shown side by side. Record again with an editor account if a side-by-side view is wanted. |
 | MKT-003 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Claude / ChatGPT side (adding the connector, the OAuth consent screen, the chat itself) is outside the portal and was not recorded; the video shows the portal screens the tools read, and the MCP card shows a sample result. Record the chat side separately if wanted. |
@@ -93,8 +96,8 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | MKT-023 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | MKT-024 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | PAR-001 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
-| PAR-002 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | PAR-S03: MCP card was empty, re-render in progress |
-| PAR-003 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | PAR-S03: MCP card was empty, re-render in progress |
+| PAR-002 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| PAR-003 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | PAR-004 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | PAR-S03: MCP card was empty, re-render in progress |
 | PAR-005 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | PAR-S03: MCP card was empty, re-render in progress |
 | PAR-006 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Claude and ChatGPT connector screens are outside the Partners app and were not recorded on production; the video shows the Partners profile (roles) and the MCP overlay. Connecting also needs the MCP_USER role (plan decision D1)..  |
@@ -117,6 +120,8 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | SUP-015 | done | done | 4/4 of 4 | EN frames reviewed; closed ticket so no composer visible; contact details blurred; needs_decision: reply not sent (write; composer hidden on closed tickets) |  |
 | SUP-016 | done | done | 4/4 of 4 | EN+HI frames reviewed after re-record; contact details blurred; needs_decision: status/priority change and re-open not performed (read-only) |  |
 | SUP-017 | done | done | 4/4 of 4 | EN+HI frames reviewed; contact details blurred; needs_decision: download/email transcript not clicked (outbound email) |  |
+| SUP-018 | done | done | 4/4 of 4 | EN frames reviewed; chat inbox name and last message blurred; needs_decision: no chat opened (opening claims and marks read) |  |
+| SUP-019 | done | done | 4/4 of 4 | QA auto-checks pass; inbox blurred; needs_decision: chat reply not recorded (would claim/answer a real member chat) |  |
 | SUP-023 | done | done | 4/4 of 4 | EN frames reviewed; FAQ content only; needs_decision: New FAQ form opened, not saved |  |
 | SUP-024 | done | done | 4/4 of 4 | HI frames reviewed; FAQ content only; needs_decision: edit/hide/delete not performed (writes) |  |
 | SUP-025 | done | done | 4/4 of 4 | EN frames reviewed; FAQ content only, no personal data |  |
@@ -139,4 +144,3 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | SUP-042 | done | done | 4/4 of 4 | EN frames reviewed; email, phone, user id blurred; test reporter name TC Policies visible (QA test account); needs_decision: status not changed (write) |  |
 | SUP-043 | done | done | 4/4 of 4 | QA auto-checks pass; RP settings form read-only; needs_decision: no category/Slack change saved, no test sent |  |
 | SUP-044 | done | done | 4/4 of 4 | QA auto-checks pass; Slack alerts routing read-only; needs_decision: no channel changed, no test alert sent (real Slack post) |  |
-| SUP-018 | done | done | 4/4 of 4 | EN frames reviewed; chat inbox name and last message blurred; needs_decision: no chat opened (opening claims and marks read) |  |

@@ -62,7 +62,11 @@ vi.mock('@duncit/app-settings', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/app-settings')>()),
   useDateFormat: () => ({ formatDateTime: (iso: string) => `at ${iso}` }),
 }));
-vi.mock('@duncit/dialogs', () => ({ notifyError: mocks.notifyError, notifySuccess: mocks.notifySuccess }));
+vi.mock('@duncit/dialogs', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@duncit/dialogs')>()),
+  notifyError: mocks.notifyError,
+  notifySuccess: mocks.notifySuccess,
+}));
 vi.mock('@duncit/logs', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@duncit/logs')>()),
   logs: { portal: { venues: { warn: mocks.warn } } },

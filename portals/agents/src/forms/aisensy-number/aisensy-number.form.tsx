@@ -1,9 +1,9 @@
 import { useEffect, useMemo } from 'react';
 import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Dialog, DialogActions, DialogContent, DialogTitle, Stack } from '@mui/material';
+import { Dialog, DialogContent, DialogTitle, Stack } from '@mui/material';
 import { useTranslation } from '@duncit/app-settings';
-import { DuncitButton } from '@duncit/buttons';
+import { FormDialogActions } from '@duncit/dialogs';
 import { RhfTextField } from '@duncit/forms';
 import {
   aisensyNumberDefaults,
@@ -53,14 +53,7 @@ export default function AisensyNumberForm({ open, number, submitting, onClose, o
             <RhfTextField control={control} name="api_key" type="password" autoComplete="new-password" label={t('agents.whatsappBots.numberForm.apiKey')} hint={keyHint(number?.has_api_key)} />
           </Stack>
         </DialogContent>
-        <DialogActions>
-          <DuncitButton onClick={onClose} disabled={submitting}>
-            {t('shell.common.cancel')}
-          </DuncitButton>
-          <DuncitButton type="submit" variant="contained" loading={submitting} disabled={submitting}>
-            {t('shell.common.save')}
-          </DuncitButton>
-        </DialogActions>
+        <FormDialogActions onCancel={onClose} submitting={submitting} />
       </form>
     </Dialog>
   );

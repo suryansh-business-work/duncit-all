@@ -28,6 +28,17 @@ const sent = (index = 0) => {
 
 beforeEach(() => fetchMock.mockReset());
 
+/** Google's 429 body; a limit of 0 means the project has no Business Profile API access yet. */
+const quotaError = (limit: string) =>
+  JSON.stringify({
+    error: {
+      code: 429,
+      status: 'RESOURCE_EXHAUSTED',
+      details: [{ '@type': 'type.googleapis.com/google.rpc.ErrorInfo', reason: 'RATE_LIMIT_EXCEEDED', metadata: { quota_limit_value: limit } }],
+    },
+  });
+const ZERO_QUOTA = quotaError('0');
+
 describe('failureKind', () => {
   it.each([
     [401, '', 'AUTH'],
@@ -37,6 +48,13 @@ describe('failureKind', () => {
     [403, 'The caller does not have permission', 'ACCESS'],
     [500, 'backend error', 'FAILED'],
     [429, '', 'FAILED'],
+    [429, ZERO_QUOTA, 'ACCESS'],
+    [429, quotaError('60'), 'FAILED'],
+    [429, '{"error":{"code":429,"status":"RESOURCE_EXHAUSTED"}}', 'FAILED'],
+    [429, '{"error":{"details":"not a list"}}', 'FAILED'],
+    [429, '{"error":{"details":[null,{"metadata":{}}]}}', 'FAILED'],
+    [429, 'Too Many Requests', 'FAILED'],
+    [500, ZERO_QUOTA, 'FAILED'],
   ] as const)('%i %s → %s', (status, body, kind) => {
     expect(failureKind(status, body)).toBe(kind);
   });

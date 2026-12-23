@@ -60,9 +60,9 @@ const rawLocation = (id: string, over: Record<string, unknown> = {}) => ({
 });
 
 /** Google's account and location lists; any other URL is a test mistake. */
-function googleLists(locations: unknown[], accountsStatus = 200) {
+function googleLists(locations: unknown[], accountsStatus = 200, errorBody: unknown = {}) {
   fetchMock.mockImplementation(async (_service: string, url: string) => {
-    if (url.includes('mybusinessaccountmanagement')) return googleAnswer(accountsStatus, accountsStatus === 200 ? { accounts: [{ name: ACCOUNT }] } : {});
+    if (url.includes('mybusinessaccountmanagement')) return googleAnswer(accountsStatus, accountsStatus === 200 ? { accounts: [{ name: ACCOUNT }] } : errorBody);
     if (url.includes('mybusinessbusinessinformation')) return googleAnswer(200, { locations });
     throw new Error(`Unexpected Google call ${url}`);
   });
@@ -292,6 +292,23 @@ describe('finishing the Google sign-in', () => {
     googleLists([], 403);
     expect(params(await callback(venue.venueId, venue.ownerId)).google).toBe('connected');
     expect((await service.google.status(venue.owner, venue.venueId, null)).state).toBe('API_ACCESS_PENDING');
+  });
+
+  it('reads Google’s 429 with a quota limit of 0 as access pending, not a failed sync', async () => {
+    const venue = await makeVenue();
+    const zeroQuota = { error: { code: 429, status: 'RESOURCE_EXHAUSTED', message: 'Quota exceeded', details: [{ reason: 'RATE_LIMIT_EXCEEDED', metadata: { quota_limit_value: '0' } }] } };
+    googleLists([], 429, zeroQuota);
+    expect(params(await callback(venue.venueId, venue.ownerId)).google).toBe('connected');
+    expect(await connectionRow(venue.venueId)).toMatchObject({ api_access: false, last_sync_error: '' });
+    expect((await service.google.status(venue.owner, venue.venueId, null)).state).toBe('API_ACCESS_PENDING');
+  });
+
+  it('keeps an ordinary 429 rate limit a failed sync', async () => {
+    const venue = await makeVenue();
+    googleLists([], 429, { error: { code: 429, message: 'Rate limited', details: [{ metadata: { quota_limit_value: '300' } }] } });
+    expect(params(await callback(venue.venueId, venue.ownerId)).google).toBe('connected');
+    expect(await connectionRow(venue.venueId)).toMatchObject({ api_access: true, last_sync_error: 'Rate limited' });
+    expect((await service.google.status(venue.owner, venue.venueId, null)).state).toBe('SYNC_FAILED');
   });
 
   it.each([

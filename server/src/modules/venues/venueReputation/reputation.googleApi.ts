@@ -26,11 +26,25 @@ export class GoogleBusinessError extends Error {
   }
 }
 
+/**
+ * Until Google approves the project for the Business Profile APIs their quota is 0, and Google can
+ * answer 429 with `quota_limit_value: "0"` instead of 403. That is access pending, not a rate limit.
+ */
+function isZeroQuota(body: string): boolean {
+  try {
+    const details = (JSON.parse(body) as { error?: { details?: { metadata?: { quota_limit_value?: string } }[] } }).error?.details;
+    return Array.isArray(details) && details.some((detail) => detail?.metadata?.quota_limit_value === '0');
+  } catch {
+    return false;
+  }
+}
+
 /** Sorts a Google answer into what the screen can act on. */
 export function failureKind(status: number, body: string): GoogleFailureKind {
   if (status === 401 || /invalid_grant|UNAUTHENTICATED/i.test(body)) return 'AUTH';
   if (status === 404) return 'NOT_FOUND';
   if (status === 403) return 'ACCESS';
+  if (status === 429 && isZeroQuota(body)) return 'ACCESS';
   return 'FAILED';
 }
 

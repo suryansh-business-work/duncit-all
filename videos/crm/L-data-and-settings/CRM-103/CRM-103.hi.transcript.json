@@ -1,0 +1,63 @@
+{
+  "id": "CRM-103",
+  "lang": "hi",
+  "duration": 110.91,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.66,
+      "text": "New field CRM के lead forms में एक और सवाल जोड़ता है। यह मौजूदा fields की list के ऊपर एक छोटा form खोलता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.31,
+      "end": 23.81,
+      "text": "अलग-अलग teams को अलग details चाहिए, जैसे GST number, और custom field बिना किसी development के उसे जुटा लेता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.48,
+      "end": 29.71,
+      "text": "CRM administrators और managers, जो lead forms को आकार देते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.37,
+      "end": 53.18,
+      "text": "Label ज़रूरी है, और form पर staff वही देखते हैं। Type तय करता है कि input किस तरह का हो: text, long text, number, yes or no, date, या select list। Placeholder box के अंदर का grey उदाहरण है, Default value उसे आपके लिए भर देती है, और Hint नीचे दी गई मार्गदर्शन की एक पंक्ति है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53.84,
+      "end": 69.29,
+      "text": "Applies to चुनता है कि कौन-से lead types यह field पूछें: venue, host, ecomm, creator या community। Required का मतलब है कि इसके बिना staff lead save नहीं कर सकते, और Active field को चालू करता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 69.95,
+      "end": 84.63,
+      "text": "चलिए एक भरते हैं: GST number नाम का field, और hint कि पंद्रह अक्षर का GSTIN लिखें। Save field उसे forms में जोड़ देता। हम उसकी जगह cancel करते हैं, इसलिए कुछ नहीं बदलता।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 85.36,
+      "end": 103.33,
+      "text": "MCP में पूछिए: venues के लिए GST number नाम का text field जोड़ो। crm_crm_dynamic_fields मौजूदा fields की list देता है। crm_create_crm_dynamic_field label, type और वह कहाँ लागू है, इससे एक field जोड़ता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 105,
+      "end": 110.01,
+      "text": "अगले वीडियो में: fields का क्रम और edit। धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "PAR-013",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "B",
+    "name": "साझा: अकाउंट, wallet, gigs और help"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Partner Wallet में पैसे का पूरा हिसाब: status chips के साथ Withdrawals list, payouts और withdrawals की Transactions list, और date range का statement download।",
+  "covers": [
+    {
+      "topic": "What the money trail is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: reconcile what Duncit paid",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: month end and tax time",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Withdrawals and their status",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "Transactions: money in and out",
+      "start": 45.5,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "Download a statement for a date range",
+      "start": 54.6,
+      "time": "0:54",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: finance_my_wallet_transactions, finance_my_withdrawals",
+      "start": 62.1,
+      "time": "1:02",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 82.9,
+  "title": "Wallet: statement, withdrawals और transactions",
+  "description": "Partner Wallet में पैसे का पूरा हिसाब: status chips के साथ Withdrawals list, payouts और withdrawals की Transactions list, और date range का statement download।",
+  "labels": [
+    "Partners App",
+    "wallet",
+    "statement",
+    "transactions",
+    "finance"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.07,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.76,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 31.28,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 61.76,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 78,
+      "time": "1:17",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_my_wallet_transactions",
+      "mode": "R"
+    },
+    {
+      "name": "finance_my_withdrawals",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List my withdrawals this month.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-013.hi.1080p.mp4",
+    "PAR-013.hi.720p.mp4",
+    "PAR-013.hi.480p.mp4",
+    "PAR-013.hi.360p.mp4",
+    "PAR-013.hi.srt",
+    "PAR-013.hi.vtt",
+    "PAR-013.hi.transcript.txt",
+    "PAR-013.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-013.hi.1080p.mp4",
+      "bytes": 9280866
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-013.hi.720p.mp4",
+      "bytes": 4460621
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-013.hi.480p.mp4",
+      "bytes": 2569228
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-013.hi.360p.mp4",
+      "bytes": 1668495
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T14:53:51.721Z",
+  "playlist_dir": "B-shared-account-wallet-gigs-and-help"
+}

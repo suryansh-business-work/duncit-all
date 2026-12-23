@@ -1,6 +1,6 @@
 # SUPPORT portal: master video index
 
-41 of 44 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+44 of 44 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | M | MCP track (Support connector) | 5 | 5 |
 | B | Emergency and callbacks | 4 | 4 |
 | C | Tickets | 6 | 6 |
-| D | Chat with Us | 2 | 5 |
+| D | Chat with Us | 5 | 5 |
 | E | FAQs | 4 | 4 |
 | F | Learnings admin | 11 | 11 |
 | G | Automation and reporting | 7 | 7 |
@@ -31,6 +31,9 @@
 | SUP-017 | C | Ticket transcript: download or email | Ticket transcript: download या email | 1:32 | 1:35 |
 | SUP-018 | D | Chat console tour: inbox, tabs, search | Chat console tour: inbox, tabs, search | 1:33 | 1:39 |
 | SUP-019 | D | Answering a live chat: typing and attachments | Live chat का जवाब: typing और attachments | 1:22 | 1:24 |
+| SUP-020 | D | Voice dictation in chat | Chat में voice dictation | 1:11 | 1:15 |
+| SUP-021 | D | Resolve and re-open a chat; feedback and transcript | Chat resolve और re-open; feedback और transcript | 1:29 | 1:31 |
+| SUP-022 | D | Create an account for a caller | Caller के लिए account बनाना | 1:24 | 1:26 |
 | SUP-023 | E | App FAQs: read and add a FAQ | App FAQs: पढ़ना और FAQ जोड़ना | 1:24 | 1:28 |
 | SUP-024 | E | Edit, hide and delete a FAQ | FAQ edit, hide और delete | 1:22 | 1:26 |
 | SUP-025 | E | Partner FAQs by topic | Partner FAQs topic के हिसाब से | 1:20 | 1:21 |
@@ -151,6 +154,24 @@
 | Enter to send, Shift+Enter, three attachments, typing and ticks | SUP-019 | 0:27 |
 | Older messages, jump to latest, AI badge | SUP-019 | 0:45 |
 | MCP: support_send_support_chat_message | SUP-019 | 1:01 |
+| Chat panel with the microphone button | SUP-020 | 0:05 |
+| Why: faster than typing, hands free | SUP-020 | 0:14 |
+| Who uses it | SUP-020 | 0:21 |
+| Allow the microphone; press and speak | SUP-020 | 0:26 |
+| Auto send on pause; stop with the microphone | SUP-020 | 0:41 |
+| MCP: no tool for this feature | SUP-020 | 0:57 |
+| Resolved tab with finished chats | SUP-021 | 0:05 |
+| Why: rating and a record | SUP-021 | 0:15 |
+| Who uses it | SUP-021 | 0:23 |
+| Resolve with confirmation; feedback panel; Re-open | SUP-021 | 0:30 |
+| Transcript: download .txt, .docx, or email | SUP-021 | 0:48 |
+| MCP: support_resolve_support_chat, support_close_support_chat, support_reopen_support_chat, support_support_chat_transcript, support_email_support_chat_transcript | SUP-021 | 1:03 |
+| Create user account dialog | SUP-022 | 0:05 |
+| Why: help a caller without an account | SUP-022 | 0:15 |
+| Who uses it | SUP-022 | 0:25 |
+| Fields and the temporary password rule | SUP-022 | 0:31 |
+| Create account disabled until valid; duplicate error; Close | SUP-022 | 0:45 |
+| MCP: support_support_create_user | SUP-022 | 1:01 |
 | App FAQs page and its banner | SUP-023 | 0:05 |
 | Why: a good answer removes a ticket | SUP-023 | 0:18 |
 | Who uses it | SUP-023 | 0:27 |

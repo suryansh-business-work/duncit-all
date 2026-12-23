@@ -1,0 +1,171 @@
+{
+  "id": "ADM-003",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal tour and MCP track"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Every MCP tool call passes the same safety rules on the server. You see the Tools list with its Read, Write and Destructive risk labels and the Needs your OK column, a search for the delete-user tool, the settings with the write switch and the injection guard, and the activity log with a reason for every write.",
+  "covers": [
+    {
+      "topic": "Tools page: risk and confirmation columns",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: the server enforces the rules",
+      "start": 20.4,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who needs to know",
+      "start": 34.3,
+      "time": "0:34",
+      "seg": "s03"
+    },
+    {
+      "topic": "Search the delete-user tool: Destructive, needs your OK",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "Settings: write switch and injection guard; Activity log with reasons",
+      "start": 62.7,
+      "time": "1:02",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: mcp_describe_tool, mcp_my_usage, users_delete_user",
+      "start": 84.1,
+      "time": "1:24",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 109.4,
+  "title": "MCP safety: reason, confirmation and permissions",
+  "description": "Every MCP tool call passes the same safety rules on the server. You see the Tools list with its Read, Write and Destructive risk labels and the Needs your OK column, a search for the delete-user tool, the settings with the write switch and the injection guard, and the activity log with a reason for every write.",
+  "labels": [
+    "Admin",
+    "MCP",
+    "safety",
+    "permissions",
+    "confirmation",
+    "reason"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 20.05,
+      "time": "0:20",
+      "title": "Why it exists"
+    },
+    {
+      "start": 34.05,
+      "time": "0:34",
+      "title": "Who uses it"
+    },
+    {
+      "start": 41.12,
+      "time": "0:41",
+      "title": "What you can do"
+    },
+    {
+      "start": 83.82,
+      "time": "1:23",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 104.49,
+      "time": "1:44",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_describe_tool",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_my_usage",
+      "mode": "R"
+    },
+    {
+      "name": "users_delete_user",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Describe the tool that deletes a user and tell me what you need from me before you can run it.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-003.en.1080p.mp4",
+    "ADM-003.en.720p.mp4",
+    "ADM-003.en.480p.mp4",
+    "ADM-003.en.360p.mp4",
+    "ADM-003.en.srt",
+    "ADM-003.en.vtt",
+    "ADM-003.en.transcript.txt",
+    "ADM-003.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-003.en.1080p.mp4",
+      "bytes": 18444052
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-003.en.720p.mp4",
+      "bytes": 8118541
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-003.en.480p.mp4",
+      "bytes": 4414468
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-003.en.360p.mp4",
+      "bytes": 2783911
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T13:47:12.904Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track",
+  "needs_decision": "The delete-user tool is only described and searched, never called: a real call would delete an account. The refusal for a missing reason or missing confirmation is explained, not triggered. Related decision for the owner: users_update_user and users_create_user ask for no confirmation (see S-002)."
+}

@@ -1,0 +1,17 @@
+टेस्ट भेजें, अटैचमेंट, इमेज और एक्टिव
+
+CRM email template के आख़िरी कदम: अपने आप को test भेजना, images या videos attach करना, template के लिए pictures की library रखना, उसे Active करना, और ज़रूरत न रहने पर delete करना।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+1:41 MCP से कैसे करें
+2:05 समापन
+
+MCP tools: crm_send_crm_test_email (बदलाव), crm_add_crm_email_template_image (बदलाव), crm_remove_crm_email_template_image (बदलाव), crm_delete_crm_email_template (बदलाव)
+सैंपल प्रॉम्प्ट: "Send a test of the Demo venue welcome template to my mailbox."
+
+#Duncit #CRM #emailtemplates #sendtest #attachments #MCP

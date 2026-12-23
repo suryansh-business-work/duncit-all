@@ -1,0 +1,17 @@
+Approval flow for editors and managers
+
+How a post goes from writer to approver: the editor turns on Needs approval, the post waits in Awaiting approval and on Approvals, and a manager edits, approves or rejects it with a note.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:11 Why it exists
+0:18 Who uses it
+0:22 What you can do
+0:50 Do it with MCP
+1:10 Outro
+
+MCP tools: marketing_social_scheduled_posts (read-only), marketing_update_scheduled_social_post (writes)
+Sample prompt: "List posts awaiting approval."
+
+#Duncit #Marketing #approvals #editors #managers #workflow

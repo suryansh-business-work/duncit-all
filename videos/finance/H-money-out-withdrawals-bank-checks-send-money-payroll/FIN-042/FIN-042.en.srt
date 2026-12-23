@@ -1,0 +1,102 @@
+1
+00:00:05,851 --> 00:00:07,864
+This is Bank Verification.
+
+2
+00:00:08,539 --> 00:00:14,014
+Every one rupee check sent to a bank
+account or a UPI ID is listed here.
+
+3
+00:00:14,811 --> 00:00:16,399
+Why does it exist?
+
+4
+00:00:17,061 --> 00:00:20,286
+A payout to a wrong account is hard to
+bring back.
+
+5
+00:00:20,949 --> 00:00:25,641
+A tiny test first proves that the account
+works, and that the name at the bank
+
+6
+00:00:25,661 --> 00:00:27,173
+matches the name given.
+
+7
+00:00:27,979 --> 00:00:33,129
+Finance and support staff use it when a
+person says their payout did not arrive.
+
+8
+00:00:33,931 --> 00:00:36,231
+Checked on is when the test was sent.
+
+9
+00:00:36,906 --> 00:00:39,519
+For and Record say whose account it is.
+
+10
+00:00:40,169 --> 00:00:44,674
+Holder name entered is what the person
+typed, and Name at the bank is what the
+
+11
+00:00:44,694 --> 00:00:47,794
+bank returned, so a mismatch is easy to
+see.
+
+12
+00:00:48,469 --> 00:00:51,244
+Method says bank account or UPI.
+
+13
+00:00:51,918 --> 00:00:53,418
+Account is masked.
+
+14
+00:00:54,081 --> 00:00:56,356
+Result says if the check passed.
+
+15
+00:00:57,019 --> 00:00:59,256
+Open a row to see its details.
+
+16
+00:00:59,918 --> 00:01:04,411
+Right now the list is empty,
+because bank checks are not set up yet on
+
+17
+00:01:04,431 --> 00:01:06,931
+this portal, and the page says so.
+
+18
+00:01:07,581 --> 00:01:10,919
+The setting lives in the Tech portal,
+under Razorpay.
+
+19
+00:01:11,713 --> 00:01:17,426
+The MCP way: ask Claude for the latest
+bank verifications and which failed.
+
+20
+00:01:18,088 --> 00:01:23,401
+It uses finance_bank_checks_table and
+finance_bank_check, both read only,
+
+21
+00:01:23,426 --> 00:01:24,926
+with the account masked.
+
+22
+00:01:26,741 --> 00:01:31,179
+Next, Send Money part 1:
+choose the recipient and account.
+
+23
+00:01:31,866 --> 00:01:33,304
+Thanks for watching.

@@ -1,0 +1,21 @@
+Create a post: composer, media rules and per-network checks
+MKT-029 · EN
+
+[0:05] What it is
+Create post opens the composer: one window to write a post for one or more accounts.
+
+[0:12] Why it exists
+Why? Each network has its own rules for media, length and format. The composer shows them as you write, so a post is not refused later.
+
+[0:23] Who uses it
+Editors and managers use it every day.
+
+[0:27] What you can do
+Pick the accounts under Post to. Write once: one text goes to every account you pick. Add image or video uploads a file or picks one from Pexels. Instagram needs an image or video, and YouTube needs a video.
+Post type is a feed post, a reel or a story. Reels and stories go to Instagram only, and two or more media in the feed make a carousel. Then the time, labels only your team sees, and Check quality to score the post before it goes out. We close the composer without saving.
+
+[1:06] Do it with MCP
+With MCP, ask: save an Instagram draft with this caption and this picture. The assistant uploads with uploads_upload_file, can keep it with marketing_add_media_asset, and saves the draft with marketing_create_scheduled_social_post. A draft is safe, but it must ask you before scheduling.
+
+[1:29] Outro
+Next, Schedule, publish now, save a draft or send for approval. Thanks for watching.

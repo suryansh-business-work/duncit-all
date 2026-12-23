@@ -1,0 +1,173 @@
+{
+  "id": "CRM-106",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "Email templates"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Write a CRM email in MJML, or let the AI write it for you.",
+  "covers": [
+    {
+      "topic": "The template editor",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Name, slug and subject",
+      "start": 35.9,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "MJML source and its tools",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s05"
+    },
+    {
+      "topic": "Create / update with AI",
+      "start": 75.5,
+      "time": "1:15",
+      "seg": "s06"
+    },
+    {
+      "topic": "Preview and Save",
+      "start": 98,
+      "time": "1:38",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: generate and update MJML",
+      "start": 108.5,
+      "time": "1:48",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 135.97,
+  "title": "Create with AI and the MJML editor",
+  "description": "The template editor holds the name, slug and subject, and the email written in MJML with tools to tidy it, check it, add images and write or rework it with AI. A live preview sits beside it.",
+  "labels": [
+    "CRM",
+    "email templates",
+    "MJML",
+    "Create with AI",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.34,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 30.92,
+      "time": "0:30",
+      "title": "Who uses it"
+    },
+    {
+      "start": 35.6,
+      "time": "0:35",
+      "title": "What you can do"
+    },
+    {
+      "start": 108.16,
+      "time": "1:48",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 130.04,
+      "time": "2:10",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_generate_crm_email_mjml",
+      "mode": "W"
+    },
+    {
+      "name": "crm_crm_email_template",
+      "mode": "R"
+    },
+    {
+      "name": "crm_update_crm_email_template",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Generate a venue intro email.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-106.en.1080p.mp4",
+    "CRM-106.en.720p.mp4",
+    "CRM-106.en.480p.mp4",
+    "CRM-106.en.360p.mp4",
+    "CRM-106.en.srt",
+    "CRM-106.en.vtt",
+    "CRM-106.en.transcript.txt",
+    "CRM-106.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-106.en.1080p.mp4",
+      "bytes": 20036667
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-106.en.720p.mp4",
+      "bytes": 9124700
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-106.en.480p.mp4",
+      "bytes": 5033534
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-106.en.360p.mp4",
+      "bytes": 3205189
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The template is \"Demo - Venue welcome\", created for these videos and kept switched off. Verify MJML was pressed (it only checks). The AI prompt was typed and Cancel was pressed: the AI was not run and nothing was written or saved. Format and tidy was only pointed at."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:19:56.793Z",
+  "playlist_dir": "M-email-templates"
+}

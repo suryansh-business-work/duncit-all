@@ -1,0 +1,21 @@
+MCP in practice 2: give a role safely, with your yes
+ADM-005 · EN
+
+[0:05] What it is
+This is a write prompt. It adds one role to one user, and it waits for your yes before it changes anything. The place where roles live is the Access tab on a user.
+
+[0:18] Why it exists
+Why? It shows how an assistant behaves with a risky write. It asks first, gives a reason, and leaves an entry in the change log.
+
+[0:29] Who uses it
+Super Admins use it when they hand out portal access. Only a Super Admin may give a role other than User.
+
+[0:38] What you can do
+In the console you open Manage Roles. Each portal has a card with its role switches. The User role is locked. Here we only look and close the dialog without saving.
+With MCP the assistant first finds the user and the role key. It shows what will change, and then it waits. Only after you say yes does it run, with a reason. The change is saved in the user change log.
+
+[1:08] Do it with MCP
+Do it with MCP. Ask the assistant to add the support user role to a user and wait for your yes. It reads the user and the roles first, shows what will change, and stops. Only after you say yes does users add user role run, with a reason, and the change is logged.
+
+[1:30] Outro
+Thanks for watching.

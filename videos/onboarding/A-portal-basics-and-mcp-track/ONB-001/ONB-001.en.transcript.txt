@@ -1,0 +1,22 @@
+Onboarding Portal tour: sign in, roles and the sidebar
+ONB-001 · EN
+
+[0:05] What it is
+Welcome to the Duncit Onboarding Portal at onboarding.duncit.com. It is the staff desk where hosts, venues, e-commerce brands and club admins are reviewed and onboarded.
+
+[0:18] Why it exists
+Why does it exist? Every applicant journey lives in one place: requests, identity and bank checks, meetings, surveys and approvals, instead of chats and spreadsheets.
+
+[0:32] What it is used for
+Onboarding managers use it every day. The server checks the role, not the screen. Here an account with no Onboarding role tries to enter. The page loads, and then it is turned away with this message: you do not have access to Duncit Onboarding, please contact your administrator. Access is always given by an admin, through the role.
+
+[0:57] What you can do
+Now sign in as an onboarding manager. Type your Duncit email and password, press the arrow, and you land on the Dashboard.
+The sidebar holds everything. Surveys, Meeting Schedule, Onboarding and Verification are groups that open into more pages. Strategic Onboarding, External Lead Discovery, Onboarding Questions, Earn with Duncit, Integration Logs, APIs and Integrations and Settings are single pages.
+At the top right, switch between light and dark, then open your name to reach Profile, where you manage your account and sign out.
+
+[1:38] Do it with MCP
+There is no MCP tool for signing in, the sidebar or Profile. Sign in, codes and tokens stay with the person. Your roles can be read with the mcp whoami tool, which the next video shows.
+
+[1:54] Outro
+Thanks for watching.

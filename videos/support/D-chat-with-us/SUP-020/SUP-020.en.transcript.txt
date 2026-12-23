@@ -1,0 +1,21 @@
+Voice dictation in chat
+SUP-020 · EN
+
+[0:05] What it is
+Next to the message box in an open chat there is a microphone button. It turns what you say into the text of the message.
+
+[0:14] Why it exists
+Dictation is faster than typing when many chats are waiting, and it keeps your hands free.
+
+[0:21] Who uses it
+An agent handling many chats, in a quiet place with a microphone.
+
+[0:26] What you can do
+The first time, the browser asks to allow the microphone. Allow it. Press the microphone, and speak. A voice strip appears and shows that it is listening, and your words are turned into text.
+Spoken words send automatically when you pause, and you stop the recording by pressing the microphone again. Because it uses your own microphone, it is a feature of the browser, so no MCP tool exists for it.
+
+[0:56] Do it with MCP
+There is no MCP tool for voice dictation. It uses the microphone of your browser, so it only works in the portal.
+
+[1:07] Outro
+Thanks for watching.

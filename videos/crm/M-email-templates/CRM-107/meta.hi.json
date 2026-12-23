@@ -1,0 +1,165 @@
+{
+  "id": "CRM-107",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "ईमेल टेम्पलेट"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "जाँचिए कि सही lead details हर email में पहुँचें।",
+  "covers": [
+    {
+      "topic": "Preview और Variables tabs",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Preview और full screen",
+      "start": 41,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "Detected और available variables",
+      "start": 57.5,
+      "time": "0:57",
+      "seg": "s05"
+    },
+    {
+      "topic": "Declared variables और Sync all",
+      "start": 79.4,
+      "time": "1:19",
+      "seg": "s06"
+    },
+    {
+      "topic": "Default values से preview बदलता है",
+      "start": 93.6,
+      "time": "1:33",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: template render करना",
+      "start": 106.8,
+      "time": "1:46",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 136.07,
+  "title": "वेरिएबल और प्रीव्यू",
+  "description": "Template editor के दाईं ओर Preview tab है जो email वैसा दिखाता है जैसा पाठक देखेगा, और Variables tab है जो template के placeholders, उनके लिए इस्तेमाल हो सकने वाले lead fields, और preview भरने वाली sample values दिखाता है।",
+  "labels": [
+    "CRM",
+    "email templates",
+    "variables",
+    "preview",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.42,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 34.51,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 40.74,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 106.54,
+      "time": "1:46",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 128.72,
+      "time": "2:08",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_render_crm_email_template",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Render the Demo venue welcome template.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-107.hi.1080p.mp4",
+    "CRM-107.hi.720p.mp4",
+    "CRM-107.hi.480p.mp4",
+    "CRM-107.hi.360p.mp4",
+    "CRM-107.hi.srt",
+    "CRM-107.hi.vtt",
+    "CRM-107.hi.transcript.txt",
+    "CRM-107.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-107.hi.1080p.mp4",
+      "bytes": 23485777
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-107.hi.720p.mp4",
+      "bytes": 10450026
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-107.hi.480p.mp4",
+      "bytes": 5565088
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-107.hi.360p.mp4",
+      "bytes": 3494257
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The template is \"Demo - Venue welcome\", created for these videos and kept switched off. A sample name was typed into a default value to show the preview change, and nothing was saved: Save was never pressed, and the page was left as it was. Sync all and the copy and remove icons were only pointed at."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T15:02:24.641Z",
+  "playlist_dir": "M-email-templates"
+}

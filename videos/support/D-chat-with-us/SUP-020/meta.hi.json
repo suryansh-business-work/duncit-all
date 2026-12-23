@@ -1,0 +1,156 @@
+{
+  "id": "SUP-020",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Chat with Us"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Chat composer का microphone बोले हुए को message में बदलता है। आप देखेंगे कि यह क्यों काम आता है, browser microphone कैसे माँगता है, voice strip क्या दिखाती है, और इसके लिए कोई MCP tool क्यों नहीं है।",
+  "covers": [
+    {
+      "topic": "Chat panel with the microphone button",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: faster than typing, hands free",
+      "start": 14.5,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 21.4,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Allow the microphone; press and speak",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Auto send on pause; stop with the microphone",
+      "start": 43.3,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 59.8,
+      "time": "0:59",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 75.93,
+  "title": "Chat में voice dictation",
+  "description": "Chat composer का microphone बोले हुए को message में बदलता है। आप देखेंगे कि यह क्यों काम आता है, browser microphone कैसे माँगता है, voice strip क्या दिखाती है, और इसके लिए कोई MCP tool क्यों नहीं है।",
+  "labels": [
+    "Support",
+    "chat",
+    "voice",
+    "dictation",
+    "microphone"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.24,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.07,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 27.04,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 59.55,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 71.03,
+      "time": "1:11",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [],
+  "mcp_sample_prompt": "No MCP tool for this feature",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-020.hi.1080p.mp4",
+    "SUP-020.hi.720p.mp4",
+    "SUP-020.hi.480p.mp4",
+    "SUP-020.hi.360p.mp4",
+    "SUP-020.hi.srt",
+    "SUP-020.hi.vtt",
+    "SUP-020.hi.transcript.txt",
+    "SUP-020.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-020.hi.1080p.mp4",
+      "bytes": 5597588
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-020.hi.720p.mp4",
+      "bytes": 2934852
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-020.hi.480p.mp4",
+      "bytes": 1814383
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-020.hi.360p.mp4",
+      "bytes": 1225410
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T11:39:33.945Z",
+  "playlist_dir": "D-chat-with-us",
+  "needs_decision": "Dictation was not recorded: it needs a microphone and an open chat with a member, and speech would have to be sent as a real message. The console is shown blurred and the dictation flow is described in the narration."
+}

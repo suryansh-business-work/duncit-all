@@ -727,7 +727,7 @@ by the server on every write and again on the public read).
 | `fetchSiteReels` | `(graphqlUrl, site) => Promise<SiteReel[]>` | Never rejects; a failure logs and answers `[]`. |
 | `slideOffset` | `(index, active, total) => number` | Signed distance from centre on a circular track. |
 | `wrapIndex` | `(active, delta, total) => number` | Steps around the circle. |
-| `reelPoster` | `(videoUrl) => string` | ImageKit's `ik-thumbnail.jpg` still for a hosted video. |
+| `reelPoster` | `(videoUrl) => string` | ImageKit's `ik-thumbnail.jpg` still for a hosted video; `''` for a VPS `/media/` video, which has no still. |
 | `reelSliderCopy` / `REEL_SLIDER_KEYS` | `(t) => ReelSliderCopy` | Control labels through the site's translator. |
 
 The slides are built by script, so the component's CSS is `is:global` and every class is

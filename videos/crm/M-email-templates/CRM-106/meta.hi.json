@@ -1,0 +1,173 @@
+{
+  "id": "CRM-106",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "ईमेल टेम्पलेट"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "CRM email MJML में लिखिए, या AI से लिखवाइए।",
+  "covers": [
+    {
+      "topic": "Template editor",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Name, slug और subject",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "MJML source और उसके tools",
+      "start": 53.3,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "AI से create / update",
+      "start": 77.7,
+      "time": "1:17",
+      "seg": "s06"
+    },
+    {
+      "topic": "Preview और Save",
+      "start": 102.5,
+      "time": "1:42",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: MJML generate और update",
+      "start": 113.4,
+      "time": "1:53",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 140.73,
+  "title": "AI से क्रिएट और MJML एडिटर",
+  "description": "Template editor में name, slug और subject हैं, और MJML में लिखा email, जिसे साफ़ करने, जाँचने, images जोड़ने और AI से लिखने या बदलने के tools हैं। बगल में live preview है।",
+  "labels": [
+    "CRM",
+    "email templates",
+    "MJML",
+    "Create with AI",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.42,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.58,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 36.2,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 113.11,
+      "time": "1:53",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 134.75,
+      "time": "2:14",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_generate_crm_email_mjml",
+      "mode": "W"
+    },
+    {
+      "name": "crm_crm_email_template",
+      "mode": "R"
+    },
+    {
+      "name": "crm_update_crm_email_template",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Generate a venue intro email.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-106.hi.1080p.mp4",
+    "CRM-106.hi.720p.mp4",
+    "CRM-106.hi.480p.mp4",
+    "CRM-106.hi.360p.mp4",
+    "CRM-106.hi.srt",
+    "CRM-106.hi.vtt",
+    "CRM-106.hi.transcript.txt",
+    "CRM-106.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-106.hi.1080p.mp4",
+      "bytes": 20556737
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-106.hi.720p.mp4",
+      "bytes": 9377861
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-106.hi.480p.mp4",
+      "bytes": 5178028
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-106.hi.360p.mp4",
+      "bytes": 3324619
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The template is \"Demo - Venue welcome\", created for these videos and kept switched off. Verify MJML was pressed (it only checks). The AI prompt was typed and Cancel was pressed: the AI was not run and nothing was written or saved. Format and tidy was only pointed at."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:20:10.121Z",
+  "playlist_dir": "M-email-templates"
+}

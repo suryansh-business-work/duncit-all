@@ -1,0 +1,22 @@
+Email settings: Assets
+CRM-109 · EN
+
+[0:05] What it is
+Email Templates, Settings has three tabs. The first, Logos and Images, holds the brand pictures every CRM email can use: logos, banners and images.
+
+[0:18] Why it exists
+One place for the brand pictures keeps every email looking like Duncit, and the AI email writer only picks from pictures you have approved.
+
+[0:28] Who uses it
+CRM managers who look after how the CRM emails look.
+
+[0:33] What you can do
+Logos are wide pictures on a transparent background, about three hundred pixels wide. Pick one as the email logo and it replaces the Duncit logo in the header of every CRM email. Right now there are none, so emails use the Duncit logo.
+Banners are full-width header images, ideally twelve hundred by four hundred pixels. Images are photos and illustrations to place inside an email. Both are offered to the AI writer. Only PNG, JPG or GIF work, so they show in every mail app.
+Use the Upload buttons to add logos, banners or images. On each picture you can preview it, use it as the email logo, replace it, rename it, move it between groups, or delete it. Delete asks first, and templates already using the picture keep showing it. We do not upload anything here.
+
+[1:34] Do it with MCP
+With MCP, ask: what email brand images do we have? crm_crm_email_settings reads the library, the theme and the fonts. crm_add_crm_email_brand_assets adds pictures from files you have uploaded.
+
+[1:52] Outro
+Next, the email theme. Thanks for watching.

@@ -1,0 +1,23 @@
+वेरिएबल और प्रीव्यू
+CRM-107 · HI
+
+[0:05] यह क्या है
+Template editor के दाईं ओर दो tabs हैं। Preview email वैसा दिखाता है जैसा पाठक देखेगा। Variables template के placeholders और उन्हें भरने वाली values की list देता है।
+
+[0:19] यह क्यों है
+Lead की details email में तभी पहुँचती हैं जब placeholders असली lead fields से मेल खाएँ। Template इस्तेमाल करने से पहले यहाँ जाँचना उस email से बचाता है जो lead को खाली नाम से संबोधित करे।
+
+[0:34] कौन इस्तेमाल करता है
+Sales और operations के लोग, जो template live होने से पहले उसे जाँचते हैं।
+
+[0:40] आप क्या कर सकते हैं
+Preview template को Duncit header, आपकी theme और footer के साथ, sample values लेकर दिखाता है। Full screen button उसे बड़ा खोलता है, जैसे वह mail app में पढ़ा जाएगा।
+Variables tab template में मिले placeholders की list देता है। उसके नीचे वे सारे fields हैं जो venue lead भर सकती है: venue का नाम, city, area, address, contact का नाम, email और बहुत कुछ। अगर कोई placeholder इनमें से नहीं है तो चेतावनी बताती है कि वह भरा नहीं जाएगा।
+Declared variables हर placeholder का वर्णन करते हैं। Copy icon उसे paste के लिए copy करता है, bin उसे हटाता है, और Sync all पाए गए हर placeholder को declare कर देता है।
+Default values preview को भरती हैं, और जब lead के पास value न हो तब fallback का काम करती हैं। अलग नाम लिखिए और preview तुरंत बदल जाता है। हम इसे save नहीं करते।
+
+[1:46] MCP से कैसे करें
+MCP में पूछिए: Demo venue welcome template render करो। crm_render_crm_email_template MJML और sample values से तैयार email बनाता है, और बताता है कि उसे कौन-से variables मिले और कोई error है या नहीं। यह सिर्फ़ पढ़ता है: कुछ save या भेजा नहीं जाता।
+
+[2:08] समापन
+अगले वीडियो में: test send, attachments और Active switch। धन्यवाद।

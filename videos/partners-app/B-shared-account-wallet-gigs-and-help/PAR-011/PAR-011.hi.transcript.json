@@ -1,0 +1,63 @@
+{
+  "id": "PAR-011",
+  "lang": "hi",
+  "duration": 106.75,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.98,
+      "text": "Earn with Duncit हर partner role का रास्ता है। इसमें पाँच cards हैं: pod host करना, अपना venue register करना, अपना product list करना, club चलाना और freelancer के रूप में काम करना।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.64,
+      "end": 27.95,
+      "text": "क्यों? हर role के लिए apply और track एक ही जगह होने से किसी को support से पूछना नहीं पड़ता कि कैसे जुड़ें।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.6,
+      "end": 40.43,
+      "text": "जिसके पास कोई partner role नहीं, वह सबसे पहले यहीं आता है। Partners दूसरा role जोड़ने के लिए भी आते हैं, जैसे कोई host जो venue register करना चाहता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.09,
+      "end": 59.59,
+      "text": "हर card अपनी स्थिति दिखाता है। Already enabled का मतलब है वह role आपके पास है, और एक button अगला कदम देता है, जैसे Ready to register another venue। जो role आपके पास नहीं, वहाँ apply दिखता है, और review के दौरान card pending कहता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 60.26,
+      "end": 73.68,
+      "text": "Product list करने से आप partners-app पर Partner Brand बनते हैं, Duncit store पर seller नहीं। Managing a club, Club Admin Studio खोलता है, और As a freelancer, gig jobs board खोलता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 74.35,
+      "end": 84.84,
+      "text": "Sidebar का Be a Host, host journey खोलता है: steps, Duncit app पर survey और एक onboarding meeting जिसे आप चुनते, बदलते या cancel करते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 85.49,
+      "end": 100.48,
+      "text": "पूछिए: मेरी host application का status क्या है? Assistant hosts my host request और hosts my host requests चलाता है, जो सिर्फ़ पढ़ते हैं। Application खुद survey से बनती है, chat से नहीं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 102.15,
+      "end": 104.25,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

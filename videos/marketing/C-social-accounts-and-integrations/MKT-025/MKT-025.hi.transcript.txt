@@ -1,0 +1,21 @@
+Social Analytics: followers, engagement, best day और hour
+MKT-025 · HI
+
+[0:05] यह क्या है
+Analytics tab हर connected social account का account-level analytics है, सात, तीस या नब्बे दिनों के लिए।
+
+[0:13] यह क्यों है
+क्यों? यह बताता है कि आपकी audience कहाँ और कब जवाब देती है, ताकि आप वहीं और तभी post करें जब असर हो।
+
+[0:23] कौन इस्तेमाल करता है
+Social टीम इसे हफ़्ते की planning में इस्तेमाल करती है।
+
+[0:28] आप क्या कर सकते हैं
+ऊपर छह KPIs: followers, period में published posts, likes, comments और shares के रूप में engagement, followers के हिस्से के रूप में हर post का engagement rate, जहाँ network बताए वहाँ views, और AI के flag किए comments।
+नीचे: हर post के दिन के हिसाब से engagement over time, follower growth, account और network के हिसाब से engagement, comments कैसे पढ़े गए, top posts, और post करने का सबसे अच्छा दिन और घंटा, portal के time zone में। Get AI insights बताता है कि numbers क्या कहते हैं, और AI credits खर्च करता है।
+
+[1:08] MCP से कैसे करें
+MCP से पूछिए: इस महीने Instagram के लिए कौन सा दिन और घंटा सबसे अच्छा है? असिस्टेंट marketing_social_analytics और marketing_social_insights चलाता है। दोनों सिर्फ़ पढ़ते हैं।
+
+[1:24] समापन
+अगले वीडियो में Ideas: AI से post ideas बनाएँ। धन्यवाद।

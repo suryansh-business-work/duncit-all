@@ -1,0 +1,56 @@
+{
+  "id": "CRM-033",
+  "lang": "hi",
+  "duration": 71.17,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 18.56,
+      "text": "Services दिखाता है कि लीड क्या देती है, super category, category और sub category के रूप में। Social उसके प्रोफ़ाइल लिंक दिखाता है। दोनों सिर्फ़ देखने के लिए हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.22,
+      "end": 23.41,
+      "text": "पिच से पहले आप एक नज़र में fit और reach देख लेते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.06,
+      "end": 29.15,
+      "text": "सेल्स के लोग जो देखते हैं कि लीड Duncit के लिए सही है या नहीं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.81,
+      "end": 39.53,
+      "text": "Services खोलिए। इस लीड में अभी कोई service टैग नहीं है, इसलिए टैब यही बताता है और लीड फ़ॉर्म की ओर इशारा करता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.2,
+      "end": 50.95,
+      "text": "Social खोलिए। यह प्रोफ़ाइल लिंक दिखाता है, यहाँ एक Instagram पेज। इन्हें बदलने के लिए लीड Edit करके उसका Social स्टेप खोलिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 51.6,
+      "end": 64.45,
+      "text": "MCP में crm_venue_lead लीड की services और लिंक पढ़ता है। crm_crm_services services कैटलॉग दिखाता है, जो अब services offered सूची के पक्ष में deprecated है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 66.11,
+      "end": 70.27,
+      "text": "अगले वीडियो में Verification टैब। धन्यवाद।"
+    }
+  ]
+}

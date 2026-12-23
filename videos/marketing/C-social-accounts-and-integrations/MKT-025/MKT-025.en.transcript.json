@@ -1,0 +1,56 @@
+{
+  "id": "MKT-025",
+  "lang": "en",
+  "duration": 86.24,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 13.71,
+      "text": "The Analytics tab is account-level analytics for every connected social account, for seven, thirty or ninety days."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.36,
+      "end": 21.67,
+      "text": "Why? It tells you where your audience responds, and when, so you post where and when it counts."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.33,
+      "end": 25.67,
+      "text": "It is used in weekly planning by the social team."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.33,
+      "end": 42.56,
+      "text": "Six KPIs across the top: followers, posts published in the period, engagement as likes, comments and shares, the engagement rate per post as a share of followers, views where the network reports them, and comments the AI flagged."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.21,
+      "end": 63.16,
+      "text": "Below: engagement over time by the day each post went out, follower growth, engagement by account and by network, how comments read, top posts, and the best day and hour to post, in the portal's time zone. Get AI insights writes what the numbers say, and uses AI credits."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 63.82,
+      "end": 77.21,
+      "text": "With MCP, ask: which day and hour is best for Instagram this month? The assistant runs marketing_social_analytics and marketing_social_insights. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 78.89,
+      "end": 85.34,
+      "text": "Next, Ideas: generate post ideas with AI. Thanks for watching."
+    }
+  ]
+}

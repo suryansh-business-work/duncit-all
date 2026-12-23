@@ -1,6 +1,6 @@
 # MARKETING playlist C: Social accounts and integrations
 
-12 of 15 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+15 of 15 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -16,6 +16,9 @@
 | MKT-022 | Mentions and Hashtags (Instagram) | Mentions और Hashtags (Instagram) | 1:34 | 1:36 | Social Accounts › Mentions and Hashtags: everyone who @mentioned an Instagram account of ours, with Refresh and Open on Instagram, and public posts carrying a hashtag, top or recent, searched through a connected account with a weekly limit. |
 | MKT-023 | Manual Instagram tasks (add a story to a Highlight) | Manual Instagram tasks (Highlight में story जोड़ना) | 1:28 | 1:31 | Social Accounts › Tasks: jobs Instagram only allows in its own app, such as adding a story to a Highlight. Write the task, do it on the phone, then mark it done or skipped so the team knows it was handled. |
 | MKT-024 | Posts and Monitoring: synced posts, comments and AI sentiment | Posts और Monitoring: synced posts, comments और AI sentiment | 1:43 | 1:51 | Social Accounts › Posts and Monitoring: every synced post with likes, comments, shares, views, engagement rate and AI score, the post drawer, and the Monitoring list of comments the AI flagged, with verdict, severity, sentiment and review. |
+| MKT-025 | Social Analytics: followers, engagement, best day and hour | Social Analytics: followers, engagement, best day और hour | 1:26 | 1:31 | Social Accounts › Analytics: filters by account and period, KPIs for followers, posts, engagement, engagement rate, views and flagged comments, engagement over time, follower growth, by account and network, comment sentiment, top posts, best day and hour, and AI insights. |
+| MKT-026 | Ideas: generate post ideas with AI | Ideas: AI से post ideas बनाएँ | 1:31 | 1:36 | Social Accounts › Ideas: the AI writes ready-to-post ideas shaped by what has worked for Duncit before. A brief, the networks and how many; then New, Used, Dismissed and All, with Use this idea opening the composer. |
+| MKT-027 | Auto-replies: keyword DM, question and first-message rules | Auto-replies: keyword DM, question और first-message rules | 1:42 | 1:46 | Social Accounts › Auto-replies: rules that answer people who write first, a keyword DM, a question, a first message or a comment asking for a price or link, inside the 24-hour window, with trusted rules skipping Approvals and a master switch in Settings. |
 
 ## What is covered where
 
@@ -93,6 +96,24 @@
 | The posts table and the post drawer | MKT-024 | 0:25 |
 | Monitoring: flagged comments | MKT-024 | 0:48 |
 | MCP: posts, comments and AI analysis | MKT-024 | 1:09 |
+| What Social Analytics is | MKT-025 | 0:05 |
+| Why: decide where and when to post | MKT-025 | 0:14 |
+| Who: weekly planning | MKT-025 | 0:22 |
+| The six KPIs | MKT-025 | 0:26 |
+| Charts, top posts, best day and hour | MKT-025 | 0:43 |
+| MCP: social analytics and insights | MKT-025 | 1:03 |
+| What Ideas is: an idea bank | MKT-026 | 0:05 |
+| Why: never start from a blank page | MKT-026 | 0:15 |
+| Who: content planning | MKT-026 | 0:21 |
+| Brief, networks, how many, Generate | MKT-026 | 0:25 |
+| New, Used, Dismissed and All | MKT-026 | 0:42 |
+| MCP: list, generate, status, delete | MKT-026 | 0:59 |
+| What auto-replies are | MKT-027 | 0:05 |
+| Why: instant answers to common asks | MKT-027 | 0:18 |
+| Who: managers | MKT-027 | 0:31 |
+| The rules table | MKT-027 | 0:34 |
+| New rule and trusted rules | MKT-027 | 0:53 |
+| MCP: rules, every change confirmed | MKT-027 | 1:11 |
 
 ## Videos
 
@@ -527,4 +548,112 @@ Shown where (EN):
 - 0:25 The posts table and the post drawer
 - 0:48 Monitoring: flagged comments
 - 1:09 MCP: posts, comments and AI analysis
+
+### MKT-025: Social Analytics: followers, engagement, best day and hour
+
+Hindi title: Social Analytics: followers, engagement, best day और hour
+
+Length: EN 1:26, HI 1:31. Tags: Marketing, social analytics, followers, engagement, best time to post.
+
+Social Accounts › Analytics: filters by account and period, KPIs for followers, posts, engagement, engagement rate, views and flagged comments, engagement over time, follower growth, by account and network, comment sentiment, top posts, best day and hour, and AI insights.
+
+MCP tools: marketing_social_analytics (R), marketing_social_insights (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:14 Why it exists
+- 0:22 Who uses it
+- 0:26 What you can do
+- 1:03 Do it with MCP
+- 1:18 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:13 यह क्यों है
+- 0:23 कौन इस्तेमाल करता है
+- 0:28 आप क्या कर सकते हैं
+- 1:08 MCP से कैसे करें
+- 1:24 समापन
+
+Shown where (EN):
+- 0:05 What Social Analytics is
+- 0:14 Why: decide where and when to post
+- 0:22 Who: weekly planning
+- 0:26 The six KPIs
+- 0:43 Charts, top posts, best day and hour
+- 1:03 MCP: social analytics and insights
+
+### MKT-026: Ideas: generate post ideas with AI
+
+Hindi title: Ideas: AI से post ideas बनाएँ
+
+Length: EN 1:31, HI 1:36. Tags: Marketing, ideas, AI, content planning, social posts.
+
+Social Accounts › Ideas: the AI writes ready-to-post ideas shaped by what has worked for Duncit before. A brief, the networks and how many; then New, Used, Dismissed and All, with Use this idea opening the composer.
+
+MCP tools: marketing_social_ideas (R), marketing_generate_social_ideas (W), marketing_set_social_idea_status (W), marketing_delete_social_idea (D)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:14 Why it exists
+- 0:20 Who uses it
+- 0:25 What you can do
+- 0:59 Do it with MCP
+- 1:23 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:15 यह क्यों है
+- 0:21 कौन इस्तेमाल करता है
+- 0:26 आप क्या कर सकते हैं
+- 1:02 MCP से कैसे करें
+- 1:27 समापन
+
+Shown where (EN):
+- 0:05 What Ideas is: an idea bank
+- 0:15 Why: never start from a blank page
+- 0:21 Who: content planning
+- 0:25 Brief, networks, how many, Generate
+- 0:42 New, Used, Dismissed and All
+- 0:59 MCP: list, generate, status, delete
+
+### MKT-027: Auto-replies: keyword DM, question and first-message rules
+
+Hindi title: Auto-replies: keyword DM, question और first-message rules
+
+Length: EN 1:42, HI 1:46. Tags: Marketing, auto-replies, DM automation, keywords, approvals.
+
+Social Accounts › Auto-replies: rules that answer people who write first, a keyword DM, a question, a first message or a comment asking for a price or link, inside the 24-hour window, with trusted rules skipping Approvals and a master switch in Settings.
+
+MCP tools: marketing_social_auto_reply_rules_table (R), marketing_create_social_auto_reply_rule (W), marketing_update_social_auto_reply_rule (W), marketing_delete_social_auto_reply_rule (D)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:17 Why it exists
+- 0:31 Who uses it
+- 0:34 What you can do
+- 1:11 Do it with MCP
+- 1:35 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:17 यह क्यों है
+- 0:32 कौन इस्तेमाल करता है
+- 0:36 आप क्या कर सकते हैं
+- 1:14 MCP से कैसे करें
+- 1:38 समापन
+
+Shown where (EN):
+- 0:05 What auto-replies are
+- 0:18 Why: instant answers to common asks
+- 0:31 Who: managers
+- 0:34 The rules table
+- 0:53 New rule and trusted rules
+- 1:11 MCP: rules, every change confirmed
 

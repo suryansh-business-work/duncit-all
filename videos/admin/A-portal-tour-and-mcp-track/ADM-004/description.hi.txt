@@ -1,0 +1,17 @@
+MCP प्रैक्टिस 1: यूज़र डेटा इश्यू प्लेन भाषा में ऑडिट करें
+
+एक read-only prompt जो ऐसे अकाउंट खोजता है जिनमें contact डेटा कम या duplicate है। पहले कंसोल में वही जाँच दिखती है, All Users पर Data Issues filter और लाल rows, फिर वह एक वाक्य जो MCP से यही करता है और कुछ भी नहीं बदलता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:31 कौन इस्तेमाल करता है
+0:41 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:40 समापन
+
+MCP tools: users_users_table (सिर्फ़ पढ़ना), users_user (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show the first 20 users in Lucknow whose phone or email is missing or duplicated, with roles and last login. Do not change anything."
+
+#Duncit #Admin #MCP #users #dataissues #audit #readonly

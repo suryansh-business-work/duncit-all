@@ -1,0 +1,17 @@
+MCP safety: permissions, reason and confirmation
+
+Every MCP tool call passes the same safety rules on the server. You see the Tools list with its Read, Write and Destructive risk labels and the needs-confirmation column, the settings with the write switch and the injection guard, and the activity log with a reason for every write.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:22 Why it exists
+0:33 What it is used for
+0:38 What you can do
+1:20 Do it with MCP
+1:43 Outro
+
+MCP tools: mcp_describe_tool (read-only), mcp_my_usage (read-only), mcp_audit_tools (read-only)
+Sample prompt: "Describe hosts_reject_host: what does it need before it runs? Do not run it."
+
+#Duncit #Onboarding #MCP #safety #permissions #confirmation #reason

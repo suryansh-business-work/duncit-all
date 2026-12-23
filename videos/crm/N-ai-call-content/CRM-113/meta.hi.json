@@ -1,0 +1,168 @@
+{
+  "id": "CRM-113",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "N",
+    "name": "AI कॉल कंटेंट"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "AI call workflows खोजिए, on या off कीजिए, edit और delete कीजिए।",
+  "covers": [
+    {
+      "topic": "Dynamic Content list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Name, entry conditions और search",
+      "start": 47,
+      "time": "0:47",
+      "seg": "s04"
+    },
+    {
+      "topic": "Active switch",
+      "start": 66.6,
+      "time": "1:06",
+      "seg": "s05"
+    },
+    {
+      "topic": "Edit, और delete पहले पूछता है",
+      "start": 83.1,
+      "time": "1:23",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: list, switch और delete",
+      "start": 111,
+      "time": "1:51",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 138.7,
+  "title": "AI कॉल वर्कफ़्लो: लिस्ट और एक्टिव",
+  "description": "Dynamic Content उन call workflows की list है जिन्हें AI हर AI call पर follow कर सकता है: steps और branches में बनाई गई बातचीत। उन्हें search कीजिए, हर एक की entry conditions पढ़िए, देखिए कौन-से on हैं, एक को edit के लिए खोलिए, और जानिए delete करने से पहले क्या पूछा जाता है।",
+  "labels": [
+    "CRM",
+    "AI calls",
+    "dynamic content",
+    "workflow",
+    "active",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 21.79,
+      "time": "0:21",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 35.48,
+      "time": "0:35",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 46.7,
+      "time": "0:46",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 110.72,
+      "time": "1:50",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 132.99,
+      "time": "2:12",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_call_workflows",
+      "mode": "R"
+    },
+    {
+      "name": "crm_set_crm_call_workflow_active",
+      "mode": "W"
+    },
+    {
+      "name": "crm_delete_crm_call_workflow",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List active call workflows.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-113.hi.1080p.mp4",
+    "CRM-113.hi.720p.mp4",
+    "CRM-113.hi.480p.mp4",
+    "CRM-113.hi.360p.mp4",
+    "CRM-113.hi.srt",
+    "CRM-113.hi.vtt",
+    "CRM-113.hi.transcript.txt",
+    "CRM-113.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-113.hi.1080p.mp4",
+      "bytes": 14526255
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-113.hi.720p.mp4",
+      "bytes": 7088692
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-113.hi.480p.mp4",
+      "bytes": 4160753
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-113.hi.360p.mp4",
+      "bytes": 2720349
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The workflow shown is \"Demo - Venue owner follow-up\", created for these videos and kept switched off so no real AI call uses it. The Active switch was only pointed at, never flipped. The delete bin was pressed to show the confirmation, and Cancel was pressed: nothing was deleted."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T14:07:23.220Z",
+  "playlist_dir": "N-ai-call-content"
+}

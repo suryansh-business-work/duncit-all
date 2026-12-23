@@ -1,0 +1,70 @@
+{
+  "id": "CRM-098",
+  "lang": "en",
+  "duration": 114.83,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.63,
+      "text": "Move leads is a guided tool for filing leads under the lead type they really are. For example, a host saved as a venue lead moves to the host list."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.29,
+      "end": 27.55,
+      "text": "You fix a wrongly filed lead without losing anything: every contact, status, owner, call, email, reminder and image comes with it."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.21,
+      "end": 31.6,
+      "text": "CRM managers who correct a wrong lead type."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.26,
+      "end": 40.86,
+      "text": "The panel at the top lists the three steps. Start tour points at each part of the page, and you can skip it at any time."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.01,
+      "end": 62.75,
+      "text": "Move from is the lead type the leads are now, and Move to is the type they become. There are five types: venue, host, ecomm, creator and community. Reason is optional, and is saved in each moved lead's notes."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 64.58,
+      "end": 82.05,
+      "text": "Below is the list of leads of the type you picked. Search finds them by name, city, phone or email. Tick the leads to move, up to one hundred, and Move 1 lead lights up. That button is what moves them, and we stop here, so nothing changes."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 82.71,
+      "end": 90.19,
+      "text": "Anything the new type has no field for is kept in the lead's notes, and its quality score is worked out again for the new type."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 90.85,
+      "end": 107.56,
+      "text": "With MCP, ask: move these three host leads filed as venue leads. list_crm_leads_to_move finds the leads, and move_crm_leads moves them, only after you say yes. It then reports each lead with its result."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 109.23,
+      "end": 113.93,
+      "text": "Next, the Reminders calendar. Thanks for watching."
+    }
+  ]
+}

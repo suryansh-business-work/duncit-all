@@ -1,0 +1,17 @@
+Create an account for a caller
+
+The Create user account dialog lets an agent open a member account for someone who is on the phone or in a chat. You see the fields, the temporary password rule, and what happens after Create account.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:25 Who uses it
+0:31 What you can do
+1:01 Do it with MCP
+1:20 Outro
+
+MCP tools: support_support_create_user (writes)
+Sample prompt: "Create an account for a caller: ask me for each missing field, never guess."
+
+#Duncit #Support #chat #createuser #account #temporarypassword

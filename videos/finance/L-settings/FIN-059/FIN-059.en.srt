@@ -1,0 +1,144 @@
+1
+00:00:05,853 --> 00:00:08,003
+This is Default Deductions.
+
+2
+00:00:08,666 --> 00:00:13,433
+It holds the global numbers that decide
+what Duncit keeps from each order,
+
+3
+00:00:13,453 --> 00:00:15,215
+and how the rest is shared.
+
+4
+00:00:16,008 --> 00:00:17,595
+Why does it exist?
+
+5
+00:00:18,258 --> 00:00:22,651
+Fee and commission numbers must come from
+one place, so the screens,
+
+6
+00:00:22,671 --> 00:00:25,370
+the invoices and the payouts all agree.
+
+7
+00:00:26,174 --> 00:00:31,287
+Finance managers can change these,
+and a change affects every new order.
+
+8
+00:00:31,962 --> 00:00:36,741
+Single hosts, venues and brands can have
+their own override in the Onboarding
+
+9
+00:00:36,762 --> 00:00:37,662
+portal.
+
+10
+00:00:38,218 --> 00:00:41,106
+The note at the top gives the order of
+things.
+
+11
+00:00:41,768 --> 00:00:46,406
+The customer price includes GST,
+and GST comes out first.
+
+12
+00:00:47,068 --> 00:00:49,493
+The platform fee comes off the rest.
+
+13
+00:00:50,156 --> 00:00:54,848
+The venue gets its agreed amount from the
+remaining pool, and the host keeps what is
+
+14
+00:00:54,868 --> 00:00:57,618
+left, after Duncit’s host commission.
+
+15
+00:00:58,293 --> 00:01:00,456
+Platform fee is five percent.
+
+16
+00:01:01,131 --> 00:01:03,368
+Host commission is ten percent.
+
+17
+00:01:04,043 --> 00:01:06,231
+Venue commission is ten percent.
+
+18
+00:01:06,906 --> 00:01:12,411
+Venue offer pricing has two switches that
+say if venue GST and Duncit commission are
+
+19
+00:01:12,431 --> 00:01:16,855
+already inside the offered price,
+and it is saved with its own button.
+
+20
+00:01:17,518 --> 00:01:20,868
+Product commission is five percent,
+up to fifty.
+
+21
+00:01:21,543 --> 00:01:24,793
+Club admin cut is three percent,
+up to ten.
+
+22
+00:01:25,456 --> 00:01:30,398
+Backout deduction, fifteen percent,
+is kept from a member’s refund when they
+
+23
+00:01:30,418 --> 00:01:32,206
+back out of a paid pod.
+
+24
+00:01:32,881 --> 00:01:35,881
+The Save Deductions button is for the
+sliders.
+
+25
+00:01:36,556 --> 00:01:39,256
+We point at it, but do not press it.
+
+26
+00:01:39,970 --> 00:01:44,600
+The MCP way: ask Claude for the current
+platform fee and commissions,
+
+27
+00:01:44,620 --> 00:01:46,482
+without changing anything.
+
+28
+00:01:47,145 --> 00:01:50,570
+It runs finance_finance_settings,
+read only.
+
+29
+00:01:51,245 --> 00:01:54,975
+A change uses
+finance_update_finance_settings and needs
+
+30
+00:01:54,995 --> 00:01:55,895
+your yes.
+
+31
+00:01:57,689 --> 00:02:02,239
+Next, GST Registration:
+charging GST on or off.
+
+32
+00:02:02,902 --> 00:02:04,339
+Thanks for watching.

@@ -1,0 +1,21 @@
+Ideas: generate post ideas with AI
+MKT-026 · EN
+
+[0:05] What it is
+Ideas is an idea bank. The AI writes ready-to-post ideas, shaped by what has worked for Duncit before.
+
+[0:14] Why it exists
+Why? So nobody has to start a week of posts from a blank page.
+
+[0:20] Who uses it
+The content team uses it while planning the calendar.
+
+[0:25] What you can do
+Write what the ideas should be about, for example monsoon indoor pods in Bengaluru, pick the networks, or none for the ones you are connected to, and how many. Generate ideas asks the AI and uses credits, so we do not press it here.
+Ideas land under New. Use this idea opens the composer with it filled in and moves it to Used. Dismiss moves it away, Restore brings it back, and an idea can be deleted. There are no ideas here yet.
+
+[0:59] Do it with MCP
+With MCP, ask: give me five Instagram ideas for the weekend pod launch. The assistant runs marketing_generate_social_ideas, which uses AI, then reads marketing_social_ideas. marketing_set_social_idea_status moves an idea, and marketing_delete_social_idea asks you to confirm.
+
+[1:23] Outro
+Next, Auto-replies: keyword DM, question and first-message rules. Thanks for watching.

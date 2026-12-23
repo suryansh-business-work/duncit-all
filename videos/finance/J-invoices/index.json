@@ -1,0 +1,603 @@
+{
+ "portal": "finance",
+ "playlist": {
+  "letter": "J",
+  "name": "Invoices"
+ },
+ "videos": [
+  {
+   "id": "FIN-051",
+   "playlist": "J",
+   "order": 1,
+   "path": "J-invoices/FIN-051",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Business Identity and the live invoice preview",
+    "hi": "बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू"
+   },
+   "duration_seconds": {
+    "en": 120.2,
+    "hi": 123.73
+   },
+   "summary": {
+    "en": "Business Identity holds the legal details printed on every Duncit tax invoice and event ticket: business name, address, GSTIN, logo, document heading, currency symbol, invoice prefix, support contact, terms and footer note. This video walks through each field and the live preview beside it. Nothing was saved, and the payment mode switch was not touched.",
+    "hi": "Business Identity में वे कानूनी जानकारियाँ हैं जो Duncit के हर tax invoice और इवेंट टिकट पर छपती हैं: बिज़नेस का नाम, पता, GSTIN, लोगो, document heading, currency symbol, invoice prefix, support संपर्क, terms और footer note। इस वीडियो में हर फ़ील्ड और उसके बगल का live preview दिखाया गया है। कुछ सेव नहीं किया गया, और payment mode स्विच को छुआ नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "invoices",
+    "business identity",
+    "GSTIN",
+    "live preview",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_finance_settings",
+     "mode": "R"
+    },
+    {
+     "name": "finance_update_finance_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.91,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 32.21,
+      "time": "0:32",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.18,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 88.94,
+      "time": "1:28",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 112.93,
+      "time": "1:52",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.64,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.53,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.74,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 90.64,
+      "time": "1:30",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 116.39,
+      "time": "1:56",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The identity on every invoice",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one place",
+      "start": 17.2,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 32.5,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Fields and the live preview",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_finance_settings",
+      "start": 89.2,
+      "time": "1:29",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हर इनवॉइस पर छपने वाली पहचान",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "एक ही जगह क्यों",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "फ़ील्ड और live preview",
+      "start": 39,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_finance_settings",
+      "start": 90.9,
+      "time": "1:30",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-052",
+   "playlist": "J",
+   "order": 2,
+   "path": "J-invoices/FIN-052",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Venue, Host and Product invoice templates",
+    "hi": "वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट"
+   },
+   "duration_seconds": {
+    "en": 105.73,
+    "hi": 109.67
+   },
+   "summary": {
+    "en": "Duncit sends three kinds of invoice, and each has its own template page: Venue Invoice for the venue owner, Host Invoice for the host and Product Invoice for each product seller. Every page has a document heading, terms and conditions, a footer note and an email covering note. This video shows all three pages. Nothing was saved.",
+    "hi": "Duncit तीन तरह के इनवॉइस भेजता है, और हर एक का अपना टेम्पलेट पेज है: venue owner के लिए Venue Invoice, host के लिए Host Invoice और हर product seller के लिए Product Invoice। हर पेज में document heading, terms and conditions, footer note और ईमेल का covering note है। इस वीडियो में तीनों पेज दिखाए गए हैं। कुछ सेव नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "invoices",
+    "venue invoice",
+    "host invoice",
+    "product invoice",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_finance_settings",
+     "mode": "R"
+    },
+    {
+     "name": "finance_update_finance_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.13,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.01,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.39,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 81.81,
+      "time": "1:21",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.17,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.07,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.68,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.45,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.6,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 103.34,
+      "time": "1:43",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "One template page per invoice",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why separate wording",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "The four fields on each page",
+      "start": 33.7,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_finance_settings",
+      "start": 82.1,
+      "time": "1:22",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हर इनवॉइस का एक टेम्पलेट पेज",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "अलग भाषा क्यों",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 29,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "हर पेज के चार फ़ील्ड",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_finance_settings",
+      "start": 84.9,
+      "time": "1:24",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The identity on every invoice",
+   "language": "en",
+   "video": "FIN-051",
+   "title": "Business Identity and the live invoice preview",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "Why one place",
+   "language": "en",
+   "video": "FIN-051",
+   "title": "Business Identity and the live invoice preview",
+   "start": 17.2,
+   "time": "0:17",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-051",
+   "title": "Business Identity and the live invoice preview",
+   "start": 32.5,
+   "time": "0:32",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "Fields and the live preview",
+   "language": "en",
+   "video": "FIN-051",
+   "title": "Business Identity and the live invoice preview",
+   "start": 38.5,
+   "time": "0:38",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "en",
+   "video": "FIN-051",
+   "title": "Business Identity and the live invoice preview",
+   "start": 89.2,
+   "time": "1:29",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "हर इनवॉइस पर छपने वाली पहचान",
+   "language": "hi",
+   "video": "FIN-051",
+   "title": "बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "एक ही जगह क्यों",
+   "language": "hi",
+   "video": "FIN-051",
+   "title": "बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू",
+   "start": 16.9,
+   "time": "0:16",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-051",
+   "title": "बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू",
+   "start": 32.8,
+   "time": "0:32",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "फ़ील्ड और live preview",
+   "language": "hi",
+   "video": "FIN-051",
+   "title": "बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू",
+   "start": 39,
+   "time": "0:39",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "hi",
+   "video": "FIN-051",
+   "title": "बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू",
+   "start": 90.9,
+   "time": "1:30",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "One template page per invoice",
+   "language": "en",
+   "video": "FIN-052",
+   "title": "Venue, Host and Product invoice templates",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "Why separate wording",
+   "language": "en",
+   "video": "FIN-052",
+   "title": "Venue, Host and Product invoice templates",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-052",
+   "title": "Venue, Host and Product invoice templates",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "The four fields on each page",
+   "language": "en",
+   "video": "FIN-052",
+   "title": "Venue, Host and Product invoice templates",
+   "start": 33.7,
+   "time": "0:33",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "en",
+   "video": "FIN-052",
+   "title": "Venue, Host and Product invoice templates",
+   "start": 82.1,
+   "time": "1:22",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "हर इनवॉइस का एक टेम्पलेट पेज",
+   "language": "hi",
+   "video": "FIN-052",
+   "title": "वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "अलग भाषा क्यों",
+   "language": "hi",
+   "video": "FIN-052",
+   "title": "वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-052",
+   "title": "वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट",
+   "start": 29,
+   "time": "0:28",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "हर पेज के चार फ़ील्ड",
+   "language": "hi",
+   "video": "FIN-052",
+   "title": "वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट",
+   "start": 34.8,
+   "time": "0:34",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "hi",
+   "video": "FIN-052",
+   "title": "वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट",
+   "start": 84.9,
+   "time": "1:24",
+   "playlist": "J",
+   "playlist_name": "Invoices"
+  }
+ ]
+}

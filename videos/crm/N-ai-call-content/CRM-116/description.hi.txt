@@ -1,0 +1,17 @@
+असली लीड के साथ वर्कफ़्लो टेस्ट
+
+Preview दिखाता है कि एक असली lead के साथ call पर AI को क्या मिलेगा: workflow जो live data पढ़ता है और step-by-step लिखे हुए सटीक instructions। Lead चुनिए, Show preview दबाइए और पढ़िए। कोई call नहीं होती और कुछ नहीं बदलता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:36 आप क्या कर सकते हैं
+1:36 MCP से कैसे करें
+1:53 समापन
+
+MCP tools: crm_crm_call_workflow_preview (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Preview the Demo venue owner follow-up workflow for AuraPulse Studio."
+
+#Duncit #CRM #AIcalls #dynamiccontent #workflow #preview #MCP

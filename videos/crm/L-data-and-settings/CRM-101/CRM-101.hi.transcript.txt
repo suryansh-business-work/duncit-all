@@ -1,0 +1,23 @@
+सर्विसेज़ ऑफर्ड कैटलॉग
+CRM-101 · HI
+
+[0:05] यह क्या है
+Services Offered CRM की services का catalogue है। हर service title एक Super Category के नीचे रखा जाता है, और चाहें तो Category और Sub Category के नीचे भी।
+
+[0:18] यह क्यों है
+सब एक ही list से चुनते हैं, इसलिए services हर lead, हर form और हर filter में एक ही तरह tag होती हैं।
+
+[0:26] कौन इस्तेमाल करता है
+CRM managers, जो catalogue को व्यवस्थित रखते हैं।
+
+[0:31] आप क्या कर सकते हैं
+Search title या उसके slug को ढूँढता है। Columns में title, उसकी Super Category, Category और Sub Category, कौन-से lead types पर लागू है, और status दिखता है। Toolbar से service जोड़ी जाती है, columns चुने जाते हैं, density बदली जाती है, history दिखती है, download और refresh होता है। आज catalogue ख़ाली है।
+Add Service Offered form खोलता है। Super Category ज़रूरी है, और आज विकल्प For You और For Your Pet हैं। Category और Sub Category वैकल्पिक हैं, और ऊपर का स्तर चुनने के बाद खुलते हैं।
+Service titles में एक या अधिक titles लिखिए: एक लिखकर Enter दबाइए, और दोहराइए। फिर वे lead types चालू कीजिए जो इसे दें। Venue और Host पहले से चालू होते हैं, और All lead types सभी types एक साथ चालू करता है। Add उन्हें save करता है, और हम उसकी जगह cancel करते हैं।
+Titles बन जाने के बाद हर row में edit के लिए pencil, delete किए बिना बंद करने के लिए status switch, और bin होता है जो पूछकर delete करता है।
+
+[1:46] MCP से कैसे करें
+MCP में पूछिए: venue leads के लिए Catering service जोड़ो। crm_crm_services_offered catalogue की list देता है। crm_create_crm_services_offered किसी super category के नीचे titles जोड़ता है, crm_update_crm_service_offered एक को edit करता है, और crm_delete_crm_service_offered आपकी पुष्टि के बाद एक को delete करता है।
+
+[2:13] समापन
+अगले वीडियो में: venue के amenity और event options। धन्यवाद।

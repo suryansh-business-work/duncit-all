@@ -1,0 +1,1989 @@
+{
+ "portal": "crm",
+ "playlist": {
+  "letter": "M",
+  "name": "Email templates"
+ },
+ "videos": [
+  {
+   "id": "CRM-105",
+   "playlist": "M",
+   "order": 1,
+   "path": "M-email-templates/CRM-105",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Email templates: list and create",
+    "hi": "ईमेल टेम्पलेट: लिस्ट और क्रिएट"
+   },
+   "duration_seconds": {
+    "en": 125.93,
+    "hi": 133.67
+   },
+   "summary": {
+    "en": "Find a CRM email template or start a new one.",
+    "hi": "CRM email template ढूँढिए या नया शुरू कीजिए।"
+   },
+   "tags": [
+    "CRM",
+    "email templates",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_email_templates_table",
+     "mode": "R"
+    },
+    {
+     "name": "crm_create_crm_email_template",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.37,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.15,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.57,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 94.87,
+      "time": "1:34",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 119.25,
+      "time": "1:59",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.51,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.31,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 37.16,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 102.25,
+      "time": "1:42",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 127.22,
+      "time": "2:07",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Email Templates page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Search and the table",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "Toolbar and Settings",
+      "start": 47.4,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "New template: who is it for",
+      "start": 63.4,
+      "time": "1:03",
+      "seg": "s06"
+     },
+     {
+      "topic": "Edit and delete a template",
+      "start": 78.9,
+      "time": "1:18",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: list and create templates",
+      "start": 95.2,
+      "time": "1:35",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Email Templates पेज",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Search और table",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Toolbar और Settings",
+      "start": 53,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "New template: किसके लिए",
+      "start": 70,
+      "time": "1:10",
+      "seg": "s06"
+     },
+     {
+      "topic": "Template edit और delete",
+      "start": 86.8,
+      "time": "1:26",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: templates की list और create",
+      "start": 102.6,
+      "time": "1:42",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-106",
+   "playlist": "M",
+   "order": 2,
+   "path": "M-email-templates/CRM-106",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Create with AI and the MJML editor",
+    "hi": "AI से क्रिएट और MJML एडिटर"
+   },
+   "duration_seconds": {
+    "en": 135.97,
+    "hi": 140.73
+   },
+   "summary": {
+    "en": "Write a CRM email in MJML, or let the AI write it for you.",
+    "hi": "CRM email MJML में लिखिए, या AI से लिखवाइए।"
+   },
+   "tags": [
+    "CRM",
+    "email templates",
+    "MJML",
+    "Create with AI",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_generate_crm_email_mjml",
+     "mode": "W"
+    },
+    {
+     "name": "crm_crm_email_template",
+     "mode": "R"
+    },
+    {
+     "name": "crm_update_crm_email_template",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.34,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.92,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.6,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 108.16,
+      "time": "1:48",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 130.04,
+      "time": "2:10",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.42,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.58,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36.2,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 113.11,
+      "time": "1:53",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 134.75,
+      "time": "2:14",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The template editor",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Name, slug and subject",
+      "start": 35.9,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MJML source and its tools",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "Create / update with AI",
+      "start": 75.5,
+      "time": "1:15",
+      "seg": "s06"
+     },
+     {
+      "topic": "Preview and Save",
+      "start": 98,
+      "time": "1:38",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: generate and update MJML",
+      "start": 108.5,
+      "time": "1:48",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Template editor",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Name, slug और subject",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MJML source और उसके tools",
+      "start": 53.3,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "AI से create / update",
+      "start": 77.7,
+      "time": "1:17",
+      "seg": "s06"
+     },
+     {
+      "topic": "Preview और Save",
+      "start": 102.5,
+      "time": "1:42",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: MJML generate और update",
+      "start": 113.4,
+      "time": "1:53",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-107",
+   "playlist": "M",
+   "order": 3,
+   "path": "M-email-templates/CRM-107",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Variables and preview",
+    "hi": "वेरिएबल और प्रीव्यू"
+   },
+   "duration_seconds": {
+    "en": 131.43,
+    "hi": 136.07
+   },
+   "summary": {
+    "en": "Check that the right lead details land in every email.",
+    "hi": "जाँचिए कि सही lead details हर email में पहुँचें।"
+   },
+   "tags": [
+    "CRM",
+    "email templates",
+    "variables",
+    "preview",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_render_crm_email_template",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.01,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 32.08,
+      "time": "0:32",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.29,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 102.94,
+      "time": "1:42",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 123.98,
+      "time": "2:03",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.42,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 34.51,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.74,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 106.54,
+      "time": "1:46",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 128.72,
+      "time": "2:08",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Preview and Variables tabs",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Preview and full screen",
+      "start": 37.6,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Detected and available variables",
+      "start": 54,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "Declared variables and Sync all",
+      "start": 74.8,
+      "time": "1:14",
+      "seg": "s06"
+     },
+     {
+      "topic": "Default values change the preview",
+      "start": 88.9,
+      "time": "1:28",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: render a template",
+      "start": 103.2,
+      "time": "1:43",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Preview और Variables tabs",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Preview और full screen",
+      "start": 41,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Detected और available variables",
+      "start": 57.5,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "Declared variables और Sync all",
+      "start": 79.4,
+      "time": "1:19",
+      "seg": "s06"
+     },
+     {
+      "topic": "Default values से preview बदलता है",
+      "start": 93.6,
+      "time": "1:33",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: template render करना",
+      "start": 106.8,
+      "time": "1:46",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-108",
+   "playlist": "M",
+   "order": 4,
+   "path": "M-email-templates/CRM-108",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Send test, attachments, images and Active",
+    "hi": "टेस्ट भेजें, अटैचमेंट, इमेज और एक्टिव"
+   },
+   "duration_seconds": {
+    "en": 120.13,
+    "hi": 130.83
+   },
+   "summary": {
+    "en": "Test, attach and switch on a CRM email template.",
+    "hi": "CRM email template को test, attach और चालू कीजिए।"
+   },
+   "tags": [
+    "CRM",
+    "email templates",
+    "send test",
+    "attachments",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_send_crm_test_email",
+     "mode": "W"
+    },
+    {
+     "name": "crm_add_crm_email_template_image",
+     "mode": "W"
+    },
+    {
+     "name": "crm_remove_crm_email_template_image",
+     "mode": "W"
+    },
+    {
+     "name": "crm_delete_crm_email_template",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.76,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.96,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.18,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 90.09,
+      "time": "1:30",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 114.67,
+      "time": "1:54",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.45,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.1,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 32.28,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 101.4,
+      "time": "1:41",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 125.19,
+      "time": "2:05",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Finishing a template",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Send test email",
+      "start": 30.5,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Attachments",
+      "start": 46.1,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "Image library",
+      "start": 59.9,
+      "time": "0:59",
+      "seg": "s06"
+     },
+     {
+      "topic": "Active switch and delete",
+      "start": 75.4,
+      "time": "1:15",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: test send, images, delete",
+      "start": 90.4,
+      "time": "1:30",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Template को पूरा करना",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Test email भेजना",
+      "start": 32.6,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Attachments",
+      "start": 50.9,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "Image library",
+      "start": 66.2,
+      "time": "1:06",
+      "seg": "s06"
+     },
+     {
+      "topic": "Active switch और delete",
+      "start": 84.3,
+      "time": "1:24",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: test send, images, delete",
+      "start": 101.7,
+      "time": "1:41",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-109",
+   "playlist": "M",
+   "order": 7,
+   "path": "M-email-templates/CRM-109",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Email settings: Assets",
+    "hi": "ईमेल सेटिंग: असेट्स"
+   },
+   "duration_seconds": {
+    "en": 117.97,
+    "hi": 127.97
+   },
+   "summary": {
+    "en": "Keep the logos, banners and images your CRM emails use.",
+    "hi": "CRM emails में इस्तेमाल होने वाले logos, banners और images संभालिए।"
+   },
+   "tags": [
+    "CRM",
+    "email templates",
+    "email settings",
+    "logos",
+    "brand images",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_email_settings",
+     "mode": "R"
+    },
+    {
+     "name": "crm_add_crm_email_brand_assets",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.81,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.62,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.74,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 94.24,
+      "time": "1:34",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 112.44,
+      "time": "1:52",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.33,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.99,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 104.25,
+      "time": "1:44",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 122.5,
+      "time": "2:02",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Email settings, Logos and Images tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Logos and the email logo",
+      "start": 34,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Banners and images",
+      "start": 51.9,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "Upload and per-picture actions",
+      "start": 71.3,
+      "time": "1:11",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: read the brand library",
+      "start": 94.5,
+      "time": "1:34",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Email settings, Logos & Images tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Logos और email logo",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Banners और images",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "Upload और हर picture की actions",
+      "start": 78.1,
+      "time": "1:18",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: brand library पढ़ना",
+      "start": 104.5,
+      "time": "1:44",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-110",
+   "playlist": "M",
+   "order": 8,
+   "path": "M-email-templates/CRM-110",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Email settings: Theme",
+    "hi": "ईमेल सेटिंग: थीम"
+   },
+   "duration_seconds": {
+    "en": 148.5,
+    "hi": 152.97
+   },
+   "summary": {
+    "en": "Set the colours, fonts and shape of every CRM email in one place.",
+    "hi": "हर CRM email के colours, fonts और shape एक जगह तय कीजिए।"
+   },
+   "tags": [
+    "CRM",
+    "email templates",
+    "email settings",
+    "theme",
+    "dark mode",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_email_settings",
+     "mode": "R"
+    },
+    {
+     "name": "crm_render_crm_email_theme_preview",
+     "mode": "R"
+    },
+    {
+     "name": "crm_update_crm_email_theme",
+     "mode": "W"
+    },
+    {
+     "name": "crm_reset_crm_email_theme",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.15,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.15,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.48,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 118.07,
+      "time": "1:58",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 142.48,
+      "time": "2:22",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.62,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.87,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.19,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 122.27,
+      "time": "2:02",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 147.17,
+      "time": "2:27",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Email settings, Theme tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Colours: brand, text, surfaces",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Live preview: desktop and phone",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s05"
+     },
+     {
+      "topic": "Typography, spacing and shape",
+      "start": 71,
+      "time": "1:10",
+      "seg": "s06"
+     },
+     {
+      "topic": "Light and dark mode",
+      "start": 89.1,
+      "time": "1:29",
+      "seg": "s07"
+     },
+     {
+      "topic": "Save theme and Use Duncit defaults",
+      "start": 103.6,
+      "time": "1:43",
+      "seg": "s08"
+     },
+     {
+      "topic": "MCP: read, preview, update, reset the theme",
+      "start": 118.4,
+      "time": "1:58",
+      "seg": "s09"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Email settings, Theme tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Colours: brand, text, surfaces",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Live preview: desktop और phone",
+      "start": 58.5,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "Typography, spacing और shape",
+      "start": 73.1,
+      "time": "1:13",
+      "seg": "s06"
+     },
+     {
+      "topic": "Light और dark mode",
+      "start": 92.6,
+      "time": "1:32",
+      "seg": "s07"
+     },
+     {
+      "topic": "Save theme और Use Duncit defaults",
+      "start": 108.1,
+      "time": "1:48",
+      "seg": "s08"
+     },
+     {
+      "topic": "MCP: theme पढ़ना, preview, update, reset",
+      "start": 122.6,
+      "time": "2:02",
+      "seg": "s09"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Email Templates page",
+   "language": "en",
+   "video": "CRM-105",
+   "title": "Email templates: list and create",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Search and the table",
+   "language": "en",
+   "video": "CRM-105",
+   "title": "Email templates: list and create",
+   "start": 33.9,
+   "time": "0:33",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Toolbar and Settings",
+   "language": "en",
+   "video": "CRM-105",
+   "title": "Email templates: list and create",
+   "start": 47.4,
+   "time": "0:47",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "New template: who is it for",
+   "language": "en",
+   "video": "CRM-105",
+   "title": "Email templates: list and create",
+   "start": 63.4,
+   "time": "1:03",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Edit and delete a template",
+   "language": "en",
+   "video": "CRM-105",
+   "title": "Email templates: list and create",
+   "start": 78.9,
+   "time": "1:18",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: list and create templates",
+   "language": "en",
+   "video": "CRM-105",
+   "title": "Email templates: list and create",
+   "start": 95.2,
+   "time": "1:35",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Email Templates पेज",
+   "language": "hi",
+   "video": "CRM-105",
+   "title": "ईमेल टेम्पलेट: लिस्ट और क्रिएट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Search और table",
+   "language": "hi",
+   "video": "CRM-105",
+   "title": "ईमेल टेम्पलेट: लिस्ट और क्रिएट",
+   "start": 37.5,
+   "time": "0:37",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Toolbar और Settings",
+   "language": "hi",
+   "video": "CRM-105",
+   "title": "ईमेल टेम्पलेट: लिस्ट और क्रिएट",
+   "start": 53,
+   "time": "0:53",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "New template: किसके लिए",
+   "language": "hi",
+   "video": "CRM-105",
+   "title": "ईमेल टेम्पलेट: लिस्ट और क्रिएट",
+   "start": 70,
+   "time": "1:10",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Template edit और delete",
+   "language": "hi",
+   "video": "CRM-105",
+   "title": "ईमेल टेम्पलेट: लिस्ट और क्रिएट",
+   "start": 86.8,
+   "time": "1:26",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: templates की list और create",
+   "language": "hi",
+   "video": "CRM-105",
+   "title": "ईमेल टेम्पलेट: लिस्ट और क्रिएट",
+   "start": 102.6,
+   "time": "1:42",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "The template editor",
+   "language": "en",
+   "video": "CRM-106",
+   "title": "Create with AI and the MJML editor",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Name, slug and subject",
+   "language": "en",
+   "video": "CRM-106",
+   "title": "Create with AI and the MJML editor",
+   "start": 35.9,
+   "time": "0:35",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MJML source and its tools",
+   "language": "en",
+   "video": "CRM-106",
+   "title": "Create with AI and the MJML editor",
+   "start": 50.5,
+   "time": "0:50",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Create / update with AI",
+   "language": "en",
+   "video": "CRM-106",
+   "title": "Create with AI and the MJML editor",
+   "start": 75.5,
+   "time": "1:15",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Preview and Save",
+   "language": "en",
+   "video": "CRM-106",
+   "title": "Create with AI and the MJML editor",
+   "start": 98,
+   "time": "1:38",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: generate and update MJML",
+   "language": "en",
+   "video": "CRM-106",
+   "title": "Create with AI and the MJML editor",
+   "start": 108.5,
+   "time": "1:48",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Template editor",
+   "language": "hi",
+   "video": "CRM-106",
+   "title": "AI से क्रिएट और MJML एडिटर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Name, slug और subject",
+   "language": "hi",
+   "video": "CRM-106",
+   "title": "AI से क्रिएट और MJML एडिटर",
+   "start": 36.5,
+   "time": "0:36",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MJML source और उसके tools",
+   "language": "hi",
+   "video": "CRM-106",
+   "title": "AI से क्रिएट और MJML एडिटर",
+   "start": 53.3,
+   "time": "0:53",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "AI से create / update",
+   "language": "hi",
+   "video": "CRM-106",
+   "title": "AI से क्रिएट और MJML एडिटर",
+   "start": 77.7,
+   "time": "1:17",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Preview और Save",
+   "language": "hi",
+   "video": "CRM-106",
+   "title": "AI से क्रिएट और MJML एडिटर",
+   "start": 102.5,
+   "time": "1:42",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: MJML generate और update",
+   "language": "hi",
+   "video": "CRM-106",
+   "title": "AI से क्रिएट और MJML एडिटर",
+   "start": 113.4,
+   "time": "1:53",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Preview and Variables tabs",
+   "language": "en",
+   "video": "CRM-107",
+   "title": "Variables and preview",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Preview and full screen",
+   "language": "en",
+   "video": "CRM-107",
+   "title": "Variables and preview",
+   "start": 37.6,
+   "time": "0:37",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Detected and available variables",
+   "language": "en",
+   "video": "CRM-107",
+   "title": "Variables and preview",
+   "start": 54,
+   "time": "0:53",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Declared variables and Sync all",
+   "language": "en",
+   "video": "CRM-107",
+   "title": "Variables and preview",
+   "start": 74.8,
+   "time": "1:14",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Default values change the preview",
+   "language": "en",
+   "video": "CRM-107",
+   "title": "Variables and preview",
+   "start": 88.9,
+   "time": "1:28",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: render a template",
+   "language": "en",
+   "video": "CRM-107",
+   "title": "Variables and preview",
+   "start": 103.2,
+   "time": "1:43",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Preview और Variables tabs",
+   "language": "hi",
+   "video": "CRM-107",
+   "title": "वेरिएबल और प्रीव्यू",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Preview और full screen",
+   "language": "hi",
+   "video": "CRM-107",
+   "title": "वेरिएबल और प्रीव्यू",
+   "start": 41,
+   "time": "0:41",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Detected और available variables",
+   "language": "hi",
+   "video": "CRM-107",
+   "title": "वेरिएबल और प्रीव्यू",
+   "start": 57.5,
+   "time": "0:57",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Declared variables और Sync all",
+   "language": "hi",
+   "video": "CRM-107",
+   "title": "वेरिएबल और प्रीव्यू",
+   "start": 79.4,
+   "time": "1:19",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Default values से preview बदलता है",
+   "language": "hi",
+   "video": "CRM-107",
+   "title": "वेरिएबल और प्रीव्यू",
+   "start": 93.6,
+   "time": "1:33",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: template render करना",
+   "language": "hi",
+   "video": "CRM-107",
+   "title": "वेरिएबल और प्रीव्यू",
+   "start": 106.8,
+   "time": "1:46",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Finishing a template",
+   "language": "en",
+   "video": "CRM-108",
+   "title": "Send test, attachments, images and Active",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Send test email",
+   "language": "en",
+   "video": "CRM-108",
+   "title": "Send test, attachments, images and Active",
+   "start": 30.5,
+   "time": "0:30",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Attachments",
+   "language": "en",
+   "video": "CRM-108",
+   "title": "Send test, attachments, images and Active",
+   "start": 46.1,
+   "time": "0:46",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Image library",
+   "language": "en",
+   "video": "CRM-108",
+   "title": "Send test, attachments, images and Active",
+   "start": 59.9,
+   "time": "0:59",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Active switch and delete",
+   "language": "en",
+   "video": "CRM-108",
+   "title": "Send test, attachments, images and Active",
+   "start": 75.4,
+   "time": "1:15",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: test send, images, delete",
+   "language": "en",
+   "video": "CRM-108",
+   "title": "Send test, attachments, images and Active",
+   "start": 90.4,
+   "time": "1:30",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Template को पूरा करना",
+   "language": "hi",
+   "video": "CRM-108",
+   "title": "टेस्ट भेजें, अटैचमेंट, इमेज और एक्टिव",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Test email भेजना",
+   "language": "hi",
+   "video": "CRM-108",
+   "title": "टेस्ट भेजें, अटैचमेंट, इमेज और एक्टिव",
+   "start": 32.6,
+   "time": "0:32",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Attachments",
+   "language": "hi",
+   "video": "CRM-108",
+   "title": "टेस्ट भेजें, अटैचमेंट, इमेज और एक्टिव",
+   "start": 50.9,
+   "time": "0:50",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Image library",
+   "language": "hi",
+   "video": "CRM-108",
+   "title": "टेस्ट भेजें, अटैचमेंट, इमेज और एक्टिव",
+   "start": 66.2,
+   "time": "1:06",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Active switch और delete",
+   "language": "hi",
+   "video": "CRM-108",
+   "title": "टेस्ट भेजें, अटैचमेंट, इमेज और एक्टिव",
+   "start": 84.3,
+   "time": "1:24",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: test send, images, delete",
+   "language": "hi",
+   "video": "CRM-108",
+   "title": "टेस्ट भेजें, अटैचमेंट, इमेज और एक्टिव",
+   "start": 101.7,
+   "time": "1:41",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Email settings, Logos and Images tab",
+   "language": "en",
+   "video": "CRM-109",
+   "title": "Email settings: Assets",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Logos and the email logo",
+   "language": "en",
+   "video": "CRM-109",
+   "title": "Email settings: Assets",
+   "start": 34,
+   "time": "0:34",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Banners and images",
+   "language": "en",
+   "video": "CRM-109",
+   "title": "Email settings: Assets",
+   "start": 51.9,
+   "time": "0:51",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Upload and per-picture actions",
+   "language": "en",
+   "video": "CRM-109",
+   "title": "Email settings: Assets",
+   "start": 71.3,
+   "time": "1:11",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: read the brand library",
+   "language": "en",
+   "video": "CRM-109",
+   "title": "Email settings: Assets",
+   "start": 94.5,
+   "time": "1:34",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Email settings, Logos & Images tab",
+   "language": "hi",
+   "video": "CRM-109",
+   "title": "ईमेल सेटिंग: असेट्स",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Logos और email logo",
+   "language": "hi",
+   "video": "CRM-109",
+   "title": "ईमेल सेटिंग: असेट्स",
+   "start": 36.3,
+   "time": "0:36",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Banners और images",
+   "language": "hi",
+   "video": "CRM-109",
+   "title": "ईमेल सेटिंग: असेट्स",
+   "start": 55.9,
+   "time": "0:55",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Upload और हर picture की actions",
+   "language": "hi",
+   "video": "CRM-109",
+   "title": "ईमेल सेटिंग: असेट्स",
+   "start": 78.1,
+   "time": "1:18",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: brand library पढ़ना",
+   "language": "hi",
+   "video": "CRM-109",
+   "title": "ईमेल सेटिंग: असेट्स",
+   "start": 104.5,
+   "time": "1:44",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Email settings, Theme tab",
+   "language": "en",
+   "video": "CRM-110",
+   "title": "Email settings: Theme",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Colours: brand, text, surfaces",
+   "language": "en",
+   "video": "CRM-110",
+   "title": "Email settings: Theme",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Live preview: desktop and phone",
+   "language": "en",
+   "video": "CRM-110",
+   "title": "Email settings: Theme",
+   "start": 56.6,
+   "time": "0:56",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Typography, spacing and shape",
+   "language": "en",
+   "video": "CRM-110",
+   "title": "Email settings: Theme",
+   "start": 71,
+   "time": "1:10",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Light and dark mode",
+   "language": "en",
+   "video": "CRM-110",
+   "title": "Email settings: Theme",
+   "start": 89.1,
+   "time": "1:29",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Save theme and Use Duncit defaults",
+   "language": "en",
+   "video": "CRM-110",
+   "title": "Email settings: Theme",
+   "start": 103.6,
+   "time": "1:43",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: read, preview, update, reset the theme",
+   "language": "en",
+   "video": "CRM-110",
+   "title": "Email settings: Theme",
+   "start": 118.4,
+   "time": "1:58",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Email settings, Theme tab",
+   "language": "hi",
+   "video": "CRM-110",
+   "title": "ईमेल सेटिंग: थीम",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Colours: brand, text, surfaces",
+   "language": "hi",
+   "video": "CRM-110",
+   "title": "ईमेल सेटिंग: थीम",
+   "start": 38.5,
+   "time": "0:38",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Live preview: desktop और phone",
+   "language": "hi",
+   "video": "CRM-110",
+   "title": "ईमेल सेटिंग: थीम",
+   "start": 58.5,
+   "time": "0:58",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Typography, spacing और shape",
+   "language": "hi",
+   "video": "CRM-110",
+   "title": "ईमेल सेटिंग: थीम",
+   "start": 73.1,
+   "time": "1:13",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Light और dark mode",
+   "language": "hi",
+   "video": "CRM-110",
+   "title": "ईमेल सेटिंग: थीम",
+   "start": 92.6,
+   "time": "1:32",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "Save theme और Use Duncit defaults",
+   "language": "hi",
+   "video": "CRM-110",
+   "title": "ईमेल सेटिंग: थीम",
+   "start": 108.1,
+   "time": "1:48",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  },
+  {
+   "topic": "MCP: theme पढ़ना, preview, update, reset",
+   "language": "hi",
+   "video": "CRM-110",
+   "title": "ईमेल सेटिंग: थीम",
+   "start": 122.6,
+   "time": "2:02",
+   "playlist": "M",
+   "playlist_name": "Email templates"
+  }
+ ]
+}

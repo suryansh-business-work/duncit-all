@@ -1,0 +1,56 @@
+{
+  "id": "ADM-004",
+  "lang": "en",
+  "duration": 100.6,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.05,
+      "text": "This is a read only prompt. It finds accounts with missing or duplicate contact data, the same accounts the red rows on All Users point to."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.71,
+      "end": 29.39,
+      "text": "Why use it? A table filter takes minutes of clicking. One sentence does the same job, and nothing is changed. The audit log records the call as yours."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.04,
+      "end": 37.05,
+      "text": "Support and city admins use it to clean the data before a campaign, so that messages reach real people."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.72,
+      "end": 55.98,
+      "text": "First the console way. On All Users, open the filter on the Data Issues column. You can pick no name, no email, no phone, duplicate email, duplicate phone or contact mismatch. Here we choose duplicate phone and apply."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 56.67,
+      "end": 71.41,
+      "text": "The table now shows only those accounts. Rows with a problem are red, and each one carries a chip that says what is wrong. Clear removes the filter again. Now the same check through MCP."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 72.06,
+      "end": 94.34,
+      "text": "Do it with MCP. Ask: show the first twenty users in Lucknow whose phone or email is missing or duplicated, with roles and last login, and do not change anything. The assistant calls users users table, and users user for details. Both only read. Compare the answer with the red rows."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 96,
+      "end": 97.58,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Payroll भाग 2: रिलीज़, send back और pay held
+
+Finance manager किसी approved payroll रन को रिलीज़ कर सकता है ताकि उसका भुगतान RazorpayX से हो, उसे कारण के साथ HR को वापस भेज सकता है, या किसी रोके गए व्यक्ति का भुगतान कर सकता है। इस वीडियो में तीनों एक्शन और उनके नियम समझाए गए हैं। लाइव पोर्टल पर कुछ रिलीज़ नहीं हुआ; कोई payroll रन था ही नहीं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:14 MCP से कैसे करें
+1:29 समापन
+
+MCP tools: finance_payroll_runs (सिर्फ़ पढ़ना), finance_release_payroll (बदलाव)
+सैंपल प्रॉम्प्ट: "Release the payroll run for <month>. Show me the totals and wait for my yes."
+
+#Duncit #Finance #payroll #release #sendback #payheld #MCP

@@ -1,0 +1,167 @@
+{
+  "id": "ADM-004",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal tour and MCP track"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "A read-only prompt that finds accounts with missing or duplicate contact data. First you see the same check in the console, the Data Issues filter and the red rows on All Users, then the one sentence that does it through MCP with nothing changed.",
+  "covers": [
+    {
+      "topic": "What the prompt finds",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one sentence beats ten clicks",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who cleans data before a campaign",
+      "start": 30,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Console: Data Issues filter, duplicate phone",
+      "start": 37.7,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "Red rows and issue chips; clear the filter",
+      "start": 56.7,
+      "time": "0:56",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_users_table, users_user",
+      "start": 72.1,
+      "time": "1:12",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 100.6,
+  "title": "MCP in practice 1: audit user data issues in plain language",
+  "description": "A read-only prompt that finds accounts with missing or duplicate contact data. First you see the same check in the console, the Data Issues filter and the red rows on All Users, then the one sentence that does it through MCP with nothing changed.",
+  "labels": [
+    "Admin",
+    "MCP",
+    "users",
+    "data issues",
+    "audit",
+    "read only"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.41,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 29.74,
+      "time": "0:29",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.42,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 71.77,
+      "time": "1:11",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 95.7,
+      "time": "1:35",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_users_table",
+      "mode": "R"
+    },
+    {
+      "name": "users_user",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the first 20 users in Lucknow whose phone or email is missing or duplicated, with roles and last login. Do not change anything.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-004.en.1080p.mp4",
+    "ADM-004.en.720p.mp4",
+    "ADM-004.en.480p.mp4",
+    "ADM-004.en.360p.mp4",
+    "ADM-004.en.srt",
+    "ADM-004.en.vtt",
+    "ADM-004.en.transcript.txt",
+    "ADM-004.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-004.en.1080p.mp4",
+      "bytes": 16681158
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-004.en.720p.mp4",
+      "bytes": 7657387
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-004.en.480p.mp4",
+      "bytes": 4134584
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-004.en.360p.mp4",
+      "bytes": 2619810
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T14:26:22.018Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track",
+  "needs_decision": "The Data Issues filter is applied and cleared on All Users: that only changes the table view, no account is touched. Real names, emails and phones appear on screen as they are, with no blur, as the owner allowed."
+}

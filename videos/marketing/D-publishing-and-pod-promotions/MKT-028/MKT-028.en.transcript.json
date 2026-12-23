@@ -1,0 +1,56 @@
+{
+  "id": "MKT-028",
+  "lang": "en",
+  "duration": 93.64,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.82,
+      "text": "The Social Calendar is the publishing hub. You plan, schedule and publish to every connected network from here, and pressing a date starts a post for that day."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.47,
+      "end": 24.85,
+      "text": "Why? Every post of every network sits in one place, so gaps and clashes are easy to see."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.51,
+      "end": 29.44,
+      "text": "Editors write here every day, and managers review it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.09,
+      "end": 42.23,
+      "text": "The network row narrows the calendar to one network or shows all. Month shows each post as a time on its day. Week and Day zoom in, and Today jumps back."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.82,
+      "end": 65.37,
+      "text": "The views beside Calendar list posts instead. Queue is what is scheduled, Awaiting approval is what waits for a manager, Drafts are unfinished, Sent is what went out, and Quality is the quality report. Search, status, label and quality filters narrow any view."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.22,
+      "end": 83.62,
+      "text": "With MCP, ask: what is scheduled on Instagram next week? The assistant reads marketing_social_calendar and marketing_social_scheduled_posts, and marketing_social_weekly_goals for progress against the goals. All three only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 85.29,
+      "end": 92.74,
+      "text": "Next, Create a post: composer, media rules and per-network checks. Thanks for watching."
+    }
+  ]
+}

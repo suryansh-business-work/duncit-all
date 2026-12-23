@@ -1,0 +1,56 @@
+{
+  "id": "ONB-002",
+  "lang": "en",
+  "duration": 108.49,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.16,
+      "text": "An MCP connector lets Claude or ChatGPT work in the Onboarding portal as you, with exactly your own permissions. This Guide page in the Duncit MCP portal shows how to connect one."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.82,
+      "end": 31.36,
+      "text": "So review queues, meetings and nearby mapping can be asked in plain words, with the same checks, history and audit log as the portal, instead of clicking through page after page."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 32.01,
+      "end": 41.25,
+      "text": "Onboarding staff who have the MCP user role. A person with the MCP manager role can also see everyone's activity."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.91,
+      "end": 61.21,
+      "text": "The connector URLs card shows the gateway URL, which reaches every console you may open, and one URL per console. Pick Claude or ChatGPT and follow the numbered steps: open Settings, Connectors, add a custom connector, paste the URL, and sign in when asked."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 61.87,
+      "end": 79.71,
+      "text": "The Connect page lists the exact URL for every console. The Onboarding one ends with slash onboarding slash mcp, and it serves the onboarding and hosts tools. Sign in with your normal console login, and choose read only, or read and write."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 80.37,
+      "end": 102.22,
+      "text": "Your first prompt can be: who am I on Duncit MCP, which roles do I have, and how many Onboarding tools can I see? The assistant calls mcp whoami for your account and roles, and mcp list tools, mcp search tools and mcp describe tool to look at the tools. All four only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 103.89,
+      "end": 105.47,
+      "text": "Thanks for watching."
+    }
+  ]
+}

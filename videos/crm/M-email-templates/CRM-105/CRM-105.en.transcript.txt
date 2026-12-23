@@ -1,0 +1,23 @@
+Email templates: list and create
+CRM-105 · EN
+
+[0:05] What it is
+Email Templates is where the CRM keeps its outreach emails. Each template is written in MJML and can use lead variables, such as the venue name or the contact name.
+
+[0:18] Why it exists
+Ready-made templates make every email to a lead consistent and quick to send, instead of writing each one from scratch.
+
+[0:27] Who uses it
+Sales and operations people who email leads, and managers who keep the templates tidy.
+
+[0:33] What you can do
+Search by name, slug or subject. The table shows the name, the slug the code uses, who the template is for, its subject, whether it is Active, and when it was last updated.
+The toolbar picks columns, changes row density, shows history, downloads the list and refreshes it. The Settings button, top right, opens the brand images, theme and AI instructions for every CRM email.
+New template asks who the template is for: venue leads, host leads, ecomm leads, or static with no variables. Pick one and Create starts the template. We only look, then cancel.
+On each row the pencil opens the template to edit, and the bin deletes it after asking. Open one, and the editor has the MJML source, a live preview, variables, attachments, a test send and the Active switch.
+
+[1:34] Do it with MCP
+With MCP, ask: create a static template named Intro. crm_crm_email_templates_table lists and searches the templates. crm_create_crm_email_template creates one, and needs a slug, a name, a subject and the MJML. Anything missing is asked for, never guessed.
+
+[1:59] Outro
+Next, the editor and Create with AI. Thanks for watching.

@@ -1,0 +1,70 @@
+{
+  "id": "CRM-107",
+  "lang": "en",
+  "duration": 131.44,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.66,
+      "text": "The right side of the template editor has two tabs. Preview shows the email as a reader will see it. Variables lists the placeholders in the template and the values that fill them."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.31,
+      "end": 31.73,
+      "text": "Lead details only land in an email when the placeholders match real lead fields. Checking here, before the template is used, avoids an email that greets a lead with a blank name."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 32.38,
+      "end": 36.93,
+      "text": "Sales and operations people checking a template before it goes live."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.59,
+      "end": 49.07,
+      "text": "Preview renders the template with the Duncit header, your theme and the footer, using sample values. The full screen button opens it large, the way it reads in a mail app."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53.96,
+      "end": 74.18,
+      "text": "The Variables tab lists the placeholders detected in the template. Below, it lists every field a venue lead can fill: the venue name, city, area, address, contact name, email and more. If a placeholder is not one of them, a warning says it will not be filled."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 74.83,
+      "end": 86.88,
+      "text": "Declared variables describe each placeholder. The copy icon copies it ready to paste, the bin removes it, and Sync all declares every placeholder it detected."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 88.88,
+      "end": 100.39,
+      "text": "Default values feed the preview, and are the fallback when a lead has no value. Type a different name and the preview changes straight away. We do not save it."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 103.23,
+      "end": 122.63,
+      "text": "With MCP, ask: render the Demo venue welcome template. crm_render_crm_email_template turns the MJML and sample values into the finished email, and tells you which variables it found and any errors. It only reads: nothing is saved or sent."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 124.28,
+      "end": 130.54,
+      "text": "Next, test sends, attachments and the Active switch. Thanks for watching."
+    }
+  ]
+}

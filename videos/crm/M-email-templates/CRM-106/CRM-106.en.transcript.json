@@ -1,0 +1,70 @@
+{
+  "id": "CRM-106",
+  "lang": "en",
+  "duration": 135.95,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 18.98,
+      "text": "This is the template editor. At the top are the name, slug and subject. Below, on the left, is the email written in MJML, and on the right, a live preview of it."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.64,
+      "end": 30.57,
+      "text": "MJML turns a few simple blocks into an email that looks right in every mail app, and the AI can write those blocks for you, so a good looking email takes minutes."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.22,
+      "end": 35.25,
+      "text": "Sales and operations people who write the emails sent to leads."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.9,
+      "end": 49.88,
+      "text": "Name is what your team sees. Slug is what the code uses, and it cannot be changed after the template is created. Subject can hold placeholders in double braces, which are filled in from the lead."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.53,
+      "end": 74.88,
+      "text": "MJML source is the email itself: sections, columns, text and buttons. Four tools sit above it. Format and tidy cleans up the code. Verify MJML checks it. Image library adds pictures. The last one writes with AI. Verify now says the MJML looks good."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 75.54,
+      "end": 97.38,
+      "text": "Create or update with AI opens a prompt box. Describe the email, then Apply asks the AI to write the MJML, using the CRM instructions, your theme and your brand images. The result lands in the editor for you to review before saving. We cancel here, so nothing is written."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 98.04,
+      "end": 106.6,
+      "text": "The preview follows the MJML. Save stays grey until you change something, and Back to templates returns to the list."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 108.46,
+      "end": 128.68,
+      "text": "With MCP, ask: generate a venue intro email. crm_generate_crm_email_mjml asks the AI to write the MJML and hands it back without saving it. crm_crm_email_template reads a template, and crm_update_crm_email_template saves the result."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 130.34,
+      "end": 135.05,
+      "text": "Next, variables and the preview. Thanks for watching."
+    }
+  ]
+}

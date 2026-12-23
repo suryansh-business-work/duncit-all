@@ -1,0 +1,70 @@
+{
+  "id": "CRM-099",
+  "lang": "hi",
+  "duration": 134.74,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 11.46,
+      "text": "Reminders आपके अपने reminders और lead follow-ups का calendar है, सब एक जगह।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.11,
+      "end": 18.25,
+      "text": "आप कोई follow-up या due call नहीं भूलते, क्योंकि देर वाले लाल रंग में अलग दिखते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 18.9,
+      "end": 22.58,
+      "text": "हर वह व्यक्ति जिसके पास leads हैं, हर सुबह।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.24,
+      "end": 51.66,
+      "text": "हर रंगीन pill एक reminder या follow-up है। लाल overdue है, amber जल्द due है, और हरा बाद का। पूरे हो चुके धूसर रंग में कटे हुए दिखते हैं। आज की तारीख़ highlight होती है, और plus more भीड़ वाले दिन के बाक़ी items खोलता है। किसी pill पर click कीजिए तो drawer खुलता है: title, due time, lead type, वह lead जिससे यह आया है, और उस तक जाने के लिए Open lead।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 52.31,
+      "end": 65.43,
+      "text": "Grid के ऊपर के buttons view बदलते हैं। Week सात दिन दिखाता है, Day एक दिन, Year पूरा साल, और Upcoming आगे जो बाक़ी है उसकी list। Month वापस ले आता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 72.74,
+      "end": 78.81,
+      "text": "Arrows पिछले या अगले period पर ले जाते हैं, और Today सीधे अभी पर लौटा देता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 91.99,
+      "end": 104.23,
+      "text": "Type calendar को venue leads या host leads तक सीमित करता है, और Status को pending या done तक। Filters सिर्फ़ वही बदलते हैं जो आप देखते हैं, कुछ edit नहीं होता।"
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 108.87,
+      "end": 125.48,
+      "text": "MCP में पूछिए: मेरे overdue reminders दिखाओ। crm_crm_reminders reminders की list देता है, और उसे तारीख़, pending या done, lead type, या एक lead से सीमित किया जा सकता है। यह सिर्फ़ पढ़ता है।"
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 127.15,
+      "end": 133.84,
+      "text": "अगले वीडियो में: reminders जोड़ना, edit करना और पूरा करना। धन्यवाद।"
+    }
+  ]
+}

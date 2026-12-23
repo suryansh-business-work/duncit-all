@@ -1,0 +1,17 @@
+वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट
+
+Duncit तीन तरह के इनवॉइस भेजता है, और हर एक का अपना टेम्पलेट पेज है: venue owner के लिए Venue Invoice, host के लिए Host Invoice और हर product seller के लिए Product Invoice। हर पेज में document heading, terms and conditions, footer note और ईमेल का covering note है। इस वीडियो में तीनों पेज दिखाए गए हैं। कुछ सेव नहीं किया गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:24 MCP से कैसे करें
+1:43 समापन
+
+MCP tools: finance_finance_settings (सिर्फ़ पढ़ना), finance_update_finance_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "Show the host invoice terms text. Do not change it."
+
+#Duncit #Finance #invoices #venueinvoice #hostinvoice #productinvoice #MCP

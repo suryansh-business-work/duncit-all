@@ -1,0 +1,17 @@
+सर्वे टैब: लीड सर्वे मैन्युअली भरें
+
+लीड का Survey टैब, Default Survey, Fill manually और Generate link के साथ। बटनों पर सिर्फ़ इशारा किया गया है; कोई सर्वे भरा या बनाया नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:19 कौन इस्तेमाल करता है
+0:23 आप क्या कर सकते हैं
+0:47 MCP से कैसे करें
+1:01 समापन
+
+MCP tools: onboarding_lead_survey (सिर्फ़ पढ़ना), onboarding_save_lead_survey_response (बदलाव)
+सैंपल प्रॉम्प्ट: "Show the survey answers of this lead."
+
+#Duncit #CRM #Survey #Fillmanually #onboarding #MCP

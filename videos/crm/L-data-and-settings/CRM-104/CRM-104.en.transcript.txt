@@ -1,0 +1,23 @@
+Dynamic Fields: order, active and where they show
+CRM-104 · EN
+
+[0:05] What it is
+Dynamic Fields are the extra questions the CRM adds to its lead forms. This page lists them: five today, for venue, host and ecomm leads.
+
+[0:17] Why it exists
+Teams can capture the details they need without waiting for a developer, and decide which kinds of lead are asked for them.
+
+[0:25] Who uses it
+CRM administrators and managers who shape the lead forms.
+
+[0:31] What you can do
+Each row shows the label, with its hint underneath, a Required badge if staff must fill it, the type such as text, long text or yes or no, and the lead types it applies to: venue, host or ecomm.
+To change the order, drag a row by its handle, or use the arrows. The order is saved as soon as you move it, so we only point at the arrows. The first field cannot move up, and the last cannot move down.
+The Active switch hides a field from the forms without deleting it, so you can bring it back later. It saves at once too, so we leave it as it is.
+The pencil opens the field in place to edit its label, type, hint and where it applies. The bin deletes the field, and asks first: values already on leads stay in the database but are no longer shown. We cancel both.
+
+[1:34] Do it with MCP
+With MCP, ask: move the Reels field up. crm_crm_dynamic_fields lists the fields. crm_reorder_crm_dynamic_fields changes the order, crm_update_crm_dynamic_field edits one, and crm_delete_crm_dynamic_field deletes one after you confirm.
+
+[1:57] Outro
+Next, email templates. Thanks for watching.

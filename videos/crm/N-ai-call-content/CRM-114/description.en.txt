@@ -1,0 +1,17 @@
+Workflow builder (1/2): nodes and palette
+
+The workflow builder has a palette of steps, a canvas and a side panel. See the six steps you can add (Say, Ask, Read data, Condition, Action and End), add them with a button, fill in what each one needs in the side panel, and fit the whole drawing into view.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:30 Who uses it
+0:36 What you can do
+2:01 Do it with MCP
+2:17 Outro
+
+MCP tools: crm_save_crm_call_workflow (writes)
+Sample prompt: "Save this workflow."
+
+#Duncit #CRM #AIcalls #dynamiccontent #workflowbuilder #nodes #MCP

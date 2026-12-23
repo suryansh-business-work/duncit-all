@@ -1,0 +1,17 @@
+Integration health checks
+
+The Health and validation tab shows how each channel is doing, and lets you run checks whenever you want.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:17 What it is used for
+0:20 What you can do
+1:07 Do it with MCP
+1:29 Outro
+
+MCP tools: onboarding_onboarding_integration_health (read-only), onboarding_validate_onboarding_integration (read-only), onboarding_run_onboarding_safe_tests (writes)
+Sample prompt: "Run an Onboarding integration health check and list any failing items."
+
+#Duncit #Onboarding #APIsIntegrations #health #validation #safetests

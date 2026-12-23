@@ -1,0 +1,49 @@
+{
+  "id": "FIN-059",
+  "lang": "en",
+  "duration": 125.34,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.32,
+      "text": "This is Default Deductions. It holds the global numbers that decide what Duncit keeps from each order, and how the rest is shared."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.97,
+      "end": 25.47,
+      "text": "Why does it exist? Fee and commission numbers must come from one place, so the screens, the invoices and the payouts all agree."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.13,
+      "end": 37.52,
+      "text": "Finance managers can change these, and a change affects every new order. Single hosts, venues and brands can have their own override in the Onboarding portal."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.18,
+      "end": 99.27,
+      "text": "The note at the top gives the order of things. The customer price includes GST, and GST comes out first. The platform fee comes off the rest. The venue gets its agreed amount from the remaining pool, and the host keeps what is left, after Duncit’s host commission. Platform fee is five percent. Host commission is ten percent. Venue commission is ten percent. Venue offer pricing has two switches that say if venue GST and Duncit commission are already inside the offered price, and it is saved with its own button. Product commission is five percent, up to fifty. Club admin cut is three percent, up to ten. Backout deduction, fifteen percent, is kept from a member’s refund when they back out of a paid pod. The Save Deductions button is for the sliders. We point at it, but do not press it."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 99.93,
+      "end": 115.98,
+      "text": "The MCP way: ask Claude for the current platform fee and commissions, without changing anything. It runs finance_finance_settings, read only. A change uses finance_update_finance_settings and needs your yes."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 117.65,
+      "end": 124.44,
+      "text": "Next, GST Registration: charging GST on or off. Thanks for watching."
+    }
+  ]
+}

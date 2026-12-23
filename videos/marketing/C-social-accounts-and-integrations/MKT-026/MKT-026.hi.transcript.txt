@@ -1,0 +1,21 @@
+Ideas: AI से post ideas बनाएँ
+MKT-026 · HI
+
+[0:05] यह क्या है
+Ideas, ideas का एक बैंक है। AI तैयार post ideas लिखता है, Duncit के लिए पहले जो चला उसके हिसाब से।
+
+[0:15] यह क्यों है
+क्यों? ताकि किसी को हफ़्ते भर के posts खाली पेज से शुरू न करने पड़ें।
+
+[0:21] कौन इस्तेमाल करता है
+Content टीम calendar plan करते समय इसे इस्तेमाल करती है।
+
+[0:26] आप क्या कर सकते हैं
+लिखें कि ideas किस बारे में हों, जैसे Bengaluru में monsoon indoor pods, networks चुनें, या कोई नहीं तो जिनसे आप connected हैं, और कितने। Generate ideas AI से पूछता है और credits खर्च करता है, इसलिए हम इसे यहाँ नहीं दबाते।
+Ideas New में आते हैं। Use this idea उसे भरकर composer खोलता है और Used में ले जाता है। Dismiss उसे हटा देता है, Restore वापस लाता है, और कोई idea delete भी हो सकता है। अभी यहाँ कोई idea नहीं है।
+
+[1:02] MCP से कैसे करें
+MCP से पूछिए: weekend pod launch के लिए Instagram के पाँच ideas दो। असिस्टेंट marketing_generate_social_ideas चलाता है, जो AI इस्तेमाल करता है, फिर marketing_social_ideas पढ़ता है। marketing_set_social_idea_status किसी idea को move करता है, और marketing_delete_social_idea आपसे confirm माँगता है।
+
+[1:27] समापन
+अगले वीडियो में Auto-replies: keyword DM, question और first-message rules। धन्यवाद।

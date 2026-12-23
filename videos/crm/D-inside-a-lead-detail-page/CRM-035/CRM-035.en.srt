@@ -1,0 +1,71 @@
+1
+00:00:05,852 --> 00:00:10,240
+The Survey tab holds a structured set of
+questions stored on the lead.
+
+2
+00:00:10,890 --> 00:00:13,227
+It is called Default Survey here.
+
+3
+00:00:14,025 --> 00:00:18,625
+Every lead gets the same questions,
+so the answers stay comparable.
+
+4
+00:00:19,421 --> 00:00:22,771
+Onboarding people who fill in answers
+during a call.
+
+5
+00:00:23,576 --> 00:00:28,019
+There are two buttons, Fill manually for a
+stepper you complete yourself,
+
+6
+00:00:28,039 --> 00:00:30,451
+and Generate link for a public link.
+
+7
+00:00:31,151 --> 00:00:33,014
+We only look at them here.
+
+8
+00:00:33,807 --> 00:00:36,820
+Below them is the list of generated
+surveys.
+
+9
+00:00:37,494 --> 00:00:41,424
+It is empty for this lead,
+and each row can be clicked later to fill
+
+10
+00:00:41,445 --> 00:00:42,407
+or edit.
+
+11
+00:00:43,082 --> 00:00:45,082
+Every generation is logged.
+
+12
+00:00:45,873 --> 00:00:50,886
+With MCP, onboarding_lead_survey reads the
+survey and its answers.
+
+13
+00:00:51,548 --> 00:00:56,915
+onboarding_save_lead_survey_response saves
+answers, follows the same rules as the
+
+14
+00:00:56,936 --> 00:00:59,098
+stepper and asks for a reason.
+
+15
+00:01:00,903 --> 00:01:03,553
+Next, the External Surveys tab.
+
+16
+00:01:04,216 --> 00:01:05,653
+Thanks for watching.

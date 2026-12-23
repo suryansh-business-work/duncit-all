@@ -1,0 +1,20 @@
+Food Menu Defaults: GST on venue food
+FIN-061 · EN
+
+[0:05] What it is
+This is Food Menu Defaults. Some venues take food orders by QR code. This page decides how GST meets their menu prices.
+
+[0:16] Why it exists
+Why does it exist? A venue can set its own GST, but it needs a sensible default until it does. The money is the venue’s. This only decides how its bill is split and printed.
+
+[0:31] Who uses it
+Finance managers change it. Analysts can read it.
+
+[0:37] What you can do
+GST on menu prices has two choices. Prices include GST means the menu price already holds the GST, and the bill does not change. GST added to prices means GST is charged on top of the discounted price. Then GST percent, a whole number from zero to twenty-eight. On invoices it appears as CGST and SGST, half each. Save stays off until you change something. The note at the top matters most. A change prices the next order only, and orders already placed keep the GST they were placed with. Every venue follows this, unless it sets its own. We point at Save, and never press it.
+
+[1:27] Do it with MCP
+The MCP way: ask Claude what the default GST on venue food is, and if it is inclusive. It runs finance_food_tax_defaults, read only. A change uses finance_update_food_tax_defaults and needs your yes.
+
+[1:45] Outro
+Next, Slack alerts: one channel per money event. Thanks for watching.

@@ -1,21 +1,21 @@
 # FINANCE portal: master video index
 
-40 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+51 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
-| A | Portal level: Tour and MCP track | 1 | 5 |
+| A | Portal level: Tour and MCP track | 5 | 5 |
 | B | Overview dashboards | 3 | 3 |
 | C | Pod settlements and payout cycles | 9 | 9 |
 | D | Payments | 8 | 8 |
 | E | Failed payments | 4 | 4 |
 | F | Cancellations and refunds | 4 | 5 |
 | G | Pod Shop and Ecomm | 2 | 2 |
-| H | Money Out (withdrawals, bank checks, send money, payroll) | 9 | 11 |
+| H | Money Out (withdrawals, bank checks, send money, payroll) | 11 | 11 |
 | I | Rented items | 0 | 3 |
-| J | Invoices | 0 | 2 |
+| J | Invoices | 2 | 2 |
 | K | Expenses | 0 | 6 |
-| L | Settings | 0 | 4 |
+| L | Settings | 3 | 4 |
 | M | Calculators | 0 | 2 |
 
 ## All videos
@@ -23,6 +23,10 @@
 | ID | Playlist | Title (EN) | Title (HI) | EN | HI |
 |---|---|---|---|---|---|
 | FIN-001 | A | Finance Portal tour: sign in, roles and the sidebar | फाइनेंस पोर्टल टूर: साइन इन, रोल और साइडबार | 2:23 | 2:32 |
+| FIN-002 | A | Finance MCP: connect Claude or ChatGPT to the Finance connector | Finance MCP: Claude या ChatGPT को Finance कनेक्टर से जोड़ें | 2:08 | 2:13 |
+| FIN-003 | A | Finance MCP safety: reason, confirmation and server permissions | Finance MCP सेफ़्टी: वजह, कन्फर्मेशन और सर्वर परमिशन | 2:06 | 2:14 |
+| FIN-004 | A | Finance MCP flagship 1: where did this pod’s money go? | Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया? | 2:06 | 2:14 |
+| FIN-005 | A | Finance MCP flagship 2: investigate a failed payment | Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच | 1:50 | 1:54 |
 | FIN-006 | B | Finance Dashboard: KPIs and layout | फाइनेंस डैशबोर्ड: KPI और लेआउट | 1:51 | 1:57 |
 | FIN-007 | B | Startup Dashboard: founder KPIs and date range | Startup Dashboard: फाउंडर KPI और डेट रेंज | 1:57 | 2:02 |
 | FIN-008 | B | Startup Dashboard: metric Info and Settings drawers | Startup Dashboard: मेट्रिक Info और Settings ड्रॉअर | 1:48 | 1:52 |
@@ -58,10 +62,17 @@
 | FIN-039 | H | Payout status: refresh, retry and reject | पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट | 1:41 | 1:45 |
 | FIN-040 | H | Withdrawal Logs | Withdrawal Logs | 1:28 | 1:33 |
 | FIN-041 | H | Withdrawal Settings: minimum balance per role | Withdrawal Settings: हर रोल का मिनिमम बैलेंस | 1:39 | 1:44 |
+| FIN-042 | H | Bank Verification: the Rs 1 check | Bank Verification: ₹1 चेक | 1:34 | 1:39 |
 | FIN-043 | H | Send Money part 1: choose the recipient and account | Send Money भाग 1: रिसीवर और अकाउंट चुनें | 1:47 | 1:51 |
 | FIN-044 | H | Send Money part 2: amount, reason and confirmation | Send Money भाग 2: रकम, वजह और कन्फर्मेशन | 1:48 | 1:51 |
 | FIN-045 | H | Send Money Logs: status and retry | Send Money Logs: स्टेटस और रिट्राई | 1:26 | 1:29 |
 | FIN-046 | H | Payroll part 1: runs, tabs and run detail | Payroll भाग 1: रन, टैब और रन डिटेल | 1:33 | 1:40 |
+| FIN-047 | H | Payroll part 2: release, send back and pay held | Payroll भाग 2: रिलीज़, send back और pay held | 1:34 | 1:36 |
+| FIN-051 | J | Business Identity and the live invoice preview | बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू | 2:00 | 2:03 |
+| FIN-052 | J | Venue, Host and Product invoice templates | वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट | 1:45 | 1:49 |
+| FIN-059 | L | Default Deductions: platform fee and commissions | Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन | 2:05 | 2:10 |
+| FIN-060 | L | GST Registration: charging GST on or off | GST Registration: GST चार्ज करना या नहीं | 1:52 | 1:53 |
+| FIN-061 | L | Food Menu Defaults: GST on venue food | Food Menu Defaults: वेन्यू फ़ूड पर GST | 1:53 | 2:01 |
 
 ## What is covered where (all playlists)
 
@@ -74,6 +85,26 @@
 | Dashboard cards and the twelve sidebar groups | FIN-001 | 1:08 |
 | Profile and access roles | FIN-001 | 1:37 |
 | MCP: who am I and what can I do in Finance (mcp_whoami) | FIN-001 | 1:47 |
+| What the Finance connector is | FIN-002 | 0:05 |
+| Why use it | FIN-002 | 0:20 |
+| Who can connect | FIN-002 | 0:34 |
+| Find the URL, sign in, choose the access | FIN-002 | 0:44 |
+| MCP: mcp_whoami, mcp_search_tools | FIN-002 | 1:42 |
+| The three guards | FIN-003 | 0:05 |
+| Why an AI must not move money alone | FIN-003 | 0:20 |
+| Every Finance user | FIN-003 | 0:31 |
+| Reading the activity log and the guards | FIN-003 | 0:37 |
+| MCP: the refusal | FIN-003 | 1:32 |
+| One question, five rows | FIN-004 | 0:05 |
+| Why ask instead of opening pages | FIN-004 | 0:17 |
+| Managers and analysts | FIN-004 | 0:29 |
+| Compare the answer with the portal | FIN-004 | 0:37 |
+| MCP: pods_money_split | FIN-004 | 1:37 |
+| An AI-led review of a failed checkout | FIN-005 | 0:05 |
+| Why evidence first | FIN-005 | 0:15 |
+| Finance managers | FIN-005 | 0:25 |
+| Ask, read, preview and stop | FIN-005 | 0:31 |
+| MCP: failed payment tools | FIN-005 | 1:14 |
 | What the Finance Dashboard is | FIN-006 | 0:06 |
 | Why one glance at money health matters | FIN-006 | 0:17 |
 | Who checks the Dashboard | FIN-006 | 0:28 |
@@ -253,6 +284,11 @@
 | Finance managers | FIN-041 | 0:31 |
 | One role at a time | FIN-041 | 0:37 |
 | MCP: finance_withdrawal_minimums | FIN-041 | 1:15 |
+| The one rupee check | FIN-042 | 0:05 |
+| Why test before paying | FIN-042 | 0:14 |
+| Finance and support | FIN-042 | 0:27 |
+| The columns and an empty list | FIN-042 | 0:33 |
+| MCP: finance_bank_checks_table | FIN-042 | 1:11 |
 | Pay a person by hand | FIN-043 | 0:05 |
 | Why a manual route exists | FIN-043 | 0:22 |
 | Finance managers only | FIN-043 | 0:34 |
@@ -273,3 +309,33 @@
 | Finance managers release | FIN-046 | 0:30 |
 | Tabs, columns and the run detail | FIN-046 | 0:36 |
 | MCP: finance_payroll_runs | FIN-046 | 1:10 |
+| Three actions on a run | FIN-047 | 0:05 |
+| Why release is a separate step | FIN-047 | 0:13 |
+| Finance managers only | FIN-047 | 0:23 |
+| Release, send back and pay held | FIN-047 | 0:32 |
+| MCP: finance_release_payroll | FIN-047 | 1:15 |
+| The identity on every invoice | FIN-051 | 0:05 |
+| Why one place | FIN-051 | 0:17 |
+| Finance managers | FIN-051 | 0:32 |
+| Fields and the live preview | FIN-051 | 0:38 |
+| MCP: finance_finance_settings | FIN-051 | 1:29 |
+| One template page per invoice | FIN-052 | 0:05 |
+| Why separate wording | FIN-052 | 0:17 |
+| Finance managers | FIN-052 | 0:28 |
+| The four fields on each page | FIN-052 | 0:33 |
+| MCP: finance_finance_settings | FIN-052 | 1:22 |
+| The defaults for every new order | FIN-059 | 0:05 |
+| Why one source of numbers | FIN-059 | 0:15 |
+| Finance managers, with care | FIN-059 | 0:26 |
+| Walk down the cards | FIN-059 | 0:38 |
+| MCP: finance_finance_settings | FIN-059 | 1:39 |
+| The GST switch | FIN-060 | 0:05 |
+| No GST while unregistered | FIN-060 | 0:15 |
+| Finance managers with the CA | FIN-060 | 0:29 |
+| Switch, GSTIN and rate | FIN-060 | 0:35 |
+| MCP: finance_gst_registration | FIN-060 | 1:25 |
+| Default tax on venue food | FIN-061 | 0:05 |
+| Why a default | FIN-061 | 0:17 |
+| Finance managers | FIN-061 | 0:32 |
+| Included or added, and the rate | FIN-061 | 0:37 |
+| MCP: finance_food_tax_defaults | FIN-061 | 1:27 |

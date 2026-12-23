@@ -1,0 +1,184 @@
+{
+  "id": "CRM-110",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "ईमेल टेम्पलेट"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "हर CRM email के colours, fonts और shape एक जगह तय कीजिए।",
+  "covers": [
+    {
+      "topic": "Email settings, Theme tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Colours: brand, text, surfaces",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Live preview: desktop और phone",
+      "start": 58.5,
+      "time": "0:58",
+      "seg": "s05"
+    },
+    {
+      "topic": "Typography, spacing और shape",
+      "start": 73.1,
+      "time": "1:13",
+      "seg": "s06"
+    },
+    {
+      "topic": "Light और dark mode",
+      "start": 92.6,
+      "time": "1:32",
+      "seg": "s07"
+    },
+    {
+      "topic": "Save theme और Use Duncit defaults",
+      "start": 108.1,
+      "time": "1:48",
+      "seg": "s08"
+    },
+    {
+      "topic": "MCP: theme पढ़ना, preview, update, reset",
+      "start": 122.6,
+      "time": "2:02",
+      "seg": "s09"
+    }
+  ],
+  "duration_seconds": 152.97,
+  "title": "ईमेल सेटिंग: थीम",
+  "description": "Theme Configuration tab तय करता है कि हर CRM email कैसा दिखे: brand, text और surface colours, fonts और text size, side padding और corners, और dark version उन mail apps के लिए जो उसे दिखाते हैं। Live preview आपके बदलाव के साथ बदलता है।",
+  "labels": [
+    "CRM",
+    "email templates",
+    "email settings",
+    "theme",
+    "dark mode",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.62,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 31.87,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.19,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 122.27,
+      "time": "2:02",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 147.17,
+      "time": "2:27",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_email_settings",
+      "mode": "R"
+    },
+    {
+      "name": "crm_render_crm_email_theme_preview",
+      "mode": "R"
+    },
+    {
+      "name": "crm_update_crm_email_theme",
+      "mode": "W"
+    },
+    {
+      "name": "crm_reset_crm_email_theme",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Preview the email theme.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-110.hi.1080p.mp4",
+    "CRM-110.hi.720p.mp4",
+    "CRM-110.hi.480p.mp4",
+    "CRM-110.hi.360p.mp4",
+    "CRM-110.hi.srt",
+    "CRM-110.hi.vtt",
+    "CRM-110.hi.transcript.txt",
+    "CRM-110.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-110.hi.1080p.mp4",
+      "bytes": 23765507
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-110.hi.720p.mp4",
+      "bytes": 10677638
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-110.hi.480p.mp4",
+      "bytes": 5861627
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-110.hi.360p.mp4",
+      "bytes": 3728781
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The theme on production is still the Duncit defaults (it has never been saved). Nothing was changed: the colour boxes, sliders and mode choice were only pointed at, and Save theme and Use Duncit defaults were only hovered. The desktop and phone buttons only change the preview."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:07:59.682Z",
+  "playlist_dir": "M-email-templates"
+}

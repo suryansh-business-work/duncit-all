@@ -985,6 +985,201 @@
    }
   },
   {
+   "id": "FIN-042",
+   "playlist": "H",
+   "order": 6,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-042",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Bank Verification: the Rs 1 check",
+    "hi": "Bank Verification: ₹1 चेक"
+   },
+   "duration_seconds": {
+    "en": 94.3,
+    "hi": 99.13
+   },
+   "summary": {
+    "en": "Before a person is paid, a one rupee check is sent to their bank account or UPI ID to confirm the account works and the name matches. This video explains the Bank Verification list: Checked on, For, Record, Holder name entered, Name at the bank, Method, Account and Result. The list is empty on production because bank checks are not set up.",
+    "hi": "किसी को पैसा देने से पहले उसके बैंक अकाउंट या UPI ID पर एक रुपये का चेक भेजा जाता है, ताकि पता चले कि अकाउंट चलता है और नाम मिलता है। इस वीडियो में Bank Verification लिस्ट समझाई गई है: Checked on, For, Record, Holder name entered, Name at the bank, Method, Account और Result। Production पर लिस्ट ख़ाली है क्योंकि bank checks सेट नहीं हैं।"
+   },
+   "tags": [
+    "Finance",
+    "bank verification",
+    "Rs 1 check",
+    "payout",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_bank_checks_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_bank_check",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.47,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.64,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.59,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 71.37,
+      "time": "1:11",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.4,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.36,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.52,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.82,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.72,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91.5,
+      "time": "1:31",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The one rupee check",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why test before paying",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance and support",
+      "start": 27.9,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "The columns and an empty list",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_bank_checks_table",
+      "start": 71.7,
+      "time": "1:11",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "एक रुपये का चेक",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "भुगतान से पहले जाँच क्यों",
+      "start": 14.7,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance और support",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "कॉलम और ख़ाली लिस्ट",
+      "start": 35.1,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_bank_checks_table",
+      "start": 75,
+      "time": "1:15",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "FIN-043",
    "playlist": "H",
    "order": 7,
@@ -1756,6 +1951,202 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "FIN-047",
+   "playlist": "H",
+   "order": 11,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-047",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payroll part 2: release, send back and pay held",
+    "hi": "Payroll भाग 2: रिलीज़, send back और pay held"
+   },
+   "duration_seconds": {
+    "en": 94.6,
+    "hi": 96.5
+   },
+   "summary": {
+    "en": "A finance manager can release an approved payroll run so it is paid through RazorpayX, send it back to HR with a reason, or pay a held individual. This video explains the three actions and their rules. Nothing was released on the live portal; no payroll run exists to act on.",
+    "hi": "Finance manager किसी approved payroll रन को रिलीज़ कर सकता है ताकि उसका भुगतान RazorpayX से हो, उसे कारण के साथ HR को वापस भेज सकता है, या किसी रोके गए व्यक्ति का भुगतान कर सकता है। इस वीडियो में तीनों एक्शन और उनके नियम समझाए गए हैं। लाइव पोर्टल पर कुछ रिलीज़ नहीं हुआ; कोई payroll रन था ही नहीं।"
+   },
+   "tags": [
+    "Finance",
+    "payroll",
+    "release",
+    "send back",
+    "pay held",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payroll_runs",
+     "mode": "R"
+    },
+    {
+     "name": "finance_release_payroll",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.21,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.39,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.56,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.81,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.89,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.01,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.54,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.86,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.63,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 89.82,
+      "time": "1:29",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Three actions on a run",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why release is a separate step",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers only",
+      "start": 23.7,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Release, send back and pay held",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_release_payroll",
+      "start": 75.1,
+      "time": "1:15",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "रन पर तीन एक्शन",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "रिलीज़ अलग चरण क्यों",
+      "start": 13.3,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "सिर्फ़ finance manager",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Release, send back और pay held",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_release_payroll",
+      "start": 74.9,
+      "time": "1:14",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -2260,6 +2651,106 @@
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   },
   {
+   "topic": "The one rupee check",
+   "language": "en",
+   "video": "FIN-042",
+   "title": "Bank Verification: the Rs 1 check",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why test before paying",
+   "language": "en",
+   "video": "FIN-042",
+   "title": "Bank Verification: the Rs 1 check",
+   "start": 14.8,
+   "time": "0:14",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance and support",
+   "language": "en",
+   "video": "FIN-042",
+   "title": "Bank Verification: the Rs 1 check",
+   "start": 27.9,
+   "time": "0:27",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The columns and an empty list",
+   "language": "en",
+   "video": "FIN-042",
+   "title": "Bank Verification: the Rs 1 check",
+   "start": 33.9,
+   "time": "0:33",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_bank_checks_table",
+   "language": "en",
+   "video": "FIN-042",
+   "title": "Bank Verification: the Rs 1 check",
+   "start": 71.7,
+   "time": "1:11",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "एक रुपये का चेक",
+   "language": "hi",
+   "video": "FIN-042",
+   "title": "Bank Verification: ₹1 चेक",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "भुगतान से पहले जाँच क्यों",
+   "language": "hi",
+   "video": "FIN-042",
+   "title": "Bank Verification: ₹1 चेक",
+   "start": 14.7,
+   "time": "0:14",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance और support",
+   "language": "hi",
+   "video": "FIN-042",
+   "title": "Bank Verification: ₹1 चेक",
+   "start": 27.8,
+   "time": "0:27",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "कॉलम और ख़ाली लिस्ट",
+   "language": "hi",
+   "video": "FIN-042",
+   "title": "Bank Verification: ₹1 चेक",
+   "start": 35.1,
+   "time": "0:35",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_bank_checks_table",
+   "language": "hi",
+   "video": "FIN-042",
+   "title": "Bank Verification: ₹1 चेक",
+   "start": 75,
+   "time": "1:15",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
    "topic": "Pay a person by hand",
    "language": "en",
    "video": "FIN-043",
@@ -2656,6 +3147,106 @@
    "title": "Payroll भाग 1: रन, टैब और रन डिटेल",
    "start": 75.3,
    "time": "1:15",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Three actions on a run",
+   "language": "en",
+   "video": "FIN-047",
+   "title": "Payroll part 2: release, send back and pay held",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why release is a separate step",
+   "language": "en",
+   "video": "FIN-047",
+   "title": "Payroll part 2: release, send back and pay held",
+   "start": 13.5,
+   "time": "0:13",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers only",
+   "language": "en",
+   "video": "FIN-047",
+   "title": "Payroll part 2: release, send back and pay held",
+   "start": 23.7,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Release, send back and pay held",
+   "language": "en",
+   "video": "FIN-047",
+   "title": "Payroll part 2: release, send back and pay held",
+   "start": 32.9,
+   "time": "0:32",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_release_payroll",
+   "language": "en",
+   "video": "FIN-047",
+   "title": "Payroll part 2: release, send back and pay held",
+   "start": 75.1,
+   "time": "1:15",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "रन पर तीन एक्शन",
+   "language": "hi",
+   "video": "FIN-047",
+   "title": "Payroll भाग 2: रिलीज़, send back और pay held",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "रिलीज़ अलग चरण क्यों",
+   "language": "hi",
+   "video": "FIN-047",
+   "title": "Payroll भाग 2: रिलीज़, send back और pay held",
+   "start": 13.3,
+   "time": "0:13",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "सिर्फ़ finance manager",
+   "language": "hi",
+   "video": "FIN-047",
+   "title": "Payroll भाग 2: रिलीज़, send back और pay held",
+   "start": 22.8,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Release, send back और pay held",
+   "language": "hi",
+   "video": "FIN-047",
+   "title": "Payroll भाग 2: रिलीज़, send back और pay held",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_release_payroll",
+   "language": "hi",
+   "video": "FIN-047",
+   "title": "Payroll भाग 2: रिलीज़, send back और pay held",
+   "start": 74.9,
+   "time": "1:14",
    "playlist": "H",
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   }

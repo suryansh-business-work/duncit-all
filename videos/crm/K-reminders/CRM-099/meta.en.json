@@ -1,0 +1,164 @@
+{
+  "id": "CRM-099",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "K",
+    "name": "Reminders"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "See every follow-up on one calendar.",
+  "covers": [
+    {
+      "topic": "The Reminders calendar",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Colours and the day cells",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "Day, Week, Month, Year, Upcoming",
+      "start": 48.7,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "Previous, Next and Today",
+      "start": 69.2,
+      "time": "1:09",
+      "seg": "s06"
+    },
+    {
+      "topic": "Type and Status filters",
+      "start": 88.4,
+      "time": "1:28",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: list reminders",
+      "start": 105.3,
+      "time": "1:45",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 129.8,
+  "title": "Reminders calendar: views and filters",
+  "description": "The Reminders page is a calendar of your reminders and lead follow-ups. Colours show what is overdue, due soon or later. Switch between Day, Week, Month, Year and Upcoming, move through time, and filter by lead type and status.",
+  "labels": [
+    "CRM",
+    "reminders",
+    "calendar",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.04,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 18.43,
+      "time": "0:18",
+      "title": "Who uses it"
+    },
+    {
+      "start": 22.2,
+      "time": "0:22",
+      "title": "What you can do"
+    },
+    {
+      "start": 105,
+      "time": "1:45",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 122.65,
+      "time": "2:02",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_reminders",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show my overdue reminders.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-099.en.1080p.mp4",
+    "CRM-099.en.720p.mp4",
+    "CRM-099.en.480p.mp4",
+    "CRM-099.en.360p.mp4",
+    "CRM-099.en.srt",
+    "CRM-099.en.vtt",
+    "CRM-099.en.transcript.txt",
+    "CRM-099.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-099.en.1080p.mp4",
+      "bytes": 13269677
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-099.en.720p.mp4",
+      "bytes": 6450139
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-099.en.480p.mp4",
+      "bytes": 3765610
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-099.en.360p.mp4",
+      "bytes": 2487888
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "This is the real production calendar with real follow-ups, only viewed. Only views, dates and filters were changed on screen; no reminder was added, edited, marked done or deleted."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:27:21.945Z",
+  "playlist_dir": "K-reminders"
+}

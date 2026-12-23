@@ -1,0 +1,22 @@
+Connect Admin to Claude or ChatGPT (MCP setup)
+ADM-002 · EN
+
+[0:05] What it is
+MCP lets an AI assistant such as Claude or ChatGPT do Admin work for you, from a chat, as you. This Guide page in the Duncit MCP portal shows how to connect one.
+
+[0:19] Why it exists
+Why use it? The assistant has your own permissions, and every call lands in the same history and audit log as the console. It is faster for lookups and for repeated edits.
+
+[0:33] Who uses it
+Admins who prefer plain language use it. You need the MCP user role. Super Admins pass automatically.
+
+[0:42] What you can do
+Add a custom connector with the Admin URL, or use the gateway URL to reach every console you have. In Claude, open Settings, then Connectors, add a custom connector, paste the URL, choose Connect and sign in with your normal console login. ChatGPT has the same steps in its own tab.
+The Connect page lists the exact URL for every console. The Admin row shows its URL, its tool count and a copy button. When the AI app asks, choose read only or read and write.
+The Connections page lists every connected app, who connected it and when it was last used. Remove an app any time with Revoke.
+
+[1:29] Do it with MCP
+Your first prompt: list the tools you have on the Admin connector, grouped by category. The assistant calls mcp whoami, mcp list tools and mcp search tools. All three only read.
+
+[1:46] Outro
+Thanks for watching.

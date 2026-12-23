@@ -1,0 +1,178 @@
+{
+  "id": "ONB-005",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal basics and MCP track"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "Strategic Onboarding as one prompt: pick the right address, find the CRM leads and onboarded partners already near an anchor, and save a shortlist. You see the Strategic Onboarding page and the tools the assistant calls, with their read and write labels.",
+  "covers": [
+    {
+      "topic": "Strategic Onboarding page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: CRM, partners and Maps only, no new leads",
+      "start": 17,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Anchors; centre; nearby records",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Measure distance; save a shortlist",
+      "start": 53.2,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: strategic_list_anchors, strategic_resolve_mapping_centre, strategic_find_nearby_records, strategic_get_mapping_results, strategic_save_shortlist",
+      "start": 66.5,
+      "time": "1:06",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 95.23,
+  "title": "MCP flagship 2: who do we already have near a host or venue",
+  "description": "Strategic Onboarding as one prompt: pick the right address, find the CRM leads and onboarded partners already near an anchor, and save a shortlist. You see the Strategic Onboarding page and the tools the assistant calls, with their read and write labels.",
+  "labels": [
+    "Onboarding",
+    "MCP",
+    "flagship",
+    "Strategic Onboarding",
+    "nearby mapping",
+    "shortlist"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.7,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.48,
+      "time": "0:28",
+      "title": "What it is used for"
+    },
+    {
+      "start": 34.36,
+      "time": "0:34",
+      "title": "What you can do"
+    },
+    {
+      "start": 66.21,
+      "time": "1:06",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 90.34,
+      "time": "1:30",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "strategic_list_anchors",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_resolve_mapping_centre",
+      "mode": "W"
+    },
+    {
+      "name": "strategic_find_nearby_records",
+      "mode": "W"
+    },
+    {
+      "name": "strategic_get_mapping_results",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_save_shortlist",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "For host 'Demo Host', find CRM leads and partners within 3 km, show the 5 nearest and save them as a shortlist.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-005.en.1080p.mp4",
+    "ONB-005.en.720p.mp4",
+    "ONB-005.en.480p.mp4",
+    "ONB-005.en.360p.mp4",
+    "ONB-005.en.srt",
+    "ONB-005.en.vtt",
+    "ONB-005.en.transcript.txt",
+    "ONB-005.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-005.en.1080p.mp4",
+      "bytes": 12559342
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-005.en.720p.mp4",
+      "bytes": 6030470
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-005.en.480p.mp4",
+      "bytes": 3393879
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-005.en.360p.mp4",
+      "bytes": 2209971
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T16:51:04.671Z",
+  "playlist_dir": "A-portal-basics-and-mcp-track",
+  "needs_decision": "No nearby list or shortlist was made: those save records on a real anchor. The page is shown as it is and the prompt is described."
+}

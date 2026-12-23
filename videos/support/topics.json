@@ -1762,6 +1762,366 @@
    "playlist_name": "Chat with Us"
   },
   {
+   "topic": "Chat panel with the microphone button",
+   "language": "en",
+   "video": "SUP-020",
+   "title": "Voice dictation in chat",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: faster than typing, hands free",
+   "language": "en",
+   "video": "SUP-020",
+   "title": "Voice dictation in chat",
+   "start": 14.8,
+   "time": "0:14",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-020",
+   "title": "Voice dictation in chat",
+   "start": 21.4,
+   "time": "0:21",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Allow the microphone; press and speak",
+   "language": "en",
+   "video": "SUP-020",
+   "title": "Voice dictation in chat",
+   "start": 26.6,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Auto send on pause; stop with the microphone",
+   "language": "en",
+   "video": "SUP-020",
+   "title": "Voice dictation in chat",
+   "start": 41.9,
+   "time": "0:41",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: no tool for this feature",
+   "language": "en",
+   "video": "SUP-020",
+   "title": "Voice dictation in chat",
+   "start": 57.1,
+   "time": "0:57",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Chat panel with the microphone button",
+   "language": "hi",
+   "video": "SUP-020",
+   "title": "Chat में voice dictation",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: faster than typing, hands free",
+   "language": "hi",
+   "video": "SUP-020",
+   "title": "Chat में voice dictation",
+   "start": 14.5,
+   "time": "0:14",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-020",
+   "title": "Chat में voice dictation",
+   "start": 21.4,
+   "time": "0:21",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Allow the microphone; press and speak",
+   "language": "hi",
+   "video": "SUP-020",
+   "title": "Chat में voice dictation",
+   "start": 27.3,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Auto send on pause; stop with the microphone",
+   "language": "hi",
+   "video": "SUP-020",
+   "title": "Chat में voice dictation",
+   "start": 43.3,
+   "time": "0:43",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+   "language": "hi",
+   "video": "SUP-020",
+   "title": "Chat में voice dictation",
+   "start": 59.8,
+   "time": "0:59",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Resolved tab with finished chats",
+   "language": "en",
+   "video": "SUP-021",
+   "title": "Resolve and re-open a chat; feedback and transcript",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: rating and a record",
+   "language": "en",
+   "video": "SUP-021",
+   "title": "Resolve and re-open a chat; feedback and transcript",
+   "start": 15,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-021",
+   "title": "Resolve and re-open a chat; feedback and transcript",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Resolve with confirmation; feedback panel; Re-open",
+   "language": "en",
+   "video": "SUP-021",
+   "title": "Resolve and re-open a chat; feedback and transcript",
+   "start": 31,
+   "time": "0:30",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Transcript: download .txt, .docx, or email",
+   "language": "en",
+   "video": "SUP-021",
+   "title": "Resolve and re-open a chat; feedback and transcript",
+   "start": 48.4,
+   "time": "0:48",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_resolve_support_chat, support_close_support_chat, support_reopen_support_chat, support_support_chat_transcript, support_email_support_chat_transcript",
+   "language": "en",
+   "video": "SUP-021",
+   "title": "Resolve and re-open a chat; feedback and transcript",
+   "start": 63.9,
+   "time": "1:03",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Resolved tab with finished chats",
+   "language": "hi",
+   "video": "SUP-021",
+   "title": "Chat resolve और re-open; feedback और transcript",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: rating and a record",
+   "language": "hi",
+   "video": "SUP-021",
+   "title": "Chat resolve और re-open; feedback और transcript",
+   "start": 16,
+   "time": "0:16",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-021",
+   "title": "Chat resolve और re-open; feedback और transcript",
+   "start": 24.3,
+   "time": "0:24",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Resolve with confirmation; feedback panel; Re-open",
+   "language": "hi",
+   "video": "SUP-021",
+   "title": "Chat resolve और re-open; feedback और transcript",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Transcript: download .txt, .docx, or email",
+   "language": "hi",
+   "video": "SUP-021",
+   "title": "Chat resolve और re-open; feedback और transcript",
+   "start": 50,
+   "time": "0:49",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_resolve_support_chat, support_close_support_chat, support_reopen_support_chat, support_support_chat_transcript, support_email_support_chat_transcript",
+   "language": "hi",
+   "video": "SUP-021",
+   "title": "Chat resolve और re-open; feedback और transcript",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Create user account dialog",
+   "language": "en",
+   "video": "SUP-022",
+   "title": "Create an account for a caller",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: help a caller without an account",
+   "language": "en",
+   "video": "SUP-022",
+   "title": "Create an account for a caller",
+   "start": 15.7,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-022",
+   "title": "Create an account for a caller",
+   "start": 25.7,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Fields and the temporary password rule",
+   "language": "en",
+   "video": "SUP-022",
+   "title": "Create an account for a caller",
+   "start": 31.3,
+   "time": "0:31",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Create account disabled until valid; duplicate error; Close",
+   "language": "en",
+   "video": "SUP-022",
+   "title": "Create an account for a caller",
+   "start": 45.7,
+   "time": "0:45",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_support_create_user",
+   "language": "en",
+   "video": "SUP-022",
+   "title": "Create an account for a caller",
+   "start": 61.7,
+   "time": "1:01",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Create user account dialog",
+   "language": "hi",
+   "video": "SUP-022",
+   "title": "Caller के लिए account बनाना",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: help a caller without an account",
+   "language": "hi",
+   "video": "SUP-022",
+   "title": "Caller के लिए account बनाना",
+   "start": 15.1,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-022",
+   "title": "Caller के लिए account बनाना",
+   "start": 25.8,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Fields and the temporary password rule",
+   "language": "hi",
+   "video": "SUP-022",
+   "title": "Caller के लिए account बनाना",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Create account disabled until valid; duplicate error; Close",
+   "language": "hi",
+   "video": "SUP-022",
+   "title": "Caller के लिए account बनाना",
+   "start": 46.2,
+   "time": "0:46",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_support_create_user",
+   "language": "hi",
+   "video": "SUP-022",
+   "title": "Caller के लिए account बनाना",
+   "start": 62.7,
+   "time": "1:02",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
    "topic": "App FAQs page and its banner",
    "language": "en",
    "video": "SUP-023",

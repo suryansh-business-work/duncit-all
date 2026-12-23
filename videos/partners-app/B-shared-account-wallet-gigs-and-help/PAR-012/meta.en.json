@@ -1,0 +1,175 @@
+{
+  "id": "PAR-012",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "B",
+    "name": "Shared: account, wallet, gigs and help"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "The partner Wallet: available balance, the minimum before you can withdraw, the payout cycle, and how a withdrawal to a verified bank account or UPI works.",
+  "covers": [
+    {
+      "topic": "What the Wallet is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: earnings wait here",
+      "start": 15,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: every earning partner",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Balance card and the withdrawal minimum",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Payout cycle",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "Withdraw to a verified account",
+      "start": 49.8,
+      "time": "0:49",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: finance_my_wallet, finance_request_withdrawal, finance_set_my_payout_cycle",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 91.27,
+  "title": "Wallet: balance, payout cycle and withdrawal",
+  "description": "The partner Wallet: available balance, the minimum before you can withdraw, the payout cycle, and how a withdrawal to a verified bank account or UPI works.",
+  "labels": [
+    "Partners App",
+    "wallet",
+    "withdrawal",
+    "payout cycle",
+    "finance"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.73,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.3,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.85,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 65.41,
+      "time": "1:05",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 86.38,
+      "time": "1:26",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_my_wallet",
+      "mode": "R"
+    },
+    {
+      "name": "finance_request_withdrawal",
+      "mode": "W+C"
+    },
+    {
+      "name": "finance_set_my_payout_cycle",
+      "mode": "W+C"
+    }
+  ],
+  "mcp_sample_prompt": "How much can I withdraw right now?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "PAR-012.en.1080p.mp4",
+    "PAR-012.en.720p.mp4",
+    "PAR-012.en.480p.mp4",
+    "PAR-012.en.360p.mp4",
+    "PAR-012.en.srt",
+    "PAR-012.en.vtt",
+    "PAR-012.en.transcript.txt",
+    "PAR-012.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-012.en.1080p.mp4",
+      "bytes": 11076685
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-012.en.720p.mp4",
+      "bytes": 5209125
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-012.en.480p.mp4",
+      "bytes": 2969709
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-012.en.360p.mp4",
+      "bytes": 1924834
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T13:51:11.639Z",
+  "playlist_dir": "B-shared-account-wallet-gigs-and-help",
+  "needs_decision": "The Withdraw dialog was not opened: the recording account balance is below the minimum, and changing the payout cycle or withdrawing is a money write that is never done on production."
+}

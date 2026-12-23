@@ -1,0 +1,17 @@
+सर्विसेज़ ऑफर्ड कैटलॉग
+
+Services Offered उन services का catalogue है जो Super Category, Category और Sub Category के नीचे रखी जाती हैं। हर lead form अपने lead type के लिए चालू titles दिखाता है। यह वीडियो Add Service Offered form दिखाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:46 MCP से कैसे करें
+2:13 समापन
+
+MCP tools: crm_crm_services_offered (सिर्फ़ पढ़ना), crm_create_crm_services_offered (बदलाव), crm_update_crm_service_offered (बदलाव), crm_delete_crm_service_offered (बदलाव)
+सैंपल प्रॉम्प्ट: "Add the service Catering for venue leads."
+
+#Duncit #CRM #servicesoffered #data #MCP

@@ -1,0 +1,17 @@
+रिमाइंडर कैलेंडर: व्यू और फ़िल्टर
+
+Reminders पेज आपके reminders और lead follow-ups का calendar है। रंग बताते हैं कि क्या overdue है, जल्द due है या बाद में। Day, Week, Month, Year और Upcoming के बीच बदलिए, समय में आगे-पीछे जाइए, और lead type व status से filter कीजिए।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:11 यह क्यों है
+0:18 कौन इस्तेमाल करता है
+0:22 आप क्या कर सकते हैं
+1:48 MCP से कैसे करें
+2:06 समापन
+
+MCP tools: crm_crm_reminders (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show my overdue reminders."
+
+#Duncit #CRM #reminders #calendar #MCP

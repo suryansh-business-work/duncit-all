@@ -1,0 +1,171 @@
+{
+  "id": "ADM-005",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal tour and MCP track"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "A write prompt that adds one role to one user and waits for your confirmation. You see the Access tab and the Manage Roles dialog (opened, never saved), then how the assistant finds the user and the role key, shows what will change, waits for your yes, and leaves a reason in the change log.",
+  "covers": [
+    {
+      "topic": "The Access tab: where roles live",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: ask first, reason, change log",
+      "start": 18.7,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who gives roles",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Manage Roles dialog, closed without saving",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "The assistant waits for your yes",
+      "start": 52.4,
+      "time": "0:52",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_user, users_roles, users_add_user_role",
+      "start": 69.3,
+      "time": "1:09",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 95.53,
+  "title": "MCP in practice 2: give a role safely, with your yes",
+  "description": "A write prompt that adds one role to one user and waits for your confirmation. You see the Access tab and the Manage Roles dialog (opened, never saved), then how the assistant finds the user and the role key, shows what will change, waits for your yes, and leaves a reason in the change log.",
+  "labels": [
+    "Admin",
+    "MCP",
+    "roles",
+    "access",
+    "confirmation",
+    "write"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.41,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 29.81,
+      "time": "0:29",
+      "title": "Who uses it"
+    },
+    {
+      "start": 38.32,
+      "time": "0:38",
+      "title": "What you can do"
+    },
+    {
+      "start": 69,
+      "time": "1:08",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 90.65,
+      "time": "1:30",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_user",
+      "mode": "R"
+    },
+    {
+      "name": "users_roles",
+      "mode": "R"
+    },
+    {
+      "name": "users_add_user_role",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add the SUPPORT_USER role to dummy.user@example.com. Show me what will change and wait for my yes.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-005.en.1080p.mp4",
+    "ADM-005.en.720p.mp4",
+    "ADM-005.en.480p.mp4",
+    "ADM-005.en.360p.mp4",
+    "ADM-005.en.srt",
+    "ADM-005.en.vtt",
+    "ADM-005.en.transcript.txt",
+    "ADM-005.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-005.en.1080p.mp4",
+      "bytes": 13702133
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-005.en.720p.mp4",
+      "bytes": 6331613
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-005.en.480p.mp4",
+      "bytes": 3347156
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-005.en.360p.mp4",
+      "bytes": 2098491
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:22:49.049Z",
+  "playlist_dir": "A-portal-tour-and-mcp-track",
+  "needs_decision": "The Manage Roles dialog is opened and closed without saving: giving a role to a real person is never done on screen. The MCP write (users_add_user_role) is explained on the MCP card with a dummy address and is not called. Owner decision: users_add_user_role asks for confirmation, but users_update_user and users_create_user do not (S-002)."
+}

@@ -1,0 +1,156 @@
+{
+  "id": "SUP-020",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Chat with Us"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "The microphone in the chat composer turns speech into the message. You see why it helps, how the browser asks for the microphone, what the voice strip shows, and why there is no MCP tool for it.",
+  "covers": [
+    {
+      "topic": "Chat panel with the microphone button",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: faster than typing, hands free",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 21.4,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Allow the microphone; press and speak",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Auto send on pause; stop with the microphone",
+      "start": 41.9,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: no tool for this feature",
+      "start": 57.1,
+      "time": "0:57",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 71.9,
+  "title": "Voice dictation in chat",
+  "description": "The microphone in the chat composer turns speech into the message. You see why it helps, how the browser asks for the microphone, what the voice strip shows, and why there is no MCP tool for it.",
+  "labels": [
+    "Support",
+    "chat",
+    "voice",
+    "dictation",
+    "microphone"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.52,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.06,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.3,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 56.84,
+      "time": "0:56",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 67,
+      "time": "1:07",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [],
+  "mcp_sample_prompt": "No MCP tool for this feature",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-020.en.1080p.mp4",
+    "SUP-020.en.720p.mp4",
+    "SUP-020.en.480p.mp4",
+    "SUP-020.en.360p.mp4",
+    "SUP-020.en.srt",
+    "SUP-020.en.vtt",
+    "SUP-020.en.transcript.txt",
+    "SUP-020.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-020.en.1080p.mp4",
+      "bytes": 5333171
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-020.en.720p.mp4",
+      "bytes": 2803807
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-020.en.480p.mp4",
+      "bytes": 1718179
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-020.en.360p.mp4",
+      "bytes": 1165893
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T11:38:08.169Z",
+  "playlist_dir": "D-chat-with-us",
+  "needs_decision": "Dictation was not recorded: it needs a microphone and an open chat with a member, and speech would have to be sent as a real message. The console is shown blurred and the dictation flow is described in the narration."
+}

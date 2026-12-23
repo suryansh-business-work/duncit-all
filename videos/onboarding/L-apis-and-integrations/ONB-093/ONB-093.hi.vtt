@@ -1,0 +1,99 @@
+WEBVTT
+
+1
+00:00:05.846 --> 00:00:10.132
+Health & validation tab दिखाता है कि हर
+channel कैसा चल रहा है,
+
+2
+00:00:10.152 --> 00:00:12.658
+और जब चाहें checks चलाने देता है।
+
+3
+00:00:13.376 --> 00:00:17.769
+Staff को टूटे channel का पता applicants से
+पहले चल जाता है।
+
+4
+00:00:18.478 --> 00:00:20.842
+Onboarding managers और tech team।
+
+5
+00:00:21.638 --> 00:00:26.491
+Channel health में built-in channels की
+list है, हर एक Healthy या off के निशान के
+
+6
+00:00:26.511 --> 00:00:30.854
+साथ, retry backlog और जुड़े OpenWA number
+के साथ।
+
+7
+00:00:31.449 --> 00:00:37.309
+Slots, surveys, OpenWA number,
+bot और hooks जाँचने के लिए Run validation
+
+8
+00:00:37.329 --> 00:00:38.229
+दबाइए।
+
+9
+00:00:38.936 --> 00:00:43.141
+हर result row में Pass या Warning लिखा
+होता है, कारण के साथ।
+
+10
+00:00:43.736 --> 00:00:49.537
+यहाँ यह चेतावनी देता है कि एक onboarding
+type का कोई active survey नहीं है और कोई
+
+11
+00:00:49.557 --> 00:00:51.797
+callback hook चालू नहीं है।
+
+12
+00:00:52.115 --> 00:00:55.154
+Warning ठीक बताती है कि क्या सुधारना है।
+
+13
+00:00:55.832 --> 00:01:00.583
+Run safe API tests हर read-only endpoint
+को एक बार call करता है।
+
+14
+00:01:01.106 --> 00:01:06.700
+कुछ book, change या email नहीं होता,
+और किसी applicant को message नहीं जाता।
+
+15
+00:01:07.310 --> 00:01:12.475
+अगर कोई row fail हो, तो कारण ठीक कीजिए और
+tests दोबारा चलाइए।
+
+16
+00:01:13.279 --> 00:01:17.588
+असिस्टेंट health को onboarding onboarding
+integration health से पढ़ता है और
+
+17
+00:01:17.608 --> 00:01:22.599
+onboarding validate onboarding integration
+से validate करता है, दोनों सिर्फ़ पढ़ते
+
+18
+00:01:22.619 --> 00:01:23.519
+हैं।
+
+19
+00:01:23.715 --> 00:01:28.964
+Onboarding run onboarding safe tests हर
+read-only endpoint को एक बार चलाता है।
+
+20
+00:01:29.502 --> 00:01:35.096
+कुछ book, change या email नहीं होता,
+और किसी applicant को message नहीं जाता।
+
+21
+00:01:36.903 --> 00:01:38.862
+देखने के लिए धन्यवाद।

@@ -1,0 +1,176 @@
+{
+  "id": "FIN-005",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल लेवल: टूर और MCP ट्रैक"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "एक ग्राहक ने पेमेंट किया पर उसे बुकिंग नहीं मिली। इस वीडियो में दिखाया गया है कि Claude हाल के फ़ेल पेमेंट कैसे लिस्ट कर सकता है, एक केस और उसकी घटनाएँ पढ़ सकता है, AI summary और रिफंड preview माँग सकता है, और कन्फर्मेशन पर रुक सकता है, जबकि Failed Payments स्क्रीन वही केस दिखाती है। कोई रिफंड शुरू नहीं हुआ।",
+  "covers": [
+    {
+      "topic": "फ़ेल चेकआउट की AI-आधारित जाँच",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "पहले सबूत क्यों",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance manager",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "पूछिए, पढ़िए, preview देखिए और रुकिए",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: failed payment tools",
+      "start": 78.9,
+      "time": "1:18",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 114.7,
+  "title": "Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच",
+  "description": "एक ग्राहक ने पेमेंट किया पर उसे बुकिंग नहीं मिली। इस वीडियो में दिखाया गया है कि Claude हाल के फ़ेल पेमेंट कैसे लिस्ट कर सकता है, एक केस और उसकी घटनाएँ पढ़ सकता है, AI summary और रिफंड preview माँग सकता है, और कन्फर्मेशन पर रुक सकता है, जबकि Failed Payments स्क्रीन वही केस दिखाती है। कोई रिफंड शुरू नहीं हुआ।",
+  "labels": [
+    "Finance",
+    "MCP",
+    "failed payments",
+    "refund preview",
+    "AI summary",
+    "flagship"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.04,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29.94,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 35.95,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 78.56,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 105.82,
+      "time": "1:45",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_failed_payments_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_failed_payment",
+      "mode": "R"
+    },
+    {
+      "name": "finance_failed_payment_events",
+      "mode": "R"
+    },
+    {
+      "name": "finance_failed_payment_refund_preview",
+      "mode": "R"
+    },
+    {
+      "name": "finance_summarize_failed_payment",
+      "mode": "W"
+    },
+    {
+      "name": "finance_initiate_failed_payment_refund",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List failed payments from the last 7 days, summarise the most recent one, show the refund preview and ask me before you refund anything.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-005.hi.1080p.mp4",
+    "FIN-005.hi.720p.mp4",
+    "FIN-005.hi.480p.mp4",
+    "FIN-005.hi.360p.mp4",
+    "FIN-005.hi.srt",
+    "FIN-005.hi.vtt",
+    "FIN-005.hi.transcript.txt",
+    "FIN-005.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-005.hi.1080p.mp4",
+      "bytes": 15490323
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-005.hi.720p.mp4",
+      "bytes": 7538657
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-005.hi.480p.mp4",
+      "bytes": 4178791
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-005.hi.360p.mp4",
+      "bytes": 2674704
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The AI answer is a prompt and answer card with placeholders (no outside sign-in was recorded). No AI summary was requested and no refund was started: both are writes (the summary spends AI credit, the refund moves money).",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:36:03.087Z",
+  "playlist_dir": "A-portal-level-tour-and-mcp-track"
+}

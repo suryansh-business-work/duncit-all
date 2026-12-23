@@ -1,0 +1,22 @@
+Verification 1: identity, address, e-mail, phone
+PAR-014 · EN
+
+[0:05] What it is
+Verification holds the proofs Duncit needs before paying you. Each card shows a status chip, like Not Verified or Verified.
+
+[0:15] Why it exists
+Why? Duncit pays only verified people. It protects members, partners and the money that moves between them.
+
+[0:25] Who uses it
+All partners, before their first withdrawal. It is the same page in every studio.
+
+[0:32] What you can do
+Identity takes a photo or PDF of an ID document, up to 4 megabytes, through Upload document. An admin reviews it, and AI Monitoring checks the file.
+Address asks for two lines, state, city and pincode, then Submit address. Email is verified by the app when you signed up.
+Phone number and WhatsApp number each use Send code: a code arrives, you type it in, and the chip turns Verified. Your numbers stay blurred here.
+
+[1:06] Do it with MCP
+There is no MCP tool for verification on the Partners connector. Documents and codes are for the person only; the read-only account health tool only shows your standing.
+
+[1:20] Outro
+Thanks for watching.

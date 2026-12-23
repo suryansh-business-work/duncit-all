@@ -1,0 +1,70 @@
+{
+  "id": "CRM-105",
+  "lang": "hi",
+  "duration": 133.67,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.15,
+      "text": "Email Templates वह जगह है जहाँ CRM अपने outreach emails रखता है। हर template MJML में लिखा होता है और lead variables इस्तेमाल कर सकता है, जैसे venue का नाम या contact का नाम।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.81,
+      "end": 28.96,
+      "text": "तैयार templates से leads को जाने वाला हर email एक जैसा और जल्दी भेजने लायक बनता है, हर बार शुरू से लिखने की ज़रूरत नहीं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.61,
+      "end": 36.8,
+      "text": "Sales और operations के लोग जो leads को email करते हैं, और managers जो templates को सुव्यवस्थित रखते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.46,
+      "end": 52.34,
+      "text": "Name, slug या subject से search कीजिए। Table में name, वह slug जो code इस्तेमाल करता है, template किसके लिए है, उसका subject, वह Active है या नहीं, और आख़िरी update कब हुआ, यह दिखता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53,
+      "end": 69.36,
+      "text": "Toolbar से columns चुने जाते हैं, row density बदली जाती है, history देखी जाती है, list download होती है और refresh होती है। ऊपर दाईं ओर का Settings button हर CRM email की brand images, theme और AI instructions खोलता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 70.01,
+      "end": 86.17,
+      "text": "New template पूछता है कि template किसके लिए है: venue leads, host leads, ecomm leads, या static, बिना variables के। एक चुनिए और Create template शुरू करता है। हम सिर्फ़ देखते हैं, फिर cancel करते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 86.83,
+      "end": 101.89,
+      "text": "हर row पर pencil template को edit के लिए खोलता है, और bin पूछकर उसे delete करता है। एक खोलिए, तो editor में MJML source, live preview, variables, attachments, test send और Active switch मिलते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 102.55,
+      "end": 125.85,
+      "text": "MCP में पूछिए: Intro नाम का static template बनाओ। crm_crm_email_templates_table templates की list और search देता है। crm_create_crm_email_template template बनाता है, और उसे slug, नाम, subject और MJML चाहिए। जो कम हो वह पूछा जाता है, अंदाज़े से नहीं भरा जाता।"
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 127.52,
+      "end": 132.77,
+      "text": "अगले वीडियो में: editor और AI से create। धन्यवाद।"
+    }
+  ]
+}

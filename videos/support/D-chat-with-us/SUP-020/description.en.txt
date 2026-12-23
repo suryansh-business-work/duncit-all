@@ -1,0 +1,17 @@
+Voice dictation in chat
+
+The microphone in the chat composer turns speech into the message. You see why it helps, how the browser asks for the microphone, what the voice strip shows, and why there is no MCP tool for it.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:21 Who uses it
+0:26 What you can do
+0:56 Do it with MCP
+1:07 Outro
+
+MCP tools: 
+Sample prompt: "No MCP tool for this feature"
+
+#Duncit #Support #chat #voice #dictation #microphone

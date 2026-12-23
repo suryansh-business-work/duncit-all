@@ -1,0 +1,24 @@
+Email settings: Theme
+CRM-110 · EN
+
+[0:05] What it is
+The second tab of Email settings, Theme Configuration, sets how every CRM email looks: colours, fonts, spacing and the dark version.
+
+[0:16] Why it exists
+One theme keeps every email on brand without editing templates one by one. It is applied when an email is rendered, so a change reaches every template, test send and lead email at once.
+
+[0:30] Who uses it
+CRM managers and designers who look after how the emails look.
+
+[0:35] What you can do
+Colours come in three groups. Brand is the button and link colour, plus the accent stripe above the header. Text is headings, body and secondary text. Surfaces are the page background, the card, panels and borders. Each one has a colour picker and a hex code.
+The live preview on the right shows an email with your choices. Switch to phone to see the narrow layout, then back to desktop.
+Typography lets you pick a heading font and a body font from seven fonts, and set the body text size. Spacing and shape sets the side padding and the corners of buttons and panels. Mail apps without web fonts fall back to a similar system font.
+Light and dark mode: by default the email follows the reader's mail app, light or dark. Or choose always light. Five dark colours are used when a mail app shows the dark version.
+Save theme stores your changes and stays grey until you change something. Use Duncit defaults puts every value back. We press neither here: the theme on production is still the Duncit default.
+
+[1:58] Do it with MCP
+With MCP, ask: preview the email theme. crm_crm_email_settings reads the theme. crm_render_crm_email_theme_preview renders the sample email and saves nothing. crm_update_crm_email_theme changes it, and crm_reset_crm_email_theme resets it after you confirm.
+
+[2:22] Outro
+Next, the AI prompts tab. Thanks for watching.

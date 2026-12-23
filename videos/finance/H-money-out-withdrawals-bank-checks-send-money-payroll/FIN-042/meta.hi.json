@@ -1,0 +1,159 @@
+{
+  "id": "FIN-042",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out: विदड्रॉल, बैंक चेक, सेंड मनी, पेरोल"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "किसी को पैसा देने से पहले उसके बैंक अकाउंट या UPI ID पर एक रुपये का चेक भेजा जाता है, ताकि पता चले कि अकाउंट चलता है और नाम मिलता है। इस वीडियो में Bank Verification लिस्ट समझाई गई है: Checked on, For, Record, Holder name entered, Name at the bank, Method, Account और Result। Production पर लिस्ट ख़ाली है क्योंकि bank checks सेट नहीं हैं।",
+  "covers": [
+    {
+      "topic": "एक रुपये का चेक",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "भुगतान से पहले जाँच क्यों",
+      "start": 14.7,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance और support",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "कॉलम और ख़ाली लिस्ट",
+      "start": 35.1,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_bank_checks_table",
+      "start": 75,
+      "time": "1:15",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 99.13,
+  "title": "Bank Verification: ₹1 चेक",
+  "description": "किसी को पैसा देने से पहले उसके बैंक अकाउंट या UPI ID पर एक रुपये का चेक भेजा जाता है, ताकि पता चले कि अकाउंट चलता है और नाम मिलता है। इस वीडियो में Bank Verification लिस्ट समझाई गई है: Checked on, For, Record, Holder name entered, Name at the bank, Method, Account और Result। Production पर लिस्ट ख़ाली है क्योंकि bank checks सेट नहीं हैं।",
+  "labels": [
+    "Finance",
+    "bank verification",
+    "Rs 1 check",
+    "payout",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.36,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.52,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.82,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 74.72,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 91.5,
+      "time": "1:31",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_bank_checks_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_bank_check",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the latest bank verifications and which failed.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-042.hi.1080p.mp4",
+    "FIN-042.hi.720p.mp4",
+    "FIN-042.hi.480p.mp4",
+    "FIN-042.hi.360p.mp4",
+    "FIN-042.hi.srt",
+    "FIN-042.hi.vtt",
+    "FIN-042.hi.transcript.txt",
+    "FIN-042.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-042.hi.1080p.mp4",
+      "bytes": 9396106
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-042.hi.720p.mp4",
+      "bytes": 4701450
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-042.hi.480p.mp4",
+      "bytes": 2794342
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-042.hi.360p.mp4",
+      "bytes": 1869560
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Bank checks are not set up on production (Payouts and bank checks are not set up on production (the Razorpay X account number is empty), so everything that would send money is switched off there.) and the list is empty, so only the empty state and the columns are shown; the rows and a detail page are explained by voice.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T12:26:32.490Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

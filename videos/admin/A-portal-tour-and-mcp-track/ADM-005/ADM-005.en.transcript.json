@@ -1,0 +1,56 @@
+{
+  "id": "ADM-005",
+  "lang": "en",
+  "duration": 95.55,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.05,
+      "text": "This is a write prompt. It adds one role to one user, and it waits for your yes before it changes anything. The place where roles live is the Access tab on a user."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.71,
+      "end": 29.45,
+      "text": "Why? It shows how an assistant behaves with a risky write. It asks first, gives a reason, and leaves an entry in the change log."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.11,
+      "end": 37.96,
+      "text": "Super Admins use it when they hand out portal access. Only a Super Admin may give a role other than User."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.62,
+      "end": 51.76,
+      "text": "In the console you open Manage Roles. Each portal has a card with its role switches. The User role is locked. Here we only look and close the dialog without saving."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 52.41,
+      "end": 68.64,
+      "text": "With MCP the assistant first finds the user and the role key. It shows what will change, and then it waits. Only after you say yes does it run, with a reason. The change is saved in the user change log."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 69.3,
+      "end": 89.29,
+      "text": "Do it with MCP. Ask the assistant to add the support user role to a user and wait for your yes. It reads the user and the roles first, shows what will change, and stops. Only after you say yes does users add user role run, with a reason, and the change is logged."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 90.95,
+      "end": 92.52,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "id": "FIN-003",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "Portal level: Tour and MCP track"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Three guards protect every Finance tool: server-side permissions, a written reason on every change, and your clear yes before money moves. This video shows the guards in the Duncit MCP console, where every call is logged with its person, tool, risk, outcome and reason, and explains what is deliberately not a tool.",
+  "covers": [
+    {
+      "topic": "The three guards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why an AI must not move money alone",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Every Finance user",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "Reading the activity log and the guards",
+      "start": 38,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: the refusal",
+      "start": 92.7,
+      "time": "1:32",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 126.03,
+  "title": "Finance MCP safety: reason, confirmation and server permissions",
+  "description": "Three guards protect every Finance tool: server-side permissions, a written reason on every change, and your clear yes before money moves. This video shows the guards in the Duncit MCP console, where every call is logged with its person, tool, risk, outcome and reason, and explains what is deliberately not a tool.",
+  "labels": [
+    "Finance",
+    "MCP",
+    "safety",
+    "confirmation",
+    "permissions",
+    "audit"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.89,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 31.18,
+      "time": "0:31",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.69,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 92.41,
+      "time": "1:32",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 117.35,
+      "time": "1:57",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payments_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_refund_payment",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Refund payment <payment id>.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-003.en.1080p.mp4",
+    "FIN-003.en.720p.mp4",
+    "FIN-003.en.480p.mp4",
+    "FIN-003.en.360p.mp4",
+    "FIN-003.en.srt",
+    "FIN-003.en.vtt",
+    "FIN-003.en.transcript.txt",
+    "FIN-003.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-003.en.1080p.mp4",
+      "bytes": 16354061
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-003.en.720p.mp4",
+      "bytes": 7958119
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-003.en.480p.mp4",
+      "bytes": 4448605
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-003.en.360p.mp4",
+      "bytes": 2856916
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#0: anchor \"time and person\" not found in the en narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "The refusals (an analyst refused a write, a write without confirmation) are shown only as the prompt and answer card, because producing them live would mean calling a money tool. The Claude and ChatGPT screens need a personal sign-in to an outside product, so they are not recorded. The connector URL, the tool list and the activity log are shown from the Duncit MCP console, and the chat is shown as a prompt and answer card.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:02:15.310Z",
+  "playlist_dir": "A-portal-level-tour-and-mcp-track"
+}

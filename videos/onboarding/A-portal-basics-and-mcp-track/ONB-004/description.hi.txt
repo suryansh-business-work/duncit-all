@@ -1,0 +1,17 @@
+MCP फ्लैगशिप 1: एक प्रॉम्प्ट में पूरा रिव्यू क्यू
+
+एक prompt हर उस host, venue और brand की list देता है जो review का इंतज़ार कर रहा है, साथ में खुली meeting requests, वही संख्याएँ जो Dashboard दिखाता है। आप Pending review tile, वे Hosts और Venues lists जो असिस्टेंट पढ़ता है, और tools के साथ prompt देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:30 किस काम आता है
+0:35 आप क्या कर सकते हैं
+1:08 MCP से कैसे करें
+1:34 समापन
+
+MCP tools: hosts_hosts_table (सिर्फ़ पढ़ना), venues_venues_table (सिर्फ़ पढ़ना), partner_brand_ecomm_brands_table (सिर्फ़ पढ़ना), onboarding_onboarding_meetings_table (सिर्फ़ पढ़ना), hosts_approve_host (बदलाव)
+सैंपल प्रॉम्प्ट: "List every host, venue and brand waiting for review, oldest first, plus open meeting requests. Do not approve anything."
+
+#Duncit #Onboarding #MCP #flagship #reviewqueue #hostshoststable #prompt

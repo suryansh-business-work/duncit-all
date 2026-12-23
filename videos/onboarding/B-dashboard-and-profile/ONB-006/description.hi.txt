@@ -1,0 +1,17 @@
+डैशबोर्ड: KPI टाइल और मीटिंग रिक्वेस्ट स्ट्रिप
+
+Dashboard onboarding का एक-स्क्रीन overview है। आप छह KPI tiles, tile से उसकी list खुलना, और हर kind की Requested meetings वाली meeting schedule strip देखेंगे, फिर वह prompt जो वही संख्याएँ पढ़ता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:21 किस काम आता है
+0:25 आप क्या कर सकते हैं
+0:59 MCP से कैसे करें
+1:20 समापन
+
+MCP tools: hosts_hosts (सिर्फ़ पढ़ना), venues_venues (सिर्फ़ पढ़ना), partner_brand_ecomm_brands (सिर्फ़ पढ़ना), onboarding_onboarding_meetings (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "How many hosts, venues and brands are submitted and waiting, and how many meeting requests are open per kind?"
+
+#Duncit #Onboarding #dashboard #KPI #pendingreview #meetings

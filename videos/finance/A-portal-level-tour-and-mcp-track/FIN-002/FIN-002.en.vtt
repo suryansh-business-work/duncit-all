@@ -1,0 +1,147 @@
+WEBVTT
+
+1
+00:00:05.853 --> 00:00:10.478
+A connector is a web address that you
+paste into Claude or ChatGPT.
+
+2
+00:00:11.153 --> 00:00:15.903
+After that, the AI can use Duncit tools,
+acting as you.
+
+3
+00:00:16.491 --> 00:00:20.065
+The Finance connector gives it only the
+Finance tools.
+
+4
+00:00:20.870 --> 00:00:22.458
+Why does it exist?
+
+5
+00:00:23.120 --> 00:00:28.000
+You can ask money questions in plain
+words, without a second login and without
+
+6
+00:00:28.020 --> 00:00:29.420
+extra permissions.
+
+7
+00:00:30.083 --> 00:00:34.095
+The AI can never do more than you are
+allowed to do in the portal.
+
+8
+00:00:34.894 --> 00:00:38.982
+Finance staff who hold the MCP user role
+can connect.
+
+9
+00:00:39.657 --> 00:00:43.307
+The Finance connector opens only for
+Finance roles.
+
+10
+00:00:44.102 --> 00:00:46.840
+Open Connect in the MCP console.
+
+11
+00:00:47.502 --> 00:00:52.202
+The list shows every console URL,
+with the number of tools it offers.
+
+12
+00:00:52.877 --> 00:00:57.165
+The first one is the Gateway,
+which reaches every console you have.
+
+13
+00:00:57.827 --> 00:00:59.502
+Scroll to Finance.
+
+14
+00:01:00.165 --> 00:01:05.257
+Its address ends in finance slash mcp,
+and the Copy button on the right copies
+
+15
+00:01:05.277 --> 00:01:06.177
+it.
+
+16
+00:01:06.440 --> 00:01:11.690
+In Claude or ChatGPT you add a custom
+connector, and paste this address.
+
+17
+00:01:12.352 --> 00:01:16.532
+The app sends you to the normal Duncit
+sign-in, with the code step if it is
+
+18
+00:01:16.552 --> 00:01:17.952
+switched on for you.
+
+19
+00:01:18.552 --> 00:01:22.932
+At the consent screen you choose read
+only, which suits analysts,
+
+20
+00:01:22.952 --> 00:01:25.890
+or read and write, which suits managers.
+
+21
+00:01:26.552 --> 00:01:28.727
+Then the tools appear in the app.
+
+22
+00:01:29.364 --> 00:01:34.045
+Open Tools here to see the same list,
+with the risk of each tool and whether it
+
+23
+00:01:34.065 --> 00:01:35.315
+needs your OK.
+
+24
+00:01:36.002 --> 00:01:40.457
+If you work across several consoles,
+the Gateway address is the single
+
+25
+00:01:40.477 --> 00:01:41.502
+alternative.
+
+26
+00:01:42.306 --> 00:01:47.511
+To check the setup, ask Claude to run
+mcp_whoami, and then list the Finance
+
+27
+00:01:47.531 --> 00:01:48.869
+tools you can use.
+
+28
+00:01:49.531 --> 00:01:53.843
+It uses mcp_whoami, mcp_search_tools and
+mcp_list_tools.
+
+29
+00:01:55.294 --> 00:01:56.993
+All three only read.
+
+30
+00:01:58.806 --> 00:02:03.949
+Next, Finance MCP safety:
+reason, confirmation and server
+
+31
+00:02:03.969 --> 00:02:04.956
+permissions.
+
+32
+00:02:05.619 --> 00:02:07.056
+Thanks for watching.

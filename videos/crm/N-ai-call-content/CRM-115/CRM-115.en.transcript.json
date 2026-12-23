@@ -1,0 +1,70 @@
+{
+  "id": "CRM-115",
+  "lang": "en",
+  "duration": 134.66,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 17.71,
+      "text": "The second half of the builder is the logic: the entry conditions that tell the AI when to pick a workflow, the arrows between the steps, and the list of mistakes to fix before you can save."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.36,
+      "end": 29.39,
+      "text": "Arrows decide which way a call goes, and entry conditions decide whether this workflow is used at all. Get them right and the AI takes the right path."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.04,
+      "end": 35.71,
+      "text": "Sales operations and CRM managers who finish a workflow before it goes live."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.36,
+      "end": 53.39,
+      "text": "At the top, Entry conditions is where you say, in plain words, when the AI should pick this workflow. Entry conditions and the name are required. The Active switch decides whether the AI is offered it, and Save workflow sits beside it."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 54.04,
+      "end": 70.63,
+      "text": "Select a step on the canvas and the panel lists the arrows leaving it. The Ask step has two, each with the condition for taking it. The bin deletes an arrow. To draw a new one, pick a step in Connect to, then press Add arrow."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 71.29,
+      "end": 84.27,
+      "text": "Press an arrow in the list, or the arrow on the canvas, to edit its condition. When a step has several arrows, each one needs a condition in plain words, so the AI knows which one to take."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 84.93,
+      "end": 108.1,
+      "text": "If something is wrong, Save workflow refuses and shows where. Here we delete the arrow out of Earlier calls, so most of the drawing can no longer be reached, and press Save workflow. The page says: fix the highlighted steps and arrows before saving, and each step that cannot be reached is marked in red. Nothing is sent."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 108.77,
+      "end": 127.06,
+      "text": "With MCP, ask: save a workflow for venue owners with a follow-up call. crm_save_crm_call_workflow takes the name, the entry conditions and the whole drawing, and checks it like the builder does. A mistake comes back naming the step or arrow."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 128.73,
+      "end": 133.76,
+      "text": "Next, test a workflow with a real lead. Thanks for watching."
+    }
+  ]
+}

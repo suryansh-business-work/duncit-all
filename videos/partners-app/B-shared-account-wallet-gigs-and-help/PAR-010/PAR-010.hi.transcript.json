@@ -1,0 +1,63 @@
+{
+  "id": "PAR-010",
+  "lang": "hi",
+  "duration": 95.4,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.37,
+      "text": "यह Partners console में आपकी Profile है। ऊपर दाईं तरफ अपने नाम से इसे खोलिए। इसमें आपकी account settings पाँच tabs में हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.03,
+      "end": 27.16,
+      "text": "यह क्यों ज़रूरी है? सुरक्षित sign-in आपके payouts को बचाता है, और सही notification choices से आप कोई booking या payment miss नहीं करते।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.82,
+      "end": 33.82,
+      "text": "हर partner इसे एक बार set करता है, और password या phone बदलते समय वापस आता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.48,
+      "end": 49.34,
+      "text": "Profile tab पर Edit से photo, नाम, bio और links बदलते हैं। Private profile switch आपके posts को सिर्फ़ followers तक रखता है। Access roles उन roles की list है जो आपके studios खोलते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.99,
+      "end": 62.29,
+      "text": "Security में Change password, two-step sign-in के लिए Set up authenticator app, और Sign out of all devices हैं। Login activity बताती है कि आपने कहाँ और कब sign in किया।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 62.95,
+      "end": 76.63,
+      "text": "Notifications में आप email और WhatsApp के हिसाब से चुनते हैं कि कौन से messages आएँ: confirmations, payments, activity, reminders और offers। Security codes हमेशा आते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 77.28,
+      "end": 89.12,
+      "text": "Profile या security बदलने का कोई MCP tool नहीं है। Passwords और two-step codes AI chat से बाहर रहते हैं; account me सिर्फ़ आपकी basic पहचान पढ़ता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 90.8,
+      "end": 92.9,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

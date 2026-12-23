@@ -1,0 +1,17 @@
+वर्कफ़्लो बिल्डर (2/2): एरो, एंट्री कंडीशन, फिक्स एरर
+
+Workflow builder का logic वाला हिस्सा: entry conditions जो AI को बताती हैं कि workflow कब चुनना है, steps के बीच के arrows और हर एक की condition, और जब आप ग़लती वाली drawing पर Save workflow दबाते हैं तब क्या होता है: ठीक करने वाले steps और arrows पर निशान लग जाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:31 कौन इस्तेमाल करता है
+0:38 आप क्या कर सकते हैं
+1:56 MCP से कैसे करें
+2:16 समापन
+
+MCP tools: crm_save_crm_call_workflow (बदलाव)
+सैंपल प्रॉम्प्ट: "Save a workflow for venue owners with a follow-up call."
+
+#Duncit #CRM #AIcalls #dynamiccontent #workflowbuilder #arrows #entryconditions #MCP

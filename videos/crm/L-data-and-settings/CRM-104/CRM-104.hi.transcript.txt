@@ -1,0 +1,23 @@
+डायनामिक फ़ील्ड: क्रम, एक्टिव और कहाँ दिखें
+CRM-104 · HI
+
+[0:05] यह क्या है
+Dynamic Fields वे अतिरिक्त सवाल हैं जो CRM अपने lead forms में जोड़ता है। यह पेज उनकी list है: आज पाँच हैं, venue, host और ecomm leads के लिए।
+
+[0:18] यह क्यों है
+Teams बिना developer का इंतज़ार किए अपनी ज़रूरत की details जुटा सकती हैं, और तय कर सकती हैं कि किन तरह की leads से वे पूछी जाएँ।
+
+[0:28] कौन इस्तेमाल करता है
+CRM administrators और managers, जो lead forms को आकार देते हैं।
+
+[0:34] आप क्या कर सकते हैं
+हर row में label है, उसके नीचे hint, अगर staff को भरना ज़रूरी हो तो Required badge, type जैसे text, long text या yes/no, और वे lead types जिन पर वह लागू है: venue, host या ecomm।
+क्रम बदलने के लिए row को उसके handle से drag कीजिए, या arrows इस्तेमाल कीजिए। क्रम उसी क्षण save हो जाता है जब आप उसे हिलाते हैं, इसलिए हम arrows की ओर सिर्फ़ इशारा करते हैं। पहला field ऊपर नहीं जा सकता, और आख़िरी नीचे नहीं।
+Active switch किसी field को delete किए बिना forms से छिपा देता है, ताकि आप उसे बाद में वापस ला सकें। यह भी तुरंत save होता है, इसलिए हम इसे जैसा है वैसा छोड़ते हैं।
+Pencil field को वहीं edit के लिए खोलता है: label, type, hint और वह कहाँ लागू है। Bin field को delete करता है, और पहले पूछता है: leads पर पहले से भरी values database में रहती हैं पर दिखती नहीं। हम दोनों cancel करते हैं।
+
+[1:43] MCP से कैसे करें
+MCP में पूछिए: Reels field को ऊपर ले जाओ। crm_crm_dynamic_fields fields की list देता है। crm_reorder_crm_dynamic_fields क्रम बदलता है, crm_update_crm_dynamic_field एक को edit करता है, और crm_delete_crm_dynamic_field आपकी पुष्टि के बाद एक को delete करता है।
+
+[2:07] समापन
+अगले वीडियो में: email templates। धन्यवाद।

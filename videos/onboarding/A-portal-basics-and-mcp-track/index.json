@@ -1,0 +1,1710 @@
+{
+ "portal": "onboarding",
+ "playlist": {
+  "letter": "A",
+  "name": "Portal basics and MCP track"
+ },
+ "videos": [
+  {
+   "id": "ONB-001",
+   "playlist": "A",
+   "order": 1,
+   "path": "A-portal-basics-and-mcp-track/ONB-001",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Onboarding Portal tour: sign in, roles and the sidebar",
+    "hi": "Onboarding पोर्टल टूर: साइन इन, रोल और साइडबार"
+   },
+   "duration_seconds": {
+    "en": 119.17,
+    "hi": 128.57
+   },
+   "summary": {
+    "en": "A first look at onboarding.duncit.com, the staff desk where hosts, venues, brands and club admins are reviewed and onboarded. You see who may sign in, the access-denied message for an account without the role, the sidebar groups and single pages, and the Profile page.",
+    "hi": "onboarding.duncit.com का पहला परिचय: वह स्टाफ डेस्क जहाँ hosts, venues, brands और club admins को रिव्यू करके onboard किया जाता है। आप देखेंगे कि कौन साइन इन कर सकता है, बिना रोल वाले अकाउंट पर access denied मैसेज, साइडबार के ग्रुप और अकेले पेज, और Profile पेज।"
+   },
+   "tags": [
+    "Onboarding",
+    "portal tour",
+    "sign in",
+    "roles",
+    "sidebar",
+    "getting started"
+   ],
+   "mcp_tools": [],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.44,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 32.05,
+      "time": "0:32",
+      "title": "What it is used for"
+     },
+     {
+      "start": 57.53,
+      "time": "0:57",
+      "title": "What you can do"
+     },
+     {
+      "start": 98.26,
+      "time": "1:38",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 114.26,
+      "time": "1:54",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.95,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.08,
+      "time": "0:33",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 62.11,
+      "time": "1:02",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 106.14,
+      "time": "1:46",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 123.66,
+      "time": "2:03",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Onboarding Portal is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one place for every applicant",
+      "start": 18.7,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who can sign in: access denied without the role",
+      "start": 32.4,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Sign in with email and password",
+      "start": 57.8,
+      "time": "0:57",
+      "seg": "s04"
+     },
+     {
+      "topic": "Sidebar: groups and single pages",
+      "start": 67.7,
+      "time": "1:07",
+      "seg": "s05"
+     },
+     {
+      "topic": "Light and dark switch; Profile and sign out",
+      "start": 89.5,
+      "time": "1:29",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: no tool for this feature",
+      "start": 98.6,
+      "time": "1:38",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the Onboarding Portal is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one place for every applicant",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who can sign in: access denied without the role",
+      "start": 33.4,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "Sign in with email and password",
+      "start": 62.4,
+      "time": "1:02",
+      "seg": "s04"
+     },
+     {
+      "topic": "Sidebar: groups and single pages",
+      "start": 74.5,
+      "time": "1:14",
+      "seg": "s05"
+     },
+     {
+      "topic": "Light and dark switch; Profile and sign out",
+      "start": 95.9,
+      "time": "1:35",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 106.4,
+      "time": "1:46",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-002",
+   "playlist": "A",
+   "order": 2,
+   "path": "A-portal-basics-and-mcp-track/ONB-002",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Connect the Onboarding MCP in Claude and ChatGPT",
+    "hi": "Claude और ChatGPT में Onboarding MCP कनेक्ट करें"
+   },
+   "duration_seconds": {
+    "en": 108.5,
+    "hi": 114.37
+   },
+   "summary": {
+    "en": "The Duncit MCP portal explains how to connect an AI app to the Onboarding tools. You see the connector URLs, the step by step guide for Claude and ChatGPT, the Connect page with the Onboarding URL, and the first prompt to try: who am I and which tools can I use.",
+    "hi": "Duncit MCP portal बताता है कि AI app को Onboarding tools से कैसे जोड़ें। आप connector URLs, Claude और ChatGPT की step by step guide, Onboarding URL वाला Connect page, और पहला prompt देखेंगे: मैं कौन हूँ और कौन से tools इस्तेमाल कर सकता हूँ।"
+   },
+   "tags": [
+    "Onboarding",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "mcp_whoami"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_list_tools",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_search_tools",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_describe_tool",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.52,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.71,
+      "time": "0:31",
+      "title": "What it is used for"
+     },
+     {
+      "start": 41.61,
+      "time": "0:41",
+      "title": "What you can do"
+     },
+     {
+      "start": 80.07,
+      "time": "1:20",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 103.59,
+      "time": "1:43",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.78,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.64,
+      "time": "0:33",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 43.16,
+      "time": "0:43",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.93,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 109.47,
+      "time": "1:49",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "MCP Guide page: what MCP is for",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: ask in plain words, every call on record",
+      "start": 19.8,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Onboarding staff with the MCP user role",
+      "start": 32,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Connector URLs and the Claude and ChatGPT steps",
+      "start": 41.9,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Connect page: the Onboarding connector URL",
+      "start": 61.9,
+      "time": "1:01",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools, mcp_describe_tool",
+      "start": 80.4,
+      "time": "1:20",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "MCP Guide page: what MCP is for",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: ask in plain words, every call on record",
+      "start": 21.1,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Onboarding staff with the MCP user role",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "Connector URLs and the Claude and ChatGPT steps",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "Connect page: the Onboarding connector URL",
+      "start": 66.7,
+      "time": "1:06",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools, mcp_describe_tool",
+      "start": 85.2,
+      "time": "1:25",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-003",
+   "playlist": "A",
+   "order": 3,
+   "path": "A-portal-basics-and-mcp-track/ONB-003",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "MCP safety: permissions, reason and confirmation",
+    "hi": "MCP सुरक्षा: परमिशन, कारण और कन्फर्मेशन"
+   },
+   "duration_seconds": {
+    "en": 107.93,
+    "hi": 119.7
+   },
+   "summary": {
+    "en": "Every MCP tool call passes the same safety rules on the server. You see the Tools list with its Read, Write and Destructive risk labels and the needs-confirmation column, the settings with the write switch and the injection guard, and the activity log with a reason for every write.",
+    "hi": "हर MCP tool call server पर वही safety rules पार करती है। आप Tools list देखेंगे, जिसमें Read, Write और Destructive risk labels और confirmation वाला column है, write switch और injection guard वाली settings, और हर write के reason वाला activity log।"
+   },
+   "tags": [
+    "Onboarding",
+    "MCP",
+    "safety",
+    "permissions",
+    "confirmation",
+    "reason"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_describe_tool",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_my_usage",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_audit_tools",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 22.01,
+      "time": "0:22",
+      "title": "Why it exists"
+     },
+     {
+      "start": 33.2,
+      "time": "0:33",
+      "title": "What it is used for"
+     },
+     {
+      "start": 38.77,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 80.04,
+      "time": "1:20",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 103.03,
+      "time": "1:43",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 22.92,
+      "time": "0:22",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 35.34,
+      "time": "0:35",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 42.38,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 88.28,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 114.81,
+      "time": "1:54",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Tools page: risk and confirmation columns",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: server enforces; Read, Write, Destructive",
+      "start": 22.3,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who needs to know",
+      "start": 33.5,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "Reason, confirmation, field errors and limits",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "Settings: write switch and injection guard; Activity log with reasons",
+      "start": 63.4,
+      "time": "1:03",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+      "start": 80.3,
+      "time": "1:20",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Tools page: risk and confirmation columns",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: server enforces; Read, Write, Destructive",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who needs to know",
+      "start": 35.6,
+      "time": "0:35",
+      "seg": "s03"
+     },
+     {
+      "topic": "Reason, confirmation, field errors and limits",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "Settings: write switch and injection guard; Activity log with reasons",
+      "start": 70.8,
+      "time": "1:10",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+      "start": 88.6,
+      "time": "1:28",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-004",
+   "playlist": "A",
+   "order": 4,
+   "path": "A-portal-basics-and-mcp-track/ONB-004",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "MCP flagship 1: the whole review queue in one prompt",
+    "hi": "MCP फ्लैगशिप 1: एक प्रॉम्प्ट में पूरा रिव्यू क्यू"
+   },
+   "duration_seconds": {
+    "en": 96.07,
+    "hi": 99.23
+   },
+   "summary": {
+    "en": "One prompt lists every host, venue and brand waiting for review plus the open meeting requests, the same numbers the Dashboard shows. You see the Pending review tile, the Hosts and Venues lists the assistant reads, and the prompt with the tools it calls.",
+    "hi": "एक prompt हर उस host, venue और brand की list देता है जो review का इंतज़ार कर रहा है, साथ में खुली meeting requests, वही संख्याएँ जो Dashboard दिखाता है। आप Pending review tile, वे Hosts और Venues lists जो असिस्टेंट पढ़ता है, और tools के साथ prompt देखेंगे।"
+   },
+   "tags": [
+    "Onboarding",
+    "MCP",
+    "flagship",
+    "review queue",
+    "hosts_hosts_table",
+    "prompt"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_hosts_table",
+     "mode": "R"
+    },
+    {
+     "name": "venues_venues_table",
+     "mode": "R"
+    },
+    {
+     "name": "partner_brand_ecomm_brands_table",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_onboarding_meetings_table",
+     "mode": "R"
+    },
+    {
+     "name": "hosts_approve_host",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.35,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.69,
+      "time": "0:27",
+      "title": "What it is used for"
+     },
+     {
+      "start": 33.22,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 65.82,
+      "time": "1:05",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 91.17,
+      "time": "1:31",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.33,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.18,
+      "time": "0:30",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 35.62,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68.89,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 94.32,
+      "time": "1:34",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Dashboard Pending review tile",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: several pages become one question",
+      "start": 18.6,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "The lists the assistant reads: Hosts and Venues",
+      "start": 33.5,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "Draft a summary; approval asks first",
+      "start": 49.8,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_hosts_table, venues_venues_table, partner_brand_ecomm_brands_table, onboarding_onboarding_meetings_table, hosts_approve_host",
+      "start": 66.1,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The Dashboard Pending review tile",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: several pages become one question",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 30.5,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "The lists the assistant reads: Hosts and Venues",
+      "start": 35.9,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Draft a summary; approval asks first",
+      "start": 51.5,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_hosts_table, venues_venues_table, partner_brand_ecomm_brands_table, onboarding_onboarding_meetings_table, hosts_approve_host",
+      "start": 69.2,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-005",
+   "playlist": "A",
+   "order": 5,
+   "path": "A-portal-basics-and-mcp-track/ONB-005",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "MCP flagship 2: who do we already have near a host or venue",
+    "hi": "MCP फ्लैगशिप 2: होस्ट या वेन्यू के पास हमारे कौन पहले से हैं"
+   },
+   "duration_seconds": {
+    "en": 95.23,
+    "hi": 100.17
+   },
+   "summary": {
+    "en": "Strategic Onboarding as one prompt: pick the right address, find the CRM leads and onboarded partners already near an anchor, and save a shortlist. You see the Strategic Onboarding page and the tools the assistant calls, with their read and write labels.",
+    "hi": "Strategic Onboarding एक prompt में: सही पता चुनना, किसी anchor के पास पहले से मौजूद CRM leads और onboarded partners ढूँढना, और shortlist सेव करना। आप Strategic Onboarding पेज और वे tools देखेंगे जो असिस्टेंट चलाता है, उनके read और write labels के साथ।"
+   },
+   "tags": [
+    "Onboarding",
+    "MCP",
+    "flagship",
+    "Strategic Onboarding",
+    "nearby mapping",
+    "shortlist"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_list_anchors",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_resolve_mapping_centre",
+     "mode": "W"
+    },
+    {
+     "name": "strategic_find_nearby_records",
+     "mode": "W"
+    },
+    {
+     "name": "strategic_get_mapping_results",
+     "mode": "R"
+    },
+    {
+     "name": "strategic_save_shortlist",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.7,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.48,
+      "time": "0:28",
+      "title": "What it is used for"
+     },
+     {
+      "start": 34.36,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 66.21,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 90.34,
+      "time": "1:30",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.14,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.28,
+      "time": "0:31",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 37.97,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 71.9,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 95.26,
+      "time": "1:35",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Strategic Onboarding page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: CRM, partners and Maps only, no new leads",
+      "start": 17,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Anchors; centre; nearby records",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Measure distance; save a shortlist",
+      "start": 53.2,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_list_anchors, strategic_resolve_mapping_centre, strategic_find_nearby_records, strategic_get_mapping_results, strategic_save_shortlist",
+      "start": 66.5,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Strategic Onboarding page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: CRM, partners and Maps only, no new leads",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Anchors; centre; nearby records",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Measure distance; save a shortlist",
+      "start": 56.9,
+      "time": "0:56",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_list_anchors, strategic_resolve_mapping_centre, strategic_find_nearby_records, strategic_get_mapping_results, strategic_save_shortlist",
+      "start": 72.2,
+      "time": "1:12",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "What the Onboarding Portal is",
+   "language": "en",
+   "video": "ONB-001",
+   "title": "Onboarding Portal tour: sign in, roles and the sidebar",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Why one place for every applicant",
+   "language": "en",
+   "video": "ONB-001",
+   "title": "Onboarding Portal tour: sign in, roles and the sidebar",
+   "start": 18.7,
+   "time": "0:18",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Who can sign in: access denied without the role",
+   "language": "en",
+   "video": "ONB-001",
+   "title": "Onboarding Portal tour: sign in, roles and the sidebar",
+   "start": 32.4,
+   "time": "0:32",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Sign in with email and password",
+   "language": "en",
+   "video": "ONB-001",
+   "title": "Onboarding Portal tour: sign in, roles and the sidebar",
+   "start": 57.8,
+   "time": "0:57",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Sidebar: groups and single pages",
+   "language": "en",
+   "video": "ONB-001",
+   "title": "Onboarding Portal tour: sign in, roles and the sidebar",
+   "start": 67.7,
+   "time": "1:07",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Light and dark switch; Profile and sign out",
+   "language": "en",
+   "video": "ONB-001",
+   "title": "Onboarding Portal tour: sign in, roles and the sidebar",
+   "start": 89.5,
+   "time": "1:29",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "MCP: no tool for this feature",
+   "language": "en",
+   "video": "ONB-001",
+   "title": "Onboarding Portal tour: sign in, roles and the sidebar",
+   "start": 98.6,
+   "time": "1:38",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "What the Onboarding Portal is",
+   "language": "hi",
+   "video": "ONB-001",
+   "title": "Onboarding पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Why one place for every applicant",
+   "language": "hi",
+   "video": "ONB-001",
+   "title": "Onboarding पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Who can sign in: access denied without the role",
+   "language": "hi",
+   "video": "ONB-001",
+   "title": "Onboarding पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 33.4,
+   "time": "0:33",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Sign in with email and password",
+   "language": "hi",
+   "video": "ONB-001",
+   "title": "Onboarding पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 62.4,
+   "time": "1:02",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Sidebar: groups and single pages",
+   "language": "hi",
+   "video": "ONB-001",
+   "title": "Onboarding पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 74.5,
+   "time": "1:14",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Light and dark switch; Profile and sign out",
+   "language": "hi",
+   "video": "ONB-001",
+   "title": "Onboarding पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 95.9,
+   "time": "1:35",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+   "language": "hi",
+   "video": "ONB-001",
+   "title": "Onboarding पोर्टल टूर: साइन इन, रोल और साइडबार",
+   "start": 106.4,
+   "time": "1:46",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "MCP Guide page: what MCP is for",
+   "language": "en",
+   "video": "ONB-002",
+   "title": "Connect the Onboarding MCP in Claude and ChatGPT",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Why: ask in plain words, every call on record",
+   "language": "en",
+   "video": "ONB-002",
+   "title": "Connect the Onboarding MCP in Claude and ChatGPT",
+   "start": 19.8,
+   "time": "0:19",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Who: Onboarding staff with the MCP user role",
+   "language": "en",
+   "video": "ONB-002",
+   "title": "Connect the Onboarding MCP in Claude and ChatGPT",
+   "start": 32,
+   "time": "0:32",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Connector URLs and the Claude and ChatGPT steps",
+   "language": "en",
+   "video": "ONB-002",
+   "title": "Connect the Onboarding MCP in Claude and ChatGPT",
+   "start": 41.9,
+   "time": "0:41",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Connect page: the Onboarding connector URL",
+   "language": "en",
+   "video": "ONB-002",
+   "title": "Connect the Onboarding MCP in Claude and ChatGPT",
+   "start": 61.9,
+   "time": "1:01",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools, mcp_describe_tool",
+   "language": "en",
+   "video": "ONB-002",
+   "title": "Connect the Onboarding MCP in Claude and ChatGPT",
+   "start": 80.4,
+   "time": "1:20",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "MCP Guide page: what MCP is for",
+   "language": "hi",
+   "video": "ONB-002",
+   "title": "Claude और ChatGPT में Onboarding MCP कनेक्ट करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Why: ask in plain words, every call on record",
+   "language": "hi",
+   "video": "ONB-002",
+   "title": "Claude और ChatGPT में Onboarding MCP कनेक्ट करें",
+   "start": 21.1,
+   "time": "0:21",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Who: Onboarding staff with the MCP user role",
+   "language": "hi",
+   "video": "ONB-002",
+   "title": "Claude और ChatGPT में Onboarding MCP कनेक्ट करें",
+   "start": 33.9,
+   "time": "0:33",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Connector URLs and the Claude and ChatGPT steps",
+   "language": "hi",
+   "video": "ONB-002",
+   "title": "Claude और ChatGPT में Onboarding MCP कनेक्ट करें",
+   "start": 43.5,
+   "time": "0:43",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Connect page: the Onboarding connector URL",
+   "language": "hi",
+   "video": "ONB-002",
+   "title": "Claude और ChatGPT में Onboarding MCP कनेक्ट करें",
+   "start": 66.7,
+   "time": "1:06",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools, mcp_describe_tool",
+   "language": "hi",
+   "video": "ONB-002",
+   "title": "Claude और ChatGPT में Onboarding MCP कनेक्ट करें",
+   "start": 85.2,
+   "time": "1:25",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Tools page: risk and confirmation columns",
+   "language": "en",
+   "video": "ONB-003",
+   "title": "MCP safety: permissions, reason and confirmation",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Why: server enforces; Read, Write, Destructive",
+   "language": "en",
+   "video": "ONB-003",
+   "title": "MCP safety: permissions, reason and confirmation",
+   "start": 22.3,
+   "time": "0:22",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Who needs to know",
+   "language": "en",
+   "video": "ONB-003",
+   "title": "MCP safety: permissions, reason and confirmation",
+   "start": 33.5,
+   "time": "0:33",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Reason, confirmation, field errors and limits",
+   "language": "en",
+   "video": "ONB-003",
+   "title": "MCP safety: permissions, reason and confirmation",
+   "start": 39.1,
+   "time": "0:39",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Settings: write switch and injection guard; Activity log with reasons",
+   "language": "en",
+   "video": "ONB-003",
+   "title": "MCP safety: permissions, reason and confirmation",
+   "start": 63.4,
+   "time": "1:03",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+   "language": "en",
+   "video": "ONB-003",
+   "title": "MCP safety: permissions, reason and confirmation",
+   "start": 80.3,
+   "time": "1:20",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Tools page: risk and confirmation columns",
+   "language": "hi",
+   "video": "ONB-003",
+   "title": "MCP सुरक्षा: परमिशन, कारण और कन्फर्मेशन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Why: server enforces; Read, Write, Destructive",
+   "language": "hi",
+   "video": "ONB-003",
+   "title": "MCP सुरक्षा: परमिशन, कारण और कन्फर्मेशन",
+   "start": 23.2,
+   "time": "0:23",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Who needs to know",
+   "language": "hi",
+   "video": "ONB-003",
+   "title": "MCP सुरक्षा: परमिशन, कारण और कन्फर्मेशन",
+   "start": 35.6,
+   "time": "0:35",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Reason, confirmation, field errors and limits",
+   "language": "hi",
+   "video": "ONB-003",
+   "title": "MCP सुरक्षा: परमिशन, कारण और कन्फर्मेशन",
+   "start": 42.7,
+   "time": "0:42",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Settings: write switch and injection guard; Activity log with reasons",
+   "language": "hi",
+   "video": "ONB-003",
+   "title": "MCP सुरक्षा: परमिशन, कारण और कन्फर्मेशन",
+   "start": 70.8,
+   "time": "1:10",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+   "language": "hi",
+   "video": "ONB-003",
+   "title": "MCP सुरक्षा: परमिशन, कारण और कन्फर्मेशन",
+   "start": 88.6,
+   "time": "1:28",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "The Dashboard Pending review tile",
+   "language": "en",
+   "video": "ONB-004",
+   "title": "MCP flagship 1: the whole review queue in one prompt",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Why: several pages become one question",
+   "language": "en",
+   "video": "ONB-004",
+   "title": "MCP flagship 1: the whole review queue in one prompt",
+   "start": 18.6,
+   "time": "0:18",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-004",
+   "title": "MCP flagship 1: the whole review queue in one prompt",
+   "start": 28,
+   "time": "0:27",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "The lists the assistant reads: Hosts and Venues",
+   "language": "en",
+   "video": "ONB-004",
+   "title": "MCP flagship 1: the whole review queue in one prompt",
+   "start": 33.5,
+   "time": "0:33",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Draft a summary; approval asks first",
+   "language": "en",
+   "video": "ONB-004",
+   "title": "MCP flagship 1: the whole review queue in one prompt",
+   "start": 49.8,
+   "time": "0:49",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "MCP: hosts_hosts_table, venues_venues_table, partner_brand_ecomm_brands_table, onboarding_onboarding_meetings_table, hosts_approve_host",
+   "language": "en",
+   "video": "ONB-004",
+   "title": "MCP flagship 1: the whole review queue in one prompt",
+   "start": 66.1,
+   "time": "1:06",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "The Dashboard Pending review tile",
+   "language": "hi",
+   "video": "ONB-004",
+   "title": "MCP फ्लैगशिप 1: एक प्रॉम्प्ट में पूरा रिव्यू क्यू",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Why: several pages become one question",
+   "language": "hi",
+   "video": "ONB-004",
+   "title": "MCP फ्लैगशिप 1: एक प्रॉम्प्ट में पूरा रिव्यू क्यू",
+   "start": 19.6,
+   "time": "0:19",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-004",
+   "title": "MCP फ्लैगशिप 1: एक प्रॉम्प्ट में पूरा रिव्यू क्यू",
+   "start": 30.5,
+   "time": "0:30",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "The lists the assistant reads: Hosts and Venues",
+   "language": "hi",
+   "video": "ONB-004",
+   "title": "MCP फ्लैगशिप 1: एक प्रॉम्प्ट में पूरा रिव्यू क्यू",
+   "start": 35.9,
+   "time": "0:35",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Draft a summary; approval asks first",
+   "language": "hi",
+   "video": "ONB-004",
+   "title": "MCP फ्लैगशिप 1: एक प्रॉम्प्ट में पूरा रिव्यू क्यू",
+   "start": 51.5,
+   "time": "0:51",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "MCP: hosts_hosts_table, venues_venues_table, partner_brand_ecomm_brands_table, onboarding_onboarding_meetings_table, hosts_approve_host",
+   "language": "hi",
+   "video": "ONB-004",
+   "title": "MCP फ्लैगशिप 1: एक प्रॉम्प्ट में पूरा रिव्यू क्यू",
+   "start": 69.2,
+   "time": "1:09",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Strategic Onboarding page",
+   "language": "en",
+   "video": "ONB-005",
+   "title": "MCP flagship 2: who do we already have near a host or venue",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Why: CRM, partners and Maps only, no new leads",
+   "language": "en",
+   "video": "ONB-005",
+   "title": "MCP flagship 2: who do we already have near a host or venue",
+   "start": 17,
+   "time": "0:17",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-005",
+   "title": "MCP flagship 2: who do we already have near a host or venue",
+   "start": 28.8,
+   "time": "0:28",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Anchors; centre; nearby records",
+   "language": "en",
+   "video": "ONB-005",
+   "title": "MCP flagship 2: who do we already have near a host or venue",
+   "start": 34.7,
+   "time": "0:34",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Measure distance; save a shortlist",
+   "language": "en",
+   "video": "ONB-005",
+   "title": "MCP flagship 2: who do we already have near a host or venue",
+   "start": 53.2,
+   "time": "0:53",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "MCP: strategic_list_anchors, strategic_resolve_mapping_centre, strategic_find_nearby_records, strategic_get_mapping_results, strategic_save_shortlist",
+   "language": "en",
+   "video": "ONB-005",
+   "title": "MCP flagship 2: who do we already have near a host or venue",
+   "start": 66.5,
+   "time": "1:06",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Strategic Onboarding page",
+   "language": "hi",
+   "video": "ONB-005",
+   "title": "MCP फ्लैगशिप 2: होस्ट या वेन्यू के पास हमारे कौन पहले से हैं",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Why: CRM, partners and Maps only, no new leads",
+   "language": "hi",
+   "video": "ONB-005",
+   "title": "MCP फ्लैगशिप 2: होस्ट या वेन्यू के पास हमारे कौन पहले से हैं",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-005",
+   "title": "MCP फ्लैगशिप 2: होस्ट या वेन्यू के पास हमारे कौन पहले से हैं",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Anchors; centre; nearby records",
+   "language": "hi",
+   "video": "ONB-005",
+   "title": "MCP फ्लैगशिप 2: होस्ट या वेन्यू के पास हमारे कौन पहले से हैं",
+   "start": 38.3,
+   "time": "0:38",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "Measure distance; save a shortlist",
+   "language": "hi",
+   "video": "ONB-005",
+   "title": "MCP फ्लैगशिप 2: होस्ट या वेन्यू के पास हमारे कौन पहले से हैं",
+   "start": 56.9,
+   "time": "0:56",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  },
+  {
+   "topic": "MCP: strategic_list_anchors, strategic_resolve_mapping_centre, strategic_find_nearby_records, strategic_get_mapping_results, strategic_save_shortlist",
+   "language": "hi",
+   "video": "ONB-005",
+   "title": "MCP फ्लैगशिप 2: होस्ट या वेन्यू के पास हमारे कौन पहले से हैं",
+   "start": 72.2,
+   "time": "1:12",
+   "playlist": "A",
+   "playlist_name": "Portal basics and MCP track"
+  }
+ ]
+}

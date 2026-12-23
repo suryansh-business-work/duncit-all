@@ -1,0 +1,899 @@
+{
+ "portal": "finance",
+ "playlist": {
+  "letter": "L",
+  "name": "Settings"
+ },
+ "videos": [
+  {
+   "id": "FIN-059",
+   "playlist": "L",
+   "order": 1,
+   "path": "L-settings/FIN-059",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Default Deductions: platform fee and commissions",
+    "hi": "Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन"
+   },
+   "duration_seconds": {
+    "en": 125.33,
+    "hi": 130.87
+   },
+   "summary": {
+    "en": "Default Deductions holds the numbers that decide what Duncit keeps on every new order: platform fee, host commission, venue commission, venue offer pricing, product commission, club admin cut and the backout deduction. This video explains how pod money flows and each card. Nothing was saved.",
+    "hi": "Default Deductions में वे संख्याएँ हैं जो तय करती हैं कि हर नए ऑर्डर पर Duncit क्या रखता है: platform fee, host commission, venue commission, venue offer pricing, product commission, club admin cut और backout deduction। इस वीडियो में समझाया गया है कि pod का पैसा कैसे बहता है और हर कार्ड क्या करता है। कुछ सेव नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "default deductions",
+    "platform fee",
+    "commission",
+    "settings",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_finance_settings",
+     "mode": "R"
+    },
+    {
+     "name": "finance_update_finance_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.67,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.83,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.88,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 99.63,
+      "time": "1:39",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 117.35,
+      "time": "1:57",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.43,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.77,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.98,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 103.77,
+      "time": "1:43",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 122.91,
+      "time": "2:02",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The defaults for every new order",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one source of numbers",
+      "start": 16,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers, with care",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Walk down the cards",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_finance_settings",
+      "start": 99.9,
+      "time": "1:39",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हर नए ऑर्डर के डिफ़ॉल्ट",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "संख्याओं का एक ही स्रोत क्यों",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager, सावधानी से",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "कार्ड्स पर एक-एक करके",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_finance_settings",
+      "start": 104.1,
+      "time": "1:44",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-060",
+   "playlist": "L",
+   "order": 2,
+   "path": "L-settings/FIN-060",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "GST Registration: charging GST on or off",
+    "hi": "GST Registration: GST चार्ज करना या नहीं"
+   },
+   "duration_seconds": {
+    "en": 112.53,
+    "hi": 113.23
+   },
+   "summary": {
+    "en": "The GST card on Default Deductions says whether Duncit charges GST at all. This video explains the registered switch, the GSTIN, the GST percentage and the line that says if GST is being charged now. On production Duncit is shown as not registered, so no GST is charged on new bills. Nothing was toggled.",
+    "hi": "Default Deductions का GST कार्ड बताता है कि Duncit GST चार्ज करता है या नहीं। इस वीडियो में registered स्विच, GSTIN, GST प्रतिशत और वह पंक्ति समझाई गई है जो बताती है कि अभी GST चार्ज हो रहा है या नहीं। Production पर Duncit unregistered दिखता है, इसलिए नए बिलों पर GST नहीं लगता। कुछ टॉगल नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "GST",
+    "registration",
+    "GSTIN",
+    "settings",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_gst_registration",
+     "mode": "R"
+    },
+    {
+     "name": "finance_update_gst_registration",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.05,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.52,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.86,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 85.5,
+      "time": "1:25",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 104.97,
+      "time": "1:44",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.18,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.82,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.6,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 83.34,
+      "time": "1:23",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 105.62,
+      "time": "1:45",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The GST switch",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "No GST while unregistered",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers with the CA",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Switch, GSTIN and rate",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_gst_registration",
+      "start": 85.8,
+      "time": "1:25",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "GST स्विच",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Unregistered होने पर GST नहीं",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "CA के साथ Finance manager",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "स्विच, GSTIN और दर",
+      "start": 34.9,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_gst_registration",
+      "start": 83.6,
+      "time": "1:23",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-061",
+   "playlist": "L",
+   "order": 3,
+   "path": "L-settings/FIN-061",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Food Menu Defaults: GST on venue food",
+    "hi": "Food Menu Defaults: वेन्यू फ़ूड पर GST"
+   },
+   "duration_seconds": {
+    "en": 113.33,
+    "hi": 121.03
+   },
+   "summary": {
+    "en": "Food Menu Defaults sets how GST meets the food prices of venues that take QR orders: prices include GST or GST is added on top, and the GST percentage. Every venue follows it unless it sets its own. This video explains the choice, the limits and that a change only prices the next order. Nothing was saved.",
+    "hi": "Food Menu Defaults तय करता है कि QR ऑर्डर लेने वाले venues की फ़ूड कीमतों पर GST कैसे लगे: कीमत में शामिल, या ऊपर से जुड़ा, और GST प्रतिशत। हर venue इसे मानता है जब तक उसकी अपनी सेटिंग न हो। इस वीडियो में चुनाव, सीमाएँ और यह समझाया गया है कि बदलाव सिर्फ़ अगले ऑर्डर पर लागू होता है। कुछ सेव नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "food menu",
+    "GST",
+    "venue",
+    "settings",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_food_tax_defaults",
+     "mode": "R"
+    },
+    {
+     "name": "finance_update_food_tax_defaults",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.77,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.96,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.3,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 87.29,
+      "time": "1:27",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 105.92,
+      "time": "1:45",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.48,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.11,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.89,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 92.94,
+      "time": "1:32",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 113.47,
+      "time": "1:53",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Default tax on venue food",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a default",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 32.3,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Included or added, and the rate",
+      "start": 37.6,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_food_tax_defaults",
+      "start": 87.6,
+      "time": "1:27",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "वेन्यू फ़ूड पर डिफ़ॉल्ट टैक्स",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "डिफ़ॉल्ट क्यों",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 33.4,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "शामिल या जुड़ा, और दर",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_food_tax_defaults",
+      "start": 93.2,
+      "time": "1:33",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The defaults for every new order",
+   "language": "en",
+   "video": "FIN-059",
+   "title": "Default Deductions: platform fee and commissions",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Why one source of numbers",
+   "language": "en",
+   "video": "FIN-059",
+   "title": "Default Deductions: platform fee and commissions",
+   "start": 16,
+   "time": "0:15",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Finance managers, with care",
+   "language": "en",
+   "video": "FIN-059",
+   "title": "Default Deductions: platform fee and commissions",
+   "start": 26.1,
+   "time": "0:26",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Walk down the cards",
+   "language": "en",
+   "video": "FIN-059",
+   "title": "Default Deductions: platform fee and commissions",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "en",
+   "video": "FIN-059",
+   "title": "Default Deductions: platform fee and commissions",
+   "start": 99.9,
+   "time": "1:39",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "हर नए ऑर्डर के डिफ़ॉल्ट",
+   "language": "hi",
+   "video": "FIN-059",
+   "title": "Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "संख्याओं का एक ही स्रोत क्यों",
+   "language": "hi",
+   "video": "FIN-059",
+   "title": "Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Finance manager, सावधानी से",
+   "language": "hi",
+   "video": "FIN-059",
+   "title": "Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन",
+   "start": 27.1,
+   "time": "0:27",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "कार्ड्स पर एक-एक करके",
+   "language": "hi",
+   "video": "FIN-059",
+   "title": "Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन",
+   "start": 39.3,
+   "time": "0:39",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: finance_finance_settings",
+   "language": "hi",
+   "video": "FIN-059",
+   "title": "Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन",
+   "start": 104.1,
+   "time": "1:44",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "The GST switch",
+   "language": "en",
+   "video": "FIN-060",
+   "title": "GST Registration: charging GST on or off",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "No GST while unregistered",
+   "language": "en",
+   "video": "FIN-060",
+   "title": "GST Registration: charging GST on or off",
+   "start": 15.4,
+   "time": "0:15",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Finance managers with the CA",
+   "language": "en",
+   "video": "FIN-060",
+   "title": "GST Registration: charging GST on or off",
+   "start": 29.8,
+   "time": "0:29",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Switch, GSTIN and rate",
+   "language": "en",
+   "video": "FIN-060",
+   "title": "GST Registration: charging GST on or off",
+   "start": 35.2,
+   "time": "0:35",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: finance_gst_registration",
+   "language": "en",
+   "video": "FIN-060",
+   "title": "GST Registration: charging GST on or off",
+   "start": 85.8,
+   "time": "1:25",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "GST स्विच",
+   "language": "hi",
+   "video": "FIN-060",
+   "title": "GST Registration: GST चार्ज करना या नहीं",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Unregistered होने पर GST नहीं",
+   "language": "hi",
+   "video": "FIN-060",
+   "title": "GST Registration: GST चार्ज करना या नहीं",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "CA के साथ Finance manager",
+   "language": "hi",
+   "video": "FIN-060",
+   "title": "GST Registration: GST चार्ज करना या नहीं",
+   "start": 29.1,
+   "time": "0:29",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "स्विच, GSTIN और दर",
+   "language": "hi",
+   "video": "FIN-060",
+   "title": "GST Registration: GST चार्ज करना या नहीं",
+   "start": 34.9,
+   "time": "0:34",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: finance_gst_registration",
+   "language": "hi",
+   "video": "FIN-060",
+   "title": "GST Registration: GST चार्ज करना या नहीं",
+   "start": 83.6,
+   "time": "1:23",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Default tax on venue food",
+   "language": "en",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: GST on venue food",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Why a default",
+   "language": "en",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: GST on venue food",
+   "start": 17.1,
+   "time": "0:17",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: GST on venue food",
+   "start": 32.3,
+   "time": "0:32",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Included or added, and the rate",
+   "language": "en",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: GST on venue food",
+   "start": 37.6,
+   "time": "0:37",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: finance_food_tax_defaults",
+   "language": "en",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: GST on venue food",
+   "start": 87.6,
+   "time": "1:27",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "वेन्यू फ़ूड पर डिफ़ॉल्ट टैक्स",
+   "language": "hi",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: वेन्यू फ़ूड पर GST",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "डिफ़ॉल्ट क्यों",
+   "language": "hi",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: वेन्यू फ़ूड पर GST",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: वेन्यू फ़ूड पर GST",
+   "start": 33.4,
+   "time": "0:33",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "शामिल या जुड़ा, और दर",
+   "language": "hi",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: वेन्यू फ़ूड पर GST",
+   "start": 39.2,
+   "time": "0:39",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  },
+  {
+   "topic": "MCP: finance_food_tax_defaults",
+   "language": "hi",
+   "video": "FIN-061",
+   "title": "Food Menu Defaults: वेन्यू फ़ूड पर GST",
+   "start": 93.2,
+   "time": "1:33",
+   "playlist": "L",
+   "playlist_name": "Settings"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-004",
+  "lang": "en",
+  "duration": 96.07,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18,
+      "text": "One prompt that lists every host, venue and brand waiting for review, plus the meeting requests still open. These are the same numbers the Dashboard shows in the Pending review tile."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.65,
+      "end": 27.34,
+      "text": "The morning check normally takes several pages. An assistant can read them together and rank by how long each has been waiting."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.99,
+      "end": 32.87,
+      "text": "Onboarding managers at the start of the day, or when they report to the team."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.52,
+      "end": 49.15,
+      "text": "In the portal you would open the Hosts list and filter to Submitted, then Venues, then each meeting list. The assistant does all of that in one answer. Ask for the Submitted queue, oldest first, and compare it with the tile."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.81,
+      "end": 65.46,
+      "text": "You can ask it to draft a summary for the team, but not send it. And if you want one host approved, it will ask for your yes first, because approving sends a welcome to a real person. Say no, and nothing changes."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.12,
+      "end": 89.8,
+      "text": "The prompt asks for the waiting queue, oldest first, and says do not approve anything. The assistant calls hosts hosts table, venues venues table, partner brand ecomm brands table, and onboarding onboarding meetings table. They only read. Hosts approve host changes data and always asks for your confirmation first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 91.47,
+      "end": 93.05,
+      "text": "Thanks for watching."
+    }
+  ]
+}

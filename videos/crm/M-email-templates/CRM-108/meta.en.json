@@ -1,0 +1,177 @@
+{
+  "id": "CRM-108",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "Email templates"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "Test, attach and switch on a CRM email template.",
+  "covers": [
+    {
+      "topic": "Finishing a template",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Send test email",
+      "start": 30.5,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Attachments",
+      "start": 46.1,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "Image library",
+      "start": 59.9,
+      "time": "0:59",
+      "seg": "s06"
+    },
+    {
+      "topic": "Active switch and delete",
+      "start": 75.4,
+      "time": "1:15",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: test send, images, delete",
+      "start": 90.4,
+      "time": "1:30",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 120.13,
+  "title": "Send test, attachments, images and Active",
+  "description": "The finishing steps of a CRM email template: send yourself a test, attach images or videos, keep a library of pictures for the template, switch it Active, and delete it when it is no longer needed.",
+  "labels": [
+    "CRM",
+    "email templates",
+    "send test",
+    "attachments",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.76,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 24.96,
+      "time": "0:24",
+      "title": "Who uses it"
+    },
+    {
+      "start": 30.18,
+      "time": "0:30",
+      "title": "What you can do"
+    },
+    {
+      "start": 90.09,
+      "time": "1:30",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 114.67,
+      "time": "1:54",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_send_crm_test_email",
+      "mode": "W"
+    },
+    {
+      "name": "crm_add_crm_email_template_image",
+      "mode": "W"
+    },
+    {
+      "name": "crm_remove_crm_email_template_image",
+      "mode": "W"
+    },
+    {
+      "name": "crm_delete_crm_email_template",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Send a test of the Demo venue welcome template to my mailbox.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-108.en.1080p.mp4",
+    "CRM-108.en.720p.mp4",
+    "CRM-108.en.480p.mp4",
+    "CRM-108.en.360p.mp4",
+    "CRM-108.en.srt",
+    "CRM-108.en.vtt",
+    "CRM-108.en.transcript.txt",
+    "CRM-108.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-108.en.1080p.mp4",
+      "bytes": 19302007
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-108.en.720p.mp4",
+      "bytes": 8390157
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-108.en.480p.mp4",
+      "bytes": 4492591
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-108.en.360p.mp4",
+      "bytes": 2867111
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The template is \"Demo - Venue welcome\", created for these videos and kept switched off. The Send test dialog was opened and Cancel was pressed: no address was typed and no email was sent. Add file was only pointed at. The Active switch was only pointed at. Delete was pressed to show its confirmation and Cancel was pressed: nothing was deleted."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:05:45.285Z",
+  "playlist_dir": "M-email-templates"
+}

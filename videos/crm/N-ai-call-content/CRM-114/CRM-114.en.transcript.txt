@@ -1,0 +1,23 @@
+Workflow builder (1/2): nodes and palette
+CRM-114 · EN
+
+[0:05] What it is
+Add Dynamic Content opens the workflow builder: a palette of steps on the left, a canvas in the middle, and a panel on the right to edit whatever you select. A new drawing starts with one Start step.
+
+[0:19] Why it exists
+A call that adapts to the answers is drawn, not coded. Each step is one thing the AI does, so the whole conversation can be read at a glance.
+
+[0:30] Who uses it
+Sales operations and CRM managers who design how the AI talks on a call.
+
+[0:36] What you can do
+The palette has six steps. Say gives the AI a line or a goal. Ask is a question, and its arrows branch by the answer. Read data reads live facts about the lead. Condition is a check that branches by the result. Action runs a CRM action. End finishes the workflow.
+Press Say to add it under the Start step. The panel on the right opens at once. Type what the AI says, and give the step a short label if you like.
+Add an Ask step for a question. A Read data step has a data source: the lead profile, previous calls, lead stage, notes or the agent profile. An Action step runs one of three actions: set the lead stage, schedule a callback or add a note. Each step shows only the fields it needs.
+Steps added with a button go under the lowest one, so press Fit View to bring the whole drawing into view, or drag the steps where you want them. Nothing is saved until you press Save workflow. The next video covers arrows, entry conditions and fixing errors.
+
+[2:01] Do it with MCP
+With MCP, ask: save this workflow. crm_save_crm_call_workflow takes the name, the entry conditions and the whole drawing, checks it the same way the builder does, and names each field that is wrong.
+
+[2:17] Outro
+Next, arrows, entry conditions and fixing errors. Thanks for watching.

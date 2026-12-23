@@ -1,0 +1,17 @@
+Reminders tab on a lead
+
+Dated to-dos kept on one lead; they also appear on the dashboard calendar. Add reminder is only pointed at.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:16 Who uses it
+0:20 What you can do
+0:41 Do it with MCP
+0:53 Outro
+
+MCP tools: crm_crm_reminders (read-only), crm_create_crm_reminder (writes), crm_update_crm_reminder (writes), crm_toggle_crm_reminder_done (writes), crm_delete_crm_reminder (writes)
+Sample prompt: "Remind me to call this lead on Friday at 11am."
+
+#Duncit #CRM #Reminders #followup #calendar #MCP

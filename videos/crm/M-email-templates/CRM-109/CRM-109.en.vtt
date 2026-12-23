@@ -1,0 +1,122 @@
+WEBVTT
+
+1
+00:00:05.844 --> 00:00:08.894
+Email Templates, Settings has three tabs.
+
+2
+00:00:09.557 --> 00:00:15.037
+The first, Logos and Images,
+holds the brand pictures every CRM email
+
+3
+00:00:15.057 --> 00:00:18.344
+can use: logos, banners and images.
+
+4
+00:00:19.149 --> 00:00:23.592
+One place for the brand pictures keeps
+every email looking like Duncit,
+
+5
+00:00:23.612 --> 00:00:28.161
+and the AI email writer only picks from
+pictures you have approved.
+
+6
+00:00:28.964 --> 00:00:33.314
+CRM managers who look after how the CRM
+emails look.
+
+7
+00:00:34.077 --> 00:00:39.557
+Logos are wide pictures on a transparent
+background, about three hundred pixels
+
+8
+00:00:39.577 --> 00:00:40.477
+wide.
+
+9
+00:00:40.852 --> 00:00:46.552
+Pick one as the email logo and it replaces
+the Duncit logo in the header of every CRM
+
+10
+00:00:46.814 --> 00:00:47.229
+email.
+
+11
+00:00:47.239 --> 00:00:51.177
+Right now there are none,
+so emails use the Duncit logo.
+
+12
+00:00:51.981 --> 00:00:56.611
+Banners are full-width header images,
+ideally twelve hundred by four hundred
+
+13
+00:00:56.631 --> 00:00:57.531
+pixels.
+
+14
+00:00:58.181 --> 00:01:01.986
+Images are photos and illustrations to
+place inside an email.
+
+15
+00:01:02.006 --> 00:01:04.519
+Both are offered to the AI writer.
+
+16
+00:01:05.181 --> 00:01:10.531
+Only PNG, JPG or GIF work,
+so they show in every mail app.
+
+17
+00:01:11.305 --> 00:01:15.568
+Use the Upload buttons to add logos,
+banners or images.
+
+18
+00:01:16.218 --> 00:01:20.505
+On each picture you can preview it,
+use it as the email logo,
+
+19
+00:01:20.530 --> 00:01:25.205
+replace it, rename it, move it between
+groups, or delete it.
+
+20
+00:01:25.768 --> 00:01:30.980
+Delete asks first, and templates already
+using the picture keep showing it.
+
+21
+00:01:31.593 --> 00:01:33.805
+We do not upload anything here.
+
+22
+00:01:34.581 --> 00:01:38.944
+With MCP, ask: what email brand images do
+we have?
+
+23
+00:01:39.606 --> 00:01:44.556
+crm_crm_email_settings reads the library,
+the theme and the fonts.
+
+24
+00:01:45.231 --> 00:01:50.956
+crm_add_crm_email_brand_assets adds
+pictures from files you have uploaded.
+
+25
+00:01:52.775 --> 00:01:54.850
+Next, the email theme.
+
+26
+00:01:55.513 --> 00:01:56.950
+Thanks for watching.

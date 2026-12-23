@@ -78,6 +78,14 @@ describe('reelPoster', () => {
   it('does not double a trailing slash and keeps the query', () => {
     expect(reelPoster('https://ik.test/a/b/?tr=x')).toBe('https://ik.test/a/b/ik-thumbnail.jpg?tr=x');
   });
+  it('gives a video on the VPS media store no poster, as it has no thumbnail route', () => {
+    expect(reelPoster('https://server.duncit.com/media/d0351411-reel-Df.mp4')).toBe('');
+  });
+  it('still gives an ImageKit video whose folder is named media a poster', () => {
+    expect(reelPoster('https://ik.imagekit.io/duncit/media/reel.mp4')).toBe(
+      'https://ik.imagekit.io/duncit/media/reel.mp4/ik-thumbnail.jpg'
+    );
+  });
   it('returns empty for something that is not a URL', () => {
     expect(reelPoster('not a url')).toBe('');
     expect(reelPoster('')).toBe('');

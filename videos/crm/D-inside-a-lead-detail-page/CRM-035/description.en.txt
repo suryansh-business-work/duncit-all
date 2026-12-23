@@ -1,0 +1,17 @@
+Survey tab: fill a lead survey manually
+
+The Survey tab of a lead with the Default Survey, Fill manually and Generate link. Buttons are only pointed at; no survey is filled or generated.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:19 Who uses it
+0:23 What you can do
+0:45 Do it with MCP
+1:00 Outro
+
+MCP tools: onboarding_lead_survey (read-only), onboarding_save_lead_survey_response (writes)
+Sample prompt: "Show the survey answers of this lead."
+
+#Duncit #CRM #Survey #Fillmanually #onboarding #MCP

@@ -1,0 +1,56 @@
+{
+  "id": "CRM-035",
+  "lang": "en",
+  "duration": 66.65,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.33,
+      "text": "The Survey tab holds a structured set of questions stored on the lead. It is called Default Survey here."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.99,
+      "end": 18.73,
+      "text": "Every lead gets the same questions, so the answers stay comparable."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.38,
+      "end": 22.87,
+      "text": "Onboarding people who fill in answers during a call."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.54,
+      "end": 33.11,
+      "text": "There are two buttons, Fill manually for a stepper you complete yourself, and Generate link for a public link. We only look at them here."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 33.77,
+      "end": 45.18,
+      "text": "Below them is the list of generated surveys. It is empty for this lead, and each row can be clicked later to fill or edit. Every generation is logged."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 45.83,
+      "end": 59.2,
+      "text": "With MCP, onboarding_lead_survey reads the survey and its answers. onboarding_save_lead_survey_response saves answers, follows the same rules as the stepper and asks for a reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 60.86,
+      "end": 65.75,
+      "text": "Next, the External Surveys tab. Thanks for watching."
+    }
+  ]
+}

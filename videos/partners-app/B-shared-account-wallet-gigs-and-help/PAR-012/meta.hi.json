@@ -1,0 +1,175 @@
+{
+  "id": "PAR-012",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "B",
+    "name": "साझा: अकाउंट, wallet, gigs और help"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Partner Wallet: available balance, withdraw करने की minimum रकम, payout cycle, और verified bank account या UPI पर withdrawal कैसे होता है।",
+  "covers": [
+    {
+      "topic": "What the Wallet is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: earnings wait here",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: every earning partner",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Balance card and the withdrawal minimum",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Payout cycle",
+      "start": 41.3,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "Withdraw to a verified account",
+      "start": 53.9,
+      "time": "0:53",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: finance_my_wallet, finance_request_withdrawal, finance_set_my_payout_cycle",
+      "start": 69.6,
+      "time": "1:09",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 96.87,
+  "title": "Wallet: balance, payout cycle और withdrawal",
+  "description": "Partner Wallet: available balance, withdraw करने की minimum रकम, payout cycle, और verified bank account या UPI पर withdrawal कैसे होता है।",
+  "labels": [
+    "Partners App",
+    "wallet",
+    "withdrawal",
+    "payout cycle",
+    "finance"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.46,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.78,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 30.28,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 69.31,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 91.97,
+      "time": "1:31",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_my_wallet",
+      "mode": "R"
+    },
+    {
+      "name": "finance_request_withdrawal",
+      "mode": "W+C"
+    },
+    {
+      "name": "finance_set_my_payout_cycle",
+      "mode": "W+C"
+    }
+  ],
+  "mcp_sample_prompt": "How much can I withdraw right now?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "PAR-012.hi.1080p.mp4",
+    "PAR-012.hi.720p.mp4",
+    "PAR-012.hi.480p.mp4",
+    "PAR-012.hi.360p.mp4",
+    "PAR-012.hi.srt",
+    "PAR-012.hi.vtt",
+    "PAR-012.hi.transcript.txt",
+    "PAR-012.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-012.hi.1080p.mp4",
+      "bytes": 11439169
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-012.hi.720p.mp4",
+      "bytes": 5384993
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-012.hi.480p.mp4",
+      "bytes": 3089057
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-012.hi.360p.mp4",
+      "bytes": 2008874
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T13:53:07.147Z",
+  "playlist_dir": "B-shared-account-wallet-gigs-and-help",
+  "needs_decision": "The Withdraw dialog was not opened: the recording account balance is below the minimum, and changing the payout cycle or withdrawing is a money write that is never done on production."
+}

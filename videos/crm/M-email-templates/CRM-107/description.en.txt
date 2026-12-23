@@ -1,0 +1,17 @@
+Variables and preview
+
+The right side of the template editor has a Preview tab that shows the email as a reader will see it, and a Variables tab that lists the placeholders in the template, the lead fields they can use, and the sample values that fill the preview.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:32 Who uses it
+0:37 What you can do
+1:42 Do it with MCP
+2:03 Outro
+
+MCP tools: crm_render_crm_email_template (read-only)
+Sample prompt: "Render the Demo venue welcome template."
+
+#Duncit #CRM #emailtemplates #variables #preview #MCP

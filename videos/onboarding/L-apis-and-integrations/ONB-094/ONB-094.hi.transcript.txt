@@ -1,0 +1,21 @@
+इंटीग्रेशन लॉग
+ONB-094 · HI
+
+[0:05] यह क्या है
+Integration Logs हर API request, callback, WhatsApp message और booking event की साझा table है, जिसमें credentials और contact details छिपे होते हैं।
+
+[0:16] यह क्यों है
+जब applicant कहता है कि message नहीं आया, तो log दिखाता है कि क्या हुआ, कितना समय लगा और क्या गलत हुआ।
+
+[0:25] किस काम आता है
+Onboarding managers और tech team।
+
+[0:28] आप क्या कर सकते हैं
+Columns में when, type, status, source, integration, event, reference, duration और error दिखते हैं। Type, status या source से filter कीजिए, और column को उसके header पर click करके sort कीजिए।
+किसी row का details drawer खोलकर पूरी call, request number और error text पढ़िए। Search किसी reference, correlation id, meeting number या error को ढूँढता है।
+
+[0:56] MCP से कैसे करें
+पूछिए कि पिछले दिन में कौन सी integration calls फ़ेल हुईं। असिस्टेंट उन्हें onboarding onboarding integration logs table से पढ़ता है, जो सिर्फ़ पढ़ता है। नतीजे में credentials और contact details पहले से छिपे हैं।
+
+[1:14] समापन
+देखने के लिए धन्यवाद।

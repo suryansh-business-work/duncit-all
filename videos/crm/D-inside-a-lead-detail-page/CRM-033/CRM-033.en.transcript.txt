@@ -1,0 +1,21 @@
+Services and Social tabs
+CRM-033 · EN
+
+[0:05] What it is
+Services shows what the lead offers, grouped as super category, category and sub category. Social shows its profile links. Both are view only.
+
+[0:18] Why it exists
+You see fit and reach at a glance, before you pitch.
+
+[0:22] Who uses it
+Sales people judging whether a lead suits Duncit.
+
+[0:26] What you can do
+Open Services. This lead has no services tagged yet, so the tab says so and points to the lead form.
+Open Social. It lists the profile links, here an Instagram page. To change them, edit the lead and open its Social step.
+
+[0:45] Do it with MCP
+With MCP, crm_venue_lead reads the services and links of a lead. crm_crm_services lists the services catalogue, which is now deprecated in favour of the services offered list.
+
+[1:01] Outro
+Next, the Verification tab. Thanks for watching.

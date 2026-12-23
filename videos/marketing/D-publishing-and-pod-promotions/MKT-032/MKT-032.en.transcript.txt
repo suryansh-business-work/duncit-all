@@ -1,0 +1,21 @@
+Bulk actions: select posts, labels, reschedule, drafts, delete
+MKT-032 · EN
+
+[0:05] What it is
+Select posts turns the calendar into a picker, so you can act on many posts at once.
+
+[0:12] Why it exists
+Why? When a campaign shifts, twenty posts may need to move. Doing them one by one is slow and easy to get wrong.
+
+[0:21] Who uses it
+Managers use it most, and only managers can also delete from the networks.
+
+[0:27] What you can do
+In this mode, pressing a post ticks it instead of opening it. As soon as one is ticked, the bulk bar shows how many are picked and what you can do with them.
+From the bar: add labels, reschedule them by a number of days, move them back to drafts, check their quality, or delete them. A manager can tick also delete from the networks. We only look, then leave select mode.
+
+[1:01] Do it with MCP
+With MCP, ask: label these posts Diwali and move the Friday ones one day later. The assistant uses marketing_label_social_posts and marketing_reschedule_social_posts. marketing_move_social_posts_to_drafts and marketing_check_social_posts_quality also act on many, and marketing_delete_social_calendar_posts asks you to confirm.
+
+[1:27] Outro
+Next, Post drawer: insights, edit, duplicate and drag to another day. Thanks for watching.

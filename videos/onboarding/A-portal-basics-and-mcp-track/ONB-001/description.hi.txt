@@ -1,0 +1,17 @@
+Onboarding पोर्टल टूर: साइन इन, रोल और साइडबार
+
+onboarding.duncit.com का पहला परिचय: वह स्टाफ डेस्क जहाँ hosts, venues, brands और club admins को रिव्यू करके onboard किया जाता है। आप देखेंगे कि कौन साइन इन कर सकता है, बिना रोल वाले अकाउंट पर access denied मैसेज, साइडबार के ग्रुप और अकेले पेज, और Profile पेज।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:33 किस काम आता है
+1:02 आप क्या कर सकते हैं
+1:46 MCP से कैसे करें
+2:03 समापन
+
+MCP tools: 
+सैंपल प्रॉम्प्ट: "इस फीचर के लिए कोई MCP tool नहीं"
+
+#Duncit #Onboarding #portaltour #signin #roles #sidebar #gettingstarted

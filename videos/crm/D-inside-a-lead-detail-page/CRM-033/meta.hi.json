@@ -1,0 +1,158 @@
+{
+  "id": "CRM-033",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "लीड के अंदर (डिटेल पेज)"
+  },
+  "order": 21,
+  "language": "hi",
+  "summary": "लीड की services और सोशल लिंक पढ़ना, और MCP tool।",
+  "covers": [
+    {
+      "topic": "Services और Social",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Services टैब",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Social टैब",
+      "start": 40.2,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: लीड की services",
+      "start": 51.6,
+      "time": "0:51",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 71.17,
+  "title": "सर्विसेज़ और सोशल टैब",
+  "description": "लीड क्या देती है और उसके सोशल लिंक। दोनों टैब सिर्फ़ देखने के लिए हैं; बदलाव लीड फ़ॉर्म में होते हैं।",
+  "labels": [
+    "CRM",
+    "Services",
+    "Social",
+    "view only",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.92,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.76,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 29.51,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 51.3,
+      "time": "0:51",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 65.81,
+      "time": "1:05",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_services",
+      "mode": "R"
+    },
+    {
+      "name": "crm_venue_lead",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which services does this lead offer?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-033.hi.1080p.mp4",
+    "CRM-033.hi.720p.mp4",
+    "CRM-033.hi.480p.mp4",
+    "CRM-033.hi.360p.mp4",
+    "CRM-033.hi.srt",
+    "CRM-033.hi.vtt",
+    "CRM-033.hi.transcript.txt",
+    "CRM-033.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-033.hi.1080p.mp4",
+      "bytes": 9494184
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-033.hi.720p.mp4",
+      "bytes": 4337639
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-033.hi.480p.mp4",
+      "bytes": 2427286
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-033.hi.360p.mp4",
+      "bytes": 1565783
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 11
+    },
+    "step_warnings": [
+      "s01#0: anchor \"lead\" not found in the hi narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T11:34:45.630Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

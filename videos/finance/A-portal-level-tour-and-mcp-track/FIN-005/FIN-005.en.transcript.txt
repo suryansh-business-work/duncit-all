@@ -1,0 +1,20 @@
+Finance MCP flagship 2: investigate a failed payment
+FIN-005 · EN
+
+[0:05] What it is
+A buyer paid, but did not get a booking. Claude can work the failed payment queue with you, and end with a refund preview that you approve.
+
+[0:15] Why it exists
+Why does it exist? Buyers who paid but did not book deserve a quick answer, and the answer must come from evidence, not guesswork.
+
+[0:25] Who uses it
+Finance managers work this queue. Analysts can read it.
+
+[0:31] What you can do
+Ask for the failed payments of the last 7 days. Claude lists them with finance_failed_payments_table. Pick the most recent one, and Claude reads the case and its events, the order, the payment and the booking that failed. Here on the screen is the same queue, and one case with its event timeline. Then ask for the AI summary and the refund preview. The preview only shows what would be refunded. Claude stops there and asks you. Do not say yes on camera, or in a test. Only a finance manager can start the refund, and the server asks for a reason and your yes.
+
+[1:14] Do it with MCP
+The prompt asks to list, summarise, preview, and ask before refunding. Four tools read: finance_failed_payments_table, finance_failed_payment, its events, and finance_failed_payment_refund_preview. Two write: finance_summarize_failed_payment, which spends AI credit, and finance_initiate_failed_payment_refund, which needs your yes.
+
+[1:41] Outro
+That is the end of the Finance MCP track. Next, the Finance Dashboard. Thanks for watching.

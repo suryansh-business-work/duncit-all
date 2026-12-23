@@ -1,0 +1,56 @@
+{
+  "id": "CRM-034",
+  "lang": "hi",
+  "duration": 66.57,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.72,
+      "text": "Verification टैब उस Duncit अकाउंट के verifications दिखाता है जो इस लीड से फ़ोन या ईमेल में मिलता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.38,
+      "end": 20.77,
+      "text": "जो पहले से Duncit पर है उसे ठंडी पिच से बचते हैं, और देख सकते हैं कि उसने क्या verify किया।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.43,
+      "end": 24.98,
+      "text": "सेल्स के लोग, लीड से संपर्क करने से पहले।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.64,
+      "end": 33.82,
+      "text": "Verification खोलिए। इस लीड का कोई अकाउंट नहीं मिला, इसलिए टैब बताता है कि कुछ verified नहीं है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 34.47,
+      "end": 45.7,
+      "text": "मिलान होने पर आपको अकाउंट, उसके devices, last activity और हर verification उसकी तारीख के साथ दिखते हैं। इसकी तुलना Quality Score से कीजिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 48.49,
+      "end": 60.19,
+      "text": "MCP में users_crm_lead_verifications बताता है कि लीड पहले से Duncit यूज़र है या नहीं, और उस अकाउंट ने क्या verify किया। यह सिर्फ़ पढ़ता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 61.86,
+      "end": 65.67,
+      "text": "अगले वीडियो में Survey टैब। धन्यवाद।"
+    }
+  ]
+}

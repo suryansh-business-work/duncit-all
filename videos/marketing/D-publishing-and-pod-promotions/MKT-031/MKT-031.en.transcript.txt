@@ -1,0 +1,21 @@
+Approval flow for editors and managers
+MKT-031 · EN
+
+[0:05] What it is
+The approval flow is the hand-off from the person who writes a post to the person who approves it.
+
+[0:11] Why it exists
+Why? So that nothing goes out on the brand's accounts without a second pair of eyes.
+
+[0:18] Who uses it
+The editor writes, and a manager decides.
+
+[0:22] What you can do
+The editor writes the post and turns on Needs approval in the composer. The post is parked in Awaiting approval, and also shows on the Approvals page and in the manager's alerts.
+The manager opens Approvals, reads the post, edits it if needed, and approves it, so it moves to Scheduled. Or rejects it with a note that tells the editor what to change. The queue is empty right now.
+
+[0:50] Do it with MCP
+With MCP, ask: list posts awaiting approval. The assistant reads marketing_social_scheduled_posts with that filter. A decision goes through marketing_update_scheduled_social_post; check its exact input with mcp_describe_tool first.
+
+[1:10] Outro
+Next, Bulk actions: select posts, labels, reschedule, drafts, delete. Thanks for watching.

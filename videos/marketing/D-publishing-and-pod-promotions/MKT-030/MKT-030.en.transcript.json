@@ -1,0 +1,56 @@
+{
+  "id": "MKT-030",
+  "lang": "en",
+  "duration": 101.05,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.84,
+      "text": "The bottom of the composer has the four ways to finish a post: Save draft, Needs approval, Publish now and Schedule."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.49,
+      "end": 21.28,
+      "text": "Why? You decide when a post goes out, and how much review it needs before it does."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.94,
+      "end": 30.46,
+      "text": "Super Admins, city admins and Marketing Managers may publish without approval. Editors send their posts for approval."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.12,
+      "end": 43.39,
+      "text": "When is needed to schedule, and a draft can keep a date too. Use the next free posting time fills in the next slot from the calendar's posting times, so posts spread out evenly."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.04,
+      "end": 67.83,
+      "text": "Save draft keeps it to finish later. Turn on Needs approval to park it until a manager decides. Schedule sends it at its time, and Publish now sends it straight away after a confirm. Every one is checked by the Publishing Guard first, which refuses a post over the limits and says why. We do not press any of them here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 68.5,
+      "end": 92.88,
+      "text": "With MCP, ask: schedule this draft at the next free evening slot. The assistant reads marketing_social_next_free_times and marketing_social_suggested_times, then marketing_update_scheduled_social_post. marketing_share_scheduled_social_post_now asks you to confirm, and marketing_retry_scheduled_social_post retries a failed post."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 94.55,
+      "end": 100.15,
+      "text": "Next, Approval flow for editors and managers. Thanks for watching."
+    }
+  ]
+}

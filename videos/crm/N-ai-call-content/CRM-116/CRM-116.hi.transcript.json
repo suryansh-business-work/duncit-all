@@ -1,0 +1,70 @@
+{
+  "id": "CRM-116",
+  "lang": "hi",
+  "duration": 121.31,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.43,
+      "text": "Dynamic Content में किसी भी saved workflow पर एक Preview button होता है। यह दिखाता है कि एक असली lead के साथ call पर AI को क्या मिलेगा।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.09,
+      "end": 30.58,
+      "text": "Workflow में ऐसी गलतियाँ आसानी से रह जाती हैं जो call के बीच में ही पता चलती हैं। Preview से आप पहले ही steps और live data जाँच लेते हैं, बिना call किए और बिना कुछ बदले।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.24,
+      "end": 36.34,
+      "text": "Sales operations और CRM managers, जो call workflows लिखते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.99,
+      "end": 53.34,
+      "text": "किसी workflow को खोलिए और Preview दबाइए। Dialog वही वादा दोहराता है: कोई call नहीं होती और कुछ नहीं बदलता। जो नया workflow अभी save नहीं हुआ, उसका preview नहीं हो सकता, इसलिए पहले save कीजिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53.99,
+      "end": 66.55,
+      "text": "Lead चुनिए। नाम, शहर, फ़ोन या ईमेल टाइप कीजिए और list से चुनिए। List में हर lead type आता है। हम Pune का AuraPulse Studio चुनते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 67.21,
+      "end": 79.3,
+      "text": "Show preview दबाइए। पहले वह live data आता है जो workflow पढ़ता है: lead profile और previous calls। यह इसी पल CRM से ताज़ा पढ़ा जाता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 79.96,
+      "end": 95.7,
+      "text": "उसके नीचे वे instructions हैं जो AI को मिलते हैं: हर step और हर arrow सादे शब्दों में, ऊपर entry condition के साथ। अगर कोई branch यहाँ गलत पढ़ा जाए, तो call तक पहुँचने से पहले builder में ठीक कर लीजिए।"
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 96.36,
+      "end": 112.58,
+      "text": "MCP में पूछिए: AuraPulse Studio के लिए Demo venue owner follow-up workflow का preview दिखाओ। crm_crm_call_workflow_preview वही live data और instructions लौटाता है। यह कोई call नहीं करता और कुछ नहीं बदलता।"
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 114.25,
+      "end": 120.41,
+      "text": "अगले वीडियो में: CRM app डाउनलोड और install करना। धन्यवाद।"
+    }
+  ]
+}

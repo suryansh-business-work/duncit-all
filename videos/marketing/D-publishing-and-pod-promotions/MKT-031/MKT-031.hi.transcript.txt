@@ -1,0 +1,21 @@
+Editors और managers का approval flow
+MKT-031 · HI
+
+[0:05] यह क्या है
+Approval flow, post लिखने वाले से उसे approve करने वाले तक का हस्तांतरण है।
+
+[0:11] यह क्यों है
+क्यों? ताकि brand के accounts पर कुछ भी दूसरी नज़र के बिना न जाए।
+
+[0:18] कौन इस्तेमाल करता है
+Editor लिखता है, और manager तय करता है।
+
+[0:21] आप क्या कर सकते हैं
+Editor post लिखता है और composer में Needs approval चालू करता है। Post, Awaiting approval में रुक जाता है, और Approvals page और manager के alerts में भी दिखता है।
+Manager Approvals खोलता है, post पढ़ता है, ज़रूरत हो तो edit करता है, और approve करता है, जिससे वह Scheduled में चला जाता है। या एक note के साथ reject करता है जो editor को बताता है क्या बदलना है। अभी queue खाली है।
+
+[0:51] MCP से कैसे करें
+MCP से पूछिए: approval वाले posts दिखाओ। असिस्टेंट उस filter के साथ marketing_social_scheduled_posts पढ़ता है। फ़ैसला marketing_update_scheduled_social_post से होता है; उसका सही input पहले mcp_describe_tool से देखें।
+
+[1:10] समापन
+अगले वीडियो में Bulk actions: posts चुनें, labels, reschedule, drafts, delete। धन्यवाद।

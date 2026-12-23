@@ -1,0 +1,17 @@
+GST Registration: GST चार्ज करना या नहीं
+
+Default Deductions का GST कार्ड बताता है कि Duncit GST चार्ज करता है या नहीं। इस वीडियो में registered स्विच, GSTIN, GST प्रतिशत और वह पंक्ति समझाई गई है जो बताती है कि अभी GST चार्ज हो रहा है या नहीं। Production पर Duncit unregistered दिखता है, इसलिए नए बिलों पर GST नहीं लगता। कुछ टॉगल नहीं किया गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:23 MCP से कैसे करें
+1:45 समापन
+
+MCP tools: finance_gst_registration (सिर्फ़ पढ़ना), finance_update_gst_registration (बदलाव)
+सैंपल प्रॉम्प्ट: "Is Duncit registered for GST and is GST being charged now?"
+
+#Duncit #Finance #GST #registration #GSTIN #settings #MCP

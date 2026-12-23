@@ -1,0 +1,21 @@
+The Social Calendar: views and filters
+MKT-028 · EN
+
+[0:05] What it is
+The Social Calendar is the publishing hub. You plan, schedule and publish to every connected network from here, and pressing a date starts a post for that day.
+
+[0:17] Why it exists
+Why? Every post of every network sits in one place, so gaps and clashes are easy to see.
+
+[0:25] Who uses it
+Editors write here every day, and managers review it.
+
+[0:29] What you can do
+The network row narrows the calendar to one network or shows all. Month shows each post as a time on its day. Week and Day zoom in, and Today jumps back.
+The views beside Calendar list posts instead. Queue is what is scheduled, Awaiting approval is what waits for a manager, Drafts are unfinished, Sent is what went out, and Quality is the quality report. Search, status, label and quality filters narrow any view.
+
+[1:05] Do it with MCP
+With MCP, ask: what is scheduled on Instagram next week? The assistant reads marketing_social_calendar and marketing_social_scheduled_posts, and marketing_social_weekly_goals for progress against the goals. All three only read.
+
+[1:24] Outro
+Next, Create a post: composer, media rules and per-network checks. Thanks for watching.

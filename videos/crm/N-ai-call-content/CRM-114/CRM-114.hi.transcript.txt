@@ -1,0 +1,23 @@
+वर्कफ़्लो बिल्डर (1/2): नोड और पैलेट
+CRM-114 · HI
+
+[0:05] यह क्या है
+Add Dynamic Content workflow builder खोलता है: बाईं ओर steps का palette, बीच में canvas, और दाईं ओर panel जिसमें आप जो चुनें उसे edit करते हैं। नई drawing में सिर्फ़ एक Start step होता है।
+
+[0:19] यह क्यों है
+जो call जवाबों के हिसाब से बदलती है, उसे code नहीं, drawing से बनाया जाता है। हर step AI का एक काम है, इसलिए पूरी बातचीत एक नज़र में पढ़ी जा सकती है।
+
+[0:32] कौन इस्तेमाल करता है
+Sales operations और CRM managers, जो तय करते हैं कि call पर AI कैसे बात करे।
+
+[0:40] आप क्या कर सकते हैं
+Palette में छह steps हैं। Say AI को एक पंक्ति या लक्ष्य देता है। Ask एक सवाल है, और उसके arrows जवाब के हिसाब से branch करते हैं। Read data lead के बारे में live जानकारी पढ़ता है। Condition एक जाँच है जो नतीजे के हिसाब से branch करती है। Action एक CRM action चलाता है। End workflow ख़त्म करता है।
+Say दबाकर उसे Start step के नीचे जोड़िए। दाईं ओर का panel तुरंत खुल जाता है। लिखिए कि AI क्या कहेगा, और चाहें तो step को एक छोटा label दीजिए।
+सवाल के लिए Ask step जोड़िए। Read data step में data source चुनना होता है: lead profile, previous calls, lead stage, notes या agent profile। Action step तीन में से एक action चलाता है: lead stage बदलना, callback schedule करना या note जोड़ना। हर step सिर्फ़ वही fields दिखाता है जो उसे चाहिए।
+Button से जोड़े गए steps सबसे नीचे वाले के नीचे जाते हैं, इसलिए पूरी drawing नज़र में लाने के लिए Fit View दबाइए, या steps को अपनी जगह खींचिए। जब तक आप Save workflow नहीं दबाते, कुछ save नहीं होता। अगला video arrows, entry conditions और errors ठीक करना बताता है।
+
+[2:11] MCP से कैसे करें
+MCP में कहिए: इस workflow को save करो। crm_save_crm_call_workflow नाम, entry conditions और पूरी drawing लेता है, builder की तरह ही उसे जाँचता है, और बताता है कि कौन-सा field ग़लत है।
+
+[2:27] समापन
+अगले वीडियो में: arrows, entry conditions और errors ठीक करना। धन्यवाद।

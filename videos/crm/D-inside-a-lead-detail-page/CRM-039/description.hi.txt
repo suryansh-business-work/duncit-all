@@ -1,0 +1,17 @@
+लीड का रिमाइंडर टैब
+
+एक लीड पर रखे तारीख वाले to-do; वे डैशबोर्ड कैलेंडर पर भी दिखते हैं। Add reminder पर सिर्फ़ इशारा किया गया है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:17 कौन इस्तेमाल करता है
+0:21 आप क्या कर सकते हैं
+0:44 MCP से कैसे करें
+0:56 समापन
+
+MCP tools: crm_crm_reminders (सिर्फ़ पढ़ना), crm_create_crm_reminder (बदलाव), crm_update_crm_reminder (बदलाव), crm_toggle_crm_reminder_done (बदलाव), crm_delete_crm_reminder (बदलाव)
+सैंपल प्रॉम्प्ट: "Remind me to call this lead on Friday at 11am."
+
+#Duncit #CRM #Reminders #followup #calendar #MCP

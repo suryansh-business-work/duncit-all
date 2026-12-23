@@ -1,0 +1,56 @@
+{
+  "id": "ONB-094",
+  "lang": "hi",
+  "duration": 79,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.57,
+      "text": "Integration Logs हर API request, callback, WhatsApp message और booking event की साझा table है, जिसमें credentials और contact details छिपे होते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.22,
+      "end": 25.13,
+      "text": "जब applicant कहता है कि message नहीं आया, तो log दिखाता है कि क्या हुआ, कितना समय लगा और क्या गलत हुआ।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.79,
+      "end": 28.29,
+      "text": "Onboarding managers और tech team।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.95,
+      "end": 43.67,
+      "text": "Columns में when, type, status, source, integration, event, reference, duration और error दिखते हैं। Type, status या source से filter कीजिए, और column को उसके header पर click करके sort कीजिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.32,
+      "end": 56.06,
+      "text": "किसी row का details drawer खोलकर पूरी call, request number और error text पढ़िए। Search किसी reference, correlation id, meeting number या error को ढूँढता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.72,
+      "end": 72.75,
+      "text": "पूछिए कि पिछले दिन में कौन सी integration calls फ़ेल हुईं। असिस्टेंट उन्हें onboarding onboarding integration logs table से पढ़ता है, जो सिर्फ़ पढ़ता है। नतीजे में credentials और contact details पहले से छिपे हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 74.4,
+      "end": 76.5,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

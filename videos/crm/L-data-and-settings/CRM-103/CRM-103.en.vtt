@@ -1,0 +1,106 @@
+WEBVTT
+
+1
+00:00:05.845 --> 00:00:09.983
+New field adds one more question to the
+CRM lead forms.
+
+2
+00:00:10.645 --> 00:00:14.420
+It opens a short form above the list of
+existing fields.
+
+3
+00:00:15.222 --> 00:00:20.527
+Different teams need different details,
+such as a GST number, and a custom field
+
+4
+00:00:20.547 --> 00:00:23.522
+captures it without any development work.
+
+5
+00:00:24.313 --> 00:00:28.626
+CRM administrators and managers who shape
+the lead forms.
+
+6
+00:00:29.421 --> 00:00:33.109
+Label is required, and is what staff see
+on the form.
+
+7
+00:00:33.771 --> 00:00:38.363
+Type decides the kind of input:
+text, long text, number,
+
+8
+00:00:38.384 --> 00:00:41.634
+yes or no, date, or a select list.
+
+9
+00:00:42.296 --> 00:00:48.139
+Placeholder is the grey example inside the
+box, Default value fills it in for you,
+
+10
+00:00:48.159 --> 00:00:50.934
+and Hint is a line of guidance underneath.
+
+11
+00:00:51.731 --> 00:00:56.523
+Applies to chooses which lead types ask
+for the field: venue, host,
+
+12
+00:00:56.543 --> 00:00:59.019
+ecomm, creator or community.
+
+13
+00:00:59.668 --> 00:01:04.936
+Required means staff cannot save the lead
+without it, and Active switches the field
+
+14
+00:01:04.956 --> 00:01:05.856
+on.
+
+15
+00:01:06.304 --> 00:01:11.709
+Let us fill one in: a field called GST
+number, with a hint to enter the fifteen
+
+16
+00:01:11.729 --> 00:01:13.167
+character GSTIN.
+
+17
+00:01:13.829 --> 00:01:16.154
+Save field would add it to the forms.
+
+18
+00:01:16.816 --> 00:01:19.867
+We cancel instead, so nothing changes.
+
+19
+00:01:21.814 --> 00:01:27.327
+With MCP, ask: add a text field called GST
+number for venues.
+
+20
+00:01:27.989 --> 00:01:32.239
+crm_crm_dynamic_fields lists the existing
+fields.
+
+21
+00:01:32.914 --> 00:01:39.414
+crm_create_crm_dynamic_field adds one,
+from a label, a type and where it applies.
+
+22
+00:01:41.420 --> 00:01:44.158
+Next, ordering and editing the fields.
+
+23
+00:01:44.820 --> 00:01:46.258
+Thanks for watching.

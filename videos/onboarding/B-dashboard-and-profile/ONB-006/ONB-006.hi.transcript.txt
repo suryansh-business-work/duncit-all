@@ -1,0 +1,21 @@
+डैशबोर्ड: KPI टाइल और मीटिंग रिक्वेस्ट स्ट्रिप
+ONB-006 · HI
+
+[0:05] यह क्या है
+Dashboard onboarding की मात्रा, pending reviews और meeting requests का एक-स्क्रीन overview है। साइन इन करते ही यही खुलता है।
+
+[0:15] यह क्यों है
+ताकि टीम को पहले वही दिखे जिस पर कार्रवाई चाहिए, पाँच अलग lists खोले बिना।
+
+[0:21] किस काम आता है
+Onboarding managers, दिन की शुरुआत में।
+
+[0:25] आप क्या कर सकते हैं
+Tiles में Total hosts, Total venues, Total brands जब e-commerce चालू हो, Total surveys, Pending review, जो submitted hosts, venues और brands जोड़ता है, और Approved हैं। किसी tile पर क्लिक कीजिए और उसकी list खुल जाती है। Total hosts Onboarded Hosts खोलता है।
+Tiles के नीचे meeting schedule strip है, Venue, Host और E-Commerce Brand के साथ। हर tile requested meetings गिनता है और वह meeting list पहले से Requested पर filter होकर खोलता है।
+
+[0:59] MCP से कैसे करें
+Dashboard का अपना कोई MCP tool नहीं है। सादे शब्दों में पूछिए कि कितने hosts, venues और brands इंतज़ार में हैं, और असिस्टेंट hosts hosts, venues venues, partner brand ecomm brands और onboarding onboarding meetings से पढ़ लेता है। सब सिर्फ़ पढ़ते हैं।
+
+[1:20] समापन
+देखने के लिए धन्यवाद।

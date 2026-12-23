@@ -1,0 +1,17 @@
+Chat resolve और re-open; feedback और transcript
+
+Chat को पूरा करना। आप Resolved tab और उसकी पूरी हो चुकी chats, Resolve और Re-open क्या करते हैं, member की rating का panel, और transcript के विकल्प देखेंगे: text या Word में download, या email।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:05 MCP से कैसे करें
+1:26 समापन
+
+MCP tools: support_resolve_support_chat (बदलाव), support_close_support_chat (बदलाव), support_reopen_support_chat (बदलाव), support_support_chat_transcript (सिर्फ़ पढ़ना), support_email_support_chat_transcript (बदलाव)
+सैंपल प्रॉम्प्ट: "Resolve chat <id> and show me its transcript. Reason: issue solved."
+
+#Duncit #Support #chat #resolve #reopen #feedback #transcript

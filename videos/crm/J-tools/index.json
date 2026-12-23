@@ -1,0 +1,337 @@
+{
+ "portal": "crm",
+ "playlist": {
+  "letter": "J",
+  "name": "Tools"
+ },
+ "videos": [
+  {
+   "id": "CRM-098",
+   "playlist": "J",
+   "order": 10,
+   "path": "J-tools/CRM-098",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Move leads between types",
+    "hi": "लीड एक टाइप से दूसरे में मूव करें"
+   },
+   "duration_seconds": {
+    "en": 114.83,
+    "hi": 122.03
+   },
+   "summary": {
+    "en": "Fix a lead filed under the wrong type.",
+    "hi": "ग़लत type में रखी lead को ठीक कीजिए।"
+   },
+   "tags": [
+    "CRM",
+    "tools",
+    "move leads",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "list_crm_leads_to_move",
+     "mode": "R"
+    },
+    {
+     "name": "move_crm_leads",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.99,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.91,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.96,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 90.55,
+      "time": "1:30",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 108.93,
+      "time": "1:48",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.13,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.99,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 32.72,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 97.56,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 116.14,
+      "time": "1:56",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Move leads",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "How this works and the tour",
+      "start": 32.3,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Move from, Move to and Reason",
+      "start": 47,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "Search and tick leads",
+      "start": 64.6,
+      "time": "1:04",
+      "seg": "s06"
+     },
+     {
+      "topic": "What is kept",
+      "start": 82.7,
+      "time": "1:22",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: list and move",
+      "start": 90.8,
+      "time": "1:30",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Move leads",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "How this works और tour",
+      "start": 33,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "Move from, Move to और Reason",
+      "start": 47.9,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "Search और leads पर tick",
+      "start": 65.5,
+      "time": "1:05",
+      "seg": "s06"
+     },
+     {
+      "topic": "क्या बना रहता है",
+      "start": 87,
+      "time": "1:27",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: list और move",
+      "start": 97.9,
+      "time": "1:37",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Move leads",
+   "language": "en",
+   "video": "CRM-098",
+   "title": "Move leads between types",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "How this works and the tour",
+   "language": "en",
+   "video": "CRM-098",
+   "title": "Move leads between types",
+   "start": 32.3,
+   "time": "0:32",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Move from, Move to and Reason",
+   "language": "en",
+   "video": "CRM-098",
+   "title": "Move leads between types",
+   "start": 47,
+   "time": "0:47",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Search and tick leads",
+   "language": "en",
+   "video": "CRM-098",
+   "title": "Move leads between types",
+   "start": 64.6,
+   "time": "1:04",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "What is kept",
+   "language": "en",
+   "video": "CRM-098",
+   "title": "Move leads between types",
+   "start": 82.7,
+   "time": "1:22",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "MCP: list and move",
+   "language": "en",
+   "video": "CRM-098",
+   "title": "Move leads between types",
+   "start": 90.8,
+   "time": "1:30",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Move leads",
+   "language": "hi",
+   "video": "CRM-098",
+   "title": "लीड एक टाइप से दूसरे में मूव करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "How this works और tour",
+   "language": "hi",
+   "video": "CRM-098",
+   "title": "लीड एक टाइप से दूसरे में मूव करें",
+   "start": 33,
+   "time": "0:33",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Move from, Move to और Reason",
+   "language": "hi",
+   "video": "CRM-098",
+   "title": "लीड एक टाइप से दूसरे में मूव करें",
+   "start": 47.9,
+   "time": "0:47",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "Search और leads पर tick",
+   "language": "hi",
+   "video": "CRM-098",
+   "title": "लीड एक टाइप से दूसरे में मूव करें",
+   "start": 65.5,
+   "time": "1:05",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "क्या बना रहता है",
+   "language": "hi",
+   "video": "CRM-098",
+   "title": "लीड एक टाइप से दूसरे में मूव करें",
+   "start": 87,
+   "time": "1:27",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  },
+  {
+   "topic": "MCP: list और move",
+   "language": "hi",
+   "video": "CRM-098",
+   "title": "लीड एक टाइप से दूसरे में मूव करें",
+   "start": 97.9,
+   "time": "1:37",
+   "playlist": "J",
+   "playlist_name": "Tools"
+  }
+ ]
+}

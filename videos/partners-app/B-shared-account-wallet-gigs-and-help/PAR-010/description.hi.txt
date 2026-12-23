@@ -1,0 +1,17 @@
+आपकी profile और security
+
+Partners console का Profile पेज: About you, private-profile switch, Access roles, फिर Security (password, authenticator app, devices), Login activity और email व WhatsApp की Notifications।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:16 MCP से कैसे करें
+1:30 समापन
+
+MCP tools: 
+सैंपल प्रॉम्प्ट: "इस फीचर के लिए कोई MCP tool नहीं"
+
+#Duncit #PartnersApp #profile #security #2FA #notifications

@@ -1,0 +1,56 @@
+{
+  "id": "CRM-039",
+  "lang": "en",
+  "duration": 59.26,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.37,
+      "text": "The Reminders tab keeps dated to-dos for this lead. It is empty here, and says so."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.03,
+      "end": 16.23,
+      "text": "No follow-up is forgotten after a busy day."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 16.89,
+      "end": 20.29,
+      "text": "Sales people scheduling the next call or visit."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 20.95,
+      "end": 30.11,
+      "text": "Add reminder asks for a date, a time and a note. We only point at it here, because saving a reminder would write to production."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 30.77,
+      "end": 41.22,
+      "text": "Each reminder can be edited, marked done or deleted. All reminders also appear on the Dashboard calendar, so the whole team sees what is due."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 41.88,
+      "end": 52.48,
+      "text": "With MCP, crm_crm_reminders lists them. Creating, updating and marking done write, and deleting asks you to confirm first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 54.16,
+      "end": 58.36,
+      "text": "Next, manual logs. Thanks for watching."
+    }
+  ]
+}

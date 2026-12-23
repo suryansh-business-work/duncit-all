@@ -1,0 +1,138 @@
+WEBVTT
+
+1
+00:00:05.853 --> 00:00:11.503
+Here is one question that managers ask all
+the time: where did this pod’s money go?
+
+2
+00:00:12.166 --> 00:00:16.941
+Claude answers it in the same five rows
+that every Duncit screen shows.
+
+3
+00:00:17.737 --> 00:00:19.324
+Why does it exist?
+
+4
+00:00:19.987 --> 00:00:24.492
+You get the same numbers as the screens,
+without opening five pages,
+
+5
+00:00:24.512 --> 00:00:28.400
+when a host, a venue or a founder asks you
+a question.
+
+6
+00:00:29.197 --> 00:00:34.897
+Finance managers and analysts use it to
+answer host, venue and founder questions.
+
+7
+00:00:35.572 --> 00:00:36.872
+It only reads.
+
+8
+00:00:37.674 --> 00:00:39.949
+Type the prompt with the pod title.
+
+9
+00:00:40.612 --> 00:00:45.792
+Claude calls pods_money_split and answers
+in five rows: host, venue,
+
+10
+00:00:45.812 --> 00:00:50.262
+club admin, Duncit commission and fees,
+and government GST.
+
+11
+00:00:50.937 --> 00:00:55.729
+It also says if the split is reconciled,
+which means the rows add up to what
+
+12
+00:00:55.749 --> 00:00:56.937
+customers paid.
+
+13
+00:00:57.612 --> 00:00:59.537
+Let us check it on the portal.
+
+14
+00:01:00.199 --> 00:01:02.362
+Open Pod Finance and a pod.
+
+15
+00:01:03.049 --> 00:01:06.892
+The same five rows are here:
+Host Earning, Venue Take,
+
+16
+00:01:06.912 --> 00:01:11.417
+Club Admin Take, Duncit Commission and
+Fees, and Govt Charges,
+
+17
+00:01:11.437 --> 00:01:12.361
+GST.
+
+18
+00:01:13.036 --> 00:01:18.237
+GST is tax for the government,
+so it is never counted as Duncit revenue.
+
+19
+00:01:18.899 --> 00:01:21.162
+Then ask for this month’s figures.
+
+20
+00:01:21.824 --> 00:01:23.474
+Claude uses
+finance_finance_dashboard_stats,
+
+21
+00:01:25.237 --> 00:01:29.367
+which gives the six cards of the
+Dashboard, so you can compare them as
+
+22
+00:01:29.387 --> 00:01:30.287
+well.
+
+23
+00:01:37.346 --> 00:01:40.684
+The prompt names the pod,
+asks for the five rows,
+
+24
+00:01:40.746 --> 00:01:45.764
+and tells Claude to say if it is
+reconciled and never count GST as Duncit
+
+25
+00:01:45.784 --> 00:01:46.684
+revenue.
+
+26
+00:01:47.171 --> 00:01:51.689
+The tools are pods_money_split,
+finance_pod_finance_breakdown and
+
+27
+00:01:51.709 --> 00:01:52.609
+finance_finance_dashboard_stats.
+
+28
+00:01:54.946 --> 00:01:56.284
+All read only.
+
+29
+00:01:58.096 --> 00:02:03.396
+Next, Finance MCP flagship 2:
+investigate a failed payment.
+
+30
+00:02:04.059 --> 00:02:05.496
+Thanks for watching.

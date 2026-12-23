@@ -1,0 +1,17 @@
+Admin को Claude या ChatGPT से जोड़ें (MCP सेटअप)
+
+Duncit MCP portal बताता है कि AI app को Admin tools से कैसे जोड़ें। आप gateway और Admin connector URLs उनके tool counts के साथ, Claude और ChatGPT की step by step guide, और Connections list देखेंगे जहाँ से app को वापस हटाया जा सकता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:21 यह क्यों है
+0:36 कौन इस्तेमाल करता है
+0:49 आप क्या कर सकते हैं
+1:37 MCP से कैसे करें
+1:54 समापन
+
+MCP tools: mcp_whoami (सिर्फ़ पढ़ना), mcp_list_tools (सिर्फ़ पढ़ना), mcp_search_tools (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List the tools you have on the Admin connector, grouped by category."
+
+#Duncit #Admin #MCP #connector #Claude #ChatGPT #setup

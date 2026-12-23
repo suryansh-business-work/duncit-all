@@ -1,0 +1,21 @@
+MCP flagship 1: the whole review queue in one prompt
+ONB-004 · EN
+
+[0:05] What it is
+One prompt that lists every host, venue and brand waiting for review, plus the meeting requests still open. These are the same numbers the Dashboard shows in the Pending review tile.
+
+[0:18] Why it exists
+The morning check normally takes several pages. An assistant can read them together and rank by how long each has been waiting.
+
+[0:27] What it is used for
+Onboarding managers at the start of the day, or when they report to the team.
+
+[0:33] What you can do
+In the portal you would open the Hosts list and filter to Submitted, then Venues, then each meeting list. The assistant does all of that in one answer. Ask for the Submitted queue, oldest first, and compare it with the tile.
+You can ask it to draft a summary for the team, but not send it. And if you want one host approved, it will ask for your yes first, because approving sends a welcome to a real person. Say no, and nothing changes.
+
+[1:05] Do it with MCP
+The prompt asks for the waiting queue, oldest first, and says do not approve anything. The assistant calls hosts hosts table, venues venues table, partner brand ecomm brands table, and onboarding onboarding meetings table. They only read. Hosts approve host changes data and always asks for your confirmation first.
+
+[1:31] Outro
+Thanks for watching.

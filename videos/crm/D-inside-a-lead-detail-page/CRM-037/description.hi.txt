@@ -1,0 +1,17 @@
+एक्सटर्नल सर्वे टैब
+
+लीड ने अपने किसी ईमेल से Duncit सर्वे में जो जवाब दिए, कोड से पक्के किए गए। इस लीड के लिए खाली दिखाया गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:28 आप क्या कर सकते हैं
+0:48 MCP से कैसे करें
+0:57 समापन
+
+MCP tools: onboarding_crm_lead_external_surveys (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "What did this lead answer in external surveys?"
+
+#Duncit #CRM #ExternalSurveys #duncitcom #answers #MCP

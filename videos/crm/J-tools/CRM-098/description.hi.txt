@@ -1,0 +1,17 @@
+लीड एक टाइप से दूसरे में मूव करें
+
+Move leads एक guided tool है जो leads को उनके असली lead type के नीचे रखता है। जो type अभी है और जो होना चाहिए वह चुनिए, leads पर tick कीजिए, और उन्हें move कीजिए, हर contact, status, owner, call, email और reminder के साथ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+1:37 MCP से कैसे करें
+1:56 समापन
+
+MCP tools: list_crm_leads_to_move (सिर्फ़ पढ़ना), move_crm_leads (बदलाव)
+सैंपल प्रॉम्प्ट: "Move these 3 host leads filed as venue leads."
+
+#Duncit #CRM #tools #moveleads #MCP

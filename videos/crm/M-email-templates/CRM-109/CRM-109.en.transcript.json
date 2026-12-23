@@ -1,0 +1,63 @@
+{
+  "id": "CRM-109",
+  "lang": "en",
+  "duration": 117.95,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 18.44,
+      "text": "Email Templates, Settings has three tabs. The first, Logos and Images, holds the brand pictures every CRM email can use: logos, banners and images."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.11,
+      "end": 28.26,
+      "text": "One place for the brand pictures keeps every email looking like Duncit, and the AI email writer only picks from pictures you have approved."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.92,
+      "end": 33.38,
+      "text": "CRM managers who look after how the CRM emails look."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.04,
+      "end": 51.28,
+      "text": "Logos are wide pictures on a transparent background, about three hundred pixels wide. Pick one as the email logo and it replaces the Duncit logo in the header of every CRM email. Right now there are none, so emails use the Duncit logo."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.94,
+      "end": 70.61,
+      "text": "Banners are full-width header images, ideally twelve hundred by four hundred pixels. Images are photos and illustrations to place inside an email. Both are offered to the AI writer. Only PNG, JPG or GIF work, so they show in every mail app."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 71.27,
+      "end": 93.88,
+      "text": "Use the Upload buttons to add logos, banners or images. On each picture you can preview it, use it as the email logo, replace it, rename it, move it between groups, or delete it. Delete asks first, and templates already using the picture keep showing it. We do not upload anything here."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 94.54,
+      "end": 111.06,
+      "text": "With MCP, ask: what email brand images do we have? crm_crm_email_settings reads the library, the theme and the fonts. crm_add_crm_email_brand_assets adds pictures from files you have uploaded."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 112.74,
+      "end": 117.05,
+      "text": "Next, the email theme. Thanks for watching."
+    }
+  ]
+}

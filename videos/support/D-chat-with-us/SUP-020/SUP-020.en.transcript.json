@@ -1,0 +1,56 @@
+{
+  "id": "SUP-020",
+  "lang": "en",
+  "duration": 71.9,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.15,
+      "text": "Next to the message box in an open chat there is a microphone button. It turns what you say into the text of the message."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.82,
+      "end": 20.71,
+      "text": "Dictation is faster than typing when many chats are waiting, and it keeps your hands free."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.36,
+      "end": 25.94,
+      "text": "An agent handling many chats, in a quiet place with a microphone."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.6,
+      "end": 41.26,
+      "text": "The first time, the browser asks to allow the microphone. Allow it. Press the microphone, and speak. A voice strip appears and shows that it is listening, and your words are turned into text."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.92,
+      "end": 56.48,
+      "text": "Spoken words send automatically when you pause, and you stop the recording by pressing the microphone again. Because it uses your own microphone, it is a feature of the browser, so no MCP tool exists for it."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 57.14,
+      "end": 65.62,
+      "text": "There is no MCP tool for voice dictation. It uses the microphone of your browser, so it only works in the portal."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 67.3,
+      "end": 68.88,
+      "text": "Thanks for watching."
+    }
+  ]
+}

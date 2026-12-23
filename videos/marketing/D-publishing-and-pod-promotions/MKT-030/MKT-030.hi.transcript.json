@@ -1,0 +1,56 @@
+{
+  "id": "MKT-030",
+  "lang": "hi",
+  "duration": 106.49,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.72,
+      "text": "Composer के नीचे post पूरा करने के चार तरीके हैं: Save draft, Needs approval, Publish now और Schedule।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.37,
+      "end": 21.97,
+      "text": "क्यों? आप तय करते हैं कि post कब जाए, और जाने से पहले उसे कितने review की ज़रूरत है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.63,
+      "end": 32.07,
+      "text": "Super Admins, city admins और Marketing Managers बिना approval publish कर सकते हैं। Editors अपने posts approval के लिए भेजते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.73,
+      "end": 46.18,
+      "text": "Schedule के लिए When ज़रूरी है, और draft भी तारीख रख सकता है। Use the next free posting time, calendar के posting times से अगला खाली slot भर देता है, ताकि posts बराबर फैलें।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.83,
+      "end": 72.99,
+      "text": "Save draft इसे बाद में पूरा करने के लिए रखता है। Needs approval चालू करें तो यह manager के फ़ैसले तक रुका रहता है। Schedule इसे इसके समय पर भेजता है, और Publish now एक confirm के बाद तुरंत भेजता है। हर एक पहले Publishing Guard से जाँचा जाता है, जो limits से ऊपर का post वजह बताकर मना करता है। हम यहाँ इनमें से कुछ नहीं दबाते।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 73.65,
+      "end": 98.49,
+      "text": "MCP से पूछिए: इस draft को अगले खाली शाम वाले slot पर schedule करो। असिस्टेंट marketing_social_next_free_times और marketing_social_suggested_times पढ़ता है, फिर marketing_update_scheduled_social_post। marketing_share_scheduled_social_post_now आपसे confirm माँगता है, और marketing_retry_scheduled_social_post failed post दोबारा भेजता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 100.15,
+      "end": 105.59,
+      "text": "अगले वीडियो में Editors और managers का approval flow। धन्यवाद।"
+    }
+  ]
+}

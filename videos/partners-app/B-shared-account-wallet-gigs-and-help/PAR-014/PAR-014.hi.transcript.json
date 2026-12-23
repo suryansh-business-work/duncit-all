@@ -1,0 +1,63 @@
+{
+  "id": "PAR-014",
+  "lang": "hi",
+  "duration": 88.47,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.58,
+      "text": "Verification में वे proofs हैं जो Duncit को आपको payment करने से पहले चाहिए। हर card एक status chip दिखाता है, जैसे Not Verified या Verified।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.23,
+      "end": 27.61,
+      "text": "क्यों? Duncit सिर्फ़ verified लोगों को payment करता है। इससे members, partners और उनके बीच चलने वाला पैसा सुरक्षित रहता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.26,
+      "end": 34.5,
+      "text": "सभी partners, अपने पहले withdrawal से पहले। हर studio में यही पेज है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.15,
+      "end": 47.22,
+      "text": "Identity में Upload document से ID document की photo या PDF डालते हैं, 4 megabytes तक। Admin उसे review करता है, और AI Monitoring file की जाँच करता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.87,
+      "end": 58.48,
+      "text": "Address में दो lines, state, city और pincode डालकर Submit address दबाते हैं। Email तभी verify हो जाता है जब आपने app पर sign up किया।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 59.13,
+      "end": 69.89,
+      "text": "Phone number और WhatsApp number में Send code है: code आता है, आप उसे डालते हैं, और chip Verified हो जाती है। यहाँ आपके numbers धुंधले रहते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 70.55,
+      "end": 82.2,
+      "text": "Partners connector पर verification का कोई MCP tool नहीं है। Documents और codes सिर्फ़ आपके लिए हैं; read-only account health tool सिर्फ़ आपकी स्थिति दिखाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 83.87,
+      "end": 85.97,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

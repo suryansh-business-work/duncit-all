@@ -1,0 +1,134 @@
+1
+00:00:05,850 --> 00:00:10,137
+This is Business Identity,
+the first page under Invoices.
+
+2
+00:00:10,800 --> 00:00:15,817
+It controls the branding and text printed
+on every tax invoice and every event
+
+3
+00:00:15,837 --> 00:00:16,737
+ticket.
+
+4
+00:00:17,255 --> 00:00:18,842
+Why does it exist?
+
+5
+00:00:19,505 --> 00:00:21,743
+An invoice is a legal document.
+
+6
+00:00:22,405 --> 00:00:27,485
+The business name, the address and the
+GSTIN must be identical on every one,
+
+7
+00:00:27,505 --> 00:00:31,743
+so they are written once,
+here, and every invoice reads them.
+
+8
+00:00:32,546 --> 00:00:34,771
+Finance managers edit it.
+
+9
+00:00:35,371 --> 00:00:37,771
+Analysts can open it and read it.
+
+10
+00:00:38,521 --> 00:00:42,721
+On the left, Business identity has the
+legal or business name,
+
+11
+00:00:42,784 --> 00:00:46,471
+the address, the GSTIN,
+and a logo image link.
+
+12
+00:00:47,134 --> 00:00:52,076
+Below it, Invoice document has the
+Document heading, the Currency symbol and
+
+13
+00:00:52,096 --> 00:00:55,896
+the Invoice prefix, which starts every
+invoice number.
+
+14
+00:00:56,571 --> 00:01:00,163
+Then the Support email and phone,
+the Terms and conditions,
+
+15
+00:01:00,183 --> 00:01:01,458
+and a Footer note.
+
+16
+00:01:02,134 --> 00:01:06,464
+On the right, the live preview redraws a
+sample invoice as you type,
+
+17
+00:01:06,483 --> 00:01:09,496
+so you see the result before anything is
+saved.
+
+18
+00:01:10,159 --> 00:01:15,283
+Last, the card at the bottom is Payment
+processing, with a switch for dummy mode.
+
+19
+00:01:15,934 --> 00:01:18,408
+It decides if real money is charged.
+
+20
+00:01:19,071 --> 00:01:23,408
+It does not belong to the invoice,
+so we never touch it in a recording.
+
+21
+00:01:24,071 --> 00:01:28,471
+Save changes at the top is only pressed
+after you have read the preview.
+
+22
+00:01:29,277 --> 00:01:34,807
+The MCP way: ask Claude to read the
+invoice identity, and tell you the prefix
+
+23
+00:01:34,827 --> 00:01:36,127
+and support email.
+
+24
+00:01:36,789 --> 00:01:40,215
+It runs finance_finance_settings,
+read only.
+
+25
+00:01:40,890 --> 00:01:42,815
+Changing it uses
+finance_update_finance_settings,
+
+26
+00:01:44,352 --> 00:01:45,827
+which needs your yes.
+
+27
+00:01:46,489 --> 00:01:51,452
+That one tool also holds the payment mode
+switch, so it warns you first.
+
+28
+00:01:53,266 --> 00:01:57,116
+Next, Venue, Host and Product invoice
+templates.
+
+29
+00:01:57,766 --> 00:01:59,204
+Thanks for watching.

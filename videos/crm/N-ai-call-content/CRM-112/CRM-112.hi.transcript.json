@@ -1,0 +1,70 @@
+{
+  "id": "CRM-112",
+  "lang": "hi",
+  "duration": 130.77,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.91,
+      "text": "AI Call Prompts के Static Content में उन reusable scripts की list है जिनसे AI agent AI call में बोलता है: नाम, भाषा, script और Active स्थिति।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.56,
+      "end": 28.84,
+      "text": "हर call में ज़रूरी बातें एक ही ढंग से कही जानी चाहिए। Save की हुई script शब्दों को एक जैसा रखती है, इसलिए टीम का हर सदस्य वही call करता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.5,
+      "end": 34.07,
+      "text": "Sales operations और CRM managers, जो scripts लिखते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.73,
+      "end": 49.87,
+      "text": "Table में हर script का नाम, उसकी भाषा और Active है या नहीं दिखता है। Search नाम, description और script के अंदर भी खोजता है। अभी एक है: Normal Call, auto-detect भाषा की active script।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.52,
+      "end": 67.75,
+      "text": "Pencil Edit Static Content खोलता है। नाम, वैकल्पिक description, वह भाषा जिसमें AI बोलता है, और static content, यानी script: कम से कम दस और ज़्यादा से ज़्यादा पाँच हज़ार अक्षर। हर field के नीचे एक hint है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 68.41,
+      "end": 83.62,
+      "text": "Active switch और Save changes button के लिए नीचे scroll कीजिए। हम Cancel दबाते हैं। Add Static Content वही form खाली खोलता है, और उसका button तब तक बंद रहता है जब तक नाम और script सही न हों।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 84.27,
+      "end": 102.35,
+      "text": "Bin पहले पूछता है: Delete Static Content, और यह undo नहीं हो सकता। हम Cancel दबाते हैं। Toolbar में columns, density, download, GET API button और refresh हैं। Delete all matching rows भी है, और हम उसे नहीं दबाते।"
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 103.01,
+      "end": 123.47,
+      "text": "MCP में पूछिए: मेरे AI call prompts दिखाओ। crm_crm_call_prompts_table उन्हें पढ़ता है। crm_create_crm_call_prompt और crm_update_crm_call_prompt उन्हीं नियमों से एक save करते हैं, और crm_delete_crm_call_prompt पहले आपकी पुष्टि माँगता है।"
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 125.14,
+      "end": 129.87,
+      "text": "अगले वीडियो में: Dynamic Content। धन्यवाद।"
+    }
+  ]
+}

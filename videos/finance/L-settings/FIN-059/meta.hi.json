@@ -1,0 +1,160 @@
+{
+  "id": "FIN-059",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "L",
+    "name": "सेटिंग्स"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Default Deductions में वे संख्याएँ हैं जो तय करती हैं कि हर नए ऑर्डर पर Duncit क्या रखता है: platform fee, host commission, venue commission, venue offer pricing, product commission, club admin cut और backout deduction। इस वीडियो में समझाया गया है कि pod का पैसा कैसे बहता है और हर कार्ड क्या करता है। कुछ सेव नहीं किया गया।",
+  "covers": [
+    {
+      "topic": "हर नए ऑर्डर के डिफ़ॉल्ट",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "संख्याओं का एक ही स्रोत क्यों",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance manager, सावधानी से",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "कार्ड्स पर एक-एक करके",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_finance_settings",
+      "start": 104.1,
+      "time": "1:44",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 130.87,
+  "title": "Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन",
+  "description": "Default Deductions में वे संख्याएँ हैं जो तय करती हैं कि हर नए ऑर्डर पर Duncit क्या रखता है: platform fee, host commission, venue commission, venue offer pricing, product commission, club admin cut और backout deduction। इस वीडियो में समझाया गया है कि pod का पैसा कैसे बहता है और हर कार्ड क्या करता है। कुछ सेव नहीं किया गया।",
+  "labels": [
+    "Finance",
+    "default deductions",
+    "platform fee",
+    "commission",
+    "settings",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.43,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.77,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.98,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 103.77,
+      "time": "1:43",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 122.91,
+      "time": "2:02",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_finance_settings",
+      "mode": "R"
+    },
+    {
+      "name": "finance_update_finance_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "What are the current platform fee and host and venue commissions? Do not change anything.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-059.hi.1080p.mp4",
+    "FIN-059.hi.720p.mp4",
+    "FIN-059.hi.480p.mp4",
+    "FIN-059.hi.360p.mp4",
+    "FIN-059.hi.srt",
+    "FIN-059.hi.vtt",
+    "FIN-059.hi.transcript.txt",
+    "FIN-059.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-059.hi.1080p.mp4",
+      "bytes": 15307912
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-059.hi.720p.mp4",
+      "bytes": 7438656
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-059.hi.480p.mp4",
+      "bytes": 4176925
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-059.hi.360p.mp4",
+      "bytes": 2676199
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Save was only pointed at, never pressed: the values apply to every new order on the live platform. Record on staging if a saved change must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:50:42.631Z",
+  "playlist_dir": "L-settings"
+}

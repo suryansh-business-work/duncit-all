@@ -1,0 +1,1684 @@
+{
+ "portal": "marketing",
+ "playlist": {
+  "letter": "D",
+  "name": "Publishing and Pod promotions"
+ },
+ "videos": [
+  {
+   "id": "MKT-028",
+   "playlist": "D",
+   "order": 1,
+   "path": "D-publishing-and-pod-promotions/MKT-028",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The Social Calendar: views and filters",
+    "hi": "Social Calendar: views और filters"
+   },
+   "duration_seconds": {
+    "en": 93.63,
+    "hi": 97.6
+   },
+   "summary": {
+    "en": "Publishing › Calendar: the network filter, Month, Week and Day, the Queue, Awaiting approval, Drafts, Sent and Quality views, and the search, status, label and quality filters.",
+    "hi": "Publishing › Calendar: network filter, Month, Week और Day, Queue, Awaiting approval, Drafts, Sent और Quality views, और search, status, label और quality filters।"
+   },
+   "tags": [
+    "Marketing",
+    "social calendar",
+    "publishing",
+    "scheduling",
+    "filters"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_calendar",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_scheduled_posts",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_weekly_goals",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.17,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.21,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 29.79,
+      "time": "0:29",
+      "title": "What you can do"
+     },
+     {
+      "start": 65.92,
+      "time": "1:05",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.99,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.48,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.05,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 32.05,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.49,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 89.41,
+      "time": "1:29",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Social Calendar is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: every post of every network in one place",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: editors and managers",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Network filter, Month, Week and Day",
+      "start": 30.1,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Queue, Awaiting approval, Drafts, Sent, Quality",
+      "start": 45.8,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: calendar, scheduled posts, weekly goals",
+      "start": 66.2,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Social Calendar क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: हर network का हर post एक जगह",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: editors और managers",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Network filter, Month, Week और Day",
+      "start": 32.3,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Queue, Awaiting approval, Drafts, Sent, Quality",
+      "start": 48.9,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: calendar, scheduled posts, weekly goals",
+      "start": 70.8,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-029",
+   "playlist": "D",
+   "order": 2,
+   "path": "D-publishing-and-pod-promotions/MKT-029",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Create a post: composer, media rules and per-network checks",
+    "hi": "Post बनाएँ: composer, media rules और network checks"
+   },
+   "duration_seconds": {
+    "en": 97.77,
+    "hi": 100.3
+   },
+   "summary": {
+    "en": "The Create post composer: accounts to post to, one text for all, image or video with each network's rules, post type (feed, reel, story), time, labels and the quality check. Nothing is saved in this video.",
+    "hi": "Create post composer: किन accounts पर post करना है, सबके लिए एक text, हर network के नियमों के साथ image या video, post type (feed, reel, story), समय, labels और quality check। इस video में कुछ सेव नहीं होता।"
+   },
+   "tags": [
+    "Marketing",
+    "composer",
+    "create post",
+    "media rules",
+    "reels",
+    "stories"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_create_scheduled_social_post",
+     "mode": "W"
+    },
+    {
+     "name": "uploads_upload_file",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_add_media_asset",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.08,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.74,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.39,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 66.73,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 89.47,
+      "time": "1:29",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.56,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.15,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.2,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68.33,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 92.1,
+      "time": "1:32",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the composer is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: each network has its own rules",
+      "start": 12.4,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: daily publishing",
+      "start": 24,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Accounts, text and media",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Post type, time, labels and quality",
+      "start": 45.3,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: drafts, uploads and media",
+      "start": 67,
+      "time": "1:07",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Composer क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: हर network के अपने नियम",
+      "start": 12.9,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: रोज़ की publishing",
+      "start": 24.4,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Accounts, text और media",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Post type, समय, labels और quality",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: drafts, uploads और media",
+      "start": 68.6,
+      "time": "1:08",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-030",
+   "playlist": "D",
+   "order": 3,
+   "path": "D-publishing-and-pod-promotions/MKT-030",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Schedule, publish now, save a draft or send for approval",
+    "hi": "Schedule, अभी publish, draft या approval के लिए भेजें"
+   },
+   "duration_seconds": {
+    "en": 101.03,
+    "hi": 106.5
+   },
+   "summary": {
+    "en": "The four ways to finish a post in the composer: Schedule, Save draft, Needs approval, and Publish now, plus the next free posting time and the Publishing Guard. Who may publish without approval.",
+    "hi": "Composer में post पूरा करने के चार तरीके: Schedule, Save draft, Needs approval, और Publish now, साथ में next free posting time और Publishing Guard। कौन बिना approval publish कर सकता है।"
+   },
+   "tags": [
+    "Marketing",
+    "schedule",
+    "publish",
+    "draft",
+    "approval",
+    "best times"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_next_free_times",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_suggested_times",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_create_scheduled_social_post",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_update_scheduled_social_post",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_share_scheduled_social_post_now",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_retry_scheduled_social_post",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.19,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.64,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.82,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 68.2,
+      "time": "1:08",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 94.25,
+      "time": "1:34",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.07,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.33,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 32.43,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 73.35,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 99.85,
+      "time": "1:39",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The four ways to finish a post",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: control timing and risk",
+      "start": 14.5,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who may publish without approval",
+      "start": 21.9,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "When, and the next free posting time",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Save draft, Needs approval, Publish now, Schedule",
+      "start": 44,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: times, schedule, publish, retry",
+      "start": 68.5,
+      "time": "1:08",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Post पूरा करने के चार तरीके",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: समय और जोखिम पर नियंत्रण",
+      "start": 14.4,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन बिना approval publish कर सकता है",
+      "start": 22.6,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "When, और next free posting time",
+      "start": 32.7,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Save draft, Needs approval, Publish now, Schedule",
+      "start": 46.8,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: times, schedule, publish, retry",
+      "start": 73.6,
+      "time": "1:13",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-031",
+   "playlist": "D",
+   "order": 4,
+   "path": "D-publishing-and-pod-promotions/MKT-031",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Approval flow for editors and managers",
+    "hi": "Editors और managers का approval flow"
+   },
+   "duration_seconds": {
+    "en": 79.9,
+    "hi": 80.2
+   },
+   "summary": {
+    "en": "How a post goes from writer to approver: the editor turns on Needs approval, the post waits in Awaiting approval and on Approvals, and a manager edits, approves or rejects it with a note.",
+    "hi": "Post लिखने वाले से approve करने वाले तक कैसे जाता है: editor Needs approval चालू करता है, post Awaiting approval और Approvals पर रुकता है, और manager उसे edit, approve या note के साथ reject करता है।"
+   },
+   "tags": [
+    "Marketing",
+    "approvals",
+    "editors",
+    "managers",
+    "workflow"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_scheduled_posts",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_update_scheduled_social_post",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 11.63,
+      "time": "0:11",
+      "title": "Why it exists"
+     },
+     {
+      "start": 18.7,
+      "time": "0:18",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.47,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 50.36,
+      "time": "0:50",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 70.21,
+      "time": "1:10",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 11.62,
+      "time": "0:11",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 18.08,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 21.85,
+      "time": "0:21",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 51.24,
+      "time": "0:51",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 70.79,
+      "time": "1:10",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the approval flow is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: nothing goes out unreviewed",
+      "start": 11.9,
+      "time": "0:11",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: editor writes, manager decides",
+      "start": 19,
+      "time": "0:18",
+      "seg": "s03"
+     },
+     {
+      "topic": "Editor: send for approval",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Manager: edit, approve or reject",
+      "start": 35.1,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: posts awaiting approval",
+      "start": 50.7,
+      "time": "0:50",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Approval flow क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: कुछ भी बिना review नहीं जाता",
+      "start": 11.9,
+      "time": "0:11",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: editor लिखता है, manager तय करता है",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s03"
+     },
+     {
+      "topic": "Editor: approval के लिए भेजें",
+      "start": 22.2,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Manager: edit, approve या reject",
+      "start": 34.1,
+      "time": "0:34",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: approval वाले posts",
+      "start": 51.5,
+      "time": "0:51",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-032",
+   "playlist": "D",
+   "order": 5,
+   "path": "D-publishing-and-pod-promotions/MKT-032",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Bulk actions: select posts, labels, reschedule, drafts, delete",
+    "hi": "Bulk actions: posts चुनें, labels, reschedule, drafts, delete"
+   },
+   "duration_seconds": {
+    "en": 96.37,
+    "hi": 101.73
+   },
+   "summary": {
+    "en": "Select posts mode on the Social Calendar and the bulk bar: add labels, reschedule, move to drafts, check quality and delete, with the managers-only option to also delete from the networks.",
+    "hi": "Social Calendar पर Select posts mode और bulk bar: labels जोड़ना, reschedule, drafts में ले जाना, quality check और delete, साथ में सिर्फ़ managers के लिए networks से भी delete करने का विकल्प।"
+   },
+   "tags": [
+    "Marketing",
+    "bulk actions",
+    "select posts",
+    "reschedule",
+    "labels"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_label_social_posts",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_reschedule_social_posts",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_move_social_posts_to_drafts",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_check_social_posts_quality",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_delete_social_calendar_posts",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.19,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.84,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.92,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 61.05,
+      "time": "1:01",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.3,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.06,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.51,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.9,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 66.66,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 92.6,
+      "time": "1:32",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What bulk actions are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one change touches many posts",
+      "start": 12.5,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: managers",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pick posts, the bulk bar appears",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Labels, reschedule, drafts, quality, delete",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: bulk tools",
+      "start": 61.4,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Bulk actions क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: एक बदलाव कई posts पर",
+      "start": 13.4,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: managers",
+      "start": 23.8,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Posts चुनें, bulk bar आता है",
+      "start": 31.2,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Labels, reschedule, drafts, quality, delete",
+      "start": 43.9,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: bulk tools",
+      "start": 67,
+      "time": "1:06",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "What the Social Calendar is",
+   "language": "en",
+   "video": "MKT-028",
+   "title": "The Social Calendar: views and filters",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Why: every post of every network in one place",
+   "language": "en",
+   "video": "MKT-028",
+   "title": "The Social Calendar: views and filters",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Who: editors and managers",
+   "language": "en",
+   "video": "MKT-028",
+   "title": "The Social Calendar: views and filters",
+   "start": 25.5,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Network filter, Month, Week and Day",
+   "language": "en",
+   "video": "MKT-028",
+   "title": "The Social Calendar: views and filters",
+   "start": 30.1,
+   "time": "0:30",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Queue, Awaiting approval, Drafts, Sent, Quality",
+   "language": "en",
+   "video": "MKT-028",
+   "title": "The Social Calendar: views and filters",
+   "start": 45.8,
+   "time": "0:45",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: calendar, scheduled posts, weekly goals",
+   "language": "en",
+   "video": "MKT-028",
+   "title": "The Social Calendar: views and filters",
+   "start": 66.2,
+   "time": "1:06",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Social Calendar क्या है",
+   "language": "hi",
+   "video": "MKT-028",
+   "title": "Social Calendar: views और filters",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "क्यों: हर network का हर post एक जगह",
+   "language": "hi",
+   "video": "MKT-028",
+   "title": "Social Calendar: views और filters",
+   "start": 18.8,
+   "time": "0:18",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "कौन: editors और managers",
+   "language": "hi",
+   "video": "MKT-028",
+   "title": "Social Calendar: views और filters",
+   "start": 27.4,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Network filter, Month, Week और Day",
+   "language": "hi",
+   "video": "MKT-028",
+   "title": "Social Calendar: views और filters",
+   "start": 32.3,
+   "time": "0:32",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Queue, Awaiting approval, Drafts, Sent, Quality",
+   "language": "hi",
+   "video": "MKT-028",
+   "title": "Social Calendar: views और filters",
+   "start": 48.9,
+   "time": "0:48",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: calendar, scheduled posts, weekly goals",
+   "language": "hi",
+   "video": "MKT-028",
+   "title": "Social Calendar: views और filters",
+   "start": 70.8,
+   "time": "1:10",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "What the composer is",
+   "language": "en",
+   "video": "MKT-029",
+   "title": "Create a post: composer, media rules and per-network checks",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Why: each network has its own rules",
+   "language": "en",
+   "video": "MKT-029",
+   "title": "Create a post: composer, media rules and per-network checks",
+   "start": 12.4,
+   "time": "0:12",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Who: daily publishing",
+   "language": "en",
+   "video": "MKT-029",
+   "title": "Create a post: composer, media rules and per-network checks",
+   "start": 24,
+   "time": "0:24",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Accounts, text and media",
+   "language": "en",
+   "video": "MKT-029",
+   "title": "Create a post: composer, media rules and per-network checks",
+   "start": 27.7,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Post type, time, labels and quality",
+   "language": "en",
+   "video": "MKT-029",
+   "title": "Create a post: composer, media rules and per-network checks",
+   "start": 45.3,
+   "time": "0:45",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: drafts, uploads and media",
+   "language": "en",
+   "video": "MKT-029",
+   "title": "Create a post: composer, media rules and per-network checks",
+   "start": 67,
+   "time": "1:07",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Composer क्या है",
+   "language": "hi",
+   "video": "MKT-029",
+   "title": "Post बनाएँ: composer, media rules और network checks",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "क्यों: हर network के अपने नियम",
+   "language": "hi",
+   "video": "MKT-029",
+   "title": "Post बनाएँ: composer, media rules और network checks",
+   "start": 12.9,
+   "time": "0:12",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "कौन: रोज़ की publishing",
+   "language": "hi",
+   "video": "MKT-029",
+   "title": "Post बनाएँ: composer, media rules और network checks",
+   "start": 24.4,
+   "time": "0:24",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Accounts, text और media",
+   "language": "hi",
+   "video": "MKT-029",
+   "title": "Post बनाएँ: composer, media rules और network checks",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Post type, समय, labels और quality",
+   "language": "hi",
+   "video": "MKT-029",
+   "title": "Post बनाएँ: composer, media rules और network checks",
+   "start": 45.9,
+   "time": "0:45",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: drafts, uploads और media",
+   "language": "hi",
+   "video": "MKT-029",
+   "title": "Post बनाएँ: composer, media rules और network checks",
+   "start": 68.6,
+   "time": "1:08",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "The four ways to finish a post",
+   "language": "en",
+   "video": "MKT-030",
+   "title": "Schedule, publish now, save a draft or send for approval",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Why: control timing and risk",
+   "language": "en",
+   "video": "MKT-030",
+   "title": "Schedule, publish now, save a draft or send for approval",
+   "start": 14.5,
+   "time": "0:14",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Who may publish without approval",
+   "language": "en",
+   "video": "MKT-030",
+   "title": "Schedule, publish now, save a draft or send for approval",
+   "start": 21.9,
+   "time": "0:21",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "When, and the next free posting time",
+   "language": "en",
+   "video": "MKT-030",
+   "title": "Schedule, publish now, save a draft or send for approval",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Save draft, Needs approval, Publish now, Schedule",
+   "language": "en",
+   "video": "MKT-030",
+   "title": "Schedule, publish now, save a draft or send for approval",
+   "start": 44,
+   "time": "0:44",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: times, schedule, publish, retry",
+   "language": "en",
+   "video": "MKT-030",
+   "title": "Schedule, publish now, save a draft or send for approval",
+   "start": 68.5,
+   "time": "1:08",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Post पूरा करने के चार तरीके",
+   "language": "hi",
+   "video": "MKT-030",
+   "title": "Schedule, अभी publish, draft या approval के लिए भेजें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "क्यों: समय और जोखिम पर नियंत्रण",
+   "language": "hi",
+   "video": "MKT-030",
+   "title": "Schedule, अभी publish, draft या approval के लिए भेजें",
+   "start": 14.4,
+   "time": "0:14",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "कौन बिना approval publish कर सकता है",
+   "language": "hi",
+   "video": "MKT-030",
+   "title": "Schedule, अभी publish, draft या approval के लिए भेजें",
+   "start": 22.6,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "When, और next free posting time",
+   "language": "hi",
+   "video": "MKT-030",
+   "title": "Schedule, अभी publish, draft या approval के लिए भेजें",
+   "start": 32.7,
+   "time": "0:32",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Save draft, Needs approval, Publish now, Schedule",
+   "language": "hi",
+   "video": "MKT-030",
+   "title": "Schedule, अभी publish, draft या approval के लिए भेजें",
+   "start": 46.8,
+   "time": "0:46",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: times, schedule, publish, retry",
+   "language": "hi",
+   "video": "MKT-030",
+   "title": "Schedule, अभी publish, draft या approval के लिए भेजें",
+   "start": 73.6,
+   "time": "1:13",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "What the approval flow is",
+   "language": "en",
+   "video": "MKT-031",
+   "title": "Approval flow for editors and managers",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Why: nothing goes out unreviewed",
+   "language": "en",
+   "video": "MKT-031",
+   "title": "Approval flow for editors and managers",
+   "start": 11.9,
+   "time": "0:11",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Who: editor writes, manager decides",
+   "language": "en",
+   "video": "MKT-031",
+   "title": "Approval flow for editors and managers",
+   "start": 19,
+   "time": "0:18",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Editor: send for approval",
+   "language": "en",
+   "video": "MKT-031",
+   "title": "Approval flow for editors and managers",
+   "start": 22.8,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Manager: edit, approve or reject",
+   "language": "en",
+   "video": "MKT-031",
+   "title": "Approval flow for editors and managers",
+   "start": 35.1,
+   "time": "0:35",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: posts awaiting approval",
+   "language": "en",
+   "video": "MKT-031",
+   "title": "Approval flow for editors and managers",
+   "start": 50.7,
+   "time": "0:50",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Approval flow क्या है",
+   "language": "hi",
+   "video": "MKT-031",
+   "title": "Editors और managers का approval flow",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "क्यों: कुछ भी बिना review नहीं जाता",
+   "language": "hi",
+   "video": "MKT-031",
+   "title": "Editors और managers का approval flow",
+   "start": 11.9,
+   "time": "0:11",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "कौन: editor लिखता है, manager तय करता है",
+   "language": "hi",
+   "video": "MKT-031",
+   "title": "Editors और managers का approval flow",
+   "start": 18.4,
+   "time": "0:18",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Editor: approval के लिए भेजें",
+   "language": "hi",
+   "video": "MKT-031",
+   "title": "Editors और managers का approval flow",
+   "start": 22.2,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Manager: edit, approve या reject",
+   "language": "hi",
+   "video": "MKT-031",
+   "title": "Editors और managers का approval flow",
+   "start": 34.1,
+   "time": "0:34",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: approval वाले posts",
+   "language": "hi",
+   "video": "MKT-031",
+   "title": "Editors और managers का approval flow",
+   "start": 51.5,
+   "time": "0:51",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "What bulk actions are",
+   "language": "en",
+   "video": "MKT-032",
+   "title": "Bulk actions: select posts, labels, reschedule, drafts, delete",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Why: one change touches many posts",
+   "language": "en",
+   "video": "MKT-032",
+   "title": "Bulk actions: select posts, labels, reschedule, drafts, delete",
+   "start": 12.5,
+   "time": "0:12",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Who: managers",
+   "language": "en",
+   "video": "MKT-032",
+   "title": "Bulk actions: select posts, labels, reschedule, drafts, delete",
+   "start": 22.1,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Pick posts, the bulk bar appears",
+   "language": "en",
+   "video": "MKT-032",
+   "title": "Bulk actions: select posts, labels, reschedule, drafts, delete",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Labels, reschedule, drafts, quality, delete",
+   "language": "en",
+   "video": "MKT-032",
+   "title": "Bulk actions: select posts, labels, reschedule, drafts, delete",
+   "start": 39.2,
+   "time": "0:39",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: bulk tools",
+   "language": "en",
+   "video": "MKT-032",
+   "title": "Bulk actions: select posts, labels, reschedule, drafts, delete",
+   "start": 61.4,
+   "time": "1:01",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Bulk actions क्या हैं",
+   "language": "hi",
+   "video": "MKT-032",
+   "title": "Bulk actions: posts चुनें, labels, reschedule, drafts, delete",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "क्यों: एक बदलाव कई posts पर",
+   "language": "hi",
+   "video": "MKT-032",
+   "title": "Bulk actions: posts चुनें, labels, reschedule, drafts, delete",
+   "start": 13.4,
+   "time": "0:13",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "कौन: managers",
+   "language": "hi",
+   "video": "MKT-032",
+   "title": "Bulk actions: posts चुनें, labels, reschedule, drafts, delete",
+   "start": 23.8,
+   "time": "0:23",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Posts चुनें, bulk bar आता है",
+   "language": "hi",
+   "video": "MKT-032",
+   "title": "Bulk actions: posts चुनें, labels, reschedule, drafts, delete",
+   "start": 31.2,
+   "time": "0:31",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "Labels, reschedule, drafts, quality, delete",
+   "language": "hi",
+   "video": "MKT-032",
+   "title": "Bulk actions: posts चुनें, labels, reschedule, drafts, delete",
+   "start": 43.9,
+   "time": "0:43",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  },
+  {
+   "topic": "MCP: bulk tools",
+   "language": "hi",
+   "video": "MKT-032",
+   "title": "Bulk actions: posts चुनें, labels, reschedule, drafts, delete",
+   "start": 67,
+   "time": "1:06",
+   "playlist": "D",
+   "playlist_name": "Publishing and Pod promotions"
+  }
+ ]
+}

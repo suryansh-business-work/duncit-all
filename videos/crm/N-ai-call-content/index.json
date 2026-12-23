@@ -1,0 +1,1588 @@
+{
+ "portal": "crm",
+ "playlist": {
+  "letter": "N",
+  "name": "AI call content"
+ },
+ "videos": [
+  {
+   "id": "CRM-112",
+   "playlist": "N",
+   "order": 1,
+   "path": "N-ai-call-content/CRM-112",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "AI Call Prompts: static content",
+    "hi": "AI कॉल प्रॉम्प्ट: स्टैटिक कंटेंट"
+   },
+   "duration_seconds": {
+    "en": 130.37,
+    "hi": 130.77
+   },
+   "summary": {
+    "en": "Keep the scripts your AI calls speak from.",
+    "hi": "अपनी AI calls जिन scripts से बोलती हैं, उन्हें संभालिए।"
+   },
+   "tags": [
+    "CRM",
+    "AI calls",
+    "static content",
+    "prompts",
+    "script",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_call_prompts_table",
+     "mode": "R"
+    },
+    {
+     "name": "crm_create_crm_call_prompt",
+     "mode": "W"
+    },
+    {
+     "name": "crm_update_crm_call_prompt",
+     "mode": "W"
+    },
+    {
+     "name": "crm_delete_crm_call_prompt",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.9,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.91,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.03,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 102.65,
+      "time": "1:42",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 124.7,
+      "time": "2:04",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.26,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.2,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.43,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 102.71,
+      "time": "1:42",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 124.84,
+      "time": "2:04",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Static Content list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Table and search",
+      "start": 35.3,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Edit form: name, language, script",
+      "start": 52.6,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "Active switch and Add",
+      "start": 69.6,
+      "time": "1:09",
+      "seg": "s06"
+     },
+     {
+      "topic": "Delete asks first",
+      "start": 83.9,
+      "time": "1:23",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: list, create, update, delete",
+      "start": 103,
+      "time": "1:42",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Static Content list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Table और search",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Edit form: नाम, भाषा, script",
+      "start": 50.5,
+      "time": "0:50",
+      "seg": "s05"
+     },
+     {
+      "topic": "Active switch और Add",
+      "start": 68.4,
+      "time": "1:08",
+      "seg": "s06"
+     },
+     {
+      "topic": "Delete पहले पूछता है",
+      "start": 84.3,
+      "time": "1:24",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: list, create, update, delete",
+      "start": 103,
+      "time": "1:43",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-113",
+   "playlist": "N",
+   "order": 2,
+   "path": "N-ai-call-content/CRM-113",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "AI call workflows: list and active toggle",
+    "hi": "AI कॉल वर्कफ़्लो: लिस्ट और एक्टिव"
+   },
+   "duration_seconds": {
+    "en": 133.8,
+    "hi": 138.7
+   },
+   "summary": {
+    "en": "Find, switch on or off, edit and delete AI call workflows.",
+    "hi": "AI call workflows खोजिए, on या off कीजिए, edit और delete कीजिए।"
+   },
+   "tags": [
+    "CRM",
+    "AI calls",
+    "dynamic content",
+    "workflow",
+    "active",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_call_workflows",
+     "mode": "R"
+    },
+    {
+     "name": "crm_set_crm_call_workflow_active",
+     "mode": "W"
+    },
+    {
+     "name": "crm_delete_crm_call_workflow",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 22.26,
+      "time": "0:22",
+      "title": "Why it exists"
+     },
+     {
+      "start": 34.77,
+      "time": "0:34",
+      "title": "Who uses it"
+     },
+     {
+      "start": 45.38,
+      "time": "0:45",
+      "title": "What you can do"
+     },
+     {
+      "start": 106.49,
+      "time": "1:46",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 128.2,
+      "time": "2:08",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.79,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 35.48,
+      "time": "0:35",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 46.7,
+      "time": "0:46",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 110.72,
+      "time": "1:50",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 132.99,
+      "time": "2:12",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Dynamic Content list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Name, entry conditions and search",
+      "start": 45.7,
+      "time": "0:45",
+      "seg": "s04"
+     },
+     {
+      "topic": "Active switch",
+      "start": 63.9,
+      "time": "1:03",
+      "seg": "s05"
+     },
+     {
+      "topic": "Edit and delete asks first",
+      "start": 80.2,
+      "time": "1:20",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: list, switch and delete",
+      "start": 106.8,
+      "time": "1:46",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Dynamic Content list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Name, entry conditions और search",
+      "start": 47,
+      "time": "0:47",
+      "seg": "s04"
+     },
+     {
+      "topic": "Active switch",
+      "start": 66.6,
+      "time": "1:06",
+      "seg": "s05"
+     },
+     {
+      "topic": "Edit, और delete पहले पूछता है",
+      "start": 83.1,
+      "time": "1:23",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: list, switch और delete",
+      "start": 111,
+      "time": "1:51",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-114",
+   "playlist": "N",
+   "order": 3,
+   "path": "N-ai-call-content/CRM-114",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Workflow builder (1/2): nodes and palette",
+    "hi": "वर्कफ़्लो बिल्डर (1/2): नोड और पैलेट"
+   },
+   "duration_seconds": {
+    "en": 145.07,
+    "hi": 155.57
+   },
+   "summary": {
+    "en": "Add and fill the steps of an AI call workflow.",
+    "hi": "AI call workflow के steps जोड़िए और भरिए।"
+   },
+   "tags": [
+    "CRM",
+    "AI calls",
+    "dynamic content",
+    "workflow builder",
+    "nodes",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_save_crm_call_workflow",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.45,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.53,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.89,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 121.43,
+      "time": "2:01",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 137.59,
+      "time": "2:17",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.97,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.94,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.21,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 131.17,
+      "time": "2:11",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 147.87,
+      "time": "2:27",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Palette, canvas and side panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "The six steps",
+      "start": 37.2,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Add a Say step and fill it",
+      "start": 60.9,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "Ask, Read data and Action settings",
+      "start": 75.7,
+      "time": "1:15",
+      "seg": "s06"
+     },
+     {
+      "topic": "Fit View and saving",
+      "start": 103.3,
+      "time": "1:43",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: save a workflow",
+      "start": 121.7,
+      "time": "2:01",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Palette, canvas और side panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "छह steps",
+      "start": 40.5,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Say step जोड़िए और भरिए",
+      "start": 66.6,
+      "time": "1:06",
+      "seg": "s05"
+     },
+     {
+      "topic": "Ask, Read data और Action की settings",
+      "start": 82.8,
+      "time": "1:22",
+      "seg": "s06"
+     },
+     {
+      "topic": "Fit View और save",
+      "start": 110.3,
+      "time": "1:50",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: workflow save करना",
+      "start": 131.5,
+      "time": "2:11",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-115",
+   "playlist": "N",
+   "order": 4,
+   "path": "N-ai-call-content/CRM-115",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Workflow builder (2/2): arrows, entry conditions, fix errors",
+    "hi": "वर्कफ़्लो बिल्डर (2/2): एरो, एंट्री कंडीशन, फिक्स एरर"
+   },
+   "duration_seconds": {
+    "en": 134.67,
+    "hi": 143.13
+   },
+   "summary": {
+    "en": "Connect the steps, say when the AI should use the workflow, and fix errors before saving.",
+    "hi": "Steps जोड़िए, बताइए कि AI workflow कब इस्तेमाल करे, और save से पहले errors ठीक कीजिए।"
+   },
+   "tags": [
+    "CRM",
+    "AI calls",
+    "dynamic content",
+    "workflow builder",
+    "arrows",
+    "entry conditions",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_save_crm_call_workflow",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.06,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.74,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.06,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 108.47,
+      "time": "1:48",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 128.43,
+      "time": "2:08",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.15,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.3,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.22,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 116.58,
+      "time": "1:56",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 136.2,
+      "time": "2:16",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Arrows, entry conditions, errors",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Entry conditions and name",
+      "start": 36.4,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Arrows out of a step",
+      "start": 54,
+      "time": "0:54",
+      "seg": "s05"
+     },
+     {
+      "topic": "Edit an arrow condition",
+      "start": 71.3,
+      "time": "1:11",
+      "seg": "s06"
+     },
+     {
+      "topic": "Fix the highlighted errors",
+      "start": 84.9,
+      "time": "1:24",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: save a workflow",
+      "start": 108.8,
+      "time": "1:48",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Arrows, entry conditions, errors",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Entry conditions और नाम",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Step से निकलने वाले arrows",
+      "start": 56,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "Arrow की condition edit करना",
+      "start": 74.3,
+      "time": "1:14",
+      "seg": "s06"
+     },
+     {
+      "topic": "Highlight हुई errors ठीक करना",
+      "start": 89.9,
+      "time": "1:29",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: workflow save करना",
+      "start": 116.9,
+      "time": "1:56",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-116",
+   "playlist": "N",
+   "order": 5,
+   "path": "N-ai-call-content/CRM-116",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Test a workflow with a real lead (preview)",
+    "hi": "असली लीड के साथ वर्कफ़्लो टेस्ट"
+   },
+   "duration_seconds": {
+    "en": 113.77,
+    "hi": 121.3
+   },
+   "summary": {
+    "en": "Check a call workflow against a real lead before any live call.",
+    "hi": "किसी भी live call से पहले असली lead के साथ call workflow जाँचिए।"
+   },
+   "tags": [
+    "CRM",
+    "AI calls",
+    "dynamic content",
+    "workflow",
+    "preview",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_call_workflow_preview",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.63,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.37,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.88,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 88.97,
+      "time": "1:28",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 106.87,
+      "time": "1:46",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.79,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.94,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36.69,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 96.06,
+      "time": "1:36",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 113.95,
+      "time": "1:53",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Preview button on a saved workflow",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Pick a real lead",
+      "start": 48.7,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "Live data the workflow reads",
+      "start": 61.6,
+      "time": "1:01",
+      "seg": "s06"
+     },
+     {
+      "topic": "Instructions the AI gets",
+      "start": 74.3,
+      "time": "1:14",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: preview a workflow for a lead",
+      "start": 89.3,
+      "time": "1:29",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Saved workflow पर Preview button",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "असली lead चुनिए",
+      "start": 54,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "Workflow जो live data पढ़ता है",
+      "start": 67.2,
+      "time": "1:07",
+      "seg": "s06"
+     },
+     {
+      "topic": "AI को मिलने वाले instructions",
+      "start": 80,
+      "time": "1:19",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: lead के लिए workflow preview",
+      "start": 96.4,
+      "time": "1:36",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Static Content list",
+   "language": "en",
+   "video": "CRM-112",
+   "title": "AI Call Prompts: static content",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Table and search",
+   "language": "en",
+   "video": "CRM-112",
+   "title": "AI Call Prompts: static content",
+   "start": 35.3,
+   "time": "0:35",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Edit form: name, language, script",
+   "language": "en",
+   "video": "CRM-112",
+   "title": "AI Call Prompts: static content",
+   "start": 52.6,
+   "time": "0:52",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Active switch and Add",
+   "language": "en",
+   "video": "CRM-112",
+   "title": "AI Call Prompts: static content",
+   "start": 69.6,
+   "time": "1:09",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Delete asks first",
+   "language": "en",
+   "video": "CRM-112",
+   "title": "AI Call Prompts: static content",
+   "start": 83.9,
+   "time": "1:23",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "MCP: list, create, update, delete",
+   "language": "en",
+   "video": "CRM-112",
+   "title": "AI Call Prompts: static content",
+   "start": 103,
+   "time": "1:42",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Static Content list",
+   "language": "hi",
+   "video": "CRM-112",
+   "title": "AI कॉल प्रॉम्प्ट: स्टैटिक कंटेंट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Table और search",
+   "language": "hi",
+   "video": "CRM-112",
+   "title": "AI कॉल प्रॉम्प्ट: स्टैटिक कंटेंट",
+   "start": 34.7,
+   "time": "0:34",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Edit form: नाम, भाषा, script",
+   "language": "hi",
+   "video": "CRM-112",
+   "title": "AI कॉल प्रॉम्प्ट: स्टैटिक कंटेंट",
+   "start": 50.5,
+   "time": "0:50",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Active switch और Add",
+   "language": "hi",
+   "video": "CRM-112",
+   "title": "AI कॉल प्रॉम्प्ट: स्टैटिक कंटेंट",
+   "start": 68.4,
+   "time": "1:08",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Delete पहले पूछता है",
+   "language": "hi",
+   "video": "CRM-112",
+   "title": "AI कॉल प्रॉम्प्ट: स्टैटिक कंटेंट",
+   "start": 84.3,
+   "time": "1:24",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "MCP: list, create, update, delete",
+   "language": "hi",
+   "video": "CRM-112",
+   "title": "AI कॉल प्रॉम्प्ट: स्टैटिक कंटेंट",
+   "start": 103,
+   "time": "1:43",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Dynamic Content list",
+   "language": "en",
+   "video": "CRM-113",
+   "title": "AI call workflows: list and active toggle",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Name, entry conditions and search",
+   "language": "en",
+   "video": "CRM-113",
+   "title": "AI call workflows: list and active toggle",
+   "start": 45.7,
+   "time": "0:45",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Active switch",
+   "language": "en",
+   "video": "CRM-113",
+   "title": "AI call workflows: list and active toggle",
+   "start": 63.9,
+   "time": "1:03",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Edit and delete asks first",
+   "language": "en",
+   "video": "CRM-113",
+   "title": "AI call workflows: list and active toggle",
+   "start": 80.2,
+   "time": "1:20",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "MCP: list, switch and delete",
+   "language": "en",
+   "video": "CRM-113",
+   "title": "AI call workflows: list and active toggle",
+   "start": 106.8,
+   "time": "1:46",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Dynamic Content list",
+   "language": "hi",
+   "video": "CRM-113",
+   "title": "AI कॉल वर्कफ़्लो: लिस्ट और एक्टिव",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Name, entry conditions और search",
+   "language": "hi",
+   "video": "CRM-113",
+   "title": "AI कॉल वर्कफ़्लो: लिस्ट और एक्टिव",
+   "start": 47,
+   "time": "0:47",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Active switch",
+   "language": "hi",
+   "video": "CRM-113",
+   "title": "AI कॉल वर्कफ़्लो: लिस्ट और एक्टिव",
+   "start": 66.6,
+   "time": "1:06",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Edit, और delete पहले पूछता है",
+   "language": "hi",
+   "video": "CRM-113",
+   "title": "AI कॉल वर्कफ़्लो: लिस्ट और एक्टिव",
+   "start": 83.1,
+   "time": "1:23",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "MCP: list, switch और delete",
+   "language": "hi",
+   "video": "CRM-113",
+   "title": "AI कॉल वर्कफ़्लो: लिस्ट और एक्टिव",
+   "start": 111,
+   "time": "1:51",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Palette, canvas and side panel",
+   "language": "en",
+   "video": "CRM-114",
+   "title": "Workflow builder (1/2): nodes and palette",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "The six steps",
+   "language": "en",
+   "video": "CRM-114",
+   "title": "Workflow builder (1/2): nodes and palette",
+   "start": 37.2,
+   "time": "0:37",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Add a Say step and fill it",
+   "language": "en",
+   "video": "CRM-114",
+   "title": "Workflow builder (1/2): nodes and palette",
+   "start": 60.9,
+   "time": "1:00",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Ask, Read data and Action settings",
+   "language": "en",
+   "video": "CRM-114",
+   "title": "Workflow builder (1/2): nodes and palette",
+   "start": 75.7,
+   "time": "1:15",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Fit View and saving",
+   "language": "en",
+   "video": "CRM-114",
+   "title": "Workflow builder (1/2): nodes and palette",
+   "start": 103.3,
+   "time": "1:43",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "MCP: save a workflow",
+   "language": "en",
+   "video": "CRM-114",
+   "title": "Workflow builder (1/2): nodes and palette",
+   "start": 121.7,
+   "time": "2:01",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Palette, canvas और side panel",
+   "language": "hi",
+   "video": "CRM-114",
+   "title": "वर्कफ़्लो बिल्डर (1/2): नोड और पैलेट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "छह steps",
+   "language": "hi",
+   "video": "CRM-114",
+   "title": "वर्कफ़्लो बिल्डर (1/2): नोड और पैलेट",
+   "start": 40.5,
+   "time": "0:40",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Say step जोड़िए और भरिए",
+   "language": "hi",
+   "video": "CRM-114",
+   "title": "वर्कफ़्लो बिल्डर (1/2): नोड और पैलेट",
+   "start": 66.6,
+   "time": "1:06",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Ask, Read data और Action की settings",
+   "language": "hi",
+   "video": "CRM-114",
+   "title": "वर्कफ़्लो बिल्डर (1/2): नोड और पैलेट",
+   "start": 82.8,
+   "time": "1:22",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Fit View और save",
+   "language": "hi",
+   "video": "CRM-114",
+   "title": "वर्कफ़्लो बिल्डर (1/2): नोड और पैलेट",
+   "start": 110.3,
+   "time": "1:50",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "MCP: workflow save करना",
+   "language": "hi",
+   "video": "CRM-114",
+   "title": "वर्कफ़्लो बिल्डर (1/2): नोड और पैलेट",
+   "start": 131.5,
+   "time": "2:11",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Arrows, entry conditions, errors",
+   "language": "en",
+   "video": "CRM-115",
+   "title": "Workflow builder (2/2): arrows, entry conditions, fix errors",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Entry conditions and name",
+   "language": "en",
+   "video": "CRM-115",
+   "title": "Workflow builder (2/2): arrows, entry conditions, fix errors",
+   "start": 36.4,
+   "time": "0:36",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Arrows out of a step",
+   "language": "en",
+   "video": "CRM-115",
+   "title": "Workflow builder (2/2): arrows, entry conditions, fix errors",
+   "start": 54,
+   "time": "0:54",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Edit an arrow condition",
+   "language": "en",
+   "video": "CRM-115",
+   "title": "Workflow builder (2/2): arrows, entry conditions, fix errors",
+   "start": 71.3,
+   "time": "1:11",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Fix the highlighted errors",
+   "language": "en",
+   "video": "CRM-115",
+   "title": "Workflow builder (2/2): arrows, entry conditions, fix errors",
+   "start": 84.9,
+   "time": "1:24",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "MCP: save a workflow",
+   "language": "en",
+   "video": "CRM-115",
+   "title": "Workflow builder (2/2): arrows, entry conditions, fix errors",
+   "start": 108.8,
+   "time": "1:48",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Arrows, entry conditions, errors",
+   "language": "hi",
+   "video": "CRM-115",
+   "title": "वर्कफ़्लो बिल्डर (2/2): एरो, एंट्री कंडीशन, फिक्स एरर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Entry conditions और नाम",
+   "language": "hi",
+   "video": "CRM-115",
+   "title": "वर्कफ़्लो बिल्डर (2/2): एरो, एंट्री कंडीशन, फिक्स एरर",
+   "start": 38.5,
+   "time": "0:38",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Step से निकलने वाले arrows",
+   "language": "hi",
+   "video": "CRM-115",
+   "title": "वर्कफ़्लो बिल्डर (2/2): एरो, एंट्री कंडीशन, फिक्स एरर",
+   "start": 56,
+   "time": "0:55",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Arrow की condition edit करना",
+   "language": "hi",
+   "video": "CRM-115",
+   "title": "वर्कफ़्लो बिल्डर (2/2): एरो, एंट्री कंडीशन, फिक्स एरर",
+   "start": 74.3,
+   "time": "1:14",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Highlight हुई errors ठीक करना",
+   "language": "hi",
+   "video": "CRM-115",
+   "title": "वर्कफ़्लो बिल्डर (2/2): एरो, एंट्री कंडीशन, फिक्स एरर",
+   "start": 89.9,
+   "time": "1:29",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "MCP: workflow save करना",
+   "language": "hi",
+   "video": "CRM-115",
+   "title": "वर्कफ़्लो बिल्डर (2/2): एरो, एंट्री कंडीशन, फिक्स एरर",
+   "start": 116.9,
+   "time": "1:56",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Preview button on a saved workflow",
+   "language": "en",
+   "video": "CRM-116",
+   "title": "Test a workflow with a real lead (preview)",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Pick a real lead",
+   "language": "en",
+   "video": "CRM-116",
+   "title": "Test a workflow with a real lead (preview)",
+   "start": 48.7,
+   "time": "0:48",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Live data the workflow reads",
+   "language": "en",
+   "video": "CRM-116",
+   "title": "Test a workflow with a real lead (preview)",
+   "start": 61.6,
+   "time": "1:01",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Instructions the AI gets",
+   "language": "en",
+   "video": "CRM-116",
+   "title": "Test a workflow with a real lead (preview)",
+   "start": 74.3,
+   "time": "1:14",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "MCP: preview a workflow for a lead",
+   "language": "en",
+   "video": "CRM-116",
+   "title": "Test a workflow with a real lead (preview)",
+   "start": 89.3,
+   "time": "1:29",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Saved workflow पर Preview button",
+   "language": "hi",
+   "video": "CRM-116",
+   "title": "असली लीड के साथ वर्कफ़्लो टेस्ट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "असली lead चुनिए",
+   "language": "hi",
+   "video": "CRM-116",
+   "title": "असली लीड के साथ वर्कफ़्लो टेस्ट",
+   "start": 54,
+   "time": "0:53",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "Workflow जो live data पढ़ता है",
+   "language": "hi",
+   "video": "CRM-116",
+   "title": "असली लीड के साथ वर्कफ़्लो टेस्ट",
+   "start": 67.2,
+   "time": "1:07",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "AI को मिलने वाले instructions",
+   "language": "hi",
+   "video": "CRM-116",
+   "title": "असली लीड के साथ वर्कफ़्लो टेस्ट",
+   "start": 80,
+   "time": "1:19",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  },
+  {
+   "topic": "MCP: lead के लिए workflow preview",
+   "language": "hi",
+   "video": "CRM-116",
+   "title": "असली लीड के साथ वर्कफ़्लो टेस्ट",
+   "start": 96.4,
+   "time": "1:36",
+   "playlist": "N",
+   "playlist_name": "AI call content"
+  }
+ ]
+}

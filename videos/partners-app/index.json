@@ -1,12 +1,18 @@
 {
  "portal": "partners-app",
- "recorded": 9,
+ "recorded": 15,
  "planned": null,
  "playlists": [
   {
    "letter": "A",
    "name": "Portal tour and MCP track",
    "recorded": 9,
+   "planned": null
+  },
+  {
+   "letter": "B",
+   "name": "Shared: account, wallet, gigs and help",
+   "recorded": 6,
    "planned": null
   }
  ],
@@ -1888,6 +1894,1297 @@
       "start": 69.8,
       "time": "1:09",
       "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-010",
+   "playlist": "B",
+   "order": 1,
+   "path": "B-shared-account-wallet-gigs-and-help/PAR-010",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Your profile and security",
+    "hi": "आपकी profile और security"
+   },
+   "duration_seconds": {
+    "en": 91.73,
+    "hi": 95.4
+   },
+   "summary": {
+    "en": "The Profile page of the Partners console: About you, the private-profile switch, Access roles, then Security (password, authenticator app, devices), Login activity and Notifications by email and WhatsApp.",
+    "hi": "Partners console का Profile पेज: About you, private-profile switch, Access roles, फिर Security (password, authenticator app, devices), Login activity और email व WhatsApp की Notifications।"
+   },
+   "tags": [
+    "Partners App",
+    "profile",
+    "security",
+    "2FA",
+    "notifications"
+   ],
+   "mcp_tools": [],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.09,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.06,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.48,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 73.43,
+      "time": "1:13",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.84,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.73,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.52,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.18,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 76.98,
+      "time": "1:16",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 90.5,
+      "time": "1:30",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Profile page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: safe sign-in and the right messages",
+      "start": 16.4,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: every partner, once",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Profile: edit, private switch, access roles",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Security and Login activity",
+      "start": 47.5,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "Notifications by email and WhatsApp",
+      "start": 59.7,
+      "time": "0:59",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: no tool for this feature",
+      "start": 73.7,
+      "time": "1:13",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the Profile page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: safe sign-in and the right messages",
+      "start": 17,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: every partner, once",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Profile: edit, private switch, access roles",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Security and Login activity",
+      "start": 50,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "Notifications by email and WhatsApp",
+      "start": 62.9,
+      "time": "1:02",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 77.3,
+      "time": "1:17",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-011",
+   "playlist": "B",
+   "order": 2,
+   "path": "B-shared-account-wallet-gigs-and-help/PAR-011",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Earn with Duncit: the five ways in",
+    "hi": "Earn with Duncit: कमाने के पाँच तरीके"
+   },
+   "duration_seconds": {
+    "en": 100.73,
+    "hi": 106.73
+   },
+   "summary": {
+    "en": "The Earn with Duncit page: hosting a pod, registering a venue, listing your product as a Partner Brand, managing a club and freelancing, with each card's state and Be a Host.",
+    "hi": "Earn with Duncit पेज: pod host करना, venue register करना, Partner Brand के रूप में product list करना, club चलाना और freelancing, हर card की स्थिति और Be a Host।"
+   },
+   "tags": [
+    "Partners App",
+    "earn",
+    "become a partner",
+    "onboarding"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_my_host_request",
+     "mode": "R"
+    },
+    {
+     "name": "hosts_my_host_requests",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.24,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.19,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.74,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 78.46,
+      "time": "1:18",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 95.85,
+      "time": "1:35",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.34,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.3,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.79,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 85.19,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 101.85,
+      "time": "1:41",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Earn with Duncit is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: apply and track in one place",
+      "start": 19.5,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: newcomers and partners adding a role",
+      "start": 27.5,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Card states: enabled, apply, pending",
+      "start": 38,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Brand, club and freelancer cards",
+      "start": 54.7,
+      "time": "0:54",
+      "seg": "s05"
+     },
+     {
+      "topic": "Be a Host: steps and onboarding meeting",
+      "start": 68.4,
+      "time": "1:08",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: hosts_my_host_request, hosts_my_host_requests",
+      "start": 78.8,
+      "time": "1:18",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What Earn with Duncit is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: apply and track in one place",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: newcomers and partners adding a role",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Card states: enabled, apply, pending",
+      "start": 41.1,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "Brand, club and freelancer cards",
+      "start": 60.3,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "Be a Host: steps and onboarding meeting",
+      "start": 74.3,
+      "time": "1:14",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: hosts_my_host_request, hosts_my_host_requests",
+      "start": 85.5,
+      "time": "1:25",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-012",
+   "playlist": "B",
+   "order": 3,
+   "path": "B-shared-account-wallet-gigs-and-help/PAR-012",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Wallet: balance, payout cycle and withdrawal",
+    "hi": "Wallet: balance, payout cycle और withdrawal"
+   },
+   "duration_seconds": {
+    "en": 91.27,
+    "hi": 96.87
+   },
+   "summary": {
+    "en": "The partner Wallet: available balance, the minimum before you can withdraw, the payout cycle, and how a withdrawal to a verified bank account or UPI works.",
+    "hi": "Partner Wallet: available balance, withdraw करने की minimum रकम, payout cycle, और verified bank account या UPI पर withdrawal कैसे होता है।"
+   },
+   "tags": [
+    "Partners App",
+    "wallet",
+    "withdrawal",
+    "payout cycle",
+    "finance"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_my_wallet",
+     "mode": "R"
+    },
+    {
+     "name": "finance_request_withdrawal",
+     "mode": "W+C"
+    },
+    {
+     "name": "finance_set_my_payout_cycle",
+     "mode": "W+C"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.73,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.3,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.85,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 65.41,
+      "time": "1:05",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.38,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.46,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.78,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 30.28,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 69.31,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91.97,
+      "time": "1:31",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Wallet is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: earnings wait here",
+      "start": 15,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: every earning partner",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Balance card and the withdrawal minimum",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Payout cycle",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "Withdraw to a verified account",
+      "start": 49.8,
+      "time": "0:49",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: finance_my_wallet, finance_request_withdrawal, finance_set_my_payout_cycle",
+      "start": 65.7,
+      "time": "1:05",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the Wallet is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: earnings wait here",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: every earning partner",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Balance card and the withdrawal minimum",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Payout cycle",
+      "start": 41.3,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "Withdraw to a verified account",
+      "start": 53.9,
+      "time": "0:53",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: finance_my_wallet, finance_request_withdrawal, finance_set_my_payout_cycle",
+      "start": 69.6,
+      "time": "1:09",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-013",
+   "playlist": "B",
+   "order": 4,
+   "path": "B-shared-account-wallet-gigs-and-help/PAR-013",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Wallet: statement, withdrawals and transactions",
+    "hi": "Wallet: statement, withdrawals और transactions"
+   },
+   "duration_seconds": {
+    "en": 77.13,
+    "hi": 82.9
+   },
+   "summary": {
+    "en": "The money trail in the partner Wallet: the Withdrawals list with status chips, the Transactions list of payouts and withdrawals, and the statement download for a date range.",
+    "hi": "Partner Wallet में पैसे का पूरा हिसाब: status chips के साथ Withdrawals list, payouts और withdrawals की Transactions list, और date range का statement download।"
+   },
+   "tags": [
+    "Partners App",
+    "wallet",
+    "statement",
+    "transactions",
+    "finance"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_my_wallet_transactions",
+     "mode": "R"
+    },
+    {
+     "name": "finance_my_withdrawals",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.98,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.64,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.6,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 56.09,
+      "time": "0:56",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 72.24,
+      "time": "1:12",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.07,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.76,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.28,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 61.76,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 78,
+      "time": "1:17",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the money trail is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: reconcile what Duncit paid",
+      "start": 13.3,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: month end and tax time",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Withdrawals and their status",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Transactions: money in and out",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "Download a statement for a date range",
+      "start": 48.5,
+      "time": "0:48",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: finance_my_wallet_transactions, finance_my_withdrawals",
+      "start": 56.4,
+      "time": "0:56",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the money trail is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: reconcile what Duncit paid",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: month end and tax time",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Withdrawals and their status",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "Transactions: money in and out",
+      "start": 45.5,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "Download a statement for a date range",
+      "start": 54.6,
+      "time": "0:54",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: finance_my_wallet_transactions, finance_my_withdrawals",
+      "start": 62.1,
+      "time": "1:02",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-014",
+   "playlist": "B",
+   "order": 5,
+   "path": "B-shared-account-wallet-gigs-and-help/PAR-014",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Verification 1: identity, address, e-mail, phone",
+    "hi": "Verification 1: identity, address, e-mail, phone"
+   },
+   "duration_seconds": {
+    "en": 85.33,
+    "hi": 88.47
+   },
+   "summary": {
+    "en": "The first cards of the Verification page: Identity document upload, Address, Email, Phone and WhatsApp codes, the status chips and why admin approval matters before payouts.",
+    "hi": "Verification पेज के पहले cards: Identity document upload, Address, Email, Phone और WhatsApp codes, status chips और payouts से पहले admin approval क्यों ज़रूरी है।"
+   },
+   "tags": [
+    "Partners App",
+    "verification",
+    "identity",
+    "address",
+    "phone"
+   ],
+   "mcp_tools": [],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.6,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.43,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.59,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 66.93,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 80.42,
+      "time": "1:20",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.93,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.96,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.85,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.25,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.57,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Verification page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: payouts go only to verified people",
+      "start": 15.9,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: every partner before the first withdrawal",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Identity document upload",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Address and Email",
+      "start": 45.6,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "Phone and WhatsApp codes",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: no tool for this feature",
+      "start": 67.2,
+      "time": "1:07",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the Verification page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: payouts go only to verified people",
+      "start": 17.2,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: every partner before the first withdrawal",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Identity document upload",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Address and Email",
+      "start": 47.9,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "Phone and WhatsApp codes",
+      "start": 59.1,
+      "time": "0:59",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 70.5,
+      "time": "1:10",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-015",
+   "playlist": "B",
+   "order": 6,
+   "path": "B-shared-account-wallet-gigs-and-help/PAR-015",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Verification 2: Aadhaar, PAN and bank or UPI",
+    "hi": "Verification 2: Aadhaar, PAN और bank या UPI"
+   },
+   "duration_seconds": {
+    "en": 82.97,
+    "hi": 87.03
+   },
+   "summary": {
+    "en": "The KYC cards of the Verification page: Aadhaar, PAN, and the bank account or UPI check with one rupee, and why payouts need them.",
+    "hi": "Verification पेज के KYC cards: Aadhaar, PAN, और एक रुपये वाली bank account या UPI जाँच, और payouts के लिए ये क्यों ज़रूरी हैं।"
+   },
+   "tags": [
+    "Partners App",
+    "verification",
+    "KYC",
+    "Aadhaar",
+    "PAN",
+    "UPI"
+   ],
+   "mcp_tools": [],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.52,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.09,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.67,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 65.94,
+      "time": "1:05",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 78.06,
+      "time": "1:18",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.62,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.3,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.33,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68.85,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 82.15,
+      "time": "1:22",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the KYC cards are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: rules for payouts",
+      "start": 13.8,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: partners who withdraw",
+      "start": 23.4,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Aadhaar",
+      "start": 33,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "PAN",
+      "start": 43.2,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "Bank or UPI and the one-rupee check",
+      "start": 48.3,
+      "time": "0:48",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: no tool for this feature",
+      "start": 66.2,
+      "time": "1:06",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the KYC cards are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: rules for payouts",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: partners who withdraw",
+      "start": 24.6,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Aadhaar",
+      "start": 35.6,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "PAN",
+      "start": 46,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "Bank or UPI and the one-rupee check",
+      "start": 51.7,
+      "time": "0:51",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 69.2,
+      "time": "1:09",
+      "seg": "s07"
      }
     ]
    },

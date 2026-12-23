@@ -1,0 +1,176 @@
+{
+  "id": "CRM-101",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "L",
+    "name": "Data and settings"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Keep one tidy list of services for every lead form.",
+  "covers": [
+    {
+      "topic": "The catalogue",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Search, toolbar and columns",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Super Category, Category, Sub Category",
+      "start": 54.2,
+      "time": "0:54",
+      "seg": "s05"
+    },
+    {
+      "topic": "Titles and the lead types switches",
+      "start": 72.1,
+      "time": "1:12",
+      "seg": "s06"
+    },
+    {
+      "topic": "Edit, switch off and delete",
+      "start": 95.4,
+      "time": "1:35",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: list, add, update, delete",
+      "start": 106.2,
+      "time": "1:46",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 137.73,
+  "title": "Services Offered catalogue",
+  "description": "Services Offered is the catalogue of services filed under Super Category, Category and Sub Category. Each lead form offers the titles switched on for its lead type. This video walks through the Add Service Offered form.",
+  "labels": [
+    "CRM",
+    "services offered",
+    "data",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.66,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26.42,
+      "time": "0:26",
+      "title": "Who uses it"
+    },
+    {
+      "start": 30.55,
+      "time": "0:30",
+      "title": "What you can do"
+    },
+    {
+      "start": 105.9,
+      "time": "1:45",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 131.1,
+      "time": "2:11",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_services_offered",
+      "mode": "R"
+    },
+    {
+      "name": "crm_create_crm_services_offered",
+      "mode": "W"
+    },
+    {
+      "name": "crm_update_crm_service_offered",
+      "mode": "W"
+    },
+    {
+      "name": "crm_delete_crm_service_offered",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add the service Catering for venue leads.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-101.en.1080p.mp4",
+    "CRM-101.en.720p.mp4",
+    "CRM-101.en.480p.mp4",
+    "CRM-101.en.360p.mp4",
+    "CRM-101.en.srt",
+    "CRM-101.en.vtt",
+    "CRM-101.en.transcript.txt",
+    "CRM-101.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-101.en.1080p.mp4",
+      "bytes": 13715486
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-101.en.720p.mp4",
+      "bytes": 6720882
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-101.en.480p.mp4",
+      "bytes": 3995031
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-101.en.360p.mp4",
+      "bytes": 2622905
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The catalogue is empty on production today, so there are no rows to show. In the Add Service Offered form two example titles were typed and Cancel was pressed: nothing was added, so the real lead forms are untouched."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:41:41.084Z",
+  "playlist_dir": "L-data-and-settings"
+}

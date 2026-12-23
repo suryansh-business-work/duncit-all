@@ -1,0 +1,49 @@
+{
+  "id": "FIN-052",
+  "lang": "hi",
+  "duration": 109.68,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.72,
+      "text": "Duncit तीन तरह के इनवॉइस भेजता है। हर एक का अपना टेम्पलेट पेज है, Invoices के नीचे: Venue Invoice, Host Invoice और Product Invoice।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.37,
+      "end": 28.33,
+      "text": "यह क्यों है? venue, host और product seller को अलग-अलग चीज़ों के लिए भुगतान मिलता है, इसलिए हर एक को अपना heading, terms और covering message चाहिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.98,
+      "end": 34.1,
+      "text": "Finance manager इन्हें बदलते हैं। Analyst इन्हें पढ़ सकते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.75,
+      "end": 84.24,
+      "text": "हर पेज में वही चार फ़ील्ड हैं। Document heading इनवॉइस के ऊपर का शीर्षक है। Terms and conditions कानूनी टेक्स्ट है। Footer note सबसे नीचे की पंक्ति है। और Email note, यानी covering message, वह टेक्स्ट है जो इनवॉइस के साथ ईमेल में जाता है। नीचे की एक पंक्ति याद दिलाती है कि बिज़नेस का नाम, पता, GSTIN और लोगो साझा हैं, और Business Identity में सेट होते हैं। अब Host Invoice पेज, जो host को तब भेजा जाता है जब उसका pod पेआउट अप्रूव होता है। और आख़िर में Product Invoice पेज, जो पूरे हुए pod पर बिके प्रोडक्ट के लिए हर product seller को भेजा जाता है। फ़ील्ड वही हैं, और Save बटन भी, जिसे हम नहीं दबाते।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 84.9,
+      "end": 101.97,
+      "text": "MCP से करने का तरीका: Claude से कहिए कि host invoice के terms दिखाए, बिना बदले। यह finance_finance_settings चलाता है, सिर्फ़ पढ़ने के लिए। बदलाव finance_update_finance_settings से होता है, और इसे आपकी हाँ चाहिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 103.64,
+      "end": 108.78,
+      "text": "अगले वीडियो में एक्सपेंस डैशबोर्ड और फ़िल्टर। धन्यवाद।"
+    }
+  ]
+}

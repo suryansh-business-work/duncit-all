@@ -1,0 +1,21 @@
+Verification tab and matched Duncit user
+CRM-034 · EN
+
+[0:05] What it is
+The Verification tab shows the verifications of the Duncit account that matches this lead by phone or email.
+
+[0:13] Why it exists
+You avoid a cold pitch to someone who is already on Duncit, and you can see what they verified.
+
+[0:19] Who uses it
+Sales people before they contact a lead.
+
+[0:23] What you can do
+Open Verification. This lead matches no account, so the tab says there is nothing verified.
+When there is a match, you see the account, its devices, last activity and each verification with its date. Compare it with Quality Score.
+
+[0:45] Do it with MCP
+With MCP, users_crm_lead_verifications answers whether a lead is already a Duncit user, and what that account has verified. It only reads.
+
+[0:58] Outro
+Next, the Survey tab. Thanks for watching.

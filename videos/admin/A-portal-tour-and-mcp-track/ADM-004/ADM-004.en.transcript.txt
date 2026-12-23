@@ -1,0 +1,21 @@
+MCP in practice 1: audit user data issues in plain language
+ADM-004 · EN
+
+[0:05] What it is
+This is a read only prompt. It finds accounts with missing or duplicate contact data, the same accounts the red rows on All Users point to.
+
+[0:16] Why it exists
+Why use it? A table filter takes minutes of clicking. One sentence does the same job, and nothing is changed. The audit log records the call as yours.
+
+[0:29] Who uses it
+Support and city admins use it to clean the data before a campaign, so that messages reach real people.
+
+[0:37] What you can do
+First the console way. On All Users, open the filter on the Data Issues column. You can pick no name, no email, no phone, duplicate email, duplicate phone or contact mismatch. Here we choose duplicate phone and apply.
+The table now shows only those accounts. Rows with a problem are red, and each one carries a chip that says what is wrong. Clear removes the filter again. Now the same check through MCP.
+
+[1:11] Do it with MCP
+Do it with MCP. Ask: show the first twenty users in Lucknow whose phone or email is missing or duplicated, with roles and last login, and do not change anything. The assistant calls users users table, and users user for details. Both only read. Compare the answer with the red rows.
+
+[1:35] Outro
+Thanks for watching.

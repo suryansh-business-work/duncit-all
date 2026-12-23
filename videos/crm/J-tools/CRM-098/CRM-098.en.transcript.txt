@@ -1,0 +1,23 @@
+Move leads between types
+CRM-098 · EN
+
+[0:05] What it is
+Move leads is a guided tool for filing leads under the lead type they really are. For example, a host saved as a venue lead moves to the host list.
+
+[0:16] Why it exists
+You fix a wrongly filed lead without losing anything: every contact, status, owner, call, email, reminder and image comes with it.
+
+[0:27] Who uses it
+CRM managers who correct a wrong lead type.
+
+[0:31] What you can do
+The panel at the top lists the three steps. Start tour points at each part of the page, and you can skip it at any time.
+Move from is the lead type the leads are now, and Move to is the type they become. There are five types: venue, host, ecomm, creator and community. Reason is optional, and is saved in each moved lead's notes.
+Below is the list of leads of the type you picked. Search finds them by name, city, phone or email. Tick the leads to move, up to one hundred, and Move 1 lead lights up. That button is what moves them, and we stop here, so nothing changes.
+Anything the new type has no field for is kept in the lead's notes, and its quality score is worked out again for the new type.
+
+[1:30] Do it with MCP
+With MCP, ask: move these three host leads filed as venue leads. list_crm_leads_to_move finds the leads, and move_crm_leads moves them, only after you say yes. It then reports each lead with its result.
+
+[1:48] Outro
+Next, the Reminders calendar. Thanks for watching.

@@ -1,0 +1,176 @@
+{
+  "id": "ONB-002",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल बेसिक्स और MCP ट्रैक"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Duncit MCP portal बताता है कि AI app को Onboarding tools से कैसे जोड़ें। आप connector URLs, Claude और ChatGPT की step by step guide, Onboarding URL वाला Connect page, और पहला prompt देखेंगे: मैं कौन हूँ और कौन से tools इस्तेमाल कर सकता हूँ।",
+  "covers": [
+    {
+      "topic": "MCP Guide page: what MCP is for",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: ask in plain words, every call on record",
+      "start": 21.1,
+      "time": "0:21",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: Onboarding staff with the MCP user role",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s03"
+    },
+    {
+      "topic": "Connector URLs and the Claude and ChatGPT steps",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s04"
+    },
+    {
+      "topic": "Connect page: the Onboarding connector URL",
+      "start": 66.7,
+      "time": "1:06",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools, mcp_describe_tool",
+      "start": 85.2,
+      "time": "1:25",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 114.37,
+  "title": "Claude और ChatGPT में Onboarding MCP कनेक्ट करें",
+  "description": "Duncit MCP portal बताता है कि AI app को Onboarding tools से कैसे जोड़ें। आप connector URLs, Claude और ChatGPT की step by step guide, Onboarding URL वाला Connect page, और पहला prompt देखेंगे: मैं कौन हूँ और कौन से tools इस्तेमाल कर सकता हूँ।",
+  "labels": [
+    "Onboarding",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "mcp_whoami"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.78,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 33.64,
+      "time": "0:33",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 43.16,
+      "time": "0:43",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 84.93,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 109.47,
+      "time": "1:49",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_whoami",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_list_tools",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_search_tools",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_describe_tool",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Who am I on Duncit MCP, which roles do I have and how many Onboarding tools can I see?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-002.hi.1080p.mp4",
+    "ONB-002.hi.720p.mp4",
+    "ONB-002.hi.480p.mp4",
+    "ONB-002.hi.360p.mp4",
+    "ONB-002.hi.srt",
+    "ONB-002.hi.vtt",
+    "ONB-002.hi.transcript.txt",
+    "ONB-002.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-002.hi.1080p.mp4",
+      "bytes": 15120782
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-002.hi.720p.mp4",
+      "bytes": 7145011
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-002.hi.480p.mp4",
+      "bytes": 3969684
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-002.hi.360p.mp4",
+      "bytes": 2507971
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "SaveShellWorkspaceState": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T13:45:02.643Z",
+  "playlist_dir": "A-portal-basics-and-mcp-track",
+  "needs_decision": "The Claude and ChatGPT screens (add connector, sign-in consent) are outside Duncit and are described in the narration; the Duncit MCP portal guide and Connect page are shown as they are, nothing is connected or revoked."
+}

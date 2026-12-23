@@ -1,0 +1,17 @@
+वेबसाइट टैब: लीड की साइट स्क्रैप और पढ़ें
+
+Website टैब लीड की वेबसाइट और उससे सेव किए गए पेज दिखाता है। Scrape pages और Fetch all पर सिर्फ़ इशारा किया गया है; कुछ fetch नहीं हुआ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+0:50 MCP से कैसे करें
+1:03 समापन
+
+MCP tools: website_crm_website_pages (सिर्फ़ पढ़ना), website_crm_scrape_website_pages (बदलाव), website_crm_fetch_website_page_content (बदलाव), website_crm_delete_website_page (बदलाव)
+सैंपल प्रॉम्प्ट: "Scrape up to 5 pages of this lead site and summarise."
+
+#Duncit #CRM #Website #scrape #pages #MCP

@@ -1,0 +1,17 @@
+Business Identity and the live invoice preview
+
+Business Identity holds the legal details printed on every Duncit tax invoice and event ticket: business name, address, GSTIN, logo, document heading, currency symbol, invoice prefix, support contact, terms and footer note. This video walks through each field and the live preview beside it. Nothing was saved, and the payment mode switch was not touched.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:32 Who uses it
+0:38 What you can do
+1:28 Do it with MCP
+1:52 Outro
+
+MCP tools: finance_finance_settings (read-only), finance_update_finance_settings (writes)
+Sample prompt: "Read the invoice identity settings and tell me the invoice prefix and support email."
+
+#Duncit #Finance #invoices #businessidentity #GSTIN #livepreview #MCP

@@ -1,0 +1,17 @@
+App settings: Security Verification
+
+The switch that decides whether the Duncit CRM app asks people to share their location and accept the notice right after sign-in. Read what On and Off mean, what the confirmation says before it is turned off, and why the web portal keeps asking either way.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:25 Who uses it
+0:30 What you can do
+1:07 Do it with MCP
+1:24 Outro
+
+MCP tools: crm_crm_app_settings (read-only), crm_update_crm_app_settings (writes)
+Sample prompt: "Is security verification on?"
+
+#Duncit #CRM #CRMmobileapp #settings #securityverification #signin #MCP

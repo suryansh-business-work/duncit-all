@@ -1,0 +1,21 @@
+Bulk actions: posts चुनें, labels, reschedule, drafts, delete
+MKT-032 · HI
+
+[0:05] यह क्या है
+Select posts, calendar को picker बना देता है, ताकि आप एक साथ कई posts पर काम कर सकें।
+
+[0:13] यह क्यों है
+क्यों? जब कोई campaign खिसकता है, तो बीस posts हिलाने पड़ सकते हैं। एक-एक करके करना धीमा है और गलती आसान।
+
+[0:23] कौन इस्तेमाल करता है
+Managers इसे सबसे ज़्यादा इस्तेमाल करते हैं, और सिर्फ़ managers networks से भी delete कर सकते हैं।
+
+[0:30] आप क्या कर सकते हैं
+इस mode में किसी post को दबाने से वह खुलता नहीं, tick हो जाता है। जैसे ही एक tick होता है, bulk bar दिखाता है कि कितने चुने गए और उनके साथ क्या कर सकते हैं।
+Bar से: labels जोड़ें, उन्हें कुछ दिनों से reschedule करें, वापस drafts में ले जाएँ, उनकी quality check करें, या delete करें। Manager, networks से भी delete पर tick कर सकता है। हम सिर्फ़ देखते हैं, फिर select mode से बाहर आते हैं।
+
+[1:06] MCP से कैसे करें
+MCP से पूछिए: इन posts पर Diwali label लगाओ और Friday वाले एक दिन आगे करो। असिस्टेंट marketing_label_social_posts और marketing_reschedule_social_posts इस्तेमाल करता है। marketing_move_social_posts_to_drafts और marketing_check_social_posts_quality भी कई पर काम करते हैं, और marketing_delete_social_calendar_posts आपसे confirm माँगता है।
+
+[1:32] समापन
+अगले वीडियो में Post drawer: insights, edit, duplicate और drag करके दिन बदलें। धन्यवाद।

@@ -1,0 +1,162 @@
+{
+  "id": "ONB-001",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल बेसिक्स और MCP ट्रैक"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "onboarding.duncit.com का पहला परिचय: वह स्टाफ डेस्क जहाँ hosts, venues, brands और club admins को रिव्यू करके onboard किया जाता है। आप देखेंगे कि कौन साइन इन कर सकता है, बिना रोल वाले अकाउंट पर access denied मैसेज, साइडबार के ग्रुप और अकेले पेज, और Profile पेज।",
+  "covers": [
+    {
+      "topic": "What the Onboarding Portal is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one place for every applicant",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who can sign in: access denied without the role",
+      "start": 33.4,
+      "time": "0:33",
+      "seg": "s03"
+    },
+    {
+      "topic": "Sign in with email and password",
+      "start": 62.4,
+      "time": "1:02",
+      "seg": "s04"
+    },
+    {
+      "topic": "Sidebar: groups and single pages",
+      "start": 74.5,
+      "time": "1:14",
+      "seg": "s05"
+    },
+    {
+      "topic": "Light and dark switch; Profile and sign out",
+      "start": 95.9,
+      "time": "1:35",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 106.4,
+      "time": "1:46",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 128.57,
+  "title": "Onboarding पोर्टल टूर: साइन इन, रोल और साइडबार",
+  "description": "onboarding.duncit.com का पहला परिचय: वह स्टाफ डेस्क जहाँ hosts, venues, brands और club admins को रिव्यू करके onboard किया जाता है। आप देखेंगे कि कौन साइन इन कर सकता है, बिना रोल वाले अकाउंट पर access denied मैसेज, साइडबार के ग्रुप और अकेले पेज, और Profile पेज।",
+  "labels": [
+    "Onboarding",
+    "portal tour",
+    "sign in",
+    "roles",
+    "sidebar",
+    "getting started"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.95,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 33.08,
+      "time": "0:33",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 62.11,
+      "time": "1:02",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 106.14,
+      "time": "1:46",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 123.66,
+      "time": "2:03",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [],
+  "mcp_sample_prompt": "इस फीचर के लिए कोई MCP tool नहीं",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-001.hi.1080p.mp4",
+    "ONB-001.hi.720p.mp4",
+    "ONB-001.hi.480p.mp4",
+    "ONB-001.hi.360p.mp4",
+    "ONB-001.hi.srt",
+    "ONB-001.hi.vtt",
+    "ONB-001.hi.transcript.txt",
+    "ONB-001.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-001.hi.1080p.mp4",
+      "bytes": 17143615
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-001.hi.720p.mp4",
+      "bytes": 8116376
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-001.hi.480p.mp4",
+      "bytes": 4587413
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-001.hi.360p.mp4",
+      "bytes": 2954323
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T13:24:05.321Z",
+  "playlist_dir": "A-portal-basics-and-mcp-track"
+}

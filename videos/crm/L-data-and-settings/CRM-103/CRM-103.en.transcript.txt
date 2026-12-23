@@ -1,0 +1,22 @@
+Dynamic Fields: add a custom field
+CRM-103 · EN
+
+[0:05] What it is
+New field adds one more question to the CRM lead forms. It opens a short form above the list of existing fields.
+
+[0:14] Why it exists
+Different teams need different details, such as a GST number, and a custom field captures it without any development work.
+
+[0:23] Who uses it
+CRM administrators and managers who shape the lead forms.
+
+[0:29] What you can do
+Label is required, and is what staff see on the form. Type decides the kind of input: text, long text, number, yes or no, date, or a select list. Placeholder is the grey example inside the box, Default value fills it in for you, and Hint is a line of guidance underneath.
+Applies to chooses which lead types ask for the field: venue, host, ecomm, creator or community. Required means staff cannot save the lead without it, and Active switches the field on.
+Let us fill one in: a field called GST number, with a hint to enter the fifteen character GSTIN. Save field would add it to the forms. We cancel instead, so nothing changes.
+
+[1:21] Do it with MCP
+With MCP, ask: add a text field called GST number for venues. crm_crm_dynamic_fields lists the existing fields. crm_create_crm_dynamic_field adds one, from a label, a type and where it applies.
+
+[1:41] Outro
+Next, ordering and editing the fields. Thanks for watching.

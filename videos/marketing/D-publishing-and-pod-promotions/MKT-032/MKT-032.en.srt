@@ -1,0 +1,97 @@
+1
+00:00:05,852 --> 00:00:10,970
+Select posts turns the calendar into a
+picker, so you can act on many posts at
+
+2
+00:00:10,990 --> 00:00:11,890
+once.
+
+3
+00:00:12,527 --> 00:00:13,427
+Why?
+
+4
+00:00:13,902 --> 00:00:17,427
+When a campaign shifts,
+twenty posts may need to move.
+
+5
+00:00:18,090 --> 00:00:21,377
+Doing them one by one is slow and easy to
+get wrong.
+
+6
+00:00:22,179 --> 00:00:27,467
+Managers use it most, and only managers
+can also delete from the networks.
+
+7
+00:00:28,261 --> 00:00:32,211
+In this mode, pressing a post ticks it
+instead of opening it.
+
+8
+00:00:32,799 --> 00:00:36,991
+As soon as one is ticked,
+the bulk bar shows how many are picked and
+
+9
+00:00:37,011 --> 00:00:38,486
+what you can do with them.
+
+10
+00:00:39,276 --> 00:00:43,656
+From the bar: add labels,
+reschedule them by a number of days,
+
+11
+00:00:43,676 --> 00:00:47,814
+move them back to drafts,
+check their quality, or delete them.
+
+12
+00:00:48,488 --> 00:00:51,851
+A manager can tick also delete from the
+networks.
+
+13
+00:00:52,513 --> 00:00:55,401
+We only look, then leave select mode.
+
+14
+00:01:01,395 --> 00:01:07,720
+With MCP, ask: label these posts Diwali
+and move the Friday ones one day later.
+
+15
+00:01:08,395 --> 00:01:11,825
+The assistant uses
+marketing_label_social_posts and
+
+16
+00:01:11,845 --> 00:01:12,745
+marketing_reschedule_social_posts.
+
+17
+00:01:15,020 --> 00:01:20,350
+marketing_move_social_posts_to_drafts and
+marketing_check_social_posts_quality also
+
+18
+00:01:20,370 --> 00:01:22,595
+act on many, and
+marketing_delete_social_calendar_posts
+
+19
+00:01:24,320 --> 00:01:25,833
+asks you to confirm.
+
+20
+00:01:27,644 --> 00:01:33,282
+Next, Post drawer: insights,
+edit, duplicate and drag to another day.
+
+21
+00:01:33,919 --> 00:01:35,357
+Thanks for watching.

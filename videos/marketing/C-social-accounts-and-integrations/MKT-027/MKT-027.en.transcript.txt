@@ -1,0 +1,21 @@
+Auto-replies: keyword DM, question and first-message rules
+MKT-027 · EN
+
+[0:05] What it is
+Auto-replies are rules that answer by themselves, to people who write first: a keyword DM, a question, a first message, or a comment asking for a price or a link.
+
+[0:17] Why it exists
+Why? Common questions get an instant answer, even at night. Rules never start a conversation, answer only within twenty-four hours, and skip anyone who opted out.
+
+[0:31] Who uses it
+Managers write and switch on the rules.
+
+[0:34] What you can do
+The table lists each rule: what it answers, its keywords, the accounts, whether it is trusted, whether it is on, how many it sent in seven days, and when it changed. Right now there are no rules, and the master switch in Settings is off, so nothing is sent.
+New rule opens the form: the kind of rule, the keywords, the answer and the accounts. A trusted rule skips Approvals; any other auto-reply waits there for a person's yes. We open the form only to look and close it without saving.
+
+[1:11] Do it with MCP
+With MCP, ask: show my auto-reply rules. The assistant reads marketing_social_auto_reply_rules_table. marketing_create_social_auto_reply_rule, marketing_update_social_auto_reply_rule and marketing_delete_social_auto_reply_rule each ask you to confirm, because a rule talks to real people.
+
+[1:35] Outro
+Next, The Social Calendar: views and filters. Thanks for watching.

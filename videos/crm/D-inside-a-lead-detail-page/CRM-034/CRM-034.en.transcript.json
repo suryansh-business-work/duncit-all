@@ -1,0 +1,56 @@
+{
+  "id": "CRM-034",
+  "lang": "en",
+  "duration": 64.3,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 12.79,
+      "text": "The Verification tab shows the verifications of the Duncit account that matches this lead by phone or email."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.46,
+      "end": 19.54,
+      "text": "You avoid a cold pitch to someone who is already on Duncit, and you can see what they verified."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.2,
+      "end": 23,
+      "text": "Sales people before they contact a lead."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.66,
+      "end": 31,
+      "text": "Open Verification. This lead matches no account, so the tab says there is nothing verified."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 31.65,
+      "end": 42.43,
+      "text": "When there is a match, you see the account, its devices, last activity and each verification with its date. Compare it with Quality Score."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 45.92,
+      "end": 57.56,
+      "text": "With MCP, users_crm_lead_verifications answers whether a lead is already a Duncit user, and what that account has verified. It only reads."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 59.23,
+      "end": 63.39,
+      "text": "Next, the Survey tab. Thanks for watching."
+    }
+  ]
+}

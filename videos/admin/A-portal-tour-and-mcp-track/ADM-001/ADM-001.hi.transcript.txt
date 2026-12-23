@@ -1,0 +1,23 @@
+Admin पोर्टल टूर: साइन-इन, रोल्स, Hub और साइडबार
+ADM-001 · HI
+
+[0:05] यह क्या है
+Duncit Admin पोर्टल में आपका स्वागत है, admin.duncit.com पर। यह Duncit का control room है: लोग और उनके अकाउंट, शहर और catalog, और हर Duncit ऐप का look।
+
+[0:19] यह क्यों है
+यह क्यों है? Staff को अकाउंट, जगहें और ब्रांड सेटिंग्स चलाने के लिए एक ही सुरक्षित जगह चाहिए। स्क्रीन सिर्फ़ एक खिड़की है: हर request पर सर्वर तय करता है कि आपका रोल क्या देख और बदल सकता है।
+
+[0:35] कौन इस्तेमाल करता है
+कौन इस्तेमाल करता है? Super Admins, City Admins, Zonal Admins, Support users और Finance users। इनमें से कोई रोल न हो तो अंदर नहीं जा सकते। देखिए: इस अकाउंट के पास कोई admin रोल नहीं है, इसलिए साइन इन को access denied मैसेज के साथ लौटा दिया जाता है।
+
+[0:58] आप क्या कर सकते हैं
+अब Super Admin के तौर पर साइन इन करते हैं। अपना Duncit ईमेल और पासवर्ड डालिए, फिर तीर वाला बटन दबाइए। आप Login with OTP भी चुन सकते हैं, और two factor चालू हो तो पोर्टल कोड माँगता है। Production पर Send Credentials कभी मत दबाइए। वह सिर्फ़ पहली बार के setup का helper है।
+साइन इन के बाद आप Hub पर पहुँचते हैं। यहाँ पाँच module tiles हैं: Dashboard, User Management, Catalog, Engagement और System। किसी tile पर क्लिक करके पोर्टल का वह हिस्सा खोलिए। हर tile एक widget है, इसलिए उन्हें अपनी पसंद से सजाया जा सकता है।
+साइडबार में सब कुछ है। Dashboard, Partners, Studio apps, Approvals, Portal Access और Upload Settings अकेले पेज हैं। User Management, Membership, Catalog, Engagement, Email Validations, Login Pages और System ग्रुप हैं जो खुलकर और पेज दिखाते हैं।
+कहीं भी पहुँचने के लिए ऊपर के search box में पेज का नाम लिखिए, फिर result चुनिए। ऊपर दाईं तरफ़ का info आइकन आपके अपने रोल और portals दिखाता है।
+
+[2:16] MCP से कैसे करें
+MCP से करें। अपने असिस्टेंट से पूछिए: मैं Duncit पर कौन हूँ, और मेरे पास कौन से consoles और रोल हैं? वह mcp whoami चलाता है, जो सिर्फ़ पढ़ता है, और रोल की सूची के लिए users roles। कुछ भी नहीं बदलता।
+
+[2:36] समापन
+देखने के लिए धन्यवाद।

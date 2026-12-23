@@ -1,0 +1,63 @@
+{
+  "id": "PAR-011",
+  "lang": "en",
+  "duration": 100.75,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 18.88,
+      "text": "Earn with Duncit is the way into every partner role. It shows five cards: hosting a pod, registering your venue, listing your product, managing a club and working as a freelancer."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.54,
+      "end": 26.83,
+      "text": "Why? Applying and tracking each role in one place means nobody needs to ask support how to join."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.49,
+      "end": 37.38,
+      "text": "Anyone with no partner role lands here first. Partners also come back to add a second role, like a host who wants to register a venue."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.04,
+      "end": 54.07,
+      "text": "Each card shows its state. Already enabled means you hold that role, and a button offers the next step, like Ready to register another venue. A role you do not hold shows apply, and while it is reviewed the card says pending."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 54.72,
+      "end": 67.76,
+      "text": "Listing your product makes you a Partner Brand on partners-app, not a seller on the Duncit store. Managing a club opens Club Admin Studio, and As a freelancer opens the gig jobs board."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 68.43,
+      "end": 78.11,
+      "text": "Be a Host in the sidebar opens the host journey: the steps, the survey on the Duncit app and an onboarding meeting you pick, reschedule or cancel."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 78.76,
+      "end": 94.48,
+      "text": "Ask: what is the status of my host application? The assistant calls hosts my host request and hosts my host requests, which only read. The application itself is made through the survey, not through chat."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 96.15,
+      "end": 97.73,
+      "text": "Thanks for watching."
+    }
+  ]
+}

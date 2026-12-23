@@ -1,0 +1,178 @@
+{
+  "id": "ONB-005",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल बेसिक्स और MCP ट्रैक"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Strategic Onboarding एक prompt में: सही पता चुनना, किसी anchor के पास पहले से मौजूद CRM leads और onboarded partners ढूँढना, और shortlist सेव करना। आप Strategic Onboarding पेज और वे tools देखेंगे जो असिस्टेंट चलाता है, उनके read और write labels के साथ।",
+  "covers": [
+    {
+      "topic": "Strategic Onboarding page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: CRM, partners and Maps only, no new leads",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "Anchors; centre; nearby records",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Measure distance; save a shortlist",
+      "start": 56.9,
+      "time": "0:56",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: strategic_list_anchors, strategic_resolve_mapping_centre, strategic_find_nearby_records, strategic_get_mapping_results, strategic_save_shortlist",
+      "start": 72.2,
+      "time": "1:12",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 100.17,
+  "title": "MCP फ्लैगशिप 2: होस्ट या वेन्यू के पास हमारे कौन पहले से हैं",
+  "description": "Strategic Onboarding एक prompt में: सही पता चुनना, किसी anchor के पास पहले से मौजूद CRM leads और onboarded partners ढूँढना, और shortlist सेव करना। आप Strategic Onboarding पेज और वे tools देखेंगे जो असिस्टेंट चलाता है, उनके read और write labels के साथ।",
+  "labels": [
+    "Onboarding",
+    "MCP",
+    "flagship",
+    "Strategic Onboarding",
+    "nearby mapping",
+    "shortlist"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.14,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 31.28,
+      "time": "0:31",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 37.97,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 71.9,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 95.26,
+      "time": "1:35",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "strategic_list_anchors",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_resolve_mapping_centre",
+      "mode": "W"
+    },
+    {
+      "name": "strategic_find_nearby_records",
+      "mode": "W"
+    },
+    {
+      "name": "strategic_get_mapping_results",
+      "mode": "R"
+    },
+    {
+      "name": "strategic_save_shortlist",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "For host 'Demo Host', find CRM leads and partners within 3 km, show the 5 nearest and save them as a shortlist.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-005.hi.1080p.mp4",
+    "ONB-005.hi.720p.mp4",
+    "ONB-005.hi.480p.mp4",
+    "ONB-005.hi.360p.mp4",
+    "ONB-005.hi.srt",
+    "ONB-005.hi.vtt",
+    "ONB-005.hi.transcript.txt",
+    "ONB-005.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-005.hi.1080p.mp4",
+      "bytes": 12958357
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-005.hi.720p.mp4",
+      "bytes": 6208179
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-005.hi.480p.mp4",
+      "bytes": 3508300
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-005.hi.360p.mp4",
+      "bytes": 2300878
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T16:53:00.775Z",
+  "playlist_dir": "A-portal-basics-and-mcp-track",
+  "needs_decision": "No nearby list or shortlist was made: those save records on a real anchor. The page is shown as it is and the prompt is described."
+}

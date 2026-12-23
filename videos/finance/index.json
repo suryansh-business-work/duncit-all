@@ -1,12 +1,12 @@
 {
  "portal": "finance",
- "recorded": 40,
+ "recorded": 51,
  "planned": 64,
  "playlists": [
   {
    "letter": "A",
    "name": "Portal level: Tour and MCP track",
-   "recorded": 1,
+   "recorded": 5,
    "planned": 5
   },
   {
@@ -48,7 +48,7 @@
   {
    "letter": "H",
    "name": "Money Out (withdrawals, bank checks, send money, payroll)",
-   "recorded": 9,
+   "recorded": 11,
    "planned": 11
   },
   {
@@ -60,7 +60,7 @@
   {
    "letter": "J",
    "name": "Invoices",
-   "recorded": 0,
+   "recorded": 2,
    "planned": 2
   },
   {
@@ -72,7 +72,7 @@
   {
    "letter": "L",
    "name": "Settings",
-   "recorded": 0,
+   "recorded": 3,
    "planned": 4
   },
   {
@@ -282,6 +282,814 @@
       "start": 114.6,
       "time": "1:54",
       "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-002",
+   "playlist": "A",
+   "order": 2,
+   "path": "A-portal-level-tour-and-mcp-track/FIN-002",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Finance MCP: connect Claude or ChatGPT to the Finance connector",
+    "hi": "Finance MCP: Claude या ChatGPT को Finance कनेक्टर से जोड़ें"
+   },
+   "duration_seconds": {
+    "en": 128.07,
+    "hi": 133.57
+   },
+   "summary": {
+    "en": "A connector is a web address you paste into Claude or ChatGPT so the AI can use Duncit tools as you. This video shows the Finance connector address on the Duncit MCP console, how it differs from the one gateway address, how the sign-in and read or read-and-write choice work, and how to check who you are with mcp_whoami.",
+    "hi": "Connector एक वेब पता है जिसे आप Claude या ChatGPT में चिपकाते हैं ताकि AI आपके नाम से Duncit के tools इस्तेमाल कर सके। इस वीडियो में Duncit MCP कंसोल पर Finance connector का पता, उसका एक gateway पते से फ़र्क, साइन-इन और read या read-and-write का चुनाव, और mcp_whoami से यह जाँचना कि आप कौन हैं, दिखाया गया है।"
+   },
+   "tags": [
+    "Finance",
+    "MCP",
+    "connector",
+    "Claude",
+    "ChatGPT",
+    "setup"
+   ],
+   "mcp_tools": [
+    {
+     "name": "mcp_whoami",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_search_tools",
+     "mode": "R"
+    },
+    {
+     "name": "mcp_list_tools",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.53,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 34.55,
+      "time": "0:34",
+      "title": "Who uses it"
+     },
+     {
+      "start": 43.76,
+      "time": "0:43",
+      "title": "What you can do"
+     },
+     {
+      "start": 101.97,
+      "time": "1:41",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 118.47,
+      "time": "1:58",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.4,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 35.45,
+      "time": "0:35",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 44.45,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 106.4,
+      "time": "1:46",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 124.59,
+      "time": "2:04",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Finance connector is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why use it",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who can connect",
+      "start": 34.9,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "Find the URL, sign in, choose the access",
+      "start": 44.1,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: mcp_whoami, mcp_search_tools",
+      "start": 102.3,
+      "time": "1:42",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Finance connector क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों इस्तेमाल करें",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन जोड़ सकता है",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s03"
+     },
+     {
+      "topic": "URL खोजें, साइन इन करें, एक्सेस चुनें",
+      "start": 44.8,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: mcp_whoami, mcp_search_tools",
+      "start": 106.7,
+      "time": "1:46",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-003",
+   "playlist": "A",
+   "order": 3,
+   "path": "A-portal-level-tour-and-mcp-track/FIN-003",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Finance MCP safety: reason, confirmation and server permissions",
+    "hi": "Finance MCP सेफ़्टी: वजह, कन्फर्मेशन और सर्वर परमिशन"
+   },
+   "duration_seconds": {
+    "en": 126.03,
+    "hi": 134.5
+   },
+   "summary": {
+    "en": "Three guards protect every Finance tool: server-side permissions, a written reason on every change, and your clear yes before money moves. This video shows the guards in the Duncit MCP console, where every call is logged with its person, tool, risk, outcome and reason, and explains what is deliberately not a tool.",
+    "hi": "हर Finance tool की तीन सुरक्षा हैं: सर्वर-साइड परमिशन, हर बदलाव पर लिखी हुई वजह, और पैसा हिलने से पहले आपकी साफ़ हाँ। इस वीडियो में Duncit MCP कंसोल में ये सुरक्षा दिखाई गई हैं, जहाँ हर कॉल व्यक्ति, tool, जोखिम, नतीजे और वजह के साथ लॉग होती है, और यह भी कि क्या जानबूझकर tool नहीं है।"
+   },
+   "tags": [
+    "Finance",
+    "MCP",
+    "safety",
+    "confirmation",
+    "permissions",
+    "audit"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payments_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_refund_payment",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.89,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.18,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.69,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 92.41,
+      "time": "1:32",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 117.35,
+      "time": "1:57",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.71,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 34.75,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.28,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 99.85,
+      "time": "1:39",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 126.32,
+      "time": "2:06",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The three guards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why an AI must not move money alone",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Every Finance user",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Reading the activity log and the guards",
+      "start": 38,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: the refusal",
+      "start": 92.7,
+      "time": "1:32",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "तीन सुरक्षा",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "AI अकेले पैसा क्यों न हिलाए",
+      "start": 22,
+      "time": "0:22",
+      "seg": "s02"
+     },
+     {
+      "topic": "हर Finance यूज़र",
+      "start": 35.1,
+      "time": "0:35",
+      "seg": "s03"
+     },
+     {
+      "topic": "Activity लॉग और सुरक्षा",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: मना करना",
+      "start": 100.2,
+      "time": "1:40",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-004",
+   "playlist": "A",
+   "order": 4,
+   "path": "A-portal-level-tour-and-mcp-track/FIN-004",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Finance MCP flagship 1: where did this pod’s money go?",
+    "hi": "Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया?"
+   },
+   "duration_seconds": {
+    "en": 126.5,
+    "hi": 134.97
+   },
+   "summary": {
+    "en": "One question to Claude returns a pod’s five-row money split, host, venue, club admin, Duncit commission and fees, and government GST, and says if it is reconciled. This video shows the same split on the Pod Finance screen, and then the dashboard figures, so you can compare the AI answer with the portal.",
+    "hi": "Claude से एक सवाल एक pod का पाँच-पंक्ति वाला पैसे का बँटवारा देता है: host, venue, club admin, Duncit commission और fees, और सरकारी GST, और बताता है कि हिसाब मिलता है या नहीं। इस वीडियो में वही बँटवारा Pod Finance स्क्रीन पर और फिर डैशबोर्ड के आँकड़े दिखाए गए हैं, ताकि आप AI के जवाब को पोर्टल से मिला सकें।"
+   },
+   "tags": [
+    "Finance",
+    "MCP",
+    "pod money split",
+    "reconciled",
+    "dashboard",
+    "flagship"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_money_split",
+     "mode": "R"
+    },
+    {
+     "name": "finance_pod_finance_breakdown",
+     "mode": "R"
+    },
+    {
+     "name": "finance_finance_dashboard_stats",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.4,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.86,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.33,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 97.01,
+      "time": "1:37",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 117.76,
+      "time": "1:57",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.07,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.94,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.56,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 104.07,
+      "time": "1:44",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 126.77,
+      "time": "2:06",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "One question, five rows",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why ask instead of opening pages",
+      "start": 17.7,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Managers and analysts",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Compare the answer with the portal",
+      "start": 37.6,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: pods_money_split",
+      "start": 97.3,
+      "time": "1:37",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "एक सवाल, पाँच पंक्तियाँ",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पेज खोलने की जगह पूछें क्यों",
+      "start": 18.4,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Manager और analyst",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "जवाब को पोर्टल से मिलाएँ",
+      "start": 39.9,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: pods_money_split",
+      "start": 104.4,
+      "time": "1:44",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-005",
+   "playlist": "A",
+   "order": 5,
+   "path": "A-portal-level-tour-and-mcp-track/FIN-005",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Finance MCP flagship 2: investigate a failed payment",
+    "hi": "Finance MCP फ़्लैगशिप 2: फ़ेल पेमेंट की जाँच"
+   },
+   "duration_seconds": {
+    "en": 110.8,
+    "hi": 114.7
+   },
+   "summary": {
+    "en": "A buyer paid but did not get a booking. This video shows how Claude can list recent failed payments, read one case and its events, ask for the AI summary and a refund preview, and stop at the confirmation, while the Failed Payments screen shows the same case. No refund was started.",
+    "hi": "एक ग्राहक ने पेमेंट किया पर उसे बुकिंग नहीं मिली। इस वीडियो में दिखाया गया है कि Claude हाल के फ़ेल पेमेंट कैसे लिस्ट कर सकता है, एक केस और उसकी घटनाएँ पढ़ सकता है, AI summary और रिफंड preview माँग सकता है, और कन्फर्मेशन पर रुक सकता है, जबकि Failed Payments स्क्रीन वही केस दिखाती है। कोई रिफंड शुरू नहीं हुआ।"
+   },
+   "tags": [
+    "Finance",
+    "MCP",
+    "failed payments",
+    "refund preview",
+    "AI summary",
+    "flagship"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_failed_payments_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_failed_payment",
+     "mode": "R"
+    },
+    {
+     "name": "finance_failed_payment_events",
+     "mode": "R"
+    },
+    {
+     "name": "finance_failed_payment_refund_preview",
+     "mode": "R"
+    },
+    {
+     "name": "finance_summarize_failed_payment",
+     "mode": "W"
+    },
+    {
+     "name": "finance_initiate_failed_payment_refund",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.53,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.67,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.36,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.49,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 101.13,
+      "time": "1:41",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.04,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.94,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.95,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 78.56,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 105.82,
+      "time": "1:45",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "An AI-led review of a failed checkout",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why evidence first",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 26,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Ask, read, preview and stop",
+      "start": 31.7,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: failed payment tools",
+      "start": 74.8,
+      "time": "1:14",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "फ़ेल चेकआउट की AI-आधारित जाँच",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पहले सबूत क्यों",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "पूछिए, पढ़िए, preview देखिए और रुकिए",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: failed payment tools",
+      "start": 78.9,
+      "time": "1:18",
+      "seg": "s05"
      }
     ]
    },
@@ -7151,6 +7959,201 @@
    }
   },
   {
+   "id": "FIN-042",
+   "playlist": "H",
+   "order": 6,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-042",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Bank Verification: the Rs 1 check",
+    "hi": "Bank Verification: ₹1 चेक"
+   },
+   "duration_seconds": {
+    "en": 94.3,
+    "hi": 99.13
+   },
+   "summary": {
+    "en": "Before a person is paid, a one rupee check is sent to their bank account or UPI ID to confirm the account works and the name matches. This video explains the Bank Verification list: Checked on, For, Record, Holder name entered, Name at the bank, Method, Account and Result. The list is empty on production because bank checks are not set up.",
+    "hi": "किसी को पैसा देने से पहले उसके बैंक अकाउंट या UPI ID पर एक रुपये का चेक भेजा जाता है, ताकि पता चले कि अकाउंट चलता है और नाम मिलता है। इस वीडियो में Bank Verification लिस्ट समझाई गई है: Checked on, For, Record, Holder name entered, Name at the bank, Method, Account और Result। Production पर लिस्ट ख़ाली है क्योंकि bank checks सेट नहीं हैं।"
+   },
+   "tags": [
+    "Finance",
+    "bank verification",
+    "Rs 1 check",
+    "payout",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_bank_checks_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_bank_check",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.47,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.64,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.59,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 71.37,
+      "time": "1:11",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.4,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.36,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.52,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.82,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.72,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91.5,
+      "time": "1:31",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The one rupee check",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why test before paying",
+      "start": 14.8,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance and support",
+      "start": 27.9,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "The columns and an empty list",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_bank_checks_table",
+      "start": 71.7,
+      "time": "1:11",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "एक रुपये का चेक",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "भुगतान से पहले जाँच क्यों",
+      "start": 14.7,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance और support",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "कॉलम और ख़ाली लिस्ट",
+      "start": 35.1,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_bank_checks_table",
+      "start": 75,
+      "time": "1:15",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "FIN-043",
    "playlist": "H",
    "order": 7,
@@ -7904,6 +8907,1182 @@
       "topic": "MCP: finance_payroll_runs",
       "start": 75.3,
       "time": "1:15",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-047",
+   "playlist": "H",
+   "order": 11,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-047",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payroll part 2: release, send back and pay held",
+    "hi": "Payroll भाग 2: रिलीज़, send back और pay held"
+   },
+   "duration_seconds": {
+    "en": 94.6,
+    "hi": 96.5
+   },
+   "summary": {
+    "en": "A finance manager can release an approved payroll run so it is paid through RazorpayX, send it back to HR with a reason, or pay a held individual. This video explains the three actions and their rules. Nothing was released on the live portal; no payroll run exists to act on.",
+    "hi": "Finance manager किसी approved payroll रन को रिलीज़ कर सकता है ताकि उसका भुगतान RazorpayX से हो, उसे कारण के साथ HR को वापस भेज सकता है, या किसी रोके गए व्यक्ति का भुगतान कर सकता है। इस वीडियो में तीनों एक्शन और उनके नियम समझाए गए हैं। लाइव पोर्टल पर कुछ रिलीज़ नहीं हुआ; कोई payroll रन था ही नहीं।"
+   },
+   "tags": [
+    "Finance",
+    "payroll",
+    "release",
+    "send back",
+    "pay held",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payroll_runs",
+     "mode": "R"
+    },
+    {
+     "name": "finance_release_payroll",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.21,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.39,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 32.56,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.81,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.89,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.01,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.54,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.86,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.63,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 89.82,
+      "time": "1:29",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Three actions on a run",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why release is a separate step",
+      "start": 13.5,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers only",
+      "start": 23.7,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Release, send back and pay held",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_release_payroll",
+      "start": 75.1,
+      "time": "1:15",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "रन पर तीन एक्शन",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "रिलीज़ अलग चरण क्यों",
+      "start": 13.3,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "सिर्फ़ finance manager",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Release, send back और pay held",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_release_payroll",
+      "start": 74.9,
+      "time": "1:14",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-051",
+   "playlist": "J",
+   "order": 1,
+   "path": "J-invoices/FIN-051",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Business Identity and the live invoice preview",
+    "hi": "बिज़नेस आइडेंटिटी और लाइव इनवॉइस प्रीव्यू"
+   },
+   "duration_seconds": {
+    "en": 120.2,
+    "hi": 123.73
+   },
+   "summary": {
+    "en": "Business Identity holds the legal details printed on every Duncit tax invoice and event ticket: business name, address, GSTIN, logo, document heading, currency symbol, invoice prefix, support contact, terms and footer note. This video walks through each field and the live preview beside it. Nothing was saved, and the payment mode switch was not touched.",
+    "hi": "Business Identity में वे कानूनी जानकारियाँ हैं जो Duncit के हर tax invoice और इवेंट टिकट पर छपती हैं: बिज़नेस का नाम, पता, GSTIN, लोगो, document heading, currency symbol, invoice prefix, support संपर्क, terms और footer note। इस वीडियो में हर फ़ील्ड और उसके बगल का live preview दिखाया गया है। कुछ सेव नहीं किया गया, और payment mode स्विच को छुआ नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "invoices",
+    "business identity",
+    "GSTIN",
+    "live preview",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_finance_settings",
+     "mode": "R"
+    },
+    {
+     "name": "finance_update_finance_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.91,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 32.21,
+      "time": "0:32",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.18,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 88.94,
+      "time": "1:28",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 112.93,
+      "time": "1:52",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.64,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.53,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.74,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 90.64,
+      "time": "1:30",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 116.39,
+      "time": "1:56",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The identity on every invoice",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one place",
+      "start": 17.2,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 32.5,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Fields and the live preview",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_finance_settings",
+      "start": 89.2,
+      "time": "1:29",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हर इनवॉइस पर छपने वाली पहचान",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "एक ही जगह क्यों",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "फ़ील्ड और live preview",
+      "start": 39,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_finance_settings",
+      "start": 90.9,
+      "time": "1:30",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-052",
+   "playlist": "J",
+   "order": 2,
+   "path": "J-invoices/FIN-052",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Venue, Host and Product invoice templates",
+    "hi": "वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट"
+   },
+   "duration_seconds": {
+    "en": 105.73,
+    "hi": 109.67
+   },
+   "summary": {
+    "en": "Duncit sends three kinds of invoice, and each has its own template page: Venue Invoice for the venue owner, Host Invoice for the host and Product Invoice for each product seller. Every page has a document heading, terms and conditions, a footer note and an email covering note. This video shows all three pages. Nothing was saved.",
+    "hi": "Duncit तीन तरह के इनवॉइस भेजता है, और हर एक का अपना टेम्पलेट पेज है: venue owner के लिए Venue Invoice, host के लिए Host Invoice और हर product seller के लिए Product Invoice। हर पेज में document heading, terms and conditions, footer note और ईमेल का covering note है। इस वीडियो में तीनों पेज दिखाए गए हैं। कुछ सेव नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "invoices",
+    "venue invoice",
+    "host invoice",
+    "product invoice",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_finance_settings",
+     "mode": "R"
+    },
+    {
+     "name": "finance_update_finance_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.13,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.01,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.39,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 81.81,
+      "time": "1:21",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.17,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.07,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.68,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.45,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.6,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 103.34,
+      "time": "1:43",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "One template page per invoice",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why separate wording",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "The four fields on each page",
+      "start": 33.7,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_finance_settings",
+      "start": 82.1,
+      "time": "1:22",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हर इनवॉइस का एक टेम्पलेट पेज",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "अलग भाषा क्यों",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 29,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "हर पेज के चार फ़ील्ड",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_finance_settings",
+      "start": 84.9,
+      "time": "1:24",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-059",
+   "playlist": "L",
+   "order": 1,
+   "path": "L-settings/FIN-059",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Default Deductions: platform fee and commissions",
+    "hi": "Default Deductions: प्लेटफ़ॉर्म फ़ी और कमीशन"
+   },
+   "duration_seconds": {
+    "en": 125.33,
+    "hi": 130.87
+   },
+   "summary": {
+    "en": "Default Deductions holds the numbers that decide what Duncit keeps on every new order: platform fee, host commission, venue commission, venue offer pricing, product commission, club admin cut and the backout deduction. This video explains how pod money flows and each card. Nothing was saved.",
+    "hi": "Default Deductions में वे संख्याएँ हैं जो तय करती हैं कि हर नए ऑर्डर पर Duncit क्या रखता है: platform fee, host commission, venue commission, venue offer pricing, product commission, club admin cut और backout deduction। इस वीडियो में समझाया गया है कि pod का पैसा कैसे बहता है और हर कार्ड क्या करता है। कुछ सेव नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "default deductions",
+    "platform fee",
+    "commission",
+    "settings",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_finance_settings",
+     "mode": "R"
+    },
+    {
+     "name": "finance_update_finance_settings",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.67,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.83,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.88,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 99.63,
+      "time": "1:39",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 117.35,
+      "time": "1:57",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.43,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.77,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.98,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 103.77,
+      "time": "1:43",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 122.91,
+      "time": "2:02",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The defaults for every new order",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one source of numbers",
+      "start": 16,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers, with care",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Walk down the cards",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_finance_settings",
+      "start": 99.9,
+      "time": "1:39",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हर नए ऑर्डर के डिफ़ॉल्ट",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "संख्याओं का एक ही स्रोत क्यों",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager, सावधानी से",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "कार्ड्स पर एक-एक करके",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_finance_settings",
+      "start": 104.1,
+      "time": "1:44",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-060",
+   "playlist": "L",
+   "order": 2,
+   "path": "L-settings/FIN-060",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "GST Registration: charging GST on or off",
+    "hi": "GST Registration: GST चार्ज करना या नहीं"
+   },
+   "duration_seconds": {
+    "en": 112.53,
+    "hi": 113.23
+   },
+   "summary": {
+    "en": "The GST card on Default Deductions says whether Duncit charges GST at all. This video explains the registered switch, the GSTIN, the GST percentage and the line that says if GST is being charged now. On production Duncit is shown as not registered, so no GST is charged on new bills. Nothing was toggled.",
+    "hi": "Default Deductions का GST कार्ड बताता है कि Duncit GST चार्ज करता है या नहीं। इस वीडियो में registered स्विच, GSTIN, GST प्रतिशत और वह पंक्ति समझाई गई है जो बताती है कि अभी GST चार्ज हो रहा है या नहीं। Production पर Duncit unregistered दिखता है, इसलिए नए बिलों पर GST नहीं लगता। कुछ टॉगल नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "GST",
+    "registration",
+    "GSTIN",
+    "settings",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_gst_registration",
+     "mode": "R"
+    },
+    {
+     "name": "finance_update_gst_registration",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.05,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.52,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.86,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 85.5,
+      "time": "1:25",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 104.97,
+      "time": "1:44",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.18,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.82,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.6,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 83.34,
+      "time": "1:23",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 105.62,
+      "time": "1:45",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The GST switch",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "No GST while unregistered",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers with the CA",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Switch, GSTIN and rate",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_gst_registration",
+      "start": 85.8,
+      "time": "1:25",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "GST स्विच",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Unregistered होने पर GST नहीं",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "CA के साथ Finance manager",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "स्विच, GSTIN और दर",
+      "start": 34.9,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_gst_registration",
+      "start": 83.6,
+      "time": "1:23",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-061",
+   "playlist": "L",
+   "order": 3,
+   "path": "L-settings/FIN-061",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Food Menu Defaults: GST on venue food",
+    "hi": "Food Menu Defaults: वेन्यू फ़ूड पर GST"
+   },
+   "duration_seconds": {
+    "en": 113.33,
+    "hi": 121.03
+   },
+   "summary": {
+    "en": "Food Menu Defaults sets how GST meets the food prices of venues that take QR orders: prices include GST or GST is added on top, and the GST percentage. Every venue follows it unless it sets its own. This video explains the choice, the limits and that a change only prices the next order. Nothing was saved.",
+    "hi": "Food Menu Defaults तय करता है कि QR ऑर्डर लेने वाले venues की फ़ूड कीमतों पर GST कैसे लगे: कीमत में शामिल, या ऊपर से जुड़ा, और GST प्रतिशत। हर venue इसे मानता है जब तक उसकी अपनी सेटिंग न हो। इस वीडियो में चुनाव, सीमाएँ और यह समझाया गया है कि बदलाव सिर्फ़ अगले ऑर्डर पर लागू होता है। कुछ सेव नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "food menu",
+    "GST",
+    "venue",
+    "settings",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_food_tax_defaults",
+     "mode": "R"
+    },
+    {
+     "name": "finance_update_food_tax_defaults",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.77,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.96,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.3,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 87.29,
+      "time": "1:27",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 105.92,
+      "time": "1:45",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.48,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.11,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.89,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 92.94,
+      "time": "1:32",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 113.47,
+      "time": "1:53",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Default tax on venue food",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a default",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 32.3,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Included or added, and the rate",
+      "start": 37.6,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_food_tax_defaults",
+      "start": 87.6,
+      "time": "1:27",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "वेन्यू फ़ूड पर डिफ़ॉल्ट टैक्स",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "डिफ़ॉल्ट क्यों",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 33.4,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "शामिल या जुड़ा, और दर",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_food_tax_defaults",
+      "start": 93.2,
+      "time": "1:33",
       "seg": "s05"
      }
     ]

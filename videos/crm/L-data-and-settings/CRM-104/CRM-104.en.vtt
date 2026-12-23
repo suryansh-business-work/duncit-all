@@ -1,0 +1,119 @@
+WEBVTT
+
+1
+00:00:05.846 --> 00:00:11.159
+Dynamic Fields are the extra questions the
+CRM adds to its lead forms.
+
+2
+00:00:11.834 --> 00:00:17.046
+This page lists them: five today,
+for venue, host and ecomm leads.
+
+3
+00:00:17.840 --> 00:00:22.208
+Teams can capture the details they need
+without waiting for a developer,
+
+4
+00:00:22.228 --> 00:00:25.503
+and decide which kinds of lead are asked
+for them.
+
+5
+00:00:26.306 --> 00:00:30.619
+CRM administrators and managers who shape
+the lead forms.
+
+6
+00:00:31.413 --> 00:00:34.518
+Each row shows the label,
+with its hint underneath,
+
+7
+00:00:34.538 --> 00:00:40.318
+a Required badge if staff must fill it,
+the type such as text, long text or yes or
+
+8
+00:00:40.338 --> 00:00:45.113
+no, and the lead types it applies to:
+venue, host or ecomm.
+
+9
+00:00:45.903 --> 00:00:50.541
+To change the order, drag a row by its
+handle, or use the arrows.
+
+10
+00:00:51.191 --> 00:00:56.353
+The order is saved as soon as you move it,
+so we only point at the arrows.
+
+11
+00:00:57.016 --> 00:01:01.216
+The first field cannot move up,
+and the last cannot move down.
+
+12
+00:01:02.020 --> 00:01:06.100
+The Active switch hides a field from the
+forms without deleting it,
+
+13
+00:01:06.120 --> 00:01:08.120
+so you can bring it back later.
+
+14
+00:01:08.783 --> 00:01:12.307
+It saves at once too, so we leave it as it
+is.
+
+15
+00:01:13.084 --> 00:01:18.164
+The pencil opens the field in place to
+edit its label, type, hint and where it
+
+16
+00:01:18.184 --> 00:01:19.084
+applies.
+
+17
+00:01:19.734 --> 00:01:24.577
+The bin deletes the field,
+and asks first: values already on leads
+
+18
+00:01:24.596 --> 00:01:27.484
+stay in the database but are no longer
+shown.
+
+19
+00:01:28.147 --> 00:01:29.497
+We cancel both.
+
+20
+00:01:34.419 --> 00:01:38.181
+With MCP, ask: move the Reels field up.
+
+21
+00:01:38.769 --> 00:01:42.319
+crm_crm_dynamic_fields lists the fields.
+
+22
+00:01:42.981 --> 00:01:49.481
+crm_reorder_crm_dynamic_fields changes the
+order, crm_update_crm_dynamic_field edits
+
+23
+00:01:50.181 --> 00:01:55.732
+one, and crm_delete_crm_dynamic_field
+deletes one after you confirm.
+
+24
+00:01:57.540 --> 00:01:59.640
+Next, email templates.
+
+25
+00:02:00.303 --> 00:02:01.740
+Thanks for watching.

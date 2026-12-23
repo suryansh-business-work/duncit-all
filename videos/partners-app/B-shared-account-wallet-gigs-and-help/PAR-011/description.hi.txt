@@ -1,0 +1,17 @@
+Earn with Duncit: कमाने के पाँच तरीके
+
+Earn with Duncit पेज: pod host करना, venue register करना, Partner Brand के रूप में product list करना, club चलाना और freelancing, हर card की स्थिति और Be a Host।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:40 आप क्या कर सकते हैं
+1:25 MCP से कैसे करें
+1:41 समापन
+
+MCP tools: hosts_my_host_request (सिर्फ़ पढ़ना), hosts_my_host_requests (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "What is the status of my host application?"
+
+#Duncit #PartnersApp #earn #becomeapartner #onboarding

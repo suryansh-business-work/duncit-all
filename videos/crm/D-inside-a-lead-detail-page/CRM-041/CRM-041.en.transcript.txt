@@ -1,0 +1,21 @@
+Campaigns tab
+CRM-041 · EN
+
+[0:05] What it is
+The Campaigns tab lists every marketing campaign this person was part of, newest first, with what they did with it.
+
+[0:13] Why it exists
+You avoid sending the same offer to a lead twice.
+
+[0:17] Who uses it
+Sales and marketing people before a new campaign.
+
+[0:21] What you can do
+At the top are the figures: campaigns, sent, opened, clicked, unsubscribed, conversions and revenue. For this lead they are all zero.
+When there are campaigns, open one to see each event, such as delivered, opened or clicked, with its time.
+
+[0:40] Do it with MCP
+With MCP, marketing_lead_campaigns lists the campaigns of a lead and marketing_lead_campaign_events shows what the lead did with one. Both only read.
+
+[0:53] Outro
+Next, the Social chats tab. Thanks for watching.

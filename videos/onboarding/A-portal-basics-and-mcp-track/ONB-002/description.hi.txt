@@ -1,0 +1,17 @@
+Claude और ChatGPT में Onboarding MCP कनेक्ट करें
+
+Duncit MCP portal बताता है कि AI app को Onboarding tools से कैसे जोड़ें। आप connector URLs, Claude और ChatGPT की step by step guide, Onboarding URL वाला Connect page, और पहला prompt देखेंगे: मैं कौन हूँ और कौन से tools इस्तेमाल कर सकता हूँ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:33 किस काम आता है
+0:43 आप क्या कर सकते हैं
+1:24 MCP से कैसे करें
+1:49 समापन
+
+MCP tools: mcp_whoami (सिर्फ़ पढ़ना), mcp_list_tools (सिर्फ़ पढ़ना), mcp_search_tools (सिर्फ़ पढ़ना), mcp_describe_tool (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Who am I on Duncit MCP, which roles do I have and how many Onboarding tools can I see?"
+
+#Duncit #Onboarding #MCP #connector #Claude #ChatGPT #mcpwhoami

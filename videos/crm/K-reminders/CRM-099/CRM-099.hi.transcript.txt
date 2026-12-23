@@ -1,0 +1,23 @@
+रिमाइंडर कैलेंडर: व्यू और फ़िल्टर
+CRM-099 · HI
+
+[0:05] यह क्या है
+Reminders आपके अपने reminders और lead follow-ups का calendar है, सब एक जगह।
+
+[0:11] यह क्यों है
+आप कोई follow-up या due call नहीं भूलते, क्योंकि देर वाले लाल रंग में अलग दिखते हैं।
+
+[0:18] कौन इस्तेमाल करता है
+हर वह व्यक्ति जिसके पास leads हैं, हर सुबह।
+
+[0:22] आप क्या कर सकते हैं
+हर रंगीन pill एक reminder या follow-up है। लाल overdue है, amber जल्द due है, और हरा बाद का। पूरे हो चुके धूसर रंग में कटे हुए दिखते हैं। आज की तारीख़ highlight होती है, और plus more भीड़ वाले दिन के बाक़ी items खोलता है। किसी pill पर click कीजिए तो drawer खुलता है: title, due time, lead type, वह lead जिससे यह आया है, और उस तक जाने के लिए Open lead।
+Grid के ऊपर के buttons view बदलते हैं। Week सात दिन दिखाता है, Day एक दिन, Year पूरा साल, और Upcoming आगे जो बाक़ी है उसकी list। Month वापस ले आता है।
+Arrows पिछले या अगले period पर ले जाते हैं, और Today सीधे अभी पर लौटा देता है।
+Type calendar को venue leads या host leads तक सीमित करता है, और Status को pending या done तक। Filters सिर्फ़ वही बदलते हैं जो आप देखते हैं, कुछ edit नहीं होता।
+
+[1:48] MCP से कैसे करें
+MCP में पूछिए: मेरे overdue reminders दिखाओ। crm_crm_reminders reminders की list देता है, और उसे तारीख़, pending या done, lead type, या एक lead से सीमित किया जा सकता है। यह सिर्फ़ पढ़ता है।
+
+[2:06] समापन
+अगले वीडियो में: reminders जोड़ना, edit करना और पूरा करना। धन्यवाद।

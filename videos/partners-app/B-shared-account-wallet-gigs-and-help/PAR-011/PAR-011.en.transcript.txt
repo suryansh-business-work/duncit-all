@@ -1,0 +1,22 @@
+Earn with Duncit: the five ways in
+PAR-011 · EN
+
+[0:05] What it is
+Earn with Duncit is the way into every partner role. It shows five cards: hosting a pod, registering your venue, listing your product, managing a club and working as a freelancer.
+
+[0:19] Why it exists
+Why? Applying and tracking each role in one place means nobody needs to ask support how to join.
+
+[0:27] Who uses it
+Anyone with no partner role lands here first. Partners also come back to add a second role, like a host who wants to register a venue.
+
+[0:37] What you can do
+Each card shows its state. Already enabled means you hold that role, and a button offers the next step, like Ready to register another venue. A role you do not hold shows apply, and while it is reviewed the card says pending.
+Listing your product makes you a Partner Brand on partners-app, not a seller on the Duncit store. Managing a club opens Club Admin Studio, and As a freelancer opens the gig jobs board.
+Be a Host in the sidebar opens the host journey: the steps, the survey on the Duncit app and an onboarding meeting you pick, reschedule or cancel.
+
+[1:18] Do it with MCP
+Ask: what is the status of my host application? The assistant calls hosts my host request and hosts my host requests, which only read. The application itself is made through the survey, not through chat.
+
+[1:35] Outro
+Thanks for watching.

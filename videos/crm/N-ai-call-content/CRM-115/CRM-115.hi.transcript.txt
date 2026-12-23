@@ -1,0 +1,23 @@
+वर्कफ़्लो बिल्डर (2/2): एरो, एंट्री कंडीशन, फिक्स एरर
+CRM-115 · HI
+
+[0:05] यह क्या है
+Builder का दूसरा हिस्सा logic है: entry conditions जो AI को बताती हैं कि workflow कब चुनना है, steps के बीच के arrows, और वे ग़लतियाँ जो save से पहले ठीक करनी हैं।
+
+[0:18] यह क्यों है
+Arrows तय करते हैं कि call किस रास्ते जाएगी, और entry conditions तय करती हैं कि यह workflow इस्तेमाल होगा भी या नहीं। इन्हें सही रखिए तो AI सही रास्ता पकड़ेगा।
+
+[0:31] कौन इस्तेमाल करता है
+Sales operations और CRM managers, जो workflow को live जाने से पहले पूरा करते हैं।
+
+[0:38] आप क्या कर सकते हैं
+सबसे ऊपर Entry conditions में सादे शब्दों में लिखते हैं कि AI को यह workflow कब चुनना है। Entry conditions और नाम ज़रूरी हैं। Active switch तय करता है कि AI को यह दिया जाए या नहीं, और उसके पास Save workflow है।
+Canvas पर कोई step चुनिए तो panel में उससे निकलने वाले arrows दिखते हैं। Ask step के दो हैं, हर एक के साथ उसे लेने की condition। Bin arrow हटाता है। नया arrow बनाने के लिए Connect to में कोई step चुनिए, फिर Add arrow दबाइए।
+List में किसी arrow को दबाइए, या canvas पर arrow को, और उसकी condition edit कीजिए। जब किसी step के कई arrows हों तो हर एक को सादे शब्दों में condition चाहिए, ताकि AI जान सके कौन-सा लेना है।
+अगर कुछ ग़लत है तो Save workflow मना कर देता है और बताता है कि कहाँ। यहाँ हम Earlier calls से निकलने वाला arrow हटाते हैं, तो ज़्यादातर drawing तक पहुँचा नहीं जा सकता, और Save workflow दबाते हैं। पेज कहता है: save से पहले highlight हुए steps और arrows ठीक कीजिए, और जिस step तक पहुँचा नहीं जा सकता वह लाल में चिह्नित होता है। कुछ भेजा नहीं जाता।
+
+[1:56] MCP से कैसे करें
+MCP में कहिए: venue owners के follow-up call के लिए workflow save करो। crm_save_crm_call_workflow नाम, entry conditions और पूरी drawing लेता है, और builder की तरह जाँचता है। कोई ग़लती हो तो वह step या arrow का नाम लेकर लौटती है।
+
+[2:16] समापन
+अगले वीडियो में: असली lead के साथ workflow का test। धन्यवाद।

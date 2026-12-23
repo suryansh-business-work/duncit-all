@@ -1,0 +1,92 @@
+WEBVTT
+
+1
+00:00:05.852 --> 00:00:10.195
+The approval flow is the hand-off from the
+person who writes a post to the person who
+
+2
+00:00:10.215 --> 00:00:11.240
+approves it.
+
+3
+00:00:11.969 --> 00:00:12.869
+Why?
+
+4
+00:00:13.344 --> 00:00:18.244
+So that nothing goes out on the brand's
+accounts without a second pair of eyes.
+
+5
+00:00:19.035 --> 00:00:22.010
+The editor writes, and a manager decides.
+
+6
+00:00:22.808 --> 00:00:27.133
+The editor writes the post and turns on
+Needs approval in the composer.
+
+7
+00:00:27.808 --> 00:00:32.738
+The post is parked in Awaiting approval,
+and also shows on the Approvals page and
+
+8
+00:00:32.758 --> 00:00:34.371
+in the manager's alerts.
+
+9
+00:00:35.168 --> 00:00:39.686
+The manager opens Approvals,
+reads the post, edits it if needed,
+
+10
+00:00:39.706 --> 00:00:42.568
+and approves it, so it moves to Scheduled.
+
+11
+00:00:43.243 --> 00:00:47.181
+Or rejects it with a note that tells the
+editor what to change.
+
+12
+00:00:47.843 --> 00:00:49.906
+The queue is empty right now.
+
+13
+00:00:50.698 --> 00:00:54.935
+With MCP, ask: list posts awaiting
+approval.
+
+14
+00:00:55.598 --> 00:00:59.215
+The assistant reads
+marketing_social_scheduled_posts with that
+
+15
+00:00:59.235 --> 00:01:00.135
+filter.
+
+16
+00:01:00.648 --> 00:01:02.811
+A decision goes through
+marketing_update_scheduled_social_post;
+
+17
+00:01:04.848 --> 00:01:08.748
+check its exact input with
+mcp_describe_tool first.
+
+18
+00:01:10.553 --> 00:01:16.008
+Next, Bulk actions: select posts,
+labels, reschedule, drafts,
+
+19
+00:01:16.028 --> 00:01:16.928
+delete.
+
+20
+00:01:17.466 --> 00:01:18.903
+Thanks for watching.

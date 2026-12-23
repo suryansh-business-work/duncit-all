@@ -1,0 +1,22 @@
+Wallet: statement, withdrawals और transactions
+PAR-013 · HI
+
+[0:05] यह क्या है
+Wallet का नीचे वाला हिस्सा आपके पैसे का हिसाब है: Withdrawals, Transactions और एक statement जिसे आप download कर सकते हैं।
+
+[0:15] यह क्यों है
+क्यों? Duncit ने जो भी पैसा दिया, उसे आप अपने bank से मिला सकते हैं, support से पूछे बिना।
+
+[0:23] कौन इस्तेमाल करता है
+Partners इसे महीने के आख़िर में या tax के समय इस्तेमाल करते हैं, और जब कोई payout देर से लगे।
+
+[0:31] आप क्या कर सकते हैं
+Withdrawals हर request को amount, तरीके और तारीख के साथ दिखाता है, और एक status chip: pending, paid या failed। Payout ids और bank references इस वीडियो में छुपे रहते हैं।
+Transactions में आने और जाने वाला पैसा है: किसी pod का payout balance में जुड़ता है, और withdrawal request उसे निकालता है।
+ऊपर, Download statement एक date range पूछता है और उस समय की हर line के साथ एक file देता है।
+
+[1:01] MCP से कैसे करें
+पूछिए: इस महीने के मेरे withdrawals दिखाओ। Assistant finance my withdrawals और finance my wallet transactions चलाता है, जो सिर्फ़ पढ़ते हैं। Statement file खुद console से download होती है।
+
+[1:17] समापन
+देखने के लिए धन्यवाद।

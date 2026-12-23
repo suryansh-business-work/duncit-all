@@ -1,0 +1,88 @@
+1
+00:00:05,845 --> 00:00:09,520
+When the member is helped,
+the agent resolves the chat.
+
+2
+00:00:10,195 --> 00:00:14,283
+It moves to the Resolved tab,
+where every finished chat stays.
+
+3
+00:00:15,083 --> 00:00:19,951
+A resolved chat asks the member for a
+rating, and it leaves a record of what was
+
+4
+00:00:19,971 --> 00:00:22,383
+said, for the team and for the member.
+
+5
+00:00:23,183 --> 00:00:25,796
+The agent who ends the conversation.
+
+6
+00:00:26,458 --> 00:00:30,233
+A manager can re-open a chat when the
+member writes again.
+
+7
+00:00:31,025 --> 00:00:36,255
+In the chat header, Resolve asks for
+confirmation, and then a banner says the
+
+8
+00:00:36,275 --> 00:00:37,650
+chat is resolved.
+
+9
+00:00:38,325 --> 00:00:43,100
+The member can leave a rating with a
+comment, and the feedback panel shows it.
+
+10
+00:00:43,725 --> 00:00:47,688
+Re-open brings the chat back to the Open
+tab, with a reason.
+
+11
+00:00:48,480 --> 00:00:52,997
+The transcript menu downloads the
+conversation as a text file or a Word
+
+12
+00:00:53,018 --> 00:00:56,080
+file, or emails it to an address you type.
+
+13
+00:00:56,730 --> 00:01:00,780
+The email leaves Duncit,
+so check the recipient before sending.
+
+14
+00:01:01,442 --> 00:01:03,130
+I change nothing here.
+
+15
+00:01:03,923 --> 00:01:09,603
+With MCP, support resolve support chat,
+support close support chat and support
+
+16
+00:01:09,623 --> 00:01:13,823
+reopen support chat change the status,
+and each needs a reason.
+
+17
+00:01:14,486 --> 00:01:17,623
+Support support chat transcript only
+reads.
+
+18
+00:01:18,273 --> 00:01:23,311
+The email version reaches a real address,
+so say yes in the chat first.
+
+19
+00:01:25,118 --> 00:01:26,556
+Thanks for watching.

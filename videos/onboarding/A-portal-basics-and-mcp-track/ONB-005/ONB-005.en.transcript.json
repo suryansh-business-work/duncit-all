@@ -1,0 +1,56 @@
+{
+  "id": "ONB-005",
+  "lang": "en",
+  "duration": 95.24,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.34,
+      "text": "Strategic Onboarding shows who Duncit already has near a host, a venue or a community. This video does it with one prompt to your assistant."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17,
+      "end": 28.13,
+      "text": "It saves the manual map work. It uses only the CRM, the onboarded partners and Google Maps, with no AI research, and it never adds a lead."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.78,
+      "end": 34,
+      "text": "Onboarding and CRM staff who plan a cluster of partners in one city."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.66,
+      "end": 52.57,
+      "text": "The assistant lists the anchors, then resolves the centre. It may not type an address. If the place cannot be found it says: location verification required. Then it finds the nearby records within three kilometres and reads the results."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53.22,
+      "end": 65.84,
+      "text": "Then it measures the road distance for the five nearest, beside the straight line, and saves them as a shortlist. Each write needs a reason, and none of these asks for a confirmation."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.51,
+      "end": 88.96,
+      "text": "The prompt names the host, the radius and the shortlist. The assistant calls strategic list anchors, strategic resolve mapping centre, strategic find nearby records, strategic get mapping results, strategic calculate distance and strategic save shortlist. Reads change nothing, and each write needs a reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 90.64,
+      "end": 92.22,
+      "text": "Thanks for watching."
+    }
+  ]
+}

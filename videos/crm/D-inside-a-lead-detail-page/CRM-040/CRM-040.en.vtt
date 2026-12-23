@@ -1,0 +1,76 @@
+WEBVTT
+
+1
+00:00:05.849 --> 00:00:09.686
+Manual Logs holds free notes that staff
+write on a lead.
+
+2
+00:00:10.362 --> 00:00:14.049
+They are rich text, grouped by day,
+newest first.
+
+3
+00:00:14.850 --> 00:00:18.925
+The whole team shares context,
+with no chat screenshots.
+
+4
+00:00:19.728 --> 00:00:23.115
+Sales people logging the result of a call
+for the team.
+
+5
+00:00:23.917 --> 00:00:25.917
+New log opens an editor.
+
+6
+00:00:26.592 --> 00:00:29.830
+Type @ to tag a teammate,
+and they are notified.
+
+7
+00:00:30.505 --> 00:00:35.142
+We only point at the button here,
+because a note is a real record.
+
+8
+00:00:35.935 --> 00:00:39.973
+The time filter, All time by default,
+narrows the list.
+
+9
+00:00:40.635 --> 00:00:45.398
+You can edit or delete your own note,
+and a super admin can delete any.
+
+10
+00:00:46.060 --> 00:00:49.585
+A deleted note stays in the history
+without its words.
+
+11
+00:00:50.386 --> 00:00:56.886
+With MCP, crm_add_crm_manual_log adds a
+note and crm_update_crm_manual_log edits
+
+12
+00:00:57.611 --> 00:00:58.511
+one.
+
+13
+00:00:58.861 --> 00:01:01.024
+Both write and ask for a reason.
+
+14
+00:01:01.686 --> 00:01:05.498
+crm_delete_crm_manual_log asks you to
+confirm.
+
+15
+00:01:07.308 --> 00:01:09.396
+Next, the Campaigns tab.
+
+16
+00:01:10.058 --> 00:01:11.496
+Thanks for watching.

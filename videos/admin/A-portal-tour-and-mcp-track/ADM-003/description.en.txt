@@ -1,0 +1,17 @@
+MCP safety: reason, confirmation and permissions
+
+Every MCP tool call passes the same safety rules on the server. You see the Tools list with its Read, Write and Destructive risk labels and the Needs your OK column, a search for the delete-user tool, the settings with the write switch and the injection guard, and the activity log with a reason for every write.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:20 Why it exists
+0:34 Who uses it
+0:41 What you can do
+1:23 Do it with MCP
+1:44 Outro
+
+MCP tools: mcp_describe_tool (read-only), mcp_my_usage (read-only), users_delete_user (writes)
+Sample prompt: "Describe the tool that deletes a user and tell me what you need from me before you can run it."
+
+#Duncit #Admin #MCP #safety #permissions #confirmation #reason

@@ -1,0 +1,17 @@
+Post बनाएँ: composer, media rules और network checks
+
+Create post composer: किन accounts पर post करना है, सबके लिए एक text, हर network के नियमों के साथ image या video, post type (feed, reel, story), समय, labels और quality check। इस video में कुछ सेव नहीं होता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:28 आप क्या कर सकते हैं
+1:08 MCP से कैसे करें
+1:32 समापन
+
+MCP tools: marketing_create_scheduled_social_post (बदलाव), uploads_upload_file (बदलाव), marketing_add_media_asset (बदलाव)
+सैंपल प्रॉम्प्ट: "Save an Instagram DRAFT with this caption and this picture."
+
+#Duncit #Marketing #composer #createpost #mediarules #reels #stories

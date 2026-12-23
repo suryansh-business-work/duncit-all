@@ -1,0 +1,165 @@
+{
+  "id": "MKT-025",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "सोशल अकाउंट और इंटीग्रेशन"
+  },
+  "order": 13,
+  "language": "hi",
+  "summary": "Social Accounts › Analytics: account और period के filters, followers, posts, engagement, engagement rate, views और flagged comments के KPIs, engagement over time, follower growth, account और network के हिसाब से, comment sentiment, top posts, best day और hour, और AI insights।",
+  "covers": [
+    {
+      "topic": "Social Analytics क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: कहाँ और कब post करें",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: हफ़्ते की planning",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "छह KPIs",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Charts, top posts, best day और hour",
+      "start": 45.5,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: social analytics और insights",
+      "start": 68.8,
+      "time": "1:08",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 91.73,
+  "title": "Social Analytics: followers, engagement, best day और hour",
+  "description": "Social Accounts › Analytics: account और period के filters, followers, posts, engagement, engagement rate, views और flagged comments के KPIs, engagement over time, follower growth, account और network के हिसाब से, comment sentiment, top posts, best day और hour, और AI insights।",
+  "labels": [
+    "Marketing",
+    "social analytics",
+    "followers",
+    "engagement",
+    "best time to post"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.64,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.9,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.3,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 68.46,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 84.34,
+      "time": "1:24",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_analytics",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_insights",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which day and hour is best for Instagram this month?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-025.hi.1080p.mp4",
+    "MKT-025.hi.720p.mp4",
+    "MKT-025.hi.480p.mp4",
+    "MKT-025.hi.360p.mp4",
+    "MKT-025.hi.srt",
+    "MKT-025.hi.vtt",
+    "MKT-025.hi.transcript.txt",
+    "MKT-025.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-025.hi.1080p.mp4",
+      "bytes": 18190875
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-025.hi.720p.mp4",
+      "bytes": 7906801
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-025.hi.480p.mp4",
+      "bytes": 4262379
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-025.hi.360p.mp4",
+      "bytes": 2663320
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T11:36:41.936Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

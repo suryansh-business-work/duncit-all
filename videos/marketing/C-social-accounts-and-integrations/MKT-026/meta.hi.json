@@ -1,0 +1,173 @@
+{
+  "id": "MKT-026",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "सोशल अकाउंट और इंटीग्रेशन"
+  },
+  "order": 14,
+  "language": "hi",
+  "summary": "Social Accounts › Ideas: AI तैयार post ideas लिखता है, Duncit के लिए पहले जो चला उसके हिसाब से। एक brief, networks और कितने; फिर New, Used, Dismissed और All, और Use this idea composer खोलता है।",
+  "covers": [
+    {
+      "topic": "Ideas क्या है: ideas का बैंक",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: कभी खाली पेज से शुरू नहीं",
+      "start": 15.6,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: content planning",
+      "start": 22.2,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Brief, networks, कितने, Generate",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "New, Used, Dismissed और All",
+      "start": 45.2,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: list, generate, status, delete",
+      "start": 62.7,
+      "time": "1:02",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 96.03,
+  "title": "Ideas: AI से post ideas बनाएँ",
+  "description": "Social Accounts › Ideas: AI तैयार post ideas लिखता है, Duncit के लिए पहले जो चला उसके हिसाब से। एक brief, networks और कितने; फिर New, Used, Dismissed और All, और Use this idea composer खोलता है।",
+  "labels": [
+    "Marketing",
+    "ideas",
+    "AI",
+    "content planning",
+    "social posts"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.28,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.85,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 26.56,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 62.38,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 87.54,
+      "time": "1:27",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_ideas",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_generate_social_ideas",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_set_social_idea_status",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_social_idea",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Give me 5 Instagram ideas for the weekend pod launch.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-026.hi.1080p.mp4",
+    "MKT-026.hi.720p.mp4",
+    "MKT-026.hi.480p.mp4",
+    "MKT-026.hi.360p.mp4",
+    "MKT-026.hi.srt",
+    "MKT-026.hi.vtt",
+    "MKT-026.hi.transcript.txt",
+    "MKT-026.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-026.hi.1080p.mp4",
+      "bytes": 15328495
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-026.hi.720p.mp4",
+      "bytes": 7056329
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-026.hi.480p.mp4",
+      "bytes": 3898862
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-026.hi.360p.mp4",
+      "bytes": 2489739
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Generate ideas spends AI credits on production and the idea bank is empty, so no ideas were generated: the video shows the form and the New, Used, Dismissed and All views, and explains Use this idea, Dismiss and Restore. Record with generated ideas on staging if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T12:42:19.588Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "PAR-013",
+  "lang": "en",
+  "duration": 77.14,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.62,
+      "text": "The lower half of the Wallet is your money trail: Withdrawals, Transactions and a statement you can download."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.28,
+      "end": 20.29,
+      "text": "Why? You can match every rupee Duncit paid you against your bank, without asking support."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.94,
+      "end": 26.25,
+      "text": "Partners use it at month end or at tax time, and when a payout looks late."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.9,
+      "end": 39.14,
+      "text": "Withdrawals lists each request with amount, method and date, and a status chip: pending, paid or failed. Payout ids and bank references stay hidden in this video."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.8,
+      "end": 47.87,
+      "text": "Transactions lists money in and money out: a payout for a pod adds to your balance, and a withdrawal request takes it out."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 48.52,
+      "end": 55.74,
+      "text": "At the top, Download statement asks for a date range and gives you one file with every line for that period."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 56.39,
+      "end": 70.87,
+      "text": "Ask: list my withdrawals this month. The assistant calls finance my withdrawals and finance my wallet transactions, which only read. The statement file itself is downloaded in the console."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 72.54,
+      "end": 74.12,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "SUP-022",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Chat with Us"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Create user account dialog से agent फ़ोन या chat पर मौजूद किसी के लिए member account खोल सकता है। आप fields, temporary password का नियम, और Create account के बाद क्या होता है, देखेंगे।",
+  "covers": [
+    {
+      "topic": "Create user account dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: help a caller without an account",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Fields and the temporary password rule",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "Create account disabled until valid; duplicate error; Close",
+      "start": 46.2,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_support_create_user",
+      "start": 62.7,
+      "time": "1:02",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 86.13,
+  "title": "Caller के लिए account बनाना",
+  "description": "Create user account dialog से agent फ़ोन या chat पर मौजूद किसी के लिए member account खोल सकता है। आप fields, temporary password का नियम, और Create account के बाद क्या होता है, देखेंगे।",
+  "labels": [
+    "Support",
+    "chat",
+    "create user",
+    "account",
+    "temporary password"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.84,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 25.48,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 31.29,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 62.38,
+      "time": "1:02",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 81.23,
+      "time": "1:21",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_support_create_user",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Create an account for a caller: ask me for each missing field, never guess.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-022.hi.1080p.mp4",
+    "SUP-022.hi.720p.mp4",
+    "SUP-022.hi.480p.mp4",
+    "SUP-022.hi.360p.mp4",
+    "SUP-022.hi.srt",
+    "SUP-022.hi.vtt",
+    "SUP-022.hi.transcript.txt",
+    "SUP-022.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-022.hi.1080p.mp4",
+      "bytes": 7538188
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-022.hi.720p.mp4",
+      "bytes": 3782301
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-022.hi.480p.mp4",
+      "bytes": 2296357
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-022.hi.360p.mp4",
+      "bytes": 1546298
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T12:22:47.430Z",
+  "playlist_dir": "D-chat-with-us",
+  "needs_decision": "No account was created: Create account makes a real member account. The dialog is opened with empty fields and closed with Close. Nothing was typed into it, so no personal detail or password appears."
+}

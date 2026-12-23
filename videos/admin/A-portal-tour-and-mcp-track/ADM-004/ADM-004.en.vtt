@@ -1,0 +1,115 @@
+WEBVTT
+
+1
+00:00:05.848 --> 00:00:07.798
+This is a read only prompt.
+
+2
+00:00:08.473 --> 00:00:12.223
+It finds accounts with missing or
+duplicate contact data,
+
+3
+00:00:12.273 --> 00:00:16.023
+the same accounts the red rows on All
+Users point to.
+
+4
+00:00:16.752 --> 00:00:17.977
+Why use it?
+
+5
+00:00:18.602 --> 00:00:21.352
+A table filter takes minutes of clicking.
+
+6
+00:00:22.002 --> 00:00:25.777
+One sentence does the same job,
+and nothing is changed.
+
+7
+00:00:26.452 --> 00:00:29.290
+The audit log records the call as yours.
+
+8
+00:00:30.080 --> 00:00:34.522
+Support and city admins use it to clean
+the data before a campaign,
+
+9
+00:00:34.543 --> 00:00:36.955
+so that messages reach real people.
+
+10
+00:00:37.757 --> 00:00:39.520
+First the console way.
+
+11
+00:00:40.182 --> 00:00:44.195
+On All Users, open the filter on the Data
+Issues column.
+
+12
+00:00:44.857 --> 00:00:49.649
+You can pick no name, no email,
+no phone, duplicate email,
+
+13
+00:00:49.670 --> 00:00:52.432
+duplicate phone or contact mismatch.
+
+14
+00:00:53.095 --> 00:00:55.882
+Here we choose duplicate phone and apply.
+
+15
+00:00:56.711 --> 00:00:59.686
+The table now shows only those accounts.
+
+16
+00:01:00.349 --> 00:01:04.591
+Rows with a problem are red,
+and each one carries a chip that says what
+
+17
+00:01:04.611 --> 00:01:05.511
+is wrong.
+
+18
+00:01:06.036 --> 00:01:08.236
+Clear removes the filter again.
+
+19
+00:01:08.899 --> 00:01:10.899
+Now the same check through MCP.
+
+20
+00:01:12.105 --> 00:01:13.343
+Do it with MCP.
+
+21
+00:01:13.543 --> 00:01:18.410
+Ask: show the first twenty users in
+Lucknow whose phone or email is missing or
+
+22
+00:01:18.430 --> 00:01:23.280
+duplicated, with roles and last login,
+and do not change anything.
+
+23
+00:01:23.943 --> 00:01:29.080
+The assistant calls users users table,
+and users user for details.
+
+24
+00:01:29.743 --> 00:01:31.193
+Both only read.
+
+25
+00:01:31.855 --> 00:01:34.242
+Compare the answer with the red rows.
+
+26
+00:01:36.041 --> 00:01:37.479
+Thanks for watching.

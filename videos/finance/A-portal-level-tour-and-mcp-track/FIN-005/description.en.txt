@@ -1,0 +1,17 @@
+Finance MCP flagship 2: investigate a failed payment
+
+A buyer paid but did not get a booking. This video shows how Claude can list recent failed payments, read one case and its events, ask for the AI summary and a refund preview, and stop at the confirmation, while the Failed Payments screen shows the same case. No refund was started.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:25 Who uses it
+0:31 What you can do
+1:14 Do it with MCP
+1:41 Outro
+
+MCP tools: finance_failed_payments_table (read-only), finance_failed_payment (read-only), finance_failed_payment_events (read-only), finance_failed_payment_refund_preview (read-only), finance_summarize_failed_payment (writes), finance_initiate_failed_payment_refund (writes)
+Sample prompt: "List failed payments from the last 7 days, summarise the most recent one, show the refund preview and ask me before you refund anything."
+
+#Duncit #Finance #MCP #failedpayments #refundpreview #AIsummary #flagship

@@ -1,0 +1,17 @@
+Dashboard: KPI tiles and the meeting request strip
+
+The Dashboard is the one-screen overview of onboarding. You see the six KPI tiles, how a tile opens its list, and the meeting schedule strip with the Requested meetings per kind, then the prompt that reads the same numbers.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:21 What it is used for
+0:25 What you can do
+0:57 Do it with MCP
+1:17 Outro
+
+MCP tools: hosts_hosts (read-only), venues_venues (read-only), partner_brand_ecomm_brands (read-only), onboarding_onboarding_meetings (read-only)
+Sample prompt: "How many hosts, venues and brands are submitted and waiting, and how many meeting requests are open per kind?"
+
+#Duncit #Onboarding #dashboard #KPI #pendingreview #meetings

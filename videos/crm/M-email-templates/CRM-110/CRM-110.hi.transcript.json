@@ -1,0 +1,77 @@
+{
+  "id": "CRM-110",
+  "lang": "hi",
+  "duration": 152.97,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.26,
+      "text": "Email settings का दूसरा tab, Theme Configuration, तय करता है कि हर CRM email कैसा दिखे: colours, fonts, spacing और dark version।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.92,
+      "end": 31.51,
+      "text": "एक theme हर email को brand के हिसाब से रखती है, templates को एक-एक करके बदले बिना। यह email के render होते समय लगती है, इसलिए बदलाव हर template, test send और lead email तक एक साथ पहुँचता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 32.17,
+      "end": 37.83,
+      "text": "CRM managers और designers, जो देखते हैं कि emails कैसे दिखें।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.49,
+      "end": 57.88,
+      "text": "Colours तीन groups में हैं। Brand है button और link का colour, और header के ऊपर की accent पट्टी। Text है headings, body और secondary text। Surfaces हैं page background, card, panels और borders। हर एक के लिए colour picker और hex code है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 58.53,
+      "end": 68.67,
+      "text": "दाईं ओर का live preview आपके चुने हुए colours के साथ email दिखाता है। Phone पर जाइए तो narrow layout दिखता है, फिर वापस desktop।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 73.14,
+      "end": 91.91,
+      "text": "Typography में आप सात fonts में से heading font और body font चुनते हैं, और body text size तय करते हैं। Spacing & shape में side padding और buttons व panels के corners तय होते हैं। जिन mail apps में web fonts नहीं होते वे मिलता-जुलता system font इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 92.56,
+      "end": 107.4,
+      "text": "Light & dark mode: डिफ़ॉल्ट रूप से email पाठक के mail app को follow करता है, light या dark। या always light चुनिए। Mail app जब dark version दिखाता है तब पाँच dark colours इस्तेमाल होते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "do",
+      "start": 108.06,
+      "end": 121.91,
+      "text": "Save theme आपके बदलाव सहेजता है और कुछ बदलने तक grey रहता है। Use Duncit defaults हर value वापस कर देता है। हम यहाँ दोनों नहीं दबाते: production पर theme अभी Duncit default ही है।"
+    },
+    {
+      "id": "s09",
+      "chapter": "mcp",
+      "start": 122.57,
+      "end": 145.8,
+      "text": "MCP में पूछिए: email theme का preview दिखाओ। crm_crm_email_settings theme पढ़ता है। crm_render_crm_email_theme_preview sample email render करता है और कुछ सहेजता नहीं। crm_update_crm_email_theme उसे बदलता है, और crm_reset_crm_email_theme आपकी पुष्टि के बाद reset करता है।"
+    },
+    {
+      "id": "s10",
+      "chapter": "outro",
+      "start": 147.47,
+      "end": 152.07,
+      "text": "अगले वीडियो में: AI prompts tab। धन्यवाद।"
+    }
+  ]
+}

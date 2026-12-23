@@ -1,0 +1,17 @@
+डायनामिक फ़ील्ड: कस्टम फ़ील्ड जोड़ें
+
+CRM के lead forms में custom field जोड़िए: उसे label दीजिए, type चुनिए, placeholder, default value और hint जोड़िए, चुनिए कि कौन-से lead types उसे पूछें, और बताइए कि वह ज़रूरी और active है या नहीं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:25 MCP से कैसे करें
+1:44 समापन
+
+MCP tools: crm_crm_dynamic_fields (सिर्फ़ पढ़ना), crm_create_crm_dynamic_field (बदलाव)
+सैंपल प्रॉम्प्ट: "Add a text field GST number for venues."
+
+#Duncit #CRM #dynamicfields #settings #MCP

@@ -1,0 +1,105 @@
+1
+00:00:05,851 --> 00:00:10,806
+Create post opens the composer:
+one window to write a post for one or more
+
+2
+00:00:10,826 --> 00:00:11,726
+accounts.
+
+3
+00:00:12,416 --> 00:00:13,316
+Why?
+
+4
+00:00:13,791 --> 00:00:17,816
+Each network has its own rules for media,
+length and format.
+
+5
+00:00:18,491 --> 00:00:23,291
+The composer shows them as you write,
+so a post is not refused later.
+
+6
+00:00:24,082 --> 00:00:26,945
+Editors and managers use it every day.
+
+7
+00:00:27,730 --> 00:00:29,955
+Pick the accounts under Post to.
+
+8
+00:00:30,568 --> 00:00:34,580
+Write once: one text goes to every account
+you pick.
+
+9
+00:00:35,243 --> 00:00:39,593
+Add image or video uploads a file or picks
+one from Pexels.
+
+10
+00:00:40,255 --> 00:00:44,555
+Instagram needs an image or video,
+and YouTube needs a video.
+
+11
+00:00:45,347 --> 00:00:48,759
+Post type is a feed post,
+a reel or a story.
+
+12
+00:00:49,447 --> 00:00:54,714
+Reels and stories go to Instagram only,
+and two or more media in the feed make a
+
+13
+00:00:54,735 --> 00:00:55,660
+carousel.
+
+14
+00:00:56,322 --> 00:01:01,915
+Then the time, labels only your team sees,
+and Check quality to score the post before
+
+15
+00:01:01,935 --> 00:01:02,960
+it goes out.
+
+16
+00:01:03,622 --> 00:01:06,272
+We close the composer without saving.
+
+17
+00:01:07,068 --> 00:01:12,818
+With MCP, ask: save an Instagram draft
+with this caption and this picture.
+
+18
+00:01:13,481 --> 00:01:17,411
+The assistant uploads with
+uploads_upload_file, can keep it with
+
+19
+00:01:17,431 --> 00:01:20,911
+marketing_add_media_asset,
+and saves the draft with
+
+20
+00:01:20,931 --> 00:01:21,831
+marketing_create_scheduled_social_post.
+
+21
+00:01:24,331 --> 00:01:28,006
+A draft is safe, but it must ask you
+before scheduling.
+
+22
+00:01:29,805 --> 00:01:34,668
+Next, Schedule, publish now,
+save a draft or send for approval.
+
+23
+00:01:35,330 --> 00:01:36,768
+Thanks for watching.

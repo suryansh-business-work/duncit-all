@@ -1,0 +1,21 @@
+Dashboard: KPI tiles and the meeting request strip
+ONB-006 · EN
+
+[0:05] What it is
+The Dashboard is the one-screen overview of onboarding volume, pending reviews and meeting requests. It opens when you sign in.
+
+[0:15] Why it exists
+So the team sees what needs action first, without opening five different lists.
+
+[0:21] What it is used for
+Onboarding managers, at the start of the day.
+
+[0:25] What you can do
+The tiles read Total hosts, Total venues, Total brands when e-commerce is on, Total surveys, Pending review, which adds the submitted hosts, venues and brands, and Approved. Click a tile and its list opens. Total hosts opens Onboarded Hosts.
+Under the tiles is the meeting schedule strip, with Venue, Host and E-Commerce Brand. Each tile counts the requested meetings and opens that meeting list already filtered to Requested.
+
+[0:57] Do it with MCP
+The Dashboard itself has no MCP tool. Ask in plain words how many hosts, venues and brands are waiting, and the assistant reads them with hosts hosts, venues venues, partner brand ecomm brands and onboarding onboarding meetings. All of them only read.
+
+[1:17] Outro
+Thanks for watching.

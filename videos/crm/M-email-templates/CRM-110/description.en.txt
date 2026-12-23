@@ -1,0 +1,17 @@
+Email settings: Theme
+
+The Theme Configuration tab sets how every CRM email looks: brand, text and surface colours, fonts and text size, side padding and corners, and the dark version for mail apps that show one. A live preview updates as you change things.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:30 Who uses it
+0:35 What you can do
+1:58 Do it with MCP
+2:22 Outro
+
+MCP tools: crm_crm_email_settings (read-only), crm_render_crm_email_theme_preview (read-only), crm_update_crm_email_theme (writes), crm_reset_crm_email_theme (writes)
+Sample prompt: "Preview the email theme."
+
+#Duncit #CRM #emailtemplates #emailsettings #theme #darkmode #MCP

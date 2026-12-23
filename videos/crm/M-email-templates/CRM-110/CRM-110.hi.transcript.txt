@@ -1,0 +1,24 @@
+ईमेल सेटिंग: थीम
+CRM-110 · HI
+
+[0:05] यह क्या है
+Email settings का दूसरा tab, Theme Configuration, तय करता है कि हर CRM email कैसा दिखे: colours, fonts, spacing और dark version।
+
+[0:16] यह क्यों है
+एक theme हर email को brand के हिसाब से रखती है, templates को एक-एक करके बदले बिना। यह email के render होते समय लगती है, इसलिए बदलाव हर template, test send और lead email तक एक साथ पहुँचता है।
+
+[0:31] कौन इस्तेमाल करता है
+CRM managers और designers, जो देखते हैं कि emails कैसे दिखें।
+
+[0:38] आप क्या कर सकते हैं
+Colours तीन groups में हैं। Brand है button और link का colour, और header के ऊपर की accent पट्टी। Text है headings, body और secondary text। Surfaces हैं page background, card, panels और borders। हर एक के लिए colour picker और hex code है।
+दाईं ओर का live preview आपके चुने हुए colours के साथ email दिखाता है। Phone पर जाइए तो narrow layout दिखता है, फिर वापस desktop।
+Typography में आप सात fonts में से heading font और body font चुनते हैं, और body text size तय करते हैं। Spacing & shape में side padding और buttons व panels के corners तय होते हैं। जिन mail apps में web fonts नहीं होते वे मिलता-जुलता system font इस्तेमाल करते हैं।
+Light & dark mode: डिफ़ॉल्ट रूप से email पाठक के mail app को follow करता है, light या dark। या always light चुनिए। Mail app जब dark version दिखाता है तब पाँच dark colours इस्तेमाल होते हैं।
+Save theme आपके बदलाव सहेजता है और कुछ बदलने तक grey रहता है। Use Duncit defaults हर value वापस कर देता है। हम यहाँ दोनों नहीं दबाते: production पर theme अभी Duncit default ही है।
+
+[2:02] MCP से कैसे करें
+MCP में पूछिए: email theme का preview दिखाओ। crm_crm_email_settings theme पढ़ता है। crm_render_crm_email_theme_preview sample email render करता है और कुछ सहेजता नहीं। crm_update_crm_email_theme उसे बदलता है, और crm_reset_crm_email_theme आपकी पुष्टि के बाद reset करता है।
+
+[2:27] समापन
+अगले वीडियो में: AI prompts tab। धन्यवाद।

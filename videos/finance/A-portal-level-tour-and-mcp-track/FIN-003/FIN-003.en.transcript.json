@@ -1,0 +1,49 @@
+{
+  "id": "FIN-003",
+  "lang": "en",
+  "duration": 126.03,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.54,
+      "text": "Every Finance tool has three guards. First, the server checks your permissions. Second, every change needs a written reason. Third, risky tools need your clear yes."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.19,
+      "end": 30.82,
+      "text": "Why does it exist? An AI must never move money alone, and must never invent a value. If a field is missing, it has to ask you."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.48,
+      "end": 37.33,
+      "text": "Every finance user should know this before their first change through Claude or ChatGPT."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.99,
+      "end": 92.05,
+      "text": "The Activity page logs every call. You see the time, the person, which AI app, which connector and which tool. Category and Risk say what kind of call it was, and Outcome says if it worked, failed or was blocked. Reason holds the sentence that was saved with a change, and Duration, Tokens and Cost show the price. Reading tools run freely. A finance analyst is refused every write, on the server, whatever the AI says. A write that comes without your yes returns CONFIRMATION_REQUIRED, and one with missing fields returns VALIDATION_FAILED with the list, and nothing is saved. Writes are also limited to thirty a minute. And some things are not tools at all: checkout payment sheets, signed evidence links and bank credentials."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 92.71,
+      "end": 115.98,
+      "text": "Here is what you see. Asked to refund a payment, the AI first asks why, then stops at the confirmation, and nothing is refunded until you say yes. It reads with finance_payments_table, and the write, finance_refund_payment, needs the reason and your yes. Never confirm a real refund just to try it."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 117.65,
+      "end": 125.13,
+      "text": "Next, Finance MCP flagship 1: where did this pod’s money go?. Thanks for watching."
+    }
+  ]
+}

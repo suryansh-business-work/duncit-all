@@ -1,0 +1,56 @@
+{
+  "id": "ADM-003",
+  "lang": "en",
+  "duration": 109.39,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.69,
+      "text": "These are the guard rails around every MCP call: a reason, a confirmation, and your own permissions. The Tools page lists every tool, with its risk, and whether it needs your confirmation."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.35,
+      "end": 33.69,
+      "text": "Why? So an AI can never skip a required field, guess a value, or act beyond your own seat. The server enforces this, so hiding a button is never the only protection."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 34.34,
+      "end": 40.76,
+      "text": "Everyone who connects Admin MCP should know this, and reviewers who audit it use the same pages."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.42,
+      "end": 62.04,
+      "text": "Search for the tool that deletes a user. It is marked Destructive and it needs your OK. Every write needs a reason, saved in the log. A delete is refused until you say yes. And if a value is missing, the assistant must ask you. It never guesses."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 62.69,
+      "end": 83.46,
+      "text": "Settings holds the kill switches. Allow write tools can stop every write at once, while reading keeps working. The injection guard blocks arguments that look like hidden instructions. The Activity page shows each call with the reason given. You can also read-only connect an app."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 84.12,
+      "end": 103.12,
+      "text": "Try it with MCP. Ask the assistant to describe the tool that deletes a user. It calls mcp describe tool and tells you it is destructive and needs a reason and your yes. Mcp my usage shows your own calls. The delete itself is not called."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 104.79,
+      "end": 106.37,
+      "text": "Thanks for watching."
+    }
+  ]
+}

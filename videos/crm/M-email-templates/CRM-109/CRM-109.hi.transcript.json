@@ -1,0 +1,63 @@
+{
+  "id": "CRM-109",
+  "lang": "hi",
+  "duration": 127.97,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.98,
+      "text": "Email Templates के Settings में तीन tabs हैं। पहला, Logos & Images, वे brand pictures रखता है जिन्हें हर CRM email इस्तेमाल कर सकता है: logos, banners और images।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.63,
+      "end": 29.64,
+      "text": "Brand pictures की एक जगह हर email को Duncit जैसा रखती है, और AI email writer सिर्फ़ उन्हीं pictures में से चुनता है जिन्हें आपने मंज़ूर किया है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.29,
+      "end": 35.64,
+      "text": "CRM managers, जो देखते हैं कि CRM emails कैसे दिखें।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.3,
+      "end": 55.23,
+      "text": "Logos पारदर्शी background पर चौड़ी pictures होती हैं, लगभग तीन सौ pixel चौड़ी। किसी एक को email logo चुनिए तो वह हर CRM email के header में Duncit logo की जगह ले लेती है। अभी कोई नहीं है, इसलिए emails में Duncit logo इस्तेमाल होता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 55.89,
+      "end": 77.46,
+      "text": "Banners पूरी चौड़ाई की header images हैं, आदर्श रूप से बारह सौ गुणा चार सौ pixel। Images वे photos और illustrations हैं जिन्हें email के अंदर रखा जाता है। दोनों AI writer को दी जाती हैं। सिर्फ़ PNG, JPG या GIF चलते हैं, ताकि वे हर mail app में दिखें।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 78.12,
+      "end": 103.88,
+      "text": "Logos, banners या images जोड़ने के लिए Upload buttons इस्तेमाल कीजिए। हर picture पर आप उसे preview कर सकते हैं, email logo बना सकते हैं, replace या rename कर सकते हैं, groups के बीच move कर सकते हैं, या delete कर सकते हैं। Delete पहले पूछता है, और जिन templates में वह picture पहले से है वे उसे दिखाते रहते हैं। हम यहाँ कुछ upload नहीं करते।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 104.55,
+      "end": 121.13,
+      "text": "MCP में पूछिए: हमारे पास कौन-सी email brand images हैं? crm_crm_email_settings library, theme और fonts पढ़ता है। crm_add_crm_email_brand_assets आपकी upload की हुई files से pictures जोड़ता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 122.8,
+      "end": 127.07,
+      "text": "अगले वीडियो में: email theme। धन्यवाद।"
+    }
+  ]
+}

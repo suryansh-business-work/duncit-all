@@ -1,0 +1,23 @@
+Variables and preview
+CRM-107 · EN
+
+[0:05] What it is
+The right side of the template editor has two tabs. Preview shows the email as a reader will see it. Variables lists the placeholders in the template and the values that fill them.
+
+[0:19] Why it exists
+Lead details only land in an email when the placeholders match real lead fields. Checking here, before the template is used, avoids an email that greets a lead with a blank name.
+
+[0:32] Who uses it
+Sales and operations people checking a template before it goes live.
+
+[0:37] What you can do
+Preview renders the template with the Duncit header, your theme and the footer, using sample values. The full screen button opens it large, the way it reads in a mail app.
+The Variables tab lists the placeholders detected in the template. Below, it lists every field a venue lead can fill: the venue name, city, area, address, contact name, email and more. If a placeholder is not one of them, a warning says it will not be filled.
+Declared variables describe each placeholder. The copy icon copies it ready to paste, the bin removes it, and Sync all declares every placeholder it detected.
+Default values feed the preview, and are the fallback when a lead has no value. Type a different name and the preview changes straight away. We do not save it.
+
+[1:42] Do it with MCP
+With MCP, ask: render the Demo venue welcome template. crm_render_crm_email_template turns the MJML and sample values into the finished email, and tells you which variables it found and any errors. It only reads: nothing is saved or sent.
+
+[2:03] Outro
+Next, test sends, attachments and the Active switch. Thanks for watching.

@@ -1,0 +1,23 @@
+Workflow builder (2/2): arrows, entry conditions, fix errors
+CRM-115 · EN
+
+[0:05] What it is
+The second half of the builder is the logic: the entry conditions that tell the AI when to pick a workflow, the arrows between the steps, and the list of mistakes to fix before you can save.
+
+[0:18] Why it exists
+Arrows decide which way a call goes, and entry conditions decide whether this workflow is used at all. Get them right and the AI takes the right path.
+
+[0:29] Who uses it
+Sales operations and CRM managers who finish a workflow before it goes live.
+
+[0:36] What you can do
+At the top, Entry conditions is where you say, in plain words, when the AI should pick this workflow. Entry conditions and the name are required. The Active switch decides whether the AI is offered it, and Save workflow sits beside it.
+Select a step on the canvas and the panel lists the arrows leaving it. The Ask step has two, each with the condition for taking it. The bin deletes an arrow. To draw a new one, pick a step in Connect to, then press Add arrow.
+Press an arrow in the list, or the arrow on the canvas, to edit its condition. When a step has several arrows, each one needs a condition in plain words, so the AI knows which one to take.
+If something is wrong, Save workflow refuses and shows where. Here we delete the arrow out of Earlier calls, so most of the drawing can no longer be reached, and press Save workflow. The page says: fix the highlighted steps and arrows before saving, and each step that cannot be reached is marked in red. Nothing is sent.
+
+[1:48] Do it with MCP
+With MCP, ask: save a workflow for venue owners with a follow-up call. crm_save_crm_call_workflow takes the name, the entry conditions and the whole drawing, and checks it like the builder does. A mistake comes back naming the step or arrow.
+
+[2:08] Outro
+Next, test a workflow with a real lead. Thanks for watching.

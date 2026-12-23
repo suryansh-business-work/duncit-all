@@ -1,0 +1,20 @@
+Finance MCP flagship 1: where did this pod’s money go?
+FIN-004 · EN
+
+[0:05] What it is
+Here is one question that managers ask all the time: where did this pod’s money go? Claude answers it in the same five rows that every Duncit screen shows.
+
+[0:17] Why it exists
+Why does it exist? You get the same numbers as the screens, without opening five pages, when a host, a venue or a founder asks you a question.
+
+[0:28] Who uses it
+Finance managers and analysts use it to answer host, venue and founder questions. It only reads.
+
+[0:37] What you can do
+Type the prompt with the pod title. Claude calls pods_money_split and answers in five rows: host, venue, club admin, Duncit commission and fees, and government GST. It also says if the split is reconciled, which means the rows add up to what customers paid. Let us check it on the portal. Open Pod Finance and a pod. The same five rows are here: Host Earning, Venue Take, Club Admin Take, Duncit Commission and Fees, and Govt Charges, GST. GST is tax for the government, so it is never counted as Duncit revenue. Then ask for this month’s figures. Claude uses finance_finance_dashboard_stats, which gives the six cards of the Dashboard, so you can compare them as well.
+
+[1:37] Do it with MCP
+The prompt names the pod, asks for the five rows, and tells Claude to say if it is reconciled and never count GST as Duncit revenue. The tools are pods_money_split, finance_pod_finance_breakdown and finance_finance_dashboard_stats. All read only.
+
+[1:57] Outro
+Next, Finance MCP flagship 2: investigate a failed payment. Thanks for watching.

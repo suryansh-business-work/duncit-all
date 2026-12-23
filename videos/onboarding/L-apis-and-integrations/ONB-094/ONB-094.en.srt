@@ -1,0 +1,82 @@
+1
+00:00:05,845 --> 00:00:10,938
+Integration Logs is the shared table of
+every API request, callback,
+
+2
+00:00:10,958 --> 00:00:15,725
+WhatsApp message and booking event,
+with credentials and contact details
+
+3
+00:00:15,745 --> 00:00:16,645
+masked.
+
+4
+00:00:17,306 --> 00:00:22,061
+When an applicant says a message did not
+arrive, the log shows what happened,
+
+5
+00:00:22,081 --> 00:00:24,531
+how long it took and what went wrong.
+
+6
+00:00:25,324 --> 00:00:27,774
+Onboarding managers and the tech team.
+
+7
+00:00:28,568 --> 00:00:32,261
+Columns show when, the type,
+the status, the source,
+
+8
+00:00:32,281 --> 00:00:37,018
+the integration, the event,
+the reference, the duration and the error.
+
+9
+00:00:37,706 --> 00:00:42,856
+Filter by type, status or source,
+and sort a column by clicking its header.
+
+10
+00:00:43,649 --> 00:00:48,429
+Open a row's details drawer to read the
+whole call, the request number and the
+
+11
+00:00:48,449 --> 00:00:49,499
+error text.
+
+12
+00:00:50,162 --> 00:00:55,079
+Search finds a reference,
+a correlation id, a meeting number or an
+
+13
+00:00:55,099 --> 00:00:55,999
+error.
+
+14
+00:00:56,503 --> 00:00:59,928
+Ask for failed integration calls from the
+last day.
+
+15
+00:01:00,565 --> 00:01:05,346
+The assistant reads them with onboarding
+onboarding integration logs table,
+
+16
+00:01:05,366 --> 00:01:06,791
+which only reads.
+
+17
+00:01:07,453 --> 00:01:11,903
+Credentials and contact details are
+already masked in the result.
+
+18
+00:01:13,710 --> 00:01:15,148
+Thanks for watching.

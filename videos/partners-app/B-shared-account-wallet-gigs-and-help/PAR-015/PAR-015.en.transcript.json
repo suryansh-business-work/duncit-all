@@ -1,0 +1,63 @@
+{
+  "id": "PAR-015",
+  "lang": "en",
+  "duration": 82.96,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.16,
+      "text": "The lower cards of Verification are the KYC cards: Aadhaar, PAN, and Bank account or UPI."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.82,
+      "end": 22.73,
+      "text": "Why? Payout rules need a real identity and a real account that belongs to you, so money never goes to the wrong person."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.39,
+      "end": 32.31,
+      "text": "Partners who withdraw money fill these in once. Every number stays blurred in this video, and you should never share them in a chat."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.97,
+      "end": 42.51,
+      "text": "Aadhaar takes the number or a card image with Choose card, then Submit for review. An admin checks it before the chip turns Verified."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.16,
+      "end": 47.69,
+      "text": "PAN works the same way: the number, a proof, and review."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 48.34,
+      "end": 65.58,
+      "text": "Bank account or UPI asks for the account holder name and a UPI ID or bank details. Verify with one rupee sends a single rupee to check the account is real and is yours. Only a verified account appears in the Withdraw dialog."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 66.23,
+      "end": 76.69,
+      "text": "There is no MCP tool for KYC. Aadhaar, PAN, bank and UPI numbers and the one-rupee check stay out of AI chats on purpose."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 78.36,
+      "end": 79.94,
+      "text": "Thanks for watching."
+    }
+  ]
+}

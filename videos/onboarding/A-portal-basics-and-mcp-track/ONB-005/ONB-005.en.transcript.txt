@@ -1,0 +1,21 @@
+MCP flagship 2: who do we already have near a host or venue
+ONB-005 · EN
+
+[0:05] What it is
+Strategic Onboarding shows who Duncit already has near a host, a venue or a community. This video does it with one prompt to your assistant.
+
+[0:16] Why it exists
+It saves the manual map work. It uses only the CRM, the onboarded partners and Google Maps, with no AI research, and it never adds a lead.
+
+[0:28] What it is used for
+Onboarding and CRM staff who plan a cluster of partners in one city.
+
+[0:34] What you can do
+The assistant lists the anchors, then resolves the centre. It may not type an address. If the place cannot be found it says: location verification required. Then it finds the nearby records within three kilometres and reads the results.
+Then it measures the road distance for the five nearest, beside the straight line, and saves them as a shortlist. Each write needs a reason, and none of these asks for a confirmation.
+
+[1:06] Do it with MCP
+The prompt names the host, the radius and the shortlist. The assistant calls strategic list anchors, strategic resolve mapping centre, strategic find nearby records, strategic get mapping results, strategic calculate distance and strategic save shortlist. Reads change nothing, and each write needs a reason.
+
+[1:30] Outro
+Thanks for watching.

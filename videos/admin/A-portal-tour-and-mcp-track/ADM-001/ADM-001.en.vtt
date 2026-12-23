@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:05.853 --> 00:00:09.053
+Welcome to the Duncit Admin portal at
+admin.duncit.com.
+
+2
+00:00:10.903 --> 00:00:14.733
+It is the control room for Duncit:
+the people and their accounts,
+
+3
+00:00:14.753 --> 00:00:18.566
+the cities and the catalog,
+and the look of every Duncit app.
+
+4
+00:00:19.349 --> 00:00:20.937
+Why does it exist?
+
+5
+00:00:21.599 --> 00:00:26.261
+Staff need one safe place to run accounts,
+places and brand settings.
+
+6
+00:00:26.924 --> 00:00:31.554
+The screen is only a window:
+for every request, the server decides what
+
+7
+00:00:31.574 --> 00:00:33.612
+your role may see and change.
+
+8
+00:00:34.407 --> 00:00:35.707
+Who uses it?
+
+9
+00:00:36.295 --> 00:00:41.674
+Super Admins, City Admins,
+Zonal Admins, Support users and Finance
+
+10
+00:00:41.695 --> 00:00:42.595
+users.
+
+11
+00:00:43.182 --> 00:00:46.707
+An account without one of these roles
+cannot get in.
+
+12
+00:00:47.282 --> 00:00:52.637
+Watch: this account holds no admin role,
+so the sign in is turned away with an
+
+13
+00:00:52.657 --> 00:00:54.345
+access denied message.
+
+14
+00:00:55.143 --> 00:00:57.568
+Now sign in as a Super Admin.
+
+15
+00:00:58.230 --> 00:01:02.143
+Type your Duncit email and password,
+then press the arrow.
+
+16
+00:01:02.818 --> 00:01:07.161
+You can also use Login with OTP,
+and if two factor is on,
+
+17
+00:01:07.181 --> 00:01:09.030
+the portal asks for the code.
+
+18
+00:01:09.693 --> 00:01:12.693
+Never use Send Credentials on production.
+
+19
+00:01:13.368 --> 00:01:16.131
+It is only a first time setup helper.
+
+20
+00:01:16.929 --> 00:01:19.029
+After login you land on the Hub.
+
+21
+00:01:19.704 --> 00:01:23.972
+It has five module tiles:
+Dashboard, User Management,
+
+22
+00:01:23.992 --> 00:01:26.667
+Catalog, Engagement and System.
+
+23
+00:01:27.329 --> 00:01:30.079
+Click a tile to open that part of the
+portal.
+
+24
+00:01:30.742 --> 00:01:33.879
+Each tile is a widget, so you can
+rearrange them.
+
+25
+00:01:34.669 --> 00:01:36.769
+The sidebar lists everything.
+
+26
+00:01:37.431 --> 00:01:42.861
+Dashboard, Partners, Studio apps,
+Approvals, Portal Access and Upload
+
+27
+00:01:42.881 --> 00:01:44.769
+Settings are single pages.
+
+28
+00:01:45.431 --> 00:01:50.799
+User Management, Membership,
+Catalog, Engagement, Email Validations,
+
+29
+00:01:50.819 --> 00:01:55.144
+Login Pages and System are groups that
+open into more pages.
+
+30
+00:01:55.939 --> 00:02:01.032
+To jump anywhere, type a page name in the
+search box at the top, then pick the
+
+31
+00:02:01.052 --> 00:02:01.952
+result.
+
+32
+00:02:02.489 --> 00:02:06.777
+The info icon at the top right shows your
+own roles and portals.
+
+33
+00:02:08.695 --> 00:02:10.020
+Do it with MCP.
+
+34
+00:02:10.283 --> 00:02:15.845
+Ask your assistant: who am I on Duncit,
+and which consoles and roles do I have?
+
+35
+00:02:16.508 --> 00:02:21.995
+It calls mcp whoami, which only reads,
+and users roles to list the roles.
+
+36
+00:02:22.645 --> 00:02:24.083
+Nothing changes.
+
+37
+00:02:25.877 --> 00:02:27.315
+Thanks for watching.

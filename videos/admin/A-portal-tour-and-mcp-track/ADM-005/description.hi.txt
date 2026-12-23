@@ -1,0 +1,17 @@
+MCP प्रैक्टिस 2: रोल सुरक्षित तरीके से दें, आपकी हाँ के साथ
+
+एक write prompt जो एक user को एक role जोड़ता है और आपकी confirmation का इंतज़ार करता है। आप Access tab और Manage Roles dialog देखेंगे (खोला जाता है, सेव कभी नहीं), फिर देखेंगे कि असिस्टेंट user और role key कैसे खोजता है, बदलाव दिखाता है, आपकी हाँ का इंतज़ार करता है, और change log में reason छोड़ता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:40 आप क्या कर सकते हैं
+1:12 MCP से कैसे करें
+1:35 समापन
+
+MCP tools: users_user (सिर्फ़ पढ़ना), users_roles (सिर्फ़ पढ़ना), users_add_user_role (बदलाव)
+सैंपल प्रॉम्प्ट: "Add the SUPPORT_USER role to dummy.user@example.com. Show me what will change and wait for my yes."
+
+#Duncit #Admin #MCP #roles #access #confirmation #write

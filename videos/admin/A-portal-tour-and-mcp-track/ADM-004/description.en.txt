@@ -1,0 +1,17 @@
+MCP in practice 1: audit user data issues in plain language
+
+A read-only prompt that finds accounts with missing or duplicate contact data. First you see the same check in the console, the Data Issues filter and the red rows on All Users, then the one sentence that does it through MCP with nothing changed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:29 Who uses it
+0:37 What you can do
+1:11 Do it with MCP
+1:35 Outro
+
+MCP tools: users_users_table (read-only), users_user (read-only)
+Sample prompt: "Show the first 20 users in Lucknow whose phone or email is missing or duplicated, with roles and last login. Do not change anything."
+
+#Duncit #Admin #MCP #users #dataissues #audit #readonly

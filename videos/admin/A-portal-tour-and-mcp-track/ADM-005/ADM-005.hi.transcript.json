@@ -1,0 +1,56 @@
+{
+  "id": "ADM-005",
+  "lang": "hi",
+  "duration": 100.49,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.97,
+      "text": "यह एक write prompt है। यह एक user को एक role जोड़ता है, और कुछ भी बदलने से पहले आपकी हाँ का इंतज़ार करता है। Roles user के Access tab में रहते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.62,
+      "end": 30.31,
+      "text": "क्यों? यह दिखाता है कि जोखिम वाले write पर असिस्टेंट कैसे चलता है। वह पहले पूछता है, reason देता है, और change log में entry छोड़ता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.97,
+      "end": 39.75,
+      "text": "Super Admins इसे portal access बाँटते समय इस्तेमाल करते हैं। User के अलावा कोई role सिर्फ़ Super Admin दे सकता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.41,
+      "end": 55.05,
+      "text": "कंसोल में आप Manage Roles खोलते हैं। हर portal का एक card है जिसमें role switches हैं। User role locked रहता है। यहाँ हम सिर्फ़ देखते हैं और dialog बिना सेव किए बंद कर देते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 55.71,
+      "end": 71.77,
+      "text": "MCP में असिस्टेंट पहले user और role key खोजता है। वह दिखाता है कि क्या बदलेगा, और फिर रुक जाता है। आपके हाँ कहने के बाद ही वह reason के साथ चलता है। बदलाव user change log में सेव होता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 72.43,
+      "end": 94.23,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि user को support user role जोड़े और आपकी हाँ का इंतज़ार करे। वह पहले user और roles पढ़ता है, दिखाता है कि क्या बदलेगा, और रुक जाता है। आपके हाँ कहने के बाद ही users add user role चलता है, reason के साथ, और बदलाव log होता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 95.89,
+      "end": 97.99,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

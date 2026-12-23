@@ -1,0 +1,162 @@
+{
+  "id": "PAR-015",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "B",
+    "name": "साझा: अकाउंट, wallet, gigs और help"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Verification पेज के KYC cards: Aadhaar, PAN, और एक रुपये वाली bank account या UPI जाँच, और payouts के लिए ये क्यों ज़रूरी हैं।",
+  "covers": [
+    {
+      "topic": "What the KYC cards are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: rules for payouts",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: partners who withdraw",
+      "start": 24.6,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Aadhaar",
+      "start": 35.6,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "PAN",
+      "start": 46,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "Bank or UPI and the one-rupee check",
+      "start": 51.7,
+      "time": "0:51",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 69.2,
+      "time": "1:09",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 87.03,
+  "title": "Verification 2: Aadhaar, PAN और bank या UPI",
+  "description": "Verification पेज के KYC cards: Aadhaar, PAN, और एक रुपये वाली bank account या UPI जाँच, और payouts के लिए ये क्यों ज़रूरी हैं।",
+  "labels": [
+    "Partners App",
+    "verification",
+    "KYC",
+    "Aadhaar",
+    "PAN",
+    "UPI"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.62,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.3,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 35.33,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 68.85,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 82.15,
+      "time": "1:22",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [],
+  "mcp_sample_prompt": "इस फीचर के लिए कोई MCP tool नहीं",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-015.hi.1080p.mp4",
+    "PAR-015.hi.720p.mp4",
+    "PAR-015.hi.480p.mp4",
+    "PAR-015.hi.360p.mp4",
+    "PAR-015.hi.srt",
+    "PAR-015.hi.vtt",
+    "PAR-015.hi.transcript.txt",
+    "PAR-015.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-015.hi.1080p.mp4",
+      "bytes": 10580183
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-015.hi.720p.mp4",
+      "bytes": 5060507
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-015.hi.480p.mp4",
+      "bytes": 2878502
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-015.hi.360p.mp4",
+      "bytes": 1852061
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:00:58.489Z",
+  "playlist_dir": "B-shared-account-wallet-gigs-and-help"
+}

@@ -1,0 +1,17 @@
+ईमेल सेटिंग: असेट्स
+
+Email settings के Logos & Images tab में वे brand pictures हैं जिन्हें हर CRM email इस्तेमाल कर सकता है: logos, banners और images। Email logo चुनिए जो हर email के header में Duncit logo की जगह लेता है, और देखिए AI email writer को कौन-सी pictures दी जाती हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:36 आप क्या कर सकते हैं
+1:44 MCP से कैसे करें
+2:02 समापन
+
+MCP tools: crm_crm_email_settings (सिर्फ़ पढ़ना), crm_add_crm_email_brand_assets (बदलाव)
+सैंपल प्रॉम्प्ट: "What email brand images do we have?"
+
+#Duncit #CRM #emailtemplates #emailsettings #logos #brandimages #MCP

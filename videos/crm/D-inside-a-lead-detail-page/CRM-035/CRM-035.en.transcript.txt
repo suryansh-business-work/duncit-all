@@ -1,0 +1,21 @@
+Survey tab: fill a lead survey manually
+CRM-035 · EN
+
+[0:05] What it is
+The Survey tab holds a structured set of questions stored on the lead. It is called Default Survey here.
+
+[0:13] Why it exists
+Every lead gets the same questions, so the answers stay comparable.
+
+[0:19] Who uses it
+Onboarding people who fill in answers during a call.
+
+[0:23] What you can do
+There are two buttons, Fill manually for a stepper you complete yourself, and Generate link for a public link. We only look at them here.
+Below them is the list of generated surveys. It is empty for this lead, and each row can be clicked later to fill or edit. Every generation is logged.
+
+[0:45] Do it with MCP
+With MCP, onboarding_lead_survey reads the survey and its answers. onboarding_save_lead_survey_response saves answers, follows the same rules as the stepper and asks for a reason.
+
+[1:00] Outro
+Next, the External Surveys tab. Thanks for watching.

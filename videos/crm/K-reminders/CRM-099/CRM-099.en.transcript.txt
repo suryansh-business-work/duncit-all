@@ -1,0 +1,23 @@
+Reminders calendar: views and filters
+CRM-099 · EN
+
+[0:05] What it is
+Reminders is a calendar of your own reminders and your lead follow-ups, all in one place.
+
+[0:12] Why it exists
+You never miss a follow-up or a call that is due, because the late ones stand out in red.
+
+[0:18] Who uses it
+Everyone who owns leads, every morning.
+
+[0:22] What you can do
+Each coloured pill is one reminder or follow-up. Red is overdue, amber is due soon, and green is later. Finished ones are greyed out and struck through. Today is highlighted, and plus more opens the rest of a crowded day. Click a pill and a drawer opens with its title, due time, the lead type, the lead it comes from, and Open lead to jump to it.
+The buttons above the grid change the view. Week shows seven days, Day shows one, Year shows the whole year, and Upcoming lists what is still ahead. Month brings you back.
+The arrows move to the previous or next period, and Today jumps straight back to now.
+Type narrows the calendar to venue leads or host leads, and Status to pending or done. Filters only change what you see, nothing is edited.
+
+[1:45] Do it with MCP
+With MCP, ask: show my overdue reminders. crm_crm_reminders lists reminders, and can be narrowed by date, by pending or done, by lead type, or by one lead. It only reads.
+
+[2:02] Outro
+Next, adding, editing and finishing reminders. Thanks for watching.

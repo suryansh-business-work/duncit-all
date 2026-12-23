@@ -1,0 +1,178 @@
+{
+  "id": "ONB-004",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल बेसिक्स और MCP ट्रैक"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "एक prompt हर उस host, venue और brand की list देता है जो review का इंतज़ार कर रहा है, साथ में खुली meeting requests, वही संख्याएँ जो Dashboard दिखाता है। आप Pending review tile, वे Hosts और Venues lists जो असिस्टेंट पढ़ता है, और tools के साथ prompt देखेंगे।",
+  "covers": [
+    {
+      "topic": "The Dashboard Pending review tile",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: several pages become one question",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 30.5,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "The lists the assistant reads: Hosts and Venues",
+      "start": 35.9,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "Draft a summary; approval asks first",
+      "start": 51.5,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: hosts_hosts_table, venues_venues_table, partner_brand_ecomm_brands_table, onboarding_onboarding_meetings_table, hosts_approve_host",
+      "start": 69.2,
+      "time": "1:09",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 99.23,
+  "title": "MCP फ्लैगशिप 1: एक प्रॉम्प्ट में पूरा रिव्यू क्यू",
+  "description": "एक prompt हर उस host, venue और brand की list देता है जो review का इंतज़ार कर रहा है, साथ में खुली meeting requests, वही संख्याएँ जो Dashboard दिखाता है। आप Pending review tile, वे Hosts और Venues lists जो असिस्टेंट पढ़ता है, और tools के साथ prompt देखेंगे।",
+  "labels": [
+    "Onboarding",
+    "MCP",
+    "flagship",
+    "review queue",
+    "hosts_hosts_table",
+    "prompt"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.33,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.18,
+      "time": "0:30",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 35.62,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 68.89,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 94.32,
+      "time": "1:34",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "hosts_hosts_table",
+      "mode": "R"
+    },
+    {
+      "name": "venues_venues_table",
+      "mode": "R"
+    },
+    {
+      "name": "partner_brand_ecomm_brands_table",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_onboarding_meetings_table",
+      "mode": "R"
+    },
+    {
+      "name": "hosts_approve_host",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List every host, venue and brand waiting for review, oldest first, plus open meeting requests. Do not approve anything.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ONB-004.hi.1080p.mp4",
+    "ONB-004.hi.720p.mp4",
+    "ONB-004.hi.480p.mp4",
+    "ONB-004.hi.360p.mp4",
+    "ONB-004.hi.srt",
+    "ONB-004.hi.vtt",
+    "ONB-004.hi.transcript.txt",
+    "ONB-004.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-004.hi.1080p.mp4",
+      "bytes": 12945550
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-004.hi.720p.mp4",
+      "bytes": 6238164
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-004.hi.480p.mp4",
+      "bytes": 3539308
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-004.hi.360p.mp4",
+      "bytes": 2293627
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T15:11:47.197Z",
+  "playlist_dir": "A-portal-basics-and-mcp-track",
+  "needs_decision": "Nothing was approved: approving a host sends the welcome by WhatsApp and email to a real person and needs a confirmation, so the video stops at the question and says so."
+}

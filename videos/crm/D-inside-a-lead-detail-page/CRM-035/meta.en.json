@@ -1,0 +1,159 @@
+{
+  "id": "CRM-035",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Inside a lead (detail page)"
+  },
+  "order": 23,
+  "language": "en",
+  "summary": "How a lead survey is filled and listed, with MCP tools.",
+  "covers": [
+    {
+      "topic": "Survey tab",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Fill manually and Generate link",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "The list of answers",
+      "start": 33.8,
+      "time": "0:33",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: survey answers",
+      "start": 45.8,
+      "time": "0:45",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 66.67,
+  "title": "Survey tab: fill a lead survey manually",
+  "description": "The Survey tab of a lead with the Default Survey, Fill manually and Generate link. Buttons are only pointed at; no survey is filled or generated.",
+  "labels": [
+    "CRM",
+    "Survey",
+    "Fill manually",
+    "onboarding",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.69,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.08,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 23.24,
+      "time": "0:23",
+      "title": "What you can do"
+    },
+    {
+      "start": 45.53,
+      "time": "0:45",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 60.56,
+      "time": "1:00",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_lead_survey",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_save_lead_survey_response",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the survey answers of this lead.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-035.en.1080p.mp4",
+    "CRM-035.en.720p.mp4",
+    "CRM-035.en.480p.mp4",
+    "CRM-035.en.360p.mp4",
+    "CRM-035.en.srt",
+    "CRM-035.en.vtt",
+    "CRM-035.en.transcript.txt",
+    "CRM-035.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-035.en.1080p.mp4",
+      "bytes": 8655350
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-035.en.720p.mp4",
+      "bytes": 3978337
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-035.en.480p.mp4",
+      "bytes": 2235724
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-035.en.360p.mp4",
+      "bytes": 1448081
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s04#0: anchor \"Survey\" not found in the en narration",
+      "s05#0: anchor \"Generate link\" not found in the en narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T12:05:14.272Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

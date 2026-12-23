@@ -1,0 +1,17 @@
+वर्कफ़्लो बिल्डर (1/2): नोड और पैलेट
+
+Workflow builder में steps का palette, एक canvas और एक side panel है। वे छह steps देखिए जो आप जोड़ सकते हैं (Say, Ask, Read data, Condition, Action और End), उन्हें button से जोड़िए, side panel में हर एक की ज़रूरी जानकारी भरिए, और पूरी drawing को नज़र में लाइए।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:32 कौन इस्तेमाल करता है
+0:40 आप क्या कर सकते हैं
+2:11 MCP से कैसे करें
+2:27 समापन
+
+MCP tools: crm_save_crm_call_workflow (बदलाव)
+सैंपल प्रॉम्प्ट: "Save this workflow."
+
+#Duncit #CRM #AIcalls #dynamiccontent #workflowbuilder #nodes #MCP

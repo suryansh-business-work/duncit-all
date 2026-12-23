@@ -1,0 +1,17 @@
+Onboarding Portal tour: sign in, roles and the sidebar
+
+A first look at onboarding.duncit.com, the staff desk where hosts, venues, brands and club admins are reviewed and onboarded. You see who may sign in, the access-denied message for an account without the role, the sidebar groups and single pages, and the Profile page.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:32 What it is used for
+0:57 What you can do
+1:38 Do it with MCP
+1:54 Outro
+
+MCP tools: 
+Sample prompt: "No MCP tool for this feature"
+
+#Duncit #Onboarding #portaltour #signin #roles #sidebar #gettingstarted

@@ -1,0 +1,17 @@
+Earn with Duncit: the five ways in
+
+The Earn with Duncit page: hosting a pod, registering a venue, listing your product as a Partner Brand, managing a club and freelancing, with each card's state and Be a Host.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:27 Who uses it
+0:37 What you can do
+1:18 Do it with MCP
+1:35 Outro
+
+MCP tools: hosts_my_host_request (read-only), hosts_my_host_requests (read-only)
+Sample prompt: "What is the status of my host application?"
+
+#Duncit #PartnersApp #earn #becomeapartner #onboarding

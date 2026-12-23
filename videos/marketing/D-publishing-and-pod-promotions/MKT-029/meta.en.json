@@ -1,0 +1,170 @@
+{
+  "id": "MKT-029",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Publishing and Pod promotions"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "The Create post composer: accounts to post to, one text for all, image or video with each network's rules, post type (feed, reel, story), time, labels and the quality check. Nothing is saved in this video.",
+  "covers": [
+    {
+      "topic": "What the composer is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: each network has its own rules",
+      "start": 12.4,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: daily publishing",
+      "start": 24,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Accounts, text and media",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Post type, time, labels and quality",
+      "start": 45.3,
+      "time": "0:45",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: drafts, uploads and media",
+      "start": 67,
+      "time": "1:07",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 97.77,
+  "title": "Create a post: composer, media rules and per-network checks",
+  "description": "The Create post composer: accounts to post to, one text for all, image or video with each network's rules, post type (feed, reel, story), time, labels and the quality check. Nothing is saved in this video.",
+  "labels": [
+    "Marketing",
+    "composer",
+    "create post",
+    "media rules",
+    "reels",
+    "stories"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.08,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.74,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.39,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 66.73,
+      "time": "1:06",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 89.47,
+      "time": "1:29",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_create_scheduled_social_post",
+      "mode": "W"
+    },
+    {
+      "name": "uploads_upload_file",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_add_media_asset",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Save an Instagram DRAFT with this caption and this picture.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-029.en.1080p.mp4",
+    "MKT-029.en.720p.mp4",
+    "MKT-029.en.480p.mp4",
+    "MKT-029.en.360p.mp4",
+    "MKT-029.en.srt",
+    "MKT-029.en.vtt",
+    "MKT-029.en.transcript.txt",
+    "MKT-029.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-029.en.1080p.mp4",
+      "bytes": 15317446
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-029.en.720p.mp4",
+      "bytes": 6919904
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-029.en.480p.mp4",
+      "bytes": 3807127
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-029.en.360p.mp4",
+      "bytes": 2418069
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T13:38:36.887Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

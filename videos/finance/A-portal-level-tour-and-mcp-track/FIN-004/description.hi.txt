@@ -1,0 +1,17 @@
+Finance MCP फ़्लैगशिप 1: इस pod का पैसा कहाँ गया?
+
+Claude से एक सवाल एक pod का पाँच-पंक्ति वाला पैसे का बँटवारा देता है: host, venue, club admin, Duncit commission और fees, और सरकारी GST, और बताता है कि हिसाब मिलता है या नहीं। इस वीडियो में वही बँटवारा Pod Finance स्क्रीन पर और फिर डैशबोर्ड के आँकड़े दिखाए गए हैं, ताकि आप AI के जवाब को पोर्टल से मिला सकें।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:39 आप क्या कर सकते हैं
+1:44 MCP से कैसे करें
+2:06 समापन
+
+MCP tools: pods_money_split (सिर्फ़ पढ़ना), finance_pod_finance_breakdown (सिर्फ़ पढ़ना), finance_finance_dashboard_stats (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show the money split for the pod "<pod title>": host, venue, club admin, Duncit commission and fees, and GST. Say whether it is reconciled, and never count GST as Duncit revenue."
+
+#Duncit #Finance #MCP #podmoneysplit #reconciled #dashboard #flagship

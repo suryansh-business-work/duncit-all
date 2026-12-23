@@ -1,0 +1,49 @@
+{
+  "id": "FIN-002",
+  "lang": "hi",
+  "duration": 133.58,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 20.05,
+      "text": "Connector एक वेब पता है जिसे आप Claude या ChatGPT में चिपकाते हैं। उसके बाद AI आपके नाम से Duncit के tools इस्तेमाल कर सकता है। Finance connector उसे सिर्फ़ Finance के tools देता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.7,
+      "end": 35.09,
+      "text": "यह क्यों है? आप पैसे के सवाल सरल शब्दों में पूछ सकते हैं, दूसरे लॉगिन के बिना और अतिरिक्त परमिशन के बिना। AI कभी उससे ज़्यादा नहीं कर सकता जितना आपको पोर्टल में करने की अनुमति है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 35.75,
+      "end": 44.1,
+      "text": "MCP user role वाले Finance स्टाफ़ इसे जोड़ सकते हैं। Finance connector सिर्फ़ Finance roles के लिए खुलता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 44.75,
+      "end": 105.43,
+      "text": "MCP कंसोल में Connect खोलिए। लिस्ट हर कंसोल का URL दिखाती है, और वह कितने tools देता है। पहला Gateway है, जो आपके सभी कंसोल तक पहुँचता है। नीचे Finance तक जाइए। उसका पता finance slash mcp पर ख़त्म होता है, और दाईं ओर का Copy बटन उसे कॉपी करता है। Claude या ChatGPT में आप custom connector जोड़ते हैं, और यह पता चिपकाते हैं। ऐप आपको सामान्य Duncit साइन-इन पर भेजता है, कोड स्टेप के साथ अगर वह आपके लिए चालू है। consent स्क्रीन पर आप read only चुनते हैं, जो analyst के लिए ठीक है, या read and write, जो manager के लिए ठीक है। फिर tools ऐप में दिखने लगते हैं। यहाँ Tools खोलिए तो वही लिस्ट दिखती है, हर tool के जोखिम और यह कि उसे आपकी OK चाहिए या नहीं। अगर आप कई कंसोल पर काम करते हैं, तो Gateway पता अकेला विकल्प है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 106.7,
+      "end": 123.22,
+      "text": "सेटअप जाँचने के लिए Claude से कहिए कि mcp_whoami चलाए, और फिर वे Finance tools लिस्ट करे जो आप इस्तेमाल कर सकते हैं। यह mcp_whoami, mcp_search_tools और mcp_list_tools इस्तेमाल करता है। तीनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 124.89,
+      "end": 132.68,
+      "text": "अगले वीडियो में Finance MCP सेफ़्टी: वजह, कन्फर्मेशन और सर्वर परमिशन। धन्यवाद।"
+    }
+  ]
+}

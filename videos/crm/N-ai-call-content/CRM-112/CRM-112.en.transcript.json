@@ -1,0 +1,70 @@
+{
+  "id": "CRM-112",
+  "lang": "en",
+  "duration": 130.38,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 18.55,
+      "text": "AI Call Prompts, Static Content is the list of reusable scripts the AI agent speaks from during an AI call: a name, a language, the script itself, and an Active status."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.2,
+      "end": 29.55,
+      "text": "Every call should say the important things in the same way. A saved script keeps the wording consistent, so everyone on the team places the same call."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.21,
+      "end": 34.68,
+      "text": "Sales operations and CRM managers who write the scripts."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.33,
+      "end": 51.97,
+      "text": "The table lists each script with its name, its language and whether it is Active. Search looks through the name, the description and the script itself. Right now there is one: Normal Call, an active script in auto-detect language."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 52.63,
+      "end": 68.92,
+      "text": "The pencil opens Edit Static Content. A name, an optional description, the language the AI speaks, and the static content itself: at least ten characters, up to five thousand. A hint sits under each field."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 69.58,
+      "end": 83.24,
+      "text": "Scroll down for the Active switch and the Save changes button. We press Cancel. Add Static Content opens the same form empty, and its button stays off until the name and script are valid."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 83.89,
+      "end": 102.29,
+      "text": "The bin asks first: Delete Static Content, and it cannot be undone. We press Cancel. The toolbar has the columns, density, download, a GET API button and refresh. Delete all matching rows is there too, and we do not press it."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 102.95,
+      "end": 123.33,
+      "text": "With MCP, ask: show my AI call prompts. crm_crm_call_prompts_table reads them. crm_create_crm_call_prompt and crm_update_crm_call_prompt save one with the same rules, and crm_delete_crm_call_prompt asks for your confirmation first."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 125,
+      "end": 129.48,
+      "text": "Next, Dynamic Content. Thanks for watching."
+    }
+  ]
+}

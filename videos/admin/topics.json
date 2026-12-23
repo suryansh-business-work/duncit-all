@@ -1,0 +1,665 @@
+{
+ "portal": "admin",
+ "topics": [
+  {
+   "topic": "What the Admin Portal is",
+   "language": "en",
+   "video": "ADM-001",
+   "title": "Admin Portal Tour: sign in, roles, Hub and sidebar",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why one control room, with the server deciding",
+   "language": "en",
+   "video": "ADM-001",
+   "title": "Admin Portal Tour: sign in, roles, Hub and sidebar",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who can sign in: access denied without an admin role",
+   "language": "en",
+   "video": "ADM-001",
+   "title": "Admin Portal Tour: sign in, roles, Hub and sidebar",
+   "start": 34.4,
+   "time": "0:34",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Sign in with email and password; OTP; the setup helper",
+   "language": "en",
+   "video": "ADM-001",
+   "title": "Admin Portal Tour: sign in, roles, Hub and sidebar",
+   "start": 55.1,
+   "time": "0:55",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "The Hub: five module tiles",
+   "language": "en",
+   "video": "ADM-001",
+   "title": "Admin Portal Tour: sign in, roles, Hub and sidebar",
+   "start": 76.9,
+   "time": "1:16",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Sidebar: single pages and seven groups",
+   "language": "en",
+   "video": "ADM-001",
+   "title": "Admin Portal Tour: sign in, roles, Hub and sidebar",
+   "start": 94.6,
+   "time": "1:34",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Header search and the roles and portals icon",
+   "language": "en",
+   "video": "ADM-001",
+   "title": "Admin Portal Tour: sign in, roles, Hub and sidebar",
+   "start": 115.9,
+   "time": "1:55",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_whoami, users_roles",
+   "language": "en",
+   "video": "ADM-001",
+   "title": "Admin Portal Tour: sign in, roles, Hub and sidebar",
+   "start": 128.7,
+   "time": "2:08",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What the Admin Portal is",
+   "language": "hi",
+   "video": "ADM-001",
+   "title": "Admin पोर्टल टूर: साइन-इन, रोल्स, Hub और साइडबार",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why one control room, with the server deciding",
+   "language": "hi",
+   "video": "ADM-001",
+   "title": "Admin पोर्टल टूर: साइन-इन, रोल्स, Hub और साइडबार",
+   "start": 19.8,
+   "time": "0:19",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who can sign in: access denied without an admin role",
+   "language": "hi",
+   "video": "ADM-001",
+   "title": "Admin पोर्टल टूर: साइन-इन, रोल्स, Hub और साइडबार",
+   "start": 36,
+   "time": "0:36",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Sign in with email and password; OTP; the setup helper",
+   "language": "hi",
+   "video": "ADM-001",
+   "title": "Admin पोर्टल टूर: साइन-इन, रोल्स, Hub और साइडबार",
+   "start": 58.3,
+   "time": "0:58",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "The Hub: five module tiles",
+   "language": "hi",
+   "video": "ADM-001",
+   "title": "Admin पोर्टल टूर: साइन-इन, रोल्स, Hub और साइडबार",
+   "start": 81.6,
+   "time": "1:21",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Sidebar: single pages and seven groups",
+   "language": "hi",
+   "video": "ADM-001",
+   "title": "Admin पोर्टल टूर: साइन-इन, रोल्स, Hub और साइडबार",
+   "start": 102.6,
+   "time": "1:42",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Header search and the roles and portals icon",
+   "language": "hi",
+   "video": "ADM-001",
+   "title": "Admin पोर्टल टूर: साइन-इन, रोल्स, Hub और साइडबार",
+   "start": 123.6,
+   "time": "2:03",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_whoami, users_roles",
+   "language": "hi",
+   "video": "ADM-001",
+   "title": "Admin पोर्टल टूर: साइन-इन, रोल्स, Hub और साइडबार",
+   "start": 136.4,
+   "time": "2:16",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What MCP is and the Guide page",
+   "language": "en",
+   "video": "ADM-002",
+   "title": "Connect Admin to Claude or ChatGPT (MCP setup)",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: your permissions, same audit log",
+   "language": "en",
+   "video": "ADM-002",
+   "title": "Connect Admin to Claude or ChatGPT (MCP setup)",
+   "start": 20,
+   "time": "0:19",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who: admins with the MCP user role",
+   "language": "en",
+   "video": "ADM-002",
+   "title": "Connect Admin to Claude or ChatGPT (MCP setup)",
+   "start": 33.4,
+   "time": "0:33",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Gateway and Admin URLs; the Claude and ChatGPT steps",
+   "language": "en",
+   "video": "ADM-002",
+   "title": "Connect Admin to Claude or ChatGPT (MCP setup)",
+   "start": 43.3,
+   "time": "0:43",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Connect page: the Admin URL and its tool count",
+   "language": "en",
+   "video": "ADM-002",
+   "title": "Connect Admin to Claude or ChatGPT (MCP setup)",
+   "start": 65.1,
+   "time": "1:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Connections list and Revoke",
+   "language": "en",
+   "video": "ADM-002",
+   "title": "Connect Admin to Claude or ChatGPT (MCP setup)",
+   "start": 80.2,
+   "time": "1:20",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools",
+   "language": "en",
+   "video": "ADM-002",
+   "title": "Connect Admin to Claude or ChatGPT (MCP setup)",
+   "start": 90.2,
+   "time": "1:30",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What MCP is and the Guide page",
+   "language": "hi",
+   "video": "ADM-002",
+   "title": "Admin को Claude या ChatGPT से जोड़ें (MCP सेटअप)",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: your permissions, same audit log",
+   "language": "hi",
+   "video": "ADM-002",
+   "title": "Admin को Claude या ChatGPT से जोड़ें (MCP सेटअप)",
+   "start": 21.5,
+   "time": "0:21",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who: admins with the MCP user role",
+   "language": "hi",
+   "video": "ADM-002",
+   "title": "Admin को Claude या ChatGPT से जोड़ें (MCP सेटअप)",
+   "start": 36.6,
+   "time": "0:36",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Gateway and Admin URLs; the Claude and ChatGPT steps",
+   "language": "hi",
+   "video": "ADM-002",
+   "title": "Admin को Claude या ChatGPT से जोड़ें (MCP सेटअप)",
+   "start": 49.4,
+   "time": "0:49",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Connect page: the Admin URL and its tool count",
+   "language": "hi",
+   "video": "ADM-002",
+   "title": "Admin को Claude या ChatGPT से जोड़ें (MCP सेटअप)",
+   "start": 73,
+   "time": "1:13",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Connections list and Revoke",
+   "language": "hi",
+   "video": "ADM-002",
+   "title": "Admin को Claude या ChatGPT से जोड़ें (MCP सेटअप)",
+   "start": 86.8,
+   "time": "1:26",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_whoami, mcp_list_tools, mcp_search_tools",
+   "language": "hi",
+   "video": "ADM-002",
+   "title": "Admin को Claude या ChatGPT से जोड़ें (MCP सेटअप)",
+   "start": 97.8,
+   "time": "1:37",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Tools page: risk and confirmation columns",
+   "language": "en",
+   "video": "ADM-003",
+   "title": "MCP safety: reason, confirmation and permissions",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: the server enforces the rules",
+   "language": "en",
+   "video": "ADM-003",
+   "title": "MCP safety: reason, confirmation and permissions",
+   "start": 20.4,
+   "time": "0:20",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who needs to know",
+   "language": "en",
+   "video": "ADM-003",
+   "title": "MCP safety: reason, confirmation and permissions",
+   "start": 34.3,
+   "time": "0:34",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Search the delete-user tool: Destructive, needs your OK",
+   "language": "en",
+   "video": "ADM-003",
+   "title": "MCP safety: reason, confirmation and permissions",
+   "start": 41.4,
+   "time": "0:41",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Settings: write switch and injection guard; Activity log with reasons",
+   "language": "en",
+   "video": "ADM-003",
+   "title": "MCP safety: reason, confirmation and permissions",
+   "start": 62.7,
+   "time": "1:02",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_describe_tool, mcp_my_usage, users_delete_user",
+   "language": "en",
+   "video": "ADM-003",
+   "title": "MCP safety: reason, confirmation and permissions",
+   "start": 84.1,
+   "time": "1:24",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Tools page: risk and confirmation columns",
+   "language": "hi",
+   "video": "ADM-003",
+   "title": "MCP सेफ्टी: रीज़न, कन्फर्मेशन और परमिशन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: the server enforces the rules",
+   "language": "hi",
+   "video": "ADM-003",
+   "title": "MCP सेफ्टी: रीज़न, कन्फर्मेशन और परमिशन",
+   "start": 21,
+   "time": "0:20",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who needs to know",
+   "language": "hi",
+   "video": "ADM-003",
+   "title": "MCP सेफ्टी: रीज़न, कन्फर्मेशन और परमिशन",
+   "start": 36.8,
+   "time": "0:36",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Search the delete-user tool: Destructive, needs your OK",
+   "language": "hi",
+   "video": "ADM-003",
+   "title": "MCP सेफ्टी: रीज़न, कन्फर्मेशन और परमिशन",
+   "start": 45.6,
+   "time": "0:45",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Settings: write switch and injection guard; Activity log with reasons",
+   "language": "hi",
+   "video": "ADM-003",
+   "title": "MCP सेफ्टी: रीज़न, कन्फर्मेशन और परमिशन",
+   "start": 70.1,
+   "time": "1:10",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: mcp_describe_tool, mcp_my_usage, users_delete_user",
+   "language": "hi",
+   "video": "ADM-003",
+   "title": "MCP सेफ्टी: रीज़न, कन्फर्मेशन और परमिशन",
+   "start": 92.5,
+   "time": "1:32",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What the prompt finds",
+   "language": "en",
+   "video": "ADM-004",
+   "title": "MCP in practice 1: audit user data issues in plain language",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why one sentence beats ten clicks",
+   "language": "en",
+   "video": "ADM-004",
+   "title": "MCP in practice 1: audit user data issues in plain language",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who cleans data before a campaign",
+   "language": "en",
+   "video": "ADM-004",
+   "title": "MCP in practice 1: audit user data issues in plain language",
+   "start": 30,
+   "time": "0:30",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Console: Data Issues filter, duplicate phone",
+   "language": "en",
+   "video": "ADM-004",
+   "title": "MCP in practice 1: audit user data issues in plain language",
+   "start": 37.7,
+   "time": "0:37",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Red rows and issue chips; clear the filter",
+   "language": "en",
+   "video": "ADM-004",
+   "title": "MCP in practice 1: audit user data issues in plain language",
+   "start": 56.7,
+   "time": "0:56",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: users_users_table, users_user",
+   "language": "en",
+   "video": "ADM-004",
+   "title": "MCP in practice 1: audit user data issues in plain language",
+   "start": 72.1,
+   "time": "1:12",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "What the prompt finds",
+   "language": "hi",
+   "video": "ADM-004",
+   "title": "MCP प्रैक्टिस 1: यूज़र डेटा इश्यू प्लेन भाषा में ऑडिट करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why one sentence beats ten clicks",
+   "language": "hi",
+   "video": "ADM-004",
+   "title": "MCP प्रैक्टिस 1: यूज़र डेटा इश्यू प्लेन भाषा में ऑडिट करें",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who cleans data before a campaign",
+   "language": "hi",
+   "video": "ADM-004",
+   "title": "MCP प्रैक्टिस 1: यूज़र डेटा इश्यू प्लेन भाषा में ऑडिट करें",
+   "start": 32.3,
+   "time": "0:32",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Console: Data Issues filter, duplicate phone",
+   "language": "hi",
+   "video": "ADM-004",
+   "title": "MCP प्रैक्टिस 1: यूज़र डेटा इश्यू प्लेन भाषा में ऑडिट करें",
+   "start": 41.6,
+   "time": "0:41",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Red rows and issue chips; clear the filter",
+   "language": "hi",
+   "video": "ADM-004",
+   "title": "MCP प्रैक्टिस 1: यूज़र डेटा इश्यू प्लेन भाषा में ऑडिट करें",
+   "start": 60.5,
+   "time": "1:00",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: users_users_table, users_user",
+   "language": "hi",
+   "video": "ADM-004",
+   "title": "MCP प्रैक्टिस 1: यूज़र डेटा इश्यू प्लेन भाषा में ऑडिट करें",
+   "start": 75.8,
+   "time": "1:15",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "The Access tab: where roles live",
+   "language": "en",
+   "video": "ADM-005",
+   "title": "MCP in practice 2: give a role safely, with your yes",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: ask first, reason, change log",
+   "language": "en",
+   "video": "ADM-005",
+   "title": "MCP in practice 2: give a role safely, with your yes",
+   "start": 18.7,
+   "time": "0:18",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who gives roles",
+   "language": "en",
+   "video": "ADM-005",
+   "title": "MCP in practice 2: give a role safely, with your yes",
+   "start": 30.1,
+   "time": "0:30",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Manage Roles dialog, closed without saving",
+   "language": "en",
+   "video": "ADM-005",
+   "title": "MCP in practice 2: give a role safely, with your yes",
+   "start": 38.6,
+   "time": "0:38",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "The assistant waits for your yes",
+   "language": "en",
+   "video": "ADM-005",
+   "title": "MCP in practice 2: give a role safely, with your yes",
+   "start": 52.4,
+   "time": "0:52",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: users_user, users_roles, users_add_user_role",
+   "language": "en",
+   "video": "ADM-005",
+   "title": "MCP in practice 2: give a role safely, with your yes",
+   "start": 69.3,
+   "time": "1:09",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "The Access tab: where roles live",
+   "language": "hi",
+   "video": "ADM-005",
+   "title": "MCP प्रैक्टिस 2: रोल सुरक्षित तरीके से दें, आपकी हाँ के साथ",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Why: ask first, reason, change log",
+   "language": "hi",
+   "video": "ADM-005",
+   "title": "MCP प्रैक्टिस 2: रोल सुरक्षित तरीके से दें, आपकी हाँ के साथ",
+   "start": 18.6,
+   "time": "0:18",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Who gives roles",
+   "language": "hi",
+   "video": "ADM-005",
+   "title": "MCP प्रैक्टिस 2: रोल सुरक्षित तरीके से दें, आपकी हाँ के साथ",
+   "start": 31,
+   "time": "0:30",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "Manage Roles dialog, closed without saving",
+   "language": "hi",
+   "video": "ADM-005",
+   "title": "MCP प्रैक्टिस 2: रोल सुरक्षित तरीके से दें, आपकी हाँ के साथ",
+   "start": 40.4,
+   "time": "0:40",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "The assistant waits for your yes",
+   "language": "hi",
+   "video": "ADM-005",
+   "title": "MCP प्रैक्टिस 2: रोल सुरक्षित तरीके से दें, आपकी हाँ के साथ",
+   "start": 55.7,
+   "time": "0:55",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  },
+  {
+   "topic": "MCP: users_user, users_roles, users_add_user_role",
+   "language": "hi",
+   "video": "ADM-005",
+   "title": "MCP प्रैक्टिस 2: रोल सुरक्षित तरीके से दें, आपकी हाँ के साथ",
+   "start": 72.4,
+   "time": "1:12",
+   "playlist": "A",
+   "playlist_name": "Portal tour and MCP track"
+  }
+ ]
+}

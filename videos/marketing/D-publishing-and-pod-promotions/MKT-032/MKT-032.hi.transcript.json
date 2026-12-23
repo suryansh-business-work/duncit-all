@@ -1,0 +1,56 @@
+{
+  "id": "MKT-032",
+  "lang": "hi",
+  "duration": 101.73,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.7,
+      "text": "Select posts, calendar को picker बना देता है, ताकि आप एक साथ कई posts पर काम कर सकें।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.36,
+      "end": 23.15,
+      "text": "क्यों? जब कोई campaign खिसकता है, तो बीस posts हिलाने पड़ सकते हैं। एक-एक करके करना धीमा है और गलती आसान।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.81,
+      "end": 30.55,
+      "text": "Managers इसे सबसे ज़्यादा इस्तेमाल करते हैं, और सिर्फ़ managers networks से भी delete कर सकते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.2,
+      "end": 43.2,
+      "text": "इस mode में किसी post को दबाने से वह खुलता नहीं, tick हो जाता है। जैसे ही एक tick होता है, bulk bar दिखाता है कि कितने चुने गए और उनके साथ क्या कर सकते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.86,
+      "end": 62.11,
+      "text": "Bar से: labels जोड़ें, उन्हें कुछ दिनों से reschedule करें, वापस drafts में ले जाएँ, उनकी quality check करें, या delete करें। Manager, networks से भी delete पर tick कर सकता है। हम सिर्फ़ देखते हैं, फिर select mode से बाहर आते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.96,
+      "end": 91.22,
+      "text": "MCP से पूछिए: इन posts पर Diwali label लगाओ और Friday वाले एक दिन आगे करो। असिस्टेंट marketing_label_social_posts और marketing_reschedule_social_posts इस्तेमाल करता है। marketing_move_social_posts_to_drafts और marketing_check_social_posts_quality भी कई पर काम करते हैं, और marketing_delete_social_calendar_posts आपसे confirm माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 92.9,
+      "end": 100.83,
+      "text": "अगले वीडियो में Post drawer: insights, edit, duplicate और drag करके दिन बदलें। धन्यवाद।"
+    }
+  ]
+}

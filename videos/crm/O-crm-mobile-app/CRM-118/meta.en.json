@@ -1,0 +1,159 @@
+{
+  "id": "CRM-118",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "O",
+    "name": "CRM mobile app"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Decide whether the CRM app asks for Security Verification at sign-in.",
+  "covers": [
+    {
+      "topic": "Sign-in security switch",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "What On and Off mean",
+      "start": 31.2,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "Turning it off asks first",
+      "start": 47.4,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: read and change the switch",
+      "start": 68.1,
+      "time": "1:08",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 91.8,
+  "title": "App settings: Security Verification",
+  "description": "The switch that decides whether the Duncit CRM app asks people to share their location and accept the notice right after sign-in. Read what On and Off mean, what the confirmation says before it is turned off, and why the web portal keeps asking either way.",
+  "labels": [
+    "CRM",
+    "CRM mobile app",
+    "settings",
+    "security verification",
+    "sign-in",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.17,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.52,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 30.92,
+      "time": "0:30",
+      "title": "What you can do"
+    },
+    {
+      "start": 67.83,
+      "time": "1:07",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 84.7,
+      "time": "1:24",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_app_settings",
+      "mode": "R"
+    },
+    {
+      "name": "crm_update_crm_app_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Is security verification on?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-118.en.1080p.mp4",
+    "CRM-118.en.720p.mp4",
+    "CRM-118.en.480p.mp4",
+    "CRM-118.en.360p.mp4",
+    "CRM-118.en.srt",
+    "CRM-118.en.vtt",
+    "CRM-118.en.transcript.txt",
+    "CRM-118.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-118.en.1080p.mp4",
+      "bytes": 12699519
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-118.en.720p.mp4",
+      "bytes": 5871897
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-118.en.480p.mp4",
+      "bytes": 3239228
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-118.en.360p.mp4",
+      "bytes": 2063747
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The Security Verification switch was only pointed at, never pressed. It is a global security setting. It is Off on production today, and turning it Off is the only direction that opens a confirmation, so the dialog is described in the narration, not shown.",
+    "needs_decision: show the confirmation dialog live once the owner agrees to flip the switch back and forth on production."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T15:18:49.629Z",
+  "playlist_dir": "O-crm-mobile-app"
+}

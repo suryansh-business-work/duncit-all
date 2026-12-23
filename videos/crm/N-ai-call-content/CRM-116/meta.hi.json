@@ -1,0 +1,160 @@
+{
+  "id": "CRM-116",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "N",
+    "name": "AI कॉल कंटेंट"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "किसी भी live call से पहले असली lead के साथ call workflow जाँचिए।",
+  "covers": [
+    {
+      "topic": "Saved workflow पर Preview button",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "असली lead चुनिए",
+      "start": 54,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "Workflow जो live data पढ़ता है",
+      "start": 67.2,
+      "time": "1:07",
+      "seg": "s06"
+    },
+    {
+      "topic": "AI को मिलने वाले instructions",
+      "start": 80,
+      "time": "1:19",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: lead के लिए workflow preview",
+      "start": 96.4,
+      "time": "1:36",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 121.3,
+  "title": "असली लीड के साथ वर्कफ़्लो टेस्ट",
+  "description": "Preview दिखाता है कि एक असली lead के साथ call पर AI को क्या मिलेगा: workflow जो live data पढ़ता है और step-by-step लिखे हुए सटीक instructions। Lead चुनिए, Show preview दबाइए और पढ़िए। कोई call नहीं होती और कुछ नहीं बदलता।",
+  "labels": [
+    "CRM",
+    "AI calls",
+    "dynamic content",
+    "workflow",
+    "preview",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.79,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.94,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 36.69,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 96.06,
+      "time": "1:36",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 113.95,
+      "time": "1:53",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_call_workflow_preview",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Preview the Demo venue owner follow-up workflow for AuraPulse Studio.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-116.hi.1080p.mp4",
+    "CRM-116.hi.720p.mp4",
+    "CRM-116.hi.480p.mp4",
+    "CRM-116.hi.360p.mp4",
+    "CRM-116.hi.srt",
+    "CRM-116.hi.vtt",
+    "CRM-116.hi.transcript.txt",
+    "CRM-116.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-116.hi.1080p.mp4",
+      "bytes": 18847096
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-116.hi.720p.mp4",
+      "bytes": 8567972
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-116.hi.480p.mp4",
+      "bytes": 4710784
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-116.hi.360p.mp4",
+      "bytes": 2970557
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Preview is a read-only query: no call is placed and nothing is saved. The workflow shown is \"Demo - Venue owner follow-up\", created for these videos and kept switched off, so no real AI call uses it. The lead shown is a real venue lead already in the CRM; only its CRM profile is read."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T14:55:49.801Z",
+  "playlist_dir": "N-ai-call-content"
+}

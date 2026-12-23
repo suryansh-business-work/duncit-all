@@ -1,0 +1,22 @@
+डायनामिक फ़ील्ड: कस्टम फ़ील्ड जोड़ें
+CRM-103 · HI
+
+[0:05] यह क्या है
+New field CRM के lead forms में एक और सवाल जोड़ता है। यह मौजूदा fields की list के ऊपर एक छोटा form खोलता है।
+
+[0:15] यह क्यों है
+अलग-अलग teams को अलग details चाहिए, जैसे GST number, और custom field बिना किसी development के उसे जुटा लेता है।
+
+[0:24] कौन इस्तेमाल करता है
+CRM administrators और managers, जो lead forms को आकार देते हैं।
+
+[0:30] आप क्या कर सकते हैं
+Label ज़रूरी है, और form पर staff वही देखते हैं। Type तय करता है कि input किस तरह का हो: text, long text, number, yes or no, date, या select list। Placeholder box के अंदर का grey उदाहरण है, Default value उसे आपके लिए भर देती है, और Hint नीचे दी गई मार्गदर्शन की एक पंक्ति है।
+Applies to चुनता है कि कौन-से lead types यह field पूछें: venue, host, ecomm, creator या community। Required का मतलब है कि इसके बिना staff lead save नहीं कर सकते, और Active field को चालू करता है।
+चलिए एक भरते हैं: GST number नाम का field, और hint कि पंद्रह अक्षर का GSTIN लिखें। Save field उसे forms में जोड़ देता। हम उसकी जगह cancel करते हैं, इसलिए कुछ नहीं बदलता।
+
+[1:25] MCP से कैसे करें
+MCP में पूछिए: venues के लिए GST number नाम का text field जोड़ो। crm_crm_dynamic_fields मौजूदा fields की list देता है। crm_create_crm_dynamic_field label, type और वह कहाँ लागू है, इससे एक field जोड़ता है।
+
+[1:44] समापन
+अगले वीडियो में: fields का क्रम और edit। धन्यवाद।

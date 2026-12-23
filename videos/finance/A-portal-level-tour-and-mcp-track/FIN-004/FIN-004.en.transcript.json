@@ -1,0 +1,49 @@
+{
+  "id": "FIN-004",
+  "lang": "en",
+  "duration": 126.5,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.04,
+      "text": "Here is one question that managers ask all the time: where did this pod’s money go? Claude answers it in the same five rows that every Duncit screen shows."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.7,
+      "end": 28.5,
+      "text": "Why does it exist? You get the same numbers as the screens, without opening five pages, when a host, a venue or a founder asks you a question."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.16,
+      "end": 36.97,
+      "text": "Finance managers and analysts use it to answer host, venue and founder questions. It only reads."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.63,
+      "end": 90.06,
+      "text": "Type the prompt with the pod title. Claude calls pods_money_split and answers in five rows: host, venue, club admin, Duncit commission and fees, and government GST. It also says if the split is reconciled, which means the rows add up to what customers paid. Let us check it on the portal. Open Pod Finance and a pod. The same five rows are here: Host Earning, Venue Take, Club Admin Take, Duncit Commission and Fees, and Govt Charges, GST. GST is tax for the government, so it is never counted as Duncit revenue. Then ask for this month’s figures. Claude uses finance_finance_dashboard_stats, which gives the six cards of the Dashboard, so you can compare them as well."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 97.31,
+      "end": 116.38,
+      "text": "The prompt names the pod, asks for the five rows, and tells Claude to say if it is reconciled and never count GST as Duncit revenue. The tools are pods_money_split, finance_pod_finance_breakdown and finance_finance_dashboard_stats. All read only."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 118.06,
+      "end": 125.6,
+      "text": "Next, Finance MCP flagship 2: investigate a failed payment. Thanks for watching."
+    }
+  ]
+}

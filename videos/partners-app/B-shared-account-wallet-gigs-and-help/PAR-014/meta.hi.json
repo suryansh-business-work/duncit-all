@@ -1,0 +1,161 @@
+{
+  "id": "PAR-014",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "B",
+    "name": "साझा: अकाउंट, wallet, gigs और help"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Verification पेज के पहले cards: Identity document upload, Address, Email, Phone और WhatsApp codes, status chips और payouts से पहले admin approval क्यों ज़रूरी है।",
+  "covers": [
+    {
+      "topic": "What the Verification page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: payouts go only to verified people",
+      "start": 17.2,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: every partner before the first withdrawal",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Identity document upload",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "Address and Email",
+      "start": 47.9,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "Phone and WhatsApp codes",
+      "start": 59.1,
+      "time": "0:59",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: इस फीचर के लिए कोई tool नहीं",
+      "start": 70.5,
+      "time": "1:10",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 88.47,
+  "title": "Verification 1: identity, address, e-mail, phone",
+  "description": "Verification पेज के पहले cards: Identity document upload, Address, Email, Phone और WhatsApp codes, status chips और payouts से पहले admin approval क्यों ज़रूरी है।",
+  "labels": [
+    "Partners App",
+    "verification",
+    "identity",
+    "address",
+    "phone"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.93,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.96,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.85,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 70.25,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 83.57,
+      "time": "1:23",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [],
+  "mcp_sample_prompt": "इस फीचर के लिए कोई MCP tool नहीं",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-014.hi.1080p.mp4",
+    "PAR-014.hi.720p.mp4",
+    "PAR-014.hi.480p.mp4",
+    "PAR-014.hi.360p.mp4",
+    "PAR-014.hi.srt",
+    "PAR-014.hi.vtt",
+    "PAR-014.hi.transcript.txt",
+    "PAR-014.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-014.hi.1080p.mp4",
+      "bytes": 12275849
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-014.hi.720p.mp4",
+      "bytes": 5592623
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-014.hi.480p.mp4",
+      "bytes": 3174063
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-014.hi.360p.mp4",
+      "bytes": 2047363
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T15:11:29.298Z",
+  "playlist_dir": "B-shared-account-wallet-gigs-and-help"
+}

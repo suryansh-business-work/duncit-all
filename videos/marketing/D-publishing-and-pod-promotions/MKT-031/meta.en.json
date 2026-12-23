@@ -1,0 +1,165 @@
+{
+  "id": "MKT-031",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Publishing and Pod promotions"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "How a post goes from writer to approver: the editor turns on Needs approval, the post waits in Awaiting approval and on Approvals, and a manager edits, approves or rejects it with a note.",
+  "covers": [
+    {
+      "topic": "What the approval flow is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: nothing goes out unreviewed",
+      "start": 11.9,
+      "time": "0:11",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: editor writes, manager decides",
+      "start": 19,
+      "time": "0:18",
+      "seg": "s03"
+    },
+    {
+      "topic": "Editor: send for approval",
+      "start": 22.8,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "Manager: edit, approve or reject",
+      "start": 35.1,
+      "time": "0:35",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: posts awaiting approval",
+      "start": 50.7,
+      "time": "0:50",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 79.9,
+  "title": "Approval flow for editors and managers",
+  "description": "How a post goes from writer to approver: the editor turns on Needs approval, the post waits in Awaiting approval and on Approvals, and a manager edits, approves or rejects it with a note.",
+  "labels": [
+    "Marketing",
+    "approvals",
+    "editors",
+    "managers",
+    "workflow"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 11.63,
+      "time": "0:11",
+      "title": "Why it exists"
+    },
+    {
+      "start": 18.7,
+      "time": "0:18",
+      "title": "Who uses it"
+    },
+    {
+      "start": 22.47,
+      "time": "0:22",
+      "title": "What you can do"
+    },
+    {
+      "start": 50.36,
+      "time": "0:50",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 70.21,
+      "time": "1:10",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_scheduled_posts",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_update_scheduled_social_post",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List posts awaiting approval.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-031.en.1080p.mp4",
+    "MKT-031.en.720p.mp4",
+    "MKT-031.en.480p.mp4",
+    "MKT-031.en.360p.mp4",
+    "MKT-031.en.srt",
+    "MKT-031.en.vtt",
+    "MKT-031.en.transcript.txt",
+    "MKT-031.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-031.en.1080p.mp4",
+      "bytes": 10197845
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-031.en.720p.mp4",
+      "bytes": 4737255
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-031.en.480p.mp4",
+      "bytes": 2675277
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-031.en.360p.mp4",
+      "bytes": 1734832
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No post is waiting for approval on production and making one would write a post, so the hand-off (send for approval, approve, reject with a note) is explained over the empty Awaiting approval view and the Approvals page. The exact approve input of the MCP tool is unverified. Record with two staging posts if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T15:06:14.461Z",
+  "playlist_dir": "D-publishing-and-pod-promotions"
+}

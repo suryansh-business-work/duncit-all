@@ -1,13 +1,13 @@
 # MARKETING portal: master video index
 
-24 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+32 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal and MCP track | 6 | 6 |
 | B | Overview: Dashboard, Tasks, Approvals, Activity | 6 | 6 |
-| C | Social accounts and integrations | 12 | 15 |
-| D | Publishing and Pod promotions | 0 | 11 |
+| C | Social accounts and integrations | 15 | 15 |
+| D | Publishing and Pod promotions | 5 | 11 |
 | E | Direct Messages, Comments, Followers and DM Automation | 0 | 18 |
 | F | Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive | 0 | 22 |
 | G | Outreach and Automation | 0 | 4 |
@@ -46,6 +46,14 @@
 | MKT-022 | C | Mentions and Hashtags (Instagram) | Mentions और Hashtags (Instagram) | 1:34 | 1:36 |
 | MKT-023 | C | Manual Instagram tasks (add a story to a Highlight) | Manual Instagram tasks (Highlight में story जोड़ना) | 1:28 | 1:31 |
 | MKT-024 | C | Posts and Monitoring: synced posts, comments and AI sentiment | Posts और Monitoring: synced posts, comments और AI sentiment | 1:43 | 1:51 |
+| MKT-025 | C | Social Analytics: followers, engagement, best day and hour | Social Analytics: followers, engagement, best day और hour | 1:26 | 1:31 |
+| MKT-026 | C | Ideas: generate post ideas with AI | Ideas: AI से post ideas बनाएँ | 1:31 | 1:36 |
+| MKT-027 | C | Auto-replies: keyword DM, question and first-message rules | Auto-replies: keyword DM, question और first-message rules | 1:42 | 1:46 |
+| MKT-028 | D | The Social Calendar: views and filters | Social Calendar: views और filters | 1:33 | 1:37 |
+| MKT-029 | D | Create a post: composer, media rules and per-network checks | Post बनाएँ: composer, media rules और network checks | 1:37 | 1:40 |
+| MKT-030 | D | Schedule, publish now, save a draft or send for approval | Schedule, अभी publish, draft या approval के लिए भेजें | 1:41 | 1:46 |
+| MKT-031 | D | Approval flow for editors and managers | Editors और managers का approval flow | 1:19 | 1:20 |
+| MKT-032 | D | Bulk actions: select posts, labels, reschedule, drafts, delete | Bulk actions: posts चुनें, labels, reschedule, drafts, delete | 1:36 | 1:41 |
 
 ## What is covered where (all playlists)
 
@@ -200,3 +208,51 @@
 | The posts table and the post drawer | MKT-024 | 0:25 |
 | Monitoring: flagged comments | MKT-024 | 0:48 |
 | MCP: posts, comments and AI analysis | MKT-024 | 1:09 |
+| What Social Analytics is | MKT-025 | 0:05 |
+| Why: decide where and when to post | MKT-025 | 0:14 |
+| Who: weekly planning | MKT-025 | 0:22 |
+| The six KPIs | MKT-025 | 0:26 |
+| Charts, top posts, best day and hour | MKT-025 | 0:43 |
+| MCP: social analytics and insights | MKT-025 | 1:03 |
+| What Ideas is: an idea bank | MKT-026 | 0:05 |
+| Why: never start from a blank page | MKT-026 | 0:15 |
+| Who: content planning | MKT-026 | 0:21 |
+| Brief, networks, how many, Generate | MKT-026 | 0:25 |
+| New, Used, Dismissed and All | MKT-026 | 0:42 |
+| MCP: list, generate, status, delete | MKT-026 | 0:59 |
+| What auto-replies are | MKT-027 | 0:05 |
+| Why: instant answers to common asks | MKT-027 | 0:18 |
+| Who: managers | MKT-027 | 0:31 |
+| The rules table | MKT-027 | 0:34 |
+| New rule and trusted rules | MKT-027 | 0:53 |
+| MCP: rules, every change confirmed | MKT-027 | 1:11 |
+| What the Social Calendar is | MKT-028 | 0:05 |
+| Why: every post of every network in one place | MKT-028 | 0:17 |
+| Who: editors and managers | MKT-028 | 0:25 |
+| Network filter, Month, Week and Day | MKT-028 | 0:30 |
+| Queue, Awaiting approval, Drafts, Sent, Quality | MKT-028 | 0:45 |
+| MCP: calendar, scheduled posts, weekly goals | MKT-028 | 1:06 |
+| What the composer is | MKT-029 | 0:05 |
+| Why: each network has its own rules | MKT-029 | 0:12 |
+| Who: daily publishing | MKT-029 | 0:24 |
+| Accounts, text and media | MKT-029 | 0:27 |
+| Post type, time, labels and quality | MKT-029 | 0:45 |
+| MCP: drafts, uploads and media | MKT-029 | 1:07 |
+| The four ways to finish a post | MKT-030 | 0:05 |
+| Why: control timing and risk | MKT-030 | 0:14 |
+| Who may publish without approval | MKT-030 | 0:21 |
+| When, and the next free posting time | MKT-030 | 0:31 |
+| Save draft, Needs approval, Publish now, Schedule | MKT-030 | 0:44 |
+| MCP: times, schedule, publish, retry | MKT-030 | 1:08 |
+| What the approval flow is | MKT-031 | 0:05 |
+| Why: nothing goes out unreviewed | MKT-031 | 0:11 |
+| Who: editor writes, manager decides | MKT-031 | 0:18 |
+| Editor: send for approval | MKT-031 | 0:22 |
+| Manager: edit, approve or reject | MKT-031 | 0:35 |
+| MCP: posts awaiting approval | MKT-031 | 0:50 |
+| What bulk actions are | MKT-032 | 0:05 |
+| Why: one change touches many posts | MKT-032 | 0:12 |
+| Who: managers | MKT-032 | 0:22 |
+| Pick posts, the bulk bar appears | MKT-032 | 0:28 |
+| Labels, reschedule, drafts, quality, delete | MKT-032 | 0:39 |
+| MCP: bulk tools | MKT-032 | 1:01 |

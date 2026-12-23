@@ -1,0 +1,21 @@
+Reminders tab on a lead
+CRM-039 · EN
+
+[0:05] What it is
+The Reminders tab keeps dated to-dos for this lead. It is empty here, and says so.
+
+[0:12] Why it exists
+No follow-up is forgotten after a busy day.
+
+[0:16] Who uses it
+Sales people scheduling the next call or visit.
+
+[0:20] What you can do
+Add reminder asks for a date, a time and a note. We only point at it here, because saving a reminder would write to production.
+Each reminder can be edited, marked done or deleted. All reminders also appear on the Dashboard calendar, so the whole team sees what is due.
+
+[0:41] Do it with MCP
+With MCP, crm_crm_reminders lists them. Creating, updating and marking done write, and deleting asks you to confirm first.
+
+[0:53] Outro
+Next, manual logs. Thanks for watching.

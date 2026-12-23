@@ -1,0 +1,167 @@
+{
+  "id": "CRM-114",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "N",
+    "name": "AI call content"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Add and fill the steps of an AI call workflow.",
+  "covers": [
+    {
+      "topic": "Palette, canvas and side panel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "The six steps",
+      "start": 37.2,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "Add a Say step and fill it",
+      "start": 60.9,
+      "time": "1:00",
+      "seg": "s05"
+    },
+    {
+      "topic": "Ask, Read data and Action settings",
+      "start": 75.7,
+      "time": "1:15",
+      "seg": "s06"
+    },
+    {
+      "topic": "Fit View and saving",
+      "start": 103.3,
+      "time": "1:43",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: save a workflow",
+      "start": 121.7,
+      "time": "2:01",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 145.07,
+  "title": "Workflow builder (1/2): nodes and palette",
+  "description": "The workflow builder has a palette of steps, a canvas and a side panel. See the six steps you can add (Say, Ask, Read data, Condition, Action and End), add them with a button, fill in what each one needs in the side panel, and fit the whole drawing into view.",
+  "labels": [
+    "CRM",
+    "AI calls",
+    "dynamic content",
+    "workflow builder",
+    "nodes",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.45,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 30.53,
+      "time": "0:30",
+      "title": "Who uses it"
+    },
+    {
+      "start": 36.89,
+      "time": "0:36",
+      "title": "What you can do"
+    },
+    {
+      "start": 121.43,
+      "time": "2:01",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 137.59,
+      "time": "2:17",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_save_crm_call_workflow",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Save this workflow.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-114.en.1080p.mp4",
+    "CRM-114.en.720p.mp4",
+    "CRM-114.en.480p.mp4",
+    "CRM-114.en.360p.mp4",
+    "CRM-114.en.srt",
+    "CRM-114.en.vtt",
+    "CRM-114.en.transcript.txt",
+    "CRM-114.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-114.en.1080p.mp4",
+      "bytes": 18533877
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-114.en.720p.mp4",
+      "bytes": 8801079
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-114.en.480p.mp4",
+      "bytes": 4778538
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-114.en.360p.mp4",
+      "bytes": 3004620
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "Recorded on an unsaved new workflow: steps were added and typed into on the page only. Nothing was saved, so no new workflow was created by this recording. The MCP card shows the result of the real call that created the switched-off Demo workflow used in these videos.",
+    "Bug B-027: steps added with the palette buttons land below the visible canvas, so the video presses Fit View."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T18:32:31.557Z",
+  "playlist_dir": "N-ai-call-content"
+}

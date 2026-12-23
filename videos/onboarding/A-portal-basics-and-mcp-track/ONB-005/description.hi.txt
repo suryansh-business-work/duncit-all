@@ -1,0 +1,17 @@
+MCP फ्लैगशिप 2: होस्ट या वेन्यू के पास हमारे कौन पहले से हैं
+
+Strategic Onboarding एक prompt में: सही पता चुनना, किसी anchor के पास पहले से मौजूद CRM leads और onboarded partners ढूँढना, और shortlist सेव करना। आप Strategic Onboarding पेज और वे tools देखेंगे जो असिस्टेंट चलाता है, उनके read और write labels के साथ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:31 किस काम आता है
+0:37 आप क्या कर सकते हैं
+1:11 MCP से कैसे करें
+1:35 समापन
+
+MCP tools: strategic_list_anchors (सिर्फ़ पढ़ना), strategic_resolve_mapping_centre (बदलाव), strategic_find_nearby_records (बदलाव), strategic_get_mapping_results (सिर्फ़ पढ़ना), strategic_save_shortlist (बदलाव)
+सैंपल प्रॉम्प्ट: "For host 'Demo Host', find CRM leads and partners within 3 km, show the 5 nearest and save them as a shortlist."
+
+#Duncit #Onboarding #MCP #flagship #StrategicOnboarding #nearbymapping #shortlist

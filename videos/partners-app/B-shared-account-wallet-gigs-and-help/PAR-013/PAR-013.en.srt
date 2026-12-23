@@ -1,0 +1,77 @@
+1
+00:00:05,846 --> 00:00:10,676
+The lower half of the Wallet is your money
+trail: Withdrawals, Transactions and a
+
+2
+00:00:10,696 --> 00:00:12,521
+statement you can download.
+
+3
+00:00:13,316 --> 00:00:14,216
+Why?
+
+4
+00:00:14,691 --> 00:00:20,191
+You can match every rupee Duncit paid you
+against your bank, without asking support.
+
+5
+00:00:20,984 --> 00:00:26,146
+Partners use it at month end or at tax
+time, and when a payout looks late.
+
+6
+00:00:26,943 --> 00:00:31,123
+Withdrawals lists each request with
+amount, method and date,
+
+7
+00:00:31,143 --> 00:00:34,506
+and a status chip: pending,
+paid or failed.
+
+8
+00:00:35,181 --> 00:00:39,043
+Payout ids and bank references stay hidden
+in this video.
+
+9
+00:00:39,845 --> 00:00:45,287
+Transactions lists money in and money out:
+a payout for a pod adds to your balance,
+
+10
+00:00:45,308 --> 00:00:47,770
+and a withdrawal request takes it out.
+
+11
+00:00:48,562 --> 00:00:53,754
+At the top, Download statement asks for a
+date range and gives you one file with
+
+12
+00:00:53,774 --> 00:00:55,637
+every line for that period.
+
+13
+00:00:56,430 --> 00:00:59,405
+Ask: list my withdrawals this month.
+
+14
+00:01:00,080 --> 00:01:05,123
+The assistant calls finance my withdrawals
+and finance my wallet transactions,
+
+15
+00:01:05,143 --> 00:01:06,393
+which only read.
+
+16
+00:01:07,093 --> 00:01:10,768
+The statement file itself is downloaded in
+the console.
+
+17
+00:01:12,580 --> 00:01:14,018
+Thanks for watching.

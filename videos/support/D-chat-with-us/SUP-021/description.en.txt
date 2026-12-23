@@ -1,0 +1,17 @@
+Resolve and re-open a chat; feedback and transcript
+
+Closing the loop on a chat. You see the Resolved tab with its finished chats, what Resolve and Re-open do, the member rating panel, and the transcript options: download as text or Word, or email.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:22 Who uses it
+0:30 What you can do
+1:03 Do it with MCP
+1:24 Outro
+
+MCP tools: support_resolve_support_chat (writes), support_close_support_chat (writes), support_reopen_support_chat (writes), support_support_chat_transcript (read-only), support_email_support_chat_transcript (writes)
+Sample prompt: "Resolve chat <id> and show me its transcript. Reason: issue solved."
+
+#Duncit #Support #chat #resolve #reopen #feedback #transcript

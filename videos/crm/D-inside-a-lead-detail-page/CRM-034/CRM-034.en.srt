@@ -1,0 +1,64 @@
+1
+00:00:05,844 --> 00:00:10,062
+The Verification tab shows the
+verifications of the Duncit account that
+
+2
+00:00:10,082 --> 00:00:12,694
+matches this lead by phone or email.
+
+3
+00:00:13,498 --> 00:00:18,328
+You avoid a cold pitch to someone who is
+already on Duncit, and you can see what
+
+4
+00:00:18,348 --> 00:00:19,435
+they verified.
+
+5
+00:00:20,236 --> 00:00:22,899
+Sales people before they contact a lead.
+
+6
+00:00:23,696 --> 00:00:25,309
+Open Verification.
+
+7
+00:00:25,971 --> 00:00:30,896
+This lead matches no account,
+so the tab says there is nothing verified.
+
+8
+00:00:31,693 --> 00:00:37,273
+When there is a match, you see the
+account, its devices, last activity and
+
+9
+00:00:37,293 --> 00:00:39,443
+each verification with its date.
+
+10
+00:00:40,106 --> 00:00:42,331
+Compare it with Quality Score.
+
+11
+00:00:45,957 --> 00:00:52,274
+With MCP, users_crm_lead_verifications
+answers whether a lead is already a Duncit
+
+12
+00:00:52,294 --> 00:00:55,494
+user, and what that account has verified.
+
+13
+00:00:56,157 --> 00:00:57,457
+It only reads.
+
+14
+00:00:59,270 --> 00:01:01,195
+Next, the Survey tab.
+
+15
+00:01:01,857 --> 00:01:03,295
+Thanks for watching.

@@ -1,0 +1,21 @@
+External Surveys tab
+CRM-037 · EN
+
+[0:05] What it is
+The External Surveys tab lists answers this lead gave on Duncit surveys, using any of its contact emails, confirmed with a code.
+
+[0:15] Why it exists
+What a lead said on the website is matched to the right lead by email, so nothing is lost.
+
+[0:21] Who uses it
+Onboarding people reading what a lead already told Duncit.
+
+[0:26] What you can do
+Open the tab. Answers appear newest first, each with its survey. This lead has none yet, so the tab says so.
+Only answers confirmed with a code are shown, so you can trust that the email belongs to the person.
+
+[0:43] Do it with MCP
+With MCP, onboarding_crm_lead_external_surveys returns the same verified answers. It only reads.
+
+[0:53] Outro
+Next, the Website tab. Thanks for watching.

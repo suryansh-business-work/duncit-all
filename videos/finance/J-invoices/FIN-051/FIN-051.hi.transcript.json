@@ -1,0 +1,49 @@
+{
+  "id": "FIN-051",
+  "lang": "hi",
+  "duration": 123.72,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.29,
+      "text": "यह है Business Identity, Invoices का पहला पेज। यह हर tax invoice और हर इवेंट टिकट पर छपने वाली ब्रांडिंग और टेक्स्ट को कंट्रोल करता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.94,
+      "end": 32.17,
+      "text": "यह क्यों है? इनवॉइस एक कानूनी दस्तावेज़ है। बिज़नेस का नाम, पता और GSTIN हर एक पर एक जैसा होना चाहिए, इसलिए इन्हें एक बार, यहीं लिखा जाता है, और हर इनवॉइस इन्हें यहीं से पढ़ता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 32.83,
+      "end": 38.38,
+      "text": "Finance manager इसे बदलते हैं। Analyst इसे खोलकर पढ़ सकते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.04,
+      "end": 90.29,
+      "text": "बाईं ओर Business identity में कानूनी या बिज़नेस का नाम, पता, GSTIN और लोगो इमेज का लिंक है। उसके नीचे Invoice document में Document heading, Currency symbol और Invoice prefix है, जिससे हर इनवॉइस नंबर शुरू होता है। फिर Support email और phone, Terms and conditions, और Footer note। दाईं ओर live preview टाइप करते ही नमूना इनवॉइस फिर से बनाता है, इसलिए कुछ सेव करने से पहले आप नतीजा देख लेते हैं। आख़िर में नीचे का कार्ड Payment processing है, जिसमें dummy mode का स्विच है। यह तय करता है कि असली पैसा चार्ज होगा या नहीं। यह इनवॉइस का हिस्सा नहीं है, इसलिए हम इसे रिकॉर्डिंग में कभी नहीं छूते। ऊपर Save changes तभी दबाइए जब आपने preview पढ़ लिया हो।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 90.94,
+      "end": 115.02,
+      "text": "MCP से करने का तरीका: Claude से कहिए कि invoice identity पढ़े, और prefix व support email बताए। यह finance_finance_settings चलाता है, सिर्फ़ पढ़ने के लिए। बदलने के लिए finance_update_finance_settings है, जिसे आपकी हाँ चाहिए। वही एक tool payment mode स्विच भी रखता है, इसलिए यह पहले चेतावनी देता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 116.69,
+      "end": 122.82,
+      "text": "अगले वीडियो में वेन्यू, होस्ट और प्रोडक्ट इनवॉइस टेम्पलेट। धन्यवाद।"
+    }
+  ]
+}

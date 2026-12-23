@@ -1,0 +1,113 @@
+1
+00:00:05,851 --> 00:00:10,719
+The bottom of the composer has the four
+ways to finish a post: Save draft,
+
+2
+00:00:10,739 --> 00:00:13,738
+Needs approval, Publish now and Schedule.
+
+3
+00:00:14,529 --> 00:00:15,429
+Why?
+
+4
+00:00:15,904 --> 00:00:20,509
+You decide when a post goes out,
+and how much review it needs before it
+
+5
+00:00:20,529 --> 00:00:21,429
+does.
+
+6
+00:00:21,976 --> 00:00:27,339
+Super Admins, city admins and Marketing
+Managers may publish without approval.
+
+7
+00:00:28,001 --> 00:00:30,364
+Editors send their posts for approval.
+
+8
+00:00:31,163 --> 00:00:35,013
+When is needed to schedule,
+and a draft can keep a date too.
+
+9
+00:00:35,676 --> 00:00:40,531
+Use the next free posting time fills in
+the next slot from the calendar's posting
+
+10
+00:00:40,551 --> 00:00:43,288
+times, so posts spread out evenly.
+
+11
+00:00:44,085 --> 00:00:46,685
+Save draft keeps it to finish later.
+
+12
+00:00:47,348 --> 00:00:51,210
+Turn on Needs approval to park it until a
+manager decides.
+
+13
+00:00:51,860 --> 00:00:56,165
+Schedule sends it at its time,
+and Publish now sends it straight away
+
+14
+00:00:56,185 --> 00:00:57,560
+after a confirm.
+
+15
+00:00:58,223 --> 00:01:03,115
+Every one is checked by the Publishing
+Guard first, which refuses a post over the
+
+16
+00:01:03,135 --> 00:01:04,735
+limits and says why.
+
+17
+00:01:05,410 --> 00:01:07,735
+We do not press any of them here.
+
+18
+00:01:08,538 --> 00:01:13,826
+With MCP, ask: schedule this draft at the
+next free evening slot.
+
+19
+00:01:14,488 --> 00:01:17,881
+The assistant reads
+marketing_social_next_free_times and
+
+20
+00:01:17,901 --> 00:01:20,431
+marketing_social_suggested_times,
+then
+
+21
+00:01:20,451 --> 00:01:21,351
+marketing_update_scheduled_social_post.
+
+22
+00:01:23,976 --> 00:01:28,468
+marketing_share_scheduled_social_post_now
+asks you to confirm, and
+
+23
+00:01:28,488 --> 00:01:32,776
+marketing_retry_scheduled_social_post
+retries a failed post.
+
+24
+00:01:34,585 --> 00:01:37,935
+Next, Approval flow for editors and
+managers.
+
+25
+00:01:38,610 --> 00:01:40,048
+Thanks for watching.

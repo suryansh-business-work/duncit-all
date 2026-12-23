@@ -1,0 +1,17 @@
+Bank Verification: ₹1 चेक
+
+किसी को पैसा देने से पहले उसके बैंक अकाउंट या UPI ID पर एक रुपये का चेक भेजा जाता है, ताकि पता चले कि अकाउंट चलता है और नाम मिलता है। इस वीडियो में Bank Verification लिस्ट समझाई गई है: Checked on, For, Record, Holder name entered, Name at the bank, Method, Account और Result। Production पर लिस्ट ख़ाली है क्योंकि bank checks सेट नहीं हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:14 MCP से कैसे करें
+1:31 समापन
+
+MCP tools: finance_bank_checks_table (सिर्फ़ पढ़ना), finance_bank_check (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show the latest bank verifications and which failed."
+
+#Duncit #Finance #bankverification #Rs1check #payout #MCP

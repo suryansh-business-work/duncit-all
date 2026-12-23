@@ -1,0 +1,136 @@
+1
+00:00:05,855 --> 00:00:08,768
+A buyer paid, but did not get a booking.
+
+2
+00:00:09,430 --> 00:00:13,860
+Claude can work the failed payment queue
+with you, and end with a refund preview
+
+3
+00:00:13,880 --> 00:00:15,080
+that you approve.
+
+4
+00:00:15,871 --> 00:00:17,459
+Why does it exist?
+
+5
+00:00:18,121 --> 00:00:23,014
+Buyers who paid but did not book deserve a
+quick answer, and the answer must come
+
+6
+00:00:23,034 --> 00:00:25,209
+from evidence, not guesswork.
+
+7
+00:00:26,013 --> 00:00:28,551
+Finance managers work this queue.
+
+8
+00:00:29,226 --> 00:00:30,938
+Analysts can read it.
+
+9
+00:00:31,695 --> 00:00:34,895
+Ask for the failed payments of the last 7
+days.
+
+10
+00:00:35,558 --> 00:00:37,683
+Claude lists them with
+finance_failed_payments_table.
+
+11
+00:00:39,720 --> 00:00:43,887
+Pick the most recent one,
+and Claude reads the case and its events,
+
+12
+00:00:43,908 --> 00:00:47,020
+the order, the payment and the booking
+that failed.
+
+13
+00:00:47,683 --> 00:00:52,420
+Here on the screen is the same queue,
+and one case with its event timeline.
+
+14
+00:00:53,095 --> 00:00:56,533
+Then ask for the AI summary and the refund
+preview.
+
+15
+00:00:57,195 --> 00:01:00,070
+The preview only shows what would be
+refunded.
+
+16
+00:01:00,745 --> 00:01:03,208
+Claude stops there and asks you.
+
+17
+00:01:03,795 --> 00:01:07,233
+Do not say yes on camera,
+or in a test.
+
+18
+00:01:07,895 --> 00:01:12,863
+Only a finance manager can start the
+refund, and the server asks for a reason
+
+19
+00:01:12,883 --> 00:01:14,033
+and your yes.
+
+20
+00:01:14,832 --> 00:01:19,200
+The prompt asks to list,
+summarise, preview, and ask before
+
+21
+00:01:19,220 --> 00:01:20,120
+refunding.
+
+22
+00:01:20,732 --> 00:01:22,820
+Four tools read:
+finance_failed_payments_table,
+
+23
+00:01:24,095 --> 00:01:26,887
+finance_failed_payment,
+its events, and
+
+24
+00:01:26,907 --> 00:01:27,807
+finance_failed_payment_refund_preview.
+
+25
+00:01:30,182 --> 00:01:31,795
+Two write:
+finance_summarize_failed_payment,
+
+26
+00:01:33,357 --> 00:01:35,400
+which spends AI credit,
+and
+
+27
+00:01:35,420 --> 00:01:39,657
+finance_initiate_failed_payment_refund,
+which needs your yes.
+
+28
+00:01:41,470 --> 00:01:44,495
+That is the end of the Finance MCP track.
+
+29
+00:01:45,158 --> 00:01:47,683
+Next, the Finance Dashboard.
+
+30
+00:01:48,358 --> 00:01:49,795
+Thanks for watching.

@@ -1,0 +1,167 @@
+{
+  "id": "CRM-105",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "ईमेल टेम्पलेट"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "CRM email template ढूँढिए या नया शुरू कीजिए।",
+  "covers": [
+    {
+      "topic": "Email Templates पेज",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Search और table",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "Toolbar और Settings",
+      "start": 53,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "New template: किसके लिए",
+      "start": 70,
+      "time": "1:10",
+      "seg": "s06"
+    },
+    {
+      "topic": "Template edit और delete",
+      "start": 86.8,
+      "time": "1:26",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: templates की list और create",
+      "start": 102.6,
+      "time": "1:42",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 133.67,
+  "title": "ईमेल टेम्पलेट: लिस्ट और क्रिएट",
+  "description": "Email Templates पेज हर CRM outreach template को search, filters और Active status के साथ दिखाता है, और दो click में नया template शुरू करता है: चुनिए वह किसके लिए है, फिर Create। Settings brand images, theme और AI instructions खोलता है।",
+  "labels": [
+    "CRM",
+    "email templates",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.51,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29.31,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 37.16,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 102.25,
+      "time": "1:42",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 127.22,
+      "time": "2:07",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_email_templates_table",
+      "mode": "R"
+    },
+    {
+      "name": "crm_create_crm_email_template",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Create a static template named Intro.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-105.hi.1080p.mp4",
+    "CRM-105.hi.720p.mp4",
+    "CRM-105.hi.480p.mp4",
+    "CRM-105.hi.360p.mp4",
+    "CRM-105.hi.srt",
+    "CRM-105.hi.vtt",
+    "CRM-105.hi.transcript.txt",
+    "CRM-105.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-105.hi.1080p.mp4",
+      "bytes": 11784532
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-105.hi.720p.mp4",
+      "bytes": 5977136
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-105.hi.480p.mp4",
+      "bytes": 3619602
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-105.hi.360p.mp4",
+      "bytes": 2408288
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal. Nothing was dialled, sent or paid: buttons that would call or message a real person are only pointed at. MCP tool names were checked against the live tool list.",
+    "The list shows one template, \"Demo - Venue welcome\", created for these videos and kept switched off (Inactive). In the New template dialog the options were only pointed at and Cancel was pressed: nothing was created. The edit and delete icons were only pointed at."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:55:24.686Z",
+  "playlist_dir": "M-email-templates"
+}

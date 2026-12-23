@@ -1,0 +1,17 @@
+MCP flagship 1: the whole review queue in one prompt
+
+One prompt lists every host, venue and brand waiting for review plus the open meeting requests, the same numbers the Dashboard shows. You see the Pending review tile, the Hosts and Venues lists the assistant reads, and the prompt with the tools it calls.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:27 What it is used for
+0:33 What you can do
+1:05 Do it with MCP
+1:31 Outro
+
+MCP tools: hosts_hosts_table (read-only), venues_venues_table (read-only), partner_brand_ecomm_brands_table (read-only), onboarding_onboarding_meetings_table (read-only), hosts_approve_host (writes)
+Sample prompt: "List every host, venue and brand waiting for review, oldest first, plus open meeting requests. Do not approve anything."
+
+#Duncit #Onboarding #MCP #flagship #reviewqueue #hostshoststable #prompt

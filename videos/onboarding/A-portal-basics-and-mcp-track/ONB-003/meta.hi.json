@@ -1,0 +1,170 @@
+{
+  "id": "ONB-003",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "A",
+    "name": "पोर्टल बेसिक्स और MCP ट्रैक"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "हर MCP tool call server पर वही safety rules पार करती है। आप Tools list देखेंगे, जिसमें Read, Write और Destructive risk labels और confirmation वाला column है, write switch और injection guard वाली settings, और हर write के reason वाला activity log।",
+  "covers": [
+    {
+      "topic": "Tools page: risk and confirmation columns",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: server enforces; Read, Write, Destructive",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who needs to know",
+      "start": 35.6,
+      "time": "0:35",
+      "seg": "s03"
+    },
+    {
+      "topic": "Reason, confirmation, field errors and limits",
+      "start": 42.7,
+      "time": "0:42",
+      "seg": "s04"
+    },
+    {
+      "topic": "Settings: write switch and injection guard; Activity log with reasons",
+      "start": 70.8,
+      "time": "1:10",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+      "start": 88.6,
+      "time": "1:28",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 119.7,
+  "title": "MCP सुरक्षा: परमिशन, कारण और कन्फर्मेशन",
+  "description": "हर MCP tool call server पर वही safety rules पार करती है। आप Tools list देखेंगे, जिसमें Read, Write और Destructive risk labels और confirmation वाला column है, write switch और injection guard वाली settings, और हर write के reason वाला activity log।",
+  "labels": [
+    "Onboarding",
+    "MCP",
+    "safety",
+    "permissions",
+    "confirmation",
+    "reason"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 22.92,
+      "time": "0:22",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 35.34,
+      "time": "0:35",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 42.38,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 88.28,
+      "time": "1:28",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 114.81,
+      "time": "1:54",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_describe_tool",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_my_usage",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_audit_tools",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Describe hosts_reject_host: what does it need before it runs? Do not run it.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ONB-003.hi.1080p.mp4",
+    "ONB-003.hi.720p.mp4",
+    "ONB-003.hi.480p.mp4",
+    "ONB-003.hi.360p.mp4",
+    "ONB-003.hi.srt",
+    "ONB-003.hi.vtt",
+    "ONB-003.hi.transcript.txt",
+    "ONB-003.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-003.hi.1080p.mp4",
+      "bytes": 20512788
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-003.hi.720p.mp4",
+      "bytes": 9349663
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-003.hi.480p.mp4",
+      "bytes": 5079678
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-003.hi.360p.mp4",
+      "bytes": 3179750
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T14:30:44.987Z",
+  "playlist_dir": "A-portal-basics-and-mcp-track",
+  "needs_decision": "No Onboarding write was run, no host was rejected: the rule that a destructive tool refuses without a confirmation is described and shown in the Tools list, not triggered on a real applicant."
+}

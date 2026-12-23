@@ -1,0 +1,172 @@
+{
+  "id": "CRM-039",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "लीड के अंदर (डिटेल पेज)"
+  },
+  "order": 26,
+  "language": "hi",
+  "summary": "लीड पर रिमाइंडर कैसे काम करते हैं, और MCP tool।",
+  "covers": [
+    {
+      "topic": "Reminders टैब",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Add reminder",
+      "start": 21.9,
+      "time": "0:21",
+      "seg": "s04"
+    },
+    {
+      "topic": "रिमाइंडर और डैशबोर्ड",
+      "start": 32.7,
+      "time": "0:32",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: रिमाइंडर",
+      "start": 44.5,
+      "time": "0:44",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 62.03,
+  "title": "लीड का रिमाइंडर टैब",
+  "description": "एक लीड पर रखे तारीख वाले to-do; वे डैशबोर्ड कैलेंडर पर भी दिखते हैं। Add reminder पर सिर्फ़ इशारा किया गया है।",
+  "labels": [
+    "CRM",
+    "Reminders",
+    "follow-up",
+    "calendar",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.3,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 17.3,
+      "time": "0:17",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 21.56,
+      "time": "0:21",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 44.23,
+      "time": "0:44",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 56.5,
+      "time": "0:56",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_reminders",
+      "mode": "R"
+    },
+    {
+      "name": "crm_create_crm_reminder",
+      "mode": "W"
+    },
+    {
+      "name": "crm_update_crm_reminder",
+      "mode": "W"
+    },
+    {
+      "name": "crm_toggle_crm_reminder_done",
+      "mode": "W"
+    },
+    {
+      "name": "crm_delete_crm_reminder",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Remind me to call this lead on Friday at 11am.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-039.hi.1080p.mp4",
+    "CRM-039.hi.720p.mp4",
+    "CRM-039.hi.480p.mp4",
+    "CRM-039.hi.360p.mp4",
+    "CRM-039.hi.srt",
+    "CRM-039.hi.vtt",
+    "CRM-039.hi.transcript.txt",
+    "CRM-039.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-039.hi.1080p.mp4",
+      "bytes": 9996693
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-039.hi.720p.mp4",
+      "bytes": 4376155
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-039.hi.480p.mp4",
+      "bytes": 2360879
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-039.hi.360p.mp4",
+      "bytes": 1516325
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0: anchor \"lead\" not found in the hi narration",
+      "s04#0: anchor \"Reminders\" not found in the hi narration",
+      "s05#0: anchor \"Quality Score\" not found in the hi narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T17:36:14.615Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

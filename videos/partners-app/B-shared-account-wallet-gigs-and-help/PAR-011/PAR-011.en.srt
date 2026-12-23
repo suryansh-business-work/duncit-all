@@ -1,0 +1,114 @@
+1
+00:00:05,856 --> 00:00:09,419
+Earn with Duncit is the way into every
+partner role.
+
+2
+00:00:10,081 --> 00:00:14,311
+It shows five cards: hosting a pod,
+registering your venue,
+
+3
+00:00:14,331 --> 00:00:18,781
+listing your product, managing a club and
+working as a freelancer.
+
+4
+00:00:19,584 --> 00:00:20,484
+Why?
+
+5
+00:00:20,959 --> 00:00:25,664
+Applying and tracking each role in one
+place means nobody needs to ask support
+
+6
+00:00:25,684 --> 00:00:26,734
+how to join.
+
+7
+00:00:27,532 --> 00:00:30,745
+Anyone with no partner role lands here
+first.
+
+8
+00:00:31,407 --> 00:00:36,600
+Partners also come back to add a second
+role, like a host who wants to register a
+
+9
+00:00:36,620 --> 00:00:37,520
+venue.
+
+10
+00:00:38,081 --> 00:00:39,944
+Each card shows its state.
+
+11
+00:00:40,606 --> 00:00:45,611
+Already enabled means you hold that role,
+and a button offers the next step,
+
+12
+00:00:45,631 --> 00:00:48,106
+like Ready to register another venue.
+
+13
+00:00:48,768 --> 00:00:53,223
+A role you do not hold shows apply,
+and while it is reviewed the card says
+
+14
+00:00:53,244 --> 00:00:54,143
+pending.
+
+15
+00:00:54,765 --> 00:00:59,795
+Listing your product makes you a Partner
+Brand on partners-app, not a seller on the
+
+16
+00:00:59,815 --> 00:01:00,978
+Duncit store.
+
+17
+00:01:01,640 --> 00:01:07,045
+Managing a club opens Club Admin Studio,
+and As a freelancer opens the gig jobs
+
+18
+00:01:07,065 --> 00:01:07,965
+board.
+
+19
+00:01:08,469 --> 00:01:13,486
+Be a Host in the sidebar opens the host
+journey: the steps, the survey on the
+
+20
+00:01:13,506 --> 00:01:18,006
+Duncit app and an onboarding meeting you
+pick, reschedule or cancel.
+
+21
+00:01:18,803 --> 00:01:22,365
+Ask: what is the status of my host
+application?
+
+22
+00:01:23,028 --> 00:01:28,041
+The assistant calls hosts my host request
+and hosts my host requests,
+
+23
+00:01:28,116 --> 00:01:29,465
+which only read.
+
+24
+00:01:30,140 --> 00:01:34,378
+The application itself is made through the
+survey, not through chat.
+
+25
+00:01:36,188 --> 00:01:37,626
+Thanks for watching.

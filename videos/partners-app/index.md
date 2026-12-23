@@ -1,10 +1,11 @@
 # PARTNERS-APP portal: master video index
 
-9 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+15 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal tour and MCP track | 9 | - |
+| B | Shared: account, wallet, gigs and help | 6 | - |
 
 ## All videos
 
@@ -19,6 +20,12 @@
 | PAR-007 | A | MCP safety: permissions, reason and confirmation | MCP safety: permission, reason और confirmation | 1:50 | 1:59 |
 | PAR-008 | A | Flagship prompt: venue owner morning brief | Flagship prompt: venue owner का सुबह का brief | 1:23 | 1:23 |
 | PAR-009 | A | Flagship prompt: brand orders and returns desk | Flagship prompt: brand के orders और returns | 1:32 | 1:38 |
+| PAR-010 | B | Your profile and security | आपकी profile और security | 1:31 | 1:35 |
+| PAR-011 | B | Earn with Duncit: the five ways in | Earn with Duncit: कमाने के पाँच तरीके | 1:40 | 1:46 |
+| PAR-012 | B | Wallet: balance, payout cycle and withdrawal | Wallet: balance, payout cycle और withdrawal | 1:31 | 1:36 |
+| PAR-013 | B | Wallet: statement, withdrawals and transactions | Wallet: statement, withdrawals और transactions | 1:17 | 1:22 |
+| PAR-014 | B | Verification 1: identity, address, e-mail, phone | Verification 1: identity, address, e-mail, phone | 1:25 | 1:28 |
+| PAR-015 | B | Verification 2: Aadhaar, PAN and bank or UPI | Verification 2: Aadhaar, PAN और bank या UPI | 1:22 | 1:27 |
 
 ## What is covered where (all playlists)
 
@@ -81,3 +88,45 @@
 | Brand Orders | PAR-009 | 0:35 |
 | Product Returns | PAR-009 | 0:51 |
 | MCP: partner_brand_brand_product_orders_table, partner_brand_pod_shop_returns_table, partner_brand_approve_pod_shop_return | PAR-009 | 1:06 |
+| What the Profile page is | PAR-010 | 0:05 |
+| Why: safe sign-in and the right messages | PAR-010 | 0:16 |
+| Who: every partner, once | PAR-010 | 0:26 |
+| Profile: edit, private switch, access roles | PAR-010 | 0:32 |
+| Security and Login activity | PAR-010 | 0:47 |
+| Notifications by email and WhatsApp | PAR-010 | 0:59 |
+| MCP: no tool for this feature | PAR-010 | 1:13 |
+| What Earn with Duncit is | PAR-011 | 0:05 |
+| Why: apply and track in one place | PAR-011 | 0:19 |
+| Who: newcomers and partners adding a role | PAR-011 | 0:27 |
+| Card states: enabled, apply, pending | PAR-011 | 0:38 |
+| Brand, club and freelancer cards | PAR-011 | 0:54 |
+| Be a Host: steps and onboarding meeting | PAR-011 | 1:08 |
+| MCP: hosts_my_host_request, hosts_my_host_requests | PAR-011 | 1:18 |
+| What the Wallet is | PAR-012 | 0:05 |
+| Why: earnings wait here | PAR-012 | 0:15 |
+| Who: every earning partner | PAR-012 | 0:23 |
+| Balance card and the withdrawal minimum | PAR-012 | 0:28 |
+| Payout cycle | PAR-012 | 0:38 |
+| Withdraw to a verified account | PAR-012 | 0:49 |
+| MCP: finance_my_wallet, finance_request_withdrawal, finance_set_my_payout_cycle | PAR-012 | 1:05 |
+| What the money trail is | PAR-013 | 0:05 |
+| Why: reconcile what Duncit paid | PAR-013 | 0:13 |
+| Who: month end and tax time | PAR-013 | 0:20 |
+| Withdrawals and their status | PAR-013 | 0:26 |
+| Transactions: money in and out | PAR-013 | 0:39 |
+| Download a statement for a date range | PAR-013 | 0:48 |
+| MCP: finance_my_wallet_transactions, finance_my_withdrawals | PAR-013 | 0:56 |
+| What the Verification page is | PAR-014 | 0:05 |
+| Why: payouts go only to verified people | PAR-014 | 0:15 |
+| Who: every partner before the first withdrawal | PAR-014 | 0:25 |
+| Identity document upload | PAR-014 | 0:32 |
+| Address and Email | PAR-014 | 0:45 |
+| Phone and WhatsApp codes | PAR-014 | 0:55 |
+| MCP: no tool for this feature | PAR-014 | 1:07 |
+| What the KYC cards are | PAR-015 | 0:05 |
+| Why: rules for payouts | PAR-015 | 0:13 |
+| Who: partners who withdraw | PAR-015 | 0:23 |
+| Aadhaar | PAR-015 | 0:32 |
+| PAN | PAR-015 | 0:43 |
+| Bank or UPI and the one-rupee check | PAR-015 | 0:48 |
+| MCP: no tool for this feature | PAR-015 | 1:06 |

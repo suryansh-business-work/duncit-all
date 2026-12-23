@@ -39,6 +39,8 @@ const SHARED_MWEB_PREFIXES = [
   'mweb.common.back',
   'mweb.common.continue',
   'mweb.surveyOnboarding.okay',
+  // The Learning page's player — play, subtitles, speed, audio language — in mWeb's words.
+  'mweb.tutorials.',
 ];
 
 const sharedMwebCopy = Object.fromEntries(

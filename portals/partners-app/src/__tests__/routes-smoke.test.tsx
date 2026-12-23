@@ -127,6 +127,8 @@ const ROUTES = [
   '/support',
   '/policies',
   '/policies/smoke-id',
+  '/learning',
+  '/mcp',
 ];
 
 /** `link` swaps what answers the page: nothing, or the schema-shaped mock. */

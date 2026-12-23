@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import AppShell from './AppShell';
 import { partnerUser, renderWithProviders } from '../__tests__/render';
@@ -27,6 +27,7 @@ interface ShellStubProps {
   searchItems?: { to: string }[];
   rankSearch?: (items: { to: string }[], query: string) => { to: string }[];
   sidebarHeader: ReactNode;
+  headerActions?: ReactNode;
   user?: DuncitUser;
   loading: boolean;
   profileTo: string;
@@ -35,11 +36,12 @@ interface ShellStubProps {
 }
 
 /** The shared chrome has its own suite; this adapter decides what it is handed. */
-function ShellStub({ nav, searchItems = [], rankSearch, sidebarHeader, user, loading, profileTo, onLogout, children }: Readonly<ShellStubProps>) {
+function ShellStub({ nav, searchItems = [], rankSearch, sidebarHeader, headerActions, user, loading, profileTo, onLogout, children }: Readonly<ShellStubProps>) {
   return (
     <div data-testid="shell" data-loading={loading} data-profile={profileTo}>
       <p data-testid="shell-user">{user?.full_name ?? 'nobody'}</p>
       <div data-testid="sidebar-header">{sidebarHeader}</div>
+      <div data-testid="header-actions">{headerActions}</div>
       <ul>
         {navRoutes(nav).map((to) => (
           <li key={to}>{to}</li>
@@ -110,6 +112,24 @@ describe('AppShell', () => {
     await screen.findByTestId('shell');
     expect(screen.queryByTestId('studio-switcher')).toBeNull();
     expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toContain('/be-a-host');
+  });
+
+  it('puts the Learning button in the header, which opens the Learning page', async () => {
+    mount(partnerUser({ roles: ['USER', 'HOST'] }), '/host/options');
+    const header = await screen.findByTestId('header-actions');
+    fireEvent.click(await within(header).findByRole('button', { name: 'Learning videos' }));
+    await waitFor(() => expect(screen.getByTestId('location').textContent).toBe('/learning'));
+  });
+
+  it('adds no header button while nobody is signed in', async () => {
+    mount(null);
+    expect((await screen.findByTestId('header-actions')).childElementCount).toBe(0);
+  });
+
+  it('lists MCP in the sidebar for every partner', async () => {
+    mount(partnerUser({ roles: ['USER', 'VENUE_OWNER'] }), '/venues/options');
+    await screen.findByTestId('shell');
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toContain('/mcp');
   });
 
   it('signs out: drops the token and returns to the login page', async () => {

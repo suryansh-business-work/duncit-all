@@ -16,4 +16,8 @@ export const urlConfigs = {
   get mwebUrl(): string {
     return productDomain('mweb_url', environmentUrl({ graphqlUrl, isDevelopment, dev: 'http://localhost:2003', prod: 'https://mweb.duncit.com' }));
   },
+  /** duncit.com (Tech › Product Domains), where the venue plans are listed; else this environment's built-in address. */
+  get mainSiteUrl(): string {
+    return productDomain('main_site_url', environmentUrl({ graphqlUrl, isDevelopment, dev: 'http://localhost:2000', prod: 'https://duncit.com' }));
+  },
 };

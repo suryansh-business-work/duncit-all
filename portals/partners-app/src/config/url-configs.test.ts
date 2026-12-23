@@ -22,6 +22,7 @@ describe('urlConfigs', () => {
       isDevelopment: true,
       graphqlUrl: 'http://localhost:2001/graphql',
       mwebUrl: 'http://localhost:2003',
+      mainSiteUrl: 'http://localhost:2000',
     });
   });
 
@@ -31,6 +32,7 @@ describe('urlConfigs', () => {
       isDevelopment: false,
       graphqlUrl: 'https://server.duncit.com/graphql',
       mwebUrl: 'https://mweb.duncit.com',
+      mainSiteUrl: 'https://duncit.com',
     });
   });
 
@@ -38,11 +40,14 @@ describe('urlConfigs', () => {
     const { urlConfigs } = await load({ dev: false, graphqlUrl: 'https://staging.server.duncit.com/graphql' });
     expect(urlConfigs.graphqlUrl).toBe('https://staging.server.duncit.com/graphql');
     expect(urlConfigs.mwebUrl).toBe('https://staging.mweb.duncit.com');
+    expect(urlConfigs.mainSiteUrl).toBe('https://staging.duncit.com');
   });
 
   it('uses the mWeb address the Tech portal answered with, read when the link is built', async () => {
     const { urlConfigs, setProductDomains } = await load({ dev: false });
     setProductDomains({ mweb_url: 'https://app.duncit.in/' });
     expect(urlConfigs.mwebUrl).toBe('https://app.duncit.in');
+    setProductDomains({ main_site_url: 'https://www.duncit.in/' });
+    expect(urlConfigs.mainSiteUrl).toBe('https://www.duncit.in');
   });
 });

@@ -1162,6 +1162,93 @@ export const PARTNERS_BUNDLE: NestedCatalogue = {
     // Venues console render too.
     // The Food Menu page's copy is the shared `venueFoodOwner.menu.*` too.
 
+    // The header's Learning button and its page: each studio's how-to videos.
+    // The player's own words (play, subtitles, speed, audio) are mWeb's `mweb.tutorials.*`.
+    learning: {
+      headerButton: 'Learning videos',
+      title: 'Learning',
+      subtitle: 'Short videos that show you how your studio works.',
+      studiosLabel: 'Studios',
+      playlistLabel: 'Videos',
+      progress: '{done} done, {remaining} left',
+      nowPlaying: 'Now playing',
+      loading: 'Loading videos',
+      empty: 'Videos for this studio are coming soon.',
+      noStudio: 'Learning videos show up here once you run a studio on Duncit.',
+      showMore: 'Show more videos',
+    },
+
+    // The MCP page: connect Claude or ChatGPT to the studios a partner runs.
+    mcp: {
+      nav: 'MCP',
+      navHint: 'Use Claude or ChatGPT with your studio',
+      title: 'MCP',
+      subtitle: 'Manage your studio from Claude or ChatGPT.',
+      introTitle: 'What is MCP?',
+      intro:
+        'MCP connects an AI assistant like Claude or ChatGPT to your Duncit studio. Ask it in plain words to check or update your venues, pods, clubs or products. It can only see and change what you can in this app.',
+      safetyTitle: 'How it stays safe',
+      safetyReason: 'Every change it makes needs a reason, saved in your activity log.',
+      safetyConfirm: 'It asks you first before anything that moves money or deletes something.',
+      safetyRevoke: 'You can disconnect it any time from mcp.duncit.com.',
+      toolCount: '{count} tools',
+      snippetChat: 'Claude or ChatGPT: add a custom connector with this URL',
+      snippetClaudeCode: 'Claude Code',
+      snippetJson: 'Config file (JSON)',
+      copy: 'Copy: {name}',
+      copied: 'Copied',
+      copyFailed: "Couldn't copy. Select the text and copy it yourself.",
+      manageTitle: 'What you can manage',
+      promptsTitle: 'Try asking',
+      lockedPlan: 'Venue MCP comes with the AI Smart Plus plan.',
+      seePlans: 'See plans',
+      lockedFlag: 'Coming soon. We will switch it on for you shortly.',
+      loading: 'Loading your MCP connections',
+      empty: 'MCP opens up once you run a studio on Duncit.',
+      loadFailed: "We couldn't load your MCP connections.",
+      retry: 'Try again',
+      venue: {
+        title: 'Venue MCP',
+        manageVenues: 'Your venues, their timings, fees and settings',
+        manageRequests: 'Workshop and event requests, and pod requests from hosts',
+        managePods: 'Pods at your venue and their bookings',
+        manageFood: 'Food menu, orders and coupons',
+        promptRequests: 'Which requests at my venue are still waiting for my answer?',
+        promptPods: 'What pods are happening at my venue this weekend?',
+        promptEarnings: 'How much did my venue earn last month?',
+      },
+      host: {
+        title: 'Host MCP',
+        managePods: 'Your pods, including drafts',
+        manageRequests: 'Pod requests with venues, and change requests',
+        manageProfile: 'Your host profile and categories',
+        manageEarnings: 'Your earnings and payouts',
+        promptDraft: 'Draft a pottery workshop for Saturday at 5 pm.',
+        promptSeats: 'Which of my pods this week still have seats?',
+        promptEarnings: 'Show my earnings for this month.',
+      },
+      club: {
+        title: 'Club Admin MCP',
+        manageClubs: 'Your clubs and their details',
+        managePods: 'Club pods and auto pods',
+        manageHosts: 'Hosts in your clubs',
+        manageRequests: 'Change requests waiting for you',
+        promptPods: 'List the pods in my clubs this weekend.',
+        promptRequests: 'Which change requests need my answer?',
+        promptJoins: "How many people joined my clubs' pods last month?",
+      },
+      brand: {
+        title: 'Brand MCP',
+        manageBrands: 'Your brands and their settings',
+        manageProducts: 'Product listings and stock',
+        manageOrders: 'Orders, returns and refunds',
+        manageWarehouses: 'Warehouses',
+        promptOrders: 'Which orders are waiting to ship?',
+        promptStock: 'Show my products that are out of stock.',
+        promptReturns: 'List the returns opened this week.',
+      },
+    },
+
     walletPage: {
       // The three validation sentences moved to the shared `withdraw.*`
       // namespace with the rules themselves (@duncit/forms/schemas); these are

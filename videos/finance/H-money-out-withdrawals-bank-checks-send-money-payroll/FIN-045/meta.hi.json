@@ -1,0 +1,155 @@
+{
+  "id": "FIN-045",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out: विदड्रॉल, बैंक चेक, सेंड मनी, पेरोल"
+  },
+  "order": 9,
+  "language": "hi",
+  "summary": "Send Money Logs हर manual भुगतान दिखाता है: किसे मिला, कितना और क्यों, किसने भेजा और अप्रूव किया, और बैंक में स्थिति क्या है। इस वीडियो में कॉलम और Review एक्शन समझाए गए हैं। Production पर लॉग ख़ाली है क्योंकि Send Money से अभी तक कुछ भेजा नहीं गया।",
+  "covers": [
+    {
+      "topic": "मैन्युअल भुगतानों का रिकॉर्ड",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "मैन्युअल भुगतान का हिसाब क्यों",
+      "start": 16.6,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance और ऑडिटर",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "कॉलम और स्टेटस",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_payout_audit_table",
+      "start": 68.7,
+      "time": "1:08",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 89.93,
+  "title": "Send Money Logs: स्टेटस और रिट्राई",
+  "description": "Send Money Logs हर manual भुगतान दिखाता है: किसे मिला, कितना और क्यों, किसने भेजा और अप्रूव किया, और बैंक में स्थिति क्या है। इस वीडियो में कॉलम और Review एक्शन समझाए गए हैं। Production पर लॉग ख़ाली है क्योंकि Send Money से अभी तक कुछ भेजा नहीं गया।",
+  "labels": [
+    "Finance",
+    "send money logs",
+    "status",
+    "retry",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.32,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 26.6,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 31.17,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 68.4,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 82.46,
+      "time": "1:22",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payout_audit_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show manual payments sent this month with their bank status.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-045.hi.1080p.mp4",
+    "FIN-045.hi.720p.mp4",
+    "FIN-045.hi.480p.mp4",
+    "FIN-045.hi.360p.mp4",
+    "FIN-045.hi.srt",
+    "FIN-045.hi.vtt",
+    "FIN-045.hi.transcript.txt",
+    "FIN-045.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-045.hi.1080p.mp4",
+      "bytes": 8975530
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-045.hi.720p.mp4",
+      "bytes": 4450366
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-045.hi.480p.mp4",
+      "bytes": 2614046
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-045.hi.360p.mp4",
+      "bytes": 1725358
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The log is empty on production (nothing has been sent from Send Money), so only the empty state and the columns are shown; rows, statuses and the retry for a failed send are explained by voice.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T04:18:36.462Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

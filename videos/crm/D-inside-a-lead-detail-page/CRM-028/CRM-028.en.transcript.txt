@@ -1,0 +1,21 @@
+Lead detail page: hero, tiles and tabs
+CRM-028 · EN
+
+[0:05] What it is
+This is the page of one lead. The top card shows the name, stage and quality ring, with Call, WhatsApp, Email, Ask AI and Edit. Tiles below show capacity, services, expected charges and the next follow-up.
+
+[0:23] Why it exists
+Every fact, call and note about a lead sits on one screen, so nobody hunts through lists.
+
+[0:30] Who uses it
+Sales people open it before and after every call.
+
+[0:34] What you can do
+Below the tiles is the tab bar: Quality Score, Nearby, Strategic Network, Contacts and more. Each tab is one topic of the lead.
+The chosen tab is written in the address, so you can bookmark it or share the link with a teammate. Use Search tabs when the bar is long.
+
+[0:57] Do it with MCP
+With MCP, ask for a summary of a lead. The assistant reads it with crm_venue_lead, or crm_host_lead for a host, and answers with the stage, priority and next follow-up.
+
+[1:12] Outro
+Next, how to change a lead stage safely. Thanks for watching.

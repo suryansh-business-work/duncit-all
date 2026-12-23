@@ -1,0 +1,49 @@
+{
+  "id": "FIN-045",
+  "lang": "en",
+  "duration": 86.51,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.44,
+      "text": "This is Send Money Logs. Every manual payment appears here: who received it, how much, why, who sent it and who approved it."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.09,
+      "end": 25.63,
+      "text": "Why does it exist? A payment made by hand is the easiest to forget. The log keeps it next to its reason and its approver."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.3,
+      "end": 30.14,
+      "text": "Finance managers, analysts and auditors read it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.79,
+      "end": 65.63,
+      "text": "Date and time, Recipient, Amount, Payment category and Reason say what was paid. Sent by and Approved by say who is responsible. Status shows where the bank stands, such as Processing, Paid or Failed. Razorpay payout and Bank reference give the references. A Review action on a row opens its detail, and for a failed payment, lets a finance manager retry it. Today the list is empty, because nothing has been sent from Send Money yet, and the screen says so."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 66.3,
+      "end": 77.27,
+      "text": "The MCP way: ask Claude to show manual payments sent this month with their bank status. It reads with finance_payout_audit_table, read only."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 78.93,
+      "end": 85.61,
+      "text": "Next, Payroll part 1: runs, tabs and run detail. Thanks for watching."
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 # CRM portal: master video index
 
-20 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+23 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal and MCP track | 4 | 6 |
 | B | Getting started: dashboard and tables | 6 | 6 |
 | C | Lead lists and records | 10 | 15 |
-| D | Inside a lead (detail page) | 0 | 18 |
+| D | Inside a lead (detail page) | 3 | 18 |
 | E | Calling and communication | 0 | 9 |
 | F | Lead quality | 0 | 9 |
 | G | Lead Research | 0 | 5 |
@@ -44,6 +44,9 @@
 | CRM-025 | C | Add an Ecomm lead | ईकॉम लीड जोड़ें | 1:24 | 1:25 |
 | CRM-026 | C | Creator Leads: list and form | क्रिएटर लीड: सूची और फॉर्म | 1:19 | 1:21 |
 | CRM-027 | C | Community Leads: list and form | कम्युनिटी लीड: सूची और फॉर्म | 1:18 | 1:21 |
+| CRM-028 | D | Lead detail page: hero, tiles and tabs | लीड डिटेल पेज: हीरो, टाइल और टैब | 1:19 | 1:21 |
+| CRM-029 | D | Changing a lead stage safely | लीड स्टेज सुरक्षित तरीके से बदलना | 1:08 | 1:10 |
+| CRM-030 | D | Overview, Commercial and Plans tabs | ओवरव्यू, कमर्शियल और प्लान्स टैब | 1:11 | 1:10 |
 
 ## What is covered where (all playlists)
 
@@ -154,3 +157,15 @@
 | Columns and Community type filter | CRM-027 | 0:24 |
 | Toolbar and the New Community Lead form | CRM-027 | 0:39 |
 | MCP: communities by type | CRM-027 | 0:52 |
+| Lead page: hero and tiles | CRM-028 | 0:05 |
+| The tab bar | CRM-028 | 0:34 |
+| Tabs follow the address | CRM-028 | 0:48 |
+| MCP: summarise a lead | CRM-028 | 0:58 |
+| What the stage menu is | CRM-029 | 0:05 |
+| Open Change stage | CRM-029 | 0:26 |
+| Forward only | CRM-029 | 0:38 |
+| MCP: read and set a stage | CRM-029 | 0:48 |
+| Summary tabs | CRM-030 | 0:05 |
+| Commercial tab | CRM-030 | 0:30 |
+| Quality Score summary | CRM-030 | 0:40 |
+| MCP: charges and deposit | CRM-030 | 0:50 |

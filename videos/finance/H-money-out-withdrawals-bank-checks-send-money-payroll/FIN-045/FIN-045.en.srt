@@ -1,0 +1,96 @@
+1
+00:00:05,852 --> 00:00:07,715
+This is Send Money Logs.
+
+2
+00:00:08,377 --> 00:00:12,657
+Every manual payment appears here:
+who received it, how much,
+
+3
+00:00:12,677 --> 00:00:15,377
+why, who sent it and who approved it.
+
+4
+00:00:16,135 --> 00:00:17,722
+Why does it exist?
+
+5
+00:00:18,385 --> 00:00:21,498
+A payment made by hand is the easiest to
+forget.
+
+6
+00:00:22,173 --> 00:00:25,535
+The log keeps it next to its reason and
+its approver.
+
+7
+00:00:26,339 --> 00:00:30,089
+Finance managers, analysts and auditors
+read it.
+
+8
+00:00:30,834 --> 00:00:35,514
+Date and time, Recipient,
+Amount, Payment category and Reason say
+
+9
+00:00:35,534 --> 00:00:36,622
+what was paid.
+
+10
+00:00:37,297 --> 00:00:40,572
+Sent by and Approved by say who is
+responsible.
+
+11
+00:00:41,234 --> 00:00:46,297
+Status shows where the bank stands,
+such as Processing, Paid or Failed.
+
+12
+00:00:46,959 --> 00:00:50,422
+Razorpay payout and Bank reference give
+the references.
+
+13
+00:00:51,084 --> 00:00:55,702
+A Review action on a row opens its detail,
+and for a failed payment,
+
+14
+00:00:55,722 --> 00:00:58,347
+lets a finance manager retry it.
+
+15
+00:00:58,934 --> 00:01:02,964
+Today the list is empty,
+because nothing has been sent from Send
+
+16
+00:01:02,984 --> 00:01:05,559
+Money yet, and the screen says so.
+
+17
+00:01:06,337 --> 00:01:11,780
+The MCP way: ask Claude to show manual
+payments sent this month with their bank
+
+18
+00:01:11,800 --> 00:01:12,700
+status.
+
+19
+00:01:13,312 --> 00:01:17,175
+It reads with finance_payout_audit_table,
+read only.
+
+20
+00:01:18,969 --> 00:01:23,394
+Next, Payroll part 1: runs,
+tabs and run detail.
+
+21
+00:01:24,069 --> 00:01:25,507
+Thanks for watching.

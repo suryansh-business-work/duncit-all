@@ -1,6 +1,6 @@
 # FINANCE portal: master video index
 
-37 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+39 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -11,7 +11,7 @@
 | E | Failed payments | 4 | 4 |
 | F | Cancellations and refunds | 4 | 5 |
 | G | Pod Shop and Ecomm | 2 | 2 |
-| H | Money Out (withdrawals, bank checks, send money, payroll) | 6 | 11 |
+| H | Money Out (withdrawals, bank checks, send money, payroll) | 8 | 11 |
 | I | Rented items | 0 | 3 |
 | J | Invoices | 0 | 2 |
 | K | Expenses | 0 | 6 |
@@ -59,6 +59,8 @@
 | FIN-040 | H | Withdrawal Logs | Withdrawal Logs | 1:28 | 1:33 |
 | FIN-041 | H | Withdrawal Settings: minimum balance per role | Withdrawal Settings: हर रोल का मिनिमम बैलेंस | 1:39 | 1:44 |
 | FIN-043 | H | Send Money part 1: choose the recipient and account | Send Money भाग 1: रिसीवर और अकाउंट चुनें | 1:47 | 1:51 |
+| FIN-044 | H | Send Money part 2: amount, reason and confirmation | Send Money भाग 2: रकम, वजह और कन्फर्मेशन | 1:48 | 1:51 |
+| FIN-045 | H | Send Money Logs: status and retry | Send Money Logs: स्टेटस और रिट्राई | 1:26 | 1:29 |
 
 ## What is covered where (all playlists)
 
@@ -255,3 +257,13 @@
 | Finance managers only | FIN-043 | 0:34 |
 | The warning and the recipient | FIN-043 | 0:40 |
 | MCP: finance_send_money_recipients | FIN-043 | 1:20 |
+| The rest of the form | FIN-044 | 0:05 |
+| Why every field is checked | FIN-044 | 0:18 |
+| Finance managers only | FIN-044 | 0:30 |
+| Each field and the confirmation | FIN-044 | 0:38 |
+| MCP: finance_send_money | FIN-044 | 1:22 |
+| The record of manual payments | FIN-045 | 0:05 |
+| Why a manual payment is tracked | FIN-045 | 0:16 |
+| Finance and auditors | FIN-045 | 0:26 |
+| The columns and status | FIN-045 | 0:30 |
+| MCP: finance_payout_audit_table | FIN-045 | 1:06 |

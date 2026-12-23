@@ -1,6 +1,6 @@
 # FINANCE playlist H: Money Out (withdrawals, bank checks, send money, payroll)
 
-6 of 11 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+8 of 11 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -10,6 +10,8 @@
 | FIN-040 | Withdrawal Logs | Withdrawal Logs | 1:28 | 1:33 | Withdrawal Logs records every decision and payment step on a withdrawal: who acted, what was approved and why, and what Razorpay reported. Entries cannot be edited or removed. This video explains each column. The log is empty on production today, because no withdrawal activity has been recorded. |
 | FIN-041 | Withdrawal Settings: minimum balance per role | Withdrawal Settings: हर रोल का मिनिमम बैलेंस | 1:39 | 1:44 | Withdrawal Settings sets the minimum withdrawable balance each partner role must reach before raising a withdrawal: host, venue owner, e-commerce brand and club admin. Each role is saved on its own. This video explains the fields and the rule that a change never affects a pending request. Nothing was saved. |
 | FIN-043 | Send Money part 1: choose the recipient and account | Send Money भाग 1: रिसीवर और अकाउंट चुनें | 1:47 | 1:51 | Send Money pays a person by hand: salary, a manual refund, a reimbursement or an adjustment. This first video shows the page, the warning that it is switched off while payouts are not set up, and how to choose the Recipient and the account to pay. Nothing was typed or sent. |
+| FIN-044 | Send Money part 2: amount, reason and confirmation | Send Money भाग 2: रकम, वजह और कन्फर्मेशन | 1:48 | 1:51 | The rest of the Send Money form: Amount, Payment category, Withdrawal Method (IMPS), a required Reason the recipient will see, optional notes, a supporting reference and a supporting document link, then the Send Money button and its confirmation. The button was never pressed and nothing was typed. |
+| FIN-045 | Send Money Logs: status and retry | Send Money Logs: स्टेटस और रिट्राई | 1:26 | 1:29 | Send Money Logs lists every manual payment: who received it, how much and why, who sent and approved it, and where the bank stands. This video explains the columns and the Review action. The log is empty on production because nothing has been sent from Send Money yet. |
 
 ## What is covered where
 
@@ -45,6 +47,16 @@
 | Finance managers only | FIN-043 | 0:34 |
 | The warning and the recipient | FIN-043 | 0:40 |
 | MCP: finance_send_money_recipients | FIN-043 | 1:20 |
+| The rest of the form | FIN-044 | 0:05 |
+| Why every field is checked | FIN-044 | 0:18 |
+| Finance managers only | FIN-044 | 0:30 |
+| Each field and the confirmation | FIN-044 | 0:38 |
+| MCP: finance_send_money | FIN-044 | 1:22 |
+| The record of manual payments | FIN-045 | 0:05 |
+| Why a manual payment is tracked | FIN-045 | 0:16 |
+| Finance and auditors | FIN-045 | 0:26 |
+| The columns and status | FIN-045 | 0:30 |
+| MCP: finance_payout_audit_table | FIN-045 | 1:06 |
 
 ## Videos
 
@@ -257,4 +269,74 @@ Shown where (EN):
 - 0:34 Finance managers only
 - 0:40 The warning and the recipient
 - 1:20 MCP: finance_send_money_recipients
+
+### FIN-044: Send Money part 2: amount, reason and confirmation
+
+Hindi title: Send Money भाग 2: रकम, वजह और कन्फर्मेशन
+
+Length: EN 1:48, HI 1:51. Tags: Finance, send money, amount, reason, confirmation, MCP.
+
+The rest of the Send Money form: Amount, Payment category, Withdrawal Method (IMPS), a required Reason the recipient will see, optional notes, a supporting reference and a supporting document link, then the Send Money button and its confirmation. The button was never pressed and nothing was typed.
+
+MCP tools: finance_send_money (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:18 Why it exists
+- 0:30 Who uses it
+- 0:37 What you can do
+- 1:21 Do it with MCP
+- 1:40 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:18 यह क्यों है
+- 0:30 कौन इस्तेमाल करता है
+- 0:38 आप क्या कर सकते हैं
+- 1:24 MCP से कैसे करें
+- 1:44 समापन
+
+Shown where (EN):
+- 0:05 The rest of the form
+- 0:18 Why every field is checked
+- 0:30 Finance managers only
+- 0:38 Each field and the confirmation
+- 1:22 MCP: finance_send_money
+
+### FIN-045: Send Money Logs: status and retry
+
+Hindi title: Send Money Logs: स्टेटस और रिट्राई
+
+Length: EN 1:26, HI 1:29. Tags: Finance, send money logs, status, retry, MCP.
+
+Send Money Logs lists every manual payment: who received it, how much and why, who sent and approved it, and where the bank stands. This video explains the columns and the Review action. The log is empty on production because nothing has been sent from Send Money yet.
+
+MCP tools: finance_payout_audit_table (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:15 Why it exists
+- 0:25 Who uses it
+- 0:30 What you can do
+- 1:05 Do it with MCP
+- 1:18 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:16 यह क्यों है
+- 0:26 कौन इस्तेमाल करता है
+- 0:31 आप क्या कर सकते हैं
+- 1:08 MCP से कैसे करें
+- 1:22 समापन
+
+Shown where (EN):
+- 0:05 The record of manual payments
+- 0:16 Why a manual payment is tracked
+- 0:26 Finance and auditors
+- 0:30 The columns and status
+- 1:06 MCP: finance_payout_audit_table
 

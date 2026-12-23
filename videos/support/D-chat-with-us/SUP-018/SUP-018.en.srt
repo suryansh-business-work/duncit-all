@@ -1,0 +1,98 @@
+1
+00:00:05,853 --> 00:00:09,540
+Chat with Us is the console for live chats
+from members.
+
+2
+00:00:10,203 --> 00:00:13,946
+On the left is the inbox,
+with one row for each chat,
+
+3
+00:00:13,965 --> 00:00:17,003
+and on the right is the panel where the
+chat opens.
+
+4
+00:00:17,804 --> 00:00:19,854
+Live help needs live tools.
+
+5
+00:00:20,517 --> 00:00:24,209
+Unread chats show a count,
+new chats are marked New,
+
+6
+00:00:24,229 --> 00:00:29,522
+and a chat nobody has claimed has an amber
+edge, so the ones that need someone stand
+
+7
+00:00:29,542 --> 00:00:30,441
+out.
+
+8
+00:00:30,901 --> 00:00:32,889
+Agents work in it all day.
+
+9
+00:00:33,551 --> 00:00:39,189
+A Slack alert for a new chat has a button
+that opens the console on that very chat.
+
+10
+00:00:39,985 --> 00:00:45,423
+The Open tab lists chats being handled,
+and the Resolved tab lists finished ones.
+
+11
+00:00:46,085 --> 00:00:49,198
+A switch between them changes the list at
+once.
+
+12
+00:00:49,860 --> 00:00:53,560
+Names, photos and messages are blurred in
+this video.
+
+13
+00:00:54,361 --> 00:00:59,753
+The search box below the tabs finds a chat
+after a short pause, and the paging at the
+
+14
+00:00:59,774 --> 00:01:04,011
+bottom shows ten, twenty five or fifty
+chats per page.
+
+15
+00:01:04,673 --> 00:01:09,904
+Selecting an open chat claims it for you
+and marks it read, so I do not open one
+
+16
+00:01:09,923 --> 00:01:10,824
+here.
+
+17
+00:01:11,283 --> 00:01:17,138
+With MCP, support support chat sessions
+lists the chats, and support support chat
+
+18
+00:01:17,158 --> 00:01:18,646
+messages reads one.
+
+19
+00:01:19,308 --> 00:01:24,075
+Support claim support chat and support
+mark support chat read are small writes
+
+20
+00:01:24,095 --> 00:01:27,108
+that members can see, so they need a
+reason.
+
+21
+00:01:28,910 --> 00:01:30,348
+Thanks for watching.

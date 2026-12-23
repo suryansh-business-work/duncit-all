@@ -1522,6 +1522,126 @@
    "playlist_name": "Tickets"
   },
   {
+   "topic": "Chat inbox and the chat panel",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: unread, New and unclaimed chats stand out",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it; Slack deep link",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 30.9,
+   "time": "0:30",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Open and Resolved tabs",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 39.9,
+   "time": "0:39",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Search and paging; selecting a chat claims it",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 54.3,
+   "time": "0:54",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_support_chat_sessions, support_support_chat_messages, support_claim_support_chat, support_mark_support_chat_read",
+   "language": "en",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 71.2,
+   "time": "1:11",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Chat inbox and the chat panel",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Why: unread, New and unclaimed chats stand out",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Who uses it; Slack deep link",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 34.1,
+   "time": "0:34",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Open and Resolved tabs",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 43.5,
+   "time": "0:43",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "Search and paging; selecting a chat claims it",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 57.7,
+   "time": "0:57",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
+   "topic": "MCP: support_support_chat_sessions, support_support_chat_messages, support_claim_support_chat, support_mark_support_chat_read",
+   "language": "hi",
+   "video": "SUP-018",
+   "title": "Chat console tour: inbox, tabs, search",
+   "start": 76.1,
+   "time": "1:16",
+   "playlist": "D",
+   "playlist_name": "Chat with Us"
+  },
+  {
    "topic": "App FAQs page and its banner",
    "language": "en",
    "video": "SUP-023",

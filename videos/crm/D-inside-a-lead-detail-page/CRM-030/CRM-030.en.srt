@@ -1,0 +1,77 @@
+1
+00:00:05,841 --> 00:00:08,728
+The summary tabs tell you the terms of a
+lead.
+
+2
+00:00:09,391 --> 00:00:13,959
+For a venue, Commercial shows pricing
+models, expected charges,
+
+3
+00:00:13,979 --> 00:00:17,416
+security deposit, GST and invoice.
+
+4
+00:00:18,079 --> 00:00:20,879
+On this lead the values are still empty.
+
+5
+00:00:21,681 --> 00:00:25,531
+You should read the terms before dialling,
+not after the call.
+
+6
+00:00:26,330 --> 00:00:29,443
+Sales people preparing a call or a
+proposal.
+
+7
+00:00:30,247 --> 00:00:31,572
+Open Commercial.
+
+8
+00:00:32,234 --> 00:00:36,810
+Each value has a label,
+and a dash means nothing is recorded yet.
+
+9
+00:00:37,472 --> 00:00:39,497
+You fill these on the lead form.
+
+10
+00:00:40,288 --> 00:00:44,793
+Then open Quality Score for the score
+summary, with the gates and what is still
+
+11
+00:00:44,813 --> 00:00:45,713
+pending.
+
+12
+00:00:46,226 --> 00:00:49,538
+Host leads show Plans and Timeline here
+instead.
+
+13
+00:00:50,331 --> 00:00:55,106
+With MCP, ask for the expected charges and
+deposit of a venue.
+
+14
+00:00:55,768 --> 00:01:00,811
+The assistant reads the lead with
+crm_venue_lead, or crm_host_lead for
+
+15
+00:01:00,831 --> 00:01:04,406
+hosts, and quotes only the values that are
+recorded.
+
+16
+00:01:06,200 --> 00:01:08,388
+Next, the Contacts tab.
+
+17
+00:01:09,050 --> 00:01:10,488
+Thanks for watching.

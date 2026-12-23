@@ -1,0 +1,21 @@
+Overview, Commercial and Plans tabs
+CRM-030 · EN
+
+[0:05] What it is
+The summary tabs tell you the terms of a lead. For a venue, Commercial shows pricing models, expected charges, security deposit, GST and invoice. On this lead the values are still empty.
+
+[0:21] Why it exists
+You should read the terms before dialling, not after the call.
+
+[0:25] Who uses it
+Sales people preparing a call or a proposal.
+
+[0:29] What you can do
+Open Commercial. Each value has a label, and a dash means nothing is recorded yet. You fill these on the lead form.
+Then open Quality Score for the score summary, with the gates and what is still pending. Host leads show Plans and Timeline here instead.
+
+[0:49] Do it with MCP
+With MCP, ask for the expected charges and deposit of a venue. The assistant reads the lead with crm_venue_lead, or crm_host_lead for hosts, and quotes only the values that are recorded.
+
+[1:05] Outro
+Next, the Contacts tab. Thanks for watching.

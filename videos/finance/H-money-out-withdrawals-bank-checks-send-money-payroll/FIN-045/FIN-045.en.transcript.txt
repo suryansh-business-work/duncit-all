@@ -1,0 +1,20 @@
+Send Money Logs: status and retry
+FIN-045 · EN
+
+[0:05] What it is
+This is Send Money Logs. Every manual payment appears here: who received it, how much, why, who sent it and who approved it.
+
+[0:15] Why it exists
+Why does it exist? A payment made by hand is the easiest to forget. The log keeps it next to its reason and its approver.
+
+[0:25] Who uses it
+Finance managers, analysts and auditors read it.
+
+[0:30] What you can do
+Date and time, Recipient, Amount, Payment category and Reason say what was paid. Sent by and Approved by say who is responsible. Status shows where the bank stands, such as Processing, Paid or Failed. Razorpay payout and Bank reference give the references. A Review action on a row opens its detail, and for a failed payment, lets a finance manager retry it. Today the list is empty, because nothing has been sent from Send Money yet, and the screen says so.
+
+[1:05] Do it with MCP
+The MCP way: ask Claude to show manual payments sent this month with their bank status. It reads with finance_payout_audit_table, read only.
+
+[1:18] Outro
+Next, Payroll part 1: runs, tabs and run detail. Thanks for watching.

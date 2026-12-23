@@ -1,0 +1,17 @@
+Send Money part 2: amount, reason and confirmation
+
+The rest of the Send Money form: Amount, Payment category, Withdrawal Method (IMPS), a required Reason the recipient will see, optional notes, a supporting reference and a supporting document link, then the Send Money button and its confirmation. The button was never pressed and nothing was typed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:30 Who uses it
+0:37 What you can do
+1:21 Do it with MCP
+1:40 Outro
+
+MCP tools: finance_send_money (writes)
+Sample prompt: "Send Rs 500 to <recipient> as a Reimbursement because "taxi bill". Show me every field and wait for my yes."
+
+#Duncit #Finance #sendmoney #amount #reason #confirmation #MCP

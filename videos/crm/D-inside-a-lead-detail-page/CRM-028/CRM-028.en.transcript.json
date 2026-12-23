@@ -1,0 +1,56 @@
+{
+  "id": "CRM-028",
+  "lang": "en",
+  "duration": 79.33,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 22.84,
+      "text": "This is the page of one lead. The top card shows the name, stage and quality ring, with Call, WhatsApp, Email, Ask AI and Edit. Tiles below show capacity, services, expected charges and the next follow-up."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 23.5,
+      "end": 29.68,
+      "text": "Every fact, call and note about a lead sits on one screen, so nobody hunts through lists."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.33,
+      "end": 33.97,
+      "text": "Sales people open it before and after every call."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.63,
+      "end": 44.68,
+      "text": "Below the tiles is the tab bar: Quality Score, Nearby, Strategic Network, Contacts and more. Each tab is one topic of the lead."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.11,
+      "end": 57.47,
+      "text": "The chosen tab is written in the address, so you can bookmark it or share the link with a teammate. Use Search tabs when the bar is long."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 58.13,
+      "end": 71.34,
+      "text": "With MCP, ask for a summary of a lead. The assistant reads it with crm_venue_lead, or crm_host_lead for a host, and answers with the stage, priority and next follow-up."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 72.99,
+      "end": 78.43,
+      "text": "Next, how to change a lead stage safely. Thanks for watching."
+    }
+  ]
+}

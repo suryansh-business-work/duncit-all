@@ -1,0 +1,159 @@
+{
+  "id": "FIN-044",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out: विदड्रॉल, बैंक चेक, सेंड मनी, पेरोल"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "Send Money फ़ॉर्म का बाकी हिस्सा: Amount, Payment category, Withdrawal Method (IMPS), ज़रूरी Reason जो recipient देखेगा, वैकल्पिक notes, supporting reference और supporting document link, फिर Send Money बटन और उसका कन्फर्मेशन। बटन कभी दबाया नहीं गया और कुछ टाइप नहीं किया गया।",
+  "covers": [
+    {
+      "topic": "फ़ॉर्म का बाकी हिस्सा",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "हर फ़ील्ड की जाँच क्यों",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "सिर्फ़ finance manager",
+      "start": 31,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "हर फ़ील्ड और कन्फर्मेशन",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_send_money",
+      "start": 84.6,
+      "time": "1:24",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 111.67,
+  "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+  "description": "Send Money फ़ॉर्म का बाकी हिस्सा: Amount, Payment category, Withdrawal Method (IMPS), ज़रूरी Reason जो recipient देखेगा, वैकल्पिक notes, supporting reference और supporting document link, फिर Send Money बटन और उसका कन्फर्मेशन। बटन कभी दबाया नहीं गया और कुछ टाइप नहीं किया गया।",
+  "labels": [
+    "Finance",
+    "send money",
+    "amount",
+    "reason",
+    "confirmation",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.16,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.73,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.41,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 84.33,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 104.66,
+      "time": "1:44",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_send_money",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Send Rs 500 to <recipient> as a Reimbursement because \"taxi bill\". Show me every field and wait for my yes.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-044.hi.1080p.mp4",
+    "FIN-044.hi.720p.mp4",
+    "FIN-044.hi.480p.mp4",
+    "FIN-044.hi.360p.mp4",
+    "FIN-044.hi.srt",
+    "FIN-044.hi.vtt",
+    "FIN-044.hi.transcript.txt",
+    "FIN-044.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-044.hi.1080p.mp4",
+      "bytes": 11996440
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-044.hi.720p.mp4",
+      "bytes": 5902467
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-044.hi.480p.mp4",
+      "bytes": 3403083
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-044.hi.360p.mp4",
+      "bytes": 2214793
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s01#0 hover: not found: {\"text\":\"Amount\",\"nth\":0,\"exact\":true}",
+      "s04#2 hover: not found: {\"text\":\"Reason\",\"nth\":0,\"exact\":true}"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "The Send Money button and the confirmation dialog were not opened: the page is switched off on production and a send moves real money. The fields are shown empty and the confirmation is explained by voice. Record on staging if they must be shown filled.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T04:07:21.787Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

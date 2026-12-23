@@ -1,0 +1,156 @@
+{
+  "id": "CRM-030",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Inside a lead (detail page)"
+  },
+  "order": 18,
+  "language": "en",
+  "summary": "Commercial terms of a venue lead, read before a call, with MCP tools to read the lead.",
+  "covers": [
+    {
+      "topic": "Summary tabs",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Commercial tab",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s04"
+    },
+    {
+      "topic": "Quality Score summary",
+      "start": 40.2,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: charges and deposit",
+      "start": 50.3,
+      "time": "0:50",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 71.5,
+  "title": "Overview, Commercial and Plans tabs",
+  "description": "The summary tabs of a lead: Commercial with pricing models, expected charges, security deposit, GST and invoice, and the Quality Score summary. Host leads have Plans and Timeline in the same place.",
+  "labels": [
+    "CRM",
+    "Commercial",
+    "pricing",
+    "deposit",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 21.34,
+      "time": "0:21",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.99,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 29.91,
+      "time": "0:29",
+      "title": "What you can do"
+    },
+    {
+      "start": 49.99,
+      "time": "0:49",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 65.86,
+      "time": "1:05",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_venue_lead",
+      "mode": "R"
+    },
+    {
+      "name": "crm_host_lead",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "What are the expected charges and deposit for this venue?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-030.en.1080p.mp4",
+    "CRM-030.en.720p.mp4",
+    "CRM-030.en.480p.mp4",
+    "CRM-030.en.360p.mp4",
+    "CRM-030.en.srt",
+    "CRM-030.en.vtt",
+    "CRM-030.en.transcript.txt",
+    "CRM-030.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-030.en.1080p.mp4",
+      "bytes": 10304772
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-030.en.720p.mp4",
+      "bytes": 4658179
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-030.en.480p.mp4",
+      "bytes": 2577769
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-030.en.360p.mp4",
+      "bytes": 1648400
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 12
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T04:20:38.754Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

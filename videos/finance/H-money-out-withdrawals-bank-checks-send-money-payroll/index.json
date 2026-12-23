@@ -1182,6 +1182,389 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "FIN-044",
+   "playlist": "H",
+   "order": 8,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-044",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Send Money part 2: amount, reason and confirmation",
+    "hi": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन"
+   },
+   "duration_seconds": {
+    "en": 108.03,
+    "hi": 111.67
+   },
+   "summary": {
+    "en": "The rest of the Send Money form: Amount, Payment category, Withdrawal Method (IMPS), a required Reason the recipient will see, optional notes, a supporting reference and a supporting document link, then the Send Money button and its confirmation. The button was never pressed and nothing was typed.",
+    "hi": "Send Money फ़ॉर्म का बाकी हिस्सा: Amount, Payment category, Withdrawal Method (IMPS), ज़रूरी Reason जो recipient देखेगा, वैकल्पिक notes, supporting reference और supporting document link, फिर Send Money बटन और उसका कन्फर्मेशन। बटन कभी दबाया नहीं गया और कुछ टाइप नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "send money",
+    "amount",
+    "reason",
+    "confirmation",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_send_money",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.19,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.27,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.71,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 81.9,
+      "time": "1:21",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 100.68,
+      "time": "1:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.16,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.73,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.41,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 84.33,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 104.66,
+      "time": "1:44",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The rest of the form",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why every field is checked",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers only",
+      "start": 30.6,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Each field and the confirmation",
+      "start": 38,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_send_money",
+      "start": 82.2,
+      "time": "1:22",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "फ़ॉर्म का बाकी हिस्सा",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "हर फ़ील्ड की जाँच क्यों",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "सिर्फ़ finance manager",
+      "start": 31,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "हर फ़ील्ड और कन्फर्मेशन",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_send_money",
+      "start": 84.6,
+      "time": "1:24",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-045",
+   "playlist": "H",
+   "order": 9,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-045",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Send Money Logs: status and retry",
+    "hi": "Send Money Logs: स्टेटस और रिट्राई"
+   },
+   "duration_seconds": {
+    "en": 86.5,
+    "hi": 89.93
+   },
+   "summary": {
+    "en": "Send Money Logs lists every manual payment: who received it, how much and why, who sent and approved it, and where the bank stands. This video explains the columns and the Review action. The log is empty on production because nothing has been sent from Send Money yet.",
+    "hi": "Send Money Logs हर manual भुगतान दिखाता है: किसे मिला, कितना और क्यों, किसने भेजा और अप्रूव किया, और बैंक में स्थिति क्या है। इस वीडियो में कॉलम और Review एक्शन समझाए गए हैं। Production पर लॉग ख़ाली है क्योंकि Send Money से अभी तक कुछ भेजा नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "send money logs",
+    "status",
+    "retry",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payout_audit_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.79,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.49,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 66,
+      "time": "1:05",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 78.63,
+      "time": "1:18",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.32,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 26.6,
+      "time": "0:26",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.17,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68.4,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 82.46,
+      "time": "1:22",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The record of manual payments",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a manual payment is tracked",
+      "start": 16.1,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance and auditors",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "The columns and status",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payout_audit_table",
+      "start": 66.3,
+      "time": "1:06",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "मैन्युअल भुगतानों का रिकॉर्ड",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "मैन्युअल भुगतान का हिसाब क्यों",
+      "start": 16.6,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance और ऑडिटर",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "कॉलम और स्टेटस",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payout_audit_table",
+      "start": 68.7,
+      "time": "1:08",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -1782,6 +2165,206 @@
    "title": "Send Money भाग 1: रिसीवर और अकाउंट चुनें",
    "start": 82.3,
    "time": "1:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The rest of the form",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why every field is checked",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance managers only",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 30.6,
+   "time": "0:30",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Each field and the confirmation",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 38,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_send_money",
+   "language": "en",
+   "video": "FIN-044",
+   "title": "Send Money part 2: amount, reason and confirmation",
+   "start": 82.2,
+   "time": "1:22",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "फ़ॉर्म का बाकी हिस्सा",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "हर फ़ील्ड की जाँच क्यों",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "सिर्फ़ finance manager",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 31,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "हर फ़ील्ड और कन्फर्मेशन",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 38.7,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_send_money",
+   "language": "hi",
+   "video": "FIN-044",
+   "title": "Send Money भाग 2: रकम, वजह और कन्फर्मेशन",
+   "start": 84.6,
+   "time": "1:24",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The record of manual payments",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Why a manual payment is tracked",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 16.1,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance and auditors",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 26.3,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "The columns and status",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 30.8,
+   "time": "0:30",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_payout_audit_table",
+   "language": "en",
+   "video": "FIN-045",
+   "title": "Send Money Logs: status and retry",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "मैन्युअल भुगतानों का रिकॉर्ड",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "मैन्युअल भुगतान का हिसाब क्यों",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 16.6,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "Finance और ऑडिटर",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 26.9,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "कॉलम और स्टेटस",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 31.5,
+   "time": "0:31",
+   "playlist": "H",
+   "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  {
+   "topic": "MCP: finance_payout_audit_table",
+   "language": "hi",
+   "video": "FIN-045",
+   "title": "Send Money Logs: स्टेटस और रिट्राई",
+   "start": 68.7,
+   "time": "1:08",
    "playlist": "H",
    "playlist_name": "Money Out (withdrawals, bank checks, send money, payroll)"
   }

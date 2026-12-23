@@ -1,0 +1,56 @@
+{
+  "id": "SUP-018",
+  "lang": "en",
+  "duration": 93.47,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.1,
+      "text": "Chat with Us is the console for live chats from members. On the left is the inbox, with one row for each chat, and on the right is the panel where the chat opens."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.76,
+      "end": 30.2,
+      "text": "Live help needs live tools. Unread chats show a count, new chats are marked New, and a chat nobody has claimed has an amber edge, so the ones that need someone stand out."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.86,
+      "end": 39.29,
+      "text": "Agents work in it all day. A Slack alert for a new chat has a button that opens the console on that very chat."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.95,
+      "end": 53.66,
+      "text": "The Open tab lists chats being handled, and the Resolved tab lists finished ones. A switch between them changes the list at once. Names, photos and messages are blurred in this video."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 54.32,
+      "end": 70.59,
+      "text": "The search box below the tabs finds a chat after a short pause, and the paging at the bottom shows ten, twenty five or fifty chats per page. Selecting an open chat claims it for you and marks it read, so I do not open one here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 71.24,
+      "end": 87.21,
+      "text": "With MCP, support support chat sessions lists the chats, and support support chat messages reads one. Support claim support chat and support mark support chat read are small writes that members can see, so they need a reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 88.87,
+      "end": 90.45,
+      "text": "Thanks for watching."
+    }
+  ]
+}

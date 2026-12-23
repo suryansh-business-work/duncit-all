@@ -1,0 +1,17 @@
+Send Money Logs: स्टेटस और रिट्राई
+
+Send Money Logs हर manual भुगतान दिखाता है: किसे मिला, कितना और क्यों, किसने भेजा और अप्रूव किया, और बैंक में स्थिति क्या है। इस वीडियो में कॉलम और Review एक्शन समझाए गए हैं। Production पर लॉग ख़ाली है क्योंकि Send Money से अभी तक कुछ भेजा नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:08 MCP से कैसे करें
+1:22 समापन
+
+MCP tools: finance_payout_audit_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show manual payments sent this month with their bank status."
+
+#Duncit #Finance #sendmoneylogs #status #retry #MCP

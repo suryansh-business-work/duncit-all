@@ -1,0 +1,17 @@
+Chat console tour: inbox, tabs, search
+
+Chat with Us member chats का real time console है। आप बाईं तरफ़ का inbox, Open और Resolved tabs, search box, paging, और दाईं तरफ़ का खाली panel देखेंगे जहाँ chat खुलती है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:33 कौन इस्तेमाल करता है
+0:43 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:34 समापन
+
+MCP tools: support_support_chat_sessions (सिर्फ़ पढ़ना), support_support_chat_messages (सिर्फ़ पढ़ना), support_claim_support_chat (बदलाव), support_mark_support_chat_read (बदलाव)
+सैंपल प्रॉम्प्ट: "List open chats nobody has claimed, newest first. Read only."
+
+#Duncit #Support #chat #livechat #inbox #search

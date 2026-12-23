@@ -1,0 +1,56 @@
+{
+  "id": "CRM-028",
+  "lang": "hi",
+  "duration": 81.22,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 23.2,
+      "text": "यह एक लीड का पेज है। ऊपर के कार्ड में नाम, स्टेज और क्वालिटी रिंग है, साथ में Call, WhatsApp, Email, Ask AI और Edit। नीचे की टाइलें capacity, services, expected charges और अगला follow-up दिखाती हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 23.86,
+      "end": 30.7,
+      "text": "लीड के बारे में हर जानकारी, कॉल और नोट एक ही स्क्रीन पर है, इसलिए लिस्ट में खोजना नहीं पड़ता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.36,
+      "end": 35.52,
+      "text": "सेल्स के लोग हर कॉल से पहले और बाद में इसे खोलते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.18,
+      "end": 46.4,
+      "text": "टाइल के नीचे टैब बार है: Quality Score, Nearby, Strategic Network, Contacts और बहुत कुछ। हर टैब लीड का एक विषय है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.74,
+      "end": 59.77,
+      "text": "चुना हुआ टैब पते में लिखा जाता है, इसलिए आप उसे बुकमार्क या टीममेट को शेयर कर सकते हैं। बार लंबी हो तो Search tabs इस्तेमाल करें।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.44,
+      "end": 72.98,
+      "text": "MCP से लीड का सारांश माँगिए। असिस्टेंट उसे crm_venue_lead से पढ़ता है, host के लिए crm_host_lead, और stage, priority और अगला follow-up बताता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 74.65,
+      "end": 80.32,
+      "text": "अगले वीडियो में लीड स्टेज सुरक्षित तरीके से बदलना। धन्यवाद।"
+    }
+  ]
+}

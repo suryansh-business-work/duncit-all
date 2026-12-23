@@ -1,0 +1,158 @@
+{
+  "id": "CRM-029",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Inside a lead (detail page)"
+  },
+  "order": 17,
+  "language": "en",
+  "summary": "How the Change stage menu works and the forward-only rule, with MCP tools to read and set a stage.",
+  "covers": [
+    {
+      "topic": "What the stage menu is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Open Change stage",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Forward only",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: read and set a stage",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 68.8,
+  "title": "Changing a lead stage safely",
+  "description": "The Change stage menu on the lead hero: how it lists the stages and why a lead only moves forward. The menu is opened and closed; no stage is chosen on production.",
+  "labels": [
+    "CRM",
+    "Lead stage",
+    "Change stage",
+    "pipeline",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.95,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.76,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 26.26,
+      "time": "0:26",
+      "title": "What you can do"
+    },
+    {
+      "start": 47.86,
+      "time": "0:47",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 62.13,
+      "time": "1:02",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_lead_status",
+      "mode": "R"
+    },
+    {
+      "name": "crm_set_crm_lead_status",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Move this lead to Qualified.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-029.en.1080p.mp4",
+    "CRM-029.en.720p.mp4",
+    "CRM-029.en.480p.mp4",
+    "CRM-029.en.360p.mp4",
+    "CRM-029.en.srt",
+    "CRM-029.en.vtt",
+    "CRM-029.en.transcript.txt",
+    "CRM-029.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-029.en.1080p.mp4",
+      "bytes": 10664842
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-029.en.720p.mp4",
+      "bytes": 4852864
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-029.en.480p.mp4",
+      "bytes": 2622967
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-029.en.360p.mp4",
+      "bytes": 1659526
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s05#0: anchor \"Change stage\" not found in the en narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only, on one existing venue lead. Tabs are opened and pointed at; nothing is saved, added, generated or deleted. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T04:10:22.570Z",
+  "playlist_dir": "D-inside-a-lead-detail-page"
+}

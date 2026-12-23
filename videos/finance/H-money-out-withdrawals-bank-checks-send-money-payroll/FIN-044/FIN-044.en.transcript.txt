@@ -1,0 +1,20 @@
+Send Money part 2: amount, reason and confirmation
+FIN-044 · EN
+
+[0:05] What it is
+After the recipient and the account, the form asks for the amount, the category, the method and the reason. These decide what is sent, and what the person reads.
+
+[0:18] Why it exists
+Why does it exist? Money sent by hand must be explainable later. So the amount, the category and the reason are required, and are stored with your name.
+
+[0:30] Who uses it
+Only finance managers can send. Large amounts follow the approval rules set for them.
+
+[0:37] What you can do
+Amount is in rupees. Payment category is a list such as Salary, a manual refund, a reimbursement, or an adjustment. Withdrawal Method is IMPS by default. Reason is required, and the recipient sees it, so write it in plain words. Additional notes are for your team. Supporting reference holds an invoice, ticket or approval number, and Supporting document link points to the document, if there is one. The Send Money button then shows a confirmation with every field, and only your yes sends it. The server checks the amount, the account and your role again. We never press it here.
+
+[1:21] Do it with MCP
+The MCP way: ask Claude to send a reimbursement and to show every field first. The tool is finance_send_money. It is a destructive write, so it stops, shows the recipient, the amount and the reason, and waits for your clear yes.
+
+[1:40] Outro
+Next, Send Money Logs: status and retry. Thanks for watching.

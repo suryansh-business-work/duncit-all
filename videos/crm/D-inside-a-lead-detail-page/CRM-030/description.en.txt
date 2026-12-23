@@ -1,0 +1,17 @@
+Overview, Commercial and Plans tabs
+
+The summary tabs of a lead: Commercial with pricing models, expected charges, security deposit, GST and invoice, and the Quality Score summary. Host leads have Plans and Timeline in the same place.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:21 Why it exists
+0:25 Who uses it
+0:29 What you can do
+0:49 Do it with MCP
+1:05 Outro
+
+MCP tools: crm_venue_lead (read-only), crm_host_lead (read-only)
+Sample prompt: "What are the expected charges and deposit for this venue?"
+
+#Duncit #CRM #Commercial #pricing #deposit #MCP

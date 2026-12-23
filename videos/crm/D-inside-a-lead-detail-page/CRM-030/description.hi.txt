@@ -1,0 +1,17 @@
+ओवरव्यू, कमर्शियल और प्लान्स टैब
+
+लीड के सारांश टैब: Commercial में pricing models, expected charges, security deposit, GST और invoice, और Quality Score सारांश। Host लीड में इसी जगह Plans और Timeline होते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:25 कौन इस्तेमाल करता है
+0:29 आप क्या कर सकते हैं
+0:50 MCP से कैसे करें
+1:05 समापन
+
+MCP tools: crm_venue_lead (सिर्फ़ पढ़ना), crm_host_lead (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "What are the expected charges and deposit for this venue?"
+
+#Duncit #CRM #Commercial #pricing #deposit #MCP

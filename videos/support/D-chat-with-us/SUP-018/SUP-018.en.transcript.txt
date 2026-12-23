@@ -1,0 +1,21 @@
+Chat console tour: inbox, tabs, search
+SUP-018 · EN
+
+[0:05] What it is
+Chat with Us is the console for live chats from members. On the left is the inbox, with one row for each chat, and on the right is the panel where the chat opens.
+
+[0:17] Why it exists
+Live help needs live tools. Unread chats show a count, new chats are marked New, and a chat nobody has claimed has an amber edge, so the ones that need someone stand out.
+
+[0:30] Who uses it
+Agents work in it all day. A Slack alert for a new chat has a button that opens the console on that very chat.
+
+[0:39] What you can do
+The Open tab lists chats being handled, and the Resolved tab lists finished ones. A switch between them changes the list at once. Names, photos and messages are blurred in this video.
+The search box below the tabs finds a chat after a short pause, and the paging at the bottom shows ten, twenty five or fifty chats per page. Selecting an open chat claims it for you and marks it read, so I do not open one here.
+
+[1:10] Do it with MCP
+With MCP, support support chat sessions lists the chats, and support support chat messages reads one. Support claim support chat and support mark support chat read are small writes that members can see, so they need a reason.
+
+[1:28] Outro
+Thanks for watching.

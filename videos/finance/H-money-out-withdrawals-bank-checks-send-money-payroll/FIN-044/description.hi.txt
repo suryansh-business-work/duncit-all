@@ -1,0 +1,17 @@
+Send Money भाग 2: रकम, वजह और कन्फर्मेशन
+
+Send Money फ़ॉर्म का बाकी हिस्सा: Amount, Payment category, Withdrawal Method (IMPS), ज़रूरी Reason जो recipient देखेगा, वैकल्पिक notes, supporting reference और supporting document link, फिर Send Money बटन और उसका कन्फर्मेशन। बटन कभी दबाया नहीं गया और कुछ टाइप नहीं किया गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:38 आप क्या कर सकते हैं
+1:24 MCP से कैसे करें
+1:44 समापन
+
+MCP tools: finance_send_money (बदलाव)
+सैंपल प्रॉम्प्ट: "Send Rs 500 to <recipient> as a Reimbursement because "taxi bill". Show me every field and wait for my yes."
+
+#Duncit #Finance #sendmoney #amount #reason #confirmation #MCP

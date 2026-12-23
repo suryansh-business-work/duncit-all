@@ -105,6 +105,14 @@ describe('plan-request mount', () => {
     expect(close).toHaveBeenCalledTimes(1);
   });
 
+  it('ignores a click whose target is not an element (the document itself)', () => {
+    const dialog = build();
+    mount(dialog);
+    document.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(showModal).not.toHaveBeenCalled();
+    expect(close).not.toHaveBeenCalled();
+  });
+
   it('sends the plan, the trimmed fields and the captcha, then swaps in the thank-you', async () => {
     const dialog = build();
     const fetchMock = stubFetch({ data: { submitVenuePlanRequest: { ok: true } } });

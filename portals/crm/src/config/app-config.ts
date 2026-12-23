@@ -66,6 +66,7 @@ export const appConfig = {
       ],
     },
     { label: 'Reminders', labelKey: 'shell.nav.reminders', to: '/reminders', icon: 'calendar' },
+    { label: 'CRM Note Taker', labelKey: 'shell.nav.crmNoteTaker', to: '/notetaker', icon: 'hearing' },
     {
       label: 'Data', labelKey: 'shell.nav.data',
       icon: 'analytics',

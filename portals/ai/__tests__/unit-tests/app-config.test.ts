@@ -24,12 +24,13 @@ describe('Duncit AI app config', () => {
     expect(appConfig.loginImage).toContain('pexels.com');
   });
 
-  it('lists Dashboard and seven groups, in that order', () => {
+  it('lists Dashboard, the groups and the AI Note Taker, in that order', () => {
     expect(appConfig.nav.map((n) => n.label)).toEqual([
       'Dashboard',
       'Usage & Limits',
       'AI Library',
       'AI Features',
+      'AI Note Taker',
       'OpenAI',
       'AI Monitoring',
       'Ask Duncit',
@@ -53,7 +54,7 @@ describe('Duncit AI app config', () => {
     const leaves = appConfig.nav.filter((n) => !n.children);
     const groups = appConfig.nav.filter((n) => n.children);
 
-    expect(leaves.map((n) => n.to)).toEqual(['/']);
+    expect(leaves.map((n) => n.to)).toEqual(['/', '/notetaker']);
     expect(groups.every((n) => n.to === undefined)).toBe(true);
     expect(groups.flatMap((n) => n.children!.map((c) => c.to))).toEqual([
       '/limits',

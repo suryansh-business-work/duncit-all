@@ -25,6 +25,7 @@ import LeadSurveyTab from '../../../components/lead-survey/LeadSurveyTab';
 import { leadQualityTab } from '../../../components/lead-quality-tab';
 import { nearbyTab } from '../../../components/strategic-network/nearbyTab';
 import { strategicNetworkTab } from '../../../components/strategic-network/strategicNetworkTab';
+import { leadMeetingsTab } from '../../../components/notetaker/leadMeetingsTab';
 import DynamicValuesView from '../../../components/DynamicValuesView';
 import { joinList, type leadDate, type TranslateFn } from './helpers';
 import HostOverviewTab from './HostOverviewTab';
@@ -127,6 +128,7 @@ export function buildHostLeadTabs({ lead, t, followUpLabel, preferredDate }: Bui
     },
 
     leadCampaignsTab('HOST_LEAD', lead.id, t),
+    leadMeetingsTab('HOST_LEAD', lead.id, lead.host_name, t),
 
     {
       value: 'communications',

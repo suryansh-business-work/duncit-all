@@ -29,6 +29,8 @@ const WEB = [
   'packages/whatsapp-groups/src',
   // The Strategic Network tab on a venue, host or community lead.
   'packages/strategic-network/src',
+  // CRM › Note Taker and a lead's Meetings tab render this package's console and linked panel.
+  'packages/notetaker/src',
 ];
 const APP = ['app/crm-app/src'];
 

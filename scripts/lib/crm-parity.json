@@ -4,7 +4,10 @@
     "leadSurveyByToken": "The public survey page a lead opens from a shared link in a browser, signed out. The app only makes and shares the link.",
     "submitLeadSurveyByToken": "The public survey page a lead opens from a shared link in a browser, signed out. The app only makes and shares the link.",
     "strategicUserNetwork": "The Strategic Network tab on a user in the Admin portal, read by the same shared package (@duncit/strategic-network). The CRM portal opens leads, not users, so neither CRM surface calls it.",
-    "strategicNearbyMap": "The nearby list of a partner picked in the Onboarding portal, read by the same shared package (@duncit/strategic-network). Both CRM surfaces open it from a lead instead (strategicNearbyForLead)."
+    "strategicNearbyMap": "The nearby list of a partner picked in the Onboarding portal, read by the same shared package (@duncit/strategic-network). Both CRM surfaces open it from a lead instead (strategicNearbyForLead).",
+    "notetakerSettings": "The Tech portal’s Note Taker settings and worker health page (@duncit/notetaker tech/), shared with the CRM console’s package. Neither the CRM portal’s pages nor the app call it; staff read and change it only in Tech.",
+    "notetakerHealth": "The Tech portal’s Note Taker settings and worker health page (@duncit/notetaker tech/), shared with the CRM console’s package. Neither the CRM portal’s pages nor the app call it; staff read and change it only in Tech.",
+    "updateNotetakerSettings": "The Tech portal’s Note Taker settings and worker health page (@duncit/notetaker tech/), shared with the CRM console’s package. Neither the CRM portal’s pages nor the app call it; staff read and change it only in Tech."
   },
   "appOnly": {
     "aiImproveRichText": "Improve with AI. The portal calls it through the shared @duncit/rich-text package.",

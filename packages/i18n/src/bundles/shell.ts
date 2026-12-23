@@ -1509,6 +1509,12 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       venueManagement: 'Venue Management',
       yourBrands: 'Your Brands',
       help: 'Help',
+      // The Meeting Notetaker, one page per console (@duncit/notetaker).
+      aiNoteTaker: 'AI Note Taker',
+      crmNoteTaker: 'CRM Note Taker',
+      onboardingNoteTaker: 'Onboarding Note Taker',
+      meetingsStandups: 'Meetings & Standups',
+      notetaker: 'Notetaker',
     },
 
     /** Auto Pods in the Partners portal — the same copy mWeb and native render

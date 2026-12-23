@@ -8,6 +8,7 @@ import MeetingSourceChip from './MeetingSourceChip';
 import MeetingSurveyAnswers from './MeetingSurveyAnswers';
 import type { OnboardingMeeting } from './queries';
 import { formatDateTime, useTranslation } from '@duncit/app-settings';
+import { OnboardingMeetingNotetaker } from '@duncit/notetaker';
 
 const STATUS_COLOR: StatusColorMap = {
   REQUESTED: 'default',
@@ -97,6 +98,13 @@ export default function MeetingDetailsDrawer({ meeting, onClose, onEdit, onCance
 
           <Divider />
           <MeetingSurveyAnswers meeting={meeting} />
+
+          {!blocked && (
+            <>
+              <Divider />
+              <OnboardingMeetingNotetaker meetingId={meeting.id} meetingLink={meeting.meeting_link} label={meeting.user_name || meeting.contact_name || meeting.request_no || ''} />
+            </>
+          )}
 
           {(showEdit || showCancel) && (
             <>

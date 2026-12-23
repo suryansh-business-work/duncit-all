@@ -142,6 +142,9 @@ const YOUTUBE_URL = new RegExp(
   'i',
 );
 
+/** A Google Meet meeting link the note taker joins. See regex.mjs. */
+const GOOGLE_MEET_URL = /^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}(\?[^\s#]*)?$/;
+
 /**
  * A Duncit referral code — the `DUN-` prefix and six uppercase hex characters,
  * exactly what the server generates (referral.service `generateCode`).
@@ -316,6 +319,7 @@ module.exports = {
   FSSAI_NUMBER,
   BARCODE,
   YOUTUBE_URL,
+  GOOGLE_MEET_URL,
   PERSON_NAME,
   REFERRAL_CODE,
   COUPON_CODE,
@@ -383,6 +387,7 @@ module.exports = {
   isFssaiNumber: (v) => FSSAI_NUMBER.test(v),
   isBarcode: (v) => BARCODE.test(v),
   isYoutubeUrl: (v) => YOUTUBE_URL.test(v),
+  isGoogleMeetUrl: (v) => GOOGLE_MEET_URL.test(v),
   isPersonName: (v) => PERSON_NAME.test(v),
   isReferralCode: (v) => REFERRAL_CODE.test(v),
   isCouponCode: (v) => COUPON_CODE.test(v),

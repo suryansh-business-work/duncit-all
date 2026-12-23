@@ -1822,6 +1822,16 @@ import { appPageDefaults, appPageMessages, makeAppPageSchema } from '@duncit/for
 makeAppPageSchema(appPageMessages(t)).safeParse({ ...appPageDefaults, tagline: 'Run your venue' }).success; // true
 ```
 
+### The meeting note taker — `makeNotetakerScheduleSchema`, `makeNotetakerNotesSchema`, `makeNotetakerSettingsSchema`
+
+@duncit/notetaker's forms. **Schedule**: a title (up to `NOTETAKER_LIMITS.titleMax`), a Google Meet link
+(`GOOGLE_MEET_URL` from @duncit/regex), now or a future time, the language (`''` = the Tech default) and
+the consent box, which must be ticked; `toNotetakerScheduleInput(values, source, link?)` gives the
+`NotetakerScheduleInput`. **Notes**: the summary and every list (`NOTETAKER_NOTE_LISTS`) plus the action
+items, each line within its limit; `toNotetakerNotesInput` trims and drops empty lines. **Settings**: every
+limit inside the server's own bounds (`NOTETAKER_SETTINGS_BOUNDS`), a bot name per console and the consent
+line; `toNotetakerSettingsValues` opens a stored record in the form.
+
 ### A website banner — `makeWebsiteBannerSchema`
 
 Website portal › Banners: a top strip (`kind: 'STRIP'`) or a page banner (`kind: 'PAGE'`) on

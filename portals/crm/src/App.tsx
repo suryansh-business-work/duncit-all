@@ -41,6 +41,7 @@ import AmenitiesPage from './pages/data/venues/AmenitiesPage';
 import EventSuitabilityPage from './pages/data/venues/EventSuitabilityPage';
 import DownloadAppPage from './pages/download-app';
 import CrmAppSettingsPage from './pages/download-app/settings';
+import { NotetakerConsole, NotetakerMeetingPage } from '@duncit/notetaker';
 import AppShell from './components/AppShell';
 import { ExtractionProvider, ExtractionWidget } from './pages/tools/whatsapp/extraction';
 import { EmailStatusProvider } from './components/email-status';
@@ -101,6 +102,8 @@ export default function App() {
       <Route path="/email-templates/settings" element={authed(<EmailTemplateSettingsPage />)} />
       <Route path="/email-templates/:id" element={authed(<EmailTemplateEditorPage />)} />
       <Route path="/reminders" element={authed(<RemindersPage />)} />
+      <Route path="/notetaker" element={authed(<NotetakerConsole source="CRM" />)} />
+      <Route path="/notetaker/:id" element={authed(<NotetakerMeetingPage />)} />
       <Route path="/data/services-offered" element={authed(<ServicesOfferedPage />)} />
       <Route path="/data/venues/amenities" element={authed(<AmenitiesPage />)} />
       <Route path="/data/venues/event-suitability" element={authed(<EventSuitabilityPage />)} />

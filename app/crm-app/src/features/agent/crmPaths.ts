@@ -29,6 +29,7 @@ const PAGES: Readonly<Record<string, Open>> = {
   '/tools/email-verifier': (nav) => nav.navigate('EmailVerifier'),
   '/tools/move-leads': (nav) => nav.navigate('MoveLeads'),
   '/reminders': (nav) => nav.navigate('Tabs', { screen: 'Reminders' }),
+  '/notetaker': (nav) => nav.navigate('Notetaker'),
   '/data/services-offered': (nav) => nav.navigate('ServicesOffered'),
   '/data/venues/amenities': (nav) => nav.navigate('ManagedOptions', { group: 'AMENITY' }),
   '/data/venues/event-suitability': (nav) =>
@@ -59,6 +60,10 @@ export function crmScreenFor(path: string): Open | null {
   // A Dynamic Content workflow's builder: a new one, or one by its id.
   if (path.slice(0, cut) === '/call-workflows' && child) {
     return (nav) => nav.navigate('CallWorkflowEditor', child === 'new' ? {} : { id: child });
+  }
+  // CRM › Note Taker: one meeting by its id.
+  if (path.slice(0, cut) === '/notetaker' && child) {
+    return (nav) => nav.navigate('NotetakerMeeting', { id: child });
   }
   return null;
 }

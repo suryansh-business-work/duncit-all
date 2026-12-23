@@ -79,6 +79,7 @@ export const appConfig = {
         // First: before anyone opens a terminal, the question is what is
         // breaking at runtime right now, and since which deploy.
         { label: 'Runtime Health', labelKey: 'shell.nav.runtimeHealth', to: '/runtime-health', icon: 'insights' },
+        { label: 'Notetaker', labelKey: 'shell.nav.notetaker', to: '/notetaker', icon: 'hearing' },
         {
           label: 'Server', labelKey: 'shell.nav.server',
           icon: 'dns',

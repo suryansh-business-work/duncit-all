@@ -37,6 +37,7 @@ describe('crmScreenFor', () => {
       '/tools/email-verifier',
       '/tools/move-leads',
       '/reminders',
+      '/notetaker',
       '/data/services-offered',
       '/data/venues/amenities',
       '/data/venues/event-suitability',
@@ -70,6 +71,12 @@ describe('crmScreenFor', () => {
     expect(opens('/call-workflows/new')).toEqual(['CallWorkflowEditor', {}]);
     expect(opens('/call-workflows/w1')).toEqual(['CallWorkflowEditor', { id: 'w1' }]);
     expect(crmScreenFor('/call-workflows/')).toBeNull();
+  });
+
+  it('opens the Note Taker and one of its meetings by its id', () => {
+    expect(opens('/notetaker')).toEqual(['Notetaker']);
+    expect(opens('/notetaker/m7')).toEqual(['NotetakerMeeting', { id: 'm7' }]);
+    expect(crmScreenFor('/notetaker/')).toBeNull();
   });
 
   it('opens the screen each of the other pages is the twin of', () => {

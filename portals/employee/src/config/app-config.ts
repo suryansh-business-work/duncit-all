@@ -30,6 +30,7 @@ export const appConfig = {
     { label: 'My Payslips', labelKey: 'shell.nav.myPayslips', to: '/payslips', icon: 'receipt' },
     { label: 'My Leave', labelKey: 'shell.nav.myLeave', to: '/leave', icon: 'work' },
     { label: 'My Calendar', labelKey: 'shell.nav.myCalendar', to: '/calendar', icon: 'calendar' },
+    { label: 'Meetings & Standups', labelKey: 'shell.nav.meetingsStandups', to: '/notetaker', icon: 'hearing' },
     { label: 'Bank Account', labelKey: 'shell.nav.myBankAccount', to: '/bank-account', icon: 'wallet' },
   ],
   modules: [],

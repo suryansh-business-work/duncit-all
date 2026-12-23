@@ -33,7 +33,7 @@ describe('the sidebar', () => {
     expect(appConfig.nav.map((item) => [item.label, 'children' in item ? item.children.map((child) => child.label) : []]).slice(0, 6)).toEqual([
       ['Environment Variables', []],
       ['Platform Controls', ['Maintenance', 'Feature Flags', 'Rate Limiting', 'Table API']],
-      ['Infrastructure', ['Runtime Health', 'Server', 'Database', 'Domain']],
+      ['Infrastructure', ['Runtime Health', 'Notetaker', 'Server', 'Database', 'Domain']],
       ['Security', ['Authentication', 'SSL', 'Cloudflare', 'Login verifications', 'Verification requests']],
       ['User Requests', ['Status Reports', 'Account Deletions']],
       ['Packages', ['Package Documentation', 'Package Updates']],

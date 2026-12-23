@@ -28,6 +28,7 @@ import { leadVerificationTab } from '../../components/lead-verification-tab/lead
 import { leadExternalSurveysTab } from '../../components/external-surveys/leadExternalSurveysTab';
 import { leadQualityTab } from '../../components/lead-quality-tab';
 import { nearbyTab } from '../../components/strategic-network/nearbyTab';
+import { leadMeetingsTab } from '../../components/notetaker/leadMeetingsTab';
 import { strategicNetworkTab } from '../../components/strategic-network/strategicNetworkTab';
 import { profileRows } from './prospectDetails';
 
@@ -138,6 +139,7 @@ export function buildProspectLeadTabs(
       render: () => <ManualLogsTab entityType={entity} entityId={lead.id} activities={lead.activity_log} />,
     },
     leadCampaignsTab(entity, lead.id, t),
+    leadMeetingsTab(entity, lead.id, displayName, t),
     {
       value: 'communications',
       label: t('crm.common.communications'),

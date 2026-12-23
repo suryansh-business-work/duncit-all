@@ -51,6 +51,7 @@ import { ENGAGEMENT_BUNDLE } from './bundles/engagement';
 import { LEARNING_BUNDLE } from './bundles/learning';
 import { MAIL_PREFERENCE_BUNDLE } from './bundles/mail-preference';
 import { EMAIL_WARMUP_BUNDLE } from './bundles/email-warmup';
+import { NOTETAKER_BUNDLE } from './bundles/notetaker';
 import { MEDIA_BUNDLE } from './bundles/media';
 import { AD_REQUEST_BUNDLE } from './bundles/ad-request';
 import { UI_BUNDLE } from './bundles/ui';
@@ -220,6 +221,7 @@ export {
   LEARNING_BUNDLE,
   MAIL_PREFERENCE_BUNDLE,
   EMAIL_WARMUP_BUNDLE,
+  NOTETAKER_BUNDLE,
   MEDIA_BUNDLE,
   LOCATION_BUNDLE,
   MWEB_BUNDLE,
@@ -499,6 +501,7 @@ export const SURFACE_BUNDLES: Record<string, NestedCatalogue> = {
   learning: LEARNING_BUNDLE,
   mailPreference: MAIL_PREFERENCE_BUNDLE,
   emailWarmup: EMAIL_WARMUP_BUNDLE,
+  notetaker: NOTETAKER_BUNDLE,
   media: MEDIA_BUNDLE,
   adRequest: AD_REQUEST_BUNDLE,
   ui: UI_BUNDLE,

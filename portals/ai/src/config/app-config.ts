@@ -54,6 +54,7 @@ export const appConfig = {
         { label: 'Features', labelKey: 'shell.nav.features', to: '/ai-features', icon: 'tune' },
       ],
     },
+    { label: 'AI Note Taker', labelKey: 'shell.nav.aiNoteTaker', to: '/notetaker', icon: 'hearing' },
     {
       label: 'OpenAI', labelKey: 'shell.nav.openai',
       icon: 'ai',

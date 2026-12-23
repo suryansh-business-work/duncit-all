@@ -28,6 +28,7 @@ import LeadSurveyTab from '../../../components/lead-survey/LeadSurveyTab';
 import { leadQualityTab } from '../../../components/lead-quality-tab';
 import { nearbyTab } from '../../../components/strategic-network/nearbyTab';
 import { strategicNetworkTab } from '../../../components/strategic-network/strategicNetworkTab';
+import { leadMeetingsTab } from '../../../components/notetaker/leadMeetingsTab';
 import { joinList, type TranslateFn } from './helpers';
 import VenueOverviewTab from './VenueOverviewTab';
 import VenueLinkedHostsTab from './VenueLinkedHostsTab';
@@ -137,6 +138,7 @@ export function buildVenueLeadTabs({ lead, t, navigate, followUpLabel }: BuildAr
     },
 
     leadCampaignsTab('VENUE_LEAD', lead.id, t),
+    leadMeetingsTab('VENUE_LEAD', lead.id, lead.venue_name, t),
 
     {
       value: 'communications',

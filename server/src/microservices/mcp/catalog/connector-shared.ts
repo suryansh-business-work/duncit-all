@@ -222,6 +222,26 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
       // The CRM app's More › AI usage: the person's own, and asking the admins for more (waits for a yes).
       'QUERY:myAiUsage',
       'MUTATION:requestMoreAiUsage',
+      // CRM › Note Taker and a lead's Meetings tab (AI › Meeting Notetaker), on the portal and in the CRM app.
+      // The resolvers keep each meeting to its owner's console and saving to a lead to CRM editors.
+      'QUERY:notetakerAvailability',
+      'QUERY:notetakerExport',
+      'QUERY:notetakerMeeting',
+      'QUERY:notetakerMeetingsTable',
+      'QUERY:notetakerTranscript',
+      'MUTATION:cancelNotetakerMeeting',
+      'MUTATION:connectNotetakerCalendar',
+      'MUTATION:deleteNotetakerMeeting',
+      'MUTATION:disconnectNotetakerCalendar',
+      'MUTATION:joinNotetakerNow',
+      'MUTATION:regenerateNotetakerNotes',
+      'MUTATION:retryNotetakerMeeting',
+      'MUTATION:reviewNotetakerNotes',
+      'MUTATION:scheduleNotetakerMeeting',
+      'MUTATION:setNotetakerCalendarAutoJoin',
+      'MUTATION:stopNotetakerMeeting',
+      'MUTATION:syncNotetakerCalendar',
+      'MUTATION:updateNotetakerNotes',
       // A lead's Verification tab: the matched account's verifications, masked (portal and CRM app).
       'QUERY:crmLeadVerifications',
       // A lead's External Surveys tab: verified duncit.com survey answers matched by the lead's emails (portal and CRM app).

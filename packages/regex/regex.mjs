@@ -169,6 +169,14 @@ export const YOUTUBE_URL = new RegExp(
 );
 
 /**
+ * A Google Meet meeting link — `https://meet.google.com/abc-defg-hij`, with an
+ * optional query (`?authuser=0`) and nothing else: the only kind of meeting
+ * the Duncit note taker bot joins. The server's notetaker schedule input
+ * checks the same pattern. Linear: every part is a bounded class.
+ */
+export const GOOGLE_MEET_URL = /^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}(\?[^\s#]*)?$/;
+
+/**
  * A Duncit referral code — the `DUN-` prefix and six uppercase hex characters,
  * exactly what the server generates (referral.service `generateCode`).
  *
@@ -283,6 +291,8 @@ export const isFssaiNumber = (v) => FSSAI_NUMBER.test(v);
 export const isBarcode = (v) => BARCODE.test(v);
 /** True for a YouTube video link the players can embed. */
 export const isYoutubeUrl = (v) => YOUTUBE_URL.test(v);
+/** True for a Google Meet meeting link the note taker can join. */
+export const isGoogleMeetUrl = (v) => GOOGLE_MEET_URL.test(v);
 /** Person-name shape check — letters, spaces, apostrophes and periods only. */
 export const isPersonName = (v) => PERSON_NAME.test(v);
 /** Referral-code shape check. Case-sensitive: upper-case before calling it. */

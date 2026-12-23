@@ -89,6 +89,8 @@ import {
   isBarcode,
   YOUTUBE_URL,
   isYoutubeUrl,
+  GOOGLE_MEET_URL,
+  isGoogleMeetUrl,
 } from '../regex.mjs';
 
 describe('PHONE_NUMBER (bare 10 digits)', () => {
@@ -1016,6 +1018,37 @@ describe('ISO_COUNTRY_CODE / ISO_CURRENCY_CODE', () => {
     }
     for (const code of ['', 'IN', 'INRS', 'inr', 'IN1', 'INR ']) {
       expect(isIsoCurrencyCode(code)).toBe(false);
+    }
+  });
+});
+
+describe('GOOGLE_MEET_URL', () => {
+  it('accepts a Meet meeting link, with or without a query', () => {
+    for (const url of [
+      'https://meet.google.com/abc-defg-hij',
+      'https://meet.google.com/abc-defg-hij?authuser=0',
+      'https://meet.google.com/xyz-abcd-pqr?pli=1&authuser=2',
+    ]) {
+      expect(GOOGLE_MEET_URL.test(url)).toBe(true);
+      expect(isGoogleMeetUrl(url)).toBe(true);
+    }
+  });
+
+  it('rejects other hosts, http, wrong code shapes, fragments and padding', () => {
+    for (const url of [
+      'http://meet.google.com/abc-defg-hij',
+      'https://meet.google.com.evil.example/abc-defg-hij',
+      'https://zoom.us/j/123456789',
+      'https://meet.google.com/ABC-DEFG-HIJ',
+      'https://meet.google.com/abcd-efg-hij',
+      'https://meet.google.com/abc-defg-hij/extra',
+      'https://meet.google.com/abc-defg-hij#frag',
+      'https://meet.google.com/abc-defg-hij?a=b c',
+      ' https://meet.google.com/abc-defg-hij',
+      'meet.google.com/abc-defg-hij',
+      '',
+    ]) {
+      expect(isGoogleMeetUrl(url)).toBe(false);
     }
   });
 });

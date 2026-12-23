@@ -16,6 +16,7 @@ import {
   MAIL_PREFERENCE_BUNDLE,
   MARKETING_BUNDLE,
   MWEB_BUNDLE,
+  NOTETAKER_BUNDLE,
   SESSION_BUNDLE,
   SHELL_BUNDLE,
   SOCIAL_CHATS_BUNDLE,
@@ -59,6 +60,8 @@ export const CRM_FALLBACK: NestedCatalogue = {
   ...SOCIAL_CHATS_BUNDLE,
   // strategic.*: a lead's Strategic Network tab, worded as the portals word it.
   ...STRATEGIC_BUNDLE,
+  // notetaker.*: CRM › Note Taker and a lead's Meetings tab, worded as the portal's page (@duncit/notetaker).
+  ...NOTETAKER_BUNDLE,
   // shell.globalSearch.*: the header search's words, shared with the portals' search dialog.
   shell: {
     ...catalogueBranch(SHELL_BUNDLE, 'shell'),

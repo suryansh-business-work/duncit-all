@@ -4066,3 +4066,13 @@ export {
   type NearbyCentreSource,
   type NearbyType,
 } from './strategic-nearby';
+// Meeting Notetaker: what a meeting allows (portals' @duncit/notetaker + Duncit CRM app).
+export {
+  isNotetakerInCall,
+  notetakerClockOf,
+  notetakerExportFileOf,
+  notetakerMeetingActions,
+  shouldPollNotetakerMeeting,
+  type NotetakerMeetingActions,
+  type NotetakerMeetingFacts,
+} from './notetaker-meeting';

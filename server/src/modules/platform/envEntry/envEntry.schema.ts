@@ -30,6 +30,7 @@ export const envEntryTypeDefs = gql`
     GEMINI
     SERVAM
     WHISPER
+    MEETING_WORKER
     RAZORPAY
     SHIPROCKET
     SLACK

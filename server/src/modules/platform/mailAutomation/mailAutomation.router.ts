@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { logs } from '@observability/log';
 import { getUrlConfigs } from '@config/url-configs';
 import { intelGmailAccounts } from '@modules/ai/intel/connectors/gmail/gmailAccount.service';
+import { calendarSource, notetakerCalendar } from '@modules/ai/notetaker/notetaker.calendar';
 import { GOOGLE_DRIVE_PURPOSE, googleDriveAccounts } from '@modules/platform/googleDrive/googleDrive.accounts';
 import { warmupAccounts } from '@modules/platform/emailWarmup/warmup.accounts';
 import { EMAIL_WARMUP_PURPOSE } from '@modules/platform/emailWarmup/warmup.constants';
@@ -43,6 +44,10 @@ export function buildGmailOAuthRouter(): Router {
     }
     if (purpose === GOOGLE_DRIVE_PURPOSE) {
       res.redirect(await googleDriveAccounts.callbackRedirect({ code, state, denied }));
+      return;
+    }
+    if (calendarSource(purpose)) {
+      res.redirect(await notetakerCalendar.callbackRedirect({ code, state, denied }));
       return;
     }
     if (isVenueGooglePurpose(purpose)) {

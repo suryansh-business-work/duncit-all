@@ -6,6 +6,7 @@ import { intelGmailAccounts } from '@modules/ai/intel/connectors/gmail/gmailAcco
 import { googleDriveAccounts } from '@modules/platform/googleDrive/googleDrive.accounts';
 import { warmupAccounts } from '@modules/platform/emailWarmup/warmup.accounts';
 import { venueGoogle } from '@modules/venues/venueReputation/reputation.googleService';
+import { notetakerCalendar } from '@modules/ai/notetaker/notetaker.calendar';
 import { oauthStatePurpose } from '../../gmail.oauth';
 import { mailAutomationService } from '../../mailAutomation.service';
 import { buildGmailOAuthRouter } from '../../mailAutomation.router';
@@ -15,6 +16,10 @@ jest.mock('../../mailAutomation.service', () => ({ mailAutomationService: { comp
 jest.mock('../../gmail.oauth', () => ({ ...jest.requireActual('../../gmail.oauth'), oauthStatePurpose: jest.fn() }));
 jest.mock('@modules/ai/intel/connectors/gmail/gmailAccount.service', () => ({ intelGmailAccounts: { callbackRedirect: jest.fn() } }));
 jest.mock('@modules/platform/googleDrive/googleDrive.accounts', () => ({ GOOGLE_DRIVE_PURPOSE: 'google_drive_connect', googleDriveAccounts: { callbackRedirect: jest.fn() } }));
+jest.mock('@modules/ai/notetaker/notetaker.calendar', () => ({
+  calendarSource: (purpose: string | null) => (purpose === 'notetaker_calendar:CRM' ? 'CRM' : null),
+  notetakerCalendar: { callbackRedirect: jest.fn() },
+}));
 jest.mock('@modules/platform/emailWarmup/warmup.accounts', () => ({ warmupAccounts: { callbackRedirect: jest.fn() } }));
 jest.mock('@modules/venues/venueReputation/reputation.googleService', () => ({
   // A plain function, so resetAllMocks keeps it: the real check reads only the purpose prefix.
@@ -87,6 +92,16 @@ describe('the flows that share the callback', () => {
     expect(warmupAccounts.callbackRedirect).toHaveBeenCalledWith({ code: 'c', state: 'signed', denied: '' });
     expect(googleDriveAccounts.callbackRedirect).not.toHaveBeenCalled();
     expect(complete).not.toHaveBeenCalled();
+  });
+
+  it('hands a Notetaker calendar connection to the Notetaker, nobody else', async () => {
+    (oauthStatePurpose as jest.Mock).mockReturnValue('notetaker_calendar:CRM');
+    (notetakerCalendar.callbackRedirect as jest.Mock).mockResolvedValue('https://crm.duncit.test/notetaker?connected=ravi%40duncit.test');
+    const url = await land('?code=c&state=signed');
+    expect(url.pathname).toBe('/notetaker');
+    expect(notetakerCalendar.callbackRedirect).toHaveBeenCalledWith({ code: 'c', state: 'signed', denied: '' });
+    expect(complete).not.toHaveBeenCalled();
+    expect(venueGoogle.callbackRedirect).not.toHaveBeenCalled();
   });
 
   it('hands a Google Drive connection to the Drive accounts with what Google sent', async () => {

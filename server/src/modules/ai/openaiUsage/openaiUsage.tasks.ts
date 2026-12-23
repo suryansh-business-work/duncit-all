@@ -519,6 +519,12 @@ export const OPENAI_TASKS = {
     description: 'Recordings an administrator chose, or allowed as a fallback, to send to OpenAI instead of the self-hosted engine.',
     when_off: 'OpenAI is not offered as a transcription provider; the self-hosted engine is unaffected.',
   },
+  'notetaker.notes': {
+    label: 'Meeting notes',
+    module: 'Meeting Notetaker',
+    description: 'Turns a recorded meeting transcript into a summary, decisions, action items, blockers and follow-ups for the AI, CRM, Onboarding and Employee consoles.',
+    when_off: 'Meetings are still recorded and transcribed; the notes say they are switched off and can be made later.',
+  },
   'speech.analyze': {
     label: 'Conversation analysis',
     module: 'Speech Intelligence',

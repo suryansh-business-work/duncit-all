@@ -28,6 +28,10 @@ const developmentUrls = {
   loyaltyUrl: 'http://localhost:2047',
   supportUrl: 'http://localhost:2010',
   communicationsUrl: 'http://localhost:2035',
+  aiUrl: 'http://localhost:2013',
+  crmUrl: 'http://localhost:2007',
+  onboardingUrl: 'http://localhost:2016',
+  employeeUrl: 'http://localhost:2018',
   supportEmail: 'support@duncit.local',
   fromEmail: 'Duncit <noreply@duncit.local>',
 };
@@ -58,6 +62,10 @@ const productionUrls = {
   loyaltyUrl: 'https://loyalty.duncit.com',
   supportUrl: 'https://support.duncit.com',
   communicationsUrl: 'https://communications.duncit.com',
+  aiUrl: 'https://ai.duncit.com',
+  crmUrl: 'https://crm.duncit.com',
+  onboardingUrl: 'https://onboarding.duncit.com',
+  employeeUrl: 'https://employee.duncit.com',
   supportEmail: 'support@duncit.com',
   fromEmail: 'Duncit <noreply@duncit.com>',
 };
@@ -74,7 +82,7 @@ type ProductionUrls = typeof productionUrls;
 const STAGING_TWINS = [
   'adminUrl', 'mwebUrl', 'partnersUrl', 'adsUrl', 'websiteUrl', 'earnwithUrl', 'adsSiteUrl', 'partnersSiteUrl',
   'techUrl', 'testsUrl', 'marketingUrl', 'ecommUrl', 'productsUrl', 'intelUrl', 'uploadsUrl', 'podsUrl',
-  'financeUrl', 'loyaltyUrl', 'supportUrl', 'communicationsUrl',
+  'financeUrl', 'loyaltyUrl', 'supportUrl', 'communicationsUrl', 'aiUrl', 'crmUrl', 'onboardingUrl', 'employeeUrl',
 ] as const satisfies readonly (keyof ProductionUrls)[];
 
 /** https://admin.duncit.com → https://staging.admin.duncit.com. */
@@ -158,6 +166,11 @@ export async function getUrlConfigs() {
     supportUrl: await configValue('SUPPORT_URL', defaults.supportUrl),
     // The Communications console (communications.duncit.com) — where Email Warm-up's Gmail connection returns to.
     communicationsUrl: await configValue('COMMUNICATIONS_URL', defaults.communicationsUrl),
+    // The four consoles the Meeting Notetaker's Google Calendar connection sends the person back to.
+    aiUrl: await configValue('AI_URL', defaults.aiUrl),
+    crmUrl: await configValue('CRM_URL', defaults.crmUrl),
+    onboardingUrl: await configValue('ONBOARDING_URL', defaults.onboardingUrl),
+    employeeUrl: await configValue('EMPLOYEE_URL', defaults.employeeUrl),
     supportEmail: await configValue('SUPPORT_EMAIL', defaults.supportEmail),
     mail: {
       host: await getRuntimeEnvValue('SMTP_HOST'),

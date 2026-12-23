@@ -299,6 +299,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   // A live microphone recording from a portal chat: an agent never has one to send.
   chatVoiceTypeDefs: null,
   speechTypeDefs: 'ai',
+  notetakerTypeDefs: 'ai',
   aiFeatureTypeDefs: 'ai',
   aiLimitsTypeDefs: 'ai',
   aiOverviewTypeDefs: 'ai',

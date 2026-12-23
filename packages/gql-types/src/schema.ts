@@ -19470,6 +19470,7 @@ export type EnvCategory =
   | 'IMAGEKIT'
   | 'JAMENDO'
   | 'MCP_SERVER'
+  | 'MEETING_WORKER'
   | 'MONGODB'
   | 'MSG91'
   | 'OPENAI'
@@ -29906,6 +29907,8 @@ export type Mutation = {
   cancelMyMeeting: OnboardingMeeting;
   /** Buyer: withdraw a return nobody has decided yet. */
   cancelMyPodShopReturn: PodShopReturn;
+  /** Cancel a meeting the bot has not joined. */
+  cancelNotetakerMeeting: NotetakerMeeting;
   /**
    * Admin: cancel the pod and refund every attendee instead of replacing anyone.
    * Refunds are recorded against each payment; the money itself is returned by
@@ -30116,6 +30119,8 @@ export type Mutation = {
   connectEmailTemplateFragments: EmailFragmentConnectResult;
   /** Auth-required: link a Google account from Profile > Connected Accounts. */
   connectGoogleAccount: ConnectedAccounts;
+  /** The Google consent link that lets the bot read the caller's calendar (read only). */
+  connectNotetakerCalendar: Scalars['String']['output'];
   /** Draws an arrow from one step's exit to another step. */
   connectWorkflowNodes: Workflow;
   /** Mute or unmute yourself, hold or resume the lead, or end the call. Only the agent who placed the call may. */
@@ -30572,6 +30577,8 @@ export type Mutation = {
   deleteMyEcommBrand: Scalars['Boolean']['output'];
   deleteMyProductListing: Scalars['Boolean']['output'];
   deleteMyTutorialComment: Scalars['Boolean']['output'];
+  /** Delete the meeting with its audio, transcript and notes. */
+  deleteNotetakerMeeting: Scalars['Boolean']['output'];
   deleteNotification: Scalars['Boolean']['output'];
   /** Delete a look someone made. Built-in looks are archived instead. */
   deleteOccasionTheme: Scalars['Boolean']['output'];
@@ -30739,6 +30746,7 @@ export type Mutation = {
   disconnectGoogleDriveAccount: Scalars['Boolean']['output'];
   /** Tech portal only: forget the mailbox. Tickets it already opened stay. */
   disconnectMailAutomationAccount: Scalars['Boolean']['output'];
+  disconnectNotetakerCalendar: Scalars['Boolean']['output'];
   /** Remove the account, its tokens and everything read from it; the network is asked to forget the token too. */
   disconnectSocialAccount: Scalars['Boolean']['output'];
   /** Venue owner only: forget the Google account and withdraw Duncit's access. Replies already on Google stay. */
@@ -31107,6 +31115,8 @@ export type Mutation = {
    * @deprecated Recurring pods are retired.
    */
   joinFreePodDates: PodSeriesJoinResult;
+  /** Send the bot now to a scheduled meeting. */
+  joinNotetakerNow: NotetakerMeeting;
   /**
    * Open a virtual pod's meeting as a joined member.
    *
@@ -31581,6 +31591,7 @@ export type Mutation = {
   refundPaymentToSource: PaymentDetail;
   /** Goods checked: back in stock, and the buyer refunded through Razorpay. */
   refundPodShopReturn: PodShopReturn;
+  regenerateNotetakerNotes: NotetakerMeeting;
   /** Render one slide of a pod's carousel again. */
   regeneratePodBannerSlide: PodBannerSlide;
   /** Render a fresh carousel from the pod as it is now and put it on the waiting post (managers). */
@@ -32087,6 +32098,8 @@ export type Mutation = {
   retryHrPayrollPayout: HrPayrollLine;
   /** Run a failed or partly completed run again, through its own workflow. */
   retryMarketingRun: MarketingRun;
+  /** Try a failed meeting again: a failed join joins again, failed notes are made again. */
+  retryNotetakerMeeting: NotetakerMeeting;
   /** Sends a FAILED or DEAD delivery again now. */
   retryOnboardingDelivery: OnboardingDelivery;
   /**
@@ -32144,6 +32157,8 @@ export type Mutation = {
   reviewEmployeeTarget: EmployeeTarget;
   /** Approve (makes a yellow case refundable) or reject (closes the case and the ticket with the note). */
   reviewFailedPayment: FailedPaymentDetail;
+  /** Mark the notes reviewed. save_to_crm (CRM meetings linked to a lead) adds them to the lead's activity log. */
+  reviewNotetakerNotes: NotetakerMeeting;
   reviewPaymentReleaseRequest: PaymentReleaseRequest;
   reviewProductListing: InventoryProduct;
   /** A person approves or rejects. Never available to AI. */
@@ -32394,6 +32409,8 @@ export type Mutation = {
   saveWorkflowGraph: Workflow;
   /** Record an exit. A past last working day exits now and removes the Employee console; otherwise notice is served. */
   scheduleHrEmployeeExit: HrEmployee;
+  /** Schedule the bot (or send it now when scheduled_at is left out). consent_confirmed must be true. */
+  scheduleNotetakerMeeting: NotetakerMeeting;
   /**
    * Promote one pod in one call (managers), choosing what the planner would
    * otherwise decide: at (ISO 8601, defaults to the settings' slot),
@@ -32650,6 +32667,8 @@ export type Mutation = {
    */
   setMyVenuePricingInclusion: VenuePricingInclusion;
   setMyWhatsappPreference: WaPreference;
+  /** Send the bot on its own to the caller's calendar meetings that have a Meet link, in this console. */
+  setNotetakerCalendarAutoJoin: NotetakerAvailability;
   /** Switch what every Duncit app wears: the house look, one pinned look, or the schedule. Takes effect on the next app load. */
   setOccasionLive: OccasionSettings;
   /** Set the dates a look goes live by itself (used while the live mode is SCHEDULE). */
@@ -32955,6 +32974,8 @@ export type Mutation = {
    */
   stopAdRequest: AdRequest;
   stopAskDuncitMessage: Scalars['Boolean']['output'];
+  /** Make the bot leave; what it recorded is transcribed. */
+  stopNotetakerMeeting: NotetakerMeeting;
   /** Finishes the file. It is READY once it has been measured and stored. */
   stopSimulatorRecording: SimulatorRecording;
   /** Ask a live run to stop. */
@@ -33220,6 +33241,8 @@ export type Mutation = {
   syncMyBrandPickupLocations: BrandPickupSync;
   /** Mirror the signed-in member's device cart so the reminder email knows what is waiting. An empty list clears it. */
   syncMyProductCart: Scalars['Boolean']['output'];
+  /** Read the caller's calendar now. Returns how many meetings were added. */
+  syncNotetakerCalendar: Scalars['Int']['output'];
   /** Read the models, prices, efforts and shutdown dates from OpenAI and the public price sources now. Switches, efforts and defaults are never changed by it. */
   syncOpenAiModels: OpenAiModelCatalog;
   /** Read the account now instead of waiting for the scheduler. */
@@ -33566,6 +33589,9 @@ export type Mutation = {
   updateMyProductSettings: InventoryProduct;
   updateMyProfile: User;
   updateMyProfileVisibility: User;
+  updateNotetakerNotes: NotetakerMeeting;
+  /** Tech/Super admin only. */
+  updateNotetakerSettings: NotetakerSettings;
   /** Replace the occasional-icon windows (Marketing → Occasions → App icons). */
   updateOccasionalIcons: Array<OccasionalIcon>;
   updateOfficialStatus: OfficialStatus;
@@ -34937,6 +34963,11 @@ export type MutationCancelMyPodShopReturnArgs = {
 };
 
 
+export type MutationCancelNotetakerMeetingArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationCancelPodForChangeArgs = {
   reason: Scalars['String']['input'];
   request_id: Scalars['ID']['input'];
@@ -35313,6 +35344,11 @@ export type MutationConnectEmailTemplateFragmentsArgs = {
 
 export type MutationConnectGoogleAccountArgs = {
   input: GoogleAuthInput;
+};
+
+
+export type MutationConnectNotetakerCalendarArgs = {
+  source: NotetakerSource;
 };
 
 
@@ -36715,6 +36751,11 @@ export type MutationDeleteMyTutorialCommentArgs = {
 };
 
 
+export type MutationDeleteNotetakerMeetingArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteNotificationArgs = {
   notification_doc_id: Scalars['ID']['input'];
 };
@@ -38077,6 +38118,11 @@ export type MutationJoinFreePodDatesArgs = {
 };
 
 
+export type MutationJoinNotetakerNowArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationJoinPodMeetingArgs = {
   pod_doc_id: Scalars['ID']['input'];
 };
@@ -39022,6 +39068,11 @@ export type MutationRefundPaymentToSourceArgs = {
 
 
 export type MutationRefundPodShopReturnArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationRegenerateNotetakerNotesArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -40027,6 +40078,11 @@ export type MutationRetryMarketingRunArgs = {
 };
 
 
+export type MutationRetryNotetakerMeetingArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationRetryOnboardingDeliveryArgs = {
   id: Scalars['ID']['input'];
 };
@@ -40184,6 +40240,12 @@ export type MutationReviewFailedPaymentArgs = {
   client_request_id?: InputMaybe<Scalars['String']['input']>;
   decision: FailedPaymentReviewDecision;
   note: Scalars['String']['input'];
+};
+
+
+export type MutationReviewNotetakerNotesArgs = {
+  id: Scalars['ID']['input'];
+  save_to_crm: Scalars['Boolean']['input'];
 };
 
 
@@ -40784,6 +40846,11 @@ export type MutationSaveWorkflowGraphArgs = {
 export type MutationScheduleHrEmployeeExitArgs = {
   id: Scalars['ID']['input'];
   input: HrExitInput;
+};
+
+
+export type MutationScheduleNotetakerMeetingArgs = {
+  input: NotetakerScheduleInput;
 };
 
 
@@ -41429,6 +41496,12 @@ export type MutationSetMyVenuePricingInclusionArgs = {
 export type MutationSetMyWhatsappPreferenceArgs = {
   category: Scalars['String']['input'];
   enabled: Scalars['Boolean']['input'];
+};
+
+
+export type MutationSetNotetakerCalendarAutoJoinArgs = {
+  enabled: Scalars['Boolean']['input'];
+  source: NotetakerSource;
 };
 
 
@@ -42160,6 +42233,11 @@ export type MutationStopAdRequestArgs = {
 
 export type MutationStopAskDuncitMessageArgs = {
   message_id: Scalars['ID']['input'];
+};
+
+
+export type MutationStopNotetakerMeetingArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -42924,6 +43002,11 @@ export type MutationSyncMyBrandPickupLocationsArgs = {
 
 export type MutationSyncMyProductCartArgs = {
   lines: Array<ProductCartLineInput>;
+};
+
+
+export type MutationSyncNotetakerCalendarArgs = {
+  source: NotetakerSource;
 };
 
 
@@ -44038,6 +44121,17 @@ export type MutationUpdateMyProfileArgs = {
 
 export type MutationUpdateMyProfileVisibilityArgs = {
   visibility: ProfileVisibility;
+};
+
+
+export type MutationUpdateNotetakerNotesArgs = {
+  id: Scalars['ID']['input'];
+  notes: NotetakerNotesInput;
+};
+
+
+export type MutationUpdateNotetakerSettingsArgs = {
+  input: NotetakerSettingsInput;
 };
 
 
@@ -45420,6 +45514,293 @@ export type NewsletterSubscriberTablePage = {
   page_size: Scalars['Int']['output'];
   rows: Array<NewsletterSubscriber>;
   total: Scalars['Int']['output'];
+};
+
+export type NotetakerActionItem = {
+  __typename?: 'NotetakerActionItem';
+  done: Scalars['Boolean']['output'];
+  /** Empty unless somebody in the meeting said when. */
+  due: Scalars['String']['output'];
+  /** Empty unless somebody in the meeting said who. */
+  owner: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+};
+
+export type NotetakerActionItemInput = {
+  done: Scalars['Boolean']['input'];
+  due: Scalars['String']['input'];
+  owner: Scalars['String']['input'];
+  text: Scalars['String']['input'];
+};
+
+/** What a console may do right now. */
+export type NotetakerAvailability = {
+  __typename?: 'NotetakerAvailability';
+  bot_name: Scalars['String']['output'];
+  calendar_auto_join: Scalars['Boolean']['output'];
+  calendar_connected: Scalars['Boolean']['output'];
+  calendar_email: Scalars['String']['output'];
+  /** The Notetaker switch in Tech and this console's switch are both on. */
+  enabled: Scalars['Boolean']['output'];
+  /** Why not, in plain words, when it is off. */
+  reason: Scalars['String']['output'];
+  /** Whether the caller sees everyone's meetings in this console or only their own (and their team's). */
+  sees_all: Scalars['Boolean']['output'];
+};
+
+/** The tabs of a meeting list: UPCOMING = scheduled or queued, LIVE = joining, waiting or recording, COMPLETED = processing or done, FAILED = failed or cancelled. */
+export type NotetakerBucket =
+  | 'COMPLETED'
+  | 'FAILED'
+  | 'LIVE'
+  | 'UPCOMING';
+
+export type NotetakerEvent = {
+  __typename?: 'NotetakerEvent';
+  /** SCHEDULED, CONSENT, JOIN, ADMITTED, LEFT, STOPPED, FAILED, RETRIED, NOTES_EDITED, REVIEWED, SAVED_TO_CRM, CANCELLED… */
+  action: Scalars['String']['output'];
+  at: Scalars['String']['output'];
+  /** The person's name, or 'system'. */
+  by: Scalars['String']['output'];
+  note: Scalars['String']['output'];
+};
+
+export type NotetakerExportFormat =
+  | 'MARKDOWN'
+  | 'TEXT';
+
+/** The Tech console's view of the engine. */
+export type NotetakerHealth = {
+  __typename?: 'NotetakerHealth';
+  /** AI notes spend today, in USD, from the OpenAI usage log (task notetaker.notes). */
+  ai_cost_today_usd: Scalars['Float']['output'];
+  checked_at: Scalars['String']['output'];
+  failed_today: Scalars['Int']['output'];
+  host_cpu_percent: Scalars['Float']['output'];
+  host_disk_free_gb: Scalars['Float']['output'];
+  host_memory_percent: Scalars['Float']['output'];
+  meetings_today: Scalars['Int']['output'];
+  pause_reason: Scalars['String']['output'];
+  /** New joins wait while this is true. */
+  paused: Scalars['Boolean']['output'];
+  queue: Array<NotetakerQueueCount>;
+  worker_active: Scalars['Int']['output'];
+  worker_configured: Scalars['Boolean']['output'];
+  worker_cpu_percent?: Maybe<Scalars['Float']['output']>;
+  worker_disk_free_gb?: Maybe<Scalars['Float']['output']>;
+  worker_error: Scalars['String']['output'];
+  worker_max: Scalars['Int']['output'];
+  worker_memory_percent?: Maybe<Scalars['Float']['output']>;
+  worker_reachable: Scalars['Boolean']['output'];
+};
+
+export type NotetakerLink = {
+  __typename?: 'NotetakerLink';
+  entity_id: Scalars['ID']['output'];
+  /** For CRM_LEAD the CrmEntityType (VENUE, HOST, ECOMM, PROSPECT…); empty for ONBOARDING_MEETING. */
+  entity_type: Scalars['String']['output'];
+  kind: NotetakerLinkKind;
+  /** The record's name when the meeting was linked. */
+  label: Scalars['String']['output'];
+};
+
+/** What a meeting is about, when it is about one record. */
+export type NotetakerLinkKind =
+  | 'CRM_LEAD'
+  | 'ONBOARDING_MEETING';
+
+export type NotetakerMeeting = {
+  __typename?: 'NotetakerMeeting';
+  admitted_at?: Maybe<Scalars['String']['output']>;
+  auto_join: Scalars['Boolean']['output'];
+  /** The name the bot joined under. */
+  bot_name: Scalars['String']['output'];
+  calendar_event_id: Scalars['String']['output'];
+  consent_confirmed_at?: Maybe<Scalars['String']['output']>;
+  /** Who confirmed the people in the meeting know it is recorded. */
+  consent_confirmed_by: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  /** The CRM activity the reviewed notes were saved as. */
+  crm_activity_id: Scalars['String']['output'];
+  /** Seconds the bot recorded. */
+  duration_seconds?: Maybe<Scalars['Int']['output']>;
+  ended_at?: Maybe<Scalars['String']['output']>;
+  events: Array<NotetakerEvent>;
+  /** Why it failed, in plain words. Empty unless FAILED. */
+  failure_reason: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  /** auto, mixed (Hindi + English), hi or en. */
+  language: Scalars['String']['output'];
+  link?: Maybe<NotetakerLink>;
+  meeting_url: Scalars['String']['output'];
+  notes?: Maybe<NotetakerNotes>;
+  notes_error: Scalars['String']['output'];
+  notes_status: NotetakerNotesStatus;
+  owner_id: Scalars['ID']['output'];
+  owner_name: Scalars['String']['output'];
+  /** People in the call the last time the bot looked, itself not counted. Null when Meet did not show it. */
+  participants?: Maybe<Scalars['Int']['output']>;
+  reviewed_at?: Maybe<Scalars['String']['output']>;
+  reviewed_by: Scalars['String']['output'];
+  scheduled_at?: Maybe<Scalars['String']['output']>;
+  segments_done: Scalars['Int']['output'];
+  segments_total: Scalars['Int']['output'];
+  source: NotetakerSource;
+  started_at?: Maybe<Scalars['String']['output']>;
+  status: NotetakerStatus;
+  title: Scalars['String']['output'];
+  transcript_ready: Scalars['Boolean']['output'];
+};
+
+export type NotetakerMeetingPage = {
+  __typename?: 'NotetakerMeetingPage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<NotetakerMeeting>;
+  total: Scalars['Int']['output'];
+};
+
+/** Structured notes. Every list is empty when nobody said such a thing; nothing is invented. */
+export type NotetakerNotes = {
+  __typename?: 'NotetakerNotes';
+  action_items: Array<NotetakerActionItem>;
+  blockers: Array<Scalars['String']['output']>;
+  commitments: Array<Scalars['String']['output']>;
+  /** Employee standups: work people said they finished. */
+  completed_work: Array<Scalars['String']['output']>;
+  decisions: Array<Scalars['String']['output']>;
+  follow_ups: Array<Scalars['String']['output']>;
+  objections: Array<Scalars['String']['output']>;
+  /** Employee standups: measurable outputs people stated. */
+  outputs: Array<Scalars['String']['output']>;
+  requirements: Array<Scalars['String']['output']>;
+  summary: Scalars['String']['output'];
+};
+
+export type NotetakerNotesInput = {
+  action_items: Array<NotetakerActionItemInput>;
+  blockers: Array<Scalars['String']['input']>;
+  commitments: Array<Scalars['String']['input']>;
+  completed_work: Array<Scalars['String']['input']>;
+  decisions: Array<Scalars['String']['input']>;
+  follow_ups: Array<Scalars['String']['input']>;
+  objections: Array<Scalars['String']['input']>;
+  outputs: Array<Scalars['String']['input']>;
+  requirements: Array<Scalars['String']['input']>;
+  summary: Scalars['String']['input'];
+};
+
+/** Where the AI notes are. */
+export type NotetakerNotesStatus =
+  | 'FAILED'
+  | 'GENERATING'
+  | 'NONE'
+  | 'READY';
+
+export type NotetakerQueueCount = {
+  __typename?: 'NotetakerQueueCount';
+  count: Scalars['Int']['output'];
+  status: NotetakerStatus;
+};
+
+export type NotetakerScheduleInput = {
+  /** Join on its own at scheduled_at. Off = it waits for Join now. */
+  auto_join?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Must be true: the person confirms everyone in the meeting is told it is recorded. */
+  consent_confirmed: Scalars['Boolean']['input'];
+  /** auto, mixed, hi or en. Left out: the Tech default. */
+  language?: InputMaybe<Scalars['String']['input']>;
+  link_entity_id?: InputMaybe<Scalars['ID']['input']>;
+  /** CRM_LEAD: the CrmEntityType. */
+  link_entity_type?: InputMaybe<Scalars['String']['input']>;
+  link_kind?: InputMaybe<NotetakerLinkKind>;
+  /** A Google Meet link: https://meet.google.com/abc-defg-hij */
+  meeting_url: Scalars['String']['input'];
+  /** ISO 8601. Left out or in the past: join now. */
+  scheduled_at?: InputMaybe<Scalars['String']['input']>;
+  source: NotetakerSource;
+  title: Scalars['String']['input'];
+};
+
+export type NotetakerSettings = {
+  __typename?: 'NotetakerSettings';
+  /** Alone this long (or the meeting ended) and the bot leaves. */
+  alone_minutes: Scalars['Int']['output'];
+  /** Audio is deleted this many hours after it is transcribed (0 = at once). */
+  audio_retention_hours: Scalars['Int']['output'];
+  /** The chat line the bot posts once admitted, so everyone knows it records. */
+  consent_message: Scalars['String']['output'];
+  default_language: Scalars['String']['output'];
+  enabled: Scalars['Boolean']['output'];
+  max_concurrent: Scalars['Int']['output'];
+  max_minutes: Scalars['Int']['output'];
+  max_queue: Scalars['Int']['output'];
+  min_free_disk_gb: Scalars['Int']['output'];
+  pause_cpu_percent: Scalars['Int']['output'];
+  pause_memory_percent: Scalars['Int']['output'];
+  segment_seconds: Scalars['Int']['output'];
+  sources: Array<NotetakerSourceSetting>;
+  /** Transcripts and notes are deleted after this many days (0 = kept). */
+  transcript_retention_days: Scalars['Int']['output'];
+  updated_at?: Maybe<Scalars['String']['output']>;
+};
+
+export type NotetakerSettingsInput = {
+  alone_minutes: Scalars['Int']['input'];
+  audio_retention_hours: Scalars['Int']['input'];
+  consent_message: Scalars['String']['input'];
+  default_language: Scalars['String']['input'];
+  enabled: Scalars['Boolean']['input'];
+  max_concurrent: Scalars['Int']['input'];
+  max_minutes: Scalars['Int']['input'];
+  max_queue: Scalars['Int']['input'];
+  min_free_disk_gb: Scalars['Int']['input'];
+  pause_cpu_percent: Scalars['Int']['input'];
+  pause_memory_percent: Scalars['Int']['input'];
+  segment_seconds: Scalars['Int']['input'];
+  sources: Array<NotetakerSourceSettingInput>;
+  transcript_retention_days: Scalars['Int']['input'];
+};
+
+/** Which console a meeting belongs to. Each console sees only its own. */
+export type NotetakerSource =
+  | 'AI'
+  | 'CRM'
+  | 'EMPLOYEE'
+  | 'ONBOARDING';
+
+export type NotetakerSourceSetting = {
+  __typename?: 'NotetakerSourceSetting';
+  bot_name: Scalars['String']['output'];
+  enabled: Scalars['Boolean']['output'];
+  source: NotetakerSource;
+};
+
+export type NotetakerSourceSettingInput = {
+  bot_name: Scalars['String']['input'];
+  enabled: Scalars['Boolean']['input'];
+  source: NotetakerSource;
+};
+
+/** Where a meeting is. RECORDING starts only after the host admitted the bot. */
+export type NotetakerStatus =
+  | 'CANCELLED'
+  | 'COMPLETED'
+  | 'FAILED'
+  | 'JOINING'
+  | 'PROCESSING'
+  | 'QUEUED'
+  | 'RECORDING'
+  | 'SCHEDULED'
+  | 'WAITING_ADMISSION';
+
+export type NotetakerTranscriptLine = {
+  __typename?: 'NotetakerTranscriptLine';
+  end_ms: Scalars['Int']['output'];
+  /** Empty when the speaker is not known; never guessed. */
+  speaker: Scalars['String']['output'];
+  start_ms: Scalars['Int']['output'];
+  text: Scalars['String']['output'];
 };
 
 export type Notification = {
@@ -56158,6 +56539,22 @@ export type Query = {
   nearbyVenuesForHost: Array<NearbyVenue>;
   newsletterSubscribers: Array<NewsletterSubscriber>;
   newsletterSubscribersTable: NewsletterSubscriberTablePage;
+  notetakerAvailability: NotetakerAvailability;
+  /** Notes, action items and transcript as one document. */
+  notetakerExport: Scalars['String']['output'];
+  /** Tech/Super admin only. */
+  notetakerHealth: NotetakerHealth;
+  notetakerMeeting: NotetakerMeeting;
+  /**
+   * One console's meetings, newest first. Searches title, link label and owner. Sorts by created_at, scheduled_at,
+   * title, status or duration_seconds. The caller sees every meeting of the console only as its manager; otherwise
+   * their own (and, in Employee, their direct reports').
+   */
+  notetakerMeetingsTable: NotetakerMeetingPage;
+  /** Tech/Super admin only. */
+  notetakerSettings: NotetakerSettings;
+  /** The transcript, lines in order. search keeps only the lines that contain it (any case). */
+  notetakerTranscript: Array<NotetakerTranscriptLine>;
   notifications: Array<Notification>;
   notificationsTable: NotificationTablePage;
   /** The look the Duncit apps wear right now (public — the apps read it before sign-in). preview = a look's key shows that look instead, for Marketing's preview link. */
@@ -57152,6 +57549,15 @@ export type Query = {
   staffCalls: Array<StaffCall>;
   /** Your own chat setup, with defaults when you have never changed it. */
   staffChatState: StaffChatState;
+  /** The staff portals the signed-in staff member may watch, each with its published staff-only tutorials counted. */
+  staffLearningPortals: Array<StaffLearningPortal>;
+  /**
+   * The Learning console: published staff-only tutorials of the portals the
+   * signed-in staff member works in (one portal, or all of them when portal is
+   * left out), by portal, playlist and curated order, with their own flags.
+   * Refused for anyone who is not Duncit staff, and for a portal they do not work in.
+   */
+  staffLearnings: TutorialPage;
   /** Resolve a link for the card that renders it. */
   staffLinkPreview: StaffLinkPreview;
   /**
@@ -62157,6 +62563,36 @@ export type QueryNewsletterSubscribersTableArgs = {
 };
 
 
+export type QueryNotetakerAvailabilityArgs = {
+  source: NotetakerSource;
+};
+
+
+export type QueryNotetakerExportArgs = {
+  format: NotetakerExportFormat;
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryNotetakerMeetingArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type QueryNotetakerMeetingsTableArgs = {
+  bucket?: InputMaybe<NotetakerBucket>;
+  link_entity_id?: InputMaybe<Scalars['ID']['input']>;
+  query?: InputMaybe<TableQueryInput>;
+  source: NotetakerSource;
+};
+
+
+export type QueryNotetakerTranscriptArgs = {
+  id: Scalars['ID']['input'];
+  search?: InputMaybe<Scalars['String']['input']>;
+};
+
+
 export type QueryNotificationsArgs = {
   limit?: InputMaybe<Scalars['Int']['input']>;
 };
@@ -64056,6 +64492,14 @@ export type QuerySslLiveCheckArgs = {
 export type QueryStaffCallsArgs = {
   limit?: InputMaybe<Scalars['Int']['input']>;
   peer_id: Scalars['ID']['input'];
+};
+
+
+export type QueryStaffLearningsArgs = {
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  portal?: InputMaybe<Scalars['String']['input']>;
+  search?: InputMaybe<Scalars['String']['input']>;
 };
 
 
@@ -75078,6 +75522,17 @@ export type StaffIceServer = {
   username: Scalars['String']['output'];
 };
 
+/** A staff portal the signed-in person may watch the staff-only Learnings of. */
+export type StaffLearningPortal = {
+  __typename?: 'StaffLearningPortal';
+  /** Its published staff-only videos. */
+  count: Scalars['Int']['output'];
+  /** The console's name; the Learning console localises it by key when it can. */
+  label?: Maybe<Scalars['String']['output']>;
+  /** The portal key: crm, finance, support, marketing, onboarding, admin or partners. */
+  portal: Scalars['String']['output'];
+};
+
 /**
  * What a link in a message turns into on screen. An outside link gets an Open
  * Graph card; one of our own consoles gets the portal it points at and whether
@@ -81481,8 +81936,12 @@ export type Tutorial = {
   __typename?: 'Tutorial';
   /** The duncit.com/apps ids (duncit, venue, host, club, brand, gig) it is listed under. */
   apps: Array<Scalars['String']['output']>;
+  /** PUBLIC for members; STAFF for the Learning console only. A tutorial saved before the field reads PUBLIC. */
+  audience: TutorialAudience;
   /** The other languages it can be heard in; empty when it is only spoken in 'language'. */
   audio_versions: Array<TutorialAudioVersion>;
+  /** Jump points inside the video, in order; empty when it has none. */
+  chapters: Array<TutorialChapter>;
   comment_count: Scalars['Int']['output'];
   created_at: Scalars['String']['output'];
   description: Scalars['String']['output'];
@@ -81502,6 +81961,10 @@ export type Tutorial = {
   not_helpful_count: Scalars['Int']['output'];
   /** Members who started it, counted once a day each. */
   play_count: Scalars['Int']['output'];
+  /** The playlist it is grouped under in the Learning console; null for none. */
+  playlist?: Maybe<Scalars['String']['output']>;
+  /** The staff portal key a STAFF tutorial is for (crm, finance, support, marketing, onboarding, admin, partners); null for PUBLIC. */
+  portal?: Maybe<Scalars['String']['output']>;
   /** Members who have it saved now. */
   save_count: Scalars['Int']['output'];
   /** The signed-in member saved it (always false on the Support table). */
@@ -81528,6 +81991,13 @@ export type TutorialActivityResult = {
   tutorial_id: Scalars['ID']['output'];
 };
 
+/** Who may watch a tutorial. */
+export type TutorialAudience =
+  /** Members: the app, mWeb and duncit.com/apps. */
+  | 'PUBLIC'
+  /** Duncit staff only, in the Learning console, for the staff of its portal. */
+  | 'STAFF';
+
 /** The same recording spoken in another language, on the same timeline, so a player can change the language at the playhead. */
 export type TutorialAudioVersion = {
   __typename?: 'TutorialAudioVersion';
@@ -81543,6 +82013,21 @@ export type TutorialAudioVersionInput = {
   language: TutorialLanguage;
   /** https link of the same recording spoken in this language, under the same rules as video_url. */
   video_url: Scalars['String']['input'];
+};
+
+/** A jump point inside a video. */
+export type TutorialChapter = {
+  __typename?: 'TutorialChapter';
+  /** Where it starts, in seconds from the beginning. */
+  start_sec: Scalars['Int']['output'];
+  title: Scalars['String']['output'];
+};
+
+export type TutorialChapterInput = {
+  /** 0 to the video's length (exclusive), in seconds; each chapter after the one before. */
+  start_sec: Scalars['Int']['input'];
+  /** Up to 120 characters. */
+  title: Scalars['String']['input'];
 };
 
 export type TutorialComment = {
@@ -81577,11 +82062,19 @@ export type TutorialDownload = {
 export type TutorialInput = {
   /** duncit.com/apps ids to list it under; left out, an edit keeps the stored ones. */
   apps?: InputMaybe<Array<Scalars['String']['input']>>;
+  /** PUBLIC or STAFF; left out, an edit keeps the stored one and a new tutorial is PUBLIC. The Learning console's seat may only send STAFF. */
+  audience?: InputMaybe<TutorialAudience>;
   /** The same video spoken in other languages; left out, an edit keeps the stored ones, [] removes them. */
   audio_versions?: InputMaybe<Array<TutorialAudioVersionInput>>;
+  /** At most 30, in order, each starting before the video ends; left out, an edit keeps the stored ones, [] removes them. */
+  chapters?: InputMaybe<Array<TutorialChapterInput>>;
   description?: InputMaybe<Scalars['String']['input']>;
   duration_sec?: InputMaybe<Scalars['Int']['input']>;
   language: TutorialLanguage;
+  /** Up to 120 characters; left out, an edit keeps the stored one, '' removes it. */
+  playlist?: InputMaybe<Scalars['String']['input']>;
+  /** Required with STAFF, and only with STAFF: crm, finance, support, marketing, onboarding, admin or partners. */
+  portal?: InputMaybe<Scalars['String']['input']>;
   sort_order?: InputMaybe<Scalars['Int']['input']>;
   status?: InputMaybe<TutorialStatus>;
   thumbnail_url?: InputMaybe<Scalars['String']['input']>;
@@ -81617,12 +82110,16 @@ export type TutorialInsightGroup = {
 /** One video's figures over the range. */
 export type TutorialInsightRow = {
   __typename?: 'TutorialInsightRow';
+  /** PUBLIC for members, STAFF for the Learning console. */
+  audience: TutorialAudience;
   comments: Scalars['Int']['output'];
   downloads: Scalars['Int']['output'];
   helpful: Scalars['Int']['output'];
   likes: Scalars['Int']['output'];
   not_helpful: Scalars['Int']['output'];
   plays: Scalars['Int']['output'];
+  /** The staff portal key of a STAFF video; null for PUBLIC. */
+  portal?: Maybe<Scalars['String']['output']>;
   saves: Scalars['Int']['output'];
   shares: Scalars['Int']['output'];
   status: TutorialStatus;

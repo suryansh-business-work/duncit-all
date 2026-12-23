@@ -26,6 +26,7 @@ import { ASK_DUNCIT_PROMPTS } from './askDuncit.prompts';
 import { FINANCE_PROMPTS } from './finance.prompts';
 import { INTEL_PROMPTS } from './intel.prompts';
 import { SPEECH_PROMPTS } from './speech.prompts';
+import { NOTETAKER_PROMPTS } from './notetaker.prompts';
 import { WORKFLOW_PROMPTS } from './workflow.prompts';
 import { VIDEO_CAPTION_PROMPTS } from './videoCaptions.prompts';
 import { TABLE_AI_SEARCH_PROMPTS } from './tableAiSearch.prompts';
@@ -73,6 +74,7 @@ export const CODE_PROMPTS: readonly InAppPromptDef[] = [
   ...POD_PROMO_PROMPTS,
   ...LIBRARY_PROMPTS,
   ...SPEECH_PROMPTS,
+  ...NOTETAKER_PROMPTS,
   ...WORKFLOW_PROMPTS,
   ...ASK_DUNCIT_PROMPTS,
   ...FINANCE_PROMPTS,

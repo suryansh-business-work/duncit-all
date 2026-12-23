@@ -69,6 +69,7 @@ import { startHrExitSweepScheduler } from '@modules/hr/employee/employee.exitSwe
 import { startDbBackupScheduler } from '@modules/platform/dbBackup/dbBackup.scheduler';
 import { startAppStoreReleaseScheduler } from '@modules/platform/appBuild/appStoreRelease.scheduler';
 import { startStoreReleaseScheduler } from '@modules/platform/appBuild/storeRelease.scheduler';
+import { startBuildRetentionScheduler } from '@modules/platform/appBuild/appBuild.retention.scheduler';
 import { startAppInsightsScheduler } from '@modules/platform/analytics/appInsights/appInsights.scheduler';
 import { startE2eRunScheduler } from '@modules/platform/e2eRun/e2eRun.scheduler';
 import { startUnitTestRunSweeper } from '@modules/platform/unitTestRun/unitTestRun.sweep';
@@ -933,6 +934,8 @@ async function bootstrap() {
   // issue (advice, mail, Slack) for every newly rejected or awaiting version,
   // and raises every open issue again past the configured reminder window.
   startStoreReleaseScheduler();
+  // App builds: only the newest builds per app, environment and platform keep their files (the store filled the disk).
+  startBuildRetentionScheduler();
   // Analytics > App Insights: copies Google Play's and App Store Connect's daily reports in once a day.
   startAppInsightsScheduler();
 

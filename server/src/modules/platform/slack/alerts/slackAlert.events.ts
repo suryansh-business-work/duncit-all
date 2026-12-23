@@ -9,8 +9,8 @@
  * Titles and the button label are copy (`email.slackAlert.*`), never typed here;
  * `samplePath` is where a test post's button lands.
  */
-export type SlackAlertPortal = 'SUPPORT' | 'FINANCE' | 'ONBOARDING';
-export const SLACK_ALERT_PORTALS: readonly SlackAlertPortal[] = ['SUPPORT', 'FINANCE', 'ONBOARDING'];
+export type SlackAlertPortal = 'SUPPORT' | 'FINANCE' | 'ONBOARDING' | 'VENUES';
+export const SLACK_ALERT_PORTALS: readonly SlackAlertPortal[] = ['SUPPORT', 'FINANCE', 'ONBOARDING', 'VENUES'];
 
 interface SlackAlertEventDef {
   portal: SlackAlertPortal;
@@ -22,6 +22,7 @@ interface SlackAlertEventDef {
 const support = (emoji: string, samplePath: string): SlackAlertEventDef => ({ portal: 'SUPPORT', emoji, samplePath });
 const finance = (emoji: string, samplePath: string): SlackAlertEventDef => ({ portal: 'FINANCE', emoji, samplePath });
 const onboarding = (emoji: string, samplePath: string): SlackAlertEventDef => ({ portal: 'ONBOARDING', emoji, samplePath });
+const venues = (emoji: string, samplePath: string): SlackAlertEventDef => ({ portal: 'VENUES', emoji, samplePath });
 
 export const SLACK_ALERT_EVENTS = {
   SUPPORT_SOS: support(':rotating_light:', '/sos'),
@@ -49,6 +50,9 @@ export const SLACK_ALERT_EVENTS = {
   // onboarding survey answered in the apps or from a CRM lead.
   ONBOARDING_EXTERNAL_SURVEY_RESPONSE: onboarding(':clipboard:', '/surveys/logs/external'),
   ONBOARDING_INTERNAL_SURVEY_RESPONSE: onboarding(':memo:', '/surveys/logs/internal'),
+
+  // Venues: a venue asks to buy a plan from duncit.com/solutions/plans (Contact for purchase).
+  VENUES_PLAN_REQUEST: venues(':shopping_trolley:', '/plan-requests'),
 } as const satisfies Record<string, SlackAlertEventDef>;
 
 export type SlackAlertEventKey = keyof typeof SLACK_ALERT_EVENTS;

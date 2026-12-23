@@ -14,9 +14,10 @@ const TILES = [
   { key: 'support', color: 'default' },
   { key: 'finance', color: 'default' },
   { key: 'onboarding', color: 'default' },
+  { key: 'venues', color: 'default' },
 ] as const;
 
-/** Communications › Slack › Logs: what Support, Finance and Onboarding posted on Slack, filterable. */
+/** Communications › Slack › Logs: what Support, Finance, Onboarding and Venues posted on Slack, filterable. */
 export default function SlackLogsPage() {
   const { t } = useSlackAlertsTranslation();
   const client = useApolloClient();

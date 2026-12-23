@@ -1,5 +1,6 @@
 import type { GraphQLContext } from '@context';
 import { FINANCE_READER, requireRole } from '@middleware/rbac';
+import { consoleEditors } from '@modules/portals/console-access';
 import type { TableQueryInput } from '@utils/table-query';
 import { slackAlertService, type SlackAlertRouteInput } from './slackAlert.service';
 import type { SlackAlertPortal } from './slackAlert.events';
@@ -17,11 +18,14 @@ const READ: Record<SlackAlertPortal, readonly string[]> = {
   SUPPORT: [...COMMS, 'SUPPORT_MANAGER', 'SUPPORT_USER'],
   FINANCE: [...COMMS, 'FINANCE_MANAGER', FINANCE_READER],
   ONBOARDING: [...COMMS, 'ONBOARDING_MANAGER'],
+  VENUES: [...COMMS, ...consoleEditors('VENUE')],
 };
 const WRITE: Record<SlackAlertPortal, readonly string[]> = {
   SUPPORT: [...COMMS, 'SUPPORT_MANAGER', 'SUPPORT_USER'],
   FINANCE: [...COMMS, 'FINANCE_MANAGER'],
   ONBOARDING: [...COMMS, 'ONBOARDING_MANAGER'],
+  // The venues team that works the plan requests picks where they are posted, as Support does.
+  VENUES: [...COMMS, ...consoleEditors('VENUE')],
 };
 
 export const slackAlertResolvers = {

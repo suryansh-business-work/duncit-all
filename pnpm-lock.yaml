@@ -10130,6 +10130,9 @@ importers:
       '@duncit/shell':
         specifier: workspace:*
         version: link:../../packages/shell
+      '@duncit/slack':
+        specifier: workspace:*
+        version: link:../../packages/slack
       '@duncit/table':
         specifier: workspace:*
         version: link:../../packages/table

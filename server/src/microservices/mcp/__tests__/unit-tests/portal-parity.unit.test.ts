@@ -102,7 +102,7 @@ const APP_CHROME: ReadonlySet<string> = new Set([
  */
 /** The verification trail table both Onboarding and admin mount (@duncit/verification/logs). */
 const VERIFICATION_LOGS = 'packages/verification/src/logs-mui';
-/** The Slack alerts card Support and Finance mount (@duncit/slack/mui). */
+/** The Slack alerts card Support, Finance and Venues mount (@duncit/slack/mui). */
 const SLACK_ALERTS = 'packages/slack/src/mui/queries.ts';
 /** The Learning editor Support's Learnings and the Website console's Apps › Learning videos both render. */
 const TUTORIAL_FORM = 'packages/tutorial-form/src';
@@ -156,7 +156,8 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'tech', sources: ['portals/tech/src', MODEL_PICKERS], atLeast: 70 },
   { connector: 'tests', sources: ['portals/tests/src'], atLeast: 45 },
   { connector: 'uploads', sources: ['portals/uploads/src'], atLeast: 8 },
-  { connector: 'venues', sources: ['portals/venues/src', `${ENTITY_CONSOLES}/venues`, STUDIO_FLAGS], atLeast: 10 },
+  // Plan requests › Slack alerts mounts the card from @duncit/slack/mui.
+  { connector: 'venues', sources: ['portals/venues/src', `${ENTITY_CONSOLES}/venues`, STUDIO_FLAGS, SLACK_ALERTS], atLeast: 10 },
   { connector: 'workflows', sources: ['portals/workflows/src'], atLeast: 35 },
   { connector: 'website-app', sources: ['portals/website-app/src', TUTORIAL_FORM], atLeast: 30 },
 ];

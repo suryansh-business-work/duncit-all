@@ -37,6 +37,7 @@ describe('WIDGET_LOADERS', () => {
         'policy-reader',
         'site-header',
         'site-nav',
+        'plan-request',
         'venue-kit-interest',
       ].sort()
     );

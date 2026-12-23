@@ -36,12 +36,13 @@ const input = (over: Partial<SlackAlertMessageInput> = {}): SlackAlertMessageInp
 type Block = { type: string; [key: string]: any };
 
 describe('slackAlert.events', () => {
-  it('has six Support, thirteen Finance and two Onboarding events, each owned by one console', () => {
+  it('has six Support, thirteen Finance, two Onboarding and one Venues event, each owned by one console', () => {
     expect(eventsOf('SUPPORT')).toHaveLength(6);
     expect(eventsOf('FINANCE')).toHaveLength(13);
     expect(eventsOf('ONBOARDING')).toEqual(['ONBOARDING_EXTERNAL_SURVEY_RESPONSE', 'ONBOARDING_INTERNAL_SURVEY_RESPONSE']);
-    expect(SLACK_ALERT_PORTALS).toEqual(['SUPPORT', 'FINANCE', 'ONBOARDING']);
-    expect(eventsOf('SUPPORT').length + eventsOf('FINANCE').length + eventsOf('ONBOARDING').length).toBe(SLACK_ALERT_EVENT_KEYS.length);
+    expect(eventsOf('VENUES')).toEqual(['VENUES_PLAN_REQUEST']);
+    expect(SLACK_ALERT_PORTALS).toEqual(['SUPPORT', 'FINANCE', 'ONBOARDING', 'VENUES']);
+    expect(SLACK_ALERT_PORTALS.reduce((sum, portal) => sum + eventsOf(portal).length, 0)).toBe(SLACK_ALERT_EVENT_KEYS.length);
   });
 
   it('gives every event a title in the shipped copy and a sample page in its own console', () => {

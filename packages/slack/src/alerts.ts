@@ -1,13 +1,13 @@
 import type { SlackChannel } from './types';
 
 /**
- * Slack alerts: which Slack channel each Support or Finance event is posted to.
+ * Slack alerts: which Slack channel each Support, Finance, Onboarding or Venues event is posted to.
  *
  * The server keeps its own twin of these keys (server/src/modules/platform/
  * slack/alerts/slackAlert.events.ts) because it imports no @duncit package; the
  * GraphQL enum `SlackAlertEvent` is the contract both sides answer to.
  */
-export type SlackAlertPortal = 'SUPPORT' | 'FINANCE' | 'ONBOARDING';
+export type SlackAlertPortal = 'SUPPORT' | 'FINANCE' | 'ONBOARDING' | 'VENUES';
 
 /** Support's six, in the order the Support sidebar lists its queues. */
 export const SUPPORT_ALERT_EVENTS = [
@@ -42,15 +42,20 @@ export const ONBOARDING_ALERT_EVENTS = [
   'ONBOARDING_INTERNAL_SURVEY_RESPONSE',
 ] as const;
 
+/** Venues: a venue asks to buy a plan from duncit.com/solutions/plans (Contact for purchase). */
+export const VENUES_ALERT_EVENTS = ['VENUES_PLAN_REQUEST'] as const;
+
 export type SlackAlertEvent =
   | (typeof SUPPORT_ALERT_EVENTS)[number]
   | (typeof FINANCE_ALERT_EVENTS)[number]
-  | (typeof ONBOARDING_ALERT_EVENTS)[number];
+  | (typeof ONBOARDING_ALERT_EVENTS)[number]
+  | (typeof VENUES_ALERT_EVENTS)[number];
 
 const EVENTS_BY_PORTAL: Readonly<Record<SlackAlertPortal, readonly SlackAlertEvent[]>> = {
   SUPPORT: SUPPORT_ALERT_EVENTS,
   FINANCE: FINANCE_ALERT_EVENTS,
   ONBOARDING: ONBOARDING_ALERT_EVENTS,
+  VENUES: VENUES_ALERT_EVENTS,
 };
 
 export type SlackAlertStatus = 'SENT' | 'FAILED';
@@ -106,6 +111,8 @@ export interface SlackAlertLogSummary {
   finance: number;
   /** Older servers do not send it. */
   onboarding?: number;
+  /** Older servers do not send it. */
+  venues?: number;
 }
 
 /**

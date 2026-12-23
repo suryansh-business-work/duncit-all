@@ -122,6 +122,9 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['syncVenuePosOfflineSales', 'reported by a venue’s paired device on its own session'],
   ['clickstreamClientConfig', 'what an app collects, asked by the app itself; clickstream_get_effective_config is the preview'],
   ['submitWebsiteCampaignLead', 'sent by a visitor who fills in a form on a website'],
+  // The Contact for purchase form on duncit.com/solutions/plans; staff work the requests
+  // with the venues_* plan request tools.
+  ['submitVenuePlanRequest', 'sent by a visitor who fills in a form on a website'],
   // Spends the code the visitor's own mailbox received; staff work the meeting
   // it books with the onboarding_* meeting tools.
   ['bookEarnMeeting', 'sent by a visitor who books a meeting on the Earn with Duncit website'],

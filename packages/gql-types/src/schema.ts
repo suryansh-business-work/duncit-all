@@ -32758,6 +32758,8 @@ export type Mutation = {
   setVenueKotStatus: VenueKot;
   /** Venue owner, a manager device or Duncit staff: choose how live camera pictures may travel. Anyone watching follows it at once. Only the owner and manager devices can watch; Duncit staff cannot. */
   setVenueLiveMode: VenueLiveSettings;
+  /** Venues console: move a plan request along (contacted, converted, not interested) with an optional note. */
+  setVenuePlanRequestStatus: VenuePlanRequest;
   /**
    * The venue's venue-offer pricing switches — whether a price offered for it
    * already includes its GST and Duncit's commission. Each field sent is
@@ -33146,6 +33148,8 @@ export type Mutation = {
   submitVenueFoodFeedback: VenueFoodOrder;
   /** Public. Registers (or refreshes) the venue's interest; spends the email proof and, when given, the phone proof. */
   submitVenueKitInterest: VenueKitSubmitResult;
+  /** Public, captcha-gated when signed out. The Contact for purchase form on duncit.com/solutions/plans: saves the request, tells the venues team on Slack and emails the visitor a confirmation. */
+  submitVenuePlanRequest: SubmitVenuePlanRequestResult;
   /** venue_id targets a specific editable (DRAFT/REJECTED) venue of the owner; omitted = current draft (created if needed). */
   submitVenueStep1: Venue;
   submitVenueStep2: Venue;
@@ -33611,7 +33615,7 @@ export type Mutation = {
   /**
    * Pick the Slack channel each event is announced to; an empty channel turns
    * that event off. Events left out keep their channel. Each channel must be one
-   * the Duncit bot can see. Support managers for SUPPORT, Finance managers for FINANCE.
+   * the Duncit bot can see. Support managers for SUPPORT, Finance managers for FINANCE, the Venues team for VENUES.
    */
   updateSlackAlertRoutes: SlackAlertSettings;
   /** Edit the text of a message the bot posted. */
@@ -41750,6 +41754,11 @@ export type MutationSetVenueLiveModeArgs = {
 };
 
 
+export type MutationSetVenuePlanRequestStatusArgs = {
+  input: VenuePlanRequestStatusInput;
+};
+
+
 export type MutationSetVenuePricingInclusionArgs = {
   input: VenuePricingInclusionInput;
   venue_doc_id: Scalars['ID']['input'];
@@ -42751,6 +42760,11 @@ export type MutationSubmitVenueFoodFeedbackArgs = {
 
 export type MutationSubmitVenueKitInterestArgs = {
   input: VenueKitInterestInput;
+};
+
+
+export type MutationSubmitVenuePlanRequestArgs = {
+  input: SubmitVenuePlanRequestInput;
 };
 
 
@@ -56937,7 +56951,7 @@ export type Query = {
   slackAlertLogSummary: SlackAlertLogSummary;
   /** Every Slack alert posted or tried, newest first, with search, sort and filters. Communications staff. */
   slackAlertLogs: SlackAlertLogPage;
-  /** One console's Slack alerts and the channels to pick from. Support staff for SUPPORT, Finance staff for FINANCE. */
+  /** One console's Slack alerts and the channels to pick from. Support staff for SUPPORT, Finance staff for FINANCE, the Venues team for VENUES. */
   slackAlertSettings: SlackAlertSettings;
   /**
    * Recent messages in one channel, OLDEST FIRST.
@@ -57628,6 +57642,10 @@ export type Query = {
   venuePlanPurchases: Array<VenuePlanPurchase>;
   /** The bill for a plan today. Its owner, or the Venues console. */
   venuePlanQuote: VenuePlanQuote;
+  /** Venues console: how many plan requests there are, in all and by status. */
+  venuePlanRequestSummary: VenuePlanRequestSummary;
+  /** Venues console: every plan request from duncit.com, newest first, with search (name, email, mobile), sort and filters (status, plan, date). */
+  venuePlanRequestsTable: VenuePlanRequestTablePage;
   /** The plan a venue is on. Its owner, or the Venues console. */
   venuePlanStatus: VenuePlanStatus;
   /** Venues console: how much the venue used, and what its AI cost Duncit. */
@@ -65204,6 +65222,11 @@ export type QueryVenuePlanQuoteArgs = {
 };
 
 
+export type QueryVenuePlanRequestsTableArgs = {
+  query?: InputMaybe<TableQueryInput>;
+};
+
+
 export type QueryVenuePlanStatusArgs = {
   venue_id: Scalars['ID']['input'];
 };
@@ -71114,7 +71137,8 @@ export type SimulatorWorkerLoad = {
  * Finance: withdrawals, failed payouts and transfers, reversed payouts, payment
  * releases, payroll, stuck or refused refunds, payment claims, failed bookings,
  * backout refunds and expense claims. Onboarding: external (duncit.com) and
- * internal (apps and CRM leads) survey responses.
+ * internal (apps and CRM leads) survey responses. Venues: plan purchase
+ * requests from duncit.com.
  */
 export type SlackAlertEvent =
   | 'FINANCE_BACKOUT_REFUND_DUE'
@@ -71137,7 +71161,8 @@ export type SlackAlertEvent =
   | 'SUPPORT_FAQ_SUBMISSION'
   | 'SUPPORT_REPORTED_PROBLEM'
   | 'SUPPORT_SOS'
-  | 'SUPPORT_TICKET';
+  | 'SUPPORT_TICKET'
+  | 'VENUES_PLAN_REQUEST';
 
 /** One Slack alert that was posted, or tried and failed. */
 export type SlackAlertLog = {
@@ -71178,13 +71203,15 @@ export type SlackAlertLogSummary = {
   sent: Scalars['Int']['output'];
   support: Scalars['Int']['output'];
   total: Scalars['Int']['output'];
+  venues: Scalars['Int']['output'];
 };
 
 /** The console a Slack alert belongs to. */
 export type SlackAlertPortal =
   | 'FINANCE'
   | 'ONBOARDING'
-  | 'SUPPORT';
+  | 'SUPPORT'
+  | 'VENUES';
 
 /** Where one event is announced. An empty channel_id means it is not announced. */
 export type SlackAlertRoute = {
@@ -79150,6 +79177,32 @@ export type SubmitVenueFoodFeedbackInput = {
   rating: Scalars['Int']['input'];
 };
 
+/** A visitor's request to buy a venue plan from duncit.com (Contact for purchase). */
+export type SubmitVenuePlanRequestInput = {
+  captcha_answer?: InputMaybe<Scalars['String']['input']>;
+  /** Human check, required only when nobody is signed in. See the captchaChallenge query. */
+  captcha_token?: InputMaybe<Scalars['String']['input']>;
+  /** What the visitor wants to know, 10 to 1000 characters. */
+  description: Scalars['String']['input'];
+  /** A valid email address, up to 254 characters. The confirmation is sent here. */
+  email: Scalars['String']['input'];
+  /** 2 to 80 characters. */
+  name: Scalars['String']['input'];
+  /** Only +91. */
+  phone_extension: Scalars['String']['input'];
+  /** A 10-digit Indian mobile number. */
+  phone_number: Scalars['String']['input'];
+  /** A paid plan: BASIC, SMART or AI_SMART_PLUS. FREE is refused, as there is nothing to buy. */
+  plan: VenuePlanKey;
+};
+
+export type SubmitVenuePlanRequestResult = {
+  __typename?: 'SubmitVenuePlanRequestResult';
+  /** A note for the visitor from the server. Null today: the website shows its own thank-you. */
+  message?: Maybe<Scalars['String']['output']>;
+  ok: Scalars['Boolean']['output'];
+};
+
 export type SubscribeNewsletterInput = {
   captcha_answer?: InputMaybe<Scalars['String']['input']>;
   /** Human check, required only when nobody is signed in. See the captchaChallenge query. */
@@ -86485,6 +86538,63 @@ export type VenuePlanQuote = {
   plan: VenuePlanKey;
   price_paise: Scalars['Int']['output'];
   total_paise: Scalars['Int']['output'];
+};
+
+/** A request to buy a venue plan, sent from duncit.com/solutions/plans. */
+export type VenuePlanRequest = {
+  __typename?: 'VenuePlanRequest';
+  created_at: Scalars['String']['output'];
+  /** What the visitor wrote about their venue. */
+  description: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  /** The venues team's own note; empty until somebody writes one. */
+  note: Scalars['String']['output'];
+  phone_extension: Scalars['String']['output'];
+  phone_number: Scalars['String']['output'];
+  plan: VenuePlanKey;
+  source: VenuePlanRequestSource;
+  status: VenuePlanRequestStatus;
+  updated_at: Scalars['String']['output'];
+};
+
+/** Where a plan request came from. Only the duncit.com form today. */
+export type VenuePlanRequestSource =
+  | 'WEBSITE';
+
+/** How far the venues team has taken a plan request. */
+export type VenuePlanRequestStatus =
+  | 'CONTACTED'
+  | 'CONVERTED'
+  | 'NEW'
+  | 'NOT_INTERESTED';
+
+export type VenuePlanRequestStatusCount = {
+  __typename?: 'VenuePlanRequestStatusCount';
+  count: Scalars['Int']['output'];
+  status: VenuePlanRequestStatus;
+};
+
+export type VenuePlanRequestStatusInput = {
+  id: Scalars['ID']['input'];
+  /** Up to 1000 characters. Left out, the saved note stays. */
+  note?: InputMaybe<Scalars['String']['input']>;
+  status: VenuePlanRequestStatus;
+};
+
+export type VenuePlanRequestSummary = {
+  __typename?: 'VenuePlanRequestSummary';
+  by_status: Array<VenuePlanRequestStatusCount>;
+  total: Scalars['Int']['output'];
+};
+
+export type VenuePlanRequestTablePage = {
+  __typename?: 'VenuePlanRequestTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<VenuePlanRequest>;
+  total: Scalars['Int']['output'];
 };
 
 export type VenuePlanState =

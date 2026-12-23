@@ -65,7 +65,7 @@ export default defineDemos('slack', [
     id: 'alert-routes',
     title: 'Slack alerts: one channel per event, and only the changes saved',
     note:
-      'What the Support and Finance settings card does under the hood. A saved channel the bot can no longer see stays in the picker instead of silently reading Off, and Save sends only the events whose channel changed, so two managers editing different events never overwrite each other.',
+      'What the Support, Finance, Onboarding and Venues settings card does under the hood. A saved channel the bot can no longer see stays in the picker instead of silently reading Off, and Save sends only the events whose channel changed, so two managers editing different events never overwrite each other.',
     mock: {
       saved_sos: 'C0SOSDESK1',
       picked_sos: 'C0SOSDESK1',
@@ -85,6 +85,7 @@ export default defineDemos('slack', [
         'Support events, in sidebar order': events,
         'Chat with Us picker (its channel is gone)': slackAlertChannelOptions(visible, routes[1]),
         'What Save sends': slackAlertChanges(events, draft, saved),
+        'Venues events (Plan requests › Slack alerts)': slackAlertEventsOf('VENUES'),
       };
     },
   }),

@@ -685,8 +685,15 @@ export const CONNECTOR_SHARED_FIELDS: ReadonlyMap<string, ReadonlySet<string>> =
   ],
   [
     'venues',
-    // Studio Options: show or hide each Venue Studio option (a platform flag).
-    new Set(['QUERY:studioOptionFlags', 'MUTATION:setStudioOptionFlag']),
+    // Studio Options: show or hide each Venue Studio option (a platform flag), and
+    // Plan requests › Slack alerts: which Slack channel a new plan request is posted to.
+    new Set([
+      'QUERY:slackAlertSettings',
+      'QUERY:studioOptionFlags',
+      'MUTATION:sendSlackAlertTest',
+      'MUTATION:setStudioOptionFlag',
+      'MUTATION:updateSlackAlertRoutes',
+    ]),
   ],
   [
     'website-app',

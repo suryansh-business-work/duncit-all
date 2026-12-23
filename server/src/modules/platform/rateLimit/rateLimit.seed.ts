@@ -322,6 +322,26 @@ const SEED_RULES = [
     message: 'Too many attempts. Please wait a few minutes before trying again.',
   },
   {
+    // A public form behind the captcha; each request is posted on Slack and mailed to
+    // the address typed, so a script replaying it from one address is capped here.
+    name: 'Venue plan request form',
+    description:
+      'Asking to buy a venue plan (Contact for purchase on duncit.com/solutions/plans). A real venue sends one or two requests; this caps a script replaying the form from one address.',
+    priority: 6,
+    mode: 'ENFORCE',
+    surface: 'ALL',
+    app: '*',
+    channel: 'GRAPHQL',
+    operation_type: 'MUTATION',
+    operations: ['submitVenuePlanRequest'],
+    key_by: 'IP',
+    algorithm: 'SLIDING_WINDOW',
+    limit: 10,
+    window_seconds: 300,
+    block_seconds: 300,
+    message: 'Too many attempts. Please wait a few minutes before trying again.',
+  },
+  {
     // Its codes sit under "Sign-in and one-time codes" like the Venue Kit's; the
     // booking that spends them is metered here.
     name: 'Earn with Duncit meeting booking',

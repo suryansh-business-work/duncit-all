@@ -6,6 +6,7 @@ export const slackAlertTypeDefs = gql`
     SUPPORT
     FINANCE
     ONBOARDING
+    VENUES
   }
 
   """
@@ -14,7 +15,8 @@ export const slackAlertTypeDefs = gql`
   Finance: withdrawals, failed payouts and transfers, reversed payouts, payment
   releases, payroll, stuck or refused refunds, payment claims, failed bookings,
   backout refunds and expense claims. Onboarding: external (duncit.com) and
-  internal (apps and CRM leads) survey responses.
+  internal (apps and CRM leads) survey responses. Venues: plan purchase
+  requests from duncit.com.
   """
   enum SlackAlertEvent {
     SUPPORT_SOS
@@ -38,6 +40,7 @@ export const slackAlertTypeDefs = gql`
     FINANCE_EXPENSE_CLAIM
     ONBOARDING_EXTERNAL_SURVEY_RESPONSE
     ONBOARDING_INTERNAL_SURVEY_RESPONSE
+    VENUES_PLAN_REQUEST
   }
 
   enum SlackAlertStatus {
@@ -106,10 +109,11 @@ export const slackAlertTypeDefs = gql`
     support: Int!
     finance: Int!
     onboarding: Int!
+    venues: Int!
   }
 
   extend type Query {
-    "One console's Slack alerts and the channels to pick from. Support staff for SUPPORT, Finance staff for FINANCE."
+    "One console's Slack alerts and the channels to pick from. Support staff for SUPPORT, Finance staff for FINANCE, the Venues team for VENUES."
     slackAlertSettings(portal: SlackAlertPortal!): SlackAlertSettings!
     "Every Slack alert posted or tried, newest first, with search, sort and filters. Communications staff."
     slackAlertLogs(query: TableQueryInput): SlackAlertLogPage!
@@ -121,7 +125,7 @@ export const slackAlertTypeDefs = gql`
     """
     Pick the Slack channel each event is announced to; an empty channel turns
     that event off. Events left out keep their channel. Each channel must be one
-    the Duncit bot can see. Support managers for SUPPORT, Finance managers for FINANCE.
+    the Duncit bot can see. Support managers for SUPPORT, Finance managers for FINANCE, the Venues team for VENUES.
     """
     updateSlackAlertRoutes(portal: SlackAlertPortal!, routes: [SlackAlertRouteInput!]!): SlackAlertSettings!
     "Post a sample alert for one event to its saved channel, to check where and how it lands."

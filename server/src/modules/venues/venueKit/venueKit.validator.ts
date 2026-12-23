@@ -24,26 +24,27 @@ export const VENUE_KIT_DIAL_CODE = '+91';
 /** Six digits, the shape of every Duncit code box (`OTP_6` in @duncit/regex). */
 const OTP_CODE = /^\d{6}$/;
 
-const nameField = () =>
+/** The contact fields every venue form on duncit.com shares (the plan request form reuses them). */
+export const nameField = () =>
   str(z.string().check(filled('Enter your name'), minLen(2, 'Enter your name'), maxLen(80, 'Keep the name under 80 characters')), {
     required: 'Enter your name',
     transforms: [trim],
   });
 
-const emailField = () =>
+export const emailField = () =>
   str(z.string().check(filled('Enter your email address'), email('Enter a valid email address'), maxLen(254)), {
     required: 'Enter your email address',
     transforms: [trim, lowercase],
   });
 
-const dialCodeField = () =>
+export const dialCodeField = () =>
   str(z.string(), {
     required: 'Country code is required',
     oneOf: [VENUE_KIT_DIAL_CODE],
     transforms: [trim],
   });
 
-const mobileField = () =>
+export const mobileField = () =>
   str(
     z.string().check(
       filled('Enter your mobile number'),

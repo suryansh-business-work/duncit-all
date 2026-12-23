@@ -1100,6 +1100,7 @@ export const SHELL_BUNDLE: NestedCatalogue = {
       studioOptions: 'Studio Options',
       venueKit: 'Venue Kit',
       venuePlans: 'Plans',
+      venuePlanRequests: 'Plan requests',
       solutions: 'Solutions',
       coinSettings: 'Coin Settings',
       rentedItems: 'Rented Items',

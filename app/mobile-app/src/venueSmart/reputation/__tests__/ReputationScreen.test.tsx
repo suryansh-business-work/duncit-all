@@ -15,7 +15,7 @@ import {
 import {
   VenueSmartReputationDashboardDocument,
   VenueSmartReputationFeedbackDocument,
-  VenueSmartReputationGoogleStatusDocument,
+  VenueSmartReputationGoogleStateDocument,
   VenueSmartReputationRepliesDocument,
   VenueSmartReputationSettingsDocument,
 } from '../queries';
@@ -42,7 +42,7 @@ const serve = () =>
       new Map<unknown, unknown>([
         [VenueSmartReputationDashboardDocument, { venueReputationDashboard: DASHBOARD }],
         [VenueSmartReputationSettingsDocument, { venueReputationSettings: SETTINGS }],
-        [VenueSmartReputationGoogleStatusDocument, { venueGoogleStatus: GOOGLE_NOT_CONNECTED }],
+        [VenueSmartReputationGoogleStateDocument, { venueGoogleStatus: GOOGLE_NOT_CONNECTED }],
         [VenueSmartReputationRepliesDocument, { venueReviewReplies: [REPLY_PENDING] }],
         [VenueSmartReputationFeedbackDocument, { venueOwnerFeedback: FEEDBACK_PAGE }],
       ]),

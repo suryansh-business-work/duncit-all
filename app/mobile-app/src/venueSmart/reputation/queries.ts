@@ -78,8 +78,8 @@ export const VenueSmartReputationSettingsDocument = gql(`
   }
 `);
 
-export const VenueSmartReputationGoogleStatusDocument = gql(`
-  query VenueSmartReputationGoogleStatus($venue_id: ID!, $deviceSession: String) {
+export const VenueSmartReputationGoogleStateDocument = gql(`
+  query VenueSmartReputationGoogleState($venue_id: ID!, $deviceSession: String) {
     venueGoogleStatus(venue_id: $venue_id, deviceSession: $deviceSession) {
       ...VenueSmartReputationGoogleStatus
     }

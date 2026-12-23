@@ -15,7 +15,7 @@ import {
 import {
   VenueSmartReputationGoogleLocationsDocument,
   VenueSmartReputationGoogleReviewsDocument,
-  VenueSmartReputationGoogleStatusDocument,
+  VenueSmartReputationGoogleStateDocument,
   VenueSmartReputationSettingsDocument,
 } from '../queries';
 import { ReviewsSection } from '../reviews/ReviewsSection';
@@ -38,7 +38,7 @@ const serve = (status: unknown, more: [unknown, unknown][] = []) =>
   mockRequest.mockImplementation(
     answerFrom(
       new Map<unknown, unknown>([
-        [VenueSmartReputationGoogleStatusDocument, status],
+        [VenueSmartReputationGoogleStateDocument, status],
         [VenueSmartReputationSettingsDocument, { venueReputationSettings: SETTINGS }],
         [VenueSmartReputationGoogleReviewsDocument, EMPTY_REVIEWS],
         ...more,

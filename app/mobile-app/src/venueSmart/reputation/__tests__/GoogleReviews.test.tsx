@@ -19,7 +19,7 @@ import {
 } from '../mutations';
 import {
   VenueSmartReputationGoogleReviewsDocument,
-  VenueSmartReputationGoogleStatusDocument,
+  VenueSmartReputationGoogleStateDocument,
   VenueSmartReputationSettingsDocument,
 } from '../queries';
 import { ReviewsSection } from '../reviews/ReviewsSection';
@@ -39,7 +39,7 @@ const serve = (more: [unknown, unknown][] = [], settings: unknown = SETTINGS) =>
   mockRequest.mockImplementation(
     answerFrom(
       new Map<unknown, unknown>([
-        [VenueSmartReputationGoogleStatusDocument, { venueGoogleStatus: GOOGLE_CONNECTED }],
+        [VenueSmartReputationGoogleStateDocument, { venueGoogleStatus: GOOGLE_CONNECTED }],
         [VenueSmartReputationSettingsDocument, { venueReputationSettings: settings }],
         [VenueSmartReputationGoogleReviewsDocument, { venueGoogleReviews: PAGE }],
         ...more,

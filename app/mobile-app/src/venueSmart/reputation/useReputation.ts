@@ -6,7 +6,7 @@ import type {
   VenueSmartReputationDashboardQuery,
   VenueSmartReputationFeedbackQuery,
   VenueSmartReputationGoogleReviewsQuery,
-  VenueSmartReputationGoogleStatusQuery,
+  VenueSmartReputationGoogleStateQuery,
   VenueSmartReputationRepliesQuery,
   VenueSmartReputationSettingsQuery,
 } from '@/generated/graphql/graphql';
@@ -17,14 +17,14 @@ import {
   VenueSmartReputationDashboardDocument,
   VenueSmartReputationFeedbackDocument,
   VenueSmartReputationGoogleReviewsDocument,
-  VenueSmartReputationGoogleStatusDocument,
+  VenueSmartReputationGoogleStateDocument,
   VenueSmartReputationRepliesDocument,
   VenueSmartReputationSettingsDocument,
 } from './queries';
 
 export type ReputationDashboard = VenueSmartReputationDashboardQuery['venueReputationDashboard'];
 export type ReputationSettings = VenueSmartReputationSettingsQuery['venueReputationSettings'];
-export type GoogleStatus = VenueSmartReputationGoogleStatusQuery['venueGoogleStatus'];
+export type GoogleStatus = VenueSmartReputationGoogleStateQuery['venueGoogleStatus'];
 export type GoogleReviewPage = VenueSmartReputationGoogleReviewsQuery['venueGoogleReviews'];
 export type GoogleReview = GoogleReviewPage['reviews'][number];
 export type ReviewReply = VenueSmartReputationRepliesQuery['venueReviewReplies'][number];
@@ -71,7 +71,7 @@ export function useReputationSettings(venueId: string) {
 export function useGoogleStatus(venueId: string) {
   const fetcher = useCallback(
     async () =>
-      (await graphqlRequest(VenueSmartReputationGoogleStatusDocument, { venue_id: venueId }, AUTH))
+      (await graphqlRequest(VenueSmartReputationGoogleStateDocument, { venue_id: venueId }, AUTH))
         .venueGoogleStatus,
     [venueId],
   );

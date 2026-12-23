@@ -98,11 +98,11 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | PAR-001 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | PAR-002 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | PAR-003 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
-| PAR-004 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | PAR-S03: MCP card was empty, re-render in progress |
-| PAR-005 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | PAR-S03: MCP card was empty, re-render in progress |
+| PAR-004 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| PAR-005 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | PAR-006 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Claude and ChatGPT connector screens are outside the Partners app and were not recorded on production; the video shows the Partners profile (roles) and the MCP overlay. Connecting also needs the MCP_USER role (plan decision D1)..  |
 | PAR-007 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Live AI-client calls (a write asking for a reason, a cancel waiting for yes) were not run on production; the video shows the venue pods screen and the MCP overlay with mcp_describe_tool only..  |
-| PAR-008 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | PAR-S03: MCP card was empty, re-render in progress |
+| PAR-008 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | SUP-001 | done | done | 4/4 of 4 | auto-checks pass; EN and HI frames reviewed after re-record: staff email blurred on login help line, Profile page and sidebar | needs_decision: sign-in itself is not recorded (the click would open the security gate); the Support access-denied screen is shown with a second account that has no Support role. |
 | SUP-002 | done | done | 4/4 of 4 | auto-checks pass; EN frames reviewed, no PII, no foreign content |  |
 | SUP-003 | done | done | 4/4 of 4 | QA auto-checks pass; MCP portal Guide/Connect pages; needs_decision: Claude/ChatGPT consent screens not recorded |  |

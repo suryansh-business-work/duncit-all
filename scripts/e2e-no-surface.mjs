@@ -90,6 +90,7 @@ const NO_E2E_SURFACE = new Map([
   ['@duncit/location', 'library — rendered end-to-end by mWeb + admin'],
   ['@duncit/logs', 'transport library, no DOM'],
   ['@duncit/media-picker', 'library — rendered end-to-end by admin + support'],
+  ['@duncit/notetaker', 'library — rendered end-to-end by the AI, CRM, Onboarding, Employee and Tech portals'],
   ['@duncit/onboarding', 'pure Earn rules, no DOM — driven end-to-end by mWeb + partners-app'],
   ['@duncit/tours', 'tour definitions + completion state, no DOM — the overlays live in mWeb + native'],
   ['@duncit/tutorial-form', 'library — rendered end-to-end by the support + website-app consoles'],

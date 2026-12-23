@@ -1,4 +1,21 @@
-import type { NotetakerExportFormat, NotetakerLinkKind, NotetakerNotesStatus, NotetakerStatus } from '@duncit/gql-types';
+/**
+ * The server's Notetaker enums. Written here rather than imported from
+ * @duncit/gql-types: the native apps also compile this package and do not
+ * install gql-types.
+ */
+type NotetakerExportFormat = 'MARKDOWN' | 'TEXT';
+type NotetakerLinkKind = 'CRM_LEAD' | 'ONBOARDING_MEETING';
+type NotetakerNotesStatus = 'FAILED' | 'GENERATING' | 'NONE' | 'READY';
+type NotetakerStatus =
+  | 'CANCELLED'
+  | 'COMPLETED'
+  | 'FAILED'
+  | 'JOINING'
+  | 'PROCESSING'
+  | 'QUEUED'
+  | 'RECORDING'
+  | 'SCHEDULED'
+  | 'WAITING_ADMISSION';
 
 /**
  * Meeting Notetaker: what a meeting allows, decided once for the portals

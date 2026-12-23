@@ -1,0 +1,17 @@
+Manual Instagram tasks (add a story to a Highlight)
+
+Social Accounts › Tasks: jobs Instagram only allows in its own app, such as adding a story to a Highlight. Write the task, do it on the phone, then mark it done or skipped so the team knows it was handled.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:27 Who uses it
+0:31 What you can do
+0:57 Do it with MCP
+1:19 Outro
+
+MCP tools: marketing_social_manual_tasks_table (read-only), marketing_create_social_manual_task (writes), marketing_set_social_manual_task_status (writes), marketing_delete_social_manual_task (writes)
+Sample prompt: "Create a task to add the Diwali story to the Highlight."
+
+#Duncit #Marketing #manualtasks #Instagram #Highlights #team

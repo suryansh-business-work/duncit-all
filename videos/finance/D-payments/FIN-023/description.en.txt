@@ -1,0 +1,17 @@
+Payment Detail: the refund section and Refund to Source
+
+The Refund section of the payment detail lists every refund attached to the payment, by kind, with colour that says whether money is still owed. This video opens a completed coin refund and a Pod Shop refund, explains the states and the Refund to source dialog. The Refund to source action never appeared on this fully refunded payment and nothing was sent.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:25 Who uses it
+0:31 What you can do
+1:18 Do it with MCP
+1:38 Outro
+
+MCP tools: finance_payment_detail (read-only), finance_refund_payment_to_source (writes)
+Sample prompt: "Refund payment <id> back to its source with the note "gateway failure". Ask me first."
+
+#Duncit #Finance #refund #refundtosource #paymentdetail #MCP

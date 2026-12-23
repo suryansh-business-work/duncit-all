@@ -1,0 +1,21 @@
+Flagship prompt 1: सुबह की queue triage
+SUP-005 · HI
+
+[0:05] यह क्या है
+यह एक prompt है जो हर Support queue एक साथ पढ़ता है, और बताता है कि किस पर काम चाहिए: active SOS alerts, pending callbacks, open tickets, जिन chats को किसी ने नहीं लिया, और नई FAQ submissions।
+
+[0:21] यह क्यों है
+यह shift की शुरुआत में दस क्लिक बचाता है, और urgency का क्रम सही रखता है। SOS हमेशा सबसे पहले आता है।
+
+[0:30] कौन इस्तेमाल करता है
+Shift lead या कोई भी agent, shift की शुरुआत में।
+
+[0:35] आप क्या कर सकते हैं
+Triage माँगिए, सिर्फ़ पढ़ने के लिए। असिस्टेंट पाँच read tools चलाता है, हर queue का एक, और छोटा जवाब देता है, SOS सबसे पहले। फिर खुद जाँचिए। Dashboard वही गिनतियाँ दिखाता है।
+हर number अपनी queue से भी मेल खाता है। SOS Alerts, Tickets और Chat with Us वही rows दिखाते हैं जो असिस्टेंट ने गिनीं। फिर आप सिर्फ़ पढ़ने वाला अगला सवाल पूछ सकते हैं, जैसे, सबसे पुरानी open chat दिखाओ।
+
+[1:10] MCP से कैसे करें
+Prompt पाँच read tools इस्तेमाल करता है: pods bouncer sos alerts, pods bouncer callback requests, support tickets, support support chat sessions और support faq submissions table। वे सिर्फ़ पढ़ते हैं, इसलिए reason नहीं चाहिए, और कुछ नहीं बदलता।
+
+[1:29] समापन
+देखने के लिए धन्यवाद।

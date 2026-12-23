@@ -1,0 +1,21 @@
+Community Leads: list and form
+CRM-027 · EN
+
+[0:05] What it is
+Community Leads lists clubs, groups and communities that meet regularly, with a Community type for each.
+
+[0:13] Why it exists
+A community brings an audience that already exists, which helps Duncit events fill up.
+
+[0:19] Who uses it
+Onboarding people partnering with clubs and communities.
+
+[0:24] What you can do
+The columns are Community, Quality Score, Community type, email, city, status, priority, assignee and follow-up. Use the Community type filter to find, for example, running clubs.
+New Community Lead opens a form with Profile, Contact Details, Size and Meetups, Photo, Tags and Custom Fields, and Internal Tracking. We only point at the button here.
+
+[0:52] Do it with MCP
+With MCP, ask for community leads of type running clubs. The assistant reads them with crm_community_leads_table, opens one with crm_community_lead, and crm_create_community_lead adds one. That last tool writes and asks for a reason.
+
+[1:12] Outro
+Next playlist: working inside a lead. Thanks for watching.

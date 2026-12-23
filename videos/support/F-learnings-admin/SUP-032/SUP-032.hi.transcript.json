@@ -1,0 +1,56 @@
+{
+  "id": "SUP-032",
+  "lang": "hi",
+  "duration": 86.88,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 15.02,
+      "text": "Learnings table की हर row बदली या हटाई जा सकती है। Row का menu और row के आखिर के icons Edit और Delete तक ले जाते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.67,
+      "end": 24.39,
+      "text": "किसी title में गलती है, thumbnail फीका है, या video पुराना हो गया है। Edit इसे नया video बनाए बिना ठीक कर देता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.04,
+      "end": 32.51,
+      "text": "यह Support manager करता है। जिस video को अब किसी को नहीं देखना चाहिए, उसे हटा दिया जाता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.17,
+      "end": 49.84,
+      "text": "Edit वही dialog खोलता है जो New learning का है, सेव किए हुए values के साथ। आप title, topic, status, order और thumbnail बदल सकते हैं। पहले से सेव हुए video की length की सीमाएँ दोबारा नहीं जाँची जातीं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.5,
+      "end": 63.91,
+      "text": "Delete confirmation माँगता है, क्योंकि video सभी members के लिए गायब हो जाता है। पक्का न हो तो उसकी जगह status को वापस Draft कर दीजिए। मैं यहाँ कुछ नहीं बदलता या हटाता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 64.56,
+      "end": 80.62,
+      "text": "MCP में support update tutorial किसी Learning का नाम या details बदलता है, और support delete tutorial उसे हटाता है। Delete destructive है, इसलिए उसे आपकी confirmation भी चाहिए, और असिस्टेंट पहले आपसे पूछता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 82.28,
+      "end": 84.38,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

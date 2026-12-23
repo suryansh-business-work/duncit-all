@@ -1,0 +1,91 @@
+WEBVTT
+
+1
+00:00:05.855 --> 00:00:10.110
+Learning topics is a short list:
+for example Earn with Duncit,
+
+2
+00:00:10.130 --> 00:00:11.405
+and App demos.
+
+3
+00:00:12.080 --> 00:00:16.323
+Each topic has a name, a key,
+an order, and a status,
+
+4
+00:00:16.343 --> 00:00:17.755
+Active or Hidden.
+
+5
+00:00:18.546 --> 00:00:22.096
+A short topic list makes the library easy
+to browse.
+
+6
+00:00:22.759 --> 00:00:26.671
+Members pick a topic and see only the
+videos that fit it.
+
+7
+00:00:27.401 --> 00:00:29.826
+The Support manager keeps the list.
+
+8
+00:00:30.489 --> 00:00:32.464
+Reading it is open to the team.
+
+9
+00:00:33.260 --> 00:00:35.873
+New topic asks for a name and a key.
+
+10
+00:00:36.548 --> 00:00:41.748
+The key uses lowercase letters,
+numbers and hyphens, like joining-pods.
+
+11
+00:00:42.410 --> 00:00:46.552
+Order sets the position,
+and Show to members decides if members see
+
+12
+00:00:46.573 --> 00:00:47.473
+the topic.
+
+13
+00:00:48.220 --> 00:00:51.558
+The pencil edits a topic and the bin
+deletes it.
+
+14
+00:00:52.195 --> 00:00:57.412
+A topic that still has learnings cannot be
+deleted, so move or remove those videos
+
+15
+00:00:57.433 --> 00:00:58.332
+first.
+
+16
+00:00:58.845 --> 00:01:00.533
+I change nothing here.
+
+17
+00:01:01.325 --> 00:01:07.080
+With MCP, support tutorial topics table
+lists the topics, and create and update
+
+18
+00:01:07.100 --> 00:01:08.675
+add or change one.
+
+19
+00:01:09.337 --> 00:01:14.163
+Delete is destructive, so it needs your
+confirmation as well as a reason.
+
+20
+00:01:15.960 --> 00:01:17.398
+Thanks for watching.

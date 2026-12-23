@@ -1,0 +1,17 @@
+Learnings Settings, part 2: member actions
+
+Learning settings का दायाँ हिस्सा तय करता है कि members app और mobile web में Learning के साथ क्या कर सकते हैं। आप सात switches देखेंगे: share, download, save, helpful, comment, report, और video के numbers देखना।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:36 आप क्या कर सकते हैं
+1:06 MCP से कैसे करें
+1:22 समापन
+
+MCP tools: support_tutorial_settings (सिर्फ़ पढ़ना), support_update_tutorial_settings (बदलाव), support_tutorial_options (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which member actions are switched on for Learnings right now?"
+
+#Duncit #Support #Learnings #settings #memberactions #comments

@@ -1,0 +1,56 @@
+{
+  "id": "SUP-032",
+  "lang": "en",
+  "duration": 84.04,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.84,
+      "text": "Every row in the Learnings table can be changed or removed. The row menu and the icons at the end of the row lead to Edit and Delete."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.5,
+      "end": 24.61,
+      "text": "A title has a typo, a thumbnail is dull, or a video is out of date. Editing fixes it without making a new video."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.26,
+      "end": 31.69,
+      "text": "The Support manager does it. A video that nobody should see any more is retired."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.35,
+      "end": 48.4,
+      "text": "Edit opens the same dialog as New learning, filled with the saved values. You can change the title, the topic, the status, the order and the thumbnail. The length limits are not checked again for a video that is already saved."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.06,
+      "end": 62.54,
+      "text": "Delete asks for a confirmation, because the video disappears for every member. If you are not sure, change the status back to Draft instead. I do not change or delete anything here."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 63.2,
+      "end": 77.79,
+      "text": "With MCP, support update tutorial renames or edits a Learning, and support delete tutorial removes one. Delete is destructive, so it also needs your confirmation, and the assistant asks you first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 79.44,
+      "end": 81.02,
+      "text": "Thanks for watching."
+    }
+  ]
+}

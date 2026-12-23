@@ -1,0 +1,20 @@
+Venue cancel and host cancel
+FIN-031 · EN
+
+[0:05] What it is
+This is Host Cancel: pods cancelled by their host. Every successful payment is refunded at the moment of cancel.
+
+[0:14] Why it exists
+Why two views? The two causes behave differently. A host cancel has paid guests to refund. A venue cancel happens before the pod goes live, so nobody has paid.
+
+[0:28] Who uses it
+Finance and support staff use both, to explain a cancellation to a host or a venue and to catch refunds that did not happen.
+
+[0:37] What you can do
+In Host Cancel, read the Reason the host gave, the number of Attendees, and Attendee refunds, which shows how many were refunded. If it says zero refunded but guests had paid, that row needs attention. The venue columns show the money that the venue had booked, which the cancellation cost. Now switch to Venue Cancel. These are pods that ended because the venue declined or did not answer in time. A venue can only decline before the pod goes live, so nobody has paid yet. Attendee refunds here should always be zero, and any other number is worth checking. Open a row to see the decline reason and what the booking was worth.
+
+[1:24] Do it with MCP
+The MCP way: ask Claude for the pods cancelled by hosts this month, with their refund status. It runs finance_pod_cancellations, read only.
+
+[1:37] Outro
+Next, User Backout Refunds: list and detail. Thanks for watching.

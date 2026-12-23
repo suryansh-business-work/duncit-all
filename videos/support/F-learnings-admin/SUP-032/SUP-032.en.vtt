@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:05.845 --> 00:00:09.545
+Every row in the Learnings table can be
+changed or removed.
+
+2
+00:00:10.233 --> 00:00:14.745
+The row menu and the icons at the end of
+the row lead to Edit and Delete.
+
+3
+00:00:15.543 --> 00:00:20.681
+A title has a typo, a thumbnail is dull,
+or a video is out of date.
+
+4
+00:00:21.331 --> 00:00:24.505
+Editing fixes it without making a new
+video.
+
+5
+00:00:25.301 --> 00:00:27.426
+The Support manager does it.
+
+6
+00:00:28.026 --> 00:00:31.588
+A video that nobody should see any more is
+retired.
+
+7
+00:00:32.389 --> 00:00:37.352
+Edit opens the same dialog as New
+learning, filled with the saved values.
+
+8
+00:00:38.014 --> 00:00:42.331
+You can change the title,
+the topic, the status, the order and the
+
+9
+00:00:42.351 --> 00:00:43.251
+thumbnail.
+
+10
+00:00:43.889 --> 00:00:48.302
+The length limits are not checked again
+for a video that is already saved.
+
+11
+00:00:49.099 --> 00:00:53.567
+Delete asks for a confirmation,
+because the video disappears for every
+
+12
+00:00:53.587 --> 00:00:54.487
+member.
+
+13
+00:00:54.962 --> 00:00:58.974
+If you are not sure, change the status
+back to Draft instead.
+
+14
+00:00:59.624 --> 00:01:02.474
+I do not change or delete anything here.
+
+15
+00:01:03.237 --> 00:01:09.067
+With MCP, support update tutorial renames
+or edits a Learning, and support delete
+
+16
+00:01:09.087 --> 00:01:10.775
+tutorial removes one.
+
+17
+00:01:11.437 --> 00:01:16.742
+Delete is destructive, so it also needs
+your confirmation, and the assistant asks
+
+18
+00:01:16.762 --> 00:01:17.687
+you first.
+
+19
+00:01:19.483 --> 00:01:20.921
+Thanks for watching.

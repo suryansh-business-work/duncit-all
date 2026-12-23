@@ -1,0 +1,20 @@
+Ecomm store: payment logs and order refunds
+FIN-036 · EN
+
+[0:05] What it is
+This is the Ecomm pet store payment log. It lists payments taken by the pet store, Cash on Delivery included. Pod Shop payments are never listed here.
+
+[0:17] Why it exists
+Why separate? The pet store is its own product, with its own orders and its own refund rules. Its money must never be mixed with the Pod Shop, or with Partner Brand.
+
+[0:30] Who uses it
+Finance staff use it to reconcile pet store sales, and to see which refunds still need a manual payment.
+
+[0:38] What you can do
+The cards and columns work as in the other payment logs. The new column is Payment method, which says Prepaid or Cash on Delivery. A prepaid order has a Razorpay payment. A Cash on Delivery order is collected at the door. Now Order Refunds. One row per pet store refund, a cancelled order or a returned one. Here is the difference from the Pod Shop. Pet store refunds are not sent to Razorpay. Finance pays the amount back to the original payment method, so the card Manual payout needed shows the money that is waiting for you.
+
+[1:19] Do it with MCP
+The MCP way: ask Claude for Ecomm prepaid orders refunded this week, and tell it not to include Partner Brand orders. It uses finance_shop_payments_table and finance_shop_order_refunds_table, read only. Partner Brand is a separate product.
+
+[1:39] Outro
+Next, Withdrawal Payments: pods and roles. Thanks for watching.

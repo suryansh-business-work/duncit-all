@@ -1,0 +1,103 @@
+1
+00:00:05,844 --> 00:00:07,294
+Two listening tabs.
+
+2
+00:00:07,956 --> 00:00:12,182
+Mentions shows everyone who tagged one of
+our Instagram accounts.
+
+3
+00:00:12,844 --> 00:00:16,769
+Hashtags shows the public posts that carry
+a hashtag.
+
+4
+00:00:17,563 --> 00:00:18,463
+Why?
+
+5
+00:00:18,938 --> 00:00:22,950
+A mention is someone talking about Duncit,
+worth a reply.
+
+6
+00:00:23,613 --> 00:00:27,013
+A hashtag shows what people in a scene are
+posting.
+
+7
+00:00:27,812 --> 00:00:30,875
+The community manager checks these every
+day.
+
+8
+00:00:31,651 --> 00:00:35,906
+Mentions lists them newest first:
+when, which of our accounts,
+
+9
+00:00:35,926 --> 00:00:41,094
+who, whether in a caption or a comment,
+what they wrote, and Open to reply on
+
+10
+00:00:41,114 --> 00:00:42,114
+Instagram.
+
+11
+00:00:42,776 --> 00:00:46,939
+Refresh reads them again,
+and the search box filters the list.
+
+12
+00:00:47,733 --> 00:00:52,201
+On Hashtags, type one hashtag,
+with or without the hash sign,
+
+13
+00:00:52,221 --> 00:00:56,183
+and choose top posts or those of the last
+twenty-four hours.
+
+14
+00:00:56,858 --> 00:01:01,038
+The search goes through an Instagram
+account connected through Facebook,
+
+15
+00:01:01,058 --> 00:01:05,326
+and Instagram allows each account thirty
+different hashtags a week,
+
+16
+00:01:05,346 --> 00:01:07,295
+so we do not run one here.
+
+17
+00:01:08,087 --> 00:01:13,237
+With MCP, ask: show new Instagram mentions
+of the brand this week.
+
+18
+00:01:13,912 --> 00:01:15,837
+The assistant reads
+marketing_social_mentions.
+
+19
+00:01:17,687 --> 00:01:23,392
+marketing_social_hashtag_search also only
+reads, but each new hashtag spends the
+
+20
+00:01:23,412 --> 00:01:24,712
+weekly allowance.
+
+21
+00:01:26,509 --> 00:01:30,897
+Next, Manual Instagram tasks (add a story
+to a Highlight).
+
+22
+00:01:31,572 --> 00:01:33,009
+Thanks for watching.

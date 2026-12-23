@@ -1,0 +1,21 @@
+Learnings row menu: preview, link, publish
+SUP-028 · EN
+
+[0:05] What it is
+At the end of every row there is a three dots button. It opens a menu with Watch, Insights, Copy share link, and Publish when the video is a Draft.
+
+[0:16] Why it exists
+You check a video before members see it, and you can share it once it is live. Publishing is the one step that makes a video visible.
+
+[0:26] Who uses it
+The Support manager uses it, usually right after recording a new video.
+
+[0:32] What you can do
+Watch opens the player with the title and the description, so you see the video the way a member does. Insights opens the analytics for this one video.
+Copy share link works only for a Published video, and gives an error for a Draft. Publish makes the video visible to every member at once, and Unpublish takes it back. I close the menu without choosing.
+
+[0:58] Do it with MCP
+With MCP, support set tutorial status publishes or unpublishes a video, and it needs a reason. Support tutorials table finds the video first. Publishing is visible to every member, so say yes in chat first.
+
+[1:17] Outro
+Thanks for watching.

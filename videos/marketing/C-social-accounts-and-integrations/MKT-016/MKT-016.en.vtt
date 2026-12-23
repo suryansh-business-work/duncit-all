@@ -1,0 +1,111 @@
+WEBVTT
+
+1
+00:00:05.845 --> 00:00:10.388
+Every network card has a Setup guide:
+a ready-made prompt that lets Claude
+
+2
+00:00:10.407 --> 00:00:14.433
+Cowork set the network's app up for you,
+in your own browser.
+
+3
+00:00:15.238 --> 00:00:16.138
+Why?
+
+4
+00:00:16.613 --> 00:00:19.950
+Developer consoles are long and their
+menus move.
+
+5
+00:00:20.601 --> 00:00:24.793
+The prompt carries the exact URLs,
+permissions and field names,
+
+6
+00:00:24.813 --> 00:00:26.776
+so fewer steps go wrong.
+
+7
+00:00:27.568 --> 00:00:31.543
+It is for the first-time setup of a
+network, by a manager.
+
+8
+00:00:32.348 --> 00:00:37.103
+Copy the prompt, open the Claude desktop
+app, switch to Cowork with Claude in
+
+9
+00:00:37.123 --> 00:00:39.023
+Chrome, and paste it.
+
+10
+00:00:39.635 --> 00:00:44.740
+Stay nearby: sign-ins, passwords,
+codes and consent screens are yours,
+
+11
+00:00:44.760 --> 00:00:46.873
+and Claude stops and asks.
+
+12
+00:00:47.535 --> 00:00:52.315
+Before you start, the Instagram account
+must be professional and linked to a
+
+13
+00:00:52.335 --> 00:00:53.598
+Facebook Page.
+
+14
+00:00:54.399 --> 00:00:59.779
+The prompt lists the developer console,
+the official guide, the Integrations page,
+
+15
+00:00:59.799 --> 00:01:03.674
+the redirect URL, the permissions and the
+webhook fields.
+
+16
+00:01:04.337 --> 00:01:09.029
+When Claude finishes, come back,
+press Test connection in Integrations,
+
+17
+00:01:09.049 --> 00:01:10.687
+and connect the account.
+
+18
+00:01:11.489 --> 00:01:16.227
+With MCP, ask: give me the setup steps for
+the YouTube app.
+
+19
+00:01:16.877 --> 00:01:18.777
+The assistant runs
+marketing_social_setup_guide,
+
+20
+00:01:20.077 --> 00:01:21.464
+which only reads.
+
+21
+00:01:22.127 --> 00:01:24.089
+The guide holds no secrets.
+
+22
+00:01:25.879 --> 00:01:31.722
+Next, Social Settings: sync,
+AI triage, leads, opt-out keywords,
+
+23
+00:01:31.742 --> 00:01:33.029
+messaging window.
+
+24
+00:01:33.704 --> 00:01:35.142
+Thanks for watching.

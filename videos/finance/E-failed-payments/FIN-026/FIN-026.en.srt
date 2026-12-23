@@ -1,0 +1,128 @@
+1
+00:00:05,854 --> 00:00:07,642
+This is Failed Payments.
+
+2
+00:00:08,304 --> 00:00:12,279
+It lists every Razorpay checkout that did
+not end in a booking.
+
+3
+00:00:12,954 --> 00:00:14,729
+Each row is one case.
+
+4
+00:00:15,521 --> 00:00:17,109
+Why does it exist?
+
+5
+00:00:17,771 --> 00:00:21,176
+Sometimes a buyer pays,
+the money leaves their bank,
+
+6
+00:00:21,196 --> 00:00:23,221
+and the booking is never created.
+
+7
+00:00:23,871 --> 00:00:26,584
+Those buyers must be found and answered.
+
+8
+00:00:27,377 --> 00:00:29,915
+Finance managers work this queue.
+
+9
+00:00:30,590 --> 00:00:35,477
+A finance analyst sees a read only alert
+instead of the action buttons.
+
+10
+00:00:36,275 --> 00:00:38,100
+Read a row from the left.
+
+11
+00:00:38,775 --> 00:00:41,350
+Reported is when the problem was reported.
+
+12
+00:00:42,025 --> 00:00:43,600
+User is the buyer.
+
+13
+00:00:44,275 --> 00:00:47,100
+Checkout and Pod say what was being
+bought.
+
+14
+00:00:47,763 --> 00:00:49,338
+Amount is the price.
+
+15
+00:00:50,000 --> 00:00:54,368
+Then the Razorpay payment and order IDs,
+which open Payment Trace,
+
+16
+00:00:54,388 --> 00:00:56,188
+and the Error from the gateway.
+
+17
+00:00:56,850 --> 00:01:00,863
+Attempts counts tries, and Claims counts
+the buyer claims.
+
+18
+00:01:01,513 --> 00:01:05,563
+Verification shows what the AI and
+Razorpay check found.
+
+19
+00:01:06,238 --> 00:01:11,593
+Review, Refund and Resolution show how far
+the case has moved, and Ticket links the
+
+20
+00:01:11,613 --> 00:01:12,675
+support ticket.
+
+21
+00:01:13,350 --> 00:01:15,013
+Row colour guides you.
+
+22
+00:01:15,613 --> 00:01:20,588
+Green means the AI and Razorpay agree,
+so the case can be refunded.
+
+23
+00:01:21,250 --> 00:01:24,738
+Yellow means there is evidence that needs
+your eyes first.
+
+24
+00:01:25,400 --> 00:01:27,388
+Click a row to open the case.
+
+25
+00:01:28,191 --> 00:01:33,596
+The MCP way: ask Claude to list the failed
+payments that still need review,
+
+26
+00:01:33,616 --> 00:01:34,779
+newest first.
+
+27
+00:01:35,441 --> 00:01:40,916
+It runs finance_failed_payments_table,
+read only, and gives the same rows.
+
+28
+00:01:42,723 --> 00:01:47,136
+Next, Failed Payment Detail:
+the AI recommendation.
+
+29
+00:01:47,798 --> 00:01:49,236
+Thanks for watching.

@@ -1,0 +1,161 @@
+{
+  "id": "FIN-036",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Pod Shop and Ecomm"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "Ecomm (Pet Store) is the pet store checkout. This video shows its Payment Logs, where the payment method is Prepaid or Cash on Delivery, and its Order Refunds, where pet-store refunds are not sent to Razorpay and Finance pays them back to the original method by hand. Pod Shop payments and Partner Brand orders are never listed here.",
+  "covers": [
+    {
+      "topic": "What Ecomm money looks like",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why the pet store is its own thing",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance staff",
+      "start": 31.2,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "Payment method, then refunds",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_shop_order_refunds_table",
+      "start": 79.8,
+      "time": "1:19",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 106.57,
+  "title": "Ecomm store: payment logs and order refunds",
+  "description": "Ecomm (Pet Store) is the pet store checkout. This video shows its Payment Logs, where the payment method is Prepaid or Cash on Delivery, and its Order Refunds, where pet-store refunds are not sent to Razorpay and Finance pays them back to the original method by hand. Pod Shop payments and Partner Brand orders are never listed here.",
+  "labels": [
+    "Finance",
+    "ecomm",
+    "pet store",
+    "COD",
+    "prepaid",
+    "order refunds",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.88,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 30.88,
+      "time": "0:30",
+      "title": "Who uses it"
+    },
+    {
+      "start": 38.76,
+      "time": "0:38",
+      "title": "What you can do"
+    },
+    {
+      "start": 79.51,
+      "time": "1:19",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 99.81,
+      "time": "1:39",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_shop_payments_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_shop_order_refunds_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show Ecomm prepaid orders refunded this week. Do not include Partner Brand orders.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-036.en.1080p.mp4",
+    "FIN-036.en.720p.mp4",
+    "FIN-036.en.480p.mp4",
+    "FIN-036.en.360p.mp4",
+    "FIN-036.en.srt",
+    "FIN-036.en.vtt",
+    "FIN-036.en.transcript.txt",
+    "FIN-036.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-036.en.1080p.mp4",
+      "bytes": 12632763
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-036.en.720p.mp4",
+      "bytes": 6105390
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-036.en.480p.mp4",
+      "bytes": 3472693
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-036.en.360p.mp4",
+      "bytes": 2266793
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:26:04.416Z",
+  "playlist_dir": "G-pod-shop-and-ecomm"
+}

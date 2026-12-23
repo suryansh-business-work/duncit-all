@@ -1,0 +1,21 @@
+The Claude Cowork setup guide for a network
+MKT-016 · EN
+
+[0:05] What it is
+Every network card has a Setup guide: a ready-made prompt that lets Claude Cowork set the network's app up for you, in your own browser.
+
+[0:14] Why it exists
+Why? Developer consoles are long and their menus move. The prompt carries the exact URLs, permissions and field names, so fewer steps go wrong.
+
+[0:27] Who uses it
+It is for the first-time setup of a network, by a manager.
+
+[0:32] What you can do
+Copy the prompt, open the Claude desktop app, switch to Cowork with Claude in Chrome, and paste it. Stay nearby: sign-ins, passwords, codes and consent screens are yours, and Claude stops and asks. Before you start, the Instagram account must be professional and linked to a Facebook Page.
+The prompt lists the developer console, the official guide, the Integrations page, the redirect URL, the permissions and the webhook fields. When Claude finishes, come back, press Test connection in Integrations, and connect the account.
+
+[1:11] Do it with MCP
+With MCP, ask: give me the setup steps for the YouTube app. The assistant runs marketing_social_setup_guide, which only reads. The guide holds no secrets.
+
+[1:25] Outro
+Next, Social Settings: sync, AI triage, leads, opt-out keywords, messaging window. Thanks for watching.

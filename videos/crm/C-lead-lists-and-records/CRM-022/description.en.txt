@@ -1,0 +1,17 @@
+Host Leads list and toolbar
+
+The Host Leads list: the Host, Quality Score, Devices, Last activity, Type, Email, City, Status, Priority and follow-up columns, the Type filter, and the toolbar buttons Manage Services, Fill with AI, Template, Import, Export, Nearby leads, Recalculate scores and New Host Lead. Names, emails and owners are blurred. No toolbar button is pressed except to open a panel.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:25 Who uses it
+0:28 What you can do
+1:02 Do it with MCP
+1:18 Outro
+
+MCP tools: crm_host_leads (read-only), crm_host_lead (read-only)
+Sample prompt: "Show my host leads in Delhi not yet contacted."
+
+#Duncit #CRM #HostLeads #columns #typefilter #toolbar #MCP

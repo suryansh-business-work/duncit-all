@@ -1,0 +1,56 @@
+{
+  "id": "SUP-034",
+  "lang": "en",
+  "duration": 84.74,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.85,
+      "text": "Learning insights is the analytics page. At the top there are two filters, one for the video and one for the number of days, and below them ten cards with numbers."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.52,
+      "end": 26.43,
+      "text": "You learn what members actually watch, how many finish a video, and which ones they find helpful, so the next recording is a better one."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.09,
+      "end": 30.16,
+      "text": "The Support manager looks at it every week."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.81,
+      "end": 44.95,
+      "text": "Plays counts members who started a video. Views are the plays that counted. Members who watched is the unique number of people. Watched to the end is the share of plays that reached the finish."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.62,
+      "end": 63.42,
+      "text": "The second row has likes, comments, saves, shares with the clicks on shared links, downloads, and found it helpful as a percentage. The Days filter offers seven, twenty eight, ninety and three hundred sixty five days, and your choice stays in the address."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 64.08,
+      "end": 78.47,
+      "text": "With MCP, support tutorial insights returns the same cards for any date range, written as year, month, day. Support tutorial stats gives the reach numbers. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.14,
+      "end": 81.71,
+      "text": "Thanks for watching."
+    }
+  ]
+}

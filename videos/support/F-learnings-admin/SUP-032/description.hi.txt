@@ -1,0 +1,17 @@
+Learning edit और delete
+
+सेव हुई Learning को उसकी row से edit या delete किया जा सकता है। आप देखेंगे कि Edit और Delete icons कहाँ हैं, क्या बदला जा सकता है, और delete से पहले दूसरी बार क्यों सोचना चाहिए।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+1:04 MCP से कैसे करें
+1:21 समापन
+
+MCP tools: support_update_tutorial (बदलाव), support_delete_tutorial (बदलाव)
+सैंपल प्रॉम्प्ट: "Rename Learning <id>. Then delete Learning <id2> (ask me first)."
+
+#Duncit #Support #Learnings #editlearning #deletelearning

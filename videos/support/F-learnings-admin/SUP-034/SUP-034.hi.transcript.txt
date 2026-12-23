@@ -1,0 +1,21 @@
+Insights, part 1: filters और KPI cards
+SUP-034 · HI
+
+[0:05] यह क्या है
+Learning insights analytics का page है। ऊपर दो filters हैं, एक video के लिए और एक दिनों की संख्या के लिए, और उनके नीचे numbers वाले दस cards हैं।
+
+[0:17] यह क्यों है
+आप जान पाते हैं कि members असल में क्या देखते हैं, कितने video पूरा देखते हैं, और किसे helpful मानते हैं, ताकि अगली recording बेहतर हो।
+
+[0:28] कौन इस्तेमाल करता है
+Support manager इसे हर हफ़्ते देखता है।
+
+[0:31] आप क्या कर सकते हैं
+Plays उन members को गिनता है जिन्होंने video शुरू किया। Views वे plays हैं जो गिने गए। Members who watched लोगों की अलग-अलग संख्या है। Watched to the end उन plays का हिस्सा है जो अंत तक पहुँचे।
+दूसरी row में likes, comments, saves, shared links के clicks वाले shares, downloads, और helpful प्रतिशत में हैं। Days filter में सात, अट्ठाईस, नब्बे और तीन सौ पैंसठ दिन हैं, और आपका चुनाव address में बना रहता है।
+
+[1:04] MCP से कैसे करें
+MCP में support tutorial insights किसी भी date range के लिए वही cards देता है, साल, महीना, दिन के रूप में। Support tutorial stats पहुँच के numbers देता है। दोनों सिर्फ़ पढ़ते हैं।
+
+[1:20] समापन
+देखने के लिए धन्यवाद।

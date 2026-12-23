@@ -1,0 +1,20 @@
+Backout refund breakup: cash, coins and earn-revoke
+FIN-033 · EN
+
+[0:05] What it is
+A backout refund is not one lump. It is split into three parts: cash back to the original payment, coins given back, and a reversal of coins that the member earned on the booking.
+
+[0:18] Why it exists
+Why split it? A member may have paid with cash and coins together, and may have earned coins on that booking. Each part must be returned, or taken back, in its own way.
+
+[0:32] Who uses it
+Finance managers process the refund, one part at a time. The server makes sure a part cannot be processed twice.
+
+[0:41] What you can do
+Open a processed backout to see how it ended. The refund block shows a deduction, here fifteen percent, and the refund payable after it. The deduction is the fee for leaving a booked seat. In the list, the Actions column is where a spot filled, unprocessed backout shows a button to open the Refund breakup. The dialog lists the cash amount, the coins, and the earn reversal, and lets you process each part with a confirmation. Right now every backout whose spot was filled is already processed, so no button is waiting, and we explain the dialog without opening it.
+
+[1:21] Do it with MCP
+The MCP way: ask Claude to process the cash part of a backout refund and to wait for your yes. The tool is pods_process_backout_refund. It is a destructive write, so it shows the amount and waits for your yes first.
+
+[1:38] Outro
+Next, User Refund Logs. Thanks for watching.

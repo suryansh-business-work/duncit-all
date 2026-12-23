@@ -1,0 +1,17 @@
+क्रिएटर लीड: सूची और फॉर्म
+
+Creators Leads सूची, उसका Primary platform कॉलम और फ़िल्टर, टूलबार, और New Creator Lead फ़ॉर्म में क्या है (Profile, Contact Details, Reach & Collaboration, Photo/Tags/Custom Fields, Internal Tracking)। नाम, ईमेल और ओनर धुंधले हैं। कुछ बनाया नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+0:57 MCP से कैसे करें
+1:16 समापन
+
+MCP tools: crm_creator_leads_table (सिर्फ़ पढ़ना), crm_creator_lead (सिर्फ़ पढ़ना), crm_create_creator_lead (बदलाव)
+सैंपल प्रॉम्प्ट: "Show creator leads with Instagram as primary platform."
+
+#Duncit #CRM #CreatorLeads #influencers #primaryplatform #MCP

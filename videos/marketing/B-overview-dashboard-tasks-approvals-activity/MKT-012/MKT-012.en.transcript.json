@@ -1,0 +1,56 @@
+{
+  "id": "MKT-012",
+  "lang": "en",
+  "duration": 104.72,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.58,
+      "text": "The run drawer is the detail panel of one run. Click any row in Activity and it slides in from the side."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 25.97,
+      "end": 35.15,
+      "text": "Why? You can see what went wrong without asking a developer for logs: each step, what it was given and what it returned."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 35.8,
+      "end": 40.89,
+      "text": "Open it after a failed or stuck run, or simply to check what an agent did."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.55,
+      "end": 56.53,
+      "text": "At the top, the status, who started it, when, and how long it took. Then the steps, each with the tool it used and its input and output, the calls made to other services, and for AI steps the cost and tokens."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 57.18,
+      "end": 72.77,
+      "text": "A failed run shows its error and every retry, and a run started by another run links to its parent. The buttons at the bottom retry a failed run, cancel a running one after you confirm, or approve and reject one that waits."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 73.42,
+      "end": 95.34,
+      "text": "With MCP, ask: open run X, explain why it failed, and retry it once I say so. The assistant reads marketing_marketing_run. Retry uses marketing_retry_marketing_run, a write with a reason. Cancel uses marketing_cancel_marketing_run and also needs your confirmation."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 97.01,
+      "end": 103.82,
+      "text": "Next, Integrations: add a network app, test the connection. Thanks for watching."
+    }
+  ]
+}

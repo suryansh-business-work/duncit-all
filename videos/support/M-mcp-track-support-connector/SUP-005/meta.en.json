@@ -1,0 +1,177 @@
+{
+  "id": "SUP-005",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "MCP track (Support connector)"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "One prompt reads every Support queue and sums up what needs action. You see the prompt, the five read tools it uses, and then the same numbers on the Dashboard and in the queues, to prove they match.",
+  "covers": [
+    {
+      "topic": "The five queues the prompt reads",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: ten clicks saved, SOS first",
+      "start": 20.6,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "The same counts on the Dashboard",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "SOS Alerts, Tickets, Chat with Us match the counts",
+      "start": 51,
+      "time": "0:50",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: pods_bouncer_sos_alerts, pods_bouncer_callback_requests, support_tickets, support_support_chat_sessions, support_faq_submissions_table",
+      "start": 67.3,
+      "time": "1:07",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 91.43,
+  "title": "Flagship prompt 1: morning queue triage",
+  "description": "One prompt reads every Support queue and sums up what needs action. You see the prompt, the five read tools it uses, and then the same numbers on the Dashboard and in the queues, to prove they match.",
+  "labels": [
+    "Support",
+    "MCP",
+    "triage",
+    "queues",
+    "prompt"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 20.26,
+      "time": "0:20",
+      "title": "Why it exists"
+    },
+    {
+      "start": 29.87,
+      "time": "0:29",
+      "title": "Who uses it"
+    },
+    {
+      "start": 34.43,
+      "time": "0:34",
+      "title": "What you can do"
+    },
+    {
+      "start": 67.04,
+      "time": "1:07",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 86.52,
+      "time": "1:26",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_bouncer_sos_alerts",
+      "mode": "R"
+    },
+    {
+      "name": "pods_bouncer_callback_requests",
+      "mode": "R"
+    },
+    {
+      "name": "support_tickets",
+      "mode": "R"
+    },
+    {
+      "name": "support_support_chat_sessions",
+      "mode": "R"
+    },
+    {
+      "name": "support_faq_submissions_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Triage my queues: active SOS, pending callbacks, open tickets by priority, open chats nobody claimed, new FAQ submissions. Read only, change nothing.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-005.en.1080p.mp4",
+    "SUP-005.en.720p.mp4",
+    "SUP-005.en.480p.mp4",
+    "SUP-005.en.360p.mp4",
+    "SUP-005.en.srt",
+    "SUP-005.en.vtt",
+    "SUP-005.en.transcript.txt",
+    "SUP-005.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-005.en.1080p.mp4",
+      "bytes": 10211081
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-005.en.720p.mp4",
+      "bytes": 4960933
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-005.en.480p.mp4",
+      "bytes": 2898169
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-005.en.360p.mp4",
+      "bytes": 1932462
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:04:35.251Z",
+  "playlist_dir": "M-mcp-track-support-connector",
+  "needs_decision": "The AI answer itself is shown as the sample card, not captured from a live Claude session. Production queues are empty today, so the numbers shown are all zero except one open chat."
+}

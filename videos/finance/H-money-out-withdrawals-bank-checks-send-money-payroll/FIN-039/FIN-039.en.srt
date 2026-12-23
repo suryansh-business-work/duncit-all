@@ -1,0 +1,109 @@
+1
+00:00:05,843 --> 00:00:10,643
+After a withdrawal is approved,
+a payout is created and sent to the bank.
+
+2
+00:00:11,306 --> 00:00:15,110
+Three columns follow it:
+Payment, Razorpay payout,
+
+3
+00:00:15,130 --> 00:00:16,580
+and Bank reference.
+
+4
+00:00:17,383 --> 00:00:18,970
+Why does it exist?
+
+5
+00:00:19,633 --> 00:00:23,996
+A payout can fail at the bank,
+for example for a wrong account.
+
+6
+00:00:24,671 --> 00:00:29,095
+Finance has to see it, and fix it,
+so that the person is paid.
+
+7
+00:00:29,892 --> 00:00:32,730
+Finance managers use the row actions.
+
+8
+00:00:33,392 --> 00:00:35,805
+Analysts see the statuses only.
+
+9
+00:00:36,608 --> 00:00:41,363
+The Payment column says what stage the
+payout is at, such as Processing,
+
+10
+00:00:41,383 --> 00:00:42,683
+Paid or Failed.
+
+11
+00:00:43,346 --> 00:00:48,063
+Razorpay payout is the reference of the
+transfer, and Bank reference is the number
+
+12
+00:00:48,083 --> 00:00:51,721
+the bank returns, which the person can
+quote to their bank.
+
+13
+00:00:52,383 --> 00:00:57,188
+For a payout that is stuck or failed,
+row actions let you Refresh the status
+
+14
+00:00:57,208 --> 00:01:02,500
+from Razorpay, Retry the payout once the
+cause is fixed, or Reject it so that the
+
+15
+00:01:02,521 --> 00:01:04,370
+money returns to the wallet.
+
+16
+00:01:05,046 --> 00:01:10,296
+This pod has only one request,
+and it is Paid, so no action appears.
+
+17
+00:01:10,946 --> 00:01:16,358
+Also remember that payouts only work once
+RazorpayX is set up in the Tech portal.
+
+18
+00:01:17,162 --> 00:01:21,992
+The MCP way: ask Claude which withdrawal
+payouts failed this week,
+
+19
+00:01:22,012 --> 00:01:24,687
+and to retry nothing until you confirm.
+
+20
+00:01:25,350 --> 00:01:26,937
+It reads with
+finance_pod_withdrawals_table.
+
+21
+00:01:29,037 --> 00:01:30,900
+The retry,
+finance_retry_withdrawal_payout,
+
+22
+00:01:32,525 --> 00:01:34,537
+is a write and needs your yes.
+
+23
+00:01:36,342 --> 00:01:38,430
+Next, Withdrawal Logs.
+
+24
+00:01:39,092 --> 00:01:40,530
+Thanks for watching.

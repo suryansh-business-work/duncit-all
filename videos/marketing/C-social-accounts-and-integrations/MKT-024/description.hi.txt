@@ -1,0 +1,17 @@
+Posts और Monitoring: synced posts, comments और AI sentiment
+
+Social Accounts › Posts और Monitoring: हर synced post, likes, comments, shares, views, engagement rate और AI score के साथ, post drawer, और Monitoring में AI के flag किए comments, verdict, severity, sentiment और review के साथ।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:28 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:42 समापन
+
+MCP tools: marketing_social_posts_table (सिर्फ़ पढ़ना), marketing_social_post (सिर्फ़ पढ़ना), marketing_social_comments_table (सिर्फ़ पढ़ना), marketing_analyze_social_post (बदलाव), marketing_analyze_social_comments (बदलाव), marketing_review_social_comment (बदलाव)
+सैंपल प्रॉम्प्ट: "Analyse last week's posts and list negative comments."
+
+#Duncit #Marketing #posts #monitoring #comments #sentiment #AI

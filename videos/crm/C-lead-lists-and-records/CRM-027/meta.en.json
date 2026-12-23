@@ -1,0 +1,163 @@
+{
+  "id": "CRM-027",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Lead lists and records"
+  },
+  "order": 15,
+  "language": "en",
+  "summary": "Community Leads columns, the Community type filter and form sections, with MCP tools to list and create community leads.",
+  "covers": [
+    {
+      "topic": "Community Leads: what the list is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Columns and Community type filter",
+      "start": 24.6,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "Toolbar and the New Community Lead form",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: communities by type",
+      "start": 53,
+      "time": "0:52",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 78.97,
+  "title": "Community Leads: list and form",
+  "description": "The Community Leads list with its Community type column and filter, the toolbar, and the sections of the New Community Lead form (Profile, Contact Details, Size & Meetups, Photo/Tags/Custom Fields, Internal Tracking). Names, emails and owners are blurred. Nothing is created.",
+  "labels": [
+    "CRM",
+    "Community Leads",
+    "clubs",
+    "community type",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.5,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.96,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 24.3,
+      "time": "0:24",
+      "title": "What you can do"
+    },
+    {
+      "start": 52.68,
+      "time": "0:52",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 72.54,
+      "time": "1:12",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_community_leads_table",
+      "mode": "R"
+    },
+    {
+      "name": "crm_community_lead",
+      "mode": "R"
+    },
+    {
+      "name": "crm_create_community_lead",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List community leads of type running clubs.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-027.en.1080p.mp4",
+    "CRM-027.en.720p.mp4",
+    "CRM-027.en.480p.mp4",
+    "CRM-027.en.360p.mp4",
+    "CRM-027.en.srt",
+    "CRM-027.en.vtt",
+    "CRM-027.en.transcript.txt",
+    "CRM-027.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-027.en.1080p.mp4",
+      "bytes": 9807083
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-027.en.720p.mp4",
+      "bytes": 4711477
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-027.en.480p.mp4",
+      "bytes": 2689241
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-027.en.360p.mp4",
+      "bytes": 1779936
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s01#0: anchor \"list\" not found in the en narration",
+      "s05#0: anchor \"Nearby\" not found in the en narration"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. Toolbar and row buttons are only pointed at. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:43:43.137Z",
+  "playlist_dir": "C-lead-lists-and-records"
+}

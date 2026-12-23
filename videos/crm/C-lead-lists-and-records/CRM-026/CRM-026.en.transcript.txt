@@ -1,0 +1,21 @@
+Creator Leads: list and form
+CRM-026 · EN
+
+[0:05] What it is
+Creators Leads lists content creators and influencers, with the platform where each is mainly active.
+
+[0:13] Why it exists
+Creators can host or promote events, so marketing and onboarding keep them in one list.
+
+[0:19] Who uses it
+Marketing and onboarding people looking for creators with a following.
+
+[0:24] What you can do
+The columns are Creator, Quality Score, Primary platform, email, city, status, priority, assignee and follow-up. Primary platform, such as Instagram, has its own filter.
+New Creator Lead opens a form with Profile, Contact Details, Reach and Collaboration, Photo, Tags and Custom Fields, and Internal Tracking. We only point at the button here.
+
+[0:52] Do it with MCP
+With MCP, ask for creator leads with Instagram as the primary platform. The assistant reads them with crm_creator_leads_table, opens one with crm_creator_lead, and crm_create_creator_lead adds a new one. That last tool writes and asks for a reason.
+
+[1:13] Outro
+Next, Community Leads. Thanks for watching.

@@ -1,0 +1,21 @@
+Learnings Topics
+SUP-033 · HI
+
+[0:05] यह क्या है
+Learning topics एक छोटी list है: जैसे Earn with Duncit और App demos। हर topic का एक name, एक key, एक order, और status होता है, Active या Hidden।
+
+[0:18] यह क्यों है
+छोटी topic list से library में घूमना आसान होता है। Members एक topic चुनते हैं और सिर्फ़ उससे जुड़े videos देखते हैं।
+
+[0:28] कौन इस्तेमाल करता है
+Support manager यह list सँभालता है। इसे पढ़ना टीम के लिए खुला है।
+
+[0:34] आप क्या कर सकते हैं
+New topic नाम और key माँगता है। Key में lowercase अक्षर, अंक और hyphen होते हैं, जैसे joining-pods। Order जगह तय करता है, और Show to members तय करता है कि members को topic दिखे या नहीं।
+Pencil topic को edit करता है और bin उसे delete करता है। जिस topic में अभी learnings हैं उसे delete नहीं किया जा सकता, इसलिए पहले उन videos को हटाइए या दूसरे topic में ले जाइए। मैं यहाँ कुछ नहीं बदलता।
+
+[1:06] MCP से कैसे करें
+MCP में support tutorial topics table topics की list देता है, और create तथा update नया जोड़ते या बदलते हैं। Delete destructive है, इसलिए उसे reason के साथ आपकी confirmation भी चाहिए।
+
+[1:21] समापन
+देखने के लिए धन्यवाद।

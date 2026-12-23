@@ -1,0 +1,170 @@
+{
+  "id": "MKT-018",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "सोशल अकाउंट और इंटीग्रेशन"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Social Accounts › Webhooks: हर app के लिए Meta ने क्या register किया है, missing fields, Register with Meta, और outcome, attempts और errors वाला Latest deliveries log।",
+  "covers": [
+    {
+      "topic": "Webhooks क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: live DMs और comments इसी पर चलते हैं",
+      "start": 12.9,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: जिसने Meta connect किया",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Registered, missing fields, Register with Meta",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "Latest deliveries log",
+      "start": 54.7,
+      "time": "0:54",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: setup, deliveries और register",
+      "start": 74.7,
+      "time": "1:14",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 105.63,
+  "title": "Webhooks: callback URL और delivery log",
+  "description": "Social Accounts › Webhooks: हर app के लिए Meta ने क्या register किया है, missing fields, Register with Meta, और outcome, attempts और errors वाला Latest deliveries log।",
+  "labels": [
+    "Marketing",
+    "webhooks",
+    "Meta",
+    "deliveries",
+    "DMs",
+    "comments"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.59,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 22.08,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 30.78,
+      "time": "0:30",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 74.38,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 97.03,
+      "time": "1:37",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_webhook_setup",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_webhook_deliveries",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_register_social_webhook",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Did Meta deliver any webhooks today? Show failures.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-018.hi.1080p.mp4",
+    "MKT-018.hi.720p.mp4",
+    "MKT-018.hi.480p.mp4",
+    "MKT-018.hi.360p.mp4",
+    "MKT-018.hi.srt",
+    "MKT-018.hi.vtt",
+    "MKT-018.hi.transcript.txt",
+    "MKT-018.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-018.hi.1080p.mp4",
+      "bytes": 19174397
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-018.hi.720p.mp4",
+      "bytes": 8650085
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-018.hi.480p.mp4",
+      "bytes": 4651043
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-018.hi.360p.mp4",
+      "bytes": 2904657
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:21:57.774Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

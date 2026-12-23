@@ -1,0 +1,96 @@
+1
+00:00:05,844 --> 00:00:09,157
+Members can report a Learning video or a
+comment.
+
+2
+00:00:09,832 --> 00:00:15,081
+Those reports go to a moderation queue,
+which has no screen in the Support portal.
+
+3
+00:00:15,744 --> 00:00:18,369
+Only the MCP tools can work it.
+
+4
+00:00:19,107 --> 00:00:24,807
+Someone has to look at reported content,
+and decide: leave it, or take it down.
+
+5
+00:00:25,470 --> 00:00:30,370
+Keeping that in one audited place means
+every decision has a reason on record.
+
+6
+00:00:31,162 --> 00:00:33,900
+Staff with a Legal or moderation seat.
+
+7
+00:00:34,562 --> 00:00:38,905
+Whether a plain Support account can use
+these tools has to be checked with your
+
+8
+00:00:38,925 --> 00:00:40,087
+administrator.
+
+9
+00:00:40,883 --> 00:00:46,146
+The read tools list the open reports,
+open one report, and show the statistics.
+
+10
+00:00:46,808 --> 00:00:48,271
+They change nothing.
+
+11
+00:00:48,933 --> 00:00:54,408
+Mark reported content OK closes a report
+without any action on the content.
+
+12
+00:00:55,205 --> 00:01:00,185
+Take down reported content hides it from
+members, and send content report mail
+
+13
+00:01:00,205 --> 00:01:01,543
+writes to the owner.
+
+14
+00:01:02,230 --> 00:01:07,293
+Both need your explicit confirmation,
+and the assistant must ask you first.
+
+15
+00:01:07,955 --> 00:01:10,793
+I only look at the list here and run
+nothing.
+
+16
+00:01:11,591 --> 00:01:14,316
+The prompt only lists the open reports.
+
+17
+00:01:14,979 --> 00:01:19,959
+Moderation content reports table,
+content report and content report stats
+
+18
+00:01:19,979 --> 00:01:20,879
+read.
+
+19
+00:01:21,316 --> 00:01:25,646
+Mark reported content OK,
+take down reported content and send
+
+20
+00:01:25,666 --> 00:01:29,754
+content report mail act,
+and the last two need your confirmation.
+
+21
+00:01:31,560 --> 00:01:32,998
+Thanks for watching.

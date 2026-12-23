@@ -1,0 +1,20 @@
+Decide a withdrawal: approve, partial or reject
+FIN-038 · EN
+
+[0:05] What it is
+Every withdrawal request needs a decision. On the pod detail page, the Decision column shows it, and a Review button opens the decision dialog for a pending request.
+
+[0:17] Why it exists
+Why does it exist? Withdrawals send real money to a bank account. A person checks the requested amount against what the pod earned, and records the reason when they approve less.
+
+[0:31] Who uses it
+Only finance managers can decide. The server checks the role on every decision.
+
+[0:38] What you can do
+In the dialog you see who the money goes to, with the account masked, the requested amount, and the pod earnings it is checked against. You choose Approve in full, Approve a smaller amount, or Reject. A smaller amount can never be above the request, and a partial approval or a rejection needs a reason that the withdrawer can read. After you confirm, the Decision column shows the result, and the Payment column follows the bank. Here the only request is already Approved and Paid, so there is nothing left to decide, and we explain the dialog without opening one.
+
+[1:17] Do it with MCP
+The MCP way: ask Claude to approve a withdrawal for the requested amount, and to show who it is paid to first. It reads with finance_withdrawal_review, and decides with finance_decide_withdrawal, a write that waits for your yes.
+
+[1:35] Outro
+Next, Payout status: refresh, retry and reject. Thanks for watching.

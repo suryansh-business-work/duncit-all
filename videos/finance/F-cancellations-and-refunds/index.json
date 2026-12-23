@@ -1,0 +1,1179 @@
+{
+ "portal": "finance",
+ "playlist": {
+  "letter": "F",
+  "name": "Cancellations and refunds"
+ },
+ "videos": [
+  {
+   "id": "FIN-031",
+   "playlist": "F",
+   "order": 2,
+   "path": "F-cancellations-and-refunds/FIN-031",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Venue cancel and host cancel",
+    "hi": "Venue Cancel और Host Cancel"
+   },
+   "duration_seconds": {
+    "en": 104.4,
+    "hi": 116.97
+   },
+   "summary": {
+    "en": "Two views split cancellations by cause. Host Cancel lists pods cancelled by their host, where every successful payment is refunded at cancel time. Venue Cancel lists pods that ended because the venue declined, where attendee refunds should always be zero. This video explains both and what to check in each row.",
+    "hi": "दो व्यू कैंसलेशन को कारण के हिसाब से बाँटते हैं। Host Cancel में वे pods हैं जो host ने रद्द किए, जहाँ हर सफल पेमेंट cancel के समय रिफंड हो जाता है। Venue Cancel में वे pods हैं जो इसलिए ख़त्म हुए कि venue ने मना किया, जहाँ attendee refunds हमेशा शून्य होने चाहिए। इस वीडियो में दोनों और हर पंक्ति में क्या जाँचना है समझाया गया है।"
+   },
+   "tags": [
+    "Finance",
+    "host cancel",
+    "venue cancel",
+    "refunds",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_pod_cancellations",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.79,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.87,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.95,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 84,
+      "time": "1:24",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 97.08,
+      "time": "1:37",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.32,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.45,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.17,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 95.56,
+      "time": "1:35",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 110.04,
+      "time": "1:50",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Host Cancel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why two views",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses them",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read a row in each view",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_cancellations",
+      "start": 84.3,
+      "time": "1:24",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Host Cancel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "दो व्यू क्यों",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "इन्हें कौन इस्तेमाल करता है",
+      "start": 30.7,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "हर व्यू में एक पंक्ति पढ़ें",
+      "start": 39.5,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_cancellations",
+      "start": 95.9,
+      "time": "1:35",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-032",
+   "playlist": "F",
+   "order": 3,
+   "path": "F-cancellations-and-refunds/FIN-032",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "User Backout Refunds: list and detail",
+    "hi": "User Backout Refunds: लिस्ट और डिटेल"
+   },
+   "duration_seconds": {
+    "en": 118.03,
+    "hi": 123.63
+   },
+   "summary": {
+    "en": "A backout is a member leaving a paid pod. The refund unlocks once the spot is filled by someone else. This video explains the Backout Refunds list (Backout ID, Member, Pod, Status, Backed out, Amount, Refund status) and the detail page: the pod, host and club, backout attempts, the member, the replacement, the payment, the refund with its deduction, and the timeline. Names are blurred.",
+    "hi": "Backout का मतलब है कोई सदस्य paid pod छोड़ देता है। रिफंड तब खुलता है जब उसकी जगह कोई और भर जाए। इस वीडियो में Backout Refunds लिस्ट (Backout ID, Member, Pod, Status, Backed out, Amount, Refund status) और डिटेल पेज समझाया गया है: pod, host और club, backout कोशिशें, सदस्य, replacement, पेमेंट, कटौती के साथ refund, और टाइमलाइन। नाम ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "backout",
+    "refund",
+    "spot filled",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_backout_refund_requests_table",
+     "mode": "R"
+    },
+    {
+     "name": "pods_backout_refund_request",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.82,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.98,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 40.81,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 92.8,
+      "time": "1:32",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 109.87,
+      "time": "1:49",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.27,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.04,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 43.37,
+      "time": "0:43",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 97.01,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 115.52,
+      "time": "1:55",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What a backout is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why the refund waits for the spot",
+      "start": 19.1,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 31.3,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "The list and the detail page",
+      "start": 41.1,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: pods_backout_refund_requests_table",
+      "start": 93.1,
+      "time": "1:33",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Backout क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "रिफंड जगह भरने तक क्यों रुकता है",
+      "start": 20.6,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "इसे कौन इस्तेमाल करता है",
+      "start": 33.3,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "लिस्ट और डिटेल पेज",
+      "start": 43.7,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: pods_backout_refund_requests_table",
+      "start": 97.3,
+      "time": "1:37",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-033",
+   "playlist": "F",
+   "order": 4,
+   "path": "F-cancellations-and-refunds/FIN-033",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Backout refund breakup: cash, coins and earn-revoke",
+    "hi": "Backout refund breakup: कैश, कॉइन और earn-revoke"
+   },
+   "duration_seconds": {
+    "en": 104.87,
+    "hi": 112.9
+   },
+   "summary": {
+    "en": "When a backout refund is processed it is split into cash, coins and a reversal of coins the member earned on that booking. This video explains the three parts, the deduction, and the Actions column where a refund is processed. No refund was processed on the live portal.",
+    "hi": "जब backout refund प्रोसेस होता है तो वह कैश, कॉइन और उस बुकिंग पर सदस्य के कमाए कॉइन के reversal में बँटता है। इस वीडियो में तीनों हिस्से, कटौती, और Actions कॉलम समझाए गए हैं जहाँ refund प्रोसेस होता है। लाइव पोर्टल पर कोई refund प्रोसेस नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "backout",
+    "refund breakup",
+    "coins",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_process_backout_refund",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.68,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 32.13,
+      "time": "0:32",
+      "title": "Who uses it"
+     },
+     {
+      "start": 41.22,
+      "time": "0:41",
+      "title": "What you can do"
+     },
+     {
+      "start": 81.45,
+      "time": "1:21",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 98.96,
+      "time": "1:38",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.55,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.34,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.88,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 86.55,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 107.23,
+      "time": "1:47",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The three parts of a backout refund",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why split it",
+      "start": 19,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Only finance managers process",
+      "start": 32.4,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Deduction, parts and the Actions column",
+      "start": 41.5,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: pods_process_backout_refund",
+      "start": 81.8,
+      "time": "1:21",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Backout refund के तीन हिस्से",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "बाँटते क्यों हैं",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "प्रोसेस सिर्फ़ finance manager करते हैं",
+      "start": 32.6,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "कटौती, हिस्से और Actions कॉलम",
+      "start": 42.2,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: pods_process_backout_refund",
+      "start": 86.8,
+      "time": "1:26",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-034",
+   "playlist": "F",
+   "order": 5,
+   "path": "F-cancellations-and-refunds/FIN-034",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "User Refund Logs",
+    "hi": "User Refund Logs"
+   },
+   "duration_seconds": {
+    "en": 95.53,
+    "hi": 97.9
+   },
+   "summary": {
+    "en": "User Refund Logs lists every refund paid back to a buyer, from the admin console, a cancelled pod, or a backout whose spot was filled. This video explains the columns: Refunded on, When, Customer, Description, Subtotal, Fee, GST, Total, Refund amount, Kind, Reason, Status, Razorpay refund and IDs. Names and IDs are blurred.",
+    "hi": "User Refund Logs हर वह refund दिखाता है जो ख़रीदार को लौटाया गया: एडमिन कंसोल से, रद्द pod से, या ऐसे backout से जिसकी जगह भर गई। इस वीडियो में कॉलम समझाए गए हैं: Refunded on, When, Customer, Description, Subtotal, Fee, GST, Total, Refund amount, Kind, Reason, Status, Razorpay refund और IDs। नाम और ID ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "refund logs",
+    "refunds",
+    "razorpay",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_user_refunds_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.65,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.46,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.18,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 75.5,
+      "time": "1:15",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 88.28,
+      "time": "1:28",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.76,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.92,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.47,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.97,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 90.75,
+      "time": "1:30",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the log is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "One record of money that went back",
+      "start": 19,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Accountants and finance staff",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read the columns",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_user_refunds_table",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "लॉग क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "वापस गए पैसे का एक रिकॉर्ड",
+      "start": 20.1,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "अकाउंटेंट और finance स्टाफ़",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "कॉलम पढ़ें",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_user_refunds_table",
+      "start": 76.3,
+      "time": "1:16",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Host Cancel",
+   "language": "en",
+   "video": "FIN-031",
+   "title": "Venue cancel and host cancel",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Why two views",
+   "language": "en",
+   "video": "FIN-031",
+   "title": "Venue cancel and host cancel",
+   "start": 15.1,
+   "time": "0:15",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Who uses them",
+   "language": "en",
+   "video": "FIN-031",
+   "title": "Venue cancel and host cancel",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Read a row in each view",
+   "language": "en",
+   "video": "FIN-031",
+   "title": "Venue cancel and host cancel",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: finance_pod_cancellations",
+   "language": "en",
+   "video": "FIN-031",
+   "title": "Venue cancel and host cancel",
+   "start": 84.3,
+   "time": "1:24",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Host Cancel",
+   "language": "hi",
+   "video": "FIN-031",
+   "title": "Venue Cancel और Host Cancel",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "दो व्यू क्यों",
+   "language": "hi",
+   "video": "FIN-031",
+   "title": "Venue Cancel और Host Cancel",
+   "start": 14.6,
+   "time": "0:14",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "इन्हें कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "FIN-031",
+   "title": "Venue Cancel और Host Cancel",
+   "start": 30.7,
+   "time": "0:30",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "हर व्यू में एक पंक्ति पढ़ें",
+   "language": "hi",
+   "video": "FIN-031",
+   "title": "Venue Cancel और Host Cancel",
+   "start": 39.5,
+   "time": "0:39",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: finance_pod_cancellations",
+   "language": "hi",
+   "video": "FIN-031",
+   "title": "Venue Cancel और Host Cancel",
+   "start": 95.9,
+   "time": "1:35",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "What a backout is",
+   "language": "en",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: list and detail",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Why the refund waits for the spot",
+   "language": "en",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: list and detail",
+   "start": 19.1,
+   "time": "0:19",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: list and detail",
+   "start": 31.3,
+   "time": "0:31",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "The list and the detail page",
+   "language": "en",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: list and detail",
+   "start": 41.1,
+   "time": "0:41",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: pods_backout_refund_requests_table",
+   "language": "en",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: list and detail",
+   "start": 93.1,
+   "time": "1:33",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Backout क्या है",
+   "language": "hi",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: लिस्ट और डिटेल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "रिफंड जगह भरने तक क्यों रुकता है",
+   "language": "hi",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: लिस्ट और डिटेल",
+   "start": 20.6,
+   "time": "0:20",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "इसे कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: लिस्ट और डिटेल",
+   "start": 33.3,
+   "time": "0:33",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "लिस्ट और डिटेल पेज",
+   "language": "hi",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: लिस्ट और डिटेल",
+   "start": 43.7,
+   "time": "0:43",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: pods_backout_refund_requests_table",
+   "language": "hi",
+   "video": "FIN-032",
+   "title": "User Backout Refunds: लिस्ट और डिटेल",
+   "start": 97.3,
+   "time": "1:37",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "The three parts of a backout refund",
+   "language": "en",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: cash, coins and earn-revoke",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Why split it",
+   "language": "en",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: cash, coins and earn-revoke",
+   "start": 19,
+   "time": "0:18",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Only finance managers process",
+   "language": "en",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: cash, coins and earn-revoke",
+   "start": 32.4,
+   "time": "0:32",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Deduction, parts and the Actions column",
+   "language": "en",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: cash, coins and earn-revoke",
+   "start": 41.5,
+   "time": "0:41",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: pods_process_backout_refund",
+   "language": "en",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: cash, coins and earn-revoke",
+   "start": 81.8,
+   "time": "1:21",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Backout refund के तीन हिस्से",
+   "language": "hi",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "बाँटते क्यों हैं",
+   "language": "hi",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
+   "start": 18.8,
+   "time": "0:18",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "प्रोसेस सिर्फ़ finance manager करते हैं",
+   "language": "hi",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
+   "start": 32.6,
+   "time": "0:32",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "कटौती, हिस्से और Actions कॉलम",
+   "language": "hi",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
+   "start": 42.2,
+   "time": "0:42",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: pods_process_backout_refund",
+   "language": "hi",
+   "video": "FIN-033",
+   "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
+   "start": 86.8,
+   "time": "1:26",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "What the log is",
+   "language": "en",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "One record of money that went back",
+   "language": "en",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 19,
+   "time": "0:18",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Accountants and finance staff",
+   "language": "en",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 29.8,
+   "time": "0:29",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "Read the columns",
+   "language": "en",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 38.5,
+   "time": "0:38",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: finance_user_refunds_table",
+   "language": "en",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 75.8,
+   "time": "1:15",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "लॉग क्या है",
+   "language": "hi",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "वापस गए पैसे का एक रिकॉर्ड",
+   "language": "hi",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 20.1,
+   "time": "0:20",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "अकाउंटेंट और finance स्टाफ़",
+   "language": "hi",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 30.2,
+   "time": "0:30",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "कॉलम पढ़ें",
+   "language": "hi",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 39.8,
+   "time": "0:39",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  },
+  {
+   "topic": "MCP: finance_user_refunds_table",
+   "language": "hi",
+   "video": "FIN-034",
+   "title": "User Refund Logs",
+   "start": 76.3,
+   "time": "1:16",
+   "playlist": "F",
+   "playlist_name": "Cancellations and refunds"
+  }
+ ]
+}

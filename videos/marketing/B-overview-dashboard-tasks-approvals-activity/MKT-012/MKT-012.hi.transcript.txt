@@ -1,0 +1,21 @@
+Activity run drawer: steps, cost, retry और cancel
+MKT-012 · HI
+
+[0:05] यह क्या है
+Run drawer एक run का detail panel है। Activity की किसी भी row पर क्लिक कीजिए और यह किनारे से खुल जाता है।
+
+[0:23] यह क्यों है
+क्यों? Developer से logs माँगे बिना आप देख सकते हैं कि क्या गलत हुआ: हर step, उसे क्या दिया गया और उसने क्या लौटाया।
+
+[0:34] कौन इस्तेमाल करता है
+इसे failed या अटके run के बाद खोलिए, या सिर्फ़ यह देखने के लिए कि किसी agent ने क्या किया।
+
+[0:41] आप क्या कर सकते हैं
+ऊपर status, किसने शुरू किया, कब, और कितना समय लगा। फिर steps, हर एक का tool और उसका input और output, दूसरी services को की गई calls, और AI steps के लिए cost और tokens।
+Failed run अपना error और हर retry दिखाता है, और किसी दूसरे run से शुरू हुआ run अपने parent से जुड़ा होता है। नीचे के बटन failed run को retry करते हैं, confirm करने के बाद चल रहे run को cancel करते हैं, या इंतज़ार वाले run को approve या reject करते हैं।
+
+[1:16] MCP से कैसे करें
+MCP से पूछिए: run X खोलो, बताओ क्यों failed हुआ, और मेरे कहने पर retry करो। असिस्टेंट marketing_marketing_run पढ़ता है। Retry के लिए marketing_retry_marketing_run है, reason के साथ बदलाव। Cancel के लिए marketing_cancel_marketing_run है और उसे आपकी confirmation भी चाहिए।
+
+[1:39] समापन
+अगले वीडियो में Integrations: network app जोड़ें और connection test करें। धन्यवाद।

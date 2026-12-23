@@ -1,0 +1,56 @@
+{
+  "id": "MKT-011",
+  "lang": "en",
+  "duration": 98.15,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.43,
+      "text": "Activity is the record of everything Marketing ran, newest first: posts that went out, accounts that synced, leads that were searched and agents that worked."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.09,
+      "end": 26.47,
+      "text": "Why? It answers two questions quickly: who or what did this, and did it work. Nothing here is hidden from you."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.13,
+      "end": 31.55,
+      "text": "Managers and tech minded editors use it when something looks wrong."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.2,
+      "end": 50.65,
+      "text": "Search runs by name, or narrow the list from the column menus: type, such as social post, sync, inbox reply, reel, lead search, outreach, agent, campaign or pod promotion; status; who ran it; and who started it, a person or the schedule."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 51.31,
+      "end": 69.13,
+      "text": "The legend explains each status. Failed and Partly done need a look, Needs approval waits on a person. The icons above the table switch between the table and a board, download the list and refresh it. Open any row to see its steps."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 69.79,
+      "end": 85.9,
+      "text": "With MCP, ask: show failed Marketing runs from this week grouped by type. The assistant reads marketing_marketing_runs_table with a status filter and marketing_marketing_run_summary for the counts. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 89.39,
+      "end": 97.25,
+      "text": "Next, Activity run drawer: steps, cost, retry and cancel. Thanks for watching."
+    }
+  ]
+}

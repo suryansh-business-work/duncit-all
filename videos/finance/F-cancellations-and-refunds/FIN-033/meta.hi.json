@@ -1,0 +1,155 @@
+{
+  "id": "FIN-033",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "कैंसलेशन और रिफंड"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "जब backout refund प्रोसेस होता है तो वह कैश, कॉइन और उस बुकिंग पर सदस्य के कमाए कॉइन के reversal में बँटता है। इस वीडियो में तीनों हिस्से, कटौती, और Actions कॉलम समझाए गए हैं जहाँ refund प्रोसेस होता है। लाइव पोर्टल पर कोई refund प्रोसेस नहीं किया गया।",
+  "covers": [
+    {
+      "topic": "Backout refund के तीन हिस्से",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "बाँटते क्यों हैं",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "प्रोसेस सिर्फ़ finance manager करते हैं",
+      "start": 32.6,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "कटौती, हिस्से और Actions कॉलम",
+      "start": 42.2,
+      "time": "0:42",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: pods_process_backout_refund",
+      "start": 86.8,
+      "time": "1:26",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 112.9,
+  "title": "Backout refund breakup: कैश, कॉइन और earn-revoke",
+  "description": "जब backout refund प्रोसेस होता है तो वह कैश, कॉइन और उस बुकिंग पर सदस्य के कमाए कॉइन के reversal में बँटता है। इस वीडियो में तीनों हिस्से, कटौती, और Actions कॉलम समझाए गए हैं जहाँ refund प्रोसेस होता है। लाइव पोर्टल पर कोई refund प्रोसेस नहीं किया गया।",
+  "labels": [
+    "Finance",
+    "backout",
+    "refund breakup",
+    "coins",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.55,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 32.34,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 41.88,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 86.55,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 107.23,
+      "time": "1:47",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_process_backout_refund",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Process the CASH part of backout refund <id>. Show the amount and wait for my yes.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-033.hi.1080p.mp4",
+    "FIN-033.hi.720p.mp4",
+    "FIN-033.hi.480p.mp4",
+    "FIN-033.hi.360p.mp4",
+    "FIN-033.hi.srt",
+    "FIN-033.hi.vtt",
+    "FIN-033.hi.transcript.txt",
+    "FIN-033.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-033.hi.1080p.mp4",
+      "bytes": 12812690
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-033.hi.720p.mp4",
+      "bytes": 6245673
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-033.hi.480p.mp4",
+      "bytes": 3561743
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-033.hi.360p.mp4",
+      "bytes": 2318410
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No backout on production is waiting for its refund (all Spot Filled requests are already Processed), so the Refund breakup dialog never appeared and could not be shown. It is explained by voice using the detail page of a processed refund. Record on staging with a Spot Filled, unprocessed request if the dialog must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:51:21.267Z",
+  "playlist_dir": "F-cancellations-and-refunds"
+}

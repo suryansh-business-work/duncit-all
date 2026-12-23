@@ -1,0 +1,167 @@
+{
+  "id": "SUP-038",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "ऑटोमेशन और रिपोर्टिंग"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Mail Automation जुड़े mailbox में आए email को ticket में बदलता है, acknowledgement के साथ। आप देखेंगे कि state, queue और promised time वाली mailbox table, और हर thread का reply status दिखाती Recently answered list कैसे काम करती हैं।",
+  "covers": [
+    {
+      "topic": "Mailbox table: state, queue, time, writer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: no mail waits unseen",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: Support manager; Tech portal connects the mailbox",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "State, queue, promised time, reply writer",
+      "start": 36.1,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "Recently answered threads and their reply status",
+      "start": 55.1,
+      "time": "0:55",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: communications_mail_automation_accounts, communications_mail_automation_threads",
+      "start": 71.5,
+      "time": "1:11",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 91.6,
+  "title": "Mail Automation: mailboxes और recent threads",
+  "description": "Mail Automation जुड़े mailbox में आए email को ticket में बदलता है, acknowledgement के साथ। आप देखेंगे कि state, queue और promised time वाली mailbox table, और हर thread का reply status दिखाती Recently answered list कैसे काम करती हैं।",
+  "labels": [
+    "Support",
+    "mail automation",
+    "mailbox",
+    "tickets",
+    "threads"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.93,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29.04,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 35.77,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 71.24,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 86.71,
+      "time": "1:26",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "communications_mail_automation_accounts",
+      "mode": "R"
+    },
+    {
+      "name": "communications_mail_automation_threads",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List mailboxes and the last 20 threads with reply status.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-038.hi.1080p.mp4",
+    "SUP-038.hi.720p.mp4",
+    "SUP-038.hi.480p.mp4",
+    "SUP-038.hi.360p.mp4",
+    "SUP-038.hi.srt",
+    "SUP-038.hi.vtt",
+    "SUP-038.hi.transcript.txt",
+    "SUP-038.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-038.hi.1080p.mp4",
+      "bytes": 10978714
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-038.hi.720p.mp4",
+      "bytes": 5148203
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-038.hi.480p.mp4",
+      "bytes": 2936971
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-038.hi.360p.mp4",
+      "bytes": 1896841
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s05#0 zoom: not found: {\"text\":\"Recently answered\",\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:35:09.698Z",
+  "playlist_dir": "G-automation-and-reporting",
+  "needs_decision": "Both production mailboxes are paused, so no live automation is shown. Mailbox addresses and sender emails are blurred, and no setting was saved."
+}

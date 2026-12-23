@@ -1,0 +1,17 @@
+Venue Cancel और Host Cancel
+
+दो व्यू कैंसलेशन को कारण के हिसाब से बाँटते हैं। Host Cancel में वे pods हैं जो host ने रद्द किए, जहाँ हर सफल पेमेंट cancel के समय रिफंड हो जाता है। Venue Cancel में वे pods हैं जो इसलिए ख़त्म हुए कि venue ने मना किया, जहाँ attendee refunds हमेशा शून्य होने चाहिए। इस वीडियो में दोनों और हर पंक्ति में क्या जाँचना है समझाया गया है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:39 आप क्या कर सकते हैं
+1:35 MCP से कैसे करें
+1:50 समापन
+
+MCP tools: finance_pod_cancellations (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show host-cancelled pods this month with refund status."
+
+#Duncit #Finance #hostcancel #venuecancel #refunds #MCP

@@ -1,0 +1,154 @@
+{
+  "id": "FIN-040",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out: विदड्रॉल, बैंक चेक, सेंड मनी, पेरोल"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Withdrawal Logs विड्रॉअल पर हर decision और payment step दर्ज करता है: किसने क्या किया, क्या और क्यों अप्रूव हुआ, और Razorpay ने क्या बताया। एंट्री बदली या हटाई नहीं जा सकतीं। इस वीडियो में हर कॉलम समझाया गया है। आज production पर लॉग ख़ाली है, क्योंकि अभी तक कोई विड्रॉअल गतिविधि दर्ज नहीं हुई।",
+  "covers": [
+    {
+      "topic": "लॉग क्या रखता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "ऑडिट लॉग क्यों",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance और ऑडिटर",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "कॉलम",
+      "start": 35.9,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_payout_audit_table",
+      "start": 70.6,
+      "time": "1:10",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 93.27,
+  "title": "Withdrawal Logs",
+  "description": "Withdrawal Logs विड्रॉअल पर हर decision और payment step दर्ज करता है: किसने क्या किया, क्या और क्यों अप्रूव हुआ, और Razorpay ने क्या बताया। एंट्री बदली या हटाई नहीं जा सकतीं। इस वीडियो में हर कॉलम समझाया गया है। आज production पर लॉग ख़ाली है, क्योंकि अभी तक कोई विड्रॉअल गतिविधि दर्ज नहीं हुई।",
+  "labels": [
+    "Finance",
+    "withdrawal logs",
+    "audit",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.22,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.82,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 35.56,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 70.34,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 85.72,
+      "time": "1:25",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payout_audit_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show who approved withdrawals this week and any partial approvals with the reason.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-040.hi.1080p.mp4",
+    "FIN-040.hi.720p.mp4",
+    "FIN-040.hi.480p.mp4",
+    "FIN-040.hi.360p.mp4",
+    "FIN-040.hi.srt",
+    "FIN-040.hi.vtt",
+    "FIN-040.hi.transcript.txt",
+    "FIN-040.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-040.hi.1080p.mp4",
+      "bytes": 9132192
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-040.hi.720p.mp4",
+      "bytes": 4553207
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-040.hi.480p.mp4",
+      "bytes": 2680200
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-040.hi.360p.mp4",
+      "bytes": 1769808
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The log is empty on production (no withdrawal activity has been recorded), so only the empty state and the column headers are shown. The rows are explained by voice.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:16:28.345Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

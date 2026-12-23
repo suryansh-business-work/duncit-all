@@ -1,0 +1,17 @@
+ईकॉम लीड जोड़ें
+
+New Ecomm Lead फ़ॉर्म, सेक्शन-दर-सेक्शन: 1. Basic Details, 2. Contact Details, 3. Products & Catalogue, 4. Tax & Online Presence, 5. Services Offered, 6. Photo, Tags & Custom Fields और 7. Internal Tracking। फ़ॉर्म ख़ाली दिखाया गया है; कुछ टाइप या बनाया नहीं गया। यह स्टोर सेलर फ़ॉर्म है, Partner Brand नहीं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:14 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+1:02 MCP से कैसे करें
+1:20 समापन
+
+MCP tools: crm_create_ecomm_lead (बदलाव), crm_update_ecomm_lead (बदलाव)
+सैंपल प्रॉम्प्ट: "Create an ecomm lead for a handmade candle brand."
+
+#Duncit #CRM #EcommLeads #form #catalogue #tax #onlinepresence #MCP

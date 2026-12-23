@@ -1,0 +1,56 @@
+{
+  "id": "CRM-026",
+  "lang": "hi",
+  "duration": 81.94,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.66,
+      "text": "Creators Leads में कंटेंट क्रिएटर और इन्फ़्लुएंसर हैं, साथ में वह प्लेटफ़ॉर्म जहाँ हर कोई मुख्य रूप से सक्रिय है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.33,
+      "end": 21.24,
+      "text": "क्रिएटर इवेंट होस्ट या प्रमोट कर सकते हैं, इसलिए मार्केटिंग और ऑनबोर्डिंग उन्हें एक सूची में रखते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.89,
+      "end": 27.15,
+      "text": "मार्केटिंग और ऑनबोर्डिंग के लोग, जो फ़ॉलोअर्स वाले क्रिएटर ढूँढ रहे हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.82,
+      "end": 41.76,
+      "text": "कॉलम हैं Creator, Quality Score, Primary platform, ईमेल, शहर, status, priority, असाइनी और follow-up। Primary platform, जैसे Instagram, का अपना फ़िल्टर है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.42,
+      "end": 56.81,
+      "text": "New Creator Lead ऐसा फ़ॉर्म खोलता है जिसमें Profile, Contact Details, Reach and Collaboration, Photo, Tags and Custom Fields, और Internal Tracking हैं। यहाँ हम बटन पर सिर्फ़ इशारा करते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 57.47,
+      "end": 75.25,
+      "text": "MCP से Instagram वाली creator leads माँगिए। असिस्टेंट उन्हें crm_creator_leads_table से पढ़ता है, crm_creator_lead से एक खोलता है, और crm_create_creator_lead नई जोड़ता है। वह आख़िरी tool लिखता है और कारण माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.91,
+      "end": 81.04,
+      "text": "अगले वीडियो में Community Leads। धन्यवाद।"
+    }
+  ]
+}

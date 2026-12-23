@@ -1,0 +1,56 @@
+{
+  "id": "SUP-037",
+  "lang": "hi",
+  "duration": 87.8,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.19,
+      "text": "What members can do सात switches का card है। हर एक app और mobile web में Learning की एक action जोड़ता या हटाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.84,
+      "end": 27.56,
+      "text": "ये चुनाव यहाँ होते हैं, code में नहीं। एक बंद करने पर वह app और mobile web में छिप जाता है, और server भी उसे मना कर देता है, इसलिए किसी दूसरे रास्ते से नहीं हो सकता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.21,
+      "end": 36.26,
+      "text": "Support manager तय करता है। Members इसे video के नीचे बटनों के आने या गायब होने के रूप में महसूस करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.91,
+      "end": 48.44,
+      "text": "Share with a tracked link, Save learnings, Helpful या not helpful, Comment, Report a video और See a video numbers यहाँ चालू हैं। Download the video बंद है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.1,
+      "end": 65.89,
+      "text": "Comment members को video के नीचे लिखने देता है, और Report a video उन्हें किसी video को flag करने देता है। Support portal में comment moderation की कोई screen नहीं है, जिसे MCP track में बताया गया है। मैं कोई switch नहीं छूता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.55,
+      "end": 81.53,
+      "text": "MCP में support tutorial settings बताता है कि कौन सी actions चालू हैं। Support update tutorial settings उन्हें बदलता है, और यह हर member पर असर डालता है, इसलिए असिस्टेंट पहले चैट में आपसे पूछता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 83.2,
+      "end": 85.3,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

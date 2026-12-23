@@ -1,0 +1,173 @@
+{
+  "id": "MKT-012",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "Open one run from Activity to read its detail: every step with the tool it used, calls to other services, AI cost and tokens, errors and retries, and the parent run. Retry, Cancel and Approve or Reject sit in the drawer.",
+  "covers": [
+    {
+      "topic": "What the run drawer is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: debug a failure without logs",
+      "start": 26,
+      "time": "0:25",
+      "seg": "s02"
+    },
+    {
+      "topic": "When: after a failed or stuck run",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s03"
+    },
+    {
+      "topic": "Steps, services called, cost and tokens",
+      "start": 41.5,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "Errors, retries, parent run; Retry, Cancel, Approve",
+      "start": 57.2,
+      "time": "0:57",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: marketing_marketing_run, retry (write), cancel (confirm)",
+      "start": 73.4,
+      "time": "1:13",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 104.73,
+  "title": "Activity run drawer: steps, cost, retry and cancel",
+  "description": "Open one run from Activity to read its detail: every step with the tool it used, calls to other services, AI cost and tokens, errors and retries, and the parent run. Retry, Cancel and Approve or Reject sit in the drawer.",
+  "labels": [
+    "Marketing",
+    "activity",
+    "run drawer",
+    "retry",
+    "debugging"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 25.67,
+      "time": "0:25",
+      "title": "Why it exists"
+    },
+    {
+      "start": 35.5,
+      "time": "0:35",
+      "title": "Who uses it"
+    },
+    {
+      "start": 41.25,
+      "time": "0:41",
+      "title": "What you can do"
+    },
+    {
+      "start": 73.12,
+      "time": "1:13",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 96.71,
+      "time": "1:36",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_marketing_run",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_retry_marketing_run",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_cancel_marketing_run",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Open run X, explain why it failed, and retry it once I say so.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-012.en.1080p.mp4",
+    "MKT-012.en.720p.mp4",
+    "MKT-012.en.480p.mp4",
+    "MKT-012.en.360p.mp4",
+    "MKT-012.en.srt",
+    "MKT-012.en.vtt",
+    "MKT-012.en.transcript.txt",
+    "MKT-012.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-012.en.1080p.mp4",
+      "bytes": 18766692
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-012.en.720p.mp4",
+      "bytes": 8373328
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-012.en.480p.mp4",
+      "bytes": 4482437
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-012.en.360p.mp4",
+      "bytes": 2785392
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s01#0 click: not found: {\"text\":\"Competitors\",\"nth\":0,\"exact\":false,\"within\":\"table\"}"
+    ]
+  },
+  "notes": [
+    "A completed run was opened (read-only); Retry, Cancel, Approve and Reject were explained, not pressed."
+  ],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:06:01.226Z",
+  "playlist_dir": "B-overview-dashboard-tasks-approvals-activity"
+}

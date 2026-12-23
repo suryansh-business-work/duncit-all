@@ -1,0 +1,175 @@
+{
+  "id": "MKT-021",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Social accounts and integrations"
+  },
+  "order": 9,
+  "language": "en",
+  "summary": "Social Accounts › Social Intelligence: look up a public Instagram business or creator profile, the connection health of the accounts it reads through with requests and budget, and the settings for posts read, reuse window, hourly cap and engagement flag.",
+  "covers": [
+    {
+      "topic": "What Social Intelligence is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: judge a creator or venue with evidence",
+      "start": 15.9,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: marketing and CRM staff",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "Look up a profile",
+      "start": 32.6,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Connection health and settings",
+      "start": 52.4,
+      "time": "0:52",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: profile intelligence, health and settings",
+      "start": 73.3,
+      "time": "1:13",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 104.23,
+  "title": "Social Intelligence: look up a public profile",
+  "description": "Social Accounts › Social Intelligence: look up a public Instagram business or creator profile, the connection health of the accounts it reads through with requests and budget, and the settings for posts read, reuse window, hourly cap and engagement flag.",
+  "labels": [
+    "Marketing",
+    "social intelligence",
+    "Instagram",
+    "profile research",
+    "business discovery"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.63,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26.97,
+      "time": "0:26",
+      "title": "Who uses it"
+    },
+    {
+      "start": 32.26,
+      "time": "0:32",
+      "title": "What you can do"
+    },
+    {
+      "start": 73.03,
+      "time": "1:13",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 97.25,
+      "time": "1:37",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "get_social_profile_intelligence",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_marketing_social_intel_health",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_marketing_social_intel_settings",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_save_marketing_social_intel_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Research a public business handle: recent posts, events, engagement.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-021.en.1080p.mp4",
+    "MKT-021.en.720p.mp4",
+    "MKT-021.en.480p.mp4",
+    "MKT-021.en.360p.mp4",
+    "MKT-021.en.srt",
+    "MKT-021.en.vtt",
+    "MKT-021.en.transcript.txt",
+    "MKT-021.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-021.en.1080p.mp4",
+      "bytes": 23111866
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-021.en.720p.mp4",
+      "bytes": 9796305
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-021.en.480p.mp4",
+      "bytes": 5178214
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-021.en.360p.mp4",
+      "bytes": 3210136
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "A profile Look up reads a third party's Instagram profile and can spend a request from the hourly budget, so no lookup was run on production: the video shows the form, connection health and settings, and explains the findings. Record a lookup of a consenting business handle if wanted.",
+  "validation": {
+    "ok": false,
+    "errors": [
+      "srt cue 23 has a line over 42 chars"
+    ]
+  },
+  "generated_at": "2026-12-23T02:52:51.811Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

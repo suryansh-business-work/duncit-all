@@ -1,0 +1,56 @@
+{
+  "id": "SUP-040",
+  "lang": "hi",
+  "duration": 90.53,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.22,
+      "text": "तीसरे चरण का नाम Ticket and action time है। यह तय करता है कि email किस तरह का ticket खोलेगा, और भेजने वाले को कितने समय की उम्मीद बताई जाएगी।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.87,
+      "end": 28.32,
+      "text": "Ticket type mail को सही queue में भेजता है। Promised time एक वादा है, जो acknowledgement में लिखा जाता है, ताकि member को पता रहे कि जवाब कब मिलेगा।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.98,
+      "end": 35.04,
+      "text": "यह Support manager तय करता है, क्योंकि यह टीम को जवाब के समय के लिए बाँध देता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.7,
+      "end": 53.96,
+      "text": "Support, Grievance या Report a problem चुनिए। फिर सबसे कम और सबसे ज़्यादा घंटे तय कीजिए, एक से सात सौ बीस के बीच। सबसे कम घंटे सबसे ज़्यादा से ऊपर नहीं हो सकते। Wizard वह वाक्य लिख देता है जो member पढ़ेगा।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 54.62,
+      "end": 67.18,
+      "text": "Save सिर्फ़ यहीं, आखिरी चरण पर, दिखता है, इसलिए rule कभी आधा बना सेव नहीं हो सकता। मैं Close दबाता हूँ और rule को जैसा था वैसा छोड़ देता हूँ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 70.05,
+      "end": 84.27,
+      "text": "MCP में communications update mail automation rule ticket type और घंटे तय करता है। यह असली mail के संभालने का तरीका बदलता है, इसलिए reason चाहिए, और असिस्टेंट पहले चैट में आपसे पूछता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 85.93,
+      "end": 88.02,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

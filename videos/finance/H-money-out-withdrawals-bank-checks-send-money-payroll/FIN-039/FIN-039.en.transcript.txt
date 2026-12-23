@@ -1,0 +1,20 @@
+Payout status: refresh, retry and reject
+FIN-039 · EN
+
+[0:05] What it is
+After a withdrawal is approved, a payout is created and sent to the bank. Three columns follow it: Payment, Razorpay payout, and Bank reference.
+
+[0:17] Why it exists
+Why does it exist? A payout can fail at the bank, for example for a wrong account. Finance has to see it, and fix it, so that the person is paid.
+
+[0:29] Who uses it
+Finance managers use the row actions. Analysts see the statuses only.
+
+[0:36] What you can do
+The Payment column says what stage the payout is at, such as Processing, Paid or Failed. Razorpay payout is the reference of the transfer, and Bank reference is the number the bank returns, which the person can quote to their bank. For a payout that is stuck or failed, row actions let you Refresh the status from Razorpay, Retry the payout once the cause is fixed, or Reject it so that the money returns to the wallet. This pod has only one request, and it is Paid, so no action appears. Also remember that payouts only work once RazorpayX is set up in the Tech portal.
+
+[1:16] Do it with MCP
+The MCP way: ask Claude which withdrawal payouts failed this week, and to retry nothing until you confirm. It reads with finance_pod_withdrawals_table. The retry, finance_retry_withdrawal_payout, is a write and needs your yes.
+
+[1:36] Outro
+Next, Withdrawal Logs. Thanks for watching.

@@ -1,0 +1,160 @@
+{
+  "id": "FIN-022",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Payments"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "After the money arrives, the system runs steps: record the payment, issue the invoice, count the coupon, spend coins, send the receipt. This video shows the artifacts table, the Pod, Products and Gift card tabs, the pipeline steps timeline and how a failed step could be retried. No step needed a retry on this payment and nothing was retried.",
+  "covers": [
+    {
+      "topic": "The steps after the money arrives",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Find the broken step without engineers",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who repairs steps",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Artifacts, tabs and the timeline",
+      "start": 38,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_payment_detail",
+      "start": 92.1,
+      "time": "1:32",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 118.3,
+  "title": "Payment Detail: steps, artifacts and retry",
+  "description": "After the money arrives, the system runs steps: record the payment, issue the invoice, count the coupon, spend coins, send the receipt. This video shows the artifacts table, the Pod, Products and Gift card tabs, the pipeline steps timeline and how a failed step could be retried. No step needed a retry on this payment and nothing was retried.",
+  "labels": [
+    "Finance",
+    "payment detail",
+    "pipeline steps",
+    "retry",
+    "artifacts",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.05,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.76,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.67,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 91.78,
+      "time": "1:31",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 110.35,
+      "time": "1:50",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payment_detail",
+      "mode": "R"
+    },
+    {
+      "name": "finance_retry_payment_steps",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Which steps failed on payment <id>? Do not retry yet.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-022.en.1080p.mp4",
+    "FIN-022.en.720p.mp4",
+    "FIN-022.en.480p.mp4",
+    "FIN-022.en.360p.mp4",
+    "FIN-022.en.srt",
+    "FIN-022.en.vtt",
+    "FIN-022.en.transcript.txt",
+    "FIN-022.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-022.en.1080p.mp4",
+      "bytes": 13725900
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-022.en.720p.mp4",
+      "bytes": 6446001
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-022.en.480p.mp4",
+      "bytes": 3635932
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-022.en.360p.mp4",
+      "bytes": 2392078
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No payment on production has a failed step right now, so the Retry and Retry all buttons never appeared and could not be shown. They are explained by voice. Record on staging with a payment that has a failed step if the buttons must appear.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:50:48.836Z",
+  "playlist_dir": "D-payments"
+}

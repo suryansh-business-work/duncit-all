@@ -1,0 +1,17 @@
+कम्युनिटी लीड: सूची और फॉर्म
+
+Community Leads सूची, उसका Community type कॉलम और फ़िल्टर, टूलबार, और New Community Lead फ़ॉर्म के सेक्शन (Profile, Contact Details, Size & Meetups, Photo/Tags/Custom Fields, Internal Tracking)। नाम, ईमेल और ओनर धुंधले हैं। कुछ बनाया नहीं गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+0:55 MCP से कैसे करें
+1:15 समापन
+
+MCP tools: crm_community_leads_table (सिर्फ़ पढ़ना), crm_community_lead (सिर्फ़ पढ़ना), crm_create_community_lead (बदलाव)
+सैंपल प्रॉम्प्ट: "List community leads of type running clubs."
+
+#Duncit #CRM #CommunityLeads #clubs #communitytype #MCP

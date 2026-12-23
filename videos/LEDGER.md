@@ -1,4 +1,4 @@
-# Video ledger
+auto-checks pass; frames reviewed, PII blurred | toolbar only pointed at; form not opened; 2 narration-anchor step warnings; crm_community_leads_table verified live |auto-checks pass; frames reviewed, names/emails/phones blurred | toolbar only pointed at; form not opened; 2 narration-anchor step warnings (steps fire at segment start); crm_creator_leads_table verified live |auto-checks pass; frames reviewed, form shown empty | nothing typed or saved |auto-checks pass; frames reviewed, list empty on production (no data on screen) | toolbar only pointed at; MCP tools crm_ecomm_leads_table verified live |# Video ledger
 
 Updated by the video pipeline after every video. Columns: ID, English, Hindi, renditions (1080/720/480/360), QA, note.
 
@@ -16,10 +16,16 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | CRM-010 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, re-recorded (grid no longer scrolls sideways), no PII |  |
 | CRM-011 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, no PII |  |
 | CRM-012 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, no PII |  |
-| CRM-013 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| CRM-013 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, PII blurred or absent | MCP tool crm_venue_leads and crm_venue_leads_table both exist |
 | CRM-014 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, names blurred, no PII | panel opened, Find leads not pressed (location/quota); MCP argument shape unverified |
-| CRM-016 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
-| CRM-023 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| CRM-016 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, PII blurred or absent | forms shown empty; field errors described only |
+| CRM-017 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, PII blurred or absent | forms shown empty; section names as on live form |
+| CRM-022 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, PII blurred or absent | toolbar buttons only pointed at |
+| CRM-023 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, PII blurred or absent | form shown empty |
+| CRM-024 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, list empty on production (no data on screen) | toolbar only pointed at; MCP tool crm_ecomm_leads_table verified live |
+| CRM-025 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, form shown empty | nothing typed or saved |
+| CRM-026 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, names/emails/phones blurred | toolbar only pointed at; form not opened; 2 narration-anchor step warnings (steps fire at segment start); crm_creator_leads_table verified live |
+| CRM-027 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, PII blurred | toolbar only pointed at; form not opened; 2 narration-anchor step warnings; crm_community_leads_table verified live |
 | FIN-001 | done | done | 4/4 of 4 | auto-checks pass; frames reviewed, PII blurred in page | live prod read-only; re-rendered after render-port clash (own render copy, ports 9531/9535); analyst view + Loyalty redirect in voice only; findings FIN-B01, FIN-B02 |
 | FIN-006 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only; renditions rebuilt after lock fix |
 | FIN-007 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only; sensitive money tiles blurred; finding FIN-B03/FIN-S01 |
@@ -35,7 +41,27 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | FIN-017 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Change Cycle form was not opened on production: the safe way to open it is a click on a real person row, which shows that person on screen. The form fields and the logged reason are explained by voice; the table and the row click target are shown blurred. Record on staging with a test user if the form must be shown.; live prod read-only; form not saved |
 | FIN-018 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only |
 | FIN-019 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Export PDF and the invoice download were only pointed at, not pressed, on production: both create a file that contains customer details and GSTIN. The PDF and invoice contents are described by voice. Record on staging if the file itself must be shown.; live prod read-only; Export PDF not pressed |
+| FIN-020 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Refund action returns real money, so it was not opened or pressed on production and the confirmation dialog is explained by voice only. Record on staging (Razorpay test mode) if the dialog must be shown.; live prod read-only; Refund never pressed |
 | FIN-021 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only; refunded Pod Shop payment used as example; IDs and names blurred |
+| FIN-022 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: No payment on production has a failed step right now, so the Retry and Retry all buttons never appeared and could not be shown. They are explained by voice. Record on staging with a payment that has a failed step if the buttons must appear.; live prod read-only |
+| FIN-023 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Refund to source button only appears for pending or failed refund entries; this production payment is fully refunded, so the button and its note dialog could not be shown and are explained by voice. Record on staging with a payment that has a pending or failed refund if they must be shown.; live prod read-only |
+| FIN-024 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only |
+| FIN-025 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only; typed the admin own booking ref; blurred |
+| FIN-026 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only |
+| FIN-027 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Get AI recommendation was not pressed on production because it spends AI usage; the card is shown in its "No recommendation yet" state and the Refund / Do not refund / Needs review outcomes and the stale flag are explained by voice.; live prod read-only; Get AI recommendation never pressed |
+| FIN-028 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Re-verify calls Razorpay and was not pressed on production. No case on production has buyer evidence or a completed verification, so those blocks are shown in their empty state and a filled verification is explained by voice.; live prod read-only; Re-verify never pressed |
+| FIN-029 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Refund, Review and Not refundable change real money or the case record, so none was pressed or opened on production. The preview, the note rules and the confirmation are explained by voice. Record on staging with a green case if they must be shown.; live prod read-only; no decision button pressed |
+| FIN-031 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only; names blurred |
+| FIN-032 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only; names blurred |
+| FIN-033 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: No backout on production is waiting for its refund (all Spot Filled requests are already Processed), so the Refund breakup dialog never appeared and could not be shown. It is explained by voice using the detail page of a processed refund. Record on staging with a Spot Filled, unprocessed request if the dialog must be shown.; live prod read-only; refund breakup dialog not available on prod |
+| FIN-034 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only; names and ids blurred |
+| FIN-035 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only; names blurred |
+| FIN-036 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only; names blurred |
+| FIN-037 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | live prod read-only; names and bank details blurred |
+| FIN-038 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: No withdrawal on production is waiting for a decision (the only request is already Approved and Paid), so the decision dialog never appeared. It is explained by voice. Record on staging with a pending request if the dialog must be shown.; live prod read-only; no pending withdrawal to decide |
+| FIN-039 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: No payout on production is pending or failed (payouts are not set up and the only one is Paid), so the Refresh, Retry and Reject row actions never appeared. They are explained by voice. Record on staging with a failed payout if they must be shown.; live prod read-only; no failed payout to retry |
+| FIN-040 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The log is empty on production (no withdrawal activity has been recorded), so only the empty state and the column headers are shown. The rows are explained by voice.; live prod read-only; log empty on prod |
+| FIN-041 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Save buttons were only pointed at, never pressed, because each one changes the rule for real partners on production. Record on staging if a saved change must be shown.; live prod read-only; Save never pressed |
 | MKT-001 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | MKT-002 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: No MARKETING_EDITOR login was available; the editor sidebar is explained over the manager sidebar (the items an editor loses are highlighted), not shown side by side. Record again with an editor account if a side-by-side view is wanted. |
 | MKT-003 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Claude / ChatGPT side (adding the connector, the OAuth consent screen, the chat itself) is outside the portal and was not recorded; the video shows the portal screens the tools read, and the MCP card shows a sample result. Record the chat side separately if wanted. |
@@ -44,6 +70,22 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | MKT-006 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The Claude / ChatGPT side (adding the connector, the OAuth consent screen, the chat itself) is outside the portal and was not recorded; the video shows the portal screens the tools read, and the MCP card shows a sample result. Record the chat side separately if wanted. |
 | MKT-007 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | MKT-008 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| MKT-009 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| MKT-010 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| MKT-011 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| MKT-012 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| MKT-013 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The app ID / secret form, Test connection and the redirect and webhook URL fields sit behind a one-time code emailed to the root admin (Send code). Pressing it sends an email and opens production secrets, so it was not pressed: the video explains the form over the tabs and the gate. Record the form on staging with throwaway keys if wanted. |
+| MKT-014 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The OAuth consent screens and the account picker that follows them only appear during a real connect, which would change production accounts. Not recorded: the video opens the Connect another menu (safe) and closes it, and explains the picker. Record the picker on staging with a test Page if wanted. |
+| MKT-015 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| MKT-016 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| MKT-017 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| MKT-018 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| MKT-019 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| MKT-020 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| MKT-021 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: A profile Look up reads a third party's Instagram profile and can spend a request from the hourly budget, so no lookup was run on production: the video shows the form, connection health and settings, and explains the findings. Record a lookup of a consenting business handle if wanted. |
+| MKT-022 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: A hashtag search spends one of the 30 weekly unique hashtags Instagram allows the account, so no search was run on production: the video shows the form and explains top and recent posts. Mentions rows, if any, are blurred (Who, What they wrote). |
+| MKT-023 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| MKT-024 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | PAR-001 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | PAR-002 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | PAR-003 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
@@ -54,6 +96,11 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | PAR-008 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
 | SUP-001 | done | done | 4/4 of 4 | auto-checks pass; EN and HI frames reviewed after re-record: staff email blurred on login help line, Profile page and sidebar | needs_decision: sign-in itself is not recorded (the click would open the security gate); the Support access-denied screen is shown with a second account that has no Support role. |
 | SUP-002 | done | done | 4/4 of 4 | auto-checks pass; EN frames reviewed, no PII, no foreign content |  |
+| SUP-003 | done | done | 4/4 of 4 | QA auto-checks pass; MCP portal Guide/Connect pages; needs_decision: Claude/ChatGPT consent screens not recorded |  |
+| SUP-004 | done | done | 4/4 of 4 | EN frames reviewed; MCP Tools table with risk and confirm columns, no personal data |  |
+| SUP-005 | done | done | 4/4 of 4 | QA auto-checks pass; flagship prompt shown in overlay with sample result card (no live AI answer recorded) |  |
+| SUP-006 | done | done | 4/4 of 4 | QA auto-checks pass; flagship prompt shown in overlay with sample result card (no live AI answer recorded) |  |
+| SUP-007 | done | done | 4/4 of 4 | QA auto-checks pass; MCP only video, Person/Reason columns blurred |  |
 | SUP-008 | done | done | 4/4 of 4 | auto-checks pass; EN frames reviewed (names, phones blurred; MCP card shows prompt and tool) | needs_decision: Live refresh and the new-alert beep were not recorded: production has no Active SOS and raising a test SOS would alert real staff. Described in the narration only. |
 | SUP-009 | done | done | 4/4 of 4 | EN+HI re-recorded without step warnings; names/phones blurred; needs_decision: SOS acknowledge/resolve not recorded (no active SOS) |  |
 | SUP-010 | done | done | 4/4 of 4 | EN+HI frames reviewed; names, phones, descriptions blurred; needs_decision: callback close/reopen not recorded (no pending callbacks) |  |
@@ -61,10 +108,27 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | SUP-012 | done | done | 4/4 of 4 | EN+HI frames reviewed; subjects and users blurred, ticket ids visible |  |
 | SUP-013 | done | done | 4/4 of 4 | EN frames reviewed; empty New Ticket dialog, nothing typed or created; needs_decision: ticket creation not submitted (would write) |  |
 | SUP-014 | done | done | 4/4 of 4 | EN+HI frames reviewed after 2 re-records; email, phone, city and user id blurred; needs_decision: none |  |
+| SUP-015 | done | done | 4/4 of 4 | EN frames reviewed; closed ticket so no composer visible; contact details blurred; needs_decision: reply not sent (write; composer hidden on closed tickets) |  |
 | SUP-016 | done | done | 4/4 of 4 | EN+HI frames reviewed after re-record; contact details blurred; needs_decision: status/priority change and re-open not performed (read-only) |  |
 | SUP-017 | done | done | 4/4 of 4 | EN+HI frames reviewed; contact details blurred; needs_decision: download/email transcript not clicked (outbound email) |  |
 | SUP-023 | done | done | 4/4 of 4 | EN frames reviewed; FAQ content only; needs_decision: New FAQ form opened, not saved |  |
 | SUP-024 | done | done | 4/4 of 4 | HI frames reviewed; FAQ content only; needs_decision: edit/hide/delete not performed (writes) |  |
 | SUP-025 | done | done | 4/4 of 4 | EN frames reviewed; FAQ content only, no personal data |  |
 | SUP-026 | done | done | 4/4 of 4 | EN frames reviewed; queue is empty on production (No submissions yet); needs_decision: re-record when a real submission exists to show Convert/Ignore |  |
-| SUP-027 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| SUP-027 | done | done | 4/4 of 4 | QA auto-checks pass; Learnings table content only; spot-checked |  |
+| SUP-028 | done | done | 4/4 of 4 | EN frames reviewed; Learnings titles only, no personal data; row menu opened, nothing clicked |  |
+| SUP-029 | done | done | 4/4 of 4 | EN frames spot-checked; empty New learning dialog; needs_decision: no file uploaded (write) |  |
+| SUP-030 | done | done | 4/4 of 4 | EN frames reviewed; empty form, nothing saved; needs_decision: Save not clicked |  |
+| SUP-031 | done | done | 4/4 of 4 | QA auto-checks pass; Learnings dialog only; needs_decision: no audio file uploaded (write) |  |
+| SUP-032 | done | done | 4/4 of 4 | QA auto-checks pass; Learnings content only; needs_decision: edit/delete not performed (writes) |  |
+| SUP-033 | done | done | 4/4 of 4 | QA auto-checks pass; Learnings topics only; needs_decision: add/rename/delete topic not performed (writes) |  |
+| SUP-034 | done | done | 4/4 of 4 | QA auto-checks pass; Insights KPI cards, no personal data; spot-checked |  |
+| SUP-035 | done | done | 4/4 of 4 | QA auto-checks pass; Insights chart and table, no personal data |  |
+| SUP-036 | done | done | 4/4 of 4 | QA auto-checks pass; Learnings settings read-only; needs_decision: no setting changed or saved |  |
+| SUP-037 | done | done | 4/4 of 4 | QA auto-checks pass; member action switches shown, none toggled |  |
+| SUP-038 | done | done | 4/4 of 4 | EN frames reviewed; mailbox addresses blurred; 1 benign warning (Recently answered zoom, mailboxes paused so no threads); needs_decision: no recent threads on production |  |
+| SUP-039 | done | done | 4/4 of 4 | QA auto-checks pass; rule wizard opened, nothing saved; needs_decision: Save not clicked |  |
+| SUP-040 | done | done | 4/4 of 4 | QA auto-checks pass; wizard step 3, nothing saved; 1 benign warning (Save hover; button only on last step); needs_decision: rule not saved |  |
+| SUP-041 | done | done | 4/4 of 4 | QA auto-checks pass; reporter and report text blurred in list |  |
+| SUP-042 | done | done | 4/4 of 4 | EN frames reviewed; email, phone, user id blurred; test reporter name TC Policies visible (QA test account); needs_decision: status not changed (write) |  |
+| SUP-043 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Nothing was changed or saved: the form changes for every member on their next app open. Send test is only pointed at..  |

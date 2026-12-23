@@ -1,12 +1,13 @@
 # SUPPORT playlist C: Tickets
 
-5 of 6 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+6 of 6 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
 | SUP-012 | The Tickets list: filters, sort, search | Tickets list: filter, sort, search | 1:47 | 1:49 | The Tickets list is the queue of every written support request, whether it came from the app, the website, a mailbox or the store. You see the columns, the source chips, the four statuses, the priority order, search, filters and the column chooser. |
 | SUP-013 | Creating a ticket for a member | Member के लिए ticket बनाना | 1:27 | 1:32 | The New Ticket dialog lets an agent log a request that arrived by phone or in person. You see the subject, the category, the rich text description, the attachments and the AI helpers, and why the Create button stays disabled until the form is complete. |
 | SUP-014 | Ticket detail tour: info panel and user details | Ticket detail tour: info panel और user details | 1:49 | 1:51 | A tour of the ticket page: the header with priority and status, the chips and info panel, the Ticket raised by card with Verified chips and View in Admin, the conversation thread with day separators and system notes, and the member feedback panel. |
+| SUP-015 | Replying to a ticket: editor and attachments | Ticket का reply: editor और attachments | 1:32 | 1:36 | The reply box at the bottom of an open ticket is a rich text editor with attachments. You see how a reply is written and sent, what the Sent and Seen ticks mean, and what the page shows once a ticket is resolved or closed. |
 | SUP-016 | Ticket status and priority: resolve, close, re-open | Ticket status और priority: resolve, close, re-open | 1:41 | 1:43 | The status and priority boxes in the ticket header decide where a ticket stands and where it sits in the queue. You see the four statuses, the three priorities, the Resolve icon with its confirm dialog, Close from the resolved notice, and the Re-open icon. |
 | SUP-017 | Ticket transcript: download or email | Ticket transcript: download या email | 1:32 | 1:35 | The Export transcript menu turns a whole ticket conversation into a text file, a Word file or an email. You see where the menu is, what each choice does, and why the email choice needs care. |
 
@@ -34,6 +35,12 @@
 | View in Admin; thread, day separators, system notes | SUP-014 | 0:57 |
 | Member feedback panel; read-only notice | SUP-014 | 1:15 |
 | MCP: support_ticket, support_mark_ticket_read | SUP-014 | 1:28 |
+| Reply composer area at the bottom of a ticket | SUP-015 | 0:05 |
+| Why: a clear reply in the app and by email | SUP-015 | 0:18 |
+| Who writes replies | SUP-015 | 0:26 |
+| Write, attach, Send; Sent and Seen ticks | SUP-015 | 0:34 |
+| Resolved notice with Close; Closed is read only | SUP-015 | 0:52 |
+| MCP: support_ticket, support_reply_to_ticket | SUP-015 | 1:09 |
 | Priority and Status boxes, Resolve and Re-open icons | SUP-016 | 0:05 |
 | Why: status for everyone, priority for the queue order | SUP-016 | 0:18 |
 | Who changes status; re-open window | SUP-016 | 0:28 |
@@ -158,6 +165,42 @@ Shown where (EN):
 - 0:57 View in Admin; thread, day separators, system notes
 - 1:15 Member feedback panel; read-only notice
 - 1:28 MCP: support_ticket, support_mark_ticket_read
+
+### SUP-015: Replying to a ticket: editor and attachments
+
+Hindi title: Ticket का reply: editor और attachments
+
+Length: EN 1:32, HI 1:36. Tags: Support, tickets, reply, editor, attachments.
+
+The reply box at the bottom of an open ticket is a rich text editor with attachments. You see how a reply is written and sent, what the Sent and Seen ticks mean, and what the page shows once a ticket is resolved or closed.
+
+MCP tools: support_ticket (R), support_reply_to_ticket (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:17 Why it exists
+- 0:26 Who uses it
+- 0:34 What you can do
+- 1:09 Do it with MCP
+- 1:27 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:17 यह क्यों है
+- 0:28 कौन इस्तेमाल करता है
+- 0:36 आप क्या कर सकते हैं
+- 1:13 MCP से कैसे करें
+- 1:31 समापन
+
+Shown where (EN):
+- 0:05 Reply composer area at the bottom of a ticket
+- 0:18 Why: a clear reply in the app and by email
+- 0:26 Who writes replies
+- 0:34 Write, attach, Send; Sent and Seen ticks
+- 0:52 Resolved notice with Close; Closed is read only
+- 1:09 MCP: support_ticket, support_reply_to_ticket
 
 ### SUP-016: Ticket status and priority: resolve, close, re-open
 

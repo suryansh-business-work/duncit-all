@@ -1,0 +1,161 @@
+{
+  "id": "FIN-041",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out: विदड्रॉल, बैंक चेक, सेंड मनी, पेरोल"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Withdrawal Settings तय करता है कि हर पार्टनर role को विड्रॉअल डालने से पहले कितना न्यूनतम निकालने योग्य बैलेंस चाहिए: host, venue owner, e-commerce brand और club admin। हर role अलग सेव होता है। इस वीडियो में फ़ील्ड और यह नियम समझाया गया है कि बदलाव pending request पर असर नहीं डालता। कुछ सेव नहीं किया गया।",
+  "covers": [
+    {
+      "topic": "हर role की न्यूनतम सीमा",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "न्यूनतम सीमा क्यों",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance manager",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "एक बार में एक role",
+      "start": 38.8,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_withdrawal_minimums",
+      "start": 79,
+      "time": "1:19",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 104.33,
+  "title": "Withdrawal Settings: हर रोल का मिनिमम बैलेंस",
+  "description": "Withdrawal Settings तय करता है कि हर पार्टनर role को विड्रॉअल डालने से पहले कितना न्यूनतम निकालने योग्य बैलेंस चाहिए: host, venue owner, e-commerce brand और club admin। हर role अलग सेव होता है। इस वीडियो में फ़ील्ड और यह नियम समझाया गया है कि बदलाव pending request पर असर नहीं डालता। कुछ सेव नहीं किया गया।",
+  "labels": [
+    "Finance",
+    "withdrawal settings",
+    "minimum balance",
+    "roles",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.58,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 32.59,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.52,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 78.72,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 97.48,
+      "time": "1:37",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_withdrawal_minimums",
+      "mode": "R"
+    },
+    {
+      "name": "finance_update_withdrawal_minimums",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "What is the minimum withdrawal for each role right now?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-041.hi.1080p.mp4",
+    "FIN-041.hi.720p.mp4",
+    "FIN-041.hi.480p.mp4",
+    "FIN-041.hi.360p.mp4",
+    "FIN-041.hi.srt",
+    "FIN-041.hi.vtt",
+    "FIN-041.hi.transcript.txt",
+    "FIN-041.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-041.hi.1080p.mp4",
+      "bytes": 12307504
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-041.hi.720p.mp4",
+      "bytes": 5950644
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-041.hi.480p.mp4",
+      "bytes": 3362855
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-041.hi.360p.mp4",
+      "bytes": 2158076
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#2: anchor \"संख्या का मतलब\" not found in the hi narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "The Save buttons were only pointed at, never pressed, because each one changes the rule for real partners on production. Record on staging if a saved change must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:27:32.961Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

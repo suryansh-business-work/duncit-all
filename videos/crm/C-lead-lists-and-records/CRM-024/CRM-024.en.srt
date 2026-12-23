@@ -1,0 +1,93 @@
+1
+00:00:05,851 --> 00:00:11,013
+Ecomm Leads is the list of product sellers
+the e-commerce store wants to bring in.
+
+2
+00:00:11,614 --> 00:00:14,994
+These are store sellers,
+not Partner Brand leads,
+
+3
+00:00:15,013 --> 00:00:16,664
+and the two are never mixed.
+
+4
+00:00:17,458 --> 00:00:21,326
+The store needs sellers,
+so their pipeline has its own list,
+
+5
+00:00:21,346 --> 00:00:23,533
+apart from venues and hosts.
+
+6
+00:00:24,325 --> 00:00:27,825
+Store onboarding people recruiting product
+sellers.
+
+7
+00:00:28,618 --> 00:00:32,098
+The columns are Seller,
+Quality Score, Devices,
+
+8
+00:00:32,118 --> 00:00:37,198
+Last activity, Brand, email,
+city, status, priority,
+
+9
+00:00:37,218 --> 00:00:38,943
+assignee and follow-up.
+
+10
+00:00:39,606 --> 00:00:41,756
+Brand is the seller's brand name.
+
+11
+00:00:42,456 --> 00:00:44,756
+Each column has a filter icon.
+
+12
+00:00:45,558 --> 00:00:50,601
+Manage Services edits the catalogue of
+services, and New Ecomm Lead adds a
+
+13
+00:00:50,621 --> 00:00:51,521
+seller.
+
+14
+00:00:51,996 --> 00:00:54,721
+There is no AI fill or Excel here.
+
+15
+00:00:55,383 --> 00:01:00,108
+Right now the list is empty,
+so it says: No ecomm leads yet.
+
+16
+00:01:00,907 --> 00:01:05,045
+With MCP, ask for ecomm leads by brand in
+Mumbai.
+
+17
+00:01:05,707 --> 00:01:10,462
+The assistant reads the list with
+crm_ecomm_leads_table and opens one with
+
+18
+00:01:10,482 --> 00:01:11,382
+crm_ecomm_lead.
+
+19
+00:01:12,745 --> 00:01:14,194
+Both only read.
+
+20
+00:01:15,987 --> 00:01:18,625
+Next, how to add an ecomm lead.
+
+21
+00:01:19,300 --> 00:01:20,737
+Thanks for watching.

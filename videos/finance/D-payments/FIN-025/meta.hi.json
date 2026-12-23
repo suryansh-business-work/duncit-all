@@ -1,0 +1,158 @@
+{
+  "id": "FIN-025",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पेमेंट्स"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "Payment Trace एक रेफ़रेंस को पूरे सिस्टम में फ़ॉलो करता है। Duncit रेफ़रेंस, इनवॉइस नंबर या Razorpay का payment, order या refund ID पेस्ट कीजिए, और यह दिखाता है कि वह ID किन पेमेंट का है और किन लॉग में आती है। इस वीडियो में समझाया गया है कि क्या पेस्ट करें, exact-match नियम क्या है और नतीजा कैसे पढ़ें। सभी ID और ख़रीदार की जानकारी ब्लर हैं।",
+  "covers": [
+    {
+      "topic": "Payment Trace क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "हर ID के लिए एक ही सर्च",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "इसे कौन इस्तेमाल करता है",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "ID पेस्ट करें और नतीजा पढ़ें",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_payment_trace",
+      "start": 75.7,
+      "time": "1:15",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 99.6,
+  "title": "Payment Trace: किसी भी ID से पेमेंट ढूँढें",
+  "description": "Payment Trace एक रेफ़रेंस को पूरे सिस्टम में फ़ॉलो करता है। Duncit रेफ़रेंस, इनवॉइस नंबर या Razorpay का payment, order या refund ID पेस्ट कीजिए, और यह दिखाता है कि वह ID किन पेमेंट का है और किन लॉग में आती है। इस वीडियो में समझाया गया है कि क्या पेस्ट करें, exact-match नियम क्या है और नतीजा कैसे पढ़ें। सभी ID और ख़रीदार की जानकारी ब्लर हैं।",
+  "labels": [
+    "Finance",
+    "payment trace",
+    "search",
+    "razorpay id",
+    "support",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.6,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.46,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 36.34,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.4,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 92.86,
+      "time": "1:32",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payment_trace",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Trace reference <Razorpay payment id> and summarise steps, webhooks and refunds.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-025.hi.1080p.mp4",
+    "FIN-025.hi.720p.mp4",
+    "FIN-025.hi.480p.mp4",
+    "FIN-025.hi.360p.mp4",
+    "FIN-025.hi.srt",
+    "FIN-025.hi.vtt",
+    "FIN-025.hi.transcript.txt",
+    "FIN-025.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-025.hi.1080p.mp4",
+      "bytes": 8930963
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-025.hi.720p.mp4",
+      "bytes": 4476980
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-025.hi.480p.mp4",
+      "bytes": 2670415
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-025.hi.360p.mp4",
+      "bytes": 1782669
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#0 type: not found: {\"selector\":\"input[placeholder=\\\"Payment, order, refund or invoice id\\\"]\",\"nth\":0,\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:22:40.457Z",
+  "playlist_dir": "D-payments"
+}

@@ -1,0 +1,17 @@
+Reported Problems Settings: the app form
+
+Configure Report a Problem shapes the form members see in the app. You see the categories with their Shown switch, the prompt question and its minimum characters, the screenshot limit, and the Slack route for new reports.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:28 Who uses it
+0:35 What you can do
+1:18 Do it with MCP
+1:35 Outro
+
+MCP tools: pods_report_problem_config (read-only), pods_update_report_problem_config (writes)
+Sample prompt: "Show the Report a Problem categories and minimum characters."
+
+#Duncit #Support #reportedproblems #settings #categories #screenshots

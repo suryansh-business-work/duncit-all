@@ -1,0 +1,49 @@
+{
+  "id": "FIN-026",
+  "lang": "en",
+  "duration": 110.24,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.83,
+      "text": "This is Failed Payments. It lists every Razorpay checkout that did not end in a booking. Each row is one case."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.48,
+      "end": 26.68,
+      "text": "Why does it exist? Sometimes a buyer pays, the money leaves their bank, and the booking is never created. Those buyers must be found and answered."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.34,
+      "end": 35.58,
+      "text": "Finance managers work this queue. A finance analyst sees a read only alert instead of the action buttons."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.23,
+      "end": 87.49,
+      "text": "Read a row from the left. Reported is when the problem was reported. User is the buyer. Checkout and Pod say what was being bought. Amount is the price. Then the Razorpay payment and order IDs, which open Payment Trace, and the Error from the gateway. Attempts counts tries, and Claims counts the buyer claims. Verification shows what the AI and Razorpay check found. Review, Refund and Resolution show how far the case has moved, and Ticket links the support ticket. Row colour guides you. Green means the AI and Razorpay agree, so the case can be refunded. Yellow means there is evidence that needs your eyes first. Click a row to open the case."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 88.15,
+      "end": 101.02,
+      "text": "The MCP way: ask Claude to list the failed payments that still need review, newest first. It runs finance_failed_payments_table, read only, and gives the same rows."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 102.68,
+      "end": 109.34,
+      "text": "Next, Failed Payment Detail: the AI recommendation. Thanks for watching."
+    }
+  ]
+}

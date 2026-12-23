@@ -1,0 +1,92 @@
+WEBVTT
+
+1
+00:00:05.849 --> 00:00:10.612
+Host Leads is the list of people and
+groups who could run events on Duncit.
+
+2
+00:00:11.274 --> 00:00:15.329
+It looks like Venue Leads,
+with a Type column in place of the venue
+
+3
+00:00:15.349 --> 00:00:16.261
+details.
+
+4
+00:00:17.059 --> 00:00:19.022
+Hosts are the supply side.
+
+5
+00:00:19.609 --> 00:00:23.789
+They run the pods and events,
+so onboarding keeps their pipeline in its
+
+6
+00:00:23.809 --> 00:00:24.709
+own list.
+
+7
+00:00:25.501 --> 00:00:28.414
+Onboarding and sales working host leads.
+
+8
+00:00:29.217 --> 00:00:33.997
+The columns are Host, Quality Score,
+Devices, Last activity,
+
+9
+00:00:34.017 --> 00:00:38.842
+Type, email, city, status,
+priority and the follow-up date.
+
+10
+00:00:39.505 --> 00:00:44.392
+Type tells you if the host is a person,
+an organisation or a community.
+
+11
+00:00:45.067 --> 00:00:47.417
+Use its filter to narrow the list.
+
+12
+00:00:48.208 --> 00:00:52.438
+The toolbar has Manage Services,
+Fill with AI, Template,
+
+13
+00:00:52.458 --> 00:00:57.796
+Import and Export, then Nearby leads,
+Recalculate scores and New Host Lead.
+
+14
+00:00:58.421 --> 00:01:02.321
+We only point at them here,
+and each gets its own video.
+
+15
+00:01:03.112 --> 00:01:08.099
+With MCP, ask for your host leads in Delhi
+that are not yet contacted.
+
+16
+00:01:08.750 --> 00:01:13.255
+The assistant reads the list with
+crm_host_leads and opens one lead with
+
+17
+00:01:13.274 --> 00:01:14.175
+crm_host_lead.
+
+18
+00:01:15.450 --> 00:01:16.899
+Both only read.
+
+19
+00:01:18.716 --> 00:01:21.254
+Next, how to add a host lead.
+
+20
+00:01:21.891 --> 00:01:23.329
+Thanks for watching.

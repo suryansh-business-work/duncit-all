@@ -1,0 +1,160 @@
+{
+  "id": "FIN-038",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out: विदड्रॉल, बैंक चेक, सेंड मनी, पेरोल"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Finance manager हर विड्रॉअल request पर फ़ैसला लेता है: पूरी रकम अप्रूव, कारण के साथ कम रकम अप्रूव, या रिजेक्ट। इस वीडियो में pod के Decision और Review कॉलम दिखाए गए हैं और decision डायलॉग व उसके नियम समझाए गए हैं। लाइव पोर्टल पर कोई फ़ैसला नहीं लिया गया।",
+  "covers": [
+    {
+      "topic": "विड्रॉअल पर फ़ैसला",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "व्यक्ति क्यों तय करता है",
+      "start": 17.6,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "सिर्फ़ finance manager",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "Decision डायलॉग और नियम",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_decide_withdrawal",
+      "start": 81,
+      "time": "1:21",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 109.33,
+  "title": "विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट",
+  "description": "Finance manager हर विड्रॉअल request पर फ़ैसला लेता है: पूरी रकम अप्रूव, कारण के साथ कम रकम अप्रूव, या रिजेक्ट। इस वीडियो में pod के Decision और Review कॉलम दिखाए गए हैं और decision डायलॉग व उसके नियम समझाए गए हैं। लाइव पोर्टल पर कोई फ़ैसला नहीं लिया गया।",
+  "labels": [
+    "Finance",
+    "withdrawals",
+    "decision",
+    "approve",
+    "reject",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.34,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.78,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 37.85,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 80.71,
+      "time": "1:20",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 101.59,
+      "time": "1:41",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_withdrawal_review",
+      "mode": "R"
+    },
+    {
+      "name": "finance_decide_withdrawal",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Approve withdrawal <id> for the requested amount. Show who it is paid to and wait for my yes.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-038.hi.1080p.mp4",
+    "FIN-038.hi.720p.mp4",
+    "FIN-038.hi.480p.mp4",
+    "FIN-038.hi.360p.mp4",
+    "FIN-038.hi.srt",
+    "FIN-038.hi.vtt",
+    "FIN-038.hi.transcript.txt",
+    "FIN-038.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-038.hi.1080p.mp4",
+      "bytes": 10134546
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-038.hi.720p.mp4",
+      "bytes": 5089635
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-038.hi.480p.mp4",
+      "bytes": 3036817
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-038.hi.360p.mp4",
+      "bytes": 2024871
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No withdrawal on production is waiting for a decision (the only request is already Approved and Paid), so the decision dialog never appeared. It is explained by voice. Record on staging with a pending request if the dialog must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:50:43.720Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

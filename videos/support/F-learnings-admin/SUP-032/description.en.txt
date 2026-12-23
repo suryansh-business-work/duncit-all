@@ -1,0 +1,17 @@
+Edit and delete a Learning
+
+A saved Learning can be edited or removed from its row. You see where the Edit and Delete icons are, what can be changed, and why deleting needs a second look.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:24 Who uses it
+0:32 What you can do
+1:02 Do it with MCP
+1:19 Outro
+
+MCP tools: support_update_tutorial (writes), support_delete_tutorial (writes)
+Sample prompt: "Rename Learning <id>. Then delete Learning <id2> (ask me first)."
+
+#Duncit #Support #Learnings #editlearning #deletelearning

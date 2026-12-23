@@ -1,0 +1,155 @@
+{
+  "id": "FIN-020",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पेमेंट्स"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Finance manager Payment Logs से successful पेमेंट रिफंड कर सकता है। इस वीडियो में समझाया गया है कि Refund एक्शन कहाँ दिखता है, वह सिर्फ़ successful पेमेंट तक सीमित क्यों है, वैकल्पिक reason और कन्फर्मेशन क्या है। लाइव पोर्टल पर Refund एक्शन कभी नहीं दबाया गया, क्योंकि उससे असली पैसा लौटता है।",
+  "covers": [
+    {
+      "topic": "Refund एक्शन",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "रिफंड सिस्टम से क्यों",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "सिर्फ़ finance manager",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "यह कहाँ दिखता है और क्या पूछता है",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_refund_payment",
+      "start": 74.7,
+      "time": "1:14",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 102.33,
+  "title": "Payment Logs से पेमेंट रिफंड करें",
+  "description": "Finance manager Payment Logs से successful पेमेंट रिफंड कर सकता है। इस वीडियो में समझाया गया है कि Refund एक्शन कहाँ दिखता है, वह सिर्फ़ successful पेमेंट तक सीमित क्यों है, वैकल्पिक reason और कन्फर्मेशन क्या है। लाइव पोर्टल पर Refund एक्शन कभी नहीं दबाया गया, क्योंकि उससे असली पैसा लौटता है।",
+  "labels": [
+    "Finance",
+    "refund",
+    "payment logs",
+    "razorpay",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.44,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.3,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.4,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 74.36,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 94.84,
+      "time": "1:34",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_refund_payment",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Refund payment <id> with the reason \"duplicate booking\". Wait for my yes.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-020.hi.1080p.mp4",
+    "FIN-020.hi.720p.mp4",
+    "FIN-020.hi.480p.mp4",
+    "FIN-020.hi.360p.mp4",
+    "FIN-020.hi.srt",
+    "FIN-020.hi.vtt",
+    "FIN-020.hi.transcript.txt",
+    "FIN-020.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-020.hi.1080p.mp4",
+      "bytes": 13909727
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-020.hi.720p.mp4",
+      "bytes": 6577429
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-020.hi.480p.mp4",
+      "bytes": 3616915
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-020.hi.360p.mp4",
+      "bytes": 2356741
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The Refund action returns real money, so it was not opened or pressed on production and the confirmation dialog is explained by voice only. Record on staging (Razorpay test mode) if the dialog must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:38:32.933Z",
+  "playlist_dir": "D-payments"
+}

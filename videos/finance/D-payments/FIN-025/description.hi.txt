@@ -1,0 +1,17 @@
+Payment Trace: किसी भी ID से पेमेंट ढूँढें
+
+Payment Trace एक रेफ़रेंस को पूरे सिस्टम में फ़ॉलो करता है। Duncit रेफ़रेंस, इनवॉइस नंबर या Razorpay का payment, order या refund ID पेस्ट कीजिए, और यह दिखाता है कि वह ID किन पेमेंट का है और किन लॉग में आती है। इस वीडियो में समझाया गया है कि क्या पेस्ट करें, exact-match नियम क्या है और नतीजा कैसे पढ़ें। सभी ID और ख़रीदार की जानकारी ब्लर हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:36 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:32 समापन
+
+MCP tools: finance_payment_trace (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Trace reference <Razorpay payment id> and summarise steps, webhooks and refunds."
+
+#Duncit #Finance #paymenttrace #search #razorpayid #support #MCP

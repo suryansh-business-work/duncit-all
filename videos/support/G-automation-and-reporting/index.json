@@ -1,0 +1,1962 @@
+{
+ "portal": "support",
+ "playlist": {
+  "letter": "G",
+  "name": "Automation and reporting"
+ },
+ "videos": [
+  {
+   "id": "SUP-038",
+   "playlist": "G",
+   "order": 1,
+   "path": "G-automation-and-reporting/SUP-038",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Mail Automation: mailboxes and recent threads",
+    "hi": "Mail Automation: mailboxes और recent threads"
+   },
+   "duration_seconds": {
+    "en": 90.13,
+    "hi": 91.6
+   },
+   "summary": {
+    "en": "Mail Automation turns an email that arrives in a connected mailbox into a ticket, with an acknowledgement. You see the mailbox table with its state, queue and promised time, and the Recently answered list with the reply status of each thread.",
+    "hi": "Mail Automation जुड़े mailbox में आए email को ticket में बदलता है, acknowledgement के साथ। आप देखेंगे कि state, queue और promised time वाली mailbox table, और हर thread का reply status दिखाती Recently answered list कैसे काम करती हैं।"
+   },
+   "tags": [
+    "Support",
+    "mail automation",
+    "mailbox",
+    "tickets",
+    "threads"
+   ],
+   "mcp_tools": [
+    {
+     "name": "communications_mail_automation_accounts",
+     "mode": "R"
+    },
+    {
+     "name": "communications_mail_automation_threads",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.91,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.95,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.77,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 69.67,
+      "time": "1:09",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 85.25,
+      "time": "1:25",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.93,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.04,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.77,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 71.24,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.71,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Mailbox table: state, queue, time, writer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: no mail waits unseen",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Support manager; Tech portal connects the mailbox",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "State, queue, promised time, reply writer",
+      "start": 36.1,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Recently answered threads and their reply status",
+      "start": 54.4,
+      "time": "0:54",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_mail_automation_accounts, communications_mail_automation_threads",
+      "start": 70,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Mailbox table: state, queue, time, writer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: no mail waits unseen",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Support manager; Tech portal connects the mailbox",
+      "start": 29.3,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "State, queue, promised time, reply writer",
+      "start": 36.1,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Recently answered threads and their reply status",
+      "start": 55.1,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_mail_automation_accounts, communications_mail_automation_threads",
+      "start": 71.5,
+      "time": "1:11",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-039",
+   "playlist": "G",
+   "order": 2,
+   "path": "G-automation-and-reporting/SUP-039",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Mail Automation rule, part 1: mailbox and reply",
+    "hi": "Mail Automation rule, part 1: mailbox और reply"
+   },
+   "duration_seconds": {
+    "en": 98.83,
+    "hi": 104.43
+   },
+   "summary": {
+    "en": "Configure opens a three step wizard for one mailbox. This video covers steps one and two: the pause switch, and the reply message with its ticket number placeholder, the AI switch and the preview.",
+    "hi": "Configure एक mailbox के लिए तीन चरणों वाला wizard खोलता है। यह video पहले दो चरण दिखाता है: pause switch, और ticket number placeholder, AI switch और preview वाला reply message।"
+   },
+   "tags": [
+    "Support",
+    "mail automation",
+    "configure",
+    "reply template"
+   ],
+   "mcp_tools": [
+    {
+     "name": "communications_mail_automation_preview",
+     "mode": "R"
+    },
+    {
+     "name": "communications_update_mail_automation_rule",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.78,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.57,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.16,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 77.02,
+      "time": "1:17",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 93.95,
+      "time": "1:33",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.63,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.67,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.12,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 81.91,
+      "time": "1:21",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 99.52,
+      "time": "1:39",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Configure wizard: three steps",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: acknowledgement carries the ticket number",
+      "start": 17.1,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Support manager; dialog is not dismissable by an outside click",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Step 1: pause switch; only the first message is answered",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Step 2: template, placeholders, AI switch, preview",
+      "start": 55.1,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_mail_automation_preview, communications_update_mail_automation_rule",
+      "start": 77.3,
+      "time": "1:17",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Configure wizard: three steps",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: acknowledgement carries the ticket number",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: Support manager; dialog is not dismissable by an outside click",
+      "start": 28,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Step 1: pause switch; only the first message is answered",
+      "start": 38.4,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Step 2: template, placeholders, AI switch, preview",
+      "start": 57.8,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_mail_automation_preview, communications_update_mail_automation_rule",
+      "start": 82.2,
+      "time": "1:22",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-040",
+   "playlist": "G",
+   "order": 3,
+   "path": "G-automation-and-reporting/SUP-040",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Mail Automation rule, part 2: ticket type and SLA",
+    "hi": "Mail Automation rule, part 2: ticket type और SLA"
+   },
+   "duration_seconds": {
+    "en": 87.63,
+    "hi": 90.53
+   },
+   "summary": {
+    "en": "Step three of the Mail Automation wizard chooses the kind of ticket an email becomes and the time promised to the sender. You see the ticket types, the minimum and maximum hours, the sentence they produce, and why Save is only on this step.",
+    "hi": "Mail Automation wizard का तीसरा चरण तय करता है कि email किस तरह का ticket बनेगा और भेजने वाले से कितना समय promise होगा। आप देखेंगे कि ticket types, minimum और maximum घंटे, उनसे बनने वाला वाक्य, और Save सिर्फ़ इसी चरण पर क्यों है।"
+   },
+   "tags": [
+    "Support",
+    "mail automation",
+    "SLA",
+    "ticket type"
+   ],
+   "mcp_tools": [
+    {
+     "name": "communications_update_mail_automation_rule",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.72,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.12,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.22,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 66.99,
+      "time": "1:06",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 82.72,
+      "time": "1:22",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.57,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.68,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.4,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 69.75,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 85.63,
+      "time": "1:25",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Step 3 of the wizard",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: right queue and a promise to the member",
+      "start": 17,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who decides",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Ticket type, min and max hours",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "Save only on the last step; Close",
+      "start": 51.8,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_update_mail_automation_rule",
+      "start": 67.3,
+      "time": "1:07",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Step 3 of the wizard",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: right queue and a promise to the member",
+      "start": 17.9,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who decides",
+      "start": 29,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Ticket type, min and max hours",
+      "start": 35.7,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Save only on the last step; Close",
+      "start": 54.6,
+      "time": "0:54",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_update_mail_automation_rule",
+      "start": 70,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-041",
+   "playlist": "G",
+   "order": 4,
+   "path": "G-automation-and-reporting/SUP-041",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reported Problems: triage list",
+    "hi": "Reported Problems: triage list"
+   },
+   "duration_seconds": {
+    "en": 90,
+    "hi": 91.87
+   },
+   "summary": {
+    "en": "Reported Problems lists what members send from the Report a Problem form in the app. You see the columns, the four statuses, the Slack column, and the filters you use to triage them.",
+    "hi": "Reported Problems वे reports दिखाता है जो members app के Report a Problem form से भेजते हैं। आप देखेंगे कि columns, चार status, Slack column, और triage के लिए इस्तेमाल होने वाले filters कैसे काम करते हैं।"
+   },
+   "tags": [
+    "Support",
+    "reported problems",
+    "triage",
+    "bugs"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_reported_problems_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 21.17,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.95,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.8,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 68.34,
+      "time": "1:08",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 85.1,
+      "time": "1:25",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.41,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.46,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.44,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.7,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.96,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Reported Problems table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: bugs arrive with screenshots and device details",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 30.3,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Status, Slack, time columns",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Filters and search; a row opens the report",
+      "start": 53.2,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_reported_problems_table",
+      "start": 68.6,
+      "time": "1:08",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Reported Problems table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: bugs arrive with screenshots and device details",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "Status, Slack, time columns",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "Filters and search; a row opens the report",
+      "start": 55.8,
+      "time": "0:55",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_reported_problems_table",
+      "start": 71,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-042",
+   "playlist": "G",
+   "order": 5,
+   "path": "G-automation-and-reporting/SUP-042",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reported Problem detail and status",
+    "hi": "Reported Problem detail और status"
+   },
+   "duration_seconds": {
+    "en": 87.3,
+    "hi": 88.4
+   },
+   "summary": {
+    "en": "One reported problem opens as a full detail page. You see the message, the reporter block, where it happened with device, app version and screen, the screenshots, and the status control.",
+    "hi": "एक reported problem पूरे detail page के रूप में खुलती है। आप देखेंगे कि message, reporter block, कहाँ हुआ इसकी जानकारी device, app version और screen के साथ, screenshots, और status control कैसे दिखते हैं।"
+   },
+   "tags": [
+    "Support",
+    "reported problems",
+    "detail",
+    "status",
+    "device"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_reported_problem",
+     "mode": "R"
+    },
+    {
+     "name": "pods_set_feedback_report_status",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.4,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.14,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.18,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 67.97,
+      "time": "1:07",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 82.41,
+      "time": "1:22",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.24,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.75,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 37.4,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 69.2,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.5,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Detail of one reported problem",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: enough context to reproduce",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; reporter details blurred",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Surface, app version, device, model, screen",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "Screenshots, Slack warning, status control",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_reported_problem, pods_set_feedback_report_status",
+      "start": 68.3,
+      "time": "1:08",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Detail of one reported problem",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: enough context to reproduce",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it; reporter details blurred",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Surface, app version, device, model, screen",
+      "start": 37.7,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Screenshots, Slack warning, status control",
+      "start": 52.2,
+      "time": "0:52",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_reported_problem, pods_set_feedback_report_status",
+      "start": 69.5,
+      "time": "1:09",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "SUP-043",
+   "playlist": "G",
+   "order": 6,
+   "path": "G-automation-and-reporting/SUP-043",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reported Problems Settings: the app form",
+    "hi": "Reported Problems Settings: app का form"
+   },
+   "duration_seconds": {
+    "en": 100.03,
+    "hi": 102.1
+   },
+   "summary": {
+    "en": "Configure Report a Problem shapes the form members see in the app. You see the categories with their Shown switch, the prompt question and its minimum characters, the screenshot limit, and the Slack route for new reports.",
+    "hi": "Configure Report a Problem उस form को आकार देता है जो members app में देखते हैं। आप categories और उनके Shown switch, prompt का सवाल और न्यूनतम अक्षर, screenshots की सीमा, और नई reports के लिए Slack route देखेंगे।"
+   },
+   "tags": [
+    "Support",
+    "reported problems",
+    "settings",
+    "categories",
+    "screenshots"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_report_problem_config",
+     "mode": "R"
+    },
+    {
+     "name": "pods_update_report_problem_config",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.41,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.09,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.03,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 78.81,
+      "time": "1:18",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 95.15,
+      "time": "1:35",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.36,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.14,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.54,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 80.67,
+      "time": "1:20",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 97.19,
+      "time": "1:37",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Settings page and its four cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: no app release needed",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who changes it",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Categories, Shown switch, add and remove",
+      "start": 35.3,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "The prompt, screenshot limit, Save, Slack route",
+      "start": 53.4,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_report_problem_config, pods_update_report_problem_config",
+      "start": 79.1,
+      "time": "1:19",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Settings page and its four cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: no app release needed",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who changes it",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Categories, Shown switch, add and remove",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "The prompt, screenshot limit, Save, Slack route",
+      "start": 53.6,
+      "time": "0:53",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_report_problem_config, pods_update_report_problem_config",
+      "start": 81,
+      "time": "1:20",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "Mailbox table: state, queue, time, writer",
+   "language": "en",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes and recent threads",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: no mail waits unseen",
+   "language": "en",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes and recent threads",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who: Support manager; Tech portal connects the mailbox",
+   "language": "en",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes and recent threads",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "State, queue, promised time, reply writer",
+   "language": "en",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes and recent threads",
+   "start": 36.1,
+   "time": "0:36",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Recently answered threads and their reply status",
+   "language": "en",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes and recent threads",
+   "start": 54.4,
+   "time": "0:54",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_mail_automation_accounts, communications_mail_automation_threads",
+   "language": "en",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes and recent threads",
+   "start": 70,
+   "time": "1:09",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Mailbox table: state, queue, time, writer",
+   "language": "hi",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes और recent threads",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: no mail waits unseen",
+   "language": "hi",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes और recent threads",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who: Support manager; Tech portal connects the mailbox",
+   "language": "hi",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes और recent threads",
+   "start": 29.3,
+   "time": "0:29",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "State, queue, promised time, reply writer",
+   "language": "hi",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes और recent threads",
+   "start": 36.1,
+   "time": "0:36",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Recently answered threads and their reply status",
+   "language": "hi",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes और recent threads",
+   "start": 55.1,
+   "time": "0:55",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_mail_automation_accounts, communications_mail_automation_threads",
+   "language": "hi",
+   "video": "SUP-038",
+   "title": "Mail Automation: mailboxes और recent threads",
+   "start": 71.5,
+   "time": "1:11",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Configure wizard: three steps",
+   "language": "en",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox and reply",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: acknowledgement carries the ticket number",
+   "language": "en",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox and reply",
+   "start": 17.1,
+   "time": "0:17",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who: Support manager; dialog is not dismissable by an outside click",
+   "language": "en",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox and reply",
+   "start": 26.9,
+   "time": "0:26",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Step 1: pause switch; only the first message is answered",
+   "language": "en",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox and reply",
+   "start": 37.5,
+   "time": "0:37",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Step 2: template, placeholders, AI switch, preview",
+   "language": "en",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox and reply",
+   "start": 55.1,
+   "time": "0:55",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_mail_automation_preview, communications_update_mail_automation_rule",
+   "language": "en",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox and reply",
+   "start": 77.3,
+   "time": "1:17",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Configure wizard: three steps",
+   "language": "hi",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox और reply",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: acknowledgement carries the ticket number",
+   "language": "hi",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox और reply",
+   "start": 16.9,
+   "time": "0:16",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who: Support manager; dialog is not dismissable by an outside click",
+   "language": "hi",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox और reply",
+   "start": 28,
+   "time": "0:27",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Step 1: pause switch; only the first message is answered",
+   "language": "hi",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox और reply",
+   "start": 38.4,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Step 2: template, placeholders, AI switch, preview",
+   "language": "hi",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox और reply",
+   "start": 57.8,
+   "time": "0:57",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_mail_automation_preview, communications_update_mail_automation_rule",
+   "language": "hi",
+   "video": "SUP-039",
+   "title": "Mail Automation rule, part 1: mailbox और reply",
+   "start": 82.2,
+   "time": "1:22",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Step 3 of the wizard",
+   "language": "en",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type and SLA",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: right queue and a promise to the member",
+   "language": "en",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type and SLA",
+   "start": 17,
+   "time": "0:17",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who decides",
+   "language": "en",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type and SLA",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Ticket type, min and max hours",
+   "language": "en",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type and SLA",
+   "start": 34.5,
+   "time": "0:34",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Save only on the last step; Close",
+   "language": "en",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type and SLA",
+   "start": 51.8,
+   "time": "0:51",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_update_mail_automation_rule",
+   "language": "en",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type and SLA",
+   "start": 67.3,
+   "time": "1:07",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Step 3 of the wizard",
+   "language": "hi",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type और SLA",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: right queue and a promise to the member",
+   "language": "hi",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type और SLA",
+   "start": 17.9,
+   "time": "0:17",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who decides",
+   "language": "hi",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type और SLA",
+   "start": 29,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Ticket type, min and max hours",
+   "language": "hi",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type और SLA",
+   "start": 35.7,
+   "time": "0:35",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Save only on the last step; Close",
+   "language": "hi",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type और SLA",
+   "start": 54.6,
+   "time": "0:54",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_update_mail_automation_rule",
+   "language": "hi",
+   "video": "SUP-040",
+   "title": "Mail Automation rule, part 2: ticket type और SLA",
+   "start": 70,
+   "time": "1:10",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Reported Problems table",
+   "language": "en",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: bugs arrive with screenshots and device details",
+   "language": "en",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 21.5,
+   "time": "0:21",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 30.3,
+   "time": "0:30",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Status, Slack, time columns",
+   "language": "en",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 38.1,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Filters and search; a row opens the report",
+   "language": "en",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 53.2,
+   "time": "0:53",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: pods_reported_problems_table",
+   "language": "en",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 68.6,
+   "time": "1:08",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Reported Problems table",
+   "language": "hi",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: bugs arrive with screenshots and device details",
+   "language": "hi",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 20.7,
+   "time": "0:20",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 30.8,
+   "time": "0:30",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Status, Slack, time columns",
+   "language": "hi",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 38.7,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Filters and search; a row opens the report",
+   "language": "hi",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 55.8,
+   "time": "0:55",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: pods_reported_problems_table",
+   "language": "hi",
+   "video": "SUP-041",
+   "title": "Reported Problems: triage list",
+   "start": 71,
+   "time": "1:10",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Detail of one reported problem",
+   "language": "en",
+   "video": "SUP-042",
+   "title": "Reported Problem detail and status",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: enough context to reproduce",
+   "language": "en",
+   "video": "SUP-042",
+   "title": "Reported Problem detail and status",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who uses it; reporter details blurred",
+   "language": "en",
+   "video": "SUP-042",
+   "title": "Reported Problem detail and status",
+   "start": 27.4,
+   "time": "0:27",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Surface, app version, device, model, screen",
+   "language": "en",
+   "video": "SUP-042",
+   "title": "Reported Problem detail and status",
+   "start": 36.5,
+   "time": "0:36",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Screenshots, Slack warning, status control",
+   "language": "en",
+   "video": "SUP-042",
+   "title": "Reported Problem detail and status",
+   "start": 51.3,
+   "time": "0:51",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: pods_reported_problem, pods_set_feedback_report_status",
+   "language": "en",
+   "video": "SUP-042",
+   "title": "Reported Problem detail and status",
+   "start": 68.3,
+   "time": "1:08",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Detail of one reported problem",
+   "language": "hi",
+   "video": "SUP-042",
+   "title": "Reported Problem detail और status",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: enough context to reproduce",
+   "language": "hi",
+   "video": "SUP-042",
+   "title": "Reported Problem detail और status",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who uses it; reporter details blurred",
+   "language": "hi",
+   "video": "SUP-042",
+   "title": "Reported Problem detail और status",
+   "start": 28.1,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Surface, app version, device, model, screen",
+   "language": "hi",
+   "video": "SUP-042",
+   "title": "Reported Problem detail और status",
+   "start": 37.7,
+   "time": "0:37",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Screenshots, Slack warning, status control",
+   "language": "hi",
+   "video": "SUP-042",
+   "title": "Reported Problem detail और status",
+   "start": 52.2,
+   "time": "0:52",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: pods_reported_problem, pods_set_feedback_report_status",
+   "language": "hi",
+   "video": "SUP-042",
+   "title": "Reported Problem detail और status",
+   "start": 69.5,
+   "time": "1:09",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Settings page and its four cards",
+   "language": "en",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: the app form",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: no app release needed",
+   "language": "en",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: the app form",
+   "start": 19.7,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who changes it",
+   "language": "en",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: the app form",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Categories, Shown switch, add and remove",
+   "language": "en",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: the app form",
+   "start": 35.3,
+   "time": "0:35",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "The prompt, screenshot limit, Save, Slack route",
+   "language": "en",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: the app form",
+   "start": 53.4,
+   "time": "0:53",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: pods_report_problem_config, pods_update_report_problem_config",
+   "language": "en",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: the app form",
+   "start": 79.1,
+   "time": "1:19",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Settings page and its four cards",
+   "language": "hi",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: app का form",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: no app release needed",
+   "language": "hi",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: app का form",
+   "start": 19.7,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who changes it",
+   "language": "hi",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: app का form",
+   "start": 28.4,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Categories, Shown switch, add and remove",
+   "language": "hi",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: app का form",
+   "start": 34.8,
+   "time": "0:34",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "The prompt, screenshot limit, Save, Slack route",
+   "language": "hi",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: app का form",
+   "start": 53.6,
+   "time": "0:53",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: pods_report_problem_config, pods_update_report_problem_config",
+   "language": "hi",
+   "video": "SUP-043",
+   "title": "Reported Problems Settings: app का form",
+   "start": 81,
+   "time": "1:20",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  }
+ ]
+}

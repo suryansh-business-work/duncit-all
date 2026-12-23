@@ -1,0 +1,20 @@
+User Refund Logs
+FIN-034 · EN
+
+[0:05] What it is
+This is User Refund Logs. It lists every refund that was paid back to a buyer, whether it came from the admin console, a cancelled pod, or a backout whose spot was filled.
+
+[0:18] Why it exists
+Why does it exist? Money that goes back to buyers must reconcile with Razorpay. This log is the list to reconcile against.
+
+[0:29] Who uses it
+Accountants and finance staff use it for reconciliation, and support staff use it to tell a buyer when their money went back.
+
+[0:38] What you can do
+Refunded on is when the refund happened, and When is when the original payment was made. Customer and Description say who and what. Then the original numbers: Subtotal, Fee, GST and Total. Refund amount is what went back. Kind says Full or Partial. Reason is the text, for example a failed payment refund where the money was deducted but the booking was not completed. Status says Refunded. Razorpay refund and IDs give the references that match the gateway, which are blurred here.
+
+[1:15] Do it with MCP
+The MCP way: ask Claude to show refunds paid in the last seven days with the total refunded. It runs finance_user_refunds_table, read only.
+
+[1:28] Outro
+Next, Pod Shop: payment logs and order refunds. Thanks for watching.

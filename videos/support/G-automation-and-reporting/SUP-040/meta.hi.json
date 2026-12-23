@@ -1,0 +1,162 @@
+{
+  "id": "SUP-040",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "ऑटोमेशन और रिपोर्टिंग"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Mail Automation wizard का तीसरा चरण तय करता है कि email किस तरह का ticket बनेगा और भेजने वाले से कितना समय promise होगा। आप देखेंगे कि ticket types, minimum और maximum घंटे, उनसे बनने वाला वाक्य, और Save सिर्फ़ इसी चरण पर क्यों है।",
+  "covers": [
+    {
+      "topic": "Step 3 of the wizard",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: right queue and a promise to the member",
+      "start": 17.9,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who decides",
+      "start": 29,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Ticket type, min and max hours",
+      "start": 35.7,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "Save only on the last step; Close",
+      "start": 54.6,
+      "time": "0:54",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: communications_update_mail_automation_rule",
+      "start": 70,
+      "time": "1:10",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 90.53,
+  "title": "Mail Automation rule, part 2: ticket type और SLA",
+  "description": "Mail Automation wizard का तीसरा चरण तय करता है कि email किस तरह का ticket बनेगा और भेजने वाले से कितना समय promise होगा। आप देखेंगे कि ticket types, minimum और maximum घंटे, उनसे बनने वाला वाक्य, और Save सिर्फ़ इसी चरण पर क्यों है।",
+  "labels": [
+    "Support",
+    "mail automation",
+    "SLA",
+    "ticket type"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.57,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.68,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 35.4,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 69.75,
+      "time": "1:09",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 85.63,
+      "time": "1:25",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "communications_update_mail_automation_rule",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Set mailbox <id> to Support tickets with SLA 4-24 hours. Ask me first.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-040.hi.1080p.mp4",
+    "SUP-040.hi.720p.mp4",
+    "SUP-040.hi.480p.mp4",
+    "SUP-040.hi.360p.mp4",
+    "SUP-040.hi.srt",
+    "SUP-040.hi.vtt",
+    "SUP-040.hi.transcript.txt",
+    "SUP-040.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-040.hi.1080p.mp4",
+      "bytes": 10566995
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-040.hi.720p.mp4",
+      "bytes": 5036760
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-040.hi.480p.mp4",
+      "bytes": 2886368
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-040.hi.360p.mp4",
+      "bytes": 1877628
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s05#0 hover: not found: {\"text\":\"Save\",\"nth\":0,\"exact\":true}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:54:52.752Z",
+  "playlist_dir": "G-automation-and-reporting",
+  "needs_decision": "The wizard is walked to step three on a paused production mailbox and closed with Close. Nothing was saved."
+}

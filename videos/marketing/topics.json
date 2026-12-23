@@ -1040,6 +1040,1946 @@
    "time": "1:24",
    "playlist": "B",
    "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "What My Tasks is",
+   "language": "en",
+   "video": "MKT-009",
+   "title": "My Tasks and the alert bell: what is waiting for me",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Why: nothing waits unseen",
+   "language": "en",
+   "video": "MKT-009",
+   "title": "My Tasks and the alert bell: what is waiting for me",
+   "start": 13.1,
+   "time": "0:13",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Who uses it: editors and managers each morning",
+   "language": "en",
+   "video": "MKT-009",
+   "title": "My Tasks and the alert bell: what is waiting for me",
+   "start": 23,
+   "time": "0:23",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Three cards that jump to filtered lists",
+   "language": "en",
+   "video": "MKT-009",
+   "title": "My Tasks and the alert bell: what is waiting for me",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Guided tour and opening your own run",
+   "language": "en",
+   "video": "MKT-009",
+   "title": "My Tasks and the alert bell: what is waiting for me",
+   "start": 46.6,
+   "time": "0:46",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "The alert bell: last seven days",
+   "language": "en",
+   "video": "MKT-009",
+   "title": "My Tasks and the alert bell: what is waiting for me",
+   "start": 58.9,
+   "time": "0:58",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: runs table, run summary, alerts",
+   "language": "en",
+   "video": "MKT-009",
+   "title": "My Tasks and the alert bell: what is waiting for me",
+   "start": 69.8,
+   "time": "1:09",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "My Tasks क्या है",
+   "language": "hi",
+   "video": "MKT-009",
+   "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "क्यों: कुछ भी बिना देखे न रुके",
+   "language": "hi",
+   "video": "MKT-009",
+   "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+   "start": 13.5,
+   "time": "0:13",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "कौन इस्तेमाल करता है: editors और managers हर सुबह",
+   "language": "hi",
+   "video": "MKT-009",
+   "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+   "start": 24.5,
+   "time": "0:24",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "तीन cards जो फ़िल्टर की हुई लिस्ट पर ले जाते हैं",
+   "language": "hi",
+   "video": "MKT-009",
+   "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+   "start": 29.9,
+   "time": "0:29",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Guided tour और अपना run खोलना",
+   "language": "hi",
+   "video": "MKT-009",
+   "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+   "start": 48.9,
+   "time": "0:48",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Alert bell: पिछले सात दिन",
+   "language": "hi",
+   "video": "MKT-009",
+   "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+   "start": 62,
+   "time": "1:01",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: runs table, run summary, alerts",
+   "language": "hi",
+   "video": "MKT-009",
+   "title": "My Tasks और alert bell: मेरे लिए क्या pending है",
+   "start": 74.7,
+   "time": "1:14",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "What Approvals is",
+   "language": "en",
+   "video": "MKT-010",
+   "title": "Approvals: approve, reject or request changes on a run",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Why: editors and agents prepare, a manager decides",
+   "language": "en",
+   "video": "MKT-010",
+   "title": "Approvals: approve, reject or request changes on a run",
+   "start": 14.8,
+   "time": "0:14",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Who: marketing managers and super admins only",
+   "language": "en",
+   "video": "MKT-010",
+   "title": "Approvals: approve, reject or request changes on a run",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Cards, the runs table and Ad requests",
+   "language": "en",
+   "video": "MKT-010",
+   "title": "Approvals: approve, reject or request changes on a run",
+   "start": 35,
+   "time": "0:35",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Approve, reject with a note, or request changes",
+   "language": "en",
+   "video": "MKT-010",
+   "title": "Approvals: approve, reject or request changes on a run",
+   "start": 50.6,
+   "time": "0:50",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: runs table, run, decide run (confirm)",
+   "language": "en",
+   "video": "MKT-010",
+   "title": "Approvals: approve, reject or request changes on a run",
+   "start": 66.3,
+   "time": "1:06",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Approvals क्या है",
+   "language": "hi",
+   "video": "MKT-010",
+   "title": "Approvals: run को approve, reject या changes माँगें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "क्यों: editor और agent तैयार करते हैं, manager तय करता है",
+   "language": "hi",
+   "video": "MKT-010",
+   "title": "Approvals: run को approve, reject या changes माँगें",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "कौन: सिर्फ़ marketing managers और super admins",
+   "language": "hi",
+   "video": "MKT-010",
+   "title": "Approvals: run को approve, reject या changes माँगें",
+   "start": 30.3,
+   "time": "0:30",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Cards, runs table और Ad requests",
+   "language": "hi",
+   "video": "MKT-010",
+   "title": "Approvals: run को approve, reject या changes माँगें",
+   "start": 38.6,
+   "time": "0:38",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Approve, note के साथ reject, या changes माँगें",
+   "language": "hi",
+   "video": "MKT-010",
+   "title": "Approvals: run को approve, reject या changes माँगें",
+   "start": 56.8,
+   "time": "0:56",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: runs table, run, decide run (confirm)",
+   "language": "hi",
+   "video": "MKT-010",
+   "title": "Approvals: run को approve, reject या changes माँगें",
+   "start": 73,
+   "time": "1:13",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "What Activity is",
+   "language": "en",
+   "video": "MKT-011",
+   "title": "Activity: find any automation or agent run",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Why: who did what, and did it work",
+   "language": "en",
+   "video": "MKT-011",
+   "title": "Activity: find any automation or agent run",
+   "start": 17.1,
+   "time": "0:17",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Who uses it: managers and tech-minded editors",
+   "language": "en",
+   "video": "MKT-011",
+   "title": "Activity: find any automation or agent run",
+   "start": 27.1,
+   "time": "0:27",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Search and the column filters: type, status, who",
+   "language": "en",
+   "video": "MKT-011",
+   "title": "Activity: find any automation or agent run",
+   "start": 32.2,
+   "time": "0:32",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Status legend, board and table",
+   "language": "en",
+   "video": "MKT-011",
+   "title": "Activity: find any automation or agent run",
+   "start": 51.3,
+   "time": "0:51",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_runs_table, run summary",
+   "language": "en",
+   "video": "MKT-011",
+   "title": "Activity: find any automation or agent run",
+   "start": 69.8,
+   "time": "1:09",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Activity क्या है",
+   "language": "hi",
+   "video": "MKT-011",
+   "title": "Activity: कोई भी automation या agent run ढूँढें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "क्यों: किसने क्या किया, और क्या वह चला",
+   "language": "hi",
+   "video": "MKT-011",
+   "title": "Activity: कोई भी automation या agent run ढूँढें",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "कौन इस्तेमाल करता है: managers और tech समझने वाले editors",
+   "language": "hi",
+   "video": "MKT-011",
+   "title": "Activity: कोई भी automation या agent run ढूँढें",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Search और column filters: type, status, who",
+   "language": "hi",
+   "video": "MKT-011",
+   "title": "Activity: कोई भी automation या agent run ढूँढें",
+   "start": 35.4,
+   "time": "0:35",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Status legend, board और table",
+   "language": "hi",
+   "video": "MKT-011",
+   "title": "Activity: कोई भी automation या agent run ढूँढें",
+   "start": 55.3,
+   "time": "0:55",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_runs_table, run summary",
+   "language": "hi",
+   "video": "MKT-011",
+   "title": "Activity: कोई भी automation या agent run ढूँढें",
+   "start": 75.5,
+   "time": "1:15",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "What the run drawer is",
+   "language": "en",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry and cancel",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Why: debug a failure without logs",
+   "language": "en",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry and cancel",
+   "start": 26,
+   "time": "0:25",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "When: after a failed or stuck run",
+   "language": "en",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry and cancel",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Steps, services called, cost and tokens",
+   "language": "en",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry and cancel",
+   "start": 41.5,
+   "time": "0:41",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Errors, retries, parent run; Retry, Cancel, Approve",
+   "language": "en",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry and cancel",
+   "start": 57.2,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_run, retry (write), cancel (confirm)",
+   "language": "en",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry and cancel",
+   "start": 73.4,
+   "time": "1:13",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Run drawer क्या है",
+   "language": "hi",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry और cancel",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "क्यों: बिना logs के failure समझना",
+   "language": "hi",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry और cancel",
+   "start": 24.1,
+   "time": "0:24",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "कब: failed या अटके run के बाद",
+   "language": "hi",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry और cancel",
+   "start": 34.8,
+   "time": "0:34",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Steps, services calls, cost और tokens",
+   "language": "hi",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry और cancel",
+   "start": 42,
+   "time": "0:41",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "Errors, retries, parent run; Retry, Cancel, Approve",
+   "language": "hi",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry और cancel",
+   "start": 57.4,
+   "time": "0:57",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "MCP: marketing_marketing_run, retry (write), cancel (confirm)",
+   "language": "hi",
+   "video": "MKT-012",
+   "title": "Activity run drawer: steps, cost, retry और cancel",
+   "start": 76.4,
+   "time": "1:16",
+   "playlist": "B",
+   "playlist_name": "Overview: Dashboard, Tasks, Approvals, Activity"
+  },
+  {
+   "topic": "What Integrations holds: one app per network",
+   "language": "en",
+   "video": "MKT-013",
+   "title": "Integrations: add a network app, test the connection",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: no app, no connection",
+   "language": "en",
+   "video": "MKT-013",
+   "title": "Integrations: add a network app, test the connection",
+   "start": 16.1,
+   "time": "0:16",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: a manager, once per network",
+   "language": "en",
+   "video": "MKT-013",
+   "title": "Integrations: add a network app, test the connection",
+   "start": 28.8,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "The network tabs and their notes",
+   "language": "en",
+   "video": "MKT-013",
+   "title": "Integrations: add a network app, test the connection",
+   "start": 37.5,
+   "time": "0:37",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "The emailed-code gate, then save and test",
+   "language": "en",
+   "video": "MKT-013",
+   "title": "Integrations: add a network app, test the connection",
+   "start": 56.5,
+   "time": "0:56",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: the two URLs, never the secrets",
+   "language": "en",
+   "video": "MKT-013",
+   "title": "Integrations: add a network app, test the connection",
+   "start": 82.6,
+   "time": "1:22",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Integrations में क्या है: हर network का एक app",
+   "language": "hi",
+   "video": "MKT-013",
+   "title": "Integrations: network app जोड़ें और connection test करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: app नहीं तो connection नहीं",
+   "language": "hi",
+   "video": "MKT-013",
+   "title": "Integrations: network app जोड़ें और connection test करें",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: एक manager, हर network के लिए एक बार",
+   "language": "hi",
+   "video": "MKT-013",
+   "title": "Integrations: network app जोड़ें और connection test करें",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Network tabs और उनके notes",
+   "language": "hi",
+   "video": "MKT-013",
+   "title": "Integrations: network app जोड़ें और connection test करें",
+   "start": 41.5,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Email code का gate, फिर save और test",
+   "language": "hi",
+   "video": "MKT-013",
+   "title": "Integrations: network app जोड़ें और connection test करें",
+   "start": 60.2,
+   "time": "1:00",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: दो URLs, secrets कभी नहीं",
+   "language": "hi",
+   "video": "MKT-013",
+   "title": "Integrations: network app जोड़ें और connection test करें",
+   "start": 87.1,
+   "time": "1:27",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "What the Accounts tab is",
+   "language": "en",
+   "video": "MKT-014",
+   "title": "Connect an account and use the account picker",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: publish, DMs and numbers need it",
+   "language": "en",
+   "video": "MKT-014",
+   "title": "Connect an account and use the account picker",
+   "start": 16,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: managers connect, everyone works",
+   "language": "en",
+   "video": "MKT-014",
+   "title": "Connect an account and use the account picker",
+   "start": 25.1,
+   "time": "0:25",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Connect another: choose the app first",
+   "language": "en",
+   "video": "MKT-014",
+   "title": "Connect an account and use the account picker",
+   "start": 32.8,
+   "time": "0:32",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "The picker and Not set up yet",
+   "language": "en",
+   "video": "MKT-014",
+   "title": "Connect an account and use the account picker",
+   "start": 56.7,
+   "time": "0:56",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: what is connected, and the connect link",
+   "language": "en",
+   "video": "MKT-014",
+   "title": "Connect an account and use the account picker",
+   "start": 70.7,
+   "time": "1:10",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Accounts tab क्या है",
+   "language": "hi",
+   "video": "MKT-014",
+   "title": "Account connect करें और account picker इस्तेमाल करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: publish, DMs और numbers के लिए ज़रूरी",
+   "language": "hi",
+   "video": "MKT-014",
+   "title": "Account connect करें और account picker इस्तेमाल करें",
+   "start": 16.4,
+   "time": "0:16",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: managers connect करते हैं, सब काम करते हैं",
+   "language": "hi",
+   "video": "MKT-014",
+   "title": "Account connect करें और account picker इस्तेमाल करें",
+   "start": 25.4,
+   "time": "0:25",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Connect another: पहले app चुनें",
+   "language": "hi",
+   "video": "MKT-014",
+   "title": "Account connect करें और account picker इस्तेमाल करें",
+   "start": 33.3,
+   "time": "0:33",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Picker और Not set up yet",
+   "language": "hi",
+   "video": "MKT-014",
+   "title": "Account connect करें और account picker इस्तेमाल करें",
+   "start": 58.8,
+   "time": "0:58",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: क्या connected है, और connect link",
+   "language": "hi",
+   "video": "MKT-014",
+   "title": "Account connect करें और account picker इस्तेमाल करें",
+   "start": 75.5,
+   "time": "1:15",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "What the status line shows",
+   "language": "en",
+   "video": "MKT-015",
+   "title": "Account health, sync now, owner and disconnect",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: an expired token stops publishing silently",
+   "language": "en",
+   "video": "MKT-015",
+   "title": "Account health, sync now, owner and disconnect",
+   "start": 16.4,
+   "time": "0:16",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: a manager, weekly",
+   "language": "en",
+   "video": "MKT-015",
+   "title": "Account health, sync now, owner and disconnect",
+   "start": 29.3,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Sync now and Reconnect",
+   "language": "en",
+   "video": "MKT-015",
+   "title": "Account health, sync now, owner and disconnect",
+   "start": 34.3,
+   "time": "0:34",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Set owner, Open on network, Disconnect",
+   "language": "en",
+   "video": "MKT-015",
+   "title": "Account health, sync now, owner and disconnect",
+   "start": 49,
+   "time": "0:49",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: accounts, sync, owner, disconnect",
+   "language": "en",
+   "video": "MKT-015",
+   "title": "Account health, sync now, owner and disconnect",
+   "start": 67.1,
+   "time": "1:07",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Status line क्या दिखाती है",
+   "language": "hi",
+   "video": "MKT-015",
+   "title": "Account health, sync now, owner और disconnect",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: expired token चुपचाप publishing रोक देता है",
+   "language": "hi",
+   "video": "MKT-015",
+   "title": "Account health, sync now, owner और disconnect",
+   "start": 17.9,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: manager, हर हफ़्ते",
+   "language": "hi",
+   "video": "MKT-015",
+   "title": "Account health, sync now, owner और disconnect",
+   "start": 30.7,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Sync now और Reconnect",
+   "language": "hi",
+   "video": "MKT-015",
+   "title": "Account health, sync now, owner और disconnect",
+   "start": 36.6,
+   "time": "0:36",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Set owner, Open on network, Disconnect",
+   "language": "hi",
+   "video": "MKT-015",
+   "title": "Account health, sync now, owner और disconnect",
+   "start": 51.8,
+   "time": "0:51",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: accounts, sync, owner, disconnect",
+   "language": "hi",
+   "video": "MKT-015",
+   "title": "Account health, sync now, owner और disconnect",
+   "start": 71.9,
+   "time": "1:11",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "What the Setup guide is",
+   "language": "en",
+   "video": "MKT-016",
+   "title": "The Claude Cowork setup guide for a network",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: fewer mistakes in the developer console",
+   "language": "en",
+   "video": "MKT-016",
+   "title": "The Claude Cowork setup guide for a network",
+   "start": 15.2,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: whoever sets up a network the first time",
+   "language": "en",
+   "video": "MKT-016",
+   "title": "The Claude Cowork setup guide for a network",
+   "start": 27.5,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "How to use it and before you start",
+   "language": "en",
+   "video": "MKT-016",
+   "title": "The Claude Cowork setup guide for a network",
+   "start": 32.3,
+   "time": "0:32",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "The prompt: exact values, then test",
+   "language": "en",
+   "video": "MKT-016",
+   "title": "The Claude Cowork setup guide for a network",
+   "start": 54.4,
+   "time": "0:54",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: marketing_social_setup_guide",
+   "language": "en",
+   "video": "MKT-016",
+   "title": "The Claude Cowork setup guide for a network",
+   "start": 71.4,
+   "time": "1:11",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Setup guide क्या है",
+   "language": "hi",
+   "video": "MKT-016",
+   "title": "Network के लिए Claude Cowork setup guide",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: developer console में कम गलतियाँ",
+   "language": "hi",
+   "video": "MKT-016",
+   "title": "Network के लिए Claude Cowork setup guide",
+   "start": 15.1,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: जो पहली बार network सेट करे",
+   "language": "hi",
+   "video": "MKT-016",
+   "title": "Network के लिए Claude Cowork setup guide",
+   "start": 28.9,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "इस्तेमाल का तरीका और शुरू करने से पहले",
+   "language": "hi",
+   "video": "MKT-016",
+   "title": "Network के लिए Claude Cowork setup guide",
+   "start": 33.9,
+   "time": "0:33",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Prompt: सही values, फिर test",
+   "language": "hi",
+   "video": "MKT-016",
+   "title": "Network के लिए Claude Cowork setup guide",
+   "start": 57.2,
+   "time": "0:57",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: marketing_social_setup_guide",
+   "language": "hi",
+   "video": "MKT-016",
+   "title": "Network के लिए Claude Cowork setup guide",
+   "start": 73.4,
+   "time": "1:13",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "What Settings holds: the inbox rules",
+   "language": "en",
+   "video": "MKT-017",
+   "title": "Social Settings: sync, AI triage, leads, opt-out keywords, messaging window",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: one place for sync, AI and opt-outs",
+   "language": "en",
+   "video": "MKT-017",
+   "title": "Social Settings: sync, AI triage, leads, opt-out keywords, messaging window",
+   "start": 20.2,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: managers edit, others read",
+   "language": "en",
+   "video": "MKT-017",
+   "title": "Social Settings: sync, AI triage, leads, opt-out keywords, messaging window",
+   "start": 28.7,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Sync, history, token reminder and AI",
+   "language": "en",
+   "video": "MKT-017",
+   "title": "Social Settings: sync, AI triage, leads, opt-out keywords, messaging window",
+   "start": 33.8,
+   "time": "0:33",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Leads, opt-out keywords, window and auto-replies",
+   "language": "en",
+   "video": "MKT-017",
+   "title": "Social Settings: sync, AI triage, leads, opt-out keywords, messaging window",
+   "start": 56.3,
+   "time": "0:56",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: read and update social settings",
+   "language": "en",
+   "video": "MKT-017",
+   "title": "Social Settings: sync, AI triage, leads, opt-out keywords, messaging window",
+   "start": 84.4,
+   "time": "1:24",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Settings में क्या है: inbox के नियम",
+   "language": "hi",
+   "video": "MKT-017",
+   "title": "Social Settings: sync, AI triage, leads, opt-out keywords, messaging window",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: sync, AI और opt-outs एक जगह",
+   "language": "hi",
+   "video": "MKT-017",
+   "title": "Social Settings: sync, AI triage, leads, opt-out keywords, messaging window",
+   "start": 22.1,
+   "time": "0:22",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: managers बदलते हैं, बाकी पढ़ते हैं",
+   "language": "hi",
+   "video": "MKT-017",
+   "title": "Social Settings: sync, AI triage, leads, opt-out keywords, messaging window",
+   "start": 32.3,
+   "time": "0:32",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Sync, history, token reminder और AI",
+   "language": "hi",
+   "video": "MKT-017",
+   "title": "Social Settings: sync, AI triage, leads, opt-out keywords, messaging window",
+   "start": 37.6,
+   "time": "0:37",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Leads, opt-out keywords, window और auto-replies",
+   "language": "hi",
+   "video": "MKT-017",
+   "title": "Social Settings: sync, AI triage, leads, opt-out keywords, messaging window",
+   "start": 62.3,
+   "time": "1:02",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: social settings पढ़ना और बदलना",
+   "language": "hi",
+   "video": "MKT-017",
+   "title": "Social Settings: sync, AI triage, leads, opt-out keywords, messaging window",
+   "start": 92,
+   "time": "1:31",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "What webhooks are",
+   "language": "en",
+   "video": "MKT-018",
+   "title": "Webhooks: callback URL and delivery log",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: live DMs and comments depend on it",
+   "language": "en",
+   "video": "MKT-018",
+   "title": "Webhooks: callback URL and delivery log",
+   "start": 13.4,
+   "time": "0:13",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: whoever connected Meta",
+   "language": "en",
+   "video": "MKT-018",
+   "title": "Webhooks: callback URL and delivery log",
+   "start": 23,
+   "time": "0:22",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Registered, missing fields, Register with Meta",
+   "language": "en",
+   "video": "MKT-018",
+   "title": "Webhooks: callback URL and delivery log",
+   "start": 30,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "The Latest deliveries log",
+   "language": "en",
+   "video": "MKT-018",
+   "title": "Webhooks: callback URL and delivery log",
+   "start": 51.8,
+   "time": "0:51",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: setup, deliveries and register",
+   "language": "en",
+   "video": "MKT-018",
+   "title": "Webhooks: callback URL and delivery log",
+   "start": 71.2,
+   "time": "1:11",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Webhooks क्या हैं",
+   "language": "hi",
+   "video": "MKT-018",
+   "title": "Webhooks: callback URL और delivery log",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: live DMs और comments इसी पर चलते हैं",
+   "language": "hi",
+   "video": "MKT-018",
+   "title": "Webhooks: callback URL और delivery log",
+   "start": 12.9,
+   "time": "0:12",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: जिसने Meta connect किया",
+   "language": "hi",
+   "video": "MKT-018",
+   "title": "Webhooks: callback URL और delivery log",
+   "start": 22.4,
+   "time": "0:22",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Registered, missing fields, Register with Meta",
+   "language": "hi",
+   "video": "MKT-018",
+   "title": "Webhooks: callback URL और delivery log",
+   "start": 31.1,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Latest deliveries log",
+   "language": "hi",
+   "video": "MKT-018",
+   "title": "Webhooks: callback URL और delivery log",
+   "start": 54.7,
+   "time": "0:54",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: setup, deliveries और register",
+   "language": "hi",
+   "video": "MKT-018",
+   "title": "Webhooks: callback URL और delivery log",
+   "start": 74.7,
+   "time": "1:14",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "What Profile Links is",
+   "language": "en",
+   "video": "MKT-019",
+   "title": "Profile Links: Duncit's own socials on every site and app",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: one edit updates every site and app",
+   "language": "en",
+   "video": "MKT-019",
+   "title": "Profile Links: Duncit's own socials on every site and app",
+   "start": 11.7,
+   "time": "0:11",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: the brand owner",
+   "language": "en",
+   "video": "MKT-019",
+   "title": "Profile Links: Duncit's own socials on every site and app",
+   "start": 23.6,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Show switch, link and hover text",
+   "language": "en",
+   "video": "MKT-019",
+   "title": "Profile Links: Duncit's own socials on every site and app",
+   "start": 28.2,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Preview, more networks and Save",
+   "language": "en",
+   "video": "MKT-019",
+   "title": "Profile Links: Duncit's own socials on every site and app",
+   "start": 46.4,
+   "time": "0:46",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: read and save brand social links",
+   "language": "en",
+   "video": "MKT-019",
+   "title": "Profile Links: Duncit's own socials on every site and app",
+   "start": 65.9,
+   "time": "1:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Profile Links क्या है",
+   "language": "hi",
+   "video": "MKT-019",
+   "title": "Profile Links: Duncit के अपने social links हर site और app पर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: एक बदलाव हर site और app पर",
+   "language": "hi",
+   "video": "MKT-019",
+   "title": "Profile Links: Duncit के अपने social links हर site और app पर",
+   "start": 12.4,
+   "time": "0:12",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: brand owner",
+   "language": "hi",
+   "video": "MKT-019",
+   "title": "Profile Links: Duncit के अपने social links हर site और app पर",
+   "start": 24.3,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Show switch, link और hover text",
+   "language": "hi",
+   "video": "MKT-019",
+   "title": "Profile Links: Duncit के अपने social links हर site और app पर",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Preview, और networks और Save",
+   "language": "hi",
+   "video": "MKT-019",
+   "title": "Profile Links: Duncit के अपने social links हर site और app पर",
+   "start": 47,
+   "time": "0:46",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: brand social links पढ़ना और सेव करना",
+   "language": "hi",
+   "video": "MKT-019",
+   "title": "Profile Links: Duncit के अपने social links हर site और app पर",
+   "start": 68,
+   "time": "1:08",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "What the Guard is",
+   "language": "en",
+   "video": "MKT-020",
+   "title": "Publishing Guard: limits and the emergency stop",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: one bad day cannot flood the feeds",
+   "language": "en",
+   "video": "MKT-020",
+   "title": "Publishing Guard: limits and the emergency stop",
+   "start": 21.9,
+   "time": "0:21",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: managers, and during incidents",
+   "language": "en",
+   "video": "MKT-020",
+   "title": "Publishing Guard: limits and the emergency stop",
+   "start": 32.8,
+   "time": "0:32",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "The emergency stop",
+   "language": "en",
+   "video": "MKT-020",
+   "title": "Publishing Guard: limits and the emergency stop",
+   "start": 40.3,
+   "time": "0:40",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "The four limits",
+   "language": "en",
+   "video": "MKT-020",
+   "title": "Publishing Guard: limits and the emergency stop",
+   "start": 62.5,
+   "time": "1:02",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: read, save and stop",
+   "language": "en",
+   "video": "MKT-020",
+   "title": "Publishing Guard: limits and the emergency stop",
+   "start": 82.5,
+   "time": "1:22",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Guard क्या है",
+   "language": "hi",
+   "video": "MKT-020",
+   "title": "Publishing Guard: limits और emergency stop",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: एक खराब दिन feeds नहीं भर सकता",
+   "language": "hi",
+   "video": "MKT-020",
+   "title": "Publishing Guard: limits और emergency stop",
+   "start": 22.1,
+   "time": "0:22",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: managers, और incidents के समय",
+   "language": "hi",
+   "video": "MKT-020",
+   "title": "Publishing Guard: limits और emergency stop",
+   "start": 32.7,
+   "time": "0:32",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Emergency stop",
+   "language": "hi",
+   "video": "MKT-020",
+   "title": "Publishing Guard: limits और emergency stop",
+   "start": 41.4,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "चार limits",
+   "language": "hi",
+   "video": "MKT-020",
+   "title": "Publishing Guard: limits और emergency stop",
+   "start": 64.5,
+   "time": "1:04",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: पढ़ना, सेव करना और रोकना",
+   "language": "hi",
+   "video": "MKT-020",
+   "title": "Publishing Guard: limits और emergency stop",
+   "start": 86.6,
+   "time": "1:26",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "What Social Intelligence is",
+   "language": "en",
+   "video": "MKT-021",
+   "title": "Social Intelligence: look up a public profile",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: judge a creator or venue with evidence",
+   "language": "en",
+   "video": "MKT-021",
+   "title": "Social Intelligence: look up a public profile",
+   "start": 15.9,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: marketing and CRM staff",
+   "language": "en",
+   "video": "MKT-021",
+   "title": "Social Intelligence: look up a public profile",
+   "start": 27.3,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Look up a profile",
+   "language": "en",
+   "video": "MKT-021",
+   "title": "Social Intelligence: look up a public profile",
+   "start": 32.6,
+   "time": "0:32",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Connection health and settings",
+   "language": "en",
+   "video": "MKT-021",
+   "title": "Social Intelligence: look up a public profile",
+   "start": 52.4,
+   "time": "0:52",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: profile intelligence, health and settings",
+   "language": "en",
+   "video": "MKT-021",
+   "title": "Social Intelligence: look up a public profile",
+   "start": 73.3,
+   "time": "1:13",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Social Intelligence क्या है",
+   "language": "hi",
+   "video": "MKT-021",
+   "title": "Social Intelligence: public profile की जानकारी",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: creator या venue को सबूत से परखना",
+   "language": "hi",
+   "video": "MKT-021",
+   "title": "Social Intelligence: public profile की जानकारी",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: marketing और CRM staff",
+   "language": "hi",
+   "video": "MKT-021",
+   "title": "Social Intelligence: public profile की जानकारी",
+   "start": 29.7,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Profile look up करना",
+   "language": "hi",
+   "video": "MKT-021",
+   "title": "Social Intelligence: public profile की जानकारी",
+   "start": 35.9,
+   "time": "0:35",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Connection health और settings",
+   "language": "hi",
+   "video": "MKT-021",
+   "title": "Social Intelligence: public profile की जानकारी",
+   "start": 57.2,
+   "time": "0:57",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: profile intelligence, health और settings",
+   "language": "hi",
+   "video": "MKT-021",
+   "title": "Social Intelligence: public profile की जानकारी",
+   "start": 80.4,
+   "time": "1:20",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "What Mentions and Hashtags are",
+   "language": "en",
+   "video": "MKT-022",
+   "title": "Mentions and Hashtags (Instagram)",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: reply to mentions, spot trends",
+   "language": "en",
+   "video": "MKT-022",
+   "title": "Mentions and Hashtags (Instagram)",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: the community manager",
+   "language": "en",
+   "video": "MKT-022",
+   "title": "Mentions and Hashtags (Instagram)",
+   "start": 27.8,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Mentions: who, where, what, Open",
+   "language": "en",
+   "video": "MKT-022",
+   "title": "Mentions and Hashtags (Instagram)",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Hashtags: top or recent, weekly limit",
+   "language": "en",
+   "video": "MKT-022",
+   "title": "Mentions and Hashtags (Instagram)",
+   "start": 47.7,
+   "time": "0:47",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: mentions and hashtag search",
+   "language": "en",
+   "video": "MKT-022",
+   "title": "Mentions and Hashtags (Instagram)",
+   "start": 68,
+   "time": "1:08",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Mentions और Hashtags क्या हैं",
+   "language": "hi",
+   "video": "MKT-022",
+   "title": "Mentions और Hashtags (Instagram)",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: mentions का जवाब, trends पहचानना",
+   "language": "hi",
+   "video": "MKT-022",
+   "title": "Mentions और Hashtags (Instagram)",
+   "start": 19,
+   "time": "0:19",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: community manager",
+   "language": "hi",
+   "video": "MKT-022",
+   "title": "Mentions और Hashtags (Instagram)",
+   "start": 30.7,
+   "time": "0:30",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Mentions: कौन, कहाँ, क्या, Open",
+   "language": "hi",
+   "video": "MKT-022",
+   "title": "Mentions और Hashtags (Instagram)",
+   "start": 34.2,
+   "time": "0:34",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Hashtags: top या recent, weekly limit",
+   "language": "hi",
+   "video": "MKT-022",
+   "title": "Mentions और Hashtags (Instagram)",
+   "start": 51.5,
+   "time": "0:51",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: mentions और hashtag search",
+   "language": "hi",
+   "video": "MKT-022",
+   "title": "Mentions और Hashtags (Instagram)",
+   "start": 71.3,
+   "time": "1:11",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "What manual tasks are",
+   "language": "en",
+   "video": "MKT-023",
+   "title": "Manual Instagram tasks (add a story to a Highlight)",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: nothing falls through",
+   "language": "en",
+   "video": "MKT-023",
+   "title": "Manual Instagram tasks (add a story to a Highlight)",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: editors",
+   "language": "en",
+   "video": "MKT-023",
+   "title": "Manual Instagram tasks (add a story to a Highlight)",
+   "start": 27.9,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "New task",
+   "language": "en",
+   "video": "MKT-023",
+   "title": "Manual Instagram tasks (add a story to a Highlight)",
+   "start": 31.9,
+   "time": "0:31",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "The table: done, skipped, delete",
+   "language": "en",
+   "video": "MKT-023",
+   "title": "Manual Instagram tasks (add a story to a Highlight)",
+   "start": 41.8,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: list, create, status, delete",
+   "language": "en",
+   "video": "MKT-023",
+   "title": "Manual Instagram tasks (add a story to a Highlight)",
+   "start": 58.3,
+   "time": "0:58",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Manual tasks क्या हैं",
+   "language": "hi",
+   "video": "MKT-023",
+   "title": "Manual Instagram tasks (Highlight में story जोड़ना)",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: कुछ छूटे नहीं",
+   "language": "hi",
+   "video": "MKT-023",
+   "title": "Manual Instagram tasks (Highlight में story जोड़ना)",
+   "start": 17.2,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: editors",
+   "language": "hi",
+   "video": "MKT-023",
+   "title": "Manual Instagram tasks (Highlight में story जोड़ना)",
+   "start": 28.6,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "New task",
+   "language": "hi",
+   "video": "MKT-023",
+   "title": "Manual Instagram tasks (Highlight में story जोड़ना)",
+   "start": 33,
+   "time": "0:32",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Table: done, skipped, delete",
+   "language": "hi",
+   "video": "MKT-023",
+   "title": "Manual Instagram tasks (Highlight में story जोड़ना)",
+   "start": 44.4,
+   "time": "0:44",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: list, create, status, delete",
+   "language": "hi",
+   "video": "MKT-023",
+   "title": "Manual Instagram tasks (Highlight में story जोड़ना)",
+   "start": 61.4,
+   "time": "1:01",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "What Posts and Monitoring show",
+   "language": "en",
+   "video": "MKT-024",
+   "title": "Posts and Monitoring: synced posts, comments and AI sentiment",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Why: what worked and what people said",
+   "language": "en",
+   "video": "MKT-024",
+   "title": "Posts and Monitoring: synced posts, comments and AI sentiment",
+   "start": 13.9,
+   "time": "0:13",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Who: content review",
+   "language": "en",
+   "video": "MKT-024",
+   "title": "Posts and Monitoring: synced posts, comments and AI sentiment",
+   "start": 21.5,
+   "time": "0:21",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "The posts table and the post drawer",
+   "language": "en",
+   "video": "MKT-024",
+   "title": "Posts and Monitoring: synced posts, comments and AI sentiment",
+   "start": 25.8,
+   "time": "0:25",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Monitoring: flagged comments",
+   "language": "en",
+   "video": "MKT-024",
+   "title": "Posts and Monitoring: synced posts, comments and AI sentiment",
+   "start": 48.6,
+   "time": "0:48",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: posts, comments and AI analysis",
+   "language": "en",
+   "video": "MKT-024",
+   "title": "Posts and Monitoring: synced posts, comments and AI sentiment",
+   "start": 69.4,
+   "time": "1:09",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Posts और Monitoring क्या दिखाते हैं",
+   "language": "hi",
+   "video": "MKT-024",
+   "title": "Posts और Monitoring: synced posts, comments और AI sentiment",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "क्यों: क्या चला और लोगों ने क्या कहा",
+   "language": "hi",
+   "video": "MKT-024",
+   "title": "Posts और Monitoring: synced posts, comments और AI sentiment",
+   "start": 15.1,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "कौन: content review",
+   "language": "hi",
+   "video": "MKT-024",
+   "title": "Posts और Monitoring: synced posts, comments और AI sentiment",
+   "start": 24.6,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Posts table और post drawer",
+   "language": "hi",
+   "video": "MKT-024",
+   "title": "Posts और Monitoring: synced posts, comments और AI sentiment",
+   "start": 29.2,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "Monitoring: flagged comments",
+   "language": "hi",
+   "video": "MKT-024",
+   "title": "Posts और Monitoring: synced posts, comments और AI sentiment",
+   "start": 55,
+   "time": "0:55",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
+  },
+  {
+   "topic": "MCP: posts, comments और AI analysis",
+   "language": "hi",
+   "video": "MKT-024",
+   "title": "Posts और Monitoring: synced posts, comments और AI sentiment",
+   "start": 76.2,
+   "time": "1:16",
+   "playlist": "C",
+   "playlist_name": "Social accounts and integrations"
   }
  ]
 }

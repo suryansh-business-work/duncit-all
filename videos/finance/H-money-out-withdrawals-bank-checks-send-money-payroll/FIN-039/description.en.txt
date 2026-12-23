@@ -1,0 +1,17 @@
+Payout status: refresh, retry and reject
+
+After a withdrawal is approved, the payout travels to the bank. This video explains the Payment, Razorpay payout and Bank reference columns, what the statuses mean, and the row actions to refresh a status, retry a failed payout or reject it. Nothing was retried on the live portal.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:29 Who uses it
+0:36 What you can do
+1:16 Do it with MCP
+1:36 Outro
+
+MCP tools: finance_pod_withdrawals_table (read-only), finance_retry_withdrawal_payout (writes)
+Sample prompt: "Which withdrawal payouts failed this week? Retry nothing until I confirm."
+
+#Duncit #Finance #withdrawals #payoutstatus #retry #MCP

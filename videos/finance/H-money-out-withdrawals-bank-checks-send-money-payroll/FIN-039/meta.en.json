@@ -1,0 +1,159 @@
+{
+  "id": "FIN-039",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "After a withdrawal is approved, the payout travels to the bank. This video explains the Payment, Razorpay payout and Bank reference columns, what the statuses mean, and the row actions to refresh a status, retry a failed payout or reject it. Nothing was retried on the live portal.",
+  "covers": [
+    {
+      "topic": "Where the money is after approval",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why finance watches the status",
+      "start": 17.3,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance managers",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Statuses and row actions",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_retry_withdrawal_payout",
+      "start": 77.1,
+      "time": "1:17",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 101.53,
+  "title": "Payout status: refresh, retry and reject",
+  "description": "After a withdrawal is approved, the payout travels to the bank. This video explains the Payment, Razorpay payout and Bank reference columns, what the statuses mean, and the row actions to refresh a status, retry a failed payout or reject it. Nothing was retried on the live portal.",
+  "labels": [
+    "Finance",
+    "withdrawals",
+    "payout status",
+    "retry",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.04,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 29.55,
+      "time": "0:29",
+      "title": "Who uses it"
+    },
+    {
+      "start": 36.27,
+      "time": "0:36",
+      "title": "What you can do"
+    },
+    {
+      "start": 76.82,
+      "time": "1:16",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 96,
+      "time": "1:36",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_pod_withdrawals_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_retry_withdrawal_payout",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Which withdrawal payouts failed this week? Retry nothing until I confirm.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-039.en.1080p.mp4",
+    "FIN-039.en.720p.mp4",
+    "FIN-039.en.480p.mp4",
+    "FIN-039.en.360p.mp4",
+    "FIN-039.en.srt",
+    "FIN-039.en.vtt",
+    "FIN-039.en.transcript.txt",
+    "FIN-039.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-039.en.1080p.mp4",
+      "bytes": 9262948
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-039.en.720p.mp4",
+      "bytes": 4677716
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-039.en.480p.mp4",
+      "bytes": 2793136
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-039.en.360p.mp4",
+      "bytes": 1871706
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No payout on production is pending or failed (payouts are not set up and the only one is Paid), so the Refresh, Retry and Reject row actions never appeared. They are explained by voice. Record on staging with a failed payout if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:02:38.315Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

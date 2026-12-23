@@ -1,0 +1,49 @@
+{
+  "id": "FIN-037",
+  "lang": "en",
+  "duration": 109.49,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 19.34,
+      "text": "This is Withdrawal Payments. When hosts, venue owners, e-commerce brands and club admins want their earnings, they raise a withdrawal against a pod. This page lists those pods."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.01,
+      "end": 31.51,
+      "text": "Why by pod? The money a person withdraws comes from specific pods. Grouping by pod lets finance check each withdrawal against what the pod earned."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 32.17,
+      "end": 38.56,
+      "text": "Finance managers review and decide on withdrawals. Analysts can read the list."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.21,
+      "end": 84.33,
+      "text": "At the top, the Role filter narrows the list to one role, or all roles. In the table, Pod Title, who the request was Requested From, and the Status. Click a pod, and its detail page lists each request. Withdrawer name, the method such as NEFT, the role, the scheduled date and the amount. Account details are masked, showing only the last digits and the bank code. Then Decision, which says Approved, Partial or Rejected, and Payment, which says if the money is paid. Razorpay payout and Bank reference fill in when the bank confirms. This pod has one approved request that is already paid."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 84.98,
+      "end": 100.24,
+      "text": "The MCP way: ask Claude which pods have pending withdrawals and from which roles. It uses the four withdrawal tools, such as finance_pod_withdrawal_groups_table, all read only, with account details masked."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 101.9,
+      "end": 108.59,
+      "text": "Next, Decide a withdrawal: approve, partial or reject. Thanks for watching."
+    }
+  ]
+}

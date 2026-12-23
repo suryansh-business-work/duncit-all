@@ -1,0 +1,17 @@
+Add a venue lead (2/2): Availability to Tracking
+
+The second half of the New Venue Lead form: 5. Availability, 6. Commercial, 7. Amenities, 8. Media, 9. Website, 10. Social, 11. Services Offered, 12. Linked Host Leads, 13. Logo & Tags, 14. Custom Fields and 15. Internal Lead Tracking, and the Create and Create & Continue buttons. The form is shown empty; nothing is typed or created.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:22 Who uses it
+0:27 What you can do
+1:13 Do it with MCP
+1:31 Outro
+
+MCP tools: crm_create_venue_lead (writes), crm_crm_dynamic_fields (read-only)
+Sample prompt: "Which extra fields can a venue lead have, and which are required?"
+
+#Duncit #CRM #VenueLeads #form #availability #commercial #amenities #media #tracking #MCP

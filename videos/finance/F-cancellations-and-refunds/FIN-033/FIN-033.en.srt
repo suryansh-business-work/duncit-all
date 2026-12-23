@@ -1,0 +1,123 @@
+1
+00:00:05,844 --> 00:00:08,456
+A backout refund is not one lump.
+
+2
+00:00:09,131 --> 00:00:13,374
+It is split into three parts:
+cash back to the original payment,
+
+3
+00:00:13,394 --> 00:00:18,232
+coins given back, and a reversal of coins
+that the member earned on the booking.
+
+4
+00:00:19,024 --> 00:00:20,349
+Why split it?
+
+5
+00:00:20,937 --> 00:00:25,729
+A member may have paid with cash and coins
+together, and may have earned coins on
+
+6
+00:00:25,749 --> 00:00:26,674
+that booking.
+
+7
+00:00:27,362 --> 00:00:31,674
+Each part must be returned,
+or taken back, in its own way.
+
+8
+00:00:32,469 --> 00:00:36,519
+Finance managers process the refund,
+one part at a time.
+
+9
+00:00:37,194 --> 00:00:40,757
+The server makes sure a part cannot be
+processed twice.
+
+10
+00:00:41,559 --> 00:00:44,521
+Open a processed backout to see how it
+ended.
+
+11
+00:00:45,184 --> 00:00:49,689
+The refund block shows a deduction,
+here fifteen percent, and the refund
+
+12
+00:00:49,709 --> 00:00:51,109
+payable after it.
+
+13
+00:00:51,722 --> 00:00:54,697
+The deduction is the fee for leaving a
+booked seat.
+
+14
+00:00:55,372 --> 00:01:00,476
+In the list, the Actions column is where a
+spot filled, unprocessed backout shows a
+
+15
+00:01:00,497 --> 00:01:02,784
+button to open the Refund breakup.
+
+16
+00:01:03,447 --> 00:01:08,002
+The dialog lists the cash amount,
+the coins, and the earn reversal,
+
+17
+00:01:08,022 --> 00:01:11,259
+and lets you process each part with a
+confirmation.
+
+18
+00:01:11,934 --> 00:01:16,284
+Right now every backout whose spot was
+filled is already processed,
+
+19
+00:01:16,346 --> 00:01:20,489
+so no button is waiting,
+and we explain the dialog without opening
+
+20
+00:01:20,509 --> 00:01:21,409
+it.
+
+21
+00:01:21,794 --> 00:01:27,337
+The MCP way: ask Claude to process the
+cash part of a backout refund and to wait
+
+22
+00:01:27,357 --> 00:01:28,419
+for your yes.
+
+23
+00:01:29,069 --> 00:01:30,294
+The tool is pods_process_backout_refund.
+
+24
+00:01:32,556 --> 00:01:36,474
+It is a destructive write,
+so it shows the amount and waits for your
+
+25
+00:01:36,494 --> 00:01:37,506
+yes first.
+
+26
+00:01:39,303 --> 00:01:41,778
+Next, User Refund Logs.
+
+27
+00:01:42,441 --> 00:01:43,878
+Thanks for watching.

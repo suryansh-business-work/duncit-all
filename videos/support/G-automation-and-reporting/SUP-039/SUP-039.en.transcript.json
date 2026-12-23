@@ -1,0 +1,56 @@
+{
+  "id": "SUP-039",
+  "lang": "en",
+  "duration": 98.85,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.42,
+      "text": "Configure opens a wizard in three steps: Mailbox, Reply message, and Ticket and action time. This video is about the first two steps."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.08,
+      "end": 26.22,
+      "text": "The acknowledgement is the first thing a member reads. It must always carry the ticket number, so they can quote it when they write again."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.87,
+      "end": 36.8,
+      "text": "The Support manager configures it. The dialog cannot be dismissed by clicking outside, so a half finished rule is never saved by accident."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.46,
+      "end": 54.46,
+      "text": "Step one shows the mailbox and one switch: Automation paused means the mail is read but nothing is answered. Only the first message of a conversation opens a ticket and gets a reply. Anything that comes back on the same thread is left for a human."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 55.12,
+      "end": 76.66,
+      "text": "Next moves to step two, the reply message. The template must contain the ticket number placeholder. Chips for sender name, promised time, subject and mailbox can be added. A switch lets AI write the reply, and Preview shows the result. I close the dialog without saving."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 77.31,
+      "end": 92.59,
+      "text": "With MCP, communications mail automation preview shows how a reply would look and changes nothing. Communications update mail automation rule saves it, which changes live replies, so you say yes in chat first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 94.25,
+      "end": 95.82,
+      "text": "Thanks for watching."
+    }
+  ]
+}

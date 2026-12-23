@@ -1,0 +1,21 @@
+Mail Automation rule, part 1: mailbox and reply
+SUP-039 · EN
+
+[0:05] What it is
+Configure opens a wizard in three steps: Mailbox, Reply message, and Ticket and action time. This video is about the first two steps.
+
+[0:16] Why it exists
+The acknowledgement is the first thing a member reads. It must always carry the ticket number, so they can quote it when they write again.
+
+[0:26] Who uses it
+The Support manager configures it. The dialog cannot be dismissed by clicking outside, so a half finished rule is never saved by accident.
+
+[0:37] What you can do
+Step one shows the mailbox and one switch: Automation paused means the mail is read but nothing is answered. Only the first message of a conversation opens a ticket and gets a reply. Anything that comes back on the same thread is left for a human.
+Next moves to step two, the reply message. The template must contain the ticket number placeholder. Chips for sender name, promised time, subject and mailbox can be added. A switch lets AI write the reply, and Preview shows the result. I close the dialog without saving.
+
+[1:17] Do it with MCP
+With MCP, communications mail automation preview shows how a reply would look and changes nothing. Communications update mail automation rule saves it, which changes live replies, so you say yes in chat first.
+
+[1:33] Outro
+Thanks for watching.

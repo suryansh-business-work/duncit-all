@@ -1,0 +1,56 @@
+{
+  "id": "SUP-036",
+  "lang": "hi",
+  "duration": 99.79,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.52,
+      "text": "Learning settings में videos के नियम रहते हैं। बाईं तरफ़ दो cards हैं: Storage, जो बताता है कि videos कहाँ रखे जाते हैं, और Validations, जो बताता है कि video कैसा होना चाहिए।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.17,
+      "end": 31.87,
+      "text": "हर video के लिए एक जैसी सीमाएँ storage की रक्षा करती हैं और quality स्थिर रखती हैं। ये यहीं तय होती हैं, इसलिए किसी को developer से पूछना नहीं पड़ता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 32.53,
+      "end": 39.16,
+      "text": "Support manager इन्हें बदलता है, कभी-कभार। ज़्यादातर समय defaults ठीक रहते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.82,
+      "end": 56.57,
+      "text": "Storage Automatic हो सकता है, जो बीस megabyte तक ImageKit और उससे ऊपर Duncit server इस्तेमाल करता है, या हमेशा server, या हमेशा ImageKit, जो बीस megabyte से बड़ी फ़ाइलें मना करता है। पहले से upload हुए videos वहीं रहते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 57.23,
+      "end": 77.27,
+      "text": "Validations में आप सबसे बड़ा video megabyte में, allowed formats, और सबसे छोटी तथा सबसे लंबी length seconds में तय करते हैं। तीन switches vertical video, thumbnail और description को ज़रूरी कर सकते हैं। कुछ बदलने तक Save और Reset disabled रहते हैं, और मैं कुछ नहीं बदलता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 77.93,
+      "end": 93.53,
+      "text": "MCP में support tutorial settings ये नियम पढ़ता है, और support update tutorial settings इन्हें बदलता है। बदलाव उसके बाद के हर upload पर लागू होता है, इसलिए सेव करने से पहले असिस्टेंट चैट में आपसे पूछता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 95.19,
+      "end": 97.29,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

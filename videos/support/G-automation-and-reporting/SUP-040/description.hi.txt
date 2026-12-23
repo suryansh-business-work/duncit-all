@@ -1,0 +1,17 @@
+Mail Automation rule, part 2: ticket type और SLA
+
+Mail Automation wizard का तीसरा चरण तय करता है कि email किस तरह का ticket बनेगा और भेजने वाले से कितना समय promise होगा। आप देखेंगे कि ticket types, minimum और maximum घंटे, उनसे बनने वाला वाक्य, और Save सिर्फ़ इसी चरण पर क्यों है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:35 आप क्या कर सकते हैं
+1:09 MCP से कैसे करें
+1:25 समापन
+
+MCP tools: communications_update_mail_automation_rule (बदलाव)
+सैंपल प्रॉम्प्ट: "Set mailbox <id> to Support tickets with SLA 4-24 hours. Ask me first."
+
+#Duncit #Support #mailautomation #SLA #tickettype

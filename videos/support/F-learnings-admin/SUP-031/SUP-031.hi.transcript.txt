@@ -1,0 +1,21 @@
+दूसरी भाषा का audio: Hindi और English
+SUP-031 · HI
+
+[0:05] यह क्या है
+एक Learning में दूसरी आवाज़ का track हो सकता है। वही तस्वीर English आवाज़ या Hindi आवाज़ के साथ चलती है, और member चुनता है कि कौन सी सुननी है।
+
+[0:17] यह क्यों है
+यह एक recording है जिसमें दो आवाज़ें हैं, इसलिए screen दो बार record नहीं करनी पड़ती, और Hindi बोलने वाले members को उनकी अपनी भाषा मिलती है।
+
+[0:27] कौन इस्तेमाल करता है
+दूसरी आवाज़ record होने के बाद Support manager इसे जोड़ता है।
+
+[0:32] आप क्या कर सकते हैं
+New learning या Edit में audio version main video के पास upload होता है। System दोनों की length मिलाता है, और बहुत फ़र्क हो तो error दिखाता है, क्योंकि जल्दी या देर से खत्म होने वाली आवाज़ तस्वीरों से मेल नहीं खाएगी।
+एक बात याद रखिए: अगर आप नया main video upload करते हैं, तो सेव किया हुआ audio version हट जाता है, और audio दोबारा upload करना पड़ता है।
+
+[0:59] MCP से कैसे करें
+MCP में support update tutorial सेव हुई Learning बदलता है, audio सहित। फ़ाइल पहले upload होती है और link की तरह दी जाती है। असिस्टेंट सही field का नाम tool description से पढ़ता है, और reason माँगता है।
+
+[1:17] समापन
+देखने के लिए धन्यवाद।

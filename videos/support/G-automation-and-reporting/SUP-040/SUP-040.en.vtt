@@ -1,0 +1,98 @@
+WEBVTT
+
+1
+00:00:05.853 --> 00:00:08.815
+Step three is named Ticket and action
+time.
+
+2
+00:00:09.478 --> 00:00:14.558
+It decides what kind of ticket the email
+opens, and what time the sender is told to
+
+3
+00:00:14.578 --> 00:00:15.478
+expect.
+
+4
+00:00:17.057 --> 00:00:20.032
+The ticket type sends the mail to the
+right queue.
+
+5
+00:00:20.694 --> 00:00:24.700
+The promised time is a commitment,
+written into the acknowledgement,
+
+6
+00:00:24.720 --> 00:00:27.657
+so the member knows when to expect an
+answer.
+
+7
+00:00:28.456 --> 00:00:33.149
+The Support manager decides this,
+because it commits the team to a response
+
+8
+00:00:33.169 --> 00:00:34.069
+time.
+
+9
+00:00:34.561 --> 00:00:37.799
+Choose Support, Grievance or Report a
+problem.
+
+10
+00:00:38.461 --> 00:00:43.003
+Then set the shortest and the longest
+hours, between one and seven hundred
+
+11
+00:00:43.024 --> 00:00:43.924
+twenty.
+
+12
+00:00:44.449 --> 00:00:47.236
+The shortest cannot be above the longest.
+
+13
+00:00:47.899 --> 00:00:50.999
+The wizard writes the sentence the member
+will read.
+
+14
+00:00:51.797 --> 00:00:56.127
+Save appears only here,
+on the last step, so a rule can never be
+
+15
+00:00:56.147 --> 00:00:57.510
+saved half done.
+
+16
+00:00:58.172 --> 00:01:01.135
+I press Close and leave the rule as it
+was.
+
+17
+00:01:07.331 --> 00:01:12.686
+With MCP, communications update mail
+automation rule sets the ticket type and
+
+18
+00:01:12.706 --> 00:01:13.606
+the hours.
+
+19
+00:01:14.256 --> 00:01:19.249
+It changes how real mail is handled,
+so it needs a reason, and the assistant
+
+20
+00:01:19.268 --> 00:01:21.256
+asks you in the chat first.
+
+21
+00:01:23.057 --> 00:01:24.495
+Thanks for watching.

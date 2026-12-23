@@ -1,0 +1,167 @@
+{
+  "id": "SUP-015",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Tickets"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "The reply box at the bottom of an open ticket is a rich text editor with attachments. You see how a reply is written and sent, what the Sent and Seen ticks mean, and what the page shows once a ticket is resolved or closed.",
+  "covers": [
+    {
+      "topic": "Reply composer area at the bottom of a ticket",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: a clear reply in the app and by email",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who writes replies",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Write, attach, Send; Sent and Seen ticks",
+      "start": 34.7,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Resolved notice with Close; Closed is read only",
+      "start": 52.3,
+      "time": "0:52",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_ticket, support_reply_to_ticket",
+      "start": 69.8,
+      "time": "1:09",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 92.83,
+  "title": "Replying to a ticket: editor and attachments",
+  "description": "The reply box at the bottom of an open ticket is a rich text editor with attachments. You see how a reply is written and sent, what the Sent and Seen ticks mean, and what the page shows once a ticket is resolved or closed.",
+  "labels": [
+    "Support",
+    "tickets",
+    "reply",
+    "editor",
+    "attachments"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.87,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26.54,
+      "time": "0:26",
+      "title": "Who uses it"
+    },
+    {
+      "start": 34.42,
+      "time": "0:34",
+      "title": "What you can do"
+    },
+    {
+      "start": 69.53,
+      "time": "1:09",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 87.95,
+      "time": "1:27",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_ticket",
+      "mode": "R"
+    },
+    {
+      "name": "support_reply_to_ticket",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Draft a reply to ticket <id> and show it to me. Send only after I say yes.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-015.en.1080p.mp4",
+    "SUP-015.en.720p.mp4",
+    "SUP-015.en.480p.mp4",
+    "SUP-015.en.360p.mp4",
+    "SUP-015.en.srt",
+    "SUP-015.en.vtt",
+    "SUP-015.en.transcript.txt",
+    "SUP-015.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-015.en.1080p.mp4",
+      "bytes": 9603965
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-015.en.720p.mp4",
+      "bytes": 4710714
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-015.en.480p.mp4",
+      "bytes": 2717792
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-015.en.360p.mp4",
+      "bytes": 1786387
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "MarkTicketRead": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:33:00.141Z",
+  "playlist_dir": "C-tickets",
+  "needs_decision": "No reply was written or sent. Production has no Open or Pending ticket, so the composer cannot be shown: a reply reaches a real member by email and in the app. The closed internal test ticket shows the read-only notice, and the composer is described in the narration."
+}

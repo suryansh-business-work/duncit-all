@@ -1,0 +1,104 @@
+1
+00:00:05,850 --> 00:00:09,787
+Payment Logs has a Refund action for
+successful payments.
+
+2
+00:00:10,450 --> 00:00:14,905
+It sends the money back to the buyer
+through the gateway, and keeps a record of
+
+3
+00:00:14,925 --> 00:00:15,825
+it.
+
+4
+00:00:16,205 --> 00:00:17,792
+Why does it exist?
+
+5
+00:00:18,455 --> 00:00:21,893
+A refund done outside the system leaves no
+trail.
+
+6
+00:00:22,555 --> 00:00:27,130
+Done here, it is tied to the payment,
+to your name, and to a reason.
+
+7
+00:00:27,928 --> 00:00:30,441
+Only finance managers can refund.
+
+8
+00:00:31,116 --> 00:00:35,541
+The server checks it, so a hidden button
+would not help anyone else.
+
+9
+00:00:36,332 --> 00:00:41,412
+The Refund action appears only on rows
+that are successful, because a pending or
+
+10
+00:00:41,432 --> 00:00:44,020
+failed payment has no money to return.
+
+11
+00:00:44,695 --> 00:00:49,899
+When you press it, you can type a reason,
+and a confirmation dialog asks you once
+
+12
+00:00:49,920 --> 00:00:50,820
+more.
+
+13
+00:00:51,170 --> 00:00:56,212
+After you confirm, the refund is requested
+at Razorpay, and the payment turns to
+
+14
+00:00:56,232 --> 00:00:58,620
+Refunded when the gateway confirms.
+
+15
+00:00:59,282 --> 00:01:02,645
+In this recording we only point at the
+Actions column.
+
+16
+00:01:03,307 --> 00:01:08,532
+We never press Refund on the live portal,
+because it would send real money back.
+
+17
+00:01:09,331 --> 00:01:14,574
+The MCP way: ask Claude to refund a
+payment with a reason, and to wait for
+
+18
+00:01:14,593 --> 00:01:15,494
+your yes.
+
+19
+00:01:16,131 --> 00:01:17,556
+The tool is finance_refund_payment.
+
+20
+00:01:19,268 --> 00:01:23,111
+It is a destructive write,
+so it must stop and wait for your clear
+
+21
+00:01:23,131 --> 00:01:25,281
+yes before any money moves.
+
+22
+00:01:27,079 --> 00:01:31,254
+Next, Payment Detail: header,
+amounts and customer.
+
+23
+00:01:31,942 --> 00:01:33,379
+Thanks for watching.

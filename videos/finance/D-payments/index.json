@@ -393,6 +393,197 @@
    }
   },
   {
+   "id": "FIN-020",
+   "playlist": "D",
+   "order": 3,
+   "path": "D-payments/FIN-020",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Refund a payment from Payment Logs",
+    "hi": "Payment Logs से पेमेंट रिफंड करें"
+   },
+   "duration_seconds": {
+    "en": 94.37,
+    "hi": 102.33
+   },
+   "summary": {
+    "en": "A finance manager can refund a successful payment from Payment Logs. This video explains where the Refund action appears, why it is limited to successful payments, the optional reason and the confirmation. The Refund action was never pressed on the live portal, because it returns real money.",
+    "hi": "Finance manager Payment Logs से successful पेमेंट रिफंड कर सकता है। इस वीडियो में समझाया गया है कि Refund एक्शन कहाँ दिखता है, वह सिर्फ़ successful पेमेंट तक सीमित क्यों है, वैकल्पिक reason और कन्फर्मेशन क्या है। लाइव पोर्टल पर Refund एक्शन कभी नहीं दबाया गया, क्योंकि उससे असली पैसा लौटता है।"
+   },
+   "tags": [
+    "Finance",
+    "refund",
+    "payment logs",
+    "razorpay",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_refund_payment",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.87,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.59,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.99,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 68.99,
+      "time": "1:08",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.74,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.44,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.3,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.4,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.36,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 94.84,
+      "time": "1:34",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Refund action",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a refund goes through the system",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Only finance managers",
+      "start": 27.9,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Where it shows and what it asks",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_refund_payment",
+      "start": 69.3,
+      "time": "1:09",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Refund एक्शन",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "रिफंड सिस्टम से क्यों",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "सिर्फ़ finance manager",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "यह कहाँ दिखता है और क्या पूछता है",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_refund_payment",
+      "start": 74.7,
+      "time": "1:14",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "FIN-021",
    "playlist": "D",
    "order": 4,
@@ -569,6 +760,780 @@
       "topic": "MCP: finance_payment_detail",
       "start": 91.8,
       "time": "1:31",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-022",
+   "playlist": "D",
+   "order": 5,
+   "path": "D-payments/FIN-022",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payment Detail: steps, artifacts and retry",
+    "hi": "Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई"
+   },
+   "duration_seconds": {
+    "en": 118.3,
+    "hi": 126.07
+   },
+   "summary": {
+    "en": "After the money arrives, the system runs steps: record the payment, issue the invoice, count the coupon, spend coins, send the receipt. This video shows the artifacts table, the Pod, Products and Gift card tabs, the pipeline steps timeline and how a failed step could be retried. No step needed a retry on this payment and nothing was retried.",
+    "hi": "पैसा आने के बाद सिस्टम कुछ steps चलाता है: पेमेंट रिकॉर्ड करना, इनवॉइस बनाना, कूपन गिनना, कॉइन ख़र्च करना, रसीद भेजना। इस वीडियो में artifacts टेबल, Pod, Products और Gift card टैब, pipeline steps टाइमलाइन और failed step को retry करने का तरीका दिखाया गया है। इस पेमेंट में किसी step को retry की ज़रूरत नहीं थी और कुछ retry नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "payment detail",
+    "pipeline steps",
+    "retry",
+    "artifacts",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payment_detail",
+     "mode": "R"
+    },
+    {
+     "name": "finance_retry_payment_steps",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.05,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.76,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.67,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 91.78,
+      "time": "1:31",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 110.35,
+      "time": "1:50",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.02,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.32,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.44,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 97.61,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 118.42,
+      "time": "1:58",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The steps after the money arrives",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Find the broken step without engineers",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who repairs steps",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Artifacts, tabs and the timeline",
+      "start": 38,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_detail",
+      "start": 92.1,
+      "time": "1:32",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "पैसा आने के बाद के steps",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "बिना इंजीनियर के टूटा step ढूँढें",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "steps कौन ठीक करता है",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Artifacts, टैब और टाइमलाइन",
+      "start": 40.7,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_detail",
+      "start": 97.9,
+      "time": "1:37",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-023",
+   "playlist": "D",
+   "order": 6,
+   "path": "D-payments/FIN-023",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payment Detail: the refund section and Refund to Source",
+    "hi": "Payment Detail: रिफंड सेक्शन और Refund to Source"
+   },
+   "duration_seconds": {
+    "en": 103.33,
+    "hi": 110.9
+   },
+   "summary": {
+    "en": "The Refund section of the payment detail lists every refund attached to the payment, by kind, with colour that says whether money is still owed. This video opens a completed coin refund and a Pod Shop refund, explains the states and the Refund to source dialog. The Refund to source action never appeared on this fully refunded payment and nothing was sent.",
+    "hi": "Payment Detail का Refund सेक्शन पेमेंट से जुड़े हर रिफंड को kind के हिसाब से दिखाता है, और रंग बताता है कि पैसा अभी बाकी है या नहीं। इस वीडियो में पूरा हो चुका coin रिफंड और Pod Shop रिफंड खोला गया है, और states व Refund to source डायलॉग समझाया गया है। इस पूरी तरह refund हो चुके पेमेंट पर Refund to source एक्शन आया ही नहीं और कुछ भेजा नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "refund",
+    "refund to source",
+    "payment detail",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payment_detail",
+     "mode": "R"
+    },
+    {
+     "name": "finance_refund_payment_to_source",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.24,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.33,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.57,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 78.93,
+      "time": "1:18",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 98.12,
+      "time": "1:38",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.96,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.51,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 33.3,
+      "time": "0:33",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 83.76,
+      "time": "1:23",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 105.87,
+      "time": "1:45",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Every refund on the payment",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "See the state before sending money back",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Open the kinds and read the colours",
+      "start": 31.9,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_refund_payment_to_source",
+      "start": 79.2,
+      "time": "1:19",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "पेमेंट पर हर रिफंड",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पैसा लौटाने से पहले state देखें",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "kinds खोलें और रंग पढ़ें",
+      "start": 33.6,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_refund_payment_to_source",
+      "start": 84.1,
+      "time": "1:24",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-024",
+   "playlist": "D",
+   "order": 7,
+   "path": "D-payments/FIN-024",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Round Offs",
+    "hi": "Round Offs"
+   },
+   "duration_seconds": {
+    "en": 103.33,
+    "hi": 101.3
+   },
+   "summary": {
+    "en": "Every bill is rounded up to the next whole rupee before coins are applied. The Round Offs page lists each payment that rounding added something to, with three totals: payments rounded, round off added and round off collected. This video explains the totals, the columns and the Source column. Customer details are blurred.",
+    "hi": "हर बिल कॉइन लगने से पहले अगले पूरे रुपये तक राउंड-अप किया जाता है। Round Offs पेज उन सभी पेमेंट की लिस्ट है जिनमें राउंडिंग ने कुछ जोड़ा, और तीन टोटल के साथ: payments rounded, round off added और round off collected। इस वीडियो में टोटल, कॉलम और Source कॉलम समझाए गए हैं। कस्टमर की जानकारी ब्लर है।"
+   },
+   "tags": [
+    "Finance",
+    "round off",
+    "payments",
+    "accounting",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payment_round_offs_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.12,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.25,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.33,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 81.09,
+      "time": "1:21",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 95.82,
+      "time": "1:35",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.24,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.04,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 77.45,
+      "time": "1:17",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 93.72,
+      "time": "1:33",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Round Offs is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why track a few paise",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "The three totals and the table",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_round_offs_table",
+      "start": 81.4,
+      "time": "1:21",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Round Offs क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कुछ पैसे का हिसाब क्यों",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "इसे कौन इस्तेमाल करता है",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "तीन टोटल और टेबल",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_round_offs_table",
+      "start": 77.8,
+      "time": "1:17",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-025",
+   "playlist": "D",
+   "order": 8,
+   "path": "D-payments/FIN-025",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payment Trace: find any payment by ID",
+    "hi": "Payment Trace: किसी भी ID से पेमेंट ढूँढें"
+   },
+   "duration_seconds": {
+    "en": 94.73,
+    "hi": 99.6
+   },
+   "summary": {
+    "en": "Payment Trace follows one reference across the whole system. Paste a Duncit reference, an invoice number, or a Razorpay payment, order or refund ID, and it shows every payment the ID belongs to and every log it appears in. This video explains what to paste, the exact-match rule and how to read the result. All IDs and buyer details are blurred.",
+    "hi": "Payment Trace एक रेफ़रेंस को पूरे सिस्टम में फ़ॉलो करता है। Duncit रेफ़रेंस, इनवॉइस नंबर या Razorpay का payment, order या refund ID पेस्ट कीजिए, और यह दिखाता है कि वह ID किन पेमेंट का है और किन लॉग में आती है। इस वीडियो में समझाया गया है कि क्या पेस्ट करें, exact-match नियम क्या है और नतीजा कैसे पढ़ें। सभी ID और ख़रीदार की जानकारी ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "payment trace",
+    "search",
+    "razorpay id",
+    "support",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payment_trace",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.37,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.76,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.66,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.07,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.65,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.6,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.46,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36.34,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.4,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 92.86,
+      "time": "1:32",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Payment Trace is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one search for every ID",
+      "start": 13.7,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Paste an ID and read the result",
+      "start": 35,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_trace",
+      "start": 72.4,
+      "time": "1:12",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Payment Trace क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "हर ID के लिए एक ही सर्च",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "इसे कौन इस्तेमाल करता है",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "ID पेस्ट करें और नतीजा पढ़ें",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_trace",
+      "start": 75.7,
+      "time": "1:15",
       "seg": "s05"
      }
     ]
@@ -791,6 +1756,106 @@
    "playlist_name": "Payments"
   },
   {
+   "topic": "The Refund action",
+   "language": "en",
+   "video": "FIN-020",
+   "title": "Refund a payment from Payment Logs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Why a refund goes through the system",
+   "language": "en",
+   "video": "FIN-020",
+   "title": "Refund a payment from Payment Logs",
+   "start": 16.2,
+   "time": "0:16",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Only finance managers",
+   "language": "en",
+   "video": "FIN-020",
+   "title": "Refund a payment from Payment Logs",
+   "start": 27.9,
+   "time": "0:27",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Where it shows and what it asks",
+   "language": "en",
+   "video": "FIN-020",
+   "title": "Refund a payment from Payment Logs",
+   "start": 36.3,
+   "time": "0:36",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_refund_payment",
+   "language": "en",
+   "video": "FIN-020",
+   "title": "Refund a payment from Payment Logs",
+   "start": 69.3,
+   "time": "1:09",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Refund एक्शन",
+   "language": "hi",
+   "video": "FIN-020",
+   "title": "Payment Logs से पेमेंट रिफंड करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "रिफंड सिस्टम से क्यों",
+   "language": "hi",
+   "video": "FIN-020",
+   "title": "Payment Logs से पेमेंट रिफंड करें",
+   "start": 16.7,
+   "time": "0:16",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "सिर्फ़ finance manager",
+   "language": "hi",
+   "video": "FIN-020",
+   "title": "Payment Logs से पेमेंट रिफंड करें",
+   "start": 28.6,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "यह कहाँ दिखता है और क्या पूछता है",
+   "language": "hi",
+   "video": "FIN-020",
+   "title": "Payment Logs से पेमेंट रिफंड करें",
+   "start": 38.7,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_refund_payment",
+   "language": "hi",
+   "video": "FIN-020",
+   "title": "Payment Logs से पेमेंट रिफंड करें",
+   "start": 74.7,
+   "time": "1:14",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
    "topic": "What the detail page is",
    "language": "en",
    "video": "FIN-021",
@@ -887,6 +1952,406 @@
    "title": "Payment Detail: हेडर, अमाउंट और कस्टमर",
    "start": 91.8,
    "time": "1:31",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "The steps after the money arrives",
+   "language": "en",
+   "video": "FIN-022",
+   "title": "Payment Detail: steps, artifacts and retry",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Find the broken step without engineers",
+   "language": "en",
+   "video": "FIN-022",
+   "title": "Payment Detail: steps, artifacts and retry",
+   "start": 18.3,
+   "time": "0:18",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Who repairs steps",
+   "language": "en",
+   "video": "FIN-022",
+   "title": "Payment Detail: steps, artifacts and retry",
+   "start": 29.1,
+   "time": "0:29",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Artifacts, tabs and the timeline",
+   "language": "en",
+   "video": "FIN-022",
+   "title": "Payment Detail: steps, artifacts and retry",
+   "start": 38,
+   "time": "0:37",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_detail",
+   "language": "en",
+   "video": "FIN-022",
+   "title": "Payment Detail: steps, artifacts and retry",
+   "start": 92.1,
+   "time": "1:32",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "पैसा आने के बाद के steps",
+   "language": "hi",
+   "video": "FIN-022",
+   "title": "Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "बिना इंजीनियर के टूटा step ढूँढें",
+   "language": "hi",
+   "video": "FIN-022",
+   "title": "Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "steps कौन ठीक करता है",
+   "language": "hi",
+   "video": "FIN-022",
+   "title": "Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Artifacts, टैब और टाइमलाइन",
+   "language": "hi",
+   "video": "FIN-022",
+   "title": "Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई",
+   "start": 40.7,
+   "time": "0:40",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_detail",
+   "language": "hi",
+   "video": "FIN-022",
+   "title": "Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई",
+   "start": 97.9,
+   "time": "1:37",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Every refund on the payment",
+   "language": "en",
+   "video": "FIN-023",
+   "title": "Payment Detail: the refund section and Refund to Source",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "See the state before sending money back",
+   "language": "en",
+   "video": "FIN-023",
+   "title": "Payment Detail: the refund section and Refund to Source",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Finance managers",
+   "language": "en",
+   "video": "FIN-023",
+   "title": "Payment Detail: the refund section and Refund to Source",
+   "start": 25.6,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Open the kinds and read the colours",
+   "language": "en",
+   "video": "FIN-023",
+   "title": "Payment Detail: the refund section and Refund to Source",
+   "start": 31.9,
+   "time": "0:31",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_refund_payment_to_source",
+   "language": "en",
+   "video": "FIN-023",
+   "title": "Payment Detail: the refund section and Refund to Source",
+   "start": 79.2,
+   "time": "1:19",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "पेमेंट पर हर रिफंड",
+   "language": "hi",
+   "video": "FIN-023",
+   "title": "Payment Detail: रिफंड सेक्शन और Refund to Source",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "पैसा लौटाने से पहले state देखें",
+   "language": "hi",
+   "video": "FIN-023",
+   "title": "Payment Detail: रिफंड सेक्शन और Refund to Source",
+   "start": 15.3,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Finance manager",
+   "language": "hi",
+   "video": "FIN-023",
+   "title": "Payment Detail: रिफंड सेक्शन और Refund to Source",
+   "start": 25.8,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "kinds खोलें और रंग पढ़ें",
+   "language": "hi",
+   "video": "FIN-023",
+   "title": "Payment Detail: रिफंड सेक्शन और Refund to Source",
+   "start": 33.6,
+   "time": "0:33",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_refund_payment_to_source",
+   "language": "hi",
+   "video": "FIN-023",
+   "title": "Payment Detail: रिफंड सेक्शन और Refund to Source",
+   "start": 84.1,
+   "time": "1:24",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "What Round Offs is",
+   "language": "en",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Why track a few paise",
+   "language": "en",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 29.6,
+   "time": "0:29",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "The three totals and the table",
+   "language": "en",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 38.6,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_round_offs_table",
+   "language": "en",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 81.4,
+   "time": "1:21",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Round Offs क्या है",
+   "language": "hi",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "कुछ पैसे का हिसाब क्यों",
+   "language": "hi",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 17.5,
+   "time": "0:17",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "इसे कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 28.3,
+   "time": "0:28",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "तीन टोटल और टेबल",
+   "language": "hi",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 38.3,
+   "time": "0:38",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_round_offs_table",
+   "language": "hi",
+   "video": "FIN-024",
+   "title": "Round Offs",
+   "start": 77.8,
+   "time": "1:17",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "What Payment Trace is",
+   "language": "en",
+   "video": "FIN-025",
+   "title": "Payment Trace: find any payment by ID",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Why one search for every ID",
+   "language": "en",
+   "video": "FIN-025",
+   "title": "Payment Trace: find any payment by ID",
+   "start": 13.7,
+   "time": "0:13",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "FIN-025",
+   "title": "Payment Trace: find any payment by ID",
+   "start": 24.1,
+   "time": "0:24",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Paste an ID and read the result",
+   "language": "en",
+   "video": "FIN-025",
+   "title": "Payment Trace: find any payment by ID",
+   "start": 35,
+   "time": "0:34",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_trace",
+   "language": "en",
+   "video": "FIN-025",
+   "title": "Payment Trace: find any payment by ID",
+   "start": 72.4,
+   "time": "1:12",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "Payment Trace क्या है",
+   "language": "hi",
+   "video": "FIN-025",
+   "title": "Payment Trace: किसी भी ID से पेमेंट ढूँढें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "हर ID के लिए एक ही सर्च",
+   "language": "hi",
+   "video": "FIN-025",
+   "title": "Payment Trace: किसी भी ID से पेमेंट ढूँढें",
+   "start": 13.9,
+   "time": "0:13",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "इसे कौन इस्तेमाल करता है",
+   "language": "hi",
+   "video": "FIN-025",
+   "title": "Payment Trace: किसी भी ID से पेमेंट ढूँढें",
+   "start": 24.8,
+   "time": "0:24",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "ID पेस्ट करें और नतीजा पढ़ें",
+   "language": "hi",
+   "video": "FIN-025",
+   "title": "Payment Trace: किसी भी ID से पेमेंट ढूँढें",
+   "start": 36.6,
+   "time": "0:36",
+   "playlist": "D",
+   "playlist_name": "Payments"
+  },
+  {
+   "topic": "MCP: finance_payment_trace",
+   "language": "hi",
+   "video": "FIN-025",
+   "title": "Payment Trace: किसी भी ID से पेमेंट ढूँढें",
+   "start": 75.7,
+   "time": "1:15",
    "playlist": "D",
    "playlist_name": "Payments"
   }

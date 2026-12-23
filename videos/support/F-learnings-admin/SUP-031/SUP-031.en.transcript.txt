@@ -1,0 +1,21 @@
+Other-language audio: Hindi and English
+SUP-031 · EN
+
+[0:05] What it is
+A Learning can have a second voice track. The same picture plays with an English voice or a Hindi voice, and the member chooses which one to hear.
+
+[0:15] Why it exists
+It is one recording with two voices, so you do not record the screen twice, and Hindi speaking members get their own language.
+
+[0:24] Who uses it
+The Support manager adds it, after the second voice is recorded.
+
+[0:29] What you can do
+In New learning or Edit, the audio version is uploaded next to the main video. The system compares the two lengths, and shows an error if they differ too much, because a voice that ends early or late would not match the pictures.
+One thing to remember: if you upload a new main video, the saved audio version is cleared, and you upload the audio again.
+
+[0:54] Do it with MCP
+With MCP, support update tutorial changes a saved Learning, including its audio. The file is uploaded first and passed as a link. The assistant reads the tool description for the exact field name, and needs a reason.
+
+[1:12] Outro
+Thanks for watching.

@@ -1,0 +1,20 @@
+Pod Shop: payment logs and order refunds
+FIN-035 · EN
+
+[0:05] What it is
+This is the Pod Shop payment log. It lists payments that bought Pod Shop products: shop carts, and pod bookings that carried shop add-ons. Pet store payments are never listed here.
+
+[0:19] Why it exists
+Why separate? The shop has its own orders, shipping and returns. Keeping its money apart makes reconciling the shop simple, and keeps it from mixing with the pet store.
+
+[0:32] Who uses it
+Finance staff use it, and so do the teams that handle shop orders.
+
+[0:38] What you can do
+The five cards at the top work as on Payment Logs: successful payments, gross, platform fees, GST collected and Smart Incentive discounts. In the table, Checkout tells you if it was a shop cart or a pod add-on. Coins used and Cash paid show how the buyer paid, and Refund shows if money went back. Now Order Refunds. There is one row for each refund: a cancelled order, or an item sent back. The cards say how much went back to the original payment, how many coins went back to the wallet, and Manual payout needed, which is money Razorpay refused and that someone must pay by hand or retry from the order.
+
+[1:23] Do it with MCP
+The MCP way: ask Claude for Pod Shop order refunds this month and the cash versus coins split. It uses finance_shop_payments_table and finance_shop_order_refunds_table, both read only.
+
+[1:39] Outro
+Next, Ecomm store: payment logs and order refunds. Thanks for watching.

@@ -1,0 +1,56 @@
+{
+  "id": "MKT-013",
+  "lang": "hi",
+  "duration": 119.02,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.88,
+      "text": "Integrations वह जगह है जहाँ हर social network का app जोड़ा जाता है: उसका app ID और secret, एक बार सेव, ताकि portal उस network से बात कर सके।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.53,
+      "end": 30.91,
+      "text": "क्यों? कोई भी network, Duncit को account सिर्फ़ एक registered app के ज़रिए connect करने देता है। जब तक app यहाँ नहीं है, Social Accounts के Connect button के पास कोई रास्ता नहीं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.57,
+      "end": 40.81,
+      "text": "यह पेज सिर्फ़ managers को दिखता है। यह हर network के लिए एक बार का setup है, और फिर सिर्फ़ तब जब कोई secret बदले।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.47,
+      "end": 59.59,
+      "text": "Tabs हैं Instagram, Facebook और Instagram के लिए Meta, Threads, YouTube, LinkedIn और X, फिर lead research के लिए Google search और AI के लिए Claude। हर tab बताता है कि उसे कौन सी keys चाहिए और वे network के developer console में कहाँ मिलेंगी।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 60.25,
+      "end": 86.47,
+      "text": "Keys एक gate के पीछे हैं। हर session के लिए एक one-time code root admin को email होता है, ताकि keys उनके मालिक के पास ही रहें। Code के बाद आप app ID और secret भरते हैं, Test connection दबाते हैं, और redirect URL और webhook URL कॉपी करके network के app में register करते हैं। यहाँ हम gate पर रुकते हैं: इन keys को कभी share या screenshot न करें।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 87.13,
+      "end": 109.95,
+      "text": "MCP से पूछिए: Meta app में कौन सा redirect URL और webhook URL register करूँ? असिस्टेंट marketing_social_redirect_uri और marketing_social_webhook_url चलाता है। दोनों सिर्फ़ पढ़ते हैं। secret, token या credential नाम वाला हर field मना है, इसलिए keys कभी AI से होकर नहीं जातीं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 111.61,
+      "end": 118.12,
+      "text": "अगले वीडियो में Account connect करें और account picker इस्तेमाल करें। धन्यवाद।"
+    }
+  ]
+}

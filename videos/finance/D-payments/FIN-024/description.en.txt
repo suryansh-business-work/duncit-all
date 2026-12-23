@@ -1,0 +1,17 @@
+Round Offs
+
+Every bill is rounded up to the next whole rupee before coins are applied. The Round Offs page lists each payment that rounding added something to, with three totals: payments rounded, round off added and round off collected. This video explains the totals, the columns and the Source column. Customer details are blurred.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:29 Who uses it
+0:38 What you can do
+1:21 Do it with MCP
+1:35 Outro
+
+MCP tools: finance_payment_round_offs_table (read-only)
+Sample prompt: "How much round-off was collected this month, by source?"
+
+#Duncit #Finance #roundoff #payments #accounting #MCP

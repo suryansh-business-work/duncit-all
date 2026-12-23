@@ -1,0 +1,167 @@
+{
+  "id": "FIN-037",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Money Out (withdrawals, bank checks, send money, payroll)"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Withdrawal Payments lists the withdrawal requests raised against each pod by hosts, venue owners, e-commerce brands and club admins. This video shows the role filter, the pod list and the detail table with withdrawer, method, role, schedule, amount, masked account, decision and payment status. Names and bank details are blurred.",
+  "covers": [
+    {
+      "topic": "What Withdrawal Payments is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why requests are grouped by pod",
+      "start": 20,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance managers decide",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "Role filter, pod list and detail",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_pod_withdrawal_groups_table",
+      "start": 85,
+      "time": "1:24",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 109.5,
+  "title": "Withdrawal Payments: pods and roles",
+  "description": "Withdrawal Payments lists the withdrawal requests raised against each pod by hosts, venue owners, e-commerce brands and club admins. This video shows the role filter, the pod list and the detail table with withdrawer, method, role, schedule, amount, masked account, decision and payment status. Names and bank details are blurred.",
+  "labels": [
+    "Finance",
+    "withdrawals",
+    "money out",
+    "payouts",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.71,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 31.87,
+      "time": "0:31",
+      "title": "Who uses it"
+    },
+    {
+      "start": 38.91,
+      "time": "0:38",
+      "title": "What you can do"
+    },
+    {
+      "start": 84.68,
+      "time": "1:24",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 101.6,
+      "time": "1:41",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_pod_withdrawal_groups_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_withdrawal_summary",
+      "mode": "R"
+    },
+    {
+      "name": "finance_pod_withdrawals_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_withdrawal_requests",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which pods have pending withdrawals and from which roles?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-037.en.1080p.mp4",
+    "FIN-037.en.720p.mp4",
+    "FIN-037.en.480p.mp4",
+    "FIN-037.en.360p.mp4",
+    "FIN-037.en.srt",
+    "FIN-037.en.vtt",
+    "FIN-037.en.transcript.txt",
+    "FIN-037.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-037.en.1080p.mp4",
+      "bytes": 10358554
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-037.en.720p.mp4",
+      "bytes": 5207151
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-037.en.480p.mp4",
+      "bytes": 3092199
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-037.en.360p.mp4",
+      "bytes": 2046428
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:38:26.461Z",
+  "playlist_dir": "H-money-out-withdrawals-bank-checks-send-money-payroll"
+}

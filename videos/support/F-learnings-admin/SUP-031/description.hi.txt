@@ -1,0 +1,17 @@
+दूसरी भाषा का audio: Hindi और English
+
+एक recording में दूसरी आवाज़ भी जुड़ सकती है। आप देखेंगे कि audio version उसी video से क्यों जुड़ता है, उसकी length main video से कैसे मिलाई जाती है, और main video बदलने पर क्या होता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:32 आप क्या कर सकते हैं
+0:59 MCP से कैसे करें
+1:17 समापन
+
+MCP tools: support_update_tutorial (बदलाव)
+सैंपल प्रॉम्प्ट: "Attach the Hindi audio file to Learning <id>. Ask me for the file."
+
+#Duncit #Support #Learnings #audioversion #Hindi #English

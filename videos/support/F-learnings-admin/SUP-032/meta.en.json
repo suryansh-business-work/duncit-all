@@ -1,0 +1,164 @@
+{
+  "id": "SUP-032",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "A saved Learning can be edited or removed from its row. You see where the Edit and Delete icons are, what can be changed, and why deleting needs a second look.",
+  "covers": [
+    {
+      "topic": "Row actions on a Learning",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: fix, refresh or retire a video",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 25.3,
+      "time": "0:25",
+      "seg": "s03"
+    },
+    {
+      "topic": "Edit dialog; limits not re-checked for saved videos",
+      "start": 32.3,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Delete asks to confirm; Draft is the safer choice",
+      "start": 49.1,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_update_tutorial, support_delete_tutorial",
+      "start": 63.2,
+      "time": "1:03",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 84.03,
+  "title": "Edit and delete a Learning",
+  "description": "A saved Learning can be edited or removed from its row. You see where the Edit and Delete icons are, what can be changed, and why deleting needs a second look.",
+  "labels": [
+    "Support",
+    "Learnings",
+    "edit learning",
+    "delete learning"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.2,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 24.96,
+      "time": "0:24",
+      "title": "Who uses it"
+    },
+    {
+      "start": 32.05,
+      "time": "0:32",
+      "title": "What you can do"
+    },
+    {
+      "start": 62.9,
+      "time": "1:02",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 79.14,
+      "time": "1:19",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_update_tutorial",
+      "mode": "W"
+    },
+    {
+      "name": "support_delete_tutorial",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Rename Learning <id>. Then delete Learning <id2> (ask me first).",
+  "mcp_confirm_shown": true,
+  "files": [
+    "SUP-032.en.1080p.mp4",
+    "SUP-032.en.720p.mp4",
+    "SUP-032.en.480p.mp4",
+    "SUP-032.en.360p.mp4",
+    "SUP-032.en.srt",
+    "SUP-032.en.vtt",
+    "SUP-032.en.transcript.txt",
+    "SUP-032.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-032.en.1080p.mp4",
+      "bytes": 11499047
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-032.en.720p.mp4",
+      "bytes": 5370019
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-032.en.480p.mp4",
+      "bytes": 3022532
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-032.en.360p.mp4",
+      "bytes": 1967411
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:28:34.543Z",
+  "playlist_dir": "F-learnings-admin",
+  "needs_decision": "No Learning was edited or deleted: they are live videos that members watch. The row and the menu are shown only."
+}

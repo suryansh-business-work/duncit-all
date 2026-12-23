@@ -1,0 +1,170 @@
+{
+  "id": "FIN-029",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Failed payments"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "A failed payment case ends in one of three decisions: refund the buyer, review it with a note, or mark it not refundable with a note. This video explains each, what the Refund button checks with Razorpay and the preview before it. No decision button was pressed on the live portal.",
+  "covers": [
+    {
+      "topic": "Three ways to close a case",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Every closure leaves a note",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Only finance managers",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "Refund, Review and Not refundable",
+      "start": 35.4,
+      "time": "0:35",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_failed_payment_refund_preview",
+      "start": 75.9,
+      "time": "1:15",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 100.87,
+  "title": "Failed Payments: refund, review and not refundable",
+  "description": "A failed payment case ends in one of three decisions: refund the buyer, review it with a note, or mark it not refundable with a note. This video explains each, what the Refund button checks with Razorpay and the preview before it. No decision button was pressed on the live portal.",
+  "labels": [
+    "Finance",
+    "failed payment",
+    "refund",
+    "not refundable",
+    "review",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.52,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 27.44,
+      "time": "0:27",
+      "title": "Who uses it"
+    },
+    {
+      "start": 35.05,
+      "time": "0:35",
+      "title": "What you can do"
+    },
+    {
+      "start": 75.63,
+      "time": "1:15",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 94.87,
+      "time": "1:34",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_failed_payment_refund_preview",
+      "mode": "R"
+    },
+    {
+      "name": "finance_initiate_failed_payment_refund",
+      "mode": "W"
+    },
+    {
+      "name": "finance_review_failed_payment",
+      "mode": "W"
+    },
+    {
+      "name": "finance_mark_failed_payment_not_refundable",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Mark failed payment <id> as not refundable with the note \"no debit at bank\". Show me the note and wait for my yes.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-029.en.1080p.mp4",
+    "FIN-029.en.720p.mp4",
+    "FIN-029.en.480p.mp4",
+    "FIN-029.en.360p.mp4",
+    "FIN-029.en.srt",
+    "FIN-029.en.vtt",
+    "FIN-029.en.transcript.txt",
+    "FIN-029.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-029.en.1080p.mp4",
+      "bytes": 10557681
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-029.en.720p.mp4",
+      "bytes": 5265180
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-029.en.480p.mp4",
+      "bytes": 3065733
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-029.en.360p.mp4",
+      "bytes": 1997792
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#1: anchor \"Re-verify\" not found in the en narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "Refund, Review and Not refundable change real money or the case record, so none was pressed or opened on production. The preview, the note rules and the confirmation are explained by voice. Record on staging with a green case if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:15:41.972Z",
+  "playlist_dir": "E-failed-payments"
+}

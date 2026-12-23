@@ -1,0 +1,56 @@
+{
+  "id": "MKT-020",
+  "lang": "hi",
+  "duration": 114.86,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 21.47,
+      "text": "Publishing Guard, क्या post हो सकता है उस पर एक safety limit है। हर post schedule या send होने से पहले इससे जाँचा जाता है, चाहे लिखे कोई भी: इंसान, campaign, Pod promotion, agent या MCP।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 22.13,
+      "end": 32.06,
+      "text": "क्यों? ताकि एक गलती, या कोई बेकाबू automation, brand की feeds को repeats से न भर दे। Drafts कभी नहीं रुकते।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 32.71,
+      "end": 40.72,
+      "text": "Guard सिर्फ़ managers को दिखता है। वे limits एक बार सेट करते हैं, और incident के समय stop इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 41.38,
+      "end": 63.88,
+      "text": "Emergency stop बताता है कि publishing चल रहा है या नहीं। रोकने के लिए वजह लिखें, तीन सौ characters तक, और publishing रुके रहने तक टीम वह वजह देखती है। रुके रहने पर scheduled posts तब तक मना होते हैं जब तक कोई फिर से शुरू न करे। हम live portal पर हैं, इसलिए हम इसे नहीं दबाते।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 64.54,
+      "end": 85.98,
+      "text": "Limits: किसी भी चौबीस घंटे में हर account पर posts; दो posts के बीच minutes, जहाँ Pod promotion को zero चाहिए क्योंकि वह दिन के हर pod को एक ही समय post करता है; उसी तस्वीर या video की copies कितने दिन देखनी हैं; और दो captions कितने मिलते-जुलते हो सकते हैं। Save limits इन्हें सेव करता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 86.64,
+      "end": 105.74,
+      "text": "MCP से पूछिए: क्या publishing रुका है, और limits क्या हैं? असिस्टेंट marketing_social_publish_guard पढ़ता है। marketing_save_social_publish_guard और marketing_set_social_publishing_stopped दोनों सबके लिए publishing बदलते हैं, इसलिए हर एक आपसे confirm माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 107.41,
+      "end": 113.96,
+      "text": "अगले वीडियो में Social Intelligence: public profile की जानकारी। धन्यवाद।"
+    }
+  ]
+}

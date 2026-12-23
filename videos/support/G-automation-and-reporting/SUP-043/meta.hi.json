@@ -1,0 +1,165 @@
+{
+  "id": "SUP-043",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "ऑटोमेशन और रिपोर्टिंग"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Configure Report a Problem उस form को आकार देता है जो members app में देखते हैं। आप categories और उनके Shown switch, prompt का सवाल और न्यूनतम अक्षर, screenshots की सीमा, और नई reports के लिए Slack route देखेंगे।",
+  "covers": [
+    {
+      "topic": "Settings page and its four cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: no app release needed",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who changes it",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Categories, Shown switch, add and remove",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "The prompt, screenshot limit, Save, Slack route",
+      "start": 53.6,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: pods_report_problem_config, pods_update_report_problem_config",
+      "start": 81,
+      "time": "1:20",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 102.1,
+  "title": "Reported Problems Settings: app का form",
+  "description": "Configure Report a Problem उस form को आकार देता है जो members app में देखते हैं। आप categories और उनके Shown switch, prompt का सवाल और न्यूनतम अक्षर, screenshots की सीमा, और नई reports के लिए Slack route देखेंगे।",
+  "labels": [
+    "Support",
+    "reported problems",
+    "settings",
+    "categories",
+    "screenshots"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.36,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.14,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 34.54,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 80.67,
+      "time": "1:20",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 97.19,
+      "time": "1:37",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_report_problem_config",
+      "mode": "R"
+    },
+    {
+      "name": "pods_update_report_problem_config",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the Report a Problem categories and minimum characters.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-043.hi.1080p.mp4",
+    "SUP-043.hi.720p.mp4",
+    "SUP-043.hi.480p.mp4",
+    "SUP-043.hi.360p.mp4",
+    "SUP-043.hi.srt",
+    "SUP-043.hi.vtt",
+    "SUP-043.hi.transcript.txt",
+    "SUP-043.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-043.hi.1080p.mp4",
+      "bytes": 16714208
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-043.hi.720p.mp4",
+      "bytes": 7436017
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-043.hi.480p.mp4",
+      "bytes": 4105496
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-043.hi.360p.mp4",
+      "bytes": 2585508
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:36:19.425Z",
+  "playlist_dir": "G-automation-and-reporting",
+  "needs_decision": "Nothing was changed or saved: the form changes for every member on their next app open. Send test is only pointed at."
+}

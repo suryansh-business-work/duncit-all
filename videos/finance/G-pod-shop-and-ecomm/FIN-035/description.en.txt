@@ -1,0 +1,17 @@
+Pod Shop: payment logs and order refunds
+
+Pod Shop is the product store inside Duncit pods. This video shows its Payment Logs (totals, checkout type, coins used, cash paid, refund state) and its Order Refunds (refunded to the original payment, coins refunded, manual payout needed). Pet-store payments are never listed here. Names and IDs are blurred.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:32 Who uses it
+0:38 What you can do
+1:23 Do it with MCP
+1:39 Outro
+
+MCP tools: finance_shop_payments_table (read-only), finance_shop_order_refunds_table (read-only)
+Sample prompt: "Show Pod Shop order refunds this month and the cash versus coins split."
+
+#Duncit #Finance #podshop #paymentlogs #orderrefunds #MCP

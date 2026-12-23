@@ -1,0 +1,120 @@
+WEBVTT
+
+1
+00:00:05.855 --> 00:00:08.655
+This is the Ecomm pet store payment log.
+
+2
+00:00:09.330 --> 00:00:14.080
+It lists payments taken by the pet store,
+Cash on Delivery included.
+
+3
+00:00:14.755 --> 00:00:17.418
+Pod Shop payments are never listed here.
+
+4
+00:00:18.221 --> 00:00:19.434
+Why separate?
+
+5
+00:00:20.096 --> 00:00:24.426
+The pet store is its own product,
+with its own orders and its own refund
+
+6
+00:00:24.446 --> 00:00:25.346
+rules.
+
+7
+00:00:25.796 --> 00:00:30.421
+Its money must never be mixed with the Pod
+Shop, or with Partner Brand.
+
+8
+00:00:31.223 --> 00:00:36.328
+Finance staff use it to reconcile pet
+store sales, and to see which refunds
+
+9
+00:00:36.348 --> 00:00:38.311
+still need a manual payment.
+
+10
+00:00:39.101 --> 00:00:42.551
+The cards and columns work as in the other
+payment logs.
+
+11
+00:00:43.214 --> 00:00:48.214
+The new column is Payment method,
+which says Prepaid or Cash on Delivery.
+
+12
+00:00:48.901 --> 00:00:51.639
+A prepaid order has a Razorpay payment.
+
+13
+00:00:52.326 --> 00:00:55.814
+A Cash on Delivery order is collected at
+the door.
+
+14
+00:00:56.476 --> 00:00:58.064
+Now Order Refunds.
+
+15
+00:00:58.726 --> 00:01:03.326
+One row per pet store refund,
+a cancelled order or a returned one.
+
+16
+00:01:03.989 --> 00:01:06.564
+Here is the difference from the Pod Shop.
+
+17
+00:01:07.251 --> 00:01:10.126
+Pet store refunds are not sent to
+Razorpay.
+
+18
+00:01:10.801 --> 00:01:14.694
+Finance pays the amount back to the
+original payment method,
+
+19
+00:01:14.714 --> 00:01:19.101
+so the card Manual payout needed shows the
+money that is waiting for you.
+
+20
+00:01:19.854 --> 00:01:25.096
+The MCP way: ask Claude for Ecomm prepaid
+orders refunded this week,
+
+21
+00:01:25.116 --> 00:01:28.404
+and tell it not to include Partner Brand
+orders.
+
+22
+00:01:29.066 --> 00:01:32.491
+It uses finance_shop_payments_table and
+finance_shop_order_refunds_table,
+
+23
+00:01:34.142 --> 00:01:35.204
+read only.
+
+24
+00:01:35.879 --> 00:01:38.354
+Partner Brand is a separate product.
+
+25
+00:01:40.146 --> 00:01:43.484
+Next, Withdrawal Payments:
+pods and roles.
+
+26
+00:01:44.134 --> 00:01:45.571
+Thanks for watching.

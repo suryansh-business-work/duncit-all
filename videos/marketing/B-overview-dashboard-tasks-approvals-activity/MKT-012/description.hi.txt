@@ -1,0 +1,17 @@
+Activity run drawer: steps, cost, retry और cancel
+
+Activity से एक run खोलकर उसकी पूरी जानकारी पढ़िए: हर step और उसका tool, दूसरी services को calls, AI cost और tokens, errors और retries, और parent run। Retry, Cancel और Approve या Reject drawer में हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:23 यह क्यों है
+0:34 कौन इस्तेमाल करता है
+0:41 आप क्या कर सकते हैं
+1:16 MCP से कैसे करें
+1:39 समापन
+
+MCP tools: marketing_marketing_run (सिर्फ़ पढ़ना), marketing_retry_marketing_run (बदलाव), marketing_cancel_marketing_run (बदलाव)
+सैंपल प्रॉम्प्ट: "Open run X, explain why it failed, and retry it once I say so."
+
+#Duncit #Marketing #activity #rundrawer #retry #debugging

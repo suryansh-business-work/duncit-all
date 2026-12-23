@@ -1,0 +1,56 @@
+{
+  "id": "SUP-029",
+  "lang": "en",
+  "duration": 78.58,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.69,
+      "text": "New learning opens a dialog in two halves. The left half is the media: the video and an optional thumbnail."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.36,
+      "end": 22.29,
+      "text": "One clean upload path with the same limits for everyone keeps storage in check and keeps every video easy to watch on a phone."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.95,
+      "end": 27.31,
+      "text": "The Support manager adds a new how-to here, after recording it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.97,
+      "end": 41.53,
+      "text": "Choose video picks a file from your computer. The line under it lists the limits: the size, the allowed formats, the length range. A vertical video of two to three minutes works best."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.19,
+      "end": 58.64,
+      "text": "The browser reads the length, and the limits are checked before the upload and again on save. The thumbnail is optional unless the settings require it. Change in Settings is the link to the rules. I close the dialog with Cancel."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.3,
+      "end": 72.31,
+      "text": "With MCP, support create tutorial makes the Learning, and the files are uploaded first with the uploads upload file tool, then linked. A file is never pasted into the chat as text."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 73.98,
+      "end": 75.56,
+      "text": "Thanks for watching."
+    }
+  ]
+}

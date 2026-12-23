@@ -1,0 +1,49 @@
+{
+  "id": "FIN-041",
+  "lang": "en",
+  "duration": 99.83,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 19.53,
+      "text": "This is Withdrawal Settings. It has one card for each role, host, venue owner, e-commerce brand and club admin, and each holds the minimum balance that role must reach before raising a withdrawal."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.19,
+      "end": 30.93,
+      "text": "Why does it exist? Every payout has a cost and some work. A minimum stops tiny withdrawals that cost more to process than they are worth."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.59,
+      "end": 36.84,
+      "text": "Finance managers change the settings. Analysts can read them."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.49,
+      "end": 74.94,
+      "text": "Each card has a field called Minimum Withdrawal Amount, in rupees, and its own Save button. Each role is saved on its own, so changing one leaves the other three untouched. The text under the field says what the number means. For example, a host can only raise a withdrawal once their withdrawable balance reaches this amount. One more rule matters: the floor is read when a withdrawal is raised and never read again, so editing a value here never blocks a request that is already pending. We only point at Save, and never press it."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 75.6,
+      "end": 91.31,
+      "text": "The MCP way: ask Claude what the minimum withdrawal is for each role right now. It runs finance_withdrawal_minimums, read only. Changing it uses finance_update_withdrawal_minimums, which needs your yes."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 92.98,
+      "end": 98.93,
+      "text": "Next, Bank Verification: the Rs 1 check. Thanks for watching."
+    }
+  ]
+}

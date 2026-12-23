@@ -1,0 +1,17 @@
+Activity: कोई भी automation या agent run ढूँढें
+
+Activity, Marketing के हर run का record है, नए पहले: बाहर गई posts, sync हुए accounts, खोजी गई leads, काम करने वाले agents। Search कीजिए, type, status और who से filter कीजिए, table और board के बीच बदलिए, और status legend पढ़िए।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:35 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:32 समापन
+
+MCP tools: marketing_marketing_runs_table (सिर्फ़ पढ़ना), marketing_marketing_run_summary (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show failed Marketing runs from this week grouped by type."
+
+#Duncit #Marketing #activity #runs #automation #agents #overview

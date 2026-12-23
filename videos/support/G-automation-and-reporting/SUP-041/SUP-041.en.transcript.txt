@@ -1,0 +1,21 @@
+Reported Problems: triage list
+SUP-041 · EN
+
+[0:05] What it is
+Reported Problems is the list of everything members report from the app. Each row has an ID, a category, what happened, who reported it, which platform it came from, a status, and whether the Slack alert was sent.
+
+[0:21] Why it exists
+Bugs and complaints reach Support with a screenshot and the device details, so they are triaged without asking the member for more.
+
+[0:29] Who uses it
+Agents triage the list every day. Names and the free text of each report are blurred in this video.
+
+[0:37] What you can do
+Status is Open, In review, Resolved or Closed. The Slack column says Sent or Not sent, so you see if the team was alerted. The reported time is on the right, and the newest comes first.
+Every column has a filter, and the search box finds a word. Use them to see, for example, only the open problems from Android. A click on a row opens the full report, which the next video covers.
+
+[1:08] Do it with MCP
+With MCP, pods reported problems table returns the same list. Ask for the open ones from Android in the last seven days. It only reads, and the tool name starts with pods though the page is in Support.
+
+[1:25] Outro
+Thanks for watching.

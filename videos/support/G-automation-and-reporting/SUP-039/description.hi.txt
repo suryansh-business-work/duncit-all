@@ -1,0 +1,17 @@
+Mail Automation rule, part 1: mailbox और reply
+
+Configure एक mailbox के लिए तीन चरणों वाला wizard खोलता है। यह video पहले दो चरण दिखाता है: pause switch, और ticket number placeholder, AI switch और preview वाला reply message।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:38 आप क्या कर सकते हैं
+1:21 MCP से कैसे करें
+1:39 समापन
+
+MCP tools: communications_mail_automation_preview (सिर्फ़ पढ़ना), communications_update_mail_automation_rule (बदलाव)
+सैंपल प्रॉम्प्ट: "Preview this reply template for mailbox <id>: ... Do not save."
+
+#Duncit #Support #mailautomation #configure #replytemplate

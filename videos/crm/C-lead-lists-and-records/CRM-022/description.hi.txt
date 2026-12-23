@@ -1,0 +1,17 @@
+होस्ट लीड सूची और टूलबार
+
+Host Leads सूची: Host, Quality Score, Devices, Last activity, Type, Email, City, Status, Priority और follow-up कॉलम, Type फ़िल्टर, और टूलबार बटन Manage Services, Fill with AI, Template, Import, Export, Nearby leads, Recalculate scores और New Host Lead। नाम, ईमेल और ओनर धुंधले हैं। कोई टूलबार बटन नहीं दबाया गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:07 MCP से कैसे करें
+1:23 समापन
+
+MCP tools: crm_host_leads (सिर्फ़ पढ़ना), crm_host_lead (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show my host leads in Delhi not yet contacted."
+
+#Duncit #CRM #HostLeads #columns #typefilter #toolbar #MCP

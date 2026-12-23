@@ -1,0 +1,127 @@
+1
+00:00:05,841 --> 00:00:10,779
+Further down the detail page you find what
+the system did after the money arrived.
+
+2
+00:00:11,441 --> 00:00:16,759
+First a table called The payment itself,
+then Pipeline steps, then what checkout
+
+3
+00:00:16,779 --> 00:00:17,679
+created.
+
+4
+00:00:18,385 --> 00:00:19,973
+Why does it exist?
+
+5
+00:00:20,635 --> 00:00:24,315
+When a booking looks stuck,
+finance can see which step did not
+
+6
+00:00:24,335 --> 00:00:28,310
+complete, and repair it,
+without waiting for an engineer.
+
+7
+00:00:29,102 --> 00:00:31,765
+Finance managers fix stuck bookings.
+
+8
+00:00:32,440 --> 00:00:37,215
+Analysts can read every step,
+but the retry buttons are for managers.
+
+9
+00:00:38,008 --> 00:00:42,976
+The first table, The payment itself,
+lists what every checkout produces:
+
+10
+00:00:42,996 --> 00:00:48,388
+the payment record, the invoice number,
+the coupon, coins spent and earned back,
+
+11
+00:00:48,408 --> 00:00:51,146
+marketing attribution, and the receipt.
+
+12
+00:00:51,808 --> 00:00:55,413
+Each row shows Created,
+Skipped or Not applicable,
+
+13
+00:00:55,433 --> 00:00:56,621
+with a reference.
+
+14
+00:00:57,283 --> 00:01:01,983
+Below it, Pipeline steps is a timeline
+with a time on every step.
+
+15
+00:01:02,646 --> 00:01:05,708
+Done, Skipped, and the reason for a skip.
+
+16
+00:01:06,371 --> 00:01:11,426
+Then the tabs Pod, Products and Gift card
+show what the checkout created for that
+
+17
+00:01:11,446 --> 00:01:12,858
+kind of purchase.
+
+18
+00:01:13,508 --> 00:01:17,583
+This one bought a product,
+so the Products tab holds the order.
+
+19
+00:01:18,246 --> 00:01:23,971
+If a step fails, it shows an error icon,
+and a Retry button appears for that step,
+
+20
+00:01:24,021 --> 00:01:25,783
+with Retry all above.
+
+21
+00:01:26,433 --> 00:01:28,296
+A retry needs a reason.
+
+22
+00:01:28,958 --> 00:01:31,321
+This payment had nothing to retry.
+
+23
+00:01:32,116 --> 00:01:38,159
+The MCP way: ask Claude which steps failed
+on a payment, and tell it not to retry
+
+24
+00:01:38,179 --> 00:01:39,079
+yet.
+
+25
+00:01:39,441 --> 00:01:42,804
+It runs finance_payment_detail,
+read only.
+
+26
+00:01:43,479 --> 00:01:48,878
+Retrying uses finance_retry_payment_steps,
+a write that needs a reason.
+
+27
+00:01:50,687 --> 00:01:55,200
+Next, Payment Detail: the refund section
+and Refund to Source.
+
+28
+00:01:55,850 --> 00:01:57,287
+Thanks for watching.

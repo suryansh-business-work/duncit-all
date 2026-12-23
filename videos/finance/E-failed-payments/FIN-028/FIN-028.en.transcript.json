@@ -1,0 +1,49 @@
+{
+  "id": "FIN-028",
+  "lang": "en",
+  "duration": 116.67,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 15.26,
+      "text": "Below the AI card, the case page lists everything known about this failed payment, in blocks. We will read them from the top."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.92,
+      "end": 28.92,
+      "text": "Why does it exist? Refunding money is a decision. This page puts the facts, the gateway answer and the buyer proof next to each other, so the decision is evidence based."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.58,
+      "end": 35.47,
+      "text": "Finance managers use it. Analysts can read it, without the buttons."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.13,
+      "end": 92.65,
+      "text": "Payment and booking says if a booking exists, and under which Razorpay payment. The user block holds the buyer, which is blurred here. Razorpay error response gives the code, the description, the source and the step. Retry info says how many times it failed, and if the app offered a retry. Evidence lists what the buyer sent, such as screenshots. Then AI verification reads those proofs against Razorpay: the result, the confidence, what it matched on, and the payment ID, UTR and amount it read. Next come the Refund, Review and Resolution blocks, and the Support ticket. At the very bottom, the Event timeline shows every event in order, with the details. Re-verify, at the top, asks Razorpay again. We only point at it."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 93.3,
+      "end": 106.98,
+      "text": "The MCP way: ask Claude for the event timeline of a failed payment and whether Razorpay agrees with the buyer. It runs finance_failed_payment_events and finance_failed_payment, both read only."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 108.64,
+      "end": 115.77,
+      "text": "Next, Failed Payments: refund, review and not refundable. Thanks for watching."
+    }
+  ]
+}

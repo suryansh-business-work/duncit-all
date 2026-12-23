@@ -1,0 +1,182 @@
+{
+  "id": "MKT-024",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "सोशल अकाउंट और इंटीग्रेशन"
+  },
+  "order": 12,
+  "language": "hi",
+  "summary": "Social Accounts › Posts और Monitoring: हर synced post, likes, comments, shares, views, engagement rate और AI score के साथ, post drawer, और Monitoring में AI के flag किए comments, verdict, severity, sentiment और review के साथ।",
+  "covers": [
+    {
+      "topic": "Posts और Monitoring क्या दिखाते हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: क्या चला और लोगों ने क्या कहा",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: content review",
+      "start": 24.6,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Posts table और post drawer",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Monitoring: flagged comments",
+      "start": 55,
+      "time": "0:55",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: posts, comments और AI analysis",
+      "start": 76.2,
+      "time": "1:16",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 111.27,
+  "title": "Posts और Monitoring: synced posts, comments और AI sentiment",
+  "description": "Social Accounts › Posts और Monitoring: हर synced post, likes, comments, shares, views, engagement rate और AI score के साथ, post drawer, और Monitoring में AI के flag किए comments, verdict, severity, sentiment और review के साथ।",
+  "labels": [
+    "Marketing",
+    "posts",
+    "monitoring",
+    "comments",
+    "sentiment",
+    "AI"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.85,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.25,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.93,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.92,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 102.19,
+      "time": "1:42",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_posts_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_post",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_comments_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_analyze_social_post",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_analyze_social_comments",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_review_social_comment",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Analyse last week's posts and list negative comments.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-024.hi.1080p.mp4",
+    "MKT-024.hi.720p.mp4",
+    "MKT-024.hi.480p.mp4",
+    "MKT-024.hi.360p.mp4",
+    "MKT-024.hi.srt",
+    "MKT-024.hi.vtt",
+    "MKT-024.hi.transcript.txt",
+    "MKT-024.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-024.hi.1080p.mp4",
+      "bytes": 17984190
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-024.hi.720p.mp4",
+      "bytes": 8427452
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-024.hi.480p.mp4",
+      "bytes": 4630599
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-024.hi.360p.mp4",
+      "bytes": 2934377
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:31:29.519Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

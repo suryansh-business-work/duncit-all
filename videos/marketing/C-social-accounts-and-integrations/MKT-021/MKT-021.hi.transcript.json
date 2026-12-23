@@ -1,0 +1,56 @@
+{
+  "id": "MKT-021",
+  "lang": "hi",
+  "duration": 110.48,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.05,
+      "text": "Social Intelligence किसी public Instagram business या creator profile को Duncit के official connection से पढ़ता है, और उसके recent posts का analysis करता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.71,
+      "end": 29.08,
+      "text": "क्यों? किसी creator या venue के साथ काम करने से पहले, आप उन्हें सबूत के आधार पर सही तरह परख सकते हैं। Personal और private accounts कभी नहीं पढ़े जा सकते।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.73,
+      "end": 35.21,
+      "text": "Marketing और CRM staff partners पर research करते समय इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.87,
+      "end": 56.53,
+      "text": "Instagram username या link लिखें, चाहें तो शहर या locality जोड़ें, और profile, उसकी findings और recent posts पढ़ने के लिए Look up दबाएँ। एक read कुछ घंटों तक बिना खर्च दोबारा इस्तेमाल होता है; Read again from Instagram एक request खर्च करता है। हम यहाँ lookup नहीं चलाते।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 57.2,
+      "end": 79.7,
+      "text": "Connection health वे accounts दिखाती है जिनसे profiles पढ़ी जाती हैं, पिछले सात दिनों की requests, कितनी answered हुईं, reused reads, और इस घंटे का budget। Settings तय करती हैं कि हर profile के कितने posts पढ़े जाएँ, एक read कितनी देर reuse हो, hourly cap, और कितना engagement rate flag होने लायक है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 80.36,
+      "end": 102.46,
+      "text": "MCP से किसी public business handle पर research करने को कहिए: recent posts, events और engagement। असिस्टेंट get_social_profile_intelligence चलाता है, और marketing_marketing_social_intel_health और marketing_marketing_social_intel_settings पढ़ता है। marketing_save_marketing_social_intel_settings settings बदलता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 104.13,
+      "end": 109.58,
+      "text": "अगले वीडियो में Mentions और Hashtags (Instagram)। धन्यवाद।"
+    }
+  ]
+}

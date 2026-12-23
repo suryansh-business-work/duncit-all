@@ -1,0 +1,159 @@
+{
+  "id": "FIN-027",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "फेल पेमेंट"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "किसी failed payment केस के लिए AI से सिफ़ारिश माँगी जा सकती है: रिफंड करें, रिफंड न करें, या review चाहिए, कारणों के साथ। इस वीडियो में chips वाला केस हेडर, Refund और Re-verify बटन, AI recommendation कार्ड और उसका Get AI recommendation बटन, और Relevant links दिखाए गए हैं। बटन कभी दबाया नहीं गया, क्योंकि इससे AI usage ख़र्च होता है।",
+  "covers": [
+    {
+      "topic": "केस पेज और AI कार्ड",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "पहली राय जल्दी",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "फ़ैसला finance manager का",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "Chips, कार्ड और लिंक",
+      "start": 43,
+      "time": "0:42",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_failed_payment",
+      "start": 98.3,
+      "time": "1:38",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 127.3,
+  "title": "Failed Payment Detail: AI सिफ़ारिश",
+  "description": "किसी failed payment केस के लिए AI से सिफ़ारिश माँगी जा सकती है: रिफंड करें, रिफंड न करें, या review चाहिए, कारणों के साथ। इस वीडियो में chips वाला केस हेडर, Refund और Re-verify बटन, AI recommendation कार्ड और उसका Get AI recommendation बटन, और Relevant links दिखाए गए हैं। बटन कभी दबाया नहीं गया, क्योंकि इससे AI usage ख़र्च होता है।",
+  "labels": [
+    "Finance",
+    "failed payment",
+    "AI recommendation",
+    "refund",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.5,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.8,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 42.67,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 97.98,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 118.87,
+      "time": "1:58",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_failed_payment",
+      "mode": "R"
+    },
+    {
+      "name": "finance_summarize_failed_payment",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Summarise failed payment <id> and give the recommendation with reasons. Only run the summary after I say yes (it costs AI usage).",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-027.hi.1080p.mp4",
+    "FIN-027.hi.720p.mp4",
+    "FIN-027.hi.480p.mp4",
+    "FIN-027.hi.360p.mp4",
+    "FIN-027.hi.srt",
+    "FIN-027.hi.vtt",
+    "FIN-027.hi.transcript.txt",
+    "FIN-027.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-027.hi.1080p.mp4",
+      "bytes": 13718729
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-027.hi.720p.mp4",
+      "bytes": 6758476
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-027.hi.480p.mp4",
+      "bytes": 3905249
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-027.hi.360p.mp4",
+      "bytes": 2558847
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Get AI recommendation was not pressed on production because it spends AI usage; the card is shown in its \"No recommendation yet\" state and the Refund / Do not refund / Needs review outcomes and the stale flag are explained by voice.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:49:00.827Z",
+  "playlist_dir": "E-failed-payments"
+}

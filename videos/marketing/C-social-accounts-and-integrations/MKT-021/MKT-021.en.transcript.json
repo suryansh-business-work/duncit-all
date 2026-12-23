@@ -1,0 +1,56 @@
+{
+  "id": "MKT-021",
+  "lang": "en",
+  "duration": 104.24,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.27,
+      "text": "Social Intelligence reads a public Instagram business or creator profile through Duncit's official connection, and analyses its recent posts."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.93,
+      "end": 26.61,
+      "text": "Why? Before you work with a creator or a venue, you can judge them fairly, on evidence. Personal and private accounts can never be read."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 27.27,
+      "end": 31.91,
+      "text": "Marketing and CRM staff use it while they research partners."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.56,
+      "end": 51.72,
+      "text": "Type an Instagram username or link, add a city or locality if you like, and press Look up to read the profile, its findings and recent posts. A read is reused for some hours at no cost; Read again from Instagram spends a request. We do not run a lookup here."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 52.38,
+      "end": 72.67,
+      "text": "Connection health shows the accounts profiles are read through, the requests in the last seven days, how many were answered, reused reads, and this hour against the budget. Settings sets how many posts are read per profile, how long a read is reused, the hourly cap, and the engagement rate worth flagging."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 73.33,
+      "end": 95.89,
+      "text": "With MCP, ask the assistant to research a public business handle: recent posts, events and engagement. It runs get_social_profile_intelligence, and reads marketing_marketing_social_intel_health and marketing_marketing_social_intel_settings. marketing_save_marketing_social_intel_settings changes the settings."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 97.55,
+      "end": 103.34,
+      "text": "Next, Mentions and Hashtags (Instagram). Thanks for watching."
+    }
+  ]
+}

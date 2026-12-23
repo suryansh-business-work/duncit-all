@@ -1,0 +1,49 @@
+{
+  "id": "FIN-039",
+  "lang": "en",
+  "duration": 101.53,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 16.68,
+      "text": "After a withdrawal is approved, a payout is created and sent to the bank. Three columns follow it: Payment, Razorpay payout, and Bank reference."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.34,
+      "end": 29.2,
+      "text": "Why does it exist? A payout can fail at the bank, for example for a wrong account. Finance has to see it, and fix it, so that the person is paid."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.85,
+      "end": 35.9,
+      "text": "Finance managers use the row actions. Analysts see the statuses only."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.57,
+      "end": 76.46,
+      "text": "The Payment column says what stage the payout is at, such as Processing, Paid or Failed. Razorpay payout is the reference of the transfer, and Bank reference is the number the bank returns, which the person can quote to their bank. For a payout that is stuck or failed, row actions let you Refresh the status from Razorpay, Retry the payout once the cause is fixed, or Reject it so that the money returns to the wallet. This pod has only one request, and it is Paid, so no action appears. Also remember that payouts only work once RazorpayX is set up in the Tech portal."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 77.12,
+      "end": 94.64,
+      "text": "The MCP way: ask Claude which withdrawal payouts failed this week, and to retry nothing until you confirm. It reads with finance_pod_withdrawals_table. The retry, finance_retry_withdrawal_payout, is a write and needs your yes."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 96.3,
+      "end": 100.63,
+      "text": "Next, Withdrawal Logs. Thanks for watching."
+    }
+  ]
+}

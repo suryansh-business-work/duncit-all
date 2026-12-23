@@ -1,0 +1,165 @@
+{
+  "id": "SUP-028",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "The three dots at the end of every Learnings row open a small menu: Watch, Insights, Copy share link and Publish or Unpublish. You see what each entry does and why a Draft cannot be shared.",
+  "covers": [
+    {
+      "topic": "Row menu: Watch, Insights, Copy share link, Publish",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: check first, publish last",
+      "start": 17,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s03"
+    },
+    {
+      "topic": "Watch and Insights entries",
+      "start": 32.4,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Copy link only for Published; Publish and Unpublish",
+      "start": 43.3,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_set_tutorial_status, support_tutorials_table",
+      "start": 59.3,
+      "time": "0:59",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 82.2,
+  "title": "Learnings row menu: preview, link, publish",
+  "description": "The three dots at the end of every Learnings row open a small menu: Watch, Insights, Copy share link and Publish or Unpublish. You see what each entry does and why a Draft cannot be shared.",
+  "labels": [
+    "Support",
+    "Learnings",
+    "publish",
+    "preview",
+    "share link"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.69,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 26.25,
+      "time": "0:26",
+      "title": "Who uses it"
+    },
+    {
+      "start": 32.15,
+      "time": "0:32",
+      "title": "What you can do"
+    },
+    {
+      "start": 58.99,
+      "time": "0:58",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 77.31,
+      "time": "1:17",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_set_tutorial_status",
+      "mode": "W"
+    },
+    {
+      "name": "support_tutorials_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Publish Learning <id>. Reason: reviewed and approved.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-028.en.1080p.mp4",
+    "SUP-028.en.720p.mp4",
+    "SUP-028.en.480p.mp4",
+    "SUP-028.en.360p.mp4",
+    "SUP-028.en.srt",
+    "SUP-028.en.vtt",
+    "SUP-028.en.transcript.txt",
+    "SUP-028.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-028.en.1080p.mp4",
+      "bytes": 9866747
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-028.en.720p.mp4",
+      "bytes": 4762926
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-028.en.480p.mp4",
+      "bytes": 2722050
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-028.en.360p.mp4",
+      "bytes": 1807543
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:32:46.966Z",
+  "playlist_dir": "F-learnings-admin",
+  "needs_decision": "Nothing was published, unpublished or copied: Publish is visible to every member. The menu is opened on a Draft internal test video and closed."
+}

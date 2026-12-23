@@ -1,0 +1,173 @@
+{
+  "id": "MKT-023",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "सोशल अकाउंट और इंटीग्रेशन"
+  },
+  "order": 11,
+  "language": "hi",
+  "summary": "Social Accounts › Tasks: वे काम जो Instagram सिर्फ़ अपने app में करने देता है, जैसे Highlight में story जोड़ना। Task लिखें, phone पर करें, फिर done या skipped mark करें ताकि टीम जाने कि यह हो गया।",
+  "covers": [
+    {
+      "topic": "Manual tasks क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: कुछ छूटे नहीं",
+      "start": 17.2,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: editors",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "New task",
+      "start": 33,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Table: done, skipped, delete",
+      "start": 44.4,
+      "time": "0:44",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: list, create, status, delete",
+      "start": 61.4,
+      "time": "1:01",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 91.63,
+  "title": "Manual Instagram tasks (Highlight में story जोड़ना)",
+  "description": "Social Accounts › Tasks: वे काम जो Instagram सिर्फ़ अपने app में करने देता है, जैसे Highlight में story जोड़ना। Task लिखें, phone पर करें, फिर done या skipped mark करें ताकि टीम जाने कि यह हो गया।",
+  "labels": [
+    "Marketing",
+    "manual tasks",
+    "Instagram",
+    "Highlights",
+    "team"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.87,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.33,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 32.69,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 61.07,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 82.9,
+      "time": "1:22",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_manual_tasks_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_create_social_manual_task",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_set_social_manual_task_status",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_social_manual_task",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Create a task to add the Diwali story to the Highlight.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-023.hi.1080p.mp4",
+    "MKT-023.hi.720p.mp4",
+    "MKT-023.hi.480p.mp4",
+    "MKT-023.hi.360p.mp4",
+    "MKT-023.hi.srt",
+    "MKT-023.hi.vtt",
+    "MKT-023.hi.transcript.txt",
+    "MKT-023.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-023.hi.1080p.mp4",
+      "bytes": 11712878
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-023.hi.720p.mp4",
+      "bytes": 5521468
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-023.hi.480p.mp4",
+      "bytes": 3180963
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-023.hi.360p.mp4",
+      "bytes": 2062310
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:19:58.679Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

@@ -1,0 +1,21 @@
+Reported Problems Settings: app का form
+SUP-043 · HI
+
+[0:05] यह क्या है
+Configure Report a Problem उस form के पीछे का settings page है जो कुछ गलत होने पर members app में भरते हैं। इसमें चार cards हैं: Categories, The prompt, Screenshots और Slack alerts।
+
+[0:19] यह क्यों है
+आप app release का इंतज़ार किए बिना categories और शब्द बदल सकते हैं। बदलाव अगली बार app खुलने पर दिखता है।
+
+[0:28] कौन इस्तेमाल करता है
+इन्हें Support manager बदलता है। Agents इस form से आई reports पढ़ते हैं।
+
+[0:34] आप क्या कर सकते हैं
+हर category एक chip है जिसे reporter चुनता है: Bug, Idea, Question और Other। Shown switch किसी category को app से छिपाता है, उसके तहत पहले से दर्ज reports को छुए बिना। Bin एक को हटाता है, और नीचे का box नया जोड़ता है।
+Prompt में सवाल, एक helper line, और न्यूनतम अक्षरों की संख्या है, यहाँ दस। Screenshots में reporters को तस्वीरें जोड़ने देने का switch और सीमा है, यहाँ पाँच। Save ही एकमात्र बटन है जो इसे लागू करता है, और शून्य categories होने पर वह disabled रहता है। उसके नीचे Slack card नई reports को channel पर भेजता है, और Send test एक sample पोस्ट करता है।
+
+[1:20] MCP से कैसे करें
+MCP में pods report problem config categories और सीमाएँ पढ़ता है। Pods update report problem config उन्हें हर member के लिए बदलता है, इसलिए उसे reason चाहिए और असिस्टेंट पहले चैट में आपसे पूछता है।
+
+[1:37] समापन
+देखने के लिए धन्यवाद।

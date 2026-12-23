@@ -1,0 +1,56 @@
+{
+  "id": "CRM-027",
+  "lang": "hi",
+  "duration": 81.81,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.32,
+      "text": "Community Leads में वे क्लब, ग्रुप और कम्युनिटी हैं जो नियमित मिलते हैं, हर एक के साथ Community type।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.98,
+      "end": 20.1,
+      "text": "कम्युनिटी बनी-बनाई ऑडियंस लाती है, जिससे Duncit के इवेंट भरने में मदद मिलती है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 20.77,
+      "end": 25.7,
+      "text": "ऑनबोर्डिंग के लोग, जो क्लब और कम्युनिटी के साथ साझेदारी कर रहे हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.37,
+      "end": 40.5,
+      "text": "कॉलम हैं Community, Quality Score, Community type, ईमेल, शहर, status, priority, असाइनी और follow-up। जैसे रनिंग क्लब ढूँढने के लिए Community type फ़िल्टर इस्तेमाल कीजिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.16,
+      "end": 55.32,
+      "text": "New Community Lead ऐसा फ़ॉर्म खोलता है जिसमें Profile, Contact Details, Size and Meetups, Photo, Tags and Custom Fields, और Internal Tracking हैं। यहाँ हम बटन पर सिर्फ़ इशारा करते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 55.98,
+      "end": 74.22,
+      "text": "MCP से रनिंग क्लब type की community leads माँगिए। असिस्टेंट उन्हें crm_community_leads_table से पढ़ता है, crm_community_lead से एक खोलता है, और crm_create_community_lead एक जोड़ता है। वह आख़िरी tool लिखता है और कारण माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 75.88,
+      "end": 80.91,
+      "text": "अगली प्लेलिस्ट: एक lead के अंदर काम। धन्यवाद।"
+    }
+  ]
+}

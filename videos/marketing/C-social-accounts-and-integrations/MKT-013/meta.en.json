@@ -1,0 +1,166 @@
+{
+  "id": "MKT-013",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Social accounts and integrations"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Settings › Integrations, for managers: one tab per network (Instagram, Meta, Threads, YouTube, LinkedIn, X) plus Google search and Claude, where each network's app ID and secret are saved and tested. The keys sit behind a one-time emailed code. The MCP reads only the two URLs to register; secrets never pass through an AI.",
+  "covers": [
+    {
+      "topic": "What Integrations holds: one app per network",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: no app, no connection",
+      "start": 16.1,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: a manager, once per network",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "The network tabs and their notes",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "The emailed-code gate, then save and test",
+      "start": 56.5,
+      "time": "0:56",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: the two URLs, never the secrets",
+      "start": 82.6,
+      "time": "1:22",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 113.83,
+  "title": "Integrations: add a network app, test the connection",
+  "description": "Settings › Integrations, for managers: one tab per network (Instagram, Meta, Threads, YouTube, LinkedIn, X) plus Google search and Claude, where each network's app ID and secret are saved and tested. The keys sit behind a one-time emailed code. The MCP reads only the two URLs to register; secrets never pass through an AI.",
+  "labels": [
+    "Marketing",
+    "integrations",
+    "app ID",
+    "Meta app",
+    "social setup",
+    "settings"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.84,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.54,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 37.15,
+      "time": "0:37",
+      "title": "What you can do"
+    },
+    {
+      "start": 82.33,
+      "time": "1:22",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 106.67,
+      "time": "1:46",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_redirect_uri",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_webhook_url",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which redirect URL and webhook URL do I register in the Meta app?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-013.en.1080p.mp4",
+    "MKT-013.en.720p.mp4",
+    "MKT-013.en.480p.mp4",
+    "MKT-013.en.360p.mp4",
+    "MKT-013.en.srt",
+    "MKT-013.en.vtt",
+    "MKT-013.en.transcript.txt",
+    "MKT-013.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-013.en.1080p.mp4",
+      "bytes": 18324960
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-013.en.720p.mp4",
+      "bytes": 8380593
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-013.en.480p.mp4",
+      "bytes": 4557473
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-013.en.360p.mp4",
+      "bytes": 2857772
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The app ID / secret form, Test connection and the redirect and webhook URL fields sit behind a one-time code emailed to the root admin (Send code). Pressing it sends an email and opens production secrets, so it was not pressed: the video explains the form over the tabs and the gate. Record the form on staging with throwaway keys if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:18:00.181Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

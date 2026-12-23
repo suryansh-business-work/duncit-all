@@ -1,0 +1,63 @@
+{
+  "id": "CRM-017",
+  "lang": "hi",
+  "duration": 100.17,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.26,
+      "text": "ये venue फ़ॉर्म के बाक़ी ग्यारह सेक्शन हैं, Availability से Internal Lead Tracking तक। ज़्यादातर वैकल्पिक हैं, इसलिए जो पता हो वही भरिए।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.92,
+      "end": 23.65,
+      "text": "कमर्शियल शर्तें और ओनरशिप शुरू में ही दर्ज हो जाती हैं, ताकि venue से दोबारा न पूछना पड़े।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.31,
+      "end": 28.91,
+      "text": "सेल्स, जो पहली कॉल से पहले venue का रिकॉर्ड पूरा कर रहा है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.56,
+      "end": 42.08,
+      "text": "Availability में दिन, टाइम स्लॉट और बुकिंग नोटिस हैं। Commercial में प्राइसिंग मॉडल, अपेक्षित चार्ज और सिक्योरिटी डिपॉज़िट हैं। Amenities में वह है जो venue देता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.73,
+      "end": 53.71,
+      "text": "Media में ब्रोशर, लोगो और तस्वीरें जाती हैं। Website और Social में लिंक होते हैं। Services Offered बताता है कि venue क्या-क्या कर सकता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 55.03,
+      "end": 73.59,
+      "text": "Linked Host Leads इस venue से hosts को जोड़ता है। Logo and Tags और Custom Fields अतिरिक्त चीज़ों के लिए हैं। Internal Lead Tracking में status, priority, source और ओनर हैं। Create सेव करता है; Create and Continue सेव करके उसी lead पर रहता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 74.25,
+      "end": 90.92,
+      "text": "MCP से पूछिए कि venue lead में और कौन-सी फ़ील्ड हो सकती हैं। असिस्टेंट उन्हें crm_crm_dynamic_fields से पढ़ता है। lead बनाने के लिए crm_create_venue_lead चलता है, जिसे फ़ॉर्म जैसी ही ज़रूरी फ़ील्ड चाहिए।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 92.58,
+      "end": 99.27,
+      "text": "अगले वीडियो में Create and Continue, Cancel, डुप्लीकेट चेक और डिलीट। धन्यवाद।"
+    }
+  ]
+}

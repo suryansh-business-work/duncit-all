@@ -1,0 +1,20 @@
+User Backout Refunds: list and detail
+FIN-032 · EN
+
+[0:05] What it is
+A backout is when a member leaves a pod they have paid for. This page lists every backout request with its lifecycle status. Refunds unlock once the spot is filled.
+
+[0:18] Why it exists
+Why does it wait? Duncit has promised the venue a number of guests. Refunding the member before the seat is refilled would leave Duncit paying for an empty seat.
+
+[0:30] Who uses it
+Finance staff use the list to see what can be refunded. Support staff open a row to explain to a member where their refund stands.
+
+[0:40] What you can do
+In the list, the Backout ID is the reference, Member and Pod say who and where. Status moves from In Process, to Spot Filled, or to Backout Cancelled if the member changed their mind. Amount is what they paid, and Refund status says None or Processed. Open a row. The pod block shows the date, the type, and the spots. Host and Club say who ran it. Backout attempts shows how many times this member has used up the allowed tries. Then the member, and the Replacement, the person whose join closed this backout. The Payment block, and the Refund block, with a deduction in percent and the refund payable. Last is the timeline of the whole story, from joined, to refund initiated.
+
+[1:32] Do it with MCP
+The MCP way: ask Claude to list backout refund requests in Spot Filled status that are not yet refunded. It runs pods_backout_refund_requests_table and pods_backout_refund_request, both read only.
+
+[1:49] Outro
+Next, Backout refund breakup: cash, coins and earn-revoke. Thanks for watching.

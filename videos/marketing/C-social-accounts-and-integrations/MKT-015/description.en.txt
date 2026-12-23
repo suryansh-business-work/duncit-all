@@ -1,0 +1,17 @@
+Account health, sync now, owner and disconnect
+
+Each connected account's status line on Social Accounts: followers, last synced, checked time, owner, and the row actions Sync now, Reconnect, Set owner, Open on network and Disconnect.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:29 Who uses it
+0:34 What you can do
+1:06 Do it with MCP
+1:32 Outro
+
+MCP tools: marketing_social_accounts (read-only), marketing_sync_social_account (writes), marketing_set_social_account_owner (writes), marketing_disconnect_social_account (writes)
+Sample prompt: "Which accounts need attention and when does each token expire?"
+
+#Duncit #Marketing #accounthealth #sync #token #owner #disconnect

@@ -1,0 +1,99 @@
+WEBVTT
+
+1
+00:00:05.846 --> 00:00:11.626
+Tasks is the list of jobs Instagram's API
+cannot do for us, such as adding a story
+
+2
+00:00:11.646 --> 00:00:12.696
+to a Highlight.
+
+3
+00:00:13.359 --> 00:00:16.609
+Those can only be done in the Instagram
+app.
+
+4
+00:00:17.412 --> 00:00:18.312
+Why?
+
+5
+00:00:18.787 --> 00:00:21.250
+Phone-only jobs are easy to forget.
+
+6
+00:00:21.925 --> 00:00:26.367
+Writing them here means nothing falls
+through, and the team can see when each
+
+7
+00:00:26.387 --> 00:00:27.287
+was done.
+
+8
+00:00:27.975 --> 00:00:31.100
+Editors write the tasks and do them on the
+phone.
+
+9
+00:00:31.901 --> 00:00:36.651
+New task opens a short form:
+what to do, and on which account.
+
+10
+00:00:37.314 --> 00:00:41.014
+We open it only to look,
+and close it without saving.
+
+11
+00:00:41.815 --> 00:00:46.803
+The table lists each task with its
+account, status, who wrote it and when.
+
+12
+00:00:47.490 --> 00:00:50.728
+Once done on the phone,
+mark it done or skipped.
+
+13
+00:00:51.390 --> 00:00:54.828
+A task can also be deleted,
+after a confirm.
+
+14
+00:00:55.490 --> 00:00:57.528
+The list is empty right now.
+
+15
+00:00:58.318 --> 00:01:03.693
+With MCP, ask: create a task to add the
+Diwali story to the Highlight.
+
+16
+00:01:04.356 --> 00:01:06.256
+The assistant reads
+marketing_social_manual_tasks_table,
+
+17
+00:01:08.118 --> 00:01:11.223
+writes with
+marketing_create_social_manual_task and
+
+18
+00:01:11.243 --> 00:01:15.231
+marketing_set_social_manual_task_status,
+and marketing_delete_social_manual_task
+
+19
+00:01:16.831 --> 00:01:18.443
+asks you to confirm.
+
+20
+00:01:20.238 --> 00:01:25.688
+Next, Posts and Monitoring:
+synced posts, comments and AI sentiment.
+
+21
+00:01:26.363 --> 00:01:27.801
+Thanks for watching.

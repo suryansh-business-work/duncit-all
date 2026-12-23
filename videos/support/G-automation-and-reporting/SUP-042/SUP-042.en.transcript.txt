@@ -1,0 +1,21 @@
+Reported Problem detail and status
+SUP-042 · EN
+
+[0:05] What it is
+Click a row, and the report opens in full. At the top are the report number and its status, then the category, the surface and the message the member wrote.
+
+[0:16] Why it exists
+The page holds enough context to reproduce the problem without asking the member again: what happened, on which device, in which version, on which screen.
+
+[0:27] Who uses it
+An agent or a manager opens it while triaging. The reporter details come from the signed-in account, and are blurred here.
+
+[0:36] What you can do
+Where it happened lists the surface, the app version, the device and operating system, the model and screen size, and the screen the member was on. This test report came from the web, so there is no app version.
+Further down are the screenshots, and a warning when the alert did not reach Slack. A status control moves the report between Open, In review, Resolved and Closed. I only read it here, because a status change is a write.
+
+[1:07] Do it with MCP
+With MCP, pods reported problem reads one report, and pods set feedback report status changes its status. The change needs a reason that is saved in the activity log.
+
+[1:22] Outro
+Thanks for watching.

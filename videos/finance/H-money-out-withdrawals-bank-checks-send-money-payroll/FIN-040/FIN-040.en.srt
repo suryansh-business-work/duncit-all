@@ -1,0 +1,99 @@
+1
+00:00:05,847 --> 00:00:07,710
+This is Withdrawal Logs.
+
+2
+00:00:08,372 --> 00:00:12,760
+It records every decision and every
+payment step on a withdrawal.
+
+3
+00:00:13,422 --> 00:00:15,947
+Entries cannot be edited or removed.
+
+4
+00:00:16,744 --> 00:00:18,332
+Why does it exist?
+
+5
+00:00:18,994 --> 00:00:23,507
+When money leaves the company,
+there must be a record nobody can change:
+
+6
+00:00:23,544 --> 00:00:26,169
+who approved it, what, and why.
+
+7
+00:00:26,972 --> 00:00:30,722
+Finance managers, analysts and auditors
+read it.
+
+8
+00:00:31,347 --> 00:00:33,510
+Nobody can write to it by hand.
+
+9
+00:00:34,305 --> 00:00:38,810
+Each entry has a date and time,
+the withdrawer name, the requested amount
+
+10
+00:00:38,830 --> 00:00:42,993
+and the approved amount,
+so a partial approval is easy to spot.
+
+11
+00:00:43,655 --> 00:00:48,098
+Action says what happened,
+the Reason says why, and Done by says
+
+12
+00:00:48,118 --> 00:00:49,943
+which staff member did it.
+
+13
+00:00:50,543 --> 00:00:55,180
+Payment, Razorpay payout and Bank
+reference follow the money to the bank.
+
+14
+00:00:55,843 --> 00:01:00,023
+Today the log is empty,
+because no withdrawal activity has been
+
+15
+00:01:00,043 --> 00:01:01,143
+recorded yet.
+
+16
+00:01:01,805 --> 00:01:06,198
+The screen says so plainly,
+and the first decision will appear here at
+
+17
+00:01:06,218 --> 00:01:07,118
+the top.
+
+18
+00:01:07,716 --> 00:01:13,634
+The MCP way: ask Claude who approved
+withdrawals this week, and for any partial
+
+19
+00:01:13,654 --> 00:01:15,241
+approvals with the reason.
+
+20
+00:01:15,904 --> 00:01:19,529
+It runs finance_payout_audit_table,
+read only.
+
+21
+00:01:21,326 --> 00:01:25,364
+Next, Withdrawal Settings:
+minimum balance per role.
+
+22
+00:01:26,026 --> 00:01:27,464
+Thanks for watching.

@@ -1,0 +1,167 @@
+{
+  "id": "SUP-038",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Automation and reporting"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Mail Automation turns an email that arrives in a connected mailbox into a ticket, with an acknowledgement. You see the mailbox table with its state, queue and promised time, and the Recently answered list with the reply status of each thread.",
+  "covers": [
+    {
+      "topic": "Mailbox table: state, queue, time, writer",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: no mail waits unseen",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: Support manager; Tech portal connects the mailbox",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "State, queue, promised time, reply writer",
+      "start": 36.1,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "Recently answered threads and their reply status",
+      "start": 54.4,
+      "time": "0:54",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: communications_mail_automation_accounts, communications_mail_automation_threads",
+      "start": 70,
+      "time": "1:09",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 90.13,
+  "title": "Mail Automation: mailboxes and recent threads",
+  "description": "Mail Automation turns an email that arrives in a connected mailbox into a ticket, with an acknowledgement. You see the mailbox table with its state, queue and promised time, and the Recently answered list with the reply status of each thread.",
+  "labels": [
+    "Support",
+    "mail automation",
+    "mailbox",
+    "tickets",
+    "threads"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.91,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 27.95,
+      "time": "0:27",
+      "title": "Who uses it"
+    },
+    {
+      "start": 35.77,
+      "time": "0:35",
+      "title": "What you can do"
+    },
+    {
+      "start": 69.67,
+      "time": "1:09",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 85.25,
+      "time": "1:25",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "communications_mail_automation_accounts",
+      "mode": "R"
+    },
+    {
+      "name": "communications_mail_automation_threads",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List mailboxes and the last 20 threads with reply status.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-038.en.1080p.mp4",
+    "SUP-038.en.720p.mp4",
+    "SUP-038.en.480p.mp4",
+    "SUP-038.en.360p.mp4",
+    "SUP-038.en.srt",
+    "SUP-038.en.vtt",
+    "SUP-038.en.transcript.txt",
+    "SUP-038.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-038.en.1080p.mp4",
+      "bytes": 10850758
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-038.en.720p.mp4",
+      "bytes": 5052260
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-038.en.480p.mp4",
+      "bytes": 2894634
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-038.en.360p.mp4",
+      "bytes": 1877740
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s05#0 zoom: not found: {\"text\":\"Recently answered\",\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:33:29.902Z",
+  "playlist_dir": "G-automation-and-reporting",
+  "needs_decision": "Both production mailboxes are paused, so no live automation is shown. Mailbox addresses and sender emails are blurred, and no setting was saved."
+}

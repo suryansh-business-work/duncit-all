@@ -1,0 +1,56 @@
+{
+  "id": "SUP-031",
+  "lang": "hi",
+  "duration": 82.28,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 16.76,
+      "text": "एक Learning में दूसरी आवाज़ का track हो सकता है। वही तस्वीर English आवाज़ या Hindi आवाज़ के साथ चलती है, और member चुनता है कि कौन सी सुननी है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.42,
+      "end": 27.59,
+      "text": "यह एक recording है जिसमें दो आवाज़ें हैं, इसलिए screen दो बार record नहीं करनी पड़ती, और Hindi बोलने वाले members को उनकी अपनी भाषा मिलती है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.25,
+      "end": 32.65,
+      "text": "दूसरी आवाज़ record होने के बाद Support manager इसे जोड़ता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.3,
+      "end": 48.83,
+      "text": "New learning या Edit में audio version main video के पास upload होता है। System दोनों की length मिलाता है, और बहुत फ़र्क हो तो error दिखाता है, क्योंकि जल्दी या देर से खत्म होने वाली आवाज़ तस्वीरों से मेल नहीं खाएगी।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.49,
+      "end": 59.6,
+      "text": "एक बात याद रखिए: अगर आप नया main video upload करते हैं, तो सेव किया हुआ audio version हट जाता है, और audio दोबारा upload करना पड़ता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.25,
+      "end": 76.03,
+      "text": "MCP में support update tutorial सेव हुई Learning बदलता है, audio सहित। फ़ाइल पहले upload होती है और link की तरह दी जाती है। असिस्टेंट सही field का नाम tool description से पढ़ता है, और reason माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 77.68,
+      "end": 79.78,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

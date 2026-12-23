@@ -1,0 +1,219 @@
+# FINANCE playlist H: Money Out (withdrawals, bank checks, send money, payroll)
+
+5 of 11 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+
+| ID | Title (EN) | Title (HI) | EN | HI | Summary |
+|---|---|---|---|---|---|
+| FIN-037 | Withdrawal Payments: pods and roles | Withdrawal Payments: pods और रोल | 1:49 | 1:54 | Withdrawal Payments lists the withdrawal requests raised against each pod by hosts, venue owners, e-commerce brands and club admins. This video shows the role filter, the pod list and the detail table with withdrawer, method, role, schedule, amount, masked account, decision and payment status. Names and bank details are blurred. |
+| FIN-038 | Decide a withdrawal: approve, partial or reject | विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट | 1:43 | 1:49 | A finance manager decides each withdrawal request: approve the full amount, approve a smaller amount with a reason, or reject it. This video shows the Decision and Review columns of a pod and explains the decision dialog and its rules. No decision was made on the live portal. |
+| FIN-039 | Payout status: refresh, retry and reject | पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट | 1:41 | 1:45 | After a withdrawal is approved, the payout travels to the bank. This video explains the Payment, Razorpay payout and Bank reference columns, what the statuses mean, and the row actions to refresh a status, retry a failed payout or reject it. Nothing was retried on the live portal. |
+| FIN-040 | Withdrawal Logs | Withdrawal Logs | 1:28 | 1:33 | Withdrawal Logs records every decision and payment step on a withdrawal: who acted, what was approved and why, and what Razorpay reported. Entries cannot be edited or removed. This video explains each column. The log is empty on production today, because no withdrawal activity has been recorded. |
+| FIN-041 | Withdrawal Settings: minimum balance per role | Withdrawal Settings: हर रोल का मिनिमम बैलेंस | 1:39 | 1:44 | Withdrawal Settings sets the minimum withdrawable balance each partner role must reach before raising a withdrawal: host, venue owner, e-commerce brand and club admin. Each role is saved on its own. This video explains the fields and the rule that a change never affects a pending request. Nothing was saved. |
+
+## What is covered where
+
+| Feature or topic | Video | At |
+|---|---|---|
+| What Withdrawal Payments is | FIN-037 | 0:05 |
+| Why requests are grouped by pod | FIN-037 | 0:20 |
+| Finance managers decide | FIN-037 | 0:32 |
+| Role filter, pod list and detail | FIN-037 | 0:39 |
+| MCP: finance_pod_withdrawal_groups_table | FIN-037 | 1:24 |
+| The decision on a withdrawal | FIN-038 | 0:05 |
+| Why a person decides | FIN-038 | 0:18 |
+| Finance managers only | FIN-038 | 0:31 |
+| The decision dialog and its rules | FIN-038 | 0:38 |
+| MCP: finance_decide_withdrawal | FIN-038 | 1:18 |
+| Where the money is after approval | FIN-039 | 0:05 |
+| Why finance watches the status | FIN-039 | 0:17 |
+| Finance managers | FIN-039 | 0:29 |
+| Statuses and row actions | FIN-039 | 0:36 |
+| MCP: finance_retry_withdrawal_payout | FIN-039 | 1:17 |
+| What the log keeps | FIN-040 | 0:05 |
+| Why an audit log | FIN-040 | 0:16 |
+| Finance and auditors | FIN-040 | 0:26 |
+| The columns | FIN-040 | 0:34 |
+| MCP: finance_payout_audit_table | FIN-040 | 1:07 |
+| The floor for each role | FIN-041 | 0:05 |
+| Why a minimum | FIN-041 | 0:20 |
+| Finance managers | FIN-041 | 0:31 |
+| One role at a time | FIN-041 | 0:37 |
+| MCP: finance_withdrawal_minimums | FIN-041 | 1:15 |
+
+## Videos
+
+### FIN-037: Withdrawal Payments: pods and roles
+
+Hindi title: Withdrawal Payments: pods और रोल
+
+Length: EN 1:49, HI 1:54. Tags: Finance, withdrawals, money out, payouts, MCP.
+
+Withdrawal Payments lists the withdrawal requests raised against each pod by hosts, venue owners, e-commerce brands and club admins. This video shows the role filter, the pod list and the detail table with withdrawer, method, role, schedule, amount, masked account, decision and payment status. Names and bank details are blurred.
+
+MCP tools: finance_pod_withdrawal_groups_table (R), finance_pod_withdrawal_summary (R), finance_pod_withdrawals_table (R), finance_withdrawal_requests (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:19 Why it exists
+- 0:31 Who uses it
+- 0:38 What you can do
+- 1:24 Do it with MCP
+- 1:41 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:20 यह क्यों है
+- 0:33 कौन इस्तेमाल करता है
+- 0:41 आप क्या कर सकते हैं
+- 1:27 MCP से कैसे करें
+- 1:46 समापन
+
+Shown where (EN):
+- 0:05 What Withdrawal Payments is
+- 0:20 Why requests are grouped by pod
+- 0:32 Finance managers decide
+- 0:39 Role filter, pod list and detail
+- 1:24 MCP: finance_pod_withdrawal_groups_table
+
+### FIN-038: Decide a withdrawal: approve, partial or reject
+
+Hindi title: विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट
+
+Length: EN 1:43, HI 1:49. Tags: Finance, withdrawals, decision, approve, reject, MCP.
+
+A finance manager decides each withdrawal request: approve the full amount, approve a smaller amount with a reason, or reject it. This video shows the Decision and Review columns of a pod and explains the decision dialog and its rules. No decision was made on the live portal.
+
+MCP tools: finance_withdrawal_review (R), finance_decide_withdrawal (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:17 Why it exists
+- 0:31 Who uses it
+- 0:38 What you can do
+- 1:17 Do it with MCP
+- 1:35 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:17 यह क्यों है
+- 0:30 कौन इस्तेमाल करता है
+- 0:37 आप क्या कर सकते हैं
+- 1:20 MCP से कैसे करें
+- 1:41 समापन
+
+Shown where (EN):
+- 0:05 The decision on a withdrawal
+- 0:18 Why a person decides
+- 0:31 Finance managers only
+- 0:38 The decision dialog and its rules
+- 1:18 MCP: finance_decide_withdrawal
+
+### FIN-039: Payout status: refresh, retry and reject
+
+Hindi title: पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट
+
+Length: EN 1:41, HI 1:45. Tags: Finance, withdrawals, payout status, retry, MCP.
+
+After a withdrawal is approved, the payout travels to the bank. This video explains the Payment, Razorpay payout and Bank reference columns, what the statuses mean, and the row actions to refresh a status, retry a failed payout or reject it. Nothing was retried on the live portal.
+
+MCP tools: finance_pod_withdrawals_table (R), finance_retry_withdrawal_payout (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:17 Why it exists
+- 0:29 Who uses it
+- 0:36 What you can do
+- 1:16 Do it with MCP
+- 1:36 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:17 यह क्यों है
+- 0:29 कौन इस्तेमाल करता है
+- 0:36 आप क्या कर सकते हैं
+- 1:18 MCP से कैसे करें
+- 1:39 समापन
+
+Shown where (EN):
+- 0:05 Where the money is after approval
+- 0:17 Why finance watches the status
+- 0:29 Finance managers
+- 0:36 Statuses and row actions
+- 1:17 MCP: finance_retry_withdrawal_payout
+
+### FIN-040: Withdrawal Logs
+
+Hindi title: Withdrawal Logs
+
+Length: EN 1:28, HI 1:33. Tags: Finance, withdrawal logs, audit, MCP.
+
+Withdrawal Logs records every decision and payment step on a withdrawal: who acted, what was approved and why, and what Razorpay reported. Entries cannot be edited or removed. This video explains each column. The log is empty on production today, because no withdrawal activity has been recorded.
+
+MCP tools: finance_payout_audit_table (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:16 Why it exists
+- 0:26 Who uses it
+- 0:33 What you can do
+- 1:07 Do it with MCP
+- 1:20 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:16 यह क्यों है
+- 0:27 कौन इस्तेमाल करता है
+- 0:35 आप क्या कर सकते हैं
+- 1:10 MCP से कैसे करें
+- 1:25 समापन
+
+Shown where (EN):
+- 0:05 What the log keeps
+- 0:16 Why an audit log
+- 0:26 Finance and auditors
+- 0:34 The columns
+- 1:07 MCP: finance_payout_audit_table
+
+### FIN-041: Withdrawal Settings: minimum balance per role
+
+Hindi title: Withdrawal Settings: हर रोल का मिनिमम बैलेंस
+
+Length: EN 1:39, HI 1:44. Tags: Finance, withdrawal settings, minimum balance, roles, MCP.
+
+Withdrawal Settings sets the minimum withdrawable balance each partner role must reach before raising a withdrawal: host, venue owner, e-commerce brand and club admin. Each role is saved on its own. This video explains the fields and the rule that a change never affects a pending request. Nothing was saved.
+
+MCP tools: finance_withdrawal_minimums (R), finance_update_withdrawal_minimums (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:19 Why it exists
+- 0:31 Who uses it
+- 0:37 What you can do
+- 1:15 Do it with MCP
+- 1:32 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:20 यह क्यों है
+- 0:32 कौन इस्तेमाल करता है
+- 0:38 आप क्या कर सकते हैं
+- 1:18 MCP से कैसे करें
+- 1:37 समापन
+
+Shown where (EN):
+- 0:05 The floor for each role
+- 0:20 Why a minimum
+- 0:31 Finance managers
+- 0:37 One role at a time
+- 1:15 MCP: finance_withdrawal_minimums
+

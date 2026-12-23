@@ -1,0 +1,17 @@
+Withdrawal Logs
+
+Withdrawal Logs records every decision and payment step on a withdrawal: who acted, what was approved and why, and what Razorpay reported. Entries cannot be edited or removed. This video explains each column. The log is empty on production today, because no withdrawal activity has been recorded.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:26 Who uses it
+0:33 What you can do
+1:07 Do it with MCP
+1:20 Outro
+
+MCP tools: finance_payout_audit_table (read-only)
+Sample prompt: "Show who approved withdrawals this week and any partial approvals with the reason."
+
+#Duncit #Finance #withdrawallogs #audit #MCP

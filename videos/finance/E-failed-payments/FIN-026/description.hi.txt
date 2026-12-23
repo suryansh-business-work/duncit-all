@@ -1,0 +1,17 @@
+Failed Payments: क्यू और रो के रंग
+
+Failed Payments उन सभी Razorpay चेकआउट की लिस्ट है जो बुकिंग में नहीं बदले, ताकि जिस ख़रीदार ने पैसे दिए और कुछ नहीं मिला उसे ढूँढकर जवाब दिया जा सके। इस वीडियो में कॉलम (Reported, User, Checkout, Pod, Amount, Razorpay IDs, Error, Attempts, Claims, Verification, Review, Refund, Resolution, Ticket), हरी और पीली पंक्तियों के रंग और केस खोलना समझाया गया है। नाम और फ़ोन नंबर ब्लर हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:36 आप क्या कर सकते हैं
+1:33 MCP से कैसे करें
+1:49 समापन
+
+MCP tools: finance_failed_payments_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List failed payments that still need review, newest first."
+
+#Duncit #Finance #failedpayments #razorpay #refund #queue #MCP

@@ -1,0 +1,21 @@
+Add a Learning, part 1: video and thumbnail
+SUP-029 · EN
+
+[0:05] What it is
+New learning opens a dialog in two halves. The left half is the media: the video and an optional thumbnail.
+
+[0:14] Why it exists
+One clean upload path with the same limits for everyone keeps storage in check and keeps every video easy to watch on a phone.
+
+[0:22] Who uses it
+The Support manager adds a new how-to here, after recording it.
+
+[0:27] What you can do
+Choose video picks a file from your computer. The line under it lists the limits: the size, the allowed formats, the length range. A vertical video of two to three minutes works best.
+The browser reads the length, and the limits are checked before the upload and again on save. The thumbnail is optional unless the settings require it. Change in Settings is the link to the rules. I close the dialog with Cancel.
+
+[0:59] Do it with MCP
+With MCP, support create tutorial makes the Learning, and the files are uploaded first with the uploads upload file tool, then linked. A file is never pasted into the chat as text.
+
+[1:13] Outro
+Thanks for watching.

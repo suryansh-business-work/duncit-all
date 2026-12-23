@@ -1,0 +1,91 @@
+1
+00:00:05,844 --> 00:00:10,862
+Here is one prompt that reads every
+Support queue at once, and sums up what
+
+2
+00:00:10,881 --> 00:00:16,162
+needs action: active SOS alerts,
+pending callbacks, open tickets,
+
+3
+00:00:16,182 --> 00:00:19,794
+chats nobody claimed, and new FAQ
+submissions.
+
+4
+00:00:20,597 --> 00:00:25,615
+It saves ten clicks at the start of a
+shift, and it keeps the order of urgency
+
+5
+00:00:25,635 --> 00:00:26,534
+right.
+
+6
+00:00:26,960 --> 00:00:29,409
+An SOS always comes first.
+
+7
+00:00:30,211 --> 00:00:33,974
+The shift lead or any agent,
+at the start of the shift.
+
+8
+00:00:34,770 --> 00:00:37,308
+Ask for the triage, read only.
+
+9
+00:00:37,982 --> 00:00:43,125
+The assistant calls five read tools,
+one per queue, and gives a short answer,
+
+10
+00:00:43,145 --> 00:00:44,708
+with SOS first.
+
+11
+00:00:45,370 --> 00:00:47,033
+Then check it yourself.
+
+12
+00:00:47,683 --> 00:00:50,220
+The Dashboard shows the same counts.
+
+13
+00:00:51,023 --> 00:00:53,786
+Each number also matches its own queue.
+
+14
+00:00:54,448 --> 00:00:59,773
+SOS Alerts, Tickets and Chat with Us show
+the same rows the assistant counted.
+
+15
+00:01:00,436 --> 00:01:06,586
+You can then ask a read only follow up,
+for example, show me the oldest open chat.
+
+16
+00:01:07,379 --> 00:01:11,872
+The prompt uses five read tools:
+pods bouncer sos alerts,
+
+17
+00:01:11,892 --> 00:01:16,684
+pods bouncer callback requests,
+support tickets, support support chat
+
+18
+00:01:16,704 --> 00:01:19,917
+sessions and support faq submissions
+table.
+
+19
+00:01:20,579 --> 00:01:25,054
+They only read, so no reason is needed,
+and nothing changes.
+
+20
+00:01:26,860 --> 00:01:28,298
+Thanks for watching.

@@ -1,0 +1,17 @@
+Failed Payments: रिफंड, रिव्यू और Not Refundable
+
+किसी failed payment केस का अंत तीन फ़ैसलों में से एक पर होता है: ख़रीदार को रिफंड, नोट के साथ review, या नोट के साथ not refundable मार्क करना। इस वीडियो में हर एक समझाया गया है, Refund बटन Razorpay से क्या जाँचता है और उससे पहले का preview। लाइव पोर्टल पर कोई फ़ैसले का बटन नहीं दबाया गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:34 यह क्यों है
+0:46 कौन इस्तेमाल करता है
+0:54 आप क्या कर सकते हैं
+1:38 MCP से कैसे करें
+1:58 समापन
+
+MCP tools: finance_failed_payment_refund_preview (सिर्फ़ पढ़ना), finance_initiate_failed_payment_refund (बदलाव), finance_review_failed_payment (बदलाव), finance_mark_failed_payment_not_refundable (बदलाव)
+सैंपल प्रॉम्प्ट: "Mark failed payment <id> as not refundable with the note "no debit at bank". Show me the note and wait for my yes."
+
+#Duncit #Finance #failedpayment #refund #notrefundable #review #MCP

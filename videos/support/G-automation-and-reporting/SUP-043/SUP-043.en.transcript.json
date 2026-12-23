@@ -1,0 +1,56 @@
+{
+  "id": "SUP-043",
+  "lang": "en",
+  "duration": 100.05,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 19.05,
+      "text": "Configure Report a Problem is the settings page behind the form that members fill in the app when something goes wrong. It has four cards: Categories, The prompt, Screenshots and Slack alerts."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.71,
+      "end": 27.73,
+      "text": "You can change the categories and the wording without waiting for an app release. The change shows on the next app open."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.39,
+      "end": 34.68,
+      "text": "The Support manager changes them. Agents read the reports that come from this form."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.33,
+      "end": 52.7,
+      "text": "Each category is a chip the reporter picks from: Bug, Idea, Question and Other. The Shown switch hides a category from the app without touching the reports already filed under it. The bin removes one, and the box at the bottom adds a new one."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53.36,
+      "end": 78.45,
+      "text": "The prompt has the question, a helper line, and the minimum number of characters, here ten. Screenshots has a switch for letting reporters attach pictures, and a limit, here five. Save is the only button that applies it, and it is disabled with zero categories. Under it the Slack card routes new reports to a channel, and Send test posts a sample."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 79.11,
+      "end": 93.79,
+      "text": "With MCP, pods report problem config reads the categories and the limits. Pods update report problem config changes them for every member, so it needs a reason and the assistant asks you in the chat first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 95.45,
+      "end": 97.02,
+      "text": "Thanks for watching."
+    }
+  ]
+}

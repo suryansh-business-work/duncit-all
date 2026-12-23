@@ -1,0 +1,157 @@
+{
+  "id": "CRM-022",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "लीड लिस्ट और रिकॉर्ड"
+  },
+  "order": 10,
+  "language": "hi",
+  "summary": "Host Leads के कॉलम, Type फ़िल्टर और टूलबार, और Delhi की अभी तक संपर्क नहीं की गई host leads के लिए MCP प्रॉम्प्ट।",
+  "covers": [
+    {
+      "topic": "Host Leads: सूची क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "कॉलम और Type फ़िल्टर",
+      "start": 32.1,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "टूलबार: services, AI, template, import, export",
+      "start": 51.9,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: शहर की host leads",
+      "start": 67.5,
+      "time": "1:07",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 89.5,
+  "title": "होस्ट लीड सूची और टूलबार",
+  "description": "Host Leads सूची: Host, Quality Score, Devices, Last activity, Type, Email, City, Status, Priority और follow-up कॉलम, Type फ़िल्टर, और टूलबार बटन Manage Services, Fill with AI, Template, Import, Export, Nearby leads, Recalculate scores और New Host Lead। नाम, ईमेल और ओनर धुंधले हैं। कोई टूलबार बटन नहीं दबाया गया।",
+  "labels": [
+    "CRM",
+    "Host Leads",
+    "columns",
+    "type filter",
+    "toolbar",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.82,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.25,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 31.83,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 67.23,
+      "time": "1:07",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 83.66,
+      "time": "1:23",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_host_leads",
+      "mode": "R"
+    },
+    {
+      "name": "crm_host_lead",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show my host leads in Delhi not yet contacted.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-022.hi.1080p.mp4",
+    "CRM-022.hi.720p.mp4",
+    "CRM-022.hi.480p.mp4",
+    "CRM-022.hi.360p.mp4",
+    "CRM-022.hi.srt",
+    "CRM-022.hi.vtt",
+    "CRM-022.hi.transcript.txt",
+    "CRM-022.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-022.hi.1080p.mp4",
+      "bytes": 10809958
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-022.hi.720p.mp4",
+      "bytes": 5216030
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-022.hi.480p.mp4",
+      "bytes": 2984919
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-022.hi.360p.mp4",
+      "bytes": 1976108
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. Toolbar buttons are only pointed at. The MCP tool names are the ones in the live catalog (the plan listed crm_host_leads_table)."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:52:15.369Z",
+  "playlist_dir": "C-lead-lists-and-records"
+}

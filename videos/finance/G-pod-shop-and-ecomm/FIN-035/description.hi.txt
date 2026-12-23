@@ -1,0 +1,17 @@
+Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड
+
+Pod Shop Duncit pods के अंदर का प्रोडक्ट स्टोर है। इस वीडियो में इसके Payment Logs (टोटल, checkout type, इस्तेमाल हुए कॉइन, चुकाया हुआ कैश, refund की स्थिति) और Order Refunds (मूल पेमेंट पर refund, लौटाए कॉइन, manual payout की ज़रूरत) दिखाए गए हैं। Pet-store के पेमेंट यहाँ कभी नहीं आते। नाम और ID ब्लर हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:20 यह क्यों है
+0:33 कौन इस्तेमाल करता है
+0:39 आप क्या कर सकते हैं
+1:25 MCP से कैसे करें
+1:42 समापन
+
+MCP tools: finance_shop_payments_table (सिर्फ़ पढ़ना), finance_shop_order_refunds_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Show Pod Shop order refunds this month and the cash versus coins split."
+
+#Duncit #Finance #podshop #paymentlogs #orderrefunds #MCP

@@ -1,0 +1,17 @@
+Activity: find any automation or agent run
+
+Activity is the record of every run in Marketing, newest first: posts that went out, accounts that synced, leads that were searched, agents that worked. Search, filter by type, status and who, switch between table and board, and read the status legend.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:26 Who uses it
+0:31 What you can do
+1:09 Do it with MCP
+1:29 Outro
+
+MCP tools: marketing_marketing_runs_table (read-only), marketing_marketing_run_summary (read-only)
+Sample prompt: "Show failed Marketing runs from this week grouped by type."
+
+#Duncit #Marketing #activity #runs #automation #agents #overview

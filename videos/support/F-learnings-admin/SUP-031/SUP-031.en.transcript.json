@@ -1,0 +1,56 @@
+{
+  "id": "SUP-031",
+  "lang": "en",
+  "duration": 77.09,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 15.39,
+      "text": "A Learning can have a second voice track. The same picture plays with an English voice or a Hindi voice, and the member chooses which one to hear."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.04,
+      "end": 24.21,
+      "text": "It is one recording with two voices, so you do not record the screen twice, and Hindi speaking members get their own language."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.87,
+      "end": 29.25,
+      "text": "The Support manager adds it, after the second voice is recorded."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.9,
+      "end": 45.18,
+      "text": "In New learning or Edit, the audio version is uploaded next to the main video. The system compares the two lengths, and shows an error if they differ too much, because a voice that ends early or late would not match the pictures."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.83,
+      "end": 54.13,
+      "text": "One thing to remember: if you upload a new main video, the saved audio version is cleared, and you upload the audio again."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 54.78,
+      "end": 70.83,
+      "text": "With MCP, support update tutorial changes a saved Learning, including its audio. The file is uploaded first and passed as a link. The assistant reads the tool description for the exact field name, and needs a reason."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 72.49,
+      "end": 74.07,
+      "text": "Thanks for watching."
+    }
+  ]
+}

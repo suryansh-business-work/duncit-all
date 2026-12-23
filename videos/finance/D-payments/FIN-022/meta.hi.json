@@ -1,0 +1,160 @@
+{
+  "id": "FIN-022",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "पेमेंट्स"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "पैसा आने के बाद सिस्टम कुछ steps चलाता है: पेमेंट रिकॉर्ड करना, इनवॉइस बनाना, कूपन गिनना, कॉइन ख़र्च करना, रसीद भेजना। इस वीडियो में artifacts टेबल, Pod, Products और Gift card टैब, pipeline steps टाइमलाइन और failed step को retry करने का तरीका दिखाया गया है। इस पेमेंट में किसी step को retry की ज़रूरत नहीं थी और कुछ retry नहीं किया गया।",
+  "covers": [
+    {
+      "topic": "पैसा आने के बाद के steps",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "बिना इंजीनियर के टूटा step ढूँढें",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "steps कौन ठीक करता है",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "Artifacts, टैब और टाइमलाइन",
+      "start": 40.7,
+      "time": "0:40",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_payment_detail",
+      "start": 97.9,
+      "time": "1:37",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 126.07,
+  "title": "Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई",
+  "description": "पैसा आने के बाद सिस्टम कुछ steps चलाता है: पेमेंट रिकॉर्ड करना, इनवॉइस बनाना, कूपन गिनना, कॉइन ख़र्च करना, रसीद भेजना। इस वीडियो में artifacts टेबल, Pod, Products और Gift card टैब, pipeline steps टाइमलाइन और failed step को retry करने का तरीका दिखाया गया है। इस पेमेंट में किसी step को retry की ज़रूरत नहीं थी और कुछ retry नहीं किया गया।",
+  "labels": [
+    "Finance",
+    "payment detail",
+    "pipeline steps",
+    "retry",
+    "artifacts",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.02,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 31.32,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 40.44,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 97.61,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 118.42,
+      "time": "1:58",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payment_detail",
+      "mode": "R"
+    },
+    {
+      "name": "finance_retry_payment_steps",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Which steps failed on payment <id>? Do not retry yet.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-022.hi.1080p.mp4",
+    "FIN-022.hi.720p.mp4",
+    "FIN-022.hi.480p.mp4",
+    "FIN-022.hi.360p.mp4",
+    "FIN-022.hi.srt",
+    "FIN-022.hi.vtt",
+    "FIN-022.hi.transcript.txt",
+    "FIN-022.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-022.hi.1080p.mp4",
+      "bytes": 14309742
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-022.hi.720p.mp4",
+      "bytes": 6783203
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-022.hi.480p.mp4",
+      "bytes": 3837459
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-022.hi.360p.mp4",
+      "bytes": 2514418
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "No payment on production has a failed step right now, so the Retry and Retry all buttons never appeared and could not be shown. They are explained by voice. Record on staging with a payment that has a failed step if the buttons must appear.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:51:00.218Z",
+  "playlist_dir": "D-payments"
+}

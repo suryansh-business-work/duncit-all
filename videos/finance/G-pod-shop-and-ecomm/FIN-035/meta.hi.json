@@ -1,0 +1,159 @@
+{
+  "id": "FIN-035",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Pod Shop और Ecomm"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Pod Shop Duncit pods के अंदर का प्रोडक्ट स्टोर है। इस वीडियो में इसके Payment Logs (टोटल, checkout type, इस्तेमाल हुए कॉइन, चुकाया हुआ कैश, refund की स्थिति) और Order Refunds (मूल पेमेंट पर refund, लौटाए कॉइन, manual payout की ज़रूरत) दिखाए गए हैं। Pet-store के पेमेंट यहाँ कभी नहीं आते। नाम और ID ब्लर हैं।",
+  "covers": [
+    {
+      "topic": "Pod Shop का पैसा कैसा दिखता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "शॉप अलग क्यों",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance और operations",
+      "start": 33.5,
+      "time": "0:33",
+      "seg": "s03"
+    },
+    {
+      "topic": "पेमेंट लॉग, फिर ऑर्डर रिफंड",
+      "start": 39.7,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_shop_order_refunds_table",
+      "start": 85.9,
+      "time": "1:25",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 110.13,
+  "title": "Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड",
+  "description": "Pod Shop Duncit pods के अंदर का प्रोडक्ट स्टोर है। इस वीडियो में इसके Payment Logs (टोटल, checkout type, इस्तेमाल हुए कॉइन, चुकाया हुआ कैश, refund की स्थिति) और Order Refunds (मूल पेमेंट पर refund, लौटाए कॉइन, manual payout की ज़रूरत) दिखाए गए हैं। Pet-store के पेमेंट यहाँ कभी नहीं आते। नाम और ID ब्लर हैं।",
+  "labels": [
+    "Finance",
+    "pod shop",
+    "payment logs",
+    "order refunds",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.55,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 33.18,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 39.39,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 85.61,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 102.71,
+      "time": "1:42",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_shop_payments_table",
+      "mode": "R"
+    },
+    {
+      "name": "finance_shop_order_refunds_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show Pod Shop order refunds this month and the cash versus coins split.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-035.hi.1080p.mp4",
+    "FIN-035.hi.720p.mp4",
+    "FIN-035.hi.480p.mp4",
+    "FIN-035.hi.360p.mp4",
+    "FIN-035.hi.srt",
+    "FIN-035.hi.vtt",
+    "FIN-035.hi.transcript.txt",
+    "FIN-035.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-035.hi.1080p.mp4",
+      "bytes": 14221043
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-035.hi.720p.mp4",
+      "bytes": 6812691
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-035.hi.480p.mp4",
+      "bytes": 3792294
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-035.hi.360p.mp4",
+      "bytes": 2465528
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:17:54.886Z",
+  "playlist_dir": "G-pod-shop-and-ecomm"
+}

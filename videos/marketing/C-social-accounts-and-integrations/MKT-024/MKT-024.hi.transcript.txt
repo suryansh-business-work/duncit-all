@@ -1,0 +1,21 @@
+Posts और Monitoring: synced posts, comments और AI sentiment
+MKT-024 · HI
+
+[0:05] यह क्या है
+Posts आपके connected accounts के हर post को दिखाता है। Monitoring उन पर आए वे comments दिखाता है जिन्हें देखना ज़रूरी है।
+
+[0:14] यह क्यों है
+क्यों? आप देखते हैं कि account के average के मुकाबले कौन से posts चले, और उनके नीचे लोगों ने क्या कहा।
+
+[0:24] कौन इस्तेमाल करता है
+Content टीम इसे हफ़्ते के content review में इस्तेमाल करती है।
+
+[0:28] आप क्या कर सकते हैं
+हर row में caption, account, network, तारीख, likes, comments, shares, views, engagement, engagement rate और एक AI score है। किसी post को खोलकर देखें कि वह account के average के मुकाबले कैसा रहा, उसके comments, और AI से वजह पूछें। AI से पूछना credits खर्च करता है, इसलिए हम सिर्फ़ देखते हैं।
+Monitoring पहले Needs attention दिखाता है, या सारे comments। हर एक में AI का verdict, severity, वजह, sentiment, account और network, और handled mark करने के लिए Review है। Analyse pending बिना पढ़े comments AI को भेजता है। अभी किसी पर ध्यान की ज़रूरत नहीं।
+
+[1:15] MCP से कैसे करें
+MCP से पूछिए: पिछले हफ़्ते के posts का analysis करो और negative comments बताओ। असिस्टेंट marketing_social_posts_table, marketing_social_post और marketing_social_comments_table पढ़ता है। marketing_analyze_social_post और marketing_analyze_social_comments AI इस्तेमाल करते हैं, और marketing_review_social_comment किसी comment को reviewed mark करता है।
+
+[1:42] समापन
+अगले वीडियो में Social Analytics: followers, engagement, best day और hour। धन्यवाद।

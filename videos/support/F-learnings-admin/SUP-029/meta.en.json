@@ -1,0 +1,165 @@
+{
+  "id": "SUP-029",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "The left half of the New learning dialog is for the media. You see the Choose video button, the limits listed under it, the thumbnail picker, and where the limits come from.",
+  "covers": [
+    {
+      "topic": "New learning dialog, media half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one upload path with shared limits",
+      "start": 14.4,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Choose video and the limits line",
+      "start": 28,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Thumbnail picker; limits checked twice; Settings link",
+      "start": 42.2,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_create_tutorial, uploads_upload_file",
+      "start": 59.3,
+      "time": "0:59",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 78.57,
+  "title": "Add a Learning, part 1: video and thumbnail",
+  "description": "The left half of the New learning dialog is for the media. You see the Choose video button, the limits listed under it, the thumbnail picker, and where the limits come from.",
+  "labels": [
+    "Support",
+    "Learnings",
+    "add learning",
+    "video upload",
+    "thumbnail"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.06,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.65,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.67,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 59,
+      "time": "0:59",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 73.68,
+      "time": "1:13",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_create_tutorial",
+      "mode": "W"
+    },
+    {
+      "name": "uploads_upload_file",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Upload this video and thumbnail and create a Draft Learning with them. Ask me for title and topic.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-029.en.1080p.mp4",
+    "SUP-029.en.720p.mp4",
+    "SUP-029.en.480p.mp4",
+    "SUP-029.en.360p.mp4",
+    "SUP-029.en.srt",
+    "SUP-029.en.vtt",
+    "SUP-029.en.transcript.txt",
+    "SUP-029.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-029.en.1080p.mp4",
+      "bytes": 11046014
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-029.en.720p.mp4",
+      "bytes": 5182072
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-029.en.480p.mp4",
+      "bytes": 2869020
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-029.en.360p.mp4",
+      "bytes": 1879312
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:41:59.878Z",
+  "playlist_dir": "F-learnings-admin",
+  "needs_decision": "No video or thumbnail was uploaded and nothing was saved. The dialog is opened and closed with Cancel."
+}

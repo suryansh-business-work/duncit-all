@@ -1,0 +1,170 @@
+{
+  "id": "SUP-004",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "MCP ट्रैक (Support connector)"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "हर MCP tool call server पर वही safety rules पार करती है। आप Tools list देखेंगे, जिसमें Read, Write और Destructive risk labels हैं, confirmation वाला column, write switch और injection guard वाली settings, और हर write के reason वाला activity log।",
+  "covers": [
+    {
+      "topic": "Tools page: risk and confirmation columns",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: server enforces; Read, Write, Destructive",
+      "start": 20.5,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who needs to know",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s03"
+    },
+    {
+      "topic": "Four rules: permissions, reason, confirmation, no guessing",
+      "start": 43.1,
+      "time": "0:43",
+      "seg": "s04"
+    },
+    {
+      "topic": "Settings: write switch and injection guard; Activity log with reasons",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: mcp_describe_tool, mcp_my_usage, mcp_audit_tools",
+      "start": 84.8,
+      "time": "1:24",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 113.67,
+  "title": "MCP safety: permission, reason और confirmation",
+  "description": "हर MCP tool call server पर वही safety rules पार करती है। आप Tools list देखेंगे, जिसमें Read, Write और Destructive risk labels हैं, confirmation वाला column, write switch और injection guard वाली settings, और हर write के reason वाला activity log।",
+  "labels": [
+    "Support",
+    "MCP",
+    "safety",
+    "permissions",
+    "confirmation",
+    "reason"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.2,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 34.9,
+      "time": "0:34",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 42.79,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 84.55,
+      "time": "1:24",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 108.76,
+      "time": "1:48",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "mcp_describe_tool",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_my_usage",
+      "mode": "R"
+    },
+    {
+      "name": "mcp_audit_tools",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Describe support_delete_faq: what does it need before it runs?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-004.hi.1080p.mp4",
+    "SUP-004.hi.720p.mp4",
+    "SUP-004.hi.480p.mp4",
+    "SUP-004.hi.360p.mp4",
+    "SUP-004.hi.srt",
+    "SUP-004.hi.vtt",
+    "SUP-004.hi.transcript.txt",
+    "SUP-004.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-004.hi.1080p.mp4",
+      "bytes": 19634266
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-004.hi.720p.mp4",
+      "bytes": 8918185
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-004.hi.480p.mp4",
+      "bytes": 4841642
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-004.hi.360p.mp4",
+      "bytes": 3036403
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:59:03.982Z",
+  "playlist_dir": "M-mcp-track-support-connector",
+  "needs_decision": "The refusal of a Manager-only write for a plain agent is described, not shown: it would need an MCP call from a second Claude account. The Duncit MCP portal screens are shown as they are, read only."
+}

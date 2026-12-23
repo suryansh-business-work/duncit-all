@@ -1,0 +1,56 @@
+{
+  "id": "SUP-029",
+  "lang": "hi",
+  "duration": 81.37,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 13.63,
+      "text": "New learning दो हिस्सों वाला dialog खोलता है। बायाँ हिस्सा media का है: video और वैकल्पिक thumbnail।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.29,
+      "end": 22.89,
+      "text": "सबके लिए एक ही सीमाओं वाला साफ़ upload रास्ता storage को काबू में रखता है और हर video को फ़ोन पर देखना आसान बनाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.55,
+      "end": 27.66,
+      "text": "Support manager नया how-to record करने के बाद यहाँ जोड़ता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 28.31,
+      "end": 42.74,
+      "text": "Choose video आपके computer से फ़ाइल चुनता है। उसके नीचे की line सीमाएँ बताती है: size, allowed formats, length की range। दो से तीन मिनट का vertical video सबसे अच्छा रहता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.39,
+      "end": 61.09,
+      "text": "Browser length पढ़ता है, और सीमाएँ upload से पहले और save पर फिर से जाँची जाती हैं। Thumbnail वैकल्पिक है, जब तक settings उसे ज़रूरी न करें। Change in Settings उन नियमों का link है। मैं Cancel से dialog बंद करता हूँ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.75,
+      "end": 75.11,
+      "text": "MCP में support create tutorial Learning बनाता है, और फ़ाइलें पहले uploads upload file tool से upload होती हैं, फिर जोड़ी जाती हैं। फ़ाइल कभी चैट में text की तरह paste नहीं होती।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.77,
+      "end": 78.87,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

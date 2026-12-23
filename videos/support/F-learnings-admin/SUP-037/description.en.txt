@@ -1,0 +1,17 @@
+Learnings Settings, part 2: member actions
+
+The right side of Learning settings decides what members can do with a Learning in the app and on mobile web. You see the seven switches: share, download, save, helpful, comment, report, and see a video number.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:27 Who uses it
+0:35 What you can do
+1:03 Do it with MCP
+1:19 Outro
+
+MCP tools: support_tutorial_settings (read-only), support_update_tutorial_settings (writes), support_tutorial_options (read-only)
+Sample prompt: "Which member actions are switched on for Learnings right now?"
+
+#Duncit #Support #Learnings #settings #memberactions #comments

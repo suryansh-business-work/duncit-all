@@ -1,0 +1,49 @@
+{
+  "id": "FIN-026",
+  "lang": "hi",
+  "duration": 116.23,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.76,
+      "text": "यह है Failed Payments। यह उन सभी Razorpay चेकआउट की लिस्ट है जो बुकिंग में नहीं बदले। हर पंक्ति एक केस है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.42,
+      "end": 27.35,
+      "text": "यह क्यों है? कभी-कभी ख़रीदार पैसे देता है, बैंक से पैसे कट जाते हैं, और बुकिंग बनती ही नहीं। ऐसे ख़रीदारों को ढूँढकर जवाब देना ज़रूरी है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.01,
+      "end": 36.55,
+      "text": "इस क्यू पर Finance manager काम करते हैं। Finance analyst को एक्शन बटन की जगह सिर्फ़ पढ़ने वाला अलर्ट दिखता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.21,
+      "end": 92.71,
+      "text": "एक पंक्ति को बाईं तरफ़ से पढ़िए। Reported यानी समस्या कब रिपोर्ट हुई। User ख़रीदार है। Checkout और Pod बताते हैं कि क्या ख़रीदा जा रहा था। Amount कीमत है। फिर Razorpay का payment और order ID, जो Payment Trace खोलते हैं, और gateway की Error। Attempts कोशिशें गिनता है, और Claims ख़रीदार के दावे। Verification दिखाता है कि AI और Razorpay की जाँच में क्या मिला। Review, Refund और Resolution बताते हैं कि केस कितना आगे बढ़ा, और Ticket support टिकट से जोड़ता है। पंक्ति का रंग आपको दिशा देता है। हरा यानी AI और Razorpay सहमत हैं, तो केस रिफंड हो सकता है। पीला यानी कोई सबूत है जिसे पहले आपको देखना है। केस खोलने के लिए पंक्ति पर क्लिक कीजिए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 93.36,
+      "end": 107.97,
+      "text": "MCP से करने का तरीका: Claude से कहिए कि जिन failed payments को अभी review चाहिए उन्हें सबसे नए से लिस्ट करे। यह finance_failed_payments_table चलाता है, सिर्फ़ पढ़ने के लिए, और वही पंक्तियाँ देता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 109.62,
+      "end": 115.33,
+      "text": "अगले वीडियो में Failed Payment Detail: AI सिफ़ारिश। धन्यवाद।"
+    }
+  ]
+}

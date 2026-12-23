@@ -1,0 +1,159 @@
+{
+  "id": "SUP-041",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "ऑटोमेशन और रिपोर्टिंग"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Reported Problems वे reports दिखाता है जो members app के Report a Problem form से भेजते हैं। आप देखेंगे कि columns, चार status, Slack column, और triage के लिए इस्तेमाल होने वाले filters कैसे काम करते हैं।",
+  "covers": [
+    {
+      "topic": "Reported Problems table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: bugs arrive with screenshots and device details",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 30.8,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Status, Slack, time columns",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Filters and search; a row opens the report",
+      "start": 55.8,
+      "time": "0:55",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: pods_reported_problems_table",
+      "start": 71,
+      "time": "1:10",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 91.87,
+  "title": "Reported Problems: triage list",
+  "description": "Reported Problems वे reports दिखाता है जो members app के Report a Problem form से भेजते हैं। आप देखेंगे कि columns, चार status, Slack column, और triage के लिए इस्तेमाल होने वाले filters कैसे काम करते हैं।",
+  "labels": [
+    "Support",
+    "reported problems",
+    "triage",
+    "bugs"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 20.41,
+      "time": "0:20",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.46,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.44,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 70.7,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 86.96,
+      "time": "1:26",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_reported_problems_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List open reported problems from Android in the last 7 days.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-041.hi.1080p.mp4",
+    "SUP-041.hi.720p.mp4",
+    "SUP-041.hi.480p.mp4",
+    "SUP-041.hi.360p.mp4",
+    "SUP-041.hi.srt",
+    "SUP-041.hi.vtt",
+    "SUP-041.hi.transcript.txt",
+    "SUP-041.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-041.hi.1080p.mp4",
+      "bytes": 13978961
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-041.hi.720p.mp4",
+      "bytes": 6379892
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-041.hi.480p.mp4",
+      "bytes": 3548094
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-041.hi.360p.mp4",
+      "bytes": 2291511
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:06:00.973Z",
+  "playlist_dir": "G-automation-and-reporting"
+}

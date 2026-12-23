@@ -1,0 +1,112 @@
+1
+00:00:05,840 --> 00:00:09,619
+Posts आपके connected accounts के हर post
+को दिखाता है।
+
+2
+00:00:10,142 --> 00:00:14,500
+Monitoring उन पर आए वे comments दिखाता है
+जिन्हें देखना ज़रूरी है।
+
+3
+00:00:15,185 --> 00:00:16,085
+क्यों?
+
+4
+00:00:16,512 --> 00:00:21,272
+आप देखते हैं कि account के average के
+मुकाबले कौन से posts चले,
+
+5
+00:00:21,350 --> 00:00:23,796
+और उनके नीचे लोगों ने क्या कहा।
+
+6
+00:00:24,593 --> 00:00:28,592
+Content टीम इसे हफ़्ते के content review
+में इस्तेमाल करती है।
+
+7
+00:00:29,273 --> 00:00:34,623
+हर row में caption, account,
+network, तारीख, likes, comments,
+
+8
+00:00:34,643 --> 00:00:39,846
+shares, views, engagement,
+engagement rate और एक AI score है।
+
+9
+00:00:40,357 --> 00:00:45,731
+किसी post को खोलकर देखें कि वह account के
+average के मुकाबले कैसा रहा,
+
+10
+00:00:45,797 --> 00:00:48,983
+उसके comments, और AI से वजह पूछें।
+
+11
+00:00:49,582 --> 00:00:54,345
+AI से पूछना credits खर्च करता है,
+इसलिए हम सिर्फ़ देखते हैं।
+
+12
+00:00:55,074 --> 00:00:59,163
+Monitoring पहले Needs attention दिखाता है,
+या सारे comments।
+
+13
+00:00:59,758 --> 00:01:04,310
+हर एक में AI का verdict,
+severity, वजह, sentiment,
+
+14
+00:01:04,330 --> 00:01:08,236
+account और network, और handled mark करने
+के लिए Review है।
+
+15
+00:01:08,716 --> 00:01:12,356
+Analyse pending बिना पढ़े comments AI को
+भेजता है।
+
+16
+00:01:12,871 --> 00:01:15,455
+अभी किसी पर ध्यान की ज़रूरत नहीं।
+
+17
+00:01:16,258 --> 00:01:22,384
+MCP से पूछिए: पिछले हफ़्ते के posts का
+analysis करो और negative comments बताओ।
+
+18
+00:01:22,979 --> 00:01:27,299
+असिस्टेंट marketing_social_posts_table,
+marketing_social_post और
+
+19
+00:01:27,319 --> 00:01:30,045
+marketing_social_comments_table पढ़ता है।
+
+20
+00:01:30,571 --> 00:01:35,123
+marketing_analyze_social_post और
+marketing_analyze_social_comments AI
+
+21
+00:01:35,143 --> 00:01:38,653
+इस्तेमाल करते हैं, और
+marketing_review_social_comment किसी
+
+22
+00:01:38,673 --> 00:01:40,809
+comment को reviewed mark करता है।
+
+23
+00:01:42,530 --> 00:01:48,531
+अगले वीडियो में Social Analytics:
+followers, engagement, best day और hour।
+
+24
+00:01:49,112 --> 00:01:50,273
+धन्यवाद।

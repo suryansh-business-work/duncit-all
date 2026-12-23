@@ -1,0 +1,161 @@
+{
+  "id": "MKT-016",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "सोशल अकाउंट और इंटीग्रेशन"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "हर Social Accounts card पर Setup guide: Claude Cowork के लिए तैयार prompt जो आपके browser में network का app सेट करता है, सही URLs, permissions और fields के साथ, और वह भी जो आपको खुद करना है।",
+  "covers": [
+    {
+      "topic": "Setup guide क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: developer console में कम गलतियाँ",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: जो पहली बार network सेट करे",
+      "start": 28.9,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "इस्तेमाल का तरीका और शुरू करने से पहले",
+      "start": 33.9,
+      "time": "0:33",
+      "seg": "s04"
+    },
+    {
+      "topic": "Prompt: सही values, फिर test",
+      "start": 57.2,
+      "time": "0:57",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: marketing_social_setup_guide",
+      "start": 73.4,
+      "time": "1:13",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 97.63,
+  "title": "Network के लिए Claude Cowork setup guide",
+  "description": "हर Social Accounts card पर Setup guide: Claude Cowork के लिए तैयार prompt जो आपके browser में network का app सेट करता है, सही URLs, permissions और fields के साथ, और वह भी जो आपको खुद करना है।",
+  "labels": [
+    "Marketing",
+    "setup guide",
+    "Claude Cowork",
+    "Meta app",
+    "prompt"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.78,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.6,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 33.58,
+      "time": "0:33",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 73.13,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 87.14,
+      "time": "1:27",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_setup_guide",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Give me the setup steps for the YouTube app.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-016.hi.1080p.mp4",
+    "MKT-016.hi.720p.mp4",
+    "MKT-016.hi.480p.mp4",
+    "MKT-016.hi.360p.mp4",
+    "MKT-016.hi.srt",
+    "MKT-016.hi.vtt",
+    "MKT-016.hi.transcript.txt",
+    "MKT-016.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-016.hi.1080p.mp4",
+      "bytes": 24970919
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-016.hi.720p.mp4",
+      "bytes": 10821582
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-016.hi.480p.mp4",
+      "bytes": 5684726
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-016.hi.360p.mp4",
+      "bytes": 3441366
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:58:46.002Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

@@ -1,0 +1,17 @@
+Other-language audio: Hindi and English
+
+One recording can carry a second voice. You see why an audio version is attached to the same video, how its length is checked against the main video, and what happens when the main video is replaced.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:24 Who uses it
+0:29 What you can do
+0:54 Do it with MCP
+1:12 Outro
+
+MCP tools: support_update_tutorial (writes)
+Sample prompt: "Attach the Hindi audio file to Learning <id>. Ask me for the file."
+
+#Duncit #Support #Learnings #audioversion #Hindi #English

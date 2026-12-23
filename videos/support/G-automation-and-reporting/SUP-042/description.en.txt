@@ -1,0 +1,17 @@
+Reported Problem detail and status
+
+One reported problem opens as a full detail page. You see the message, the reporter block, where it happened with device, app version and screen, the screenshots, and the status control.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:27 Who uses it
+0:36 What you can do
+1:07 Do it with MCP
+1:22 Outro
+
+MCP tools: pods_reported_problem (read-only), pods_set_feedback_report_status (writes)
+Sample prompt: "Set reported problem <id> to In review. Reason: reproducing on Android."
+
+#Duncit #Support #reportedproblems #detail #status #device

@@ -1,0 +1,21 @@
+Profile Links: Duncit के अपने social links हर site और app पर
+MKT-019 · HI
+
+[0:05] यह क्या है
+Profile Links, Duncit की अपनी profiles की official list है, हर network की एक।
+
+[0:12] यह क्यों है
+क्यों? किसी network को on करें और उसका icon एक मिनट में हर Duncit website, apps और portals पर दिखता है। एक बदलाव, हर जगह।
+
+[0:24] कौन इस्तेमाल करता है
+इसे सिर्फ़ Super Admins और Marketing Managers बदल सकते हैं।
+
+[0:28] आप क्या कर सकते हैं
+हर network के लिए: एक Show switch, profile link, जो उसी network की site पर पूरा link होना चाहिए, और hover text जो icon पर pointer रखने पर दिखता है, अस्सी characters तक। खाली hover text होने पर Follow Duncit on उस network दिखता है।
+ऊपर का preview icons को वैसे ही दिखाता है जैसे visitors देखते हैं; hover text के लिए किसी पर pointer रखें। नीचे Instagram, YouTube, Threads, X, Snapchat, LinkedIn और WhatsApp हैं। Save इसे हर जगह लागू करता है, इसलिए हम इसे यहाँ नहीं दबाते।
+
+[1:07] MCP से कैसे करें
+MCP से पूछिए: अभी के brand social links दिखाओ। असिस्टेंट marketing_brand_social_link_settings पढ़ता है। marketing_save_brand_social_links हर site और app बदल देता है, इसलिए यह पहले आपसे confirm माँगता है।
+
+[1:25] समापन
+अगले वीडियो में Publishing Guard: limits और emergency stop। धन्यवाद।

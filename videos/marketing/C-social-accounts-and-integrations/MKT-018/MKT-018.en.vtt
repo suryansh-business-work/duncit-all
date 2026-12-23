@@ -1,0 +1,119 @@
+WEBVTT
+
+1
+00:00:05.845 --> 00:00:09.600
+A webhook is Meta calling Duncit the
+moment something happens:
+
+2
+00:00:09.620 --> 00:00:12.620
+a new DM, a comment, a mention.
+
+3
+00:00:13.417 --> 00:00:14.317
+Why?
+
+4
+00:00:14.792 --> 00:00:18.317
+With it, DMs and comments arrive within
+seconds.
+
+5
+00:00:18.980 --> 00:00:22.230
+Without it, they wait for the next
+scheduled sync.
+
+6
+00:00:23.028 --> 00:00:27.446
+The manager who connected Meta checks it
+once after connecting, and whenever
+
+7
+00:00:27.466 --> 00:00:29.216
+messages stop arriving.
+
+8
+00:00:30.020 --> 00:00:34.495
+Each app shows what Meta has registered
+and the address Meta calls.
+
+9
+00:00:35.158 --> 00:00:39.662
+Here Instagram events are registered,
+but one field, mentions,
+
+10
+00:00:39.683 --> 00:00:40.582
+is missing.
+
+11
+00:00:41.233 --> 00:00:45.970
+Register with Meta points the app at
+Duncit again, after a confirm,
+
+12
+00:00:46.045 --> 00:00:48.595
+because it overwrites the app's setting.
+
+13
+00:00:49.258 --> 00:00:50.995
+We do not press it here.
+
+14
+00:00:51.790 --> 00:00:56.795
+Latest deliveries lists every event that
+arrived: when, which object,
+
+15
+00:00:56.815 --> 00:01:01.270
+the fields, the status,
+what became of it, the attempts and any
+
+16
+00:01:01.290 --> 00:01:02.190
+error.
+
+17
+00:01:02.603 --> 00:01:07.840
+Stored, duplicate, our own message or an
+unknown account are all counted.
+
+18
+00:01:08.490 --> 00:01:10.390
+Refresh reloads the list.
+
+19
+00:01:11.192 --> 00:01:15.680
+With MCP, ask: did Meta deliver any
+webhooks today?
+
+20
+00:01:16.342 --> 00:01:17.692
+Show failures.
+
+21
+00:01:18.367 --> 00:01:21.697
+The assistant reads
+marketing_social_webhook_setup and
+
+22
+00:01:21.717 --> 00:01:22.617
+marketing_social_webhook_deliveries.
+
+23
+00:01:24.805 --> 00:01:29.097
+marketing_register_social_webhook
+overwrites the Meta app's setting,
+
+24
+00:01:29.117 --> 00:01:31.517
+so it asks you to confirm first.
+
+25
+00:01:33.309 --> 00:01:38.384
+Next, Profile Links: Duncit's own socials
+on every site and app.
+
+26
+00:01:39.009 --> 00:01:40.447
+Thanks for watching.

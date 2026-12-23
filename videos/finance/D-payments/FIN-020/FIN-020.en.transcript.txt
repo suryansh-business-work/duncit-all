@@ -1,0 +1,20 @@
+Refund a payment from Payment Logs
+FIN-020 · EN
+
+[0:05] What it is
+Payment Logs has a Refund action for successful payments. It sends the money back to the buyer through the gateway, and keeps a record of it.
+
+[0:15] Why it exists
+Why does it exist? A refund done outside the system leaves no trail. Done here, it is tied to the payment, to your name, and to a reason.
+
+[0:27] Who uses it
+Only finance managers can refund. The server checks it, so a hidden button would not help anyone else.
+
+[0:35] What you can do
+The Refund action appears only on rows that are successful, because a pending or failed payment has no money to return. When you press it, you can type a reason, and a confirmation dialog asks you once more. After you confirm, the refund is requested at Razorpay, and the payment turns to Refunded when the gateway confirms. In this recording we only point at the Actions column. We never press Refund on the live portal, because it would send real money back.
+
+[1:08] Do it with MCP
+The MCP way: ask Claude to refund a payment with a reason, and to wait for your yes. The tool is finance_refund_payment. It is a destructive write, so it must stop and wait for your clear yes before any money moves.
+
+[1:26] Outro
+Next, Payment Detail: header, amounts and customer. Thanks for watching.

@@ -1,0 +1,49 @@
+{
+  "id": "FIN-035",
+  "lang": "hi",
+  "duration": 110.15,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 20.19,
+      "text": "यह है Pod Shop का पेमेंट लॉग। इसमें वे पेमेंट हैं जिनसे Pod Shop के प्रोडक्ट ख़रीदे गए: shop कार्ट, और वे pod बुकिंग जिनमें shop add-on थे। Pet store के पेमेंट यहाँ कभी नहीं आते।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.85,
+      "end": 32.82,
+      "text": "अलग क्यों? शॉप के अपने ऑर्डर, शिपिंग और रिटर्न हैं। उसका पैसा अलग रखने से शॉप का मिलान आसान होता है, और pet store से घालमेल नहीं होता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 33.48,
+      "end": 39.04,
+      "text": "Finance स्टाफ़ इसे इस्तेमाल करता है, और शॉप ऑर्डर सँभालने वाली टीमें भी।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.69,
+      "end": 85.25,
+      "text": "ऊपर के पाँच कार्ड Payment Logs की तरह काम करते हैं: successful payments, gross, platform fees, GST collected और Smart Incentive discounts। टेबल में Checkout बताता है कि वह shop कार्ट था या pod add-on। Coins used और Cash paid दिखाते हैं कि ख़रीदार ने कैसे चुकाया, और Refund दिखाता है कि पैसा वापस गया या नहीं। अब Order Refunds। हर refund की एक पंक्ति है: रद्द ऑर्डर, या लौटाई हुई चीज़। कार्ड बताते हैं कि मूल पेमेंट पर कितना गया, वॉलेट में कितने कॉइन गए, और Manual payout needed, यानी वह पैसा जो Razorpay ने मना किया और जिसे किसी को हाथ से देना या ऑर्डर से retry करना है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 85.91,
+      "end": 101.35,
+      "text": "MCP से करने का तरीका: Claude से इस महीने के Pod Shop ऑर्डर refund और कैश बनाम कॉइन का बँटवारा माँगिए। यह finance_shop_payments_table और finance_shop_order_refunds_table इस्तेमाल करता है, दोनों सिर्फ़ पढ़ने वाले।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 103.01,
+      "end": 109.25,
+      "text": "अगले वीडियो में Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड। धन्यवाद।"
+    }
+  ]
+}

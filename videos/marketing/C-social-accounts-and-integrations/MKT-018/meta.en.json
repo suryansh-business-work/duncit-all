@@ -1,0 +1,170 @@
+{
+  "id": "MKT-018",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Social accounts and integrations"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "Social Accounts › Webhooks: what Meta has registered for each app, missing fields, Register with Meta, and the Latest deliveries log with outcome, attempts and errors.",
+  "covers": [
+    {
+      "topic": "What webhooks are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: live DMs and comments depend on it",
+      "start": 13.4,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: whoever connected Meta",
+      "start": 23,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Registered, missing fields, Register with Meta",
+      "start": 30,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "The Latest deliveries log",
+      "start": 51.8,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: setup, deliveries and register",
+      "start": 71.2,
+      "time": "1:11",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 101.43,
+  "title": "Webhooks: callback URL and delivery log",
+  "description": "Social Accounts › Webhooks: what Meta has registered for each app, missing fields, Register with Meta, and the Latest deliveries log with outcome, attempts and errors.",
+  "labels": [
+    "Marketing",
+    "webhooks",
+    "Meta",
+    "deliveries",
+    "DMs",
+    "comments"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.08,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.69,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 29.68,
+      "time": "0:29",
+      "title": "What you can do"
+    },
+    {
+      "start": 70.85,
+      "time": "1:10",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 92.97,
+      "time": "1:32",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_webhook_setup",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_webhook_deliveries",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_register_social_webhook",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Did Meta deliver any webhooks today? Show failures.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-018.en.1080p.mp4",
+    "MKT-018.en.720p.mp4",
+    "MKT-018.en.480p.mp4",
+    "MKT-018.en.360p.mp4",
+    "MKT-018.en.srt",
+    "MKT-018.en.vtt",
+    "MKT-018.en.transcript.txt",
+    "MKT-018.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-018.en.1080p.mp4",
+      "bytes": 18612400
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-018.en.720p.mp4",
+      "bytes": 8462738
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-018.en.480p.mp4",
+      "bytes": 4495102
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-018.en.360p.mp4",
+      "bytes": 2810114
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:20:01.248Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "MKT-014",
+  "lang": "hi",
+  "duration": 110.86,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.7,
+      "text": "Social Accounts के Accounts tab में हर network का एक card है। Connect, उस network की अपनी consent screen से brand account को जोड़ता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.36,
+      "end": 24.79,
+      "text": "क्यों? Connected account के बिना न कुछ publish होता है, न कोई DM या comment आता है, न numbers sync होते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.44,
+      "end": 32.6,
+      "text": "Manager एक बार accounts connect करता है। उसके बाद पूरी टीम उन्हीं से publish और reply करती है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 33.25,
+      "end": 58.15,
+      "text": "Connect another एक और account जोड़ता है। जब दो apps इसे ला सकते हैं, जैसे Instagram app या Meta app जो Page के साथ उसका Instagram लाता है, तो एक menu पूछता है कौन सा, ताकि account उसी app से post और message करे। एक चुनने पर network की consent screen खुलती है, जो आपको खुद करनी है। यहाँ हम menu बंद कर देते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 58.8,
+      "end": 74.85,
+      "text": "Consent screen के बाद आप एक picker पर लौटते हैं: कौन से Pages या accounts जोड़ने हैं, उन पर tick करें, और सिर्फ़ वही आते हैं। जिस network का app नहीं है वह Not set up yet दिखाता है, सीधे Integrations के link के साथ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 75.51,
+      "end": 101.78,
+      "text": "MCP से पूछिए: कौन से networks connected हैं और किसे अभी account चाहिए? असिस्टेंट marketing_social_providers और marketing_social_accounts पढ़ता है। marketing_social_connect_url सिर्फ़ एक link देता है जो आप खोलते हैं, marketing_social_pending_connection picker पढ़ता है, और marketing_complete_social_connection उसे पूरा करता है। Consent हमेशा आपका ही है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 103.46,
+      "end": 109.96,
+      "text": "अगले वीडियो में Account health, sync now, owner और disconnect। धन्यवाद।"
+    }
+  ]
+}

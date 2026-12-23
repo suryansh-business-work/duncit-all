@@ -1,0 +1,56 @@
+{
+  "id": "SUP-035",
+  "lang": "hi",
+  "duration": 85.79,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.2,
+      "text": "Day by day chart चुनी हुई range के हर दिन का एक bar दिखाता है। उसके दाईं तरफ़ का Figure box तय करता है कि bars क्या गिनें, जैसे views।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.86,
+      "end": 26.18,
+      "text": "Trend कुल संख्या से ज़्यादा बताता है। आप देखते हैं कि नया video किस दिन आया, और दिलचस्पी बनी रहती है या घटती है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.83,
+      "end": 33.98,
+      "text": "Support manager इसे हर हफ़्ते इस्तेमाल करता है, यह तय करने के लिए कि आगे क्या record या retire करना है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.63,
+      "end": 52.39,
+      "text": "नीचे By learning table तक scroll कीजिए। इसमें हर video की एक row है, जिसमें plays, views, likes, comments, saves, shares, downloads और helpful vote हैं। Search title खोजता है, और हर column को sort किया जा सकता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 53.04,
+      "end": 65.02,
+      "text": "और नीचे दो cards वही numbers topic और language के हिसाब से बाँटते हैं, ताकि आप देख सकें कि, जैसे, Hindi videos को English से ज़्यादा views मिलते हैं या नहीं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 65.67,
+      "end": 79.52,
+      "text": "MCP से पूछिए कि किस language और topic को सबसे ज़्यादा views मिलते हैं। Support tutorial insights breakdowns देता है और support tutorials table rows देता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 81.19,
+      "end": 83.29,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

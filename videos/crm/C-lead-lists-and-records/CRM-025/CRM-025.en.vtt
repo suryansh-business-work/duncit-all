@@ -1,0 +1,88 @@
+WEBVTT
+
+1
+00:00:05.842 --> 00:00:09.242
+This is the Ecomm lead form,
+for a product seller.
+
+2
+00:00:09.917 --> 00:00:14.179
+It has seven sections, from Basic Details
+to Internal Tracking.
+
+3
+00:00:14.979 --> 00:00:18.822
+It captures what the seller sells and
+where they are found online,
+
+4
+00:00:18.842 --> 00:00:20.729
+so the store can judge fit.
+
+5
+00:00:21.530 --> 00:00:25.443
+Store onboarding adding a seller with a
+catalogue and a brand.
+
+6
+00:00:26.247 --> 00:00:30.715
+Basic Details has the super category,
+seller name, brand name,
+
+7
+00:00:30.735 --> 00:00:32.660
+business type and the city.
+
+8
+00:00:33.335 --> 00:00:37.085
+Seller name, super category and city are
+required.
+
+9
+00:00:37.747 --> 00:00:40.685
+Contact Details holds the people to reach.
+
+10
+00:00:41.563 --> 00:00:44.338
+Products and Catalogue says what is sold.
+
+11
+00:00:44.988 --> 00:00:49.263
+Tax and Online Presence holds the tax
+details and the shop links.
+
+12
+00:00:49.926 --> 00:00:52.476
+Services Offered tags services.
+
+13
+00:00:53.138 --> 00:00:57.413
+Internal Tracking holds status,
+priority, source and owner.
+
+14
+00:00:58.088 --> 00:01:00.688
+Create and Continue saves and stays.
+
+15
+00:01:01.485 --> 00:01:06.023
+With MCP, ask for an ecomm lead for a
+handmade candle brand.
+
+16
+00:01:06.685 --> 00:01:12.873
+crm_create_ecomm_lead creates it and
+crm_update_ecomm_lead changes it later.
+
+17
+00:01:13.535 --> 00:01:17.673
+Both write, so they ask for a reason and
+follow the form rules.
+
+18
+00:01:19.468 --> 00:01:21.506
+Next, Creator Leads.
+
+19
+00:01:22.168 --> 00:01:23.606
+Thanks for watching.

@@ -1,0 +1,17 @@
+Learnings Topics
+
+Topics Learnings को group करते हैं, और members app में उन्हीं से filter करते हैं। आप देखेंगे कि topics table, name, key और order वाला New topic dialog, और जिस topic में videos हों उसे delete क्यों नहीं किया जा सकता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:06 MCP से कैसे करें
+1:21 समापन
+
+MCP tools: support_tutorial_topics_table (सिर्फ़ पढ़ना), support_create_tutorial_topic (बदलाव), support_update_tutorial_topic (बदलाव), support_delete_tutorial_topic (बदलाव)
+सैंपल प्रॉम्प्ट: "Add a topic "Tickets" with key tickets, order 3."
+
+#Duncit #Support #Learnings #topics #newtopic

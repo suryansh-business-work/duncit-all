@@ -1,0 +1,126 @@
+WEBVTT
+
+1
+00:00:05.844 --> 00:00:07.819
+This is Withdrawal Payments.
+
+2
+00:00:08.494 --> 00:00:13.012
+When hosts, venue owners,
+e-commerce brands and club admins want
+
+3
+00:00:13.032 --> 00:00:16.281
+their earnings, they raise a withdrawal
+against a pod.
+
+4
+00:00:16.944 --> 00:00:19.244
+This page lists those pods.
+
+5
+00:00:20.047 --> 00:00:21.272
+Why by pod?
+
+6
+00:00:21.935 --> 00:00:25.672
+The money a person withdraws comes from
+specific pods.
+
+7
+00:00:26.335 --> 00:00:31.410
+Grouping by pod lets finance check each
+withdrawal against what the pod earned.
+
+8
+00:00:32.211 --> 00:00:35.886
+Finance managers review and decide on
+withdrawals.
+
+9
+00:00:36.524 --> 00:00:38.461
+Analysts can read the list.
+
+10
+00:00:39.252 --> 00:00:44.340
+At the top, the Role filter narrows the
+list to one role, or all roles.
+
+11
+00:00:45.015 --> 00:00:49.182
+In the table, Pod Title,
+who the request was Requested From,
+
+12
+00:00:49.202 --> 00:00:50.390
+and the Status.
+
+13
+00:00:51.027 --> 00:00:54.952
+Click a pod, and its detail page lists
+each request.
+
+14
+00:00:55.614 --> 00:01:00.769
+Withdrawer name, the method such as NEFT,
+the role, the scheduled date and the
+
+15
+00:01:00.790 --> 00:01:01.689
+amount.
+
+16
+00:01:02.202 --> 00:01:06.670
+Account details are masked,
+showing only the last digits and the bank
+
+17
+00:01:06.690 --> 00:01:07.590
+code.
+
+18
+00:01:07.915 --> 00:01:12.932
+Then Decision, which says Approved,
+Partial or Rejected, and Payment,
+
+19
+00:01:12.952 --> 00:01:14.989
+which says if the money is paid.
+
+20
+00:01:15.665 --> 00:01:19.815
+Razorpay payout and Bank reference fill in
+when the bank confirms.
+
+21
+00:01:20.477 --> 00:01:24.227
+This pod has one approved request that is
+already paid.
+
+22
+00:01:25.023 --> 00:01:30.736
+The MCP way: ask Claude which pods have
+pending withdrawals and from which roles.
+
+23
+00:01:31.398 --> 00:01:34.228
+It uses the four withdrawal tools,
+such as
+
+24
+00:01:34.248 --> 00:01:39.378
+finance_pod_withdrawal_groups_table,
+all read only, with account details
+
+25
+00:01:39.398 --> 00:01:40.298
+masked.
+
+26
+00:01:41.937 --> 00:01:46.350
+Next, Decide a withdrawal:
+approve, partial or reject.
+
+27
+00:01:47.050 --> 00:01:48.487
+Thanks for watching.

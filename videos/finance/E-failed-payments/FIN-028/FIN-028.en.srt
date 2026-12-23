@@ -1,0 +1,127 @@
+1
+00:00:05,856 --> 00:00:10,749
+Below the AI card, the case page lists
+everything known about this failed
+
+2
+00:00:10,769 --> 00:00:12,506
+payment, in blocks.
+
+3
+00:00:13,169 --> 00:00:15,156
+We will read them from the top.
+
+4
+00:00:15,959 --> 00:00:17,547
+Why does it exist?
+
+5
+00:00:18,209 --> 00:00:20,322
+Refunding money is a decision.
+
+6
+00:00:20,984 --> 00:00:25,014
+This page puts the facts,
+the gateway answer and the buyer proof
+
+7
+00:00:25,034 --> 00:00:28,821
+next to each other, so the decision is
+evidence based.
+
+8
+00:00:29,624 --> 00:00:31,787
+Finance managers use it.
+
+9
+00:00:32,424 --> 00:00:35,374
+Analysts can read it, without the buttons.
+
+10
+00:00:36,172 --> 00:00:40,997
+Payment and booking says if a booking
+exists, and under which Razorpay payment.
+
+11
+00:00:41,672 --> 00:00:45,259
+The user block holds the buyer,
+which is blurred here.
+
+12
+00:00:45,935 --> 00:00:51,147
+Razorpay error response gives the code,
+the description, the source and the step.
+
+13
+00:00:51,810 --> 00:00:57,022
+Retry info says how many times it failed,
+and if the app offered a retry.
+
+14
+00:00:57,697 --> 00:01:01,760
+Evidence lists what the buyer sent,
+such as screenshots.
+
+15
+00:01:02,422 --> 00:01:07,377
+Then AI verification reads those proofs
+against Razorpay: the result,
+
+16
+00:01:07,397 --> 00:01:12,902
+the confidence, what it matched on,
+and the payment ID, UTR and amount it
+
+17
+00:01:12,922 --> 00:01:13,822
+read.
+
+18
+00:01:14,147 --> 00:01:19,184
+Next come the Refund, Review and
+Resolution blocks, and the Support ticket.
+
+19
+00:01:19,860 --> 00:01:24,539
+At the very bottom, the Event timeline
+shows every event in order,
+
+20
+00:01:24,559 --> 00:01:25,747
+with the details.
+
+21
+00:01:26,397 --> 00:01:30,235
+Re-verify, at the top, asks Razorpay
+again.
+
+22
+00:01:30,897 --> 00:01:32,622
+We only point at it.
+
+23
+00:01:33,341 --> 00:01:38,646
+The MCP way: ask Claude for the event
+timeline of a failed payment and whether
+
+24
+00:01:38,666 --> 00:01:40,616
+Razorpay agrees with the buyer.
+
+25
+00:01:41,279 --> 00:01:44,579
+It runs finance_failed_payment_events and
+finance_failed_payment,
+
+26
+00:01:45,466 --> 00:01:46,879
+both read only.
+
+27
+00:01:48,682 --> 00:01:53,570
+Next, Failed Payments: refund,
+review and not refundable.
+
+28
+00:01:54,232 --> 00:01:55,670
+Thanks for watching.

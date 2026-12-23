@@ -1,0 +1,56 @@
+{
+  "id": "CRM-025",
+  "lang": "en",
+  "duration": 84.61,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.28,
+      "text": "This is the Ecomm lead form, for a product seller. It has seven sections, from Basic Details to Internal Tracking."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.94,
+      "end": 20.83,
+      "text": "It captures what the seller sells and where they are found online, so the store can judge fit."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.49,
+      "end": 25.54,
+      "text": "Store onboarding adding a seller with a catalogue and a brand."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.21,
+      "end": 40.78,
+      "text": "Basic Details has the super category, seller name, brand name, business type and the city. Seller name, super category and city are required. Contact Details holds the people to reach."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.52,
+      "end": 60.79,
+      "text": "Products and Catalogue says what is sold. Tax and Online Presence holds the tax details and the shop links. Services Offered tags services. Internal Tracking holds status, priority, source and owner. Create and Continue saves and stays."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.45,
+      "end": 77.77,
+      "text": "With MCP, ask for an ecomm lead for a handmade candle brand. crm_create_ecomm_lead creates it and crm_update_ecomm_lead changes it later. Both write, so they ask for a reason and follow the form rules."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 79.43,
+      "end": 83.71,
+      "text": "Next, Creator Leads. Thanks for watching."
+    }
+  ]
+}

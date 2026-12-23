@@ -1,0 +1,176 @@
+{
+  "id": "MKT-015",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "सोशल अकाउंट और इंटीग्रेशन"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Social Accounts पर हर connected account की status line: followers, last synced, checked time, owner, और row actions Sync now, Reconnect, Set owner, Open on network और Disconnect।",
+  "covers": [
+    {
+      "topic": "Status line क्या दिखाती है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: expired token चुपचाप publishing रोक देता है",
+      "start": 17.9,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: manager, हर हफ़्ते",
+      "start": 30.7,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Sync now और Reconnect",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "Set owner, Open on network, Disconnect",
+      "start": 51.8,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: accounts, sync, owner, disconnect",
+      "start": 71.9,
+      "time": "1:11",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 104.57,
+  "title": "Account health, sync now, owner और disconnect",
+  "description": "Social Accounts पर हर connected account की status line: followers, last synced, checked time, owner, और row actions Sync now, Reconnect, Set owner, Open on network और Disconnect।",
+  "labels": [
+    "Marketing",
+    "account health",
+    "sync",
+    "token",
+    "owner",
+    "disconnect"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.6,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.43,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 36.27,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 71.57,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 97.96,
+      "time": "1:37",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_accounts",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_sync_social_account",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_set_social_account_owner",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_disconnect_social_account",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Which accounts need attention and when does each token expire?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-015.hi.1080p.mp4",
+    "MKT-015.hi.720p.mp4",
+    "MKT-015.hi.480p.mp4",
+    "MKT-015.hi.360p.mp4",
+    "MKT-015.hi.srt",
+    "MKT-015.hi.vtt",
+    "MKT-015.hi.transcript.txt",
+    "MKT-015.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-015.hi.1080p.mp4",
+      "bytes": 14866106
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-015.hi.720p.mp4",
+      "bytes": 7011458
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-015.hi.480p.mp4",
+      "bytes": 3907563
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-015.hi.360p.mp4",
+      "bytes": 2513464
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s02#0 zoom: not found: {\"text\":\"Checked 21\",\"exact\":false,\"nth\":0}"
+    ]
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:47:08.288Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

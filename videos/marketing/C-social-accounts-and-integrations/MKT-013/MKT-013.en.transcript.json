@@ -1,0 +1,56 @@
+{
+  "id": "MKT-013",
+  "lang": "en",
+  "duration": 113.82,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 15.48,
+      "text": "Integrations is where each social network's app is added: its app ID and secret, saved once, so the portal can talk to that network."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.14,
+      "end": 28.18,
+      "text": "Why? A network only lets Duncit connect an account through a registered app. Until the app is here, the Connect button on Social Accounts has nothing to go through."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.84,
+      "end": 36.79,
+      "text": "Only managers see this page. It is a one-time setup per network, and again only when a secret changes."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 37.45,
+      "end": 55.82,
+      "text": "The tabs run Instagram, Meta for Facebook and Instagram, Threads, YouTube, LinkedIn and X, then Google search for lead research and Claude for the AI. Each tab says exactly which keys it needs and where to find them in that network's developer console."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 56.47,
+      "end": 81.96,
+      "text": "The keys are behind a gate. A one-time code is emailed to the root admin for every session, so the keys stay with the person who owns them. After the code, you fill the app ID and secret, press Test connection, and copy the redirect URL and webhook URL to register in the network's app. We stop at the gate here: never share or screenshot these keys."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 82.63,
+      "end": 105.31,
+      "text": "With MCP, ask: which redirect URL and webhook URL do I register in the Meta app? The assistant runs marketing_social_redirect_uri and marketing_social_webhook_url. Both only read. Any field named secret, token or credential is refused, so keys never pass through an AI."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 106.97,
+      "end": 112.92,
+      "text": "Next, Connect an account and use the account picker. Thanks for watching."
+    }
+  ]
+}

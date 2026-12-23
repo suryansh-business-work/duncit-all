@@ -1,0 +1,21 @@
+Flagship prompt 1: morning queue triage
+SUP-005 · EN
+
+[0:05] What it is
+Here is one prompt that reads every Support queue at once, and sums up what needs action: active SOS alerts, pending callbacks, open tickets, chats nobody claimed, and new FAQ submissions.
+
+[0:20] Why it exists
+It saves ten clicks at the start of a shift, and it keeps the order of urgency right. An SOS always comes first.
+
+[0:29] Who uses it
+The shift lead or any agent, at the start of the shift.
+
+[0:34] What you can do
+Ask for the triage, read only. The assistant calls five read tools, one per queue, and gives a short answer, with SOS first. Then check it yourself. The Dashboard shows the same counts.
+Each number also matches its own queue. SOS Alerts, Tickets and Chat with Us show the same rows the assistant counted. You can then ask a read only follow up, for example, show me the oldest open chat.
+
+[1:07] Do it with MCP
+The prompt uses five read tools: pods bouncer sos alerts, pods bouncer callback requests, support tickets, support support chat sessions and support faq submissions table. They only read, so no reason is needed, and nothing changes.
+
+[1:26] Outro
+Thanks for watching.

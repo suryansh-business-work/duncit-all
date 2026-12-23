@@ -1,0 +1,157 @@
+{
+  "id": "CRM-022",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Lead lists and records"
+  },
+  "order": 10,
+  "language": "en",
+  "summary": "Host Leads columns, the Type filter and the toolbar, with the MCP prompt for host leads in Delhi not yet contacted.",
+  "covers": [
+    {
+      "topic": "Host Leads: what the list is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Columns and the Type filter",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Toolbar: services, AI, template, import, export",
+      "start": 48.2,
+      "time": "0:48",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: host leads in a city",
+      "start": 63.1,
+      "time": "1:03",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 84.33,
+  "title": "Host Leads list and toolbar",
+  "description": "The Host Leads list: the Host, Quality Score, Devices, Last activity, Type, Email, City, Status, Priority and follow-up columns, the Type filter, and the toolbar buttons Manage Services, Fill with AI, Template, Import, Export, Nearby leads, Recalculate scores and New Host Lead. Names, emails and owners are blurred. No toolbar button is pressed except to open a panel.",
+  "labels": [
+    "CRM",
+    "Host Leads",
+    "columns",
+    "type filter",
+    "toolbar",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.72,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 25.16,
+      "time": "0:25",
+      "title": "Who uses it"
+    },
+    {
+      "start": 28.88,
+      "time": "0:28",
+      "title": "What you can do"
+    },
+    {
+      "start": 62.77,
+      "time": "1:02",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 78.38,
+      "time": "1:18",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_host_leads",
+      "mode": "R"
+    },
+    {
+      "name": "crm_host_lead",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show my host leads in Delhi not yet contacted.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-022.en.1080p.mp4",
+    "CRM-022.en.720p.mp4",
+    "CRM-022.en.480p.mp4",
+    "CRM-022.en.360p.mp4",
+    "CRM-022.en.srt",
+    "CRM-022.en.vtt",
+    "CRM-022.en.transcript.txt",
+    "CRM-022.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-022.en.1080p.mp4",
+      "bytes": 10247338
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-022.en.720p.mp4",
+      "bytes": 4944818
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-022.en.480p.mp4",
+      "bytes": 2828138
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-022.en.360p.mp4",
+      "bytes": 1869158
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. Toolbar buttons are only pointed at. The MCP tool names are the ones in the live catalog (the plan listed crm_host_leads_table)."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:53:24.813Z",
+  "playlist_dir": "C-lead-lists-and-records"
+}

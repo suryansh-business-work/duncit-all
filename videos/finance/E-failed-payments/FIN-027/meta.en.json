@@ -1,0 +1,159 @@
+{
+  "id": "FIN-027",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Failed payments"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "A failed payment case can ask AI for a recommendation: refund, do not refund, or needs review, with reasons. This video shows the case header with its chips and the Refund and Re-verify buttons, the AI recommendation card and its Get AI recommendation button, and the Relevant links. The button was never pressed, because it spends AI usage.",
+  "covers": [
+    {
+      "topic": "The case page and the AI card",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "A fast first opinion",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Finance managers decide",
+      "start": 31.9,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "Chips, the card and the links",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_failed_payment",
+      "start": 95,
+      "time": "1:35",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 123.43,
+  "title": "Failed Payment Detail: the AI recommendation",
+  "description": "A failed payment case can ask AI for a recommendation: refund, do not refund, or needs review, with reasons. This video shows the case header with its chips and the Refund and Re-verify buttons, the AI recommendation card and its Get AI recommendation button, and the Relevant links. The button was never pressed, because it spends AI usage.",
+  "labels": [
+    "Finance",
+    "failed payment",
+    "AI recommendation",
+    "refund",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 19.31,
+      "time": "0:19",
+      "title": "Why it exists"
+    },
+    {
+      "start": 31.61,
+      "time": "0:31",
+      "title": "Who uses it"
+    },
+    {
+      "start": 42.35,
+      "time": "0:42",
+      "title": "What you can do"
+    },
+    {
+      "start": 94.72,
+      "time": "1:34",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 114.8,
+      "time": "1:54",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_failed_payment",
+      "mode": "R"
+    },
+    {
+      "name": "finance_summarize_failed_payment",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Summarise failed payment <id> and give the recommendation with reasons. Only run the summary after I say yes (it costs AI usage).",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-027.en.1080p.mp4",
+    "FIN-027.en.720p.mp4",
+    "FIN-027.en.480p.mp4",
+    "FIN-027.en.360p.mp4",
+    "FIN-027.en.srt",
+    "FIN-027.en.vtt",
+    "FIN-027.en.transcript.txt",
+    "FIN-027.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-027.en.1080p.mp4",
+      "bytes": 13245632
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-027.en.720p.mp4",
+      "bytes": 6549222
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-027.en.480p.mp4",
+      "bytes": 3789311
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-027.en.360p.mp4",
+      "bytes": 2476449
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Get AI recommendation was not pressed on production because it spends AI usage; the card is shown in its \"No recommendation yet\" state and the Refund / Do not refund / Needs review outcomes and the stale flag are explained by voice.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:48:49.740Z",
+  "playlist_dir": "E-failed-payments"
+}

@@ -1,0 +1,17 @@
+Webhooks: callback URL and delivery log
+
+Social Accounts › Webhooks: what Meta has registered for each app, missing fields, Register with Meta, and the Latest deliveries log with outcome, attempts and errors.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:22 Who uses it
+0:29 What you can do
+1:10 Do it with MCP
+1:32 Outro
+
+MCP tools: marketing_social_webhook_setup (read-only), marketing_social_webhook_deliveries (read-only), marketing_register_social_webhook (writes)
+Sample prompt: "Did Meta deliver any webhooks today? Show failures."
+
+#Duncit #Marketing #webhooks #Meta #deliveries #DMs #comments

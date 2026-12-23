@@ -1,0 +1,17 @@
+Withdrawal Settings: minimum balance per role
+
+Withdrawal Settings sets the minimum withdrawable balance each partner role must reach before raising a withdrawal: host, venue owner, e-commerce brand and club admin. Each role is saved on its own. This video explains the fields and the rule that a change never affects a pending request. Nothing was saved.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:31 Who uses it
+0:37 What you can do
+1:15 Do it with MCP
+1:32 Outro
+
+MCP tools: finance_withdrawal_minimums (read-only), finance_update_withdrawal_minimums (writes)
+Sample prompt: "What is the minimum withdrawal for each role right now?"
+
+#Duncit #Finance #withdrawalsettings #minimumbalance #roles #MCP

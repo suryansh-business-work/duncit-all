@@ -1,0 +1,49 @@
+{
+  "id": "FIN-036",
+  "lang": "hi",
+  "duration": 108.57,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.99,
+      "text": "यह है Ecomm pet store का पेमेंट लॉग। इसमें pet store के लिए लिए गए पेमेंट हैं, Cash on Delivery समेत। Pod Shop के पेमेंट यहाँ कभी नहीं आते।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.64,
+      "end": 29.03,
+      "text": "अलग क्यों? Pet store अपना प्रोडक्ट है, अपने ऑर्डर और अपने refund नियमों के साथ। उसका पैसा Pod Shop या Partner Brand से कभी नहीं मिलना चाहिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.69,
+      "end": 39.65,
+      "text": "Finance स्टाफ़ इसे pet store की बिक्री का मिलान करने के लिए इस्तेमाल करता है, और यह देखने के लिए कि किन refund के लिए अभी हाथ से भुगतान बाकी है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.3,
+      "end": 80.14,
+      "text": "कार्ड और कॉलम दूसरे payment logs की तरह हैं। नया कॉलम Payment method है, जिसमें Prepaid या Cash on Delivery लिखा होता है। Prepaid ऑर्डर में Razorpay पेमेंट होता है। Cash on Delivery ऑर्डर दरवाज़े पर वसूला जाता है। अब Order Refunds। हर pet store refund की एक पंक्ति, रद्द ऑर्डर या लौटाया हुआ। यहाँ Pod Shop से फ़र्क़ है। Pet store के refund Razorpay को नहीं भेजे जाते। Finance रकम मूल payment method पर लौटाता है, इसलिए Manual payout needed कार्ड वह पैसा दिखाता है जो आपका इंतज़ार कर रहा है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 80.79,
+      "end": 100.64,
+      "text": "MCP से करने का तरीका: Claude से इस हफ़्ते refund हुए Ecomm prepaid ऑर्डर माँगिए, और कहिए कि Partner Brand के ऑर्डर शामिल न करे। यह finance_shop_payments_table और finance_shop_order_refunds_table इस्तेमाल करता है, सिर्फ़ पढ़ने वाले। Partner Brand एक अलग प्रोडक्ट है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 102.29,
+      "end": 107.67,
+      "text": "अगले वीडियो में Withdrawal Payments: pods और रोल। धन्यवाद।"
+    }
+  ]
+}

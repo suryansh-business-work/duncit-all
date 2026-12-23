@@ -1,0 +1,49 @@
+{
+  "id": "FIN-038",
+  "lang": "en",
+  "duration": 103.75,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 17.39,
+      "text": "Every withdrawal request needs a decision. On the pod detail page, the Decision column shows it, and a Review button opens the decision dialog for a pending request."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.06,
+      "end": 31,
+      "text": "Why does it exist? Withdrawals send real money to a bank account. A person checks the requested amount against what the pod earned, and records the reason when they approve less."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.66,
+      "end": 38.05,
+      "text": "Only finance managers can decide. The server checks the role on every decision."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 38.71,
+      "end": 77.54,
+      "text": "In the dialog you see who the money goes to, with the account masked, the requested amount, and the pod earnings it is checked against. You choose Approve in full, Approve a smaller amount, or Reject. A smaller amount can never be above the request, and a partial approval or a rejection needs a reason that the withdrawer can read. After you confirm, the Decision column shows the result, and the Payment column follows the bank. Here the only request is already Approved and Paid, so there is nothing left to decide, and we explain the dialog without opening one."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 78.2,
+      "end": 94.25,
+      "text": "The MCP way: ask Claude to approve a withdrawal for the requested amount, and to show who it is paid to first. It reads with finance_withdrawal_review, and decides with finance_decide_withdrawal, a write that waits for your yes."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 95.91,
+      "end": 102.85,
+      "text": "Next, Payout status: refresh, retry and reject. Thanks for watching."
+    }
+  ]
+}

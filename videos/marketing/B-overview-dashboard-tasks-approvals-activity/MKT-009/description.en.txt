@@ -1,0 +1,17 @@
+My Tasks and the alert bell: what is waiting for me
+
+My Tasks is your own queue: approvals that need you, runs you started that have not finished, and what failed this week, with a guided tour. The alert bell in the header lists what happened in the last seven days.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:22 Who uses it
+0:28 What you can do
+1:09 Do it with MCP
+1:29 Outro
+
+MCP tools: marketing_marketing_runs_table (read-only), marketing_marketing_run_summary (read-only), marketing_marketing_alerts (read-only), marketing_mark_marketing_alerts_seen (writes), marketing_save_marketing_alert_prefs (writes)
+Sample prompt: "What is waiting for me in Marketing?"
+
+#Duncit #Marketing #tasks #alerts #runs #overview

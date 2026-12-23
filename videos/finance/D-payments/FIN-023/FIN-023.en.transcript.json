@@ -1,0 +1,49 @@
+{
+  "id": "FIN-023",
+  "lang": "en",
+  "duration": 103.34,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.88,
+      "text": "The Refund section lists every refund attached to this payment, grouped by kind. Here there are two, and both are completed."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.54,
+      "end": 24.97,
+      "text": "Why does it exist? Before sending money back, you want to know what is already refunded, what is still owed, and what failed."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.63,
+      "end": 31.22,
+      "text": "Finance managers use it to chase refunds. Analysts can read it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.88,
+      "end": 78.56,
+      "text": "There is one row for each kind of refund, such as coins, a pod payment, the payment itself, the Pod Shop, the pet store, a failed payment or a rental. The coloured chip at the top counts them by state, here Completed, two. Green is done. Yellow means money is still owed or not yet confirmed back. Red means it was refused and needs someone. Open a row, and you see its entries and the events that happened. For a pending or failed entry, a Refund to source button appears, which asks for a required note, and then a confirmation. This payment is fully refunded, so no such button appears, and we only open the rows to read them."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 79.23,
+      "end": 96.76,
+      "text": "The MCP way: ask Claude to refund a payment back to its source with a note, and to ask you first. The tool is finance_refund_payment_to_source. It is a destructive write, so it needs your yes, and the note is mandatory, as on the screen."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 98.42,
+      "end": 102.44,
+      "text": "Next, Round Offs. Thanks for watching."
+    }
+  ]
+}

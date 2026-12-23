@@ -1,0 +1,17 @@
+Learning जोड़ना, part 2: details और save
+
+New learning dialog का दायाँ हिस्सा details का है। आप देखेंगे कि title, description, topic, language, Draft या Published, order, और वे app pages जहाँ video दिखता है, कैसे भरे जाते हैं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:06 MCP से कैसे करें
+1:23 समापन
+
+MCP tools: support_create_tutorial (बदलाव), support_tutorial_topics (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Create a Draft Learning titled ..., topic ..., language English. Ask for anything missing."
+
+#Duncit #Support #Learnings #addlearning #details #topic #language

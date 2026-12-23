@@ -1,0 +1,20 @@
+Payment Trace: find any payment by ID
+FIN-025 · EN
+
+[0:05] What it is
+This is Payment Trace. It is one search box that follows a reference across the whole system.
+
+[0:13] Why it exists
+Why does it exist? Support hands you a Razorpay ID, a customer reads out an invoice number, and you need the full story either way.
+
+[0:23] Who uses it
+Finance and support staff use it. Every payment ID inside Finance opens this page, so it is also where links from other screens land.
+
+[0:34] What you can do
+You can paste a Duncit reference, an invoice number, or a Razorpay payment, order or refund ID. It must be an exact match. Press Trace. The address now carries the reference, so you can share the link. The result starts with the payments the ID belongs to. Below them come the Steps the system ran, the Events, the Webhooks that Razorpay sent, any Cases, the Refunds, and any Shop or Food orders. If nothing matches, the page says so plainly, and does not guess.
+
+[1:12] Do it with MCP
+The MCP way: ask Claude to trace a Razorpay payment ID and summarise the steps, webhooks and refunds. It runs finance_payment_trace, read only, with the same exact-match rule.
+
+[1:27] Outro
+Next, Failed Payments: the queue and row colours. Thanks for watching.

@@ -1,0 +1,78 @@
+1
+00:00:05,857 --> 00:00:08,357
+A Learning can have a second voice track.
+
+2
+00:00:09,020 --> 00:00:12,812
+The same picture plays with an English
+voice or a Hindi voice,
+
+3
+00:00:12,832 --> 00:00:15,295
+and the member chooses which one to hear.
+
+4
+00:00:16,085 --> 00:00:20,803
+It is one recording with two voices,
+so you do not record the screen twice,
+
+5
+00:00:20,822 --> 00:00:24,110
+and Hindi speaking members get their own
+language.
+
+6
+00:00:24,907 --> 00:00:29,144
+The Support manager adds it,
+after the second voice is recorded.
+
+7
+00:00:29,937 --> 00:00:34,155
+In New learning or Edit,
+the audio version is uploaded next to the
+
+8
+00:00:34,175 --> 00:00:35,237
+main video.
+
+9
+00:00:35,900 --> 00:00:40,167
+The system compares the two lengths,
+and shows an error if they differ too
+
+10
+00:00:40,187 --> 00:00:45,075
+much, because a voice that ends early or
+late would not match the pictures.
+
+11
+00:00:45,869 --> 00:00:51,237
+One thing to remember: if you upload a new
+main video, the saved audio version is
+
+12
+00:00:51,257 --> 00:00:54,032
+cleared, and you upload the audio again.
+
+13
+00:00:54,822 --> 00:01:00,922
+With MCP, support update tutorial changes
+a saved Learning, including its audio.
+
+14
+00:01:01,572 --> 00:01:04,697
+The file is uploaded first and passed as a
+link.
+
+15
+00:01:05,334 --> 00:01:09,277
+The assistant reads the tool description
+for the exact field name,
+
+16
+00:01:09,297 --> 00:01:10,735
+and needs a reason.
+
+17
+00:01:12,533 --> 00:01:13,971
+Thanks for watching.

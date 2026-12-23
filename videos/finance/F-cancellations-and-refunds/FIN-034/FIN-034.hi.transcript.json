@@ -1,0 +1,49 @@
+{
+  "id": "FIN-034",
+  "lang": "hi",
+  "duration": 97.88,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 19.4,
+      "text": "यह है User Refund Logs। यह हर वह refund लिस्ट करता है जो ख़रीदार को लौटाया गया, चाहे वह एडमिन कंसोल से आया हो, रद्द pod से, या ऐसे backout से जिसकी जगह भर गई।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.06,
+      "end": 29.57,
+      "text": "यह क्यों है? ख़रीदारों को वापस गया पैसा Razorpay से मिलना चाहिए। यह लॉग वही लिस्ट है जिससे मिलान किया जाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 30.22,
+      "end": 39.1,
+      "text": "अकाउंटेंट और finance स्टाफ़ इसे मिलान के लिए इस्तेमाल करते हैं, और support स्टाफ़ ख़रीदार को बताने के लिए कि उसका पैसा कब वापस गया।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.77,
+      "end": 75.61,
+      "text": "Refunded on वह है जब refund हुआ, और When वह जब मूल पेमेंट हुआ था। Customer और Description बताते हैं कौन और क्या। फिर मूल संख्याएँ: Subtotal, Fee, GST और Total। Refund amount वह है जो वापस गया। Kind में Full या Partial है। Reason टेक्स्ट है, जैसे failed payment का refund जहाँ पैसा कटा पर बुकिंग पूरी नहीं हुई। Status में Refunded है। Razorpay refund और IDs वे रेफ़रेंस देते हैं जो gateway से मिलते हैं, जो यहाँ ब्लर हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 76.27,
+      "end": 89.38,
+      "text": "MCP से करने का तरीका: Claude से कहिए कि पिछले सात दिनों में दिए refund कुल refunded रकम के साथ दिखाए। यह finance_user_refunds_table चलाता है, सिर्फ़ पढ़ने के लिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 91.05,
+      "end": 96.98,
+      "text": "अगले वीडियो में Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड। धन्यवाद।"
+    }
+  ]
+}

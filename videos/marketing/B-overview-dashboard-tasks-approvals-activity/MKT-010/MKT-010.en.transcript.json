@@ -1,0 +1,56 @@
+{
+  "id": "MKT-010",
+  "lang": "en",
+  "duration": 98.05,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.11,
+      "text": "Approvals lists the runs that are waiting for a person to say yes. Nothing on this list moves until someone decides."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.76,
+      "end": 26.14,
+      "text": "Why? An editor submitted something, or an agent reached a step its policy says a person must check. They prepare the work, a manager decides."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.79,
+      "end": 34.35,
+      "text": "Only marketing managers and super admins see this page. Editors do not have it in their sidebar."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.01,
+      "end": 49.97,
+      "text": "The cards show how much is awaiting approval, what is running now and what failed this week. Ads from brands have their own review queue, opened from Ad requests. Today nothing is waiting, so the table is empty."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 50.63,
+      "end": 65.64,
+      "text": "When a run is waiting, open its row to read what it wants to do and what it has done so far. Approve lets it continue. Reject, or Request changes, asks for a note, and the requester sees that note."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 66.3,
+      "end": 88.67,
+      "text": "With MCP, ask: list runs waiting for approval and summarise each, do not decide yet. That reads marketing_marketing_runs_table and marketing_marketing_run. Deciding uses marketing_decide_marketing_run, a write that needs a reason and your confirmation. The server decides who may approve."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 90.33,
+      "end": 97.15,
+      "text": "Next, Activity: find any automation or agent run. Thanks for watching."
+    }
+  ]
+}

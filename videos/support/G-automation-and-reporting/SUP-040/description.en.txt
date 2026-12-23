@@ -1,0 +1,17 @@
+Mail Automation rule, part 2: ticket type and SLA
+
+Step three of the Mail Automation wizard chooses the kind of ticket an email becomes and the time promised to the sender. You see the ticket types, the minimum and maximum hours, the sentence they produce, and why Save is only on this step.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:16 Why it exists
+0:28 Who uses it
+0:34 What you can do
+1:06 Do it with MCP
+1:22 Outro
+
+MCP tools: communications_update_mail_automation_rule (writes)
+Sample prompt: "Set mailbox <id> to Support tickets with SLA 4-24 hours. Ask me first."
+
+#Duncit #Support #mailautomation #SLA #tickettype

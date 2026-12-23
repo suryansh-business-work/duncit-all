@@ -1,0 +1,17 @@
+Flagship prompt 2: Learnings health check
+
+Learnings videos कैसा कर रहे हैं, इसकी सिर्फ़ पढ़ने वाली समीक्षा। आप prompt, उसके पीछे के चार read tools, और जवाब को साबित करने वाला Insights page देखेंगे: top videos, पूरा देखने और helpful की दरें, और drafts।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:03 MCP से कैसे करें
+1:23 समापन
+
+MCP tools: support_tutorial_stats (सिर्फ़ पढ़ना), support_tutorial_insights (सिर्फ़ पढ़ना), support_tutorials_table (सिर्फ़ पढ़ना), support_tutorial_comments (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "For the last 28 days give the top 5 Learnings by views with completion rate and helpful rate, list drafts, and show the 5 newest comments on the top video."
+
+#Duncit #Support #MCP #Learnings #insights #prompt

@@ -1,0 +1,165 @@
+{
+  "id": "MKT-022",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "सोशल अकाउंट और इंटीग्रेशन"
+  },
+  "order": 10,
+  "language": "hi",
+  "summary": "Social Accounts › Mentions और Hashtags: हर वह व्यक्ति जिसने हमारे Instagram account को @mention किया, Refresh और Open on Instagram के साथ, और किसी hashtag वाले public posts, top या recent, एक connected account से weekly limit के साथ खोजे गए।",
+  "covers": [
+    {
+      "topic": "Mentions और Hashtags क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: mentions का जवाब, trends पहचानना",
+      "start": 19,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: community manager",
+      "start": 30.7,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Mentions: कौन, कहाँ, क्या, Open",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "Hashtags: top या recent, weekly limit",
+      "start": 51.5,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: mentions और hashtag search",
+      "start": 71.3,
+      "time": "1:11",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 96.4,
+  "title": "Mentions और Hashtags (Instagram)",
+  "description": "Social Accounts › Mentions और Hashtags: हर वह व्यक्ति जिसने हमारे Instagram account को @mention किया, Refresh और Open on Instagram के साथ, और किसी hashtag वाले public posts, top या recent, एक connected account से weekly limit के साथ खोजे गए।",
+  "labels": [
+    "Marketing",
+    "mentions",
+    "hashtags",
+    "Instagram",
+    "listening"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 18.71,
+      "time": "0:18",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 30.35,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 33.85,
+      "time": "0:33",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 70.96,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 88.73,
+      "time": "1:28",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_mentions",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_hashtag_search",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show new Instagram mentions of the brand this week.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-022.hi.1080p.mp4",
+    "MKT-022.hi.720p.mp4",
+    "MKT-022.hi.480p.mp4",
+    "MKT-022.hi.360p.mp4",
+    "MKT-022.hi.srt",
+    "MKT-022.hi.vtt",
+    "MKT-022.hi.transcript.txt",
+    "MKT-022.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-022.hi.1080p.mp4",
+      "bytes": 12196654
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-022.hi.720p.mp4",
+      "bytes": 5728252
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-022.hi.480p.mp4",
+      "bytes": 3286658
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-022.hi.360p.mp4",
+      "bytes": 2116558
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "A hashtag search spends one of the 30 weekly unique hashtags Instagram allows the account, so no search was run on production: the video shows the form and explains top and recent posts. Mentions rows, if any, are blurred (Who, What they wrote).",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:09:45.160Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

@@ -1,0 +1,166 @@
+{
+  "id": "SUP-030",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "New learning dialog का दायाँ हिस्सा details का है। आप देखेंगे कि title, description, topic, language, Draft या Published, order, और वे app pages जहाँ video दिखता है, कैसे भरे जाते हैं।",
+  "covers": [
+    {
+      "topic": "New learning dialog, details half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: findable titles, topics and order",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "Title, description, topic",
+      "start": 31.5,
+      "time": "0:31",
+      "seg": "s04"
+    },
+    {
+      "topic": "Language, status, order, app pages; Cancel",
+      "start": 46.3,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_create_tutorial, support_tutorial_topics",
+      "start": 67.2,
+      "time": "1:07",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 87.97,
+  "title": "Learning जोड़ना, part 2: details और save",
+  "description": "New learning dialog का दायाँ हिस्सा details का है। आप देखेंगे कि title, description, topic, language, Draft या Published, order, और वे app pages जहाँ video दिखता है, कैसे भरे जाते हैं।",
+  "labels": [
+    "Support",
+    "Learnings",
+    "add learning",
+    "details",
+    "topic",
+    "language"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.59,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.01,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 31.19,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 66.89,
+      "time": "1:06",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 83.08,
+      "time": "1:23",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_create_tutorial",
+      "mode": "W"
+    },
+    {
+      "name": "support_tutorial_topics",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Create a Draft Learning titled ..., topic ..., language English. Ask for anything missing.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-030.hi.1080p.mp4",
+    "SUP-030.hi.720p.mp4",
+    "SUP-030.hi.480p.mp4",
+    "SUP-030.hi.360p.mp4",
+    "SUP-030.hi.srt",
+    "SUP-030.hi.vtt",
+    "SUP-030.hi.transcript.txt",
+    "SUP-030.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-030.hi.1080p.mp4",
+      "bytes": 15139986
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-030.hi.720p.mp4",
+      "bytes": 6718576
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-030.hi.480p.mp4",
+      "bytes": 3659288
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-030.hi.360p.mp4",
+      "bytes": 2348591
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:03:12.991Z",
+  "playlist_dir": "F-learnings-admin",
+  "needs_decision": "Nothing was saved: Save creates a learning that members can find. The dialog is opened and closed with Cancel."
+}

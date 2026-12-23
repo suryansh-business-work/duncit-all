@@ -1,0 +1,120 @@
+1
+00:00:05,842 --> 00:00:09,717
+The Publishing Guard is a safety limit on
+what may be posted.
+
+2
+00:00:10,367 --> 00:00:14,729
+Every post is checked against it before it
+can be scheduled or sent,
+
+3
+00:00:14,754 --> 00:00:19,034
+whoever writes it: a person,
+a campaign, a Pod promotion,
+
+4
+00:00:19,054 --> 00:00:20,630
+an agent or MCP.
+
+5
+00:00:21,908 --> 00:00:22,808
+Why?
+
+6
+00:00:23,283 --> 00:00:28,513
+So that one mistake, or one runaway
+automation, cannot flood the brand's feeds
+
+7
+00:00:28,533 --> 00:00:29,533
+with repeats.
+
+8
+00:00:30,196 --> 00:00:32,058
+Drafts are never held up.
+
+9
+00:00:32,809 --> 00:00:34,822
+Only managers see the Guard.
+
+10
+00:00:35,497 --> 00:00:39,509
+They set the limits once,
+and use the stop during an incident.
+
+11
+00:00:40,311 --> 00:00:43,836
+The emergency stop says whether publishing
+is running.
+
+12
+00:00:44,511 --> 00:00:50,191
+To stop it, write why, up to three hundred
+characters, and the team sees that reason
+
+13
+00:00:50,211 --> 00:00:51,948
+while publishing is stopped.
+
+14
+00:00:52,611 --> 00:00:57,661
+While stopped, scheduled posts are refused
+until someone starts it again.
+
+15
+00:00:58,323 --> 00:01:01,861
+We are on the live portal,
+so we do not press it.
+
+16
+00:01:02,584 --> 00:01:07,664
+The limits: posts per account in any
+twenty-four hours; minutes between two
+
+17
+00:01:07,684 --> 00:01:12,702
+posts, where Pod promotion needs zero
+because it posts every pod of a day at the
+
+18
+00:01:12,721 --> 00:01:17,939
+same hour; days to look for copies of the
+same picture or video; and how alike two
+
+19
+00:01:17,959 --> 00:01:19,284
+captions may be.
+
+20
+00:01:19,922 --> 00:01:21,721
+Save limits stores them.
+
+21
+00:01:22,512 --> 00:01:27,399
+With MCP, ask: is publishing stopped,
+and what are the limits?
+
+22
+00:01:28,062 --> 00:01:29,987
+The assistant reads
+marketing_social_publish_guard.
+
+23
+00:01:32,112 --> 00:01:35,312
+marketing_save_social_publish_guard and
+marketing_set_social_publishing_stopped
+
+24
+00:01:37,000 --> 00:01:41,524
+both change publishing for everyone,
+so each asks you to confirm.
+
+25
+00:01:43,331 --> 00:01:47,581
+Next, Social Intelligence:
+look up a public profile.
+
+26
+00:01:48,231 --> 00:01:49,669
+Thanks for watching.

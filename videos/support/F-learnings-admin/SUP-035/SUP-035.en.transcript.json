@@ -1,0 +1,56 @@
+{
+  "id": "SUP-035",
+  "lang": "en",
+  "duration": 79.77,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.8,
+      "text": "The Day by day chart shows one bar for each day in the range you picked. The Figure box on its right chooses what the bars count, such as views."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.46,
+      "end": 24.86,
+      "text": "A trend shows more than a total. You see the days when a new video was released, and whether interest holds or fades."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 25.52,
+      "end": 31.3,
+      "text": "The Support manager uses it weekly, to decide what to record or retire next."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.95,
+      "end": 47.71,
+      "text": "Scroll down to the By learning table. It has one row per video, with plays, views, likes, comments, saves, shares, downloads and the helpful vote. Search finds a title, and each column can be sorted."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 48.36,
+      "end": 59.33,
+      "text": "Further down, two cards break the same numbers down by topic and by language, so you can see, for example, whether Hindi videos get more views than English ones."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.99,
+      "end": 73.5,
+      "text": "With MCP, ask which language and topic get the most views. Support tutorial insights gives the breakdowns and support tutorials table gives the rows. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 75.17,
+      "end": 76.75,
+      "text": "Thanks for watching."
+    }
+  ]
+}

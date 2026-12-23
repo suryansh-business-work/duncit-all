@@ -1,0 +1,20 @@
+Failed Payment Detail: the AI recommendation
+FIN-027 · EN
+
+[0:05] What it is
+This is one failed payment case. At the top are the reference, status chips, the buyer and the amount, with the Refund and Re-verify buttons. Then the AI recommendation card.
+
+[0:19] Why it exists
+Why does it exist? Reading every log takes time. The AI gives a fast first opinion with reasons, so you start from a view and not from zero.
+
+[0:31] Who uses it
+Finance managers use it. It is advice only. You decide, and the refund still checks Razorpay before any money moves.
+
+[0:42] What you can do
+The chips show the case state. Next to them are the buyer, and the amount. Under the buttons, a line explains what Refund will do here: it asks Razorpay first, and only sends back money Razorpay captured that no booking used. In the AI recommendation card, the button Get AI recommendation asks the AI to read this case and Razorpay live answer. It then writes one of three outcomes: Refund, Do not refund, or Needs review, with its reasons, and a flag if the case has changed since. This case has none yet, and we do not press the button, because it spends AI usage. Under it are Relevant links: Payment trace, the payment log, pod finance, the Razorpay payment and order, and the member in the admin.
+
+[1:34] Do it with MCP
+The MCP way: ask Claude to summarise a failed payment and to wait for your yes, because it costs AI usage. Reading the case uses finance_failed_payment. The summary itself is finance_summarize_failed_payment, a write that needs a reason.
+
+[1:54] Outro
+Next, Failed Payment Detail: evidence, verification and timeline. Thanks for watching.

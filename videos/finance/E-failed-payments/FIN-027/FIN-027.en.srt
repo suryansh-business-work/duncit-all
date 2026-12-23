@@ -1,0 +1,136 @@
+1
+00:00:05,856 --> 00:00:08,181
+This is one failed payment case.
+
+2
+00:00:08,856 --> 00:00:13,124
+At the top are the reference,
+status chips, the buyer and the amount,
+
+3
+00:00:13,144 --> 00:00:15,681
+with the Refund and Re-verify buttons.
+
+4
+00:00:16,356 --> 00:00:18,844
+Then the AI recommendation card.
+
+5
+00:00:19,648 --> 00:00:21,236
+Why does it exist?
+
+6
+00:00:21,898 --> 00:00:24,136
+Reading every log takes time.
+
+7
+00:00:24,798 --> 00:00:30,216
+The AI gives a fast first opinion with
+reasons, so you start from a view and not
+
+8
+00:00:30,236 --> 00:00:31,148
+from zero.
+
+9
+00:00:31,947 --> 00:00:34,110
+Finance managers use it.
+
+10
+00:00:34,747 --> 00:00:36,347
+It is advice only.
+
+11
+00:00:37,035 --> 00:00:41,885
+You decide, and the refund still checks
+Razorpay before any money moves.
+
+12
+00:00:42,688 --> 00:00:44,576
+The chips show the case state.
+
+13
+00:00:45,238 --> 00:00:48,013
+Next to them are the buyer,
+and the amount.
+
+14
+00:00:48,738 --> 00:00:53,906
+Under the buttons, a line explains what
+Refund will do here: it asks Razorpay
+
+15
+00:00:53,926 --> 00:00:59,038
+first, and only sends back money Razorpay
+captured that no booking used.
+
+16
+00:00:59,701 --> 00:01:04,456
+In the AI recommendation card,
+the button Get AI recommendation asks the
+
+17
+00:01:04,476 --> 00:01:07,851
+AI to read this case and Razorpay live
+answer.
+
+18
+00:01:08,513 --> 00:01:14,368
+It then writes one of three outcomes:
+Refund, Do not refund, or Needs review,
+
+19
+00:01:14,388 --> 00:01:18,175
+with its reasons, and a flag if the case
+has changed since.
+
+20
+00:01:18,838 --> 00:01:22,556
+This case has none yet,
+and we do not press the button,
+
+21
+00:01:22,575 --> 00:01:24,838
+because it spends AI usage.
+
+22
+00:01:25,500 --> 00:01:29,480
+Under it are Relevant links:
+Payment trace, the payment log,
+
+23
+00:01:29,500 --> 00:01:34,263
+pod finance, the Razorpay payment and
+order, and the member in the admin.
+
+24
+00:01:35,056 --> 00:01:40,861
+The MCP way: ask Claude to summarise a
+failed payment and to wait for your yes,
+
+25
+00:01:40,881 --> 00:01:43,169
+because it costs AI usage.
+
+26
+00:01:43,818 --> 00:01:46,018
+Reading the case uses
+finance_failed_payment.
+
+27
+00:01:47,618 --> 00:01:49,743
+The summary itself is
+finance_summarize_failed_payment,
+
+28
+00:01:51,381 --> 00:01:53,343
+a write that needs a reason.
+
+29
+00:01:55,141 --> 00:02:00,329
+Next, Failed Payment Detail:
+evidence, verification and timeline.
+
+30
+00:02:00,991 --> 00:02:02,429
+Thanks for watching.

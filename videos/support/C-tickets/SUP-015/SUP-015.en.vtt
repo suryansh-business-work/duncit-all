@@ -1,0 +1,104 @@
+WEBVTT
+
+1
+00:00:05.843 --> 00:00:10.143
+At the bottom of an Open or Pending ticket
+sits the reply composer.
+
+2
+00:00:10.806 --> 00:00:15.110
+It is a rich text editor,
+with a bar for bold, lists and links,
+
+3
+00:00:15.130 --> 00:00:17.406
+and a paperclip for attachments.
+
+4
+00:00:18.210 --> 00:00:22.815
+A clear, well formatted answer reaches the
+member in the app and by email.
+
+5
+00:00:22.835 --> 00:00:26.072
+Formatting makes steps and links easy to
+follow.
+
+6
+00:00:26.877 --> 00:00:30.027
+The agent answering the queue writes the
+replies.
+
+7
+00:00:30.690 --> 00:00:33.952
+The member sees them as messages in the
+same thread.
+
+8
+00:00:34.756 --> 00:00:39.086
+You type the answer, format it,
+attach files if you need to,
+
+9
+00:00:39.106 --> 00:00:40.281
+and press Send.
+
+10
+00:00:40.968 --> 00:00:45.498
+The message shows one tick when it is
+sent, and two blue ticks once the member
+
+11
+00:00:45.518 --> 00:00:46.556
+has seen it.
+
+12
+00:00:47.181 --> 00:00:51.543
+On a long thread a jump to latest button
+takes you to the newest message.
+
+13
+00:00:52.343 --> 00:00:56.585
+When a ticket is Resolved,
+the composer is replaced by a notice and a
+
+14
+00:00:56.606 --> 00:00:57.693
+Close button.
+
+15
+00:00:58.368 --> 00:01:02.406
+A Closed ticket is read only,
+and shows that it is closed.
+
+16
+00:01:03.055 --> 00:01:07.523
+This internal test ticket is closed,
+so no reply can be written here,
+
+17
+00:01:07.543 --> 00:01:09.068
+and I send nothing.
+
+18
+00:01:09.869 --> 00:01:15.087
+With MCP, support ticket reads the
+conversation, and support reply to ticket
+
+19
+00:01:15.107 --> 00:01:16.344
+sends the answer.
+
+20
+00:01:17.019 --> 00:01:22.387
+The reply reaches a real member and has no
+confirm flag, so the assistant shows you
+
+21
+00:01:22.407 --> 00:01:26.482
+the draft and sends only after you say yes
+in the chat.
+
+22
+00:01:28.286 --> 00:01:29.724
+Thanks for watching.

@@ -1,0 +1,56 @@
+{
+  "id": "SUP-038",
+  "lang": "hi",
+  "duration": 91.61,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 19.57,
+      "text": "Mail Automation दिखाता है कि जुड़ा mailbox हर email का क्या करता है। पहला card mailboxes की list देता है, उनकी state, mail जिस queue में खुलता है, promised time, और reply कौन लिखता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 20.23,
+      "end": 28.68,
+      "text": "हर email acknowledgement और promised time के साथ ticket बन जाता है, इसलिए कोई mail किसी inbox में अनदेखा नहीं पड़ा रहता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 29.34,
+      "end": 35.42,
+      "text": "Support manager नियम तय करता है। Mailbox जोड़ना खुद Tech portal का काम है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.07,
+      "end": 54.42,
+      "text": "State Not connected, Paused या Active होती है। यहाँ दोनों mailboxes paused हैं, यानी mail पढ़ा जाता है पर जवाब कुछ नहीं जाता। Opens queue बताता है, Acts within promised time, और Reply written by बताता है कि जवाब AI देता है या template।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 55.08,
+      "end": 70.89,
+      "text": "नीचे Recently answered हर thread को उसके ticket number, भेजने वाले, subject और मिलने के समय के साथ दिखाता है। Reply status Replied, Failed या Pending होता है। भेजने वाले और subject blur किए गए हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 71.54,
+      "end": 85.34,
+      "text": "MCP में communications mail automation accounts mailboxes और उनके rules की list देता है, और communications mail automation threads recent threads को reply status के साथ देता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 87.01,
+      "end": 89.11,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

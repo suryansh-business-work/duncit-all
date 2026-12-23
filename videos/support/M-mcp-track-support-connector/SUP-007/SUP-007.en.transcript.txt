@@ -1,0 +1,21 @@
+MCP only: reports and Learnings comments (moderation)
+SUP-007 · EN
+
+[0:05] What it is
+Members can report a Learning video or a comment. Those reports go to a moderation queue, which has no screen in the Support portal. Only the MCP tools can work it.
+
+[0:18] Why it exists
+Someone has to look at reported content, and decide: leave it, or take it down. Keeping that in one audited place means every decision has a reason on record.
+
+[0:30] Who uses it
+Staff with a Legal or moderation seat. Whether a plain Support account can use these tools has to be checked with your administrator.
+
+[0:40] What you can do
+The read tools list the open reports, open one report, and show the statistics. They change nothing. Mark reported content OK closes a report without any action on the content.
+Take down reported content hides it from members, and send content report mail writes to the owner. Both need your explicit confirmation, and the assistant must ask you first. I only look at the list here and run nothing.
+
+[1:11] Do it with MCP
+The prompt only lists the open reports. Moderation content reports table, content report and content report stats read. Mark reported content OK, take down reported content and send content report mail act, and the last two need your confirmation.
+
+[1:31] Outro
+Thanks for watching.

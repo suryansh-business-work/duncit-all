@@ -1,0 +1,21 @@
+Social Settings: sync, AI triage, leads, opt-out keywords, messaging window
+MKT-017 · EN
+
+[0:05] What it is
+The Settings tab holds the rules the social inbox runs by. At the top, Meta's own rules: a DM can be answered within twenty-four hours of the person's last message, and never sent first.
+
+[0:19] Why it exists
+Why? Sync, AI and opt-outs must behave the same for every account, so they are set once here.
+
+[0:28] Who uses it
+Managers change these settings, and everyone works within them.
+
+[0:33] What you can do
+Sync every sets how often posts, comments and DMs are read again. DM history sets how far back conversations come in on connect, and the token reminder emails the owner before expiry. Under AI, rate every new comment and DM, and write the reply guidelines the AI follows when it drafts.
+Link DMs to leads marks a lead Replied and stops its sequence. Assign new conversations picks who gets them. Stop and Start keywords switch automated messages off or on for a person. The messaging window can allow human replies up to seven days, and Auto-replies has the master switch, a daily cap and Wait for approval. Save settings is for managers; we do not press it.
+
+[1:24] Do it with MCP
+With MCP, ask: show social settings and list the opt-out keywords. The assistant reads marketing_social_settings. marketing_update_social_settings changes them, with the same limits as this form and a reason saved in the activity log.
+
+[1:43] Outro
+Next, Webhooks: callback URL and delivery log. Thanks for watching.

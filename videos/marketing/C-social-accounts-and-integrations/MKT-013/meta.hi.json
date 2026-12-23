@@ -1,0 +1,166 @@
+{
+  "id": "MKT-013",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "सोशल अकाउंट और इंटीग्रेशन"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Settings › Integrations, managers के लिए: हर network (Instagram, Meta, Threads, YouTube, LinkedIn, X) का एक tab, साथ में Google search और Claude, जहाँ हर network का app ID और secret सेव और test होता है। Keys एक email वाले one-time code के पीछे हैं। MCP सिर्फ़ register करने वाले दो URLs पढ़ता है; secrets कभी AI से होकर नहीं जाते।",
+  "covers": [
+    {
+      "topic": "Integrations में क्या है: हर network का एक app",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: app नहीं तो connection नहीं",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: एक manager, हर network के लिए एक बार",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "Network tabs और उनके notes",
+      "start": 41.5,
+      "time": "0:41",
+      "seg": "s04"
+    },
+    {
+      "topic": "Email code का gate, फिर save और test",
+      "start": 60.2,
+      "time": "1:00",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: दो URLs, secrets कभी नहीं",
+      "start": 87.1,
+      "time": "1:27",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 119,
+  "title": "Integrations: network app जोड़ें और connection test करें",
+  "description": "Settings › Integrations, managers के लिए: हर network (Instagram, Meta, Threads, YouTube, LinkedIn, X) का एक tab, साथ में Google search और Claude, जहाँ हर network का app ID और secret सेव और test होता है। Keys एक email वाले one-time code के पीछे हैं। MCP सिर्फ़ register करने वाले दो URLs पढ़ता है; secrets कभी AI से होकर नहीं जाते।",
+  "labels": [
+    "Marketing",
+    "integrations",
+    "app ID",
+    "Meta app",
+    "social setup",
+    "settings"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.23,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 31.27,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 41.17,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 86.83,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 111.31,
+      "time": "1:51",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_redirect_uri",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_webhook_url",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Which redirect URL and webhook URL do I register in the Meta app?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-013.hi.1080p.mp4",
+    "MKT-013.hi.720p.mp4",
+    "MKT-013.hi.480p.mp4",
+    "MKT-013.hi.360p.mp4",
+    "MKT-013.hi.srt",
+    "MKT-013.hi.vtt",
+    "MKT-013.hi.transcript.txt",
+    "MKT-013.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-013.hi.1080p.mp4",
+      "bytes": 18884050
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-013.hi.720p.mp4",
+      "bytes": 8640406
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-013.hi.480p.mp4",
+      "bytes": 4736997
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-013.hi.360p.mp4",
+      "bytes": 2981070
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "The app ID / secret form, Test connection and the redirect and webhook URL fields sit behind a one-time code emailed to the root admin (Send code). Pressing it sends an email and opens production secrets, so it was not pressed: the video explains the form over the tabs and the gate. Record the form on staging with throwaway keys if wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:20:08.359Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

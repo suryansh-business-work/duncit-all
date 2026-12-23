@@ -1,0 +1,21 @@
+Mail Automation: mailboxes and recent threads
+SUP-038 · EN
+
+[0:05] What it is
+Mail Automation shows what a connected mailbox does with each email. The first card lists the mailboxes, with their state, the queue the mail opens, the promised time, and who writes the reply.
+
+[0:19] Why it exists
+Every email becomes a ticket with an acknowledgement and a promised time, so no mail waits unseen in an inbox.
+
+[0:27] Who uses it
+The Support manager sets the rules. Connecting a mailbox itself is a job for the Tech portal.
+
+[0:35] What you can do
+The state is Not connected, Paused or Active. Here both mailboxes are paused, which means the mail is read but nothing is answered. Opens tells you the queue, Acts within the promised time, and Reply written by whether AI or a template answers.
+Below, Recently answered lists each thread with its ticket number, the sender, the subject and the received time. The reply status shows Replied, Failed or Pending. The sender and the subject are blurred.
+
+[1:09] Do it with MCP
+With MCP, communications mail automation accounts lists the mailboxes and their rules, and communications mail automation threads lists the recent threads with reply status. Both only read.
+
+[1:25] Outro
+Thanks for watching.

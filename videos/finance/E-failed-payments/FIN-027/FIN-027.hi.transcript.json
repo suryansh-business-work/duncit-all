@@ -1,0 +1,49 @@
+{
+  "id": "FIN-027",
+  "lang": "hi",
+  "duration": 127.29,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.14,
+      "text": "यह एक failed payment केस है। ऊपर रेफ़रेंस, status chips, ख़रीदार और रकम है, Refund और Re-verify बटन के साथ। फिर AI recommendation कार्ड।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.8,
+      "end": 30.45,
+      "text": "यह क्यों है? हर लॉग पढ़ने में समय लगता है। AI तर्कों के साथ जल्दी पहली राय देता है, ताकि आप शून्य से नहीं, एक राय से शुरू करें।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.1,
+      "end": 42.32,
+      "text": "Finance manager इसे इस्तेमाल करते हैं। यह सिर्फ़ सलाह है। फ़ैसला आपका है, और पैसा हिलने से पहले रिफंड फिर भी Razorpay से पूछता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 42.97,
+      "end": 97.63,
+      "text": "Chips केस की स्थिति दिखाते हैं। उनके पास ख़रीदार और रकम है। बटनों के नीचे एक लाइन बताती है कि यहाँ Refund क्या करेगा: वह पहले Razorpay से पूछता है, और सिर्फ़ वही पैसा लौटाता है जो Razorpay ने लिया और किसी बुकिंग में इस्तेमाल नहीं हुआ। AI recommendation कार्ड में Get AI recommendation बटन AI से कहता है कि इस केस और Razorpay के लाइव जवाब को पढ़े। फिर वह तीन में से एक नतीजा लिखता है: Refund, Do not refund या Needs review, अपने कारणों के साथ, और अगर केस उसके बाद बदला हो तो एक संकेत। इस केस में अभी कोई नहीं है, और हम बटन नहीं दबाते, क्योंकि उससे AI usage ख़र्च होता है। उसके नीचे Relevant links हैं: Payment trace, payment log, pod finance, Razorpay payment और order, और एडमिन में मेंबर।"
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 98.28,
+      "end": 117.5,
+      "text": "MCP से करने का तरीका: Claude से कहिए कि किसी failed payment का summary बनाए और आपकी हाँ का इंतज़ार करे, क्योंकि इसमें AI usage लगता है। केस पढ़ने के लिए finance_failed_payment है। summary खुद finance_summarize_failed_payment है, एक write जिसे reason चाहिए।"
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 119.17,
+      "end": 126.39,
+      "text": "अगले वीडियो में Failed Payment Detail: एविडेंस, वेरिफिकेशन और टाइमलाइन। धन्यवाद।"
+    }
+  ]
+}

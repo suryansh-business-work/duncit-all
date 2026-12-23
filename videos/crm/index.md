@@ -1,12 +1,12 @@
 # CRM portal: master video index
 
-14 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+20 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal and MCP track | 4 | 6 |
 | B | Getting started: dashboard and tables | 6 | 6 |
-| C | Lead lists and records | 4 | 15 |
+| C | Lead lists and records | 10 | 15 |
 | D | Inside a lead (detail page) | 0 | 18 |
 | E | Calling and communication | 0 | 9 |
 | F | Lead quality | 0 | 9 |
@@ -37,7 +37,13 @@
 | CRM-013 | C | Venue Leads list: columns, filters and row actions | वेन्यू लीड सूची: कॉलम, फ़िल्टर और रो एक्शन | 1:35 | 1:40 |
 | CRM-014 | C | Nearby search: find leads near me or near a place | नज़दीकी सर्च: मेरे पास या किसी जगह के पास की लीड | 1:20 | 1:29 |
 | CRM-016 | C | Add a venue lead (1/2): Details, Location, Contacts, Suitability | वेन्यू लीड जोड़ें (1/2): डिटेल, लोकेशन, कॉन्टैक्ट, सूटेबिलिटी | 1:41 | 1:40 |
+| CRM-017 | C | Add a venue lead (2/2): Availability to Tracking | वेन्यू लीड जोड़ें (2/2): अवेलेबिलिटी से ट्रैकिंग तक | 1:40 | 1:40 |
+| CRM-022 | C | Host Leads list and toolbar | होस्ट लीड सूची और टूलबार | 1:24 | 1:29 |
 | CRM-023 | C | Add a host lead | होस्ट लीड जोड़ें | 1:46 | 1:47 |
+| CRM-024 | C | Ecomm Leads list (store sellers) | ईकॉम लीड सूची (स्टोर सेलर) | 1:21 | 1:22 |
+| CRM-025 | C | Add an Ecomm lead | ईकॉम लीड जोड़ें | 1:24 | 1:25 |
+| CRM-026 | C | Creator Leads: list and form | क्रिएटर लीड: सूची और फॉर्म | 1:19 | 1:21 |
+| CRM-027 | C | Community Leads: list and form | कम्युनिटी लीड: सूची और फॉर्म | 1:18 | 1:21 |
 
 ## What is covered where (all playlists)
 
@@ -118,8 +124,33 @@
 | 2. Location | CRM-016 | 0:45 |
 | 3. Contacts and 4. Event Suitability | CRM-016 | 1:00 |
 | MCP: create a venue lead | CRM-016 | 1:13 |
+| Second half of the form | CRM-017 | 0:05 |
+| 5. Availability, 6. Commercial, 7. Amenities | CRM-017 | 0:27 |
+| 8. Media, 9. Website, 10. Social, 11. Services | CRM-017 | 0:41 |
+| 12 to 15: linked hosts, logo, custom fields, tracking | CRM-017 | 0:54 |
+| MCP: the form fields | CRM-017 | 1:13 |
+| Host Leads: what the list is | CRM-022 | 0:05 |
+| Columns and the Type filter | CRM-022 | 0:29 |
+| Toolbar: services, AI, template, import, export | CRM-022 | 0:48 |
+| MCP: host leads in a city | CRM-022 | 1:03 |
 | New Host Lead form: what it is | CRM-023 | 0:05 |
 | 1. Basic Details and 2. Contact Details | CRM-023 | 0:27 |
 | 3 to 5: preferences, budget, timeline | CRM-023 | 0:42 |
 | 6 to 12: social, reach, services, tracking | CRM-023 | 0:57 |
 | MCP: create or update a host lead | CRM-023 | 1:17 |
+| Ecomm Leads: what the list is | CRM-024 | 0:05 |
+| Columns and filters | CRM-024 | 0:28 |
+| Toolbar and the empty state | CRM-024 | 0:45 |
+| MCP: ecomm leads by brand | CRM-024 | 1:00 |
+| Ecomm lead form: what it is | CRM-025 | 0:05 |
+| Basic Details and Contact Details | CRM-025 | 0:26 |
+| Catalogue, tax, services, tracking | CRM-025 | 0:41 |
+| MCP: create an ecomm lead | CRM-025 | 1:01 |
+| Creator Leads: what the list is | CRM-026 | 0:05 |
+| Columns and Primary platform filter | CRM-026 | 0:24 |
+| Toolbar and the New Creator Lead form | CRM-026 | 0:39 |
+| MCP: creator leads by platform | CRM-026 | 0:53 |
+| Community Leads: what the list is | CRM-027 | 0:05 |
+| Columns and Community type filter | CRM-027 | 0:24 |
+| Toolbar and the New Community Lead form | CRM-027 | 0:39 |
+| MCP: communities by type | CRM-027 | 0:52 |

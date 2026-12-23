@@ -1,0 +1,21 @@
+Learning edit और delete
+SUP-032 · HI
+
+[0:05] यह क्या है
+Learnings table की हर row बदली या हटाई जा सकती है। Row का menu और row के आखिर के icons Edit और Delete तक ले जाते हैं।
+
+[0:15] यह क्यों है
+किसी title में गलती है, thumbnail फीका है, या video पुराना हो गया है। Edit इसे नया video बनाए बिना ठीक कर देता है।
+
+[0:24] कौन इस्तेमाल करता है
+यह Support manager करता है। जिस video को अब किसी को नहीं देखना चाहिए, उसे हटा दिया जाता है।
+
+[0:32] आप क्या कर सकते हैं
+Edit वही dialog खोलता है जो New learning का है, सेव किए हुए values के साथ। आप title, topic, status, order और thumbnail बदल सकते हैं। पहले से सेव हुए video की length की सीमाएँ दोबारा नहीं जाँची जातीं।
+Delete confirmation माँगता है, क्योंकि video सभी members के लिए गायब हो जाता है। पक्का न हो तो उसकी जगह status को वापस Draft कर दीजिए। मैं यहाँ कुछ नहीं बदलता या हटाता।
+
+[1:04] MCP से कैसे करें
+MCP में support update tutorial किसी Learning का नाम या details बदलता है, और support delete tutorial उसे हटाता है। Delete destructive है, इसलिए उसे आपकी confirmation भी चाहिए, और असिस्टेंट पहले आपसे पूछता है।
+
+[1:21] समापन
+देखने के लिए धन्यवाद।

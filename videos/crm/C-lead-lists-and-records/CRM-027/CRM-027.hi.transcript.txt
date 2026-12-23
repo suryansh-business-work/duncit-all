@@ -1,0 +1,21 @@
+कम्युनिटी लीड: सूची और फॉर्म
+CRM-027 · HI
+
+[0:05] यह क्या है
+Community Leads में वे क्लब, ग्रुप और कम्युनिटी हैं जो नियमित मिलते हैं, हर एक के साथ Community type।
+
+[0:13] यह क्यों है
+कम्युनिटी बनी-बनाई ऑडियंस लाती है, जिससे Duncit के इवेंट भरने में मदद मिलती है।
+
+[0:20] कौन इस्तेमाल करता है
+ऑनबोर्डिंग के लोग, जो क्लब और कम्युनिटी के साथ साझेदारी कर रहे हैं।
+
+[0:26] आप क्या कर सकते हैं
+कॉलम हैं Community, Quality Score, Community type, ईमेल, शहर, status, priority, असाइनी और follow-up। जैसे रनिंग क्लब ढूँढने के लिए Community type फ़िल्टर इस्तेमाल कीजिए।
+New Community Lead ऐसा फ़ॉर्म खोलता है जिसमें Profile, Contact Details, Size and Meetups, Photo, Tags and Custom Fields, और Internal Tracking हैं। यहाँ हम बटन पर सिर्फ़ इशारा करते हैं।
+
+[0:55] MCP से कैसे करें
+MCP से रनिंग क्लब type की community leads माँगिए। असिस्टेंट उन्हें crm_community_leads_table से पढ़ता है, crm_community_lead से एक खोलता है, और crm_create_community_lead एक जोड़ता है। वह आख़िरी tool लिखता है और कारण माँगता है।
+
+[1:15] समापन
+अगली प्लेलिस्ट: एक lead के अंदर काम। धन्यवाद।

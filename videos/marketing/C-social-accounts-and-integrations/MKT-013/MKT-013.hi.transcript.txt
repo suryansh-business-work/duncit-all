@@ -1,0 +1,21 @@
+Integrations: network app जोड़ें और connection test करें
+MKT-013 · HI
+
+[0:05] यह क्या है
+Integrations वह जगह है जहाँ हर social network का app जोड़ा जाता है: उसका app ID और secret, एक बार सेव, ताकि portal उस network से बात कर सके।
+
+[0:17] यह क्यों है
+क्यों? कोई भी network, Duncit को account सिर्फ़ एक registered app के ज़रिए connect करने देता है। जब तक app यहाँ नहीं है, Social Accounts के Connect button के पास कोई रास्ता नहीं।
+
+[0:31] कौन इस्तेमाल करता है
+यह पेज सिर्फ़ managers को दिखता है। यह हर network के लिए एक बार का setup है, और फिर सिर्फ़ तब जब कोई secret बदले।
+
+[0:41] आप क्या कर सकते हैं
+Tabs हैं Instagram, Facebook और Instagram के लिए Meta, Threads, YouTube, LinkedIn और X, फिर lead research के लिए Google search और AI के लिए Claude। हर tab बताता है कि उसे कौन सी keys चाहिए और वे network के developer console में कहाँ मिलेंगी।
+Keys एक gate के पीछे हैं। हर session के लिए एक one-time code root admin को email होता है, ताकि keys उनके मालिक के पास ही रहें। Code के बाद आप app ID और secret भरते हैं, Test connection दबाते हैं, और redirect URL और webhook URL कॉपी करके network के app में register करते हैं। यहाँ हम gate पर रुकते हैं: इन keys को कभी share या screenshot न करें।
+
+[1:26] MCP से कैसे करें
+MCP से पूछिए: Meta app में कौन सा redirect URL और webhook URL register करूँ? असिस्टेंट marketing_social_redirect_uri और marketing_social_webhook_url चलाता है। दोनों सिर्फ़ पढ़ते हैं। secret, token या credential नाम वाला हर field मना है, इसलिए keys कभी AI से होकर नहीं जातीं।
+
+[1:51] समापन
+अगले वीडियो में Account connect करें और account picker इस्तेमाल करें। धन्यवाद।

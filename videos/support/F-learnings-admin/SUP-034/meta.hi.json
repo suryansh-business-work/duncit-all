@@ -1,0 +1,164 @@
+{
+  "id": "SUP-034",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 8,
+  "language": "hi",
+  "summary": "Learning insights दिखाता है कि members ने videos के साथ क्या किया। आप देखेंगे कि Learning और Days filters, जो address में बने रहते हैं, और cards के दस numbers: plays, views, members, पूरा देखा, likes, comments, saves, shares, downloads और helpful।",
+  "covers": [
+    {
+      "topic": "Insights page: Learning and Days filters",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: what members watch and finish",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 28.4,
+      "time": "0:28",
+      "seg": "s03"
+    },
+    {
+      "topic": "Plays, views, members, watched to the end",
+      "start": 32.1,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "Likes, comments, saves, shares, downloads, helpful; Days choices",
+      "start": 47.6,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_tutorial_insights, support_tutorial_stats",
+      "start": 64.6,
+      "time": "1:04",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 85.4,
+  "title": "Insights, part 1: filters और KPI cards",
+  "description": "Learning insights दिखाता है कि members ने videos के साथ क्या किया। आप देखेंगे कि Learning और Days filters, जो address में बने रहते हैं, और cards के दस numbers: plays, views, members, पूरा देखा, likes, comments, saves, shares, downloads और helpful।",
+  "labels": [
+    "Support",
+    "Learnings",
+    "insights",
+    "KPI",
+    "filters"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.21,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 28.12,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 31.76,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 64.31,
+      "time": "1:04",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 80.49,
+      "time": "1:20",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_tutorial_insights",
+      "mode": "R"
+    },
+    {
+      "name": "support_tutorial_stats",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Learnings insights from 2026-11-01 to 2026-11-28 for all videos.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-034.hi.1080p.mp4",
+    "SUP-034.hi.720p.mp4",
+    "SUP-034.hi.480p.mp4",
+    "SUP-034.hi.360p.mp4",
+    "SUP-034.hi.srt",
+    "SUP-034.hi.vtt",
+    "SUP-034.hi.transcript.txt",
+    "SUP-034.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-034.hi.1080p.mp4",
+      "bytes": 12243630
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-034.hi.720p.mp4",
+      "bytes": 5701143
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-034.hi.480p.mp4",
+      "bytes": 3219838
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-034.hi.360p.mp4",
+      "bytes": 2084222
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:52:21.529Z",
+  "playlist_dir": "F-learnings-admin"
+}

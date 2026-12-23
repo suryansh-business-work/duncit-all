@@ -1,0 +1,20 @@
+Failed Payment Detail: एविडेंस, वेरिफिकेशन और टाइमलाइन
+FIN-028 · HI
+
+[0:05] यह क्या है
+AI कार्ड के नीचे केस पेज इस failed payment के बारे में सब कुछ ब्लॉक में लिखता है। हम इन्हें ऊपर से पढ़ेंगे।
+
+[0:14] यह क्यों है
+यह क्यों है? पैसा लौटाना एक फ़ैसला है। यह पेज तथ्य, gateway का जवाब और ख़रीदार का सबूत साथ-साथ रखता है, ताकि फ़ैसला सबूत पर टिका हो।
+
+[0:27] कौन इस्तेमाल करता है
+Finance manager इसे इस्तेमाल करते हैं। Analyst इसे बिना बटन के पढ़ सकते हैं।
+
+[0:34] आप क्या कर सकते हैं
+Payment and booking बताता है कि बुकिंग है या नहीं, और किस Razorpay payment के तहत। User ब्लॉक में ख़रीदार है, जो यहाँ ब्लर है। Razorpay error response में कोड, विवरण, source और step हैं। Retry info बताती है कि कितनी बार फ़ेल हुआ, और ऐप ने retry दिया या नहीं। Evidence में वह है जो ख़रीदार ने भेजा, जैसे स्क्रीनशॉट। फिर AI verification उन सबूतों को Razorpay से मिलाता है: नतीजा, भरोसा, किस पर match हुआ, और उसने कौन-सा payment ID, UTR और रकम पढ़ी। अगले हैं Refund, Review और Resolution ब्लॉक, और Support ticket। सबसे नीचे Event timeline हर घटना को क्रम से, ब्योरे के साथ दिखाती है। ऊपर Re-verify Razorpay से फिर पूछता है। हम उसकी तरफ़ सिर्फ़ इशारा करते हैं।
+
+[1:29] MCP से कैसे करें
+MCP से करने का तरीका: Claude से किसी failed payment की event timeline माँगिए और यह कि Razorpay ख़रीदार से सहमत है या नहीं। यह finance_failed_payment_events और finance_failed_payment चलाता है, दोनों सिर्फ़ पढ़ने वाले।
+
+[1:46] समापन
+अगले वीडियो में Failed Payments: रिफंड, रिव्यू और Not Refundable। धन्यवाद।

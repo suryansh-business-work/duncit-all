@@ -1,0 +1,102 @@
+1
+00:00:05,857 --> 00:00:11,050
+These are the other eleven sections of the
+venue form, from Availability to Internal
+
+2
+00:00:11,070 --> 00:00:12,132
+Lead Tracking.
+
+3
+00:00:12,807 --> 00:00:15,657
+Most are optional, so fill what you know.
+
+4
+00:00:16,356 --> 00:00:21,011
+Commercial terms and ownership are
+captured at the start, so nobody has to
+
+5
+00:00:21,031 --> 00:00:22,506
+ask the venue again.
+
+6
+00:00:23,298 --> 00:00:26,823
+Sales finishing a venue record before the
+first call.
+
+7
+00:00:27,618 --> 00:00:31,693
+Availability holds the days,
+time slots and booking notice.
+
+8
+00:00:32,356 --> 00:00:37,718
+Commercial holds the pricing model,
+expected charges and security deposit.
+
+9
+00:00:38,381 --> 00:00:41,131
+Amenities lists what the venue offers.
+
+10
+00:00:41,926 --> 00:00:45,526
+Media takes the brochure,
+a logo and images.
+
+11
+00:00:46,189 --> 00:00:48,664
+Website and Social hold the links.
+
+12
+00:00:49,338 --> 00:00:52,451
+Services Offered tags what the venue can
+do.
+
+13
+00:00:54,386 --> 00:00:57,549
+Linked Host Leads connects hosts to this
+venue.
+
+14
+00:00:58,211 --> 00:01:02,461
+Logo and Tags, and Custom Fields,
+are for extras.
+
+15
+00:01:03,111 --> 00:01:07,936
+Internal Lead Tracking holds status,
+priority, source and the owner.
+
+16
+00:01:08,624 --> 00:01:13,074
+Create saves; Create and Continue saves
+and stays on the lead.
+
+17
+00:01:13,870 --> 00:01:18,333
+With MCP, ask which extra fields a venue
+lead can have.
+
+18
+00:01:18,983 --> 00:01:21,432
+The assistant reads them with
+crm_crm_dynamic_fields.
+
+19
+00:01:23,908 --> 00:01:28,100
+Creating the lead uses
+crm_create_venue_lead, which needs the
+
+20
+00:01:28,120 --> 00:01:30,470
+same required fields as the form.
+
+21
+00:01:32,273 --> 00:01:37,061
+Next, Create and Continue,
+Cancel, the duplicate check and delete.
+
+22
+00:01:37,736 --> 00:01:39,173
+Thanks for watching.

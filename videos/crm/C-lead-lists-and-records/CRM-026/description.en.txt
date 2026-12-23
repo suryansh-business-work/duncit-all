@@ -1,0 +1,17 @@
+Creator Leads: list and form
+
+The Creators Leads list with its Primary platform column and filter, the toolbar, and what the New Creator Lead form holds (Profile, Contact Details, Reach & Collaboration, Photo/Tags/Custom Fields, Internal Tracking). Names, emails and owners are blurred. Nothing is created.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:19 Who uses it
+0:24 What you can do
+0:52 Do it with MCP
+1:13 Outro
+
+MCP tools: crm_creator_leads_table (read-only), crm_creator_lead (read-only), crm_create_creator_lead (writes)
+Sample prompt: "Show creator leads with Instagram as primary platform."
+
+#Duncit #CRM #CreatorLeads #influencers #primaryplatform #MCP

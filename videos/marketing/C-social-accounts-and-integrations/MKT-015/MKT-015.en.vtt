@@ -1,0 +1,108 @@
+WEBVTT
+
+1
+00:00:05.840 --> 00:00:10.833
+Each connected account has a status line:
+followers, when it last synced,
+
+2
+00:00:10.853 --> 00:00:14.645
+which app it came through,
+its owner, and when its connection was
+
+3
+00:00:14.665 --> 00:00:15.665
+last checked.
+
+4
+00:00:16.468 --> 00:00:17.368
+Why?
+
+5
+00:00:17.843 --> 00:00:22.593
+When a connection expires,
+scheduled posts quietly stop going out.
+
+6
+00:00:23.256 --> 00:00:27.293
+The status line and the owner's reminder
+email catch it first.
+
+7
+00:00:29.352 --> 00:00:33.540
+A manager looks here once a week,
+and whenever a post fails.
+
+8
+00:00:34.345 --> 00:00:39.450
+Sync now reads the account's posts,
+comments and messages again straight away,
+
+9
+00:00:39.470 --> 00:00:42.070
+instead of waiting for the scheduled sync.
+
+10
+00:00:42.732 --> 00:00:47.350
+Next to it, Reconnect signs the same
+account in again when its connection is
+
+11
+00:00:47.370 --> 00:00:48.282
+running out.
+
+12
+00:00:49.074 --> 00:00:53.099
+Set owner picks the teammate who gets the
+expiry reminders.
+
+13
+00:00:53.774 --> 00:00:58.061
+Open on network opens the profile on
+Instagram or Facebook.
+
+14
+00:00:58.724 --> 00:01:03.749
+Disconnect removes the account after a
+confirm, and its scheduled posts stop.
+
+15
+00:01:04.412 --> 00:01:06.324
+We only point at it here.
+
+16
+00:01:07.126 --> 00:01:13.026
+With MCP, ask: which accounts need
+attention and when does each token expire?
+
+17
+00:01:13.689 --> 00:01:16.289
+marketing_social_accounts reads it.
+
+18
+00:01:16.901 --> 00:01:20.231
+marketing_sync_social_account reaches the
+network,
+
+19
+00:01:20.251 --> 00:01:24.169
+marketing_set_social_account_owner changes
+the owner, and
+
+20
+00:01:24.189 --> 00:01:28.831
+marketing_disconnect_social_account
+removes an account, so the assistant must
+
+21
+00:01:28.851 --> 00:01:31.014
+ask you before each of those.
+
+22
+00:01:32.813 --> 00:01:36.338
+Next, The Claude Cowork setup guide for a
+network.
+
+23
+00:01:37.013 --> 00:01:38.451
+Thanks for watching.

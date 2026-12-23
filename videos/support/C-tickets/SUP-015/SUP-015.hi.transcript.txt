@@ -1,0 +1,21 @@
+Ticket का reply: editor और attachments
+SUP-015 · HI
+
+[0:05] यह क्या है
+Open या Pending ticket के नीचे reply composer होता है। यह rich text editor है, जिसमें bold, lists और links की bar है, और attachments के लिए paperclip।
+
+[0:17] यह क्यों है
+साफ़, अच्छी तरह सजाया गया जवाब member तक app और email दोनों में पहुँचता है। Formatting से steps और links समझना आसान होता है।
+
+[0:28] कौन इस्तेमाल करता है
+Queue का जवाब देने वाला agent replies लिखता है। Member उन्हें उसी thread में messages की तरह देखता है।
+
+[0:36] आप क्या कर सकते हैं
+आप जवाब लिखते हैं, formatting करते हैं, ज़रूरत हो तो फ़ाइलें जोड़ते हैं, और Send दबाते हैं। Message भेजे जाने पर एक tick दिखता है, और member के देख लेने पर दो नीले ticks। लंबे thread में jump to latest बटन आपको सबसे नए message तक ले जाता है।
+Ticket Resolved होने पर composer की जगह एक notice और Close बटन आता है। Closed ticket सिर्फ़ पढ़ने के लिए है, और दिखाता है कि वह closed है। यह internal test ticket closed है, इसलिए यहाँ reply नहीं लिखा जा सकता, और मैं कुछ नहीं भेजता।
+
+[1:13] MCP से कैसे करें
+MCP में support ticket बातचीत पढ़ता है, और support reply to ticket जवाब भेजता है। Reply असली member तक पहुँचता है और उसमें confirm flag नहीं है, इसलिए असिस्टेंट draft दिखाता है और आपके चैट में हाँ कहने के बाद ही भेजता है।
+
+[1:31] समापन
+देखने के लिए धन्यवाद।

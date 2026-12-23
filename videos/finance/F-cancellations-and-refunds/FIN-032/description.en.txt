@@ -1,0 +1,17 @@
+User Backout Refunds: list and detail
+
+A backout is a member leaving a paid pod. The refund unlocks once the spot is filled by someone else. This video explains the Backout Refunds list (Backout ID, Member, Pod, Status, Backed out, Amount, Refund status) and the detail page: the pod, host and club, backout attempts, the member, the replacement, the payment, the refund with its deduction, and the timeline. Names are blurred.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:18 Why it exists
+0:30 Who uses it
+0:40 What you can do
+1:32 Do it with MCP
+1:49 Outro
+
+MCP tools: pods_backout_refund_requests_table (read-only), pods_backout_refund_request (read-only)
+Sample prompt: "List backout refund requests in Spot Filled status that are not yet refunded."
+
+#Duncit #Finance #backout #refund #spotfilled #MCP

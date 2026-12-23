@@ -1,17 +1,17 @@
 # FINANCE portal: master video index
 
-16 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+36 of 64 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal level: Tour and MCP track | 1 | 5 |
 | B | Overview dashboards | 3 | 3 |
 | C | Pod settlements and payout cycles | 9 | 9 |
-| D | Payments | 3 | 8 |
-| E | Failed payments | 0 | 4 |
-| F | Cancellations and refunds | 0 | 5 |
-| G | Pod Shop and Ecomm | 0 | 2 |
-| H | Money Out (withdrawals, bank checks, send money, payroll) | 0 | 11 |
+| D | Payments | 8 | 8 |
+| E | Failed payments | 4 | 4 |
+| F | Cancellations and refunds | 4 | 5 |
+| G | Pod Shop and Ecomm | 2 | 2 |
+| H | Money Out (withdrawals, bank checks, send money, payroll) | 5 | 11 |
 | I | Rented items | 0 | 3 |
 | J | Invoices | 0 | 2 |
 | K | Expenses | 0 | 6 |
@@ -37,7 +37,27 @@
 | FIN-017 | C | Change one person's payout cycle | किसी एक व्यक्ति का पेआउट साइकल बदलें | 1:38 | 1:43 |
 | FIN-018 | D | Payment Logs: totals, columns and filters | Payment Logs: टोटल, कॉलम और फ़िल्टर | 1:48 | 1:54 |
 | FIN-019 | D | Payment Logs: export a PDF and download an invoice | Payment Logs: PDF एक्सपोर्ट और इनवॉइस डाउनलोड | 1:27 | 1:33 |
+| FIN-020 | D | Refund a payment from Payment Logs | Payment Logs से पेमेंट रिफंड करें | 1:34 | 1:42 |
 | FIN-021 | D | Payment Detail: header, amounts and customer | Payment Detail: हेडर, अमाउंट और कस्टमर | 1:54 | 1:58 |
+| FIN-022 | D | Payment Detail: steps, artifacts and retry | Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई | 1:58 | 2:06 |
+| FIN-023 | D | Payment Detail: the refund section and Refund to Source | Payment Detail: रिफंड सेक्शन और Refund to Source | 1:43 | 1:50 |
+| FIN-024 | D | Round Offs | Round Offs | 1:43 | 1:41 |
+| FIN-025 | D | Payment Trace: find any payment by ID | Payment Trace: किसी भी ID से पेमेंट ढूँढें | 1:34 | 1:39 |
+| FIN-026 | E | Failed Payments: the queue and row colours | Failed Payments: क्यू और रो के रंग | 1:50 | 1:56 |
+| FIN-027 | E | Failed Payment Detail: the AI recommendation | Failed Payment Detail: AI सिफ़ारिश | 2:03 | 2:07 |
+| FIN-028 | E | Failed Payment Detail: evidence, verification and timeline | Failed Payment Detail: एविडेंस, वेरिफिकेशन और टाइमलाइन | 1:56 | 1:54 |
+| FIN-029 | E | Failed Payments: refund, review and not refundable | Failed Payments: रिफंड, रिव्यू और Not Refundable | 1:40 | 2:04 |
+| FIN-031 | F | Venue cancel and host cancel | Venue Cancel और Host Cancel | 1:44 | 1:56 |
+| FIN-032 | F | User Backout Refunds: list and detail | User Backout Refunds: लिस्ट और डिटेल | 1:58 | 2:03 |
+| FIN-033 | F | Backout refund breakup: cash, coins and earn-revoke | Backout refund breakup: कैश, कॉइन और earn-revoke | 1:44 | 1:52 |
+| FIN-034 | F | User Refund Logs | User Refund Logs | 1:35 | 1:37 |
+| FIN-035 | G | Pod Shop: payment logs and order refunds | Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड | 1:46 | 1:50 |
+| FIN-036 | G | Ecomm store: payment logs and order refunds | Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड | 1:46 | 1:48 |
+| FIN-037 | H | Withdrawal Payments: pods and roles | Withdrawal Payments: pods और रोल | 1:49 | 1:54 |
+| FIN-038 | H | Decide a withdrawal: approve, partial or reject | विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट | 1:43 | 1:49 |
+| FIN-039 | H | Payout status: refresh, retry and reject | पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट | 1:41 | 1:45 |
+| FIN-040 | H | Withdrawal Logs | Withdrawal Logs | 1:28 | 1:33 |
+| FIN-041 | H | Withdrawal Settings: minimum balance per role | Withdrawal Settings: हर रोल का मिनिमम बैलेंस | 1:39 | 1:44 |
 
 ## What is covered where (all playlists)
 
@@ -124,8 +144,108 @@
 | Finance and support staff | FIN-019 | 0:27 |
 | Filter, export and invoice | FIN-019 | 0:37 |
 | MCP: uploads_download_file | FIN-019 | 1:04 |
+| The Refund action | FIN-020 | 0:05 |
+| Why a refund goes through the system | FIN-020 | 0:16 |
+| Only finance managers | FIN-020 | 0:27 |
+| Where it shows and what it asks | FIN-020 | 0:36 |
+| MCP: finance_refund_payment | FIN-020 | 1:09 |
 | What the detail page is | FIN-021 | 0:05 |
 | Money, coins and buyer in one place | FIN-021 | 0:23 |
 | Who opens it | FIN-021 | 0:36 |
 | Read the amounts top to bottom | FIN-021 | 0:41 |
 | MCP: finance_payment_detail | FIN-021 | 1:30 |
+| The steps after the money arrives | FIN-022 | 0:05 |
+| Find the broken step without engineers | FIN-022 | 0:18 |
+| Who repairs steps | FIN-022 | 0:29 |
+| Artifacts, tabs and the timeline | FIN-022 | 0:37 |
+| MCP: finance_payment_detail | FIN-022 | 1:32 |
+| Every refund on the payment | FIN-023 | 0:05 |
+| See the state before sending money back | FIN-023 | 0:15 |
+| Finance managers | FIN-023 | 0:25 |
+| Open the kinds and read the colours | FIN-023 | 0:31 |
+| MCP: finance_refund_payment_to_source | FIN-023 | 1:19 |
+| What Round Offs is | FIN-024 | 0:05 |
+| Why track a few paise | FIN-024 | 0:17 |
+| Who uses it | FIN-024 | 0:29 |
+| The three totals and the table | FIN-024 | 0:38 |
+| MCP: finance_payment_round_offs_table | FIN-024 | 1:21 |
+| What Payment Trace is | FIN-025 | 0:05 |
+| Why one search for every ID | FIN-025 | 0:13 |
+| Who uses it | FIN-025 | 0:24 |
+| Paste an ID and read the result | FIN-025 | 0:34 |
+| MCP: finance_payment_trace | FIN-025 | 1:12 |
+| What Failed Payments is | FIN-026 | 0:05 |
+| Why finance hunts these | FIN-026 | 0:15 |
+| Who works the queue | FIN-026 | 0:27 |
+| Columns and row colours | FIN-026 | 0:36 |
+| MCP: finance_failed_payments_table | FIN-026 | 1:28 |
+| The case page and the AI card | FIN-027 | 0:05 |
+| A fast first opinion | FIN-027 | 0:19 |
+| Finance managers decide | FIN-027 | 0:31 |
+| Chips, the card and the links | FIN-027 | 0:42 |
+| MCP: finance_failed_payment | FIN-027 | 1:35 |
+| The case from top to bottom | FIN-028 | 0:05 |
+| Evidence before a refund | FIN-028 | 0:15 |
+| Finance managers | FIN-028 | 0:29 |
+| Read each block | FIN-028 | 0:36 |
+| MCP: finance_failed_payment_events | FIN-028 | 1:33 |
+| Three ways to close a case | FIN-029 | 0:05 |
+| Every closure leaves a note | FIN-029 | 0:16 |
+| Only finance managers | FIN-029 | 0:27 |
+| Refund, Review and Not refundable | FIN-029 | 0:35 |
+| MCP: finance_failed_payment_refund_preview | FIN-029 | 1:15 |
+| Host Cancel | FIN-031 | 0:05 |
+| Why two views | FIN-031 | 0:15 |
+| Who uses them | FIN-031 | 0:29 |
+| Read a row in each view | FIN-031 | 0:38 |
+| MCP: finance_pod_cancellations | FIN-031 | 1:24 |
+| What a backout is | FIN-032 | 0:05 |
+| Why the refund waits for the spot | FIN-032 | 0:19 |
+| Who uses it | FIN-032 | 0:31 |
+| The list and the detail page | FIN-032 | 0:41 |
+| MCP: pods_backout_refund_requests_table | FIN-032 | 1:33 |
+| The three parts of a backout refund | FIN-033 | 0:05 |
+| Why split it | FIN-033 | 0:18 |
+| Only finance managers process | FIN-033 | 0:32 |
+| Deduction, parts and the Actions column | FIN-033 | 0:41 |
+| MCP: pods_process_backout_refund | FIN-033 | 1:21 |
+| What the log is | FIN-034 | 0:05 |
+| One record of money that went back | FIN-034 | 0:18 |
+| Accountants and finance staff | FIN-034 | 0:29 |
+| Read the columns | FIN-034 | 0:38 |
+| MCP: finance_user_refunds_table | FIN-034 | 1:15 |
+| What Pod Shop money looks like | FIN-035 | 0:05 |
+| Why the shop is separate | FIN-035 | 0:19 |
+| Finance and operations | FIN-035 | 0:32 |
+| Payment logs, then order refunds | FIN-035 | 0:38 |
+| MCP: finance_shop_order_refunds_table | FIN-035 | 1:23 |
+| What Ecomm money looks like | FIN-036 | 0:05 |
+| Why the pet store is its own thing | FIN-036 | 0:18 |
+| Finance staff | FIN-036 | 0:31 |
+| Payment method, then refunds | FIN-036 | 0:39 |
+| MCP: finance_shop_order_refunds_table | FIN-036 | 1:19 |
+| What Withdrawal Payments is | FIN-037 | 0:05 |
+| Why requests are grouped by pod | FIN-037 | 0:20 |
+| Finance managers decide | FIN-037 | 0:32 |
+| Role filter, pod list and detail | FIN-037 | 0:39 |
+| MCP: finance_pod_withdrawal_groups_table | FIN-037 | 1:24 |
+| The decision on a withdrawal | FIN-038 | 0:05 |
+| Why a person decides | FIN-038 | 0:18 |
+| Finance managers only | FIN-038 | 0:31 |
+| The decision dialog and its rules | FIN-038 | 0:38 |
+| MCP: finance_decide_withdrawal | FIN-038 | 1:18 |
+| Where the money is after approval | FIN-039 | 0:05 |
+| Why finance watches the status | FIN-039 | 0:17 |
+| Finance managers | FIN-039 | 0:29 |
+| Statuses and row actions | FIN-039 | 0:36 |
+| MCP: finance_retry_withdrawal_payout | FIN-039 | 1:17 |
+| What the log keeps | FIN-040 | 0:05 |
+| Why an audit log | FIN-040 | 0:16 |
+| Finance and auditors | FIN-040 | 0:26 |
+| The columns | FIN-040 | 0:34 |
+| MCP: finance_payout_audit_table | FIN-040 | 1:07 |
+| The floor for each role | FIN-041 | 0:05 |
+| Why a minimum | FIN-041 | 0:20 |
+| Finance managers | FIN-041 | 0:31 |
+| One role at a time | FIN-041 | 0:37 |
+| MCP: finance_withdrawal_minimums | FIN-041 | 1:15 |

@@ -1,0 +1,165 @@
+{
+  "id": "SUP-042",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Automation and reporting"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "One reported problem opens as a full detail page. You see the message, the reporter block, where it happened with device, app version and screen, the screenshots, and the status control.",
+  "covers": [
+    {
+      "topic": "Detail of one reported problem",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: enough context to reproduce",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it; reporter details blurred",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "Surface, app version, device, model, screen",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "Screenshots, Slack warning, status control",
+      "start": 51.3,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: pods_reported_problem, pods_set_feedback_report_status",
+      "start": 68.3,
+      "time": "1:08",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 87.3,
+  "title": "Reported Problem detail and status",
+  "description": "One reported problem opens as a full detail page. You see the message, the reporter block, where it happened with device, app version and screen, the screenshots, and the status control.",
+  "labels": [
+    "Support",
+    "reported problems",
+    "detail",
+    "status",
+    "device"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 16.4,
+      "time": "0:16",
+      "title": "Why it exists"
+    },
+    {
+      "start": 27.14,
+      "time": "0:27",
+      "title": "Who uses it"
+    },
+    {
+      "start": 36.18,
+      "time": "0:36",
+      "title": "What you can do"
+    },
+    {
+      "start": 67.97,
+      "time": "1:07",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 82.41,
+      "time": "1:22",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_reported_problem",
+      "mode": "R"
+    },
+    {
+      "name": "pods_set_feedback_report_status",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Set reported problem <id> to In review. Reason: reproducing on Android.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-042.en.1080p.mp4",
+    "SUP-042.en.720p.mp4",
+    "SUP-042.en.480p.mp4",
+    "SUP-042.en.360p.mp4",
+    "SUP-042.en.srt",
+    "SUP-042.en.vtt",
+    "SUP-042.en.transcript.txt",
+    "SUP-042.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-042.en.1080p.mp4",
+      "bytes": 10448188
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-042.en.720p.mp4",
+      "bytes": 4982461
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-042.en.480p.mp4",
+      "bytes": 2849200
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-042.en.360p.mp4",
+      "bytes": 1840495
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:12:04.490Z",
+  "playlist_dir": "G-automation-and-reporting",
+  "needs_decision": "No status was changed: it is a write that the reporter can see. The detail of an internal QA test report is read only."
+}

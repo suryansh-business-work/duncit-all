@@ -1,0 +1,17 @@
+सिर्फ़ MCP: reports और Learnings comments (moderation)
+
+Support portal में reported content की कोई screen नहीं है, इसलिए इस connector से इसे संभालने का एकमात्र तरीका MCP है। आप MCP portal में Moderation tools देखेंगे, कौन से सिर्फ़ पढ़ते हैं और कौन से काम करते हैं, और take down तथा mail के लिए आपकी confirmation क्यों चाहिए।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:19 यह क्यों है
+0:31 कौन इस्तेमाल करता है
+0:42 आप क्या कर सकते हैं
+1:15 MCP से कैसे करें
+1:36 समापन
+
+MCP tools: moderation_content_reports_table (सिर्फ़ पढ़ना), moderation_content_report (सिर्फ़ पढ़ना), moderation_content_report_stats (सिर्फ़ पढ़ना), moderation_mark_reported_content_ok (बदलाव), moderation_take_down_reported_content (बदलाव), moderation_send_content_report_mail (बदलाव)
+सैंपल प्रॉम्प्ट: "Show open content reports on Learnings videos; do not take any action."
+
+#Duncit #Support #MCP #moderation #contentreports #takedown

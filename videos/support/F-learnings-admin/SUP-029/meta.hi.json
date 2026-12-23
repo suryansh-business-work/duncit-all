@@ -1,0 +1,165 @@
+{
+  "id": "SUP-029",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "New learning dialog का बायाँ हिस्सा media के लिए है। आप देखेंगे कि Choose video बटन, उसके नीचे लिखी सीमाएँ, thumbnail picker, और ये सीमाएँ कहाँ से आती हैं।",
+  "covers": [
+    {
+      "topic": "New learning dialog, media half",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one upload path with shared limits",
+      "start": 14.3,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Choose video and the limits line",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Thumbnail picker; limits checked twice; Settings link",
+      "start": 43.4,
+      "time": "0:43",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_create_tutorial, uploads_upload_file",
+      "start": 61.8,
+      "time": "1:01",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 81.37,
+  "title": "Learning जोड़ना, part 1: video और thumbnail",
+  "description": "New learning dialog का बायाँ हिस्सा media के लिए है। आप देखेंगे कि Choose video बटन, उसके नीचे लिखी सीमाएँ, thumbnail picker, और ये सीमाएँ कहाँ से आती हैं।",
+  "labels": [
+    "Support",
+    "Learnings",
+    "add learning",
+    "video upload",
+    "thumbnail"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.99,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.25,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.01,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 61.45,
+      "time": "1:01",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 76.47,
+      "time": "1:16",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_create_tutorial",
+      "mode": "W"
+    },
+    {
+      "name": "uploads_upload_file",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Upload this video and thumbnail and create a Draft Learning with them. Ask me for title and topic.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-029.hi.1080p.mp4",
+    "SUP-029.hi.720p.mp4",
+    "SUP-029.hi.480p.mp4",
+    "SUP-029.hi.360p.mp4",
+    "SUP-029.hi.srt",
+    "SUP-029.hi.vtt",
+    "SUP-029.hi.transcript.txt",
+    "SUP-029.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-029.hi.1080p.mp4",
+      "bytes": 11307052
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-029.hi.720p.mp4",
+      "bytes": 5313559
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-029.hi.480p.mp4",
+      "bytes": 2966633
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-029.hi.360p.mp4",
+      "bytes": 1937140
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-22T23:55:15.397Z",
+  "playlist_dir": "F-learnings-admin",
+  "needs_decision": "No video or thumbnail was uploaded and nothing was saved. The dialog is opened and closed with Cancel."
+}

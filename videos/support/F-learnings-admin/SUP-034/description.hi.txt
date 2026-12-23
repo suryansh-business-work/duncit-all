@@ -1,0 +1,17 @@
+Insights, part 1: filters और KPI cards
+
+Learning insights दिखाता है कि members ने videos के साथ क्या किया। आप देखेंगे कि Learning और Days filters, जो address में बने रहते हैं, और cards के दस numbers: plays, views, members, पूरा देखा, likes, comments, saves, shares, downloads और helpful।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:28 कौन इस्तेमाल करता है
+0:31 आप क्या कर सकते हैं
+1:04 MCP से कैसे करें
+1:20 समापन
+
+MCP tools: support_tutorial_insights (सिर्फ़ पढ़ना), support_tutorial_stats (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Learnings insights from 2026-11-01 to 2026-11-28 for all videos."
+
+#Duncit #Support #Learnings #insights #KPI #filters

@@ -1,0 +1,17 @@
+Decide a withdrawal: approve, partial or reject
+
+A finance manager decides each withdrawal request: approve the full amount, approve a smaller amount with a reason, or reject it. This video shows the Decision and Review columns of a pod and explains the decision dialog and its rules. No decision was made on the live portal.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:31 Who uses it
+0:38 What you can do
+1:17 Do it with MCP
+1:35 Outro
+
+MCP tools: finance_withdrawal_review (read-only), finance_decide_withdrawal (writes)
+Sample prompt: "Approve withdrawal <id> for the requested amount. Show who it is paid to and wait for my yes."
+
+#Duncit #Finance #withdrawals #decision #approve #reject #MCP

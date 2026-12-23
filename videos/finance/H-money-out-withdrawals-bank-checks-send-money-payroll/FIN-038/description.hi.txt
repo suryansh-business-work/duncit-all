@@ -1,0 +1,17 @@
+विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट
+
+Finance manager हर विड्रॉअल request पर फ़ैसला लेता है: पूरी रकम अप्रूव, कारण के साथ कम रकम अप्रूव, या रिजेक्ट। इस वीडियो में pod के Decision और Review कॉलम दिखाए गए हैं और decision डायलॉग व उसके नियम समझाए गए हैं। लाइव पोर्टल पर कोई फ़ैसला नहीं लिया गया।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:30 कौन इस्तेमाल करता है
+0:37 आप क्या कर सकते हैं
+1:20 MCP से कैसे करें
+1:41 समापन
+
+MCP tools: finance_withdrawal_review (सिर्फ़ पढ़ना), finance_decide_withdrawal (बदलाव)
+सैंपल प्रॉम्प्ट: "Approve withdrawal <id> for the requested amount. Show who it is paid to and wait for my yes."
+
+#Duncit #Finance #withdrawals #decision #approve #reject #MCP

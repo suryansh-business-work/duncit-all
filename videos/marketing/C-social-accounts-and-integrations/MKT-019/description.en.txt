@@ -1,0 +1,17 @@
+Profile Links: Duncit's own socials on every site and app
+
+Social Accounts › Profile Links, for Super Admins and Marketing Managers: Duncit's own profile link per network, the switch that shows its icon on every website, app and portal, the hover text and the live preview.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:11 Why it exists
+0:23 Who uses it
+0:27 What you can do
+1:05 Do it with MCP
+1:23 Outro
+
+MCP tools: marketing_brand_social_link_settings (read-only), marketing_save_brand_social_links (writes)
+Sample prompt: "Show the current brand social links."
+
+#Duncit #Marketing #profilelinks #brandsocials #websitefooter #icons

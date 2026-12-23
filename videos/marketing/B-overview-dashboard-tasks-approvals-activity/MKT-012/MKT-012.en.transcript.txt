@@ -1,0 +1,21 @@
+Activity run drawer: steps, cost, retry and cancel
+MKT-012 · EN
+
+[0:05] What it is
+The run drawer is the detail panel of one run. Click any row in Activity and it slides in from the side.
+
+[0:25] Why it exists
+Why? You can see what went wrong without asking a developer for logs: each step, what it was given and what it returned.
+
+[0:35] Who uses it
+Open it after a failed or stuck run, or simply to check what an agent did.
+
+[0:41] What you can do
+At the top, the status, who started it, when, and how long it took. Then the steps, each with the tool it used and its input and output, the calls made to other services, and for AI steps the cost and tokens.
+A failed run shows its error and every retry, and a run started by another run links to its parent. The buttons at the bottom retry a failed run, cancel a running one after you confirm, or approve and reject one that waits.
+
+[1:13] Do it with MCP
+With MCP, ask: open run X, explain why it failed, and retry it once I say so. The assistant reads marketing_marketing_run. Retry uses marketing_retry_marketing_run, a write with a reason. Cancel uses marketing_cancel_marketing_run and also needs your confirmation.
+
+[1:36] Outro
+Next, Integrations: add a network app, test the connection. Thanks for watching.

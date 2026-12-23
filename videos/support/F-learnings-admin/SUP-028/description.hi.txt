@@ -1,0 +1,17 @@
+Learnings row menu: preview, link, publish
+
+हर Learnings row के आखिर के तीन dots एक छोटा menu खोलते हैं: Watch, Insights, Copy share link और Publish या Unpublish। आप देखेंगे कि हर entry क्या करती है और Draft को share क्यों नहीं किया जा सकता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:27 कौन इस्तेमाल करता है
+0:34 आप क्या कर सकते हैं
+1:02 MCP से कैसे करें
+1:20 समापन
+
+MCP tools: support_set_tutorial_status (बदलाव), support_tutorials_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Publish Learning <id>. Reason: reviewed and approved."
+
+#Duncit #Support #Learnings #publish #preview #sharelink

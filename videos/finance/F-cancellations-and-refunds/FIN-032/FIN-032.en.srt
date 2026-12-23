@@ -1,0 +1,128 @@
+1
+00:00:05,855 --> 00:00:09,518
+A backout is when a member leaves a pod
+they have paid for.
+
+2
+00:00:10,180 --> 00:00:14,892
+This page lists every backout request with
+its lifecycle status.
+
+3
+00:00:15,555 --> 00:00:18,367
+Refunds unlock once the spot is filled.
+
+4
+00:00:19,164 --> 00:00:20,601
+Why does it wait?
+
+5
+00:00:21,264 --> 00:00:24,539
+Duncit has promised the venue a number of
+guests.
+
+6
+00:00:25,202 --> 00:00:29,457
+Refunding the member before the seat is
+refilled would leave Duncit paying for an
+
+7
+00:00:29,476 --> 00:00:30,526
+empty seat.
+
+8
+00:00:31,319 --> 00:00:35,019
+Finance staff use the list to see what can
+be refunded.
+
+9
+00:00:35,694 --> 00:00:40,344
+Support staff open a row to explain to a
+member where their refund stands.
+
+10
+00:00:41,149 --> 00:00:46,016
+In the list, the Backout ID is the
+reference, Member and Pod say who and
+
+11
+00:00:46,037 --> 00:00:46,936
+where.
+
+12
+00:00:47,349 --> 00:00:52,116
+Status moves from In Process,
+to Spot Filled, or to Backout Cancelled if
+
+13
+00:00:52,137 --> 00:00:54,061
+the member changed their mind.
+
+14
+00:00:54,736 --> 00:00:59,237
+Amount is what they paid,
+and Refund status says None or Processed.
+
+15
+00:00:59,899 --> 00:01:00,937
+Open a row.
+
+16
+00:01:01,574 --> 00:01:05,474
+The pod block shows the date,
+the type, and the spots.
+
+17
+00:01:06,137 --> 00:01:08,374
+Host and Club say who ran it.
+
+18
+00:01:08,986 --> 00:01:14,274
+Backout attempts shows how many times this
+member has used up the allowed tries.
+
+19
+00:01:14,949 --> 00:01:20,011
+Then the member, and the Replacement,
+the person whose join closed this backout.
+
+20
+00:01:20,687 --> 00:01:25,792
+The Payment block, and the Refund block,
+with a deduction in percent and the refund
+
+21
+00:01:25,812 --> 00:01:26,712
+payable.
+
+22
+00:01:27,224 --> 00:01:32,337
+Last is the timeline of the whole story,
+from joined, to refund initiated.
+
+23
+00:01:33,141 --> 00:01:39,334
+The MCP way: ask Claude to list backout
+refund requests in Spot Filled status that
+
+24
+00:01:39,354 --> 00:01:40,841
+are not yet refunded.
+
+25
+00:01:41,504 --> 00:01:45,354
+It runs pods_backout_refund_requests_table
+and pods_backout_refund_request,
+
+26
+00:01:47,016 --> 00:01:48,404
+both read only.
+
+27
+00:01:50,209 --> 00:01:54,922
+Next, Backout refund breakup:
+cash, coins and earn-revoke.
+
+28
+00:01:55,609 --> 00:01:57,047
+Thanks for watching.

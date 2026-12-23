@@ -1,0 +1,17 @@
+Failed Payment Detail: the AI recommendation
+
+A failed payment case can ask AI for a recommendation: refund, do not refund, or needs review, with reasons. This video shows the case header with its chips and the Refund and Re-verify buttons, the AI recommendation card and its Get AI recommendation button, and the Relevant links. The button was never pressed, because it spends AI usage.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:31 Who uses it
+0:42 What you can do
+1:34 Do it with MCP
+1:54 Outro
+
+MCP tools: finance_failed_payment (read-only), finance_summarize_failed_payment (writes)
+Sample prompt: "Summarise failed payment <id> and give the recommendation with reasons. Only run the summary after I say yes (it costs AI usage)."
+
+#Duncit #Finance #failedpayment #AIrecommendation #refund #MCP

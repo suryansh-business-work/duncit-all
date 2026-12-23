@@ -1,0 +1,181 @@
+{
+  "id": "SUP-007",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "M",
+    "name": "MCP track (Support connector)"
+  },
+  "order": 5,
+  "language": "en",
+  "summary": "The Support portal has no screen for reported content, so MCP is the only way to handle it from this connector. You see the Moderation tools in the MCP portal, which ones only read and which ones act, and why take down and mail need your confirmation.",
+  "covers": [
+    {
+      "topic": "Moderation category on the MCP Tools page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: every decision has a reason on record",
+      "start": 19.1,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: Legal or moderation staff",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s03"
+    },
+    {
+      "topic": "Read tools versus action tools",
+      "start": 40.8,
+      "time": "0:40",
+      "seg": "s04"
+    },
+    {
+      "topic": "Take down and mail need confirmation",
+      "start": 55.2,
+      "time": "0:55",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: moderation_content_reports_table, moderation_content_report, moderation_content_report_stats, moderation_mark_reported_content_ok, moderation_take_down_reported_content, moderation_send_content_report_mail",
+      "start": 71.6,
+      "time": "1:11",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 96.13,
+  "title": "MCP only: reports and Learnings comments (moderation)",
+  "description": "The Support portal has no screen for reported content, so MCP is the only way to handle it from this connector. You see the Moderation tools in the MCP portal, which ones only read and which ones act, and why take down and mail need your confirmation.",
+  "labels": [
+    "Support",
+    "MCP",
+    "moderation",
+    "content reports",
+    "take down"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.77,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 30.82,
+      "time": "0:30",
+      "title": "Who uses it"
+    },
+    {
+      "start": 40.54,
+      "time": "0:40",
+      "title": "What you can do"
+    },
+    {
+      "start": 71.25,
+      "time": "1:11",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 91.22,
+      "time": "1:31",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "moderation_content_reports_table",
+      "mode": "R"
+    },
+    {
+      "name": "moderation_content_report",
+      "mode": "R"
+    },
+    {
+      "name": "moderation_content_report_stats",
+      "mode": "R"
+    },
+    {
+      "name": "moderation_mark_reported_content_ok",
+      "mode": "W"
+    },
+    {
+      "name": "moderation_take_down_reported_content",
+      "mode": "W"
+    },
+    {
+      "name": "moderation_send_content_report_mail",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show open content reports on Learnings videos; do not take any action.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "SUP-007.en.1080p.mp4",
+    "SUP-007.en.720p.mp4",
+    "SUP-007.en.480p.mp4",
+    "SUP-007.en.360p.mp4",
+    "SUP-007.en.srt",
+    "SUP-007.en.vtt",
+    "SUP-007.en.transcript.txt",
+    "SUP-007.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-007.en.1080p.mp4",
+      "bytes": 16412754
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-007.en.720p.mp4",
+      "bytes": 7487656
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-007.en.480p.mp4",
+      "bytes": 4050332
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-007.en.360p.mp4",
+      "bytes": 2564296
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:22:00.185Z",
+  "playlist_dir": "M-mcp-track-support-connector",
+  "needs_decision": "No report was opened, marked OK, taken down or mailed: a take down hides a member video. Access for plain Support staff to the Legal queue tools is unverified. The Moderation tools are shown on the MCP portal Tools page, read only."
+}

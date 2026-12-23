@@ -1,0 +1,171 @@
+{
+  "id": "MKT-010",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "B",
+    "name": "ओवरव्यू: डैशबोर्ड, टास्क, अप्रूवल, एक्टिविटी"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Approvals में वे runs हैं जो किसी इंसान का इंतज़ार कर रहे हैं: editor की post या agent का वह step जिसे policy के हिसाब से इंसान को जाँचना है। Manager approve करते हैं, note के साथ reject करते हैं, या changes माँगते हैं। Ad requests की अपनी queue है।",
+  "covers": [
+    {
+      "topic": "Approvals क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: editor और agent तैयार करते हैं, manager तय करता है",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: सिर्फ़ marketing managers और super admins",
+      "start": 30.3,
+      "time": "0:30",
+      "seg": "s03"
+    },
+    {
+      "topic": "Cards, runs table और Ad requests",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Approve, note के साथ reject, या changes माँगें",
+      "start": 56.8,
+      "time": "0:56",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: runs table, run, decide run (confirm)",
+      "start": 73,
+      "time": "1:13",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 105.8,
+  "title": "Approvals: run को approve, reject या changes माँगें",
+  "description": "Approvals में वे runs हैं जो किसी इंसान का इंतज़ार कर रहे हैं: editor की post या agent का वह step जिसे policy के हिसाब से इंसान को जाँचना है। Manager approve करते हैं, note के साथ reject करते हैं, या changes माँगते हैं। Ad requests की अपनी queue है।",
+  "labels": [
+    "Marketing",
+    "approvals",
+    "managers",
+    "runs",
+    "overview"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.41,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 29.99,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.28,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 72.75,
+      "time": "1:12",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 97.96,
+      "time": "1:37",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_marketing_runs_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_marketing_run",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_decide_marketing_run",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List runs waiting for approval and summarise each. Do not decide yet.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-010.hi.1080p.mp4",
+    "MKT-010.hi.720p.mp4",
+    "MKT-010.hi.480p.mp4",
+    "MKT-010.hi.360p.mp4",
+    "MKT-010.hi.srt",
+    "MKT-010.hi.vtt",
+    "MKT-010.hi.transcript.txt",
+    "MKT-010.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-010.hi.1080p.mp4",
+      "bytes": 17961766
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-010.hi.720p.mp4",
+      "bytes": 8027717
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-010.hi.480p.mp4",
+      "bytes": 4362064
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-010.hi.360p.mp4",
+      "bytes": 2785538
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [
+    "No run was waiting for approval on production, and deciding is a write: Approve, Reject and Request changes are explained, not pressed."
+  ],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:26:41.129Z",
+  "playlist_dir": "B-overview-dashboard-tasks-approvals-activity"
+}

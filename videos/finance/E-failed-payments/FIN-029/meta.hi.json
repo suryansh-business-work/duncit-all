@@ -1,0 +1,171 @@
+{
+  "id": "FIN-029",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "फेल पेमेंट"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "किसी failed payment केस का अंत तीन फ़ैसलों में से एक पर होता है: ख़रीदार को रिफंड, नोट के साथ review, या नोट के साथ not refundable मार्क करना। इस वीडियो में हर एक समझाया गया है, Refund बटन Razorpay से क्या जाँचता है और उससे पहले का preview। लाइव पोर्टल पर कोई फ़ैसले का बटन नहीं दबाया गया।",
+  "covers": [
+    {
+      "topic": "केस बंद करने के तीन तरीके",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "हर क्लोज़र पर एक नोट",
+      "start": 35,
+      "time": "0:35",
+      "seg": "s02"
+    },
+    {
+      "topic": "सिर्फ़ finance manager",
+      "start": 46.3,
+      "time": "0:46",
+      "seg": "s03"
+    },
+    {
+      "topic": "Refund, Review और Not refundable",
+      "start": 54.5,
+      "time": "0:54",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_failed_payment_refund_preview",
+      "start": 98.4,
+      "time": "1:38",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 124.47,
+  "title": "Failed Payments: रिफंड, रिव्यू और Not Refundable",
+  "description": "किसी failed payment केस का अंत तीन फ़ैसलों में से एक पर होता है: ख़रीदार को रिफंड, नोट के साथ review, या नोट के साथ not refundable मार्क करना। इस वीडियो में हर एक समझाया गया है, Refund बटन Razorpay से क्या जाँचता है और उससे पहले का preview। लाइव पोर्टल पर कोई फ़ैसले का बटन नहीं दबाया गया।",
+  "labels": [
+    "Finance",
+    "failed payment",
+    "refund",
+    "not refundable",
+    "review",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 34.75,
+      "time": "0:34",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 46.01,
+      "time": "0:46",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 54.23,
+      "time": "0:54",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 98.08,
+      "time": "1:38",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 118.73,
+      "time": "1:58",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_failed_payment_refund_preview",
+      "mode": "R"
+    },
+    {
+      "name": "finance_initiate_failed_payment_refund",
+      "mode": "W"
+    },
+    {
+      "name": "finance_review_failed_payment",
+      "mode": "W"
+    },
+    {
+      "name": "finance_mark_failed_payment_not_refundable",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Mark failed payment <id> as not refundable with the note \"no debit at bank\". Show me the note and wait for my yes.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "FIN-029.hi.1080p.mp4",
+    "FIN-029.hi.720p.mp4",
+    "FIN-029.hi.480p.mp4",
+    "FIN-029.hi.360p.mp4",
+    "FIN-029.hi.srt",
+    "FIN-029.hi.vtt",
+    "FIN-029.hi.transcript.txt",
+    "FIN-029.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-029.hi.1080p.mp4",
+      "bytes": 12265625
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-029.hi.720p.mp4",
+      "bytes": 6164295
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-029.hi.480p.mp4",
+      "bytes": 3662051
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-029.hi.360p.mp4",
+      "bytes": 2397127
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "ready after click {\"text\":\"Potluck picnic\",\"nth\":0,\"exact\":false}: page not ready after 25000 ms {\"inflight\":1,\"sk\":0,\"cp\":1,\"lp\":1,\"busy\":0,\"fonts\":\"loaded\",\"rs\":\"complete\",\"url\":\"https://finance.duncit.com/failed-payments/6b1fb0a15af455a0c7a297e7\"}",
+      "s04#1: anchor \"Re-verify\" not found in the hi narration"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "Refund, Review and Not refundable change real money or the case record, so none was pressed or opened on production. The preview, the note rules and the confirmation are explained by voice. Record on staging with a green case if they must be shown.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:15:52.436Z",
+  "playlist_dir": "E-failed-payments"
+}

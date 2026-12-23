@@ -1,0 +1,56 @@
+{
+  "id": "SUP-015",
+  "lang": "hi",
+  "duration": 96.69,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.12,
+      "text": "Open या Pending ticket के नीचे reply composer होता है। यह rich text editor है, जिसमें bold, lists और links की bar है, और attachments के लिए paperclip।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.77,
+      "end": 27.72,
+      "text": "साफ़, अच्छी तरह सजाया गया जवाब member तक app और email दोनों में पहुँचता है। Formatting से steps और links समझना आसान होता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.38,
+      "end": 35.81,
+      "text": "Queue का जवाब देने वाला agent replies लिखता है। Member उन्हें उसी thread में messages की तरह देखता है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 36.46,
+      "end": 55.21,
+      "text": "आप जवाब लिखते हैं, formatting करते हैं, ज़रूरत हो तो फ़ाइलें जोड़ते हैं, और Send दबाते हैं। Message भेजे जाने पर एक tick दिखता है, और member के देख लेने पर दो नीले ticks। लंबे thread में jump to latest बटन आपको सबसे नए message तक ले जाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 55.86,
+      "end": 73.25,
+      "text": "Ticket Resolved होने पर composer की जगह एक notice और Close बटन आता है। Closed ticket सिर्फ़ पढ़ने के लिए है, और दिखाता है कि वह closed है। यह internal test ticket closed है, इसलिए यहाँ reply नहीं लिखा जा सकता, और मैं कुछ नहीं भेजता।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 73.91,
+      "end": 90.44,
+      "text": "MCP में support ticket बातचीत पढ़ता है, और support reply to ticket जवाब भेजता है। Reply असली member तक पहुँचता है और उसमें confirm flag नहीं है, इसलिए असिस्टेंट draft दिखाता है और आपके चैट में हाँ कहने के बाद ही भेजता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 92.09,
+      "end": 94.19,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

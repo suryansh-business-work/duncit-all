@@ -1,0 +1,164 @@
+{
+  "id": "SUP-039",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "ऑटोमेशन और रिपोर्टिंग"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "Configure एक mailbox के लिए तीन चरणों वाला wizard खोलता है। यह video पहले दो चरण दिखाता है: pause switch, और ticket number placeholder, AI switch और preview वाला reply message।",
+  "covers": [
+    {
+      "topic": "Configure wizard: three steps",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: acknowledgement carries the ticket number",
+      "start": 16.9,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: Support manager; dialog is not dismissable by an outside click",
+      "start": 28,
+      "time": "0:27",
+      "seg": "s03"
+    },
+    {
+      "topic": "Step 1: pause switch; only the first message is answered",
+      "start": 38.4,
+      "time": "0:38",
+      "seg": "s04"
+    },
+    {
+      "topic": "Step 2: template, placeholders, AI switch, preview",
+      "start": 57.8,
+      "time": "0:57",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: communications_mail_automation_preview, communications_update_mail_automation_rule",
+      "start": 82.2,
+      "time": "1:22",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 104.43,
+  "title": "Mail Automation rule, part 1: mailbox और reply",
+  "description": "Configure एक mailbox के लिए तीन चरणों वाला wizard खोलता है। यह video पहले दो चरण दिखाता है: pause switch, और ticket number placeholder, AI switch और preview वाला reply message।",
+  "labels": [
+    "Support",
+    "mail automation",
+    "configure",
+    "reply template"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 16.63,
+      "time": "0:16",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 27.67,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 38.12,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 81.91,
+      "time": "1:21",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 99.52,
+      "time": "1:39",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "communications_mail_automation_preview",
+      "mode": "R"
+    },
+    {
+      "name": "communications_update_mail_automation_rule",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Preview this reply template for mailbox <id>: ... Do not save.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-039.hi.1080p.mp4",
+    "SUP-039.hi.720p.mp4",
+    "SUP-039.hi.480p.mp4",
+    "SUP-039.hi.360p.mp4",
+    "SUP-039.hi.srt",
+    "SUP-039.hi.vtt",
+    "SUP-039.hi.transcript.txt",
+    "SUP-039.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-039.hi.1080p.mp4",
+      "bytes": 13445917
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-039.hi.720p.mp4",
+      "bytes": 6241455
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-039.hi.480p.mp4",
+      "bytes": 3530257
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-039.hi.360p.mp4",
+      "bytes": 2284725
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:43:22.836Z",
+  "playlist_dir": "G-automation-and-reporting",
+  "needs_decision": "The wizard is opened on a paused production mailbox and closed with Close. Nothing was saved, and the reply preview was not run because it calls the AI model."
+}

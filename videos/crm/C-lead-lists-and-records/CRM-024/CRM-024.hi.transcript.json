@@ -1,0 +1,56 @@
+{
+  "id": "CRM-024",
+  "lang": "hi",
+  "duration": 82.3,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.85,
+      "text": "Ecomm Leads उन प्रोडक्ट सेलर्स की सूची है जिन्हें ई-कॉमर्स स्टोर जोड़ना चाहता है। ये स्टोर सेलर्स हैं, Partner Brand leads नहीं, और दोनों कभी मिलाए नहीं जाते।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.5,
+      "end": 25.4,
+      "text": "स्टोर को सेलर्स चाहिए, इसलिए उनकी pipeline की अपनी सूची है, venues और hosts से अलग।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.05,
+      "end": 30.34,
+      "text": "स्टोर ऑनबोर्डिंग के लोग, जो प्रोडक्ट सेलर्स जोड़ रहे हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 31.01,
+      "end": 46.69,
+      "text": "कॉलम हैं Seller, Quality Score, Devices, Last activity, Brand, ईमेल, शहर, status, priority, असाइनी और follow-up। Brand सेलर का ब्रांड नाम है। हर कॉलम में फ़िल्टर आइकन है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.35,
+      "end": 61.14,
+      "text": "Manage Services सर्विस कैटलॉग बदलता है, और New Ecomm Lead सेलर जोड़ता है। यहाँ AI fill या Excel नहीं है। अभी सूची ख़ाली है, इसलिए लिखा है: No ecomm leads yet।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 61.8,
+      "end": 75.03,
+      "text": "MCP से Mumbai की ब्रांड-वार ecomm leads माँगिए। असिस्टेंट crm_ecomm_leads_table से सूची पढ़ता है और crm_ecomm_lead से एक खोलता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.7,
+      "end": 81.4,
+      "text": "अगले वीडियो में ecomm lead कैसे जोड़ें। धन्यवाद।"
+    }
+  ]
+}

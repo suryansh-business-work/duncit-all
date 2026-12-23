@@ -1,0 +1,17 @@
+Replying to a ticket: editor and attachments
+
+The reply box at the bottom of an open ticket is a rich text editor with attachments. You see how a reply is written and sent, what the Sent and Seen ticks mean, and what the page shows once a ticket is resolved or closed.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:26 Who uses it
+0:34 What you can do
+1:09 Do it with MCP
+1:27 Outro
+
+MCP tools: support_ticket (read-only), support_reply_to_ticket (writes)
+Sample prompt: "Draft a reply to ticket <id> and show it to me. Send only after I say yes."
+
+#Duncit #Support #tickets #reply #editor #attachments

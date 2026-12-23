@@ -1,0 +1,17 @@
+Social Intelligence: public profile की जानकारी
+
+Social Accounts › Social Intelligence: किसी public Instagram business या creator profile को look up करना, जिन accounts से यह पढ़ता है उनकी connection health, requests और budget के साथ, और posts read, reuse window, hourly cap और engagement flag की settings।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:16 यह क्यों है
+0:29 कौन इस्तेमाल करता है
+0:35 आप क्या कर सकते हैं
+1:20 MCP से कैसे करें
+1:43 समापन
+
+MCP tools: get_social_profile_intelligence (सिर्फ़ पढ़ना), marketing_marketing_social_intel_health (सिर्फ़ पढ़ना), marketing_marketing_social_intel_settings (सिर्फ़ पढ़ना), marketing_save_marketing_social_intel_settings (बदलाव)
+सैंपल प्रॉम्प्ट: "Research a public business handle: recent posts, events, engagement."
+
+#Duncit #Marketing #socialintelligence #Instagram #profileresearch #businessdiscovery

@@ -1,0 +1,165 @@
+{
+  "id": "SUP-036",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 10,
+  "language": "en",
+  "summary": "The left side of Learning settings holds the rules every upload must follow. You see where videos are kept, the size limit, the allowed formats, the length range, and the three switches for vertical video, thumbnail and description.",
+  "covers": [
+    {
+      "topic": "Storage and Validations cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one set of limits, set here",
+      "start": 19.2,
+      "time": "0:19",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+    },
+    {
+      "topic": "Storage: Automatic, VPS, ImageKit",
+      "start": 36.2,
+      "time": "0:36",
+      "seg": "s04"
+    },
+    {
+      "topic": "Size, formats, length range, three requirement switches",
+      "start": 53.7,
+      "time": "0:53",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings",
+      "start": 74.1,
+      "time": "1:14",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 95.27,
+  "title": "Learnings Settings, part 1: storage and upload rules",
+  "description": "The left side of Learning settings holds the rules every upload must follow. You see where videos are kept, the size limit, the allowed formats, the length range, and the three switches for vertical video, thumbnail and description.",
+  "labels": [
+    "Support",
+    "Learnings",
+    "settings",
+    "storage",
+    "upload rules"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 18.86,
+      "time": "0:18",
+      "title": "Why it exists"
+    },
+    {
+      "start": 28.88,
+      "time": "0:28",
+      "title": "Who uses it"
+    },
+    {
+      "start": 35.89,
+      "time": "0:35",
+      "title": "What you can do"
+    },
+    {
+      "start": 73.79,
+      "time": "1:13",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 90.38,
+      "time": "1:30",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_tutorial_settings",
+      "mode": "R"
+    },
+    {
+      "name": "support_update_tutorial_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the Learnings upload rules. Do not change them.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-036.en.1080p.mp4",
+    "SUP-036.en.720p.mp4",
+    "SUP-036.en.480p.mp4",
+    "SUP-036.en.360p.mp4",
+    "SUP-036.en.srt",
+    "SUP-036.en.vtt",
+    "SUP-036.en.transcript.txt",
+    "SUP-036.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-036.en.1080p.mp4",
+      "bytes": 19694426
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-036.en.720p.mp4",
+      "bytes": 8483275
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-036.en.480p.mp4",
+      "bytes": 4519887
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-036.en.360p.mp4",
+      "bytes": 2802228
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:10:04.848Z",
+  "playlist_dir": "F-learnings-admin",
+  "needs_decision": "Nothing was changed or saved: the rules apply to every future upload. The Save button stays disabled throughout."
+}

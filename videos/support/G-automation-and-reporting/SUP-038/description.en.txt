@@ -1,0 +1,17 @@
+Mail Automation: mailboxes and recent threads
+
+Mail Automation turns an email that arrives in a connected mailbox into a ticket, with an acknowledgement. You see the mailbox table with its state, queue and promised time, and the Recently answered list with the reply status of each thread.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:19 Why it exists
+0:27 Who uses it
+0:35 What you can do
+1:09 Do it with MCP
+1:25 Outro
+
+MCP tools: communications_mail_automation_accounts (read-only), communications_mail_automation_threads (read-only)
+Sample prompt: "List mailboxes and the last 20 threads with reply status."
+
+#Duncit #Support #mailautomation #mailbox #tickets #threads

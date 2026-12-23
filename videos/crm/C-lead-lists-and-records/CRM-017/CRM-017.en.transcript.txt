@@ -1,0 +1,22 @@
+Add a venue lead (2/2): Availability to Tracking
+CRM-017 · EN
+
+[0:05] What it is
+These are the other eleven sections of the venue form, from Availability to Internal Lead Tracking. Most are optional, so fill what you know.
+
+[0:16] Why it exists
+Commercial terms and ownership are captured at the start, so nobody has to ask the venue again.
+
+[0:22] Who uses it
+Sales finishing a venue record before the first call.
+
+[0:27] What you can do
+Availability holds the days, time slots and booking notice. Commercial holds the pricing model, expected charges and security deposit. Amenities lists what the venue offers.
+Media takes the brochure, a logo and images. Website and Social hold the links. Services Offered tags what the venue can do.
+Linked Host Leads connects hosts to this venue. Logo and Tags, and Custom Fields, are for extras. Internal Lead Tracking holds status, priority, source and the owner. Create saves; Create and Continue saves and stays on the lead.
+
+[1:13] Do it with MCP
+With MCP, ask which extra fields a venue lead can have. The assistant reads them with crm_crm_dynamic_fields. Creating the lead uses crm_create_venue_lead, which needs the same required fields as the form.
+
+[1:31] Outro
+Next, Create and Continue, Cancel, the duplicate check and delete. Thanks for watching.

@@ -1,0 +1,165 @@
+{
+  "id": "SUP-036",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Learnings admin"
+  },
+  "order": 10,
+  "language": "hi",
+  "summary": "Learning settings का बायाँ हिस्सा वे नियम रखता है जिनका हर upload को पालन करना है। आप देखेंगे कि videos कहाँ रखे जाते हैं, size की सीमा, allowed formats, length की range, और vertical video, thumbnail तथा description के तीन switches।",
+  "covers": [
+    {
+      "topic": "Storage and Validations cards",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one set of limits, set here",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 32.5,
+      "time": "0:32",
+      "seg": "s03"
+    },
+    {
+      "topic": "Storage: Automatic, VPS, ImageKit",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s04"
+    },
+    {
+      "topic": "Size, formats, length range, three requirement switches",
+      "start": 57.2,
+      "time": "0:57",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: support_tutorial_settings, support_update_tutorial_settings",
+      "start": 77.9,
+      "time": "1:17",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 99.8,
+  "title": "Learnings Settings, part 1: storage और upload rules",
+  "description": "Learning settings का बायाँ हिस्सा वे नियम रखता है जिनका हर upload को पालन करना है। आप देखेंगे कि videos कहाँ रखे जाते हैं, size की सीमा, allowed formats, length की range, और vertical video, thumbnail तथा description के तीन switches।",
+  "labels": [
+    "Support",
+    "Learnings",
+    "settings",
+    "storage",
+    "upload rules"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 19.87,
+      "time": "0:19",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 32.23,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 39.52,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 77.63,
+      "time": "1:17",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 94.89,
+      "time": "1:34",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "support_tutorial_settings",
+      "mode": "R"
+    },
+    {
+      "name": "support_update_tutorial_settings",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the Learnings upload rules. Do not change them.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "SUP-036.hi.1080p.mp4",
+    "SUP-036.hi.720p.mp4",
+    "SUP-036.hi.480p.mp4",
+    "SUP-036.hi.360p.mp4",
+    "SUP-036.hi.srt",
+    "SUP-036.hi.vtt",
+    "SUP-036.hi.transcript.txt",
+    "SUP-036.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-036.hi.1080p.mp4",
+      "bytes": 19965591
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-036.hi.720p.mp4",
+      "bytes": 8703578
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-036.hi.480p.mp4",
+      "bytes": 4649734
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-036.hi.360p.mp4",
+      "bytes": 2884568
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T01:11:56.839Z",
+  "playlist_dir": "F-learnings-admin",
+  "needs_decision": "Nothing was changed or saved: the rules apply to every future upload. The Save button stays disabled throughout."
+}

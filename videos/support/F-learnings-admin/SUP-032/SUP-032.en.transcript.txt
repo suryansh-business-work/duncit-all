@@ -1,0 +1,21 @@
+Edit and delete a Learning
+SUP-032 · EN
+
+[0:05] What it is
+Every row in the Learnings table can be changed or removed. The row menu and the icons at the end of the row lead to Edit and Delete.
+
+[0:15] Why it exists
+A title has a typo, a thumbnail is dull, or a video is out of date. Editing fixes it without making a new video.
+
+[0:24] Who uses it
+The Support manager does it. A video that nobody should see any more is retired.
+
+[0:32] What you can do
+Edit opens the same dialog as New learning, filled with the saved values. You can change the title, the topic, the status, the order and the thumbnail. The length limits are not checked again for a video that is already saved.
+Delete asks for a confirmation, because the video disappears for every member. If you are not sure, change the status back to Draft instead. I do not change or delete anything here.
+
+[1:02] Do it with MCP
+With MCP, support update tutorial renames or edits a Learning, and support delete tutorial removes one. Delete is destructive, so it also needs your confirmation, and the assistant asks you first.
+
+[1:19] Outro
+Thanks for watching.

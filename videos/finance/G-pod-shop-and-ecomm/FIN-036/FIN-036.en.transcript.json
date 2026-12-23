@@ -1,0 +1,49 @@
+{
+  "id": "FIN-036",
+  "lang": "en",
+  "duration": 106.57,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.52,
+      "text": "This is the Ecomm pet store payment log. It lists payments taken by the pet store, Cash on Delivery included. Pod Shop payments are never listed here."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.18,
+      "end": 30.52,
+      "text": "Why separate? The pet store is its own product, with its own orders and its own refund rules. Its money must never be mixed with the Pod Shop, or with Partner Brand."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 31.18,
+      "end": 38.41,
+      "text": "Finance staff use it to reconcile pet store sales, and to see which refunds still need a manual payment."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 39.06,
+      "end": 79.15,
+      "text": "The cards and columns work as in the other payment logs. The new column is Payment method, which says Prepaid or Cash on Delivery. A prepaid order has a Razorpay payment. A Cash on Delivery order is collected at the door. Now Order Refunds. One row per pet store refund, a cancelled order or a returned one. Here is the difference from the Pod Shop. Pet store refunds are not sent to Razorpay. Finance pays the amount back to the original payment method, so the card Manual payout needed shows the money that is waiting for you."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 79.81,
+      "end": 98.45,
+      "text": "The MCP way: ask Claude for Ecomm prepaid orders refunded this week, and tell it not to include Partner Brand orders. It uses finance_shop_payments_table and finance_shop_order_refunds_table, read only. Partner Brand is a separate product."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 100.11,
+      "end": 105.67,
+      "text": "Next, Withdrawal Payments: pods and roles. Thanks for watching."
+    }
+  ]
+}

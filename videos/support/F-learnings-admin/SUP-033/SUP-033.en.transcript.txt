@@ -1,0 +1,21 @@
+Learnings Topics
+SUP-033 · EN
+
+[0:05] What it is
+Learning topics is a short list: for example Earn with Duncit, and App demos. Each topic has a name, a key, an order, and a status, Active or Hidden.
+
+[0:18] Why it exists
+A short topic list makes the library easy to browse. Members pick a topic and see only the videos that fit it.
+
+[0:27] Who uses it
+The Support manager keeps the list. Reading it is open to the team.
+
+[0:32] What you can do
+New topic asks for a name and a key. The key uses lowercase letters, numbers and hyphens, like joining-pods. Order sets the position, and Show to members decides if members see the topic.
+The pencil edits a topic and the bin deletes it. A topic that still has learnings cannot be deleted, so move or remove those videos first. I change nothing here.
+
+[1:00] Do it with MCP
+With MCP, support tutorial topics table lists the topics, and create and update add or change one. Delete is destructive, so it needs your confirmation as well as a reason.
+
+[1:15] Outro
+Thanks for watching.

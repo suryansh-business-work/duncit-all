@@ -1,0 +1,165 @@
+{
+  "id": "MKT-019",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "C",
+    "name": "Social accounts and integrations"
+  },
+  "order": 7,
+  "language": "en",
+  "summary": "Social Accounts › Profile Links, for Super Admins and Marketing Managers: Duncit's own profile link per network, the switch that shows its icon on every website, app and portal, the hover text and the live preview.",
+  "covers": [
+    {
+      "topic": "What Profile Links is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one edit updates every site and app",
+      "start": 11.7,
+      "time": "0:11",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: the brand owner",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Show switch, link and hover text",
+      "start": 28.2,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Preview, more networks and Save",
+      "start": 46.4,
+      "time": "0:46",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: read and save brand social links",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 91.13,
+  "title": "Profile Links: Duncit's own socials on every site and app",
+  "description": "Social Accounts › Profile Links, for Super Admins and Marketing Managers: Duncit's own profile link per network, the switch that shows its icon on every website, app and portal, the hover text and the live preview.",
+  "labels": [
+    "Marketing",
+    "profile links",
+    "brand socials",
+    "website footer",
+    "icons"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 11.42,
+      "time": "0:11",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.31,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.91,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 65.65,
+      "time": "1:05",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 83.49,
+      "time": "1:23",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_brand_social_link_settings",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_save_brand_social_links",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the current brand social links.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-019.en.1080p.mp4",
+    "MKT-019.en.720p.mp4",
+    "MKT-019.en.480p.mp4",
+    "MKT-019.en.360p.mp4",
+    "MKT-019.en.srt",
+    "MKT-019.en.vtt",
+    "MKT-019.en.transcript.txt",
+    "MKT-019.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-019.en.1080p.mp4",
+      "bytes": 18495847
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-019.en.720p.mp4",
+      "bytes": 8175714
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-019.en.480p.mp4",
+      "bytes": 4266442
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-019.en.360p.mp4",
+      "bytes": 2661204
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T02:29:29.980Z",
+  "playlist_dir": "C-social-accounts-and-integrations"
+}

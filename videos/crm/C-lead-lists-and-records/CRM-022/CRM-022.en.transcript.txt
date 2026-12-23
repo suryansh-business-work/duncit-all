@@ -1,0 +1,21 @@
+Host Leads list and toolbar
+CRM-022 · EN
+
+[0:05] What it is
+Host Leads is the list of people and groups who could run events on Duncit. It looks like Venue Leads, with a Type column in place of the venue details.
+
+[0:16] Why it exists
+Hosts are the supply side. They run the pods and events, so onboarding keeps their pipeline in its own list.
+
+[0:25] Who uses it
+Onboarding and sales working host leads.
+
+[0:28] What you can do
+The columns are Host, Quality Score, Devices, Last activity, Type, email, city, status, priority and the follow-up date. Type tells you if the host is a person, an organisation or a community. Use its filter to narrow the list.
+The toolbar has Manage Services, Fill with AI, Template, Import and Export, then Nearby leads, Recalculate scores and New Host Lead. We only point at them here, and each gets its own video.
+
+[1:02] Do it with MCP
+With MCP, ask for your host leads in Delhi that are not yet contacted. The assistant reads the list with crm_host_leads and opens one lead with crm_host_lead. Both only read.
+
+[1:18] Outro
+Next, how to add a host lead. Thanks for watching.

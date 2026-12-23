@@ -59,3 +59,4 @@ Rule: every new row in this file and in `SUGGESTIONS.md` also gets a case on the
 | MKT-B04 | QA-41 |
 | B-012 | QA-47 |
 | MKT-B05 | QA-50 |
+| FIN-B08 | QA-51 |

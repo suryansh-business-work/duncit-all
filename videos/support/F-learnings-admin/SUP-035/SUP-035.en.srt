@@ -1,0 +1,82 @@
+1
+00:00:05,855 --> 00:00:10,317
+The Day by day chart shows one bar for
+each day in the range you picked.
+
+2
+00:00:10,980 --> 00:00:15,705
+The Figure box on its right chooses what
+the bars count, such as views.
+
+3
+00:00:16,496 --> 00:00:18,771
+A trend shows more than a total.
+
+4
+00:00:19,434 --> 00:00:23,989
+You see the days when a new video was
+released, and whether interest holds or
+
+5
+00:00:24,008 --> 00:00:24,908
+fades.
+
+6
+00:00:25,561 --> 00:00:31,199
+The Support manager uses it weekly,
+to decide what to record or retire next.
+
+7
+00:00:31,993 --> 00:00:34,431
+Scroll down to the By learning table.
+
+8
+00:00:35,093 --> 00:00:39,011
+It has one row per video,
+with plays, views, likes,
+
+9
+00:00:39,031 --> 00:00:43,193
+comments, saves, shares,
+downloads and the helpful vote.
+
+10
+00:00:43,868 --> 00:00:47,606
+Search finds a title, and each column can
+be sorted.
+
+11
+00:00:48,401 --> 00:00:53,481
+Further down, two cards break the same
+numbers down by topic and by language,
+
+12
+00:00:53,501 --> 00:00:57,981
+so you can see, for example,
+whether Hindi videos get more views than
+
+13
+00:00:58,001 --> 00:00:59,226
+English ones.
+
+14
+00:01:00,030 --> 00:01:04,567
+With MCP, ask which language and topic get
+the most views.
+
+15
+00:01:05,242 --> 00:01:10,173
+Support tutorial insights gives the
+breakdowns and support tutorials table
+
+16
+00:01:10,193 --> 00:01:11,292
+gives the rows.
+
+17
+00:01:11,955 --> 00:01:13,405
+Both only read.
+
+18
+00:01:15,214 --> 00:01:16,652
+Thanks for watching.

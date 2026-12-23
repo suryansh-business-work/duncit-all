@@ -1,0 +1,56 @@
+{
+  "id": "SUP-030",
+  "lang": "en",
+  "duration": 89.05,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 16.77,
+      "text": "The right half of the dialog is Details: a title, a description, a topic, a language, a status, an order, and the app pages where the video should appear."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 17.42,
+      "end": 27.82,
+      "text": "A clear title, the right topic and a sensible order make the video easy to find. The language lets each member see the videos in their own language."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.48,
+      "end": 32.33,
+      "text": "The Support manager fills it in after choosing the media."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.99,
+      "end": 48.5,
+      "text": "The title has a limit of one hundred and twenty characters, and the description of a thousand. The settings can make the description required. The Topic list comes from the Topics page, and when none exist there is a link to create one."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 49.16,
+      "end": 68.53,
+      "text": "Language is English or Hindi. Status is Draft or Published, and Draft is the safe start. A lower order number shows first. Show on app pages lists the video on the Duncit apps page. Save creates it, and I close with Cancel instead."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 69.18,
+      "end": 82.78,
+      "text": "With MCP, support tutorial topics lists the topics, and support create tutorial saves the Learning with the same limits as the form. It starts as a Draft, and anything missing is asked back."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84.45,
+      "end": 86.03,
+      "text": "Thanks for watching."
+    }
+  ]
+}

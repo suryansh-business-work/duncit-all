@@ -1,6 +1,6 @@
 {
  "portal": "finance",
- "recorded": 16,
+ "recorded": 36,
  "planned": 64,
  "playlists": [
   {
@@ -24,31 +24,31 @@
   {
    "letter": "D",
    "name": "Payments",
-   "recorded": 3,
+   "recorded": 8,
    "planned": 8
   },
   {
    "letter": "E",
    "name": "Failed payments",
-   "recorded": 0,
+   "recorded": 4,
    "planned": 4
   },
   {
    "letter": "F",
    "name": "Cancellations and refunds",
-   "recorded": 0,
+   "recorded": 4,
    "planned": 5
   },
   {
    "letter": "G",
    "name": "Pod Shop and Ecomm",
-   "recorded": 0,
+   "recorded": 2,
    "planned": 2
   },
   {
    "letter": "H",
    "name": "Money Out (withdrawals, bank checks, send money, payroll)",
-   "recorded": 0,
+   "recorded": 5,
    "planned": 11
   },
   {
@@ -3060,6 +3060,197 @@
    }
   },
   {
+   "id": "FIN-020",
+   "playlist": "D",
+   "order": 3,
+   "path": "D-payments/FIN-020",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Refund a payment from Payment Logs",
+    "hi": "Payment Logs से पेमेंट रिफंड करें"
+   },
+   "duration_seconds": {
+    "en": 94.37,
+    "hi": 102.33
+   },
+   "summary": {
+    "en": "A finance manager can refund a successful payment from Payment Logs. This video explains where the Refund action appears, why it is limited to successful payments, the optional reason and the confirmation. The Refund action was never pressed on the live portal, because it returns real money.",
+    "hi": "Finance manager Payment Logs से successful पेमेंट रिफंड कर सकता है। इस वीडियो में समझाया गया है कि Refund एक्शन कहाँ दिखता है, वह सिर्फ़ successful पेमेंट तक सीमित क्यों है, वैकल्पिक reason और कन्फर्मेशन क्या है। लाइव पोर्टल पर Refund एक्शन कभी नहीं दबाया गया, क्योंकि उससे असली पैसा लौटता है।"
+   },
+   "tags": [
+    "Finance",
+    "refund",
+    "payment logs",
+    "razorpay",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_refund_payment",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.87,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.59,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.99,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 68.99,
+      "time": "1:08",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 86.74,
+      "time": "1:26",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.44,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.3,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.4,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.36,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 94.84,
+      "time": "1:34",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The Refund action",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a refund goes through the system",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Only finance managers",
+      "start": 27.9,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Where it shows and what it asks",
+      "start": 36.3,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_refund_payment",
+      "start": 69.3,
+      "time": "1:09",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Refund एक्शन",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "रिफंड सिस्टम से क्यों",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "सिर्फ़ finance manager",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "यह कहाँ दिखता है और क्या पूछता है",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_refund_payment",
+      "start": 74.7,
+      "time": "1:14",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "FIN-021",
    "playlist": "D",
    "order": 4,
@@ -3236,6 +3427,3710 @@
       "topic": "MCP: finance_payment_detail",
       "start": 91.8,
       "time": "1:31",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-022",
+   "playlist": "D",
+   "order": 5,
+   "path": "D-payments/FIN-022",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payment Detail: steps, artifacts and retry",
+    "hi": "Payment Detail: स्टेप, आर्टिफैक्ट और रिट्राई"
+   },
+   "duration_seconds": {
+    "en": 118.3,
+    "hi": 126.07
+   },
+   "summary": {
+    "en": "After the money arrives, the system runs steps: record the payment, issue the invoice, count the coupon, spend coins, send the receipt. This video shows the artifacts table, the Pod, Products and Gift card tabs, the pipeline steps timeline and how a failed step could be retried. No step needed a retry on this payment and nothing was retried.",
+    "hi": "पैसा आने के बाद सिस्टम कुछ steps चलाता है: पेमेंट रिकॉर्ड करना, इनवॉइस बनाना, कूपन गिनना, कॉइन ख़र्च करना, रसीद भेजना। इस वीडियो में artifacts टेबल, Pod, Products और Gift card टैब, pipeline steps टाइमलाइन और failed step को retry करने का तरीका दिखाया गया है। इस पेमेंट में किसी step को retry की ज़रूरत नहीं थी और कुछ retry नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "payment detail",
+    "pipeline steps",
+    "retry",
+    "artifacts",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payment_detail",
+     "mode": "R"
+    },
+    {
+     "name": "finance_retry_payment_steps",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.05,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.76,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.67,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 91.78,
+      "time": "1:31",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 110.35,
+      "time": "1:50",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.02,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 31.32,
+      "time": "0:31",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40.44,
+      "time": "0:40",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 97.61,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 118.42,
+      "time": "1:58",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The steps after the money arrives",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Find the broken step without engineers",
+      "start": 18.3,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who repairs steps",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Artifacts, tabs and the timeline",
+      "start": 38,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_detail",
+      "start": 92.1,
+      "time": "1:32",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "पैसा आने के बाद के steps",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "बिना इंजीनियर के टूटा step ढूँढें",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "steps कौन ठीक करता है",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Artifacts, टैब और टाइमलाइन",
+      "start": 40.7,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_detail",
+      "start": 97.9,
+      "time": "1:37",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-023",
+   "playlist": "D",
+   "order": 6,
+   "path": "D-payments/FIN-023",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payment Detail: the refund section and Refund to Source",
+    "hi": "Payment Detail: रिफंड सेक्शन और Refund to Source"
+   },
+   "duration_seconds": {
+    "en": 103.33,
+    "hi": 110.9
+   },
+   "summary": {
+    "en": "The Refund section of the payment detail lists every refund attached to the payment, by kind, with colour that says whether money is still owed. This video opens a completed coin refund and a Pod Shop refund, explains the states and the Refund to source dialog. The Refund to source action never appeared on this fully refunded payment and nothing was sent.",
+    "hi": "Payment Detail का Refund सेक्शन पेमेंट से जुड़े हर रिफंड को kind के हिसाब से दिखाता है, और रंग बताता है कि पैसा अभी बाकी है या नहीं। इस वीडियो में पूरा हो चुका coin रिफंड और Pod Shop रिफंड खोला गया है, और states व Refund to source डायलॉग समझाया गया है। इस पूरी तरह refund हो चुके पेमेंट पर Refund to source एक्शन आया ही नहीं और कुछ भेजा नहीं गया।"
+   },
+   "tags": [
+    "Finance",
+    "refund",
+    "refund to source",
+    "payment detail",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payment_detail",
+     "mode": "R"
+    },
+    {
+     "name": "finance_refund_payment_to_source",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.24,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.33,
+      "time": "0:25",
+      "title": "Who uses it"
+     },
+     {
+      "start": 31.57,
+      "time": "0:31",
+      "title": "What you can do"
+     },
+     {
+      "start": 78.93,
+      "time": "1:18",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 98.12,
+      "time": "1:38",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.96,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.51,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 33.3,
+      "time": "0:33",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 83.76,
+      "time": "1:23",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 105.87,
+      "time": "1:45",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Every refund on the payment",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "See the state before sending money back",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 25.6,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Open the kinds and read the colours",
+      "start": 31.9,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_refund_payment_to_source",
+      "start": 79.2,
+      "time": "1:19",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "पेमेंट पर हर रिफंड",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पैसा लौटाने से पहले state देखें",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "kinds खोलें और रंग पढ़ें",
+      "start": 33.6,
+      "time": "0:33",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_refund_payment_to_source",
+      "start": 84.1,
+      "time": "1:24",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-024",
+   "playlist": "D",
+   "order": 7,
+   "path": "D-payments/FIN-024",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Round Offs",
+    "hi": "Round Offs"
+   },
+   "duration_seconds": {
+    "en": 103.33,
+    "hi": 101.3
+   },
+   "summary": {
+    "en": "Every bill is rounded up to the next whole rupee before coins are applied. The Round Offs page lists each payment that rounding added something to, with three totals: payments rounded, round off added and round off collected. This video explains the totals, the columns and the Source column. Customer details are blurred.",
+    "hi": "हर बिल कॉइन लगने से पहले अगले पूरे रुपये तक राउंड-अप किया जाता है। Round Offs पेज उन सभी पेमेंट की लिस्ट है जिनमें राउंडिंग ने कुछ जोड़ा, और तीन टोटल के साथ: payments rounded, round off added और round off collected। इस वीडियो में टोटल, कॉलम और Source कॉलम समझाए गए हैं। कस्टमर की जानकारी ब्लर है।"
+   },
+   "tags": [
+    "Finance",
+    "round off",
+    "payments",
+    "accounting",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payment_round_offs_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.12,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.25,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.33,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 81.09,
+      "time": "1:21",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 95.82,
+      "time": "1:35",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.24,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28,
+      "time": "0:28",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.04,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 77.45,
+      "time": "1:17",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 93.72,
+      "time": "1:33",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Round Offs is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why track a few paise",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "The three totals and the table",
+      "start": 38.6,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_round_offs_table",
+      "start": 81.4,
+      "time": "1:21",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Round Offs क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "कुछ पैसे का हिसाब क्यों",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "इसे कौन इस्तेमाल करता है",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "तीन टोटल और टेबल",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_round_offs_table",
+      "start": 77.8,
+      "time": "1:17",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-025",
+   "playlist": "D",
+   "order": 8,
+   "path": "D-payments/FIN-025",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payment Trace: find any payment by ID",
+    "hi": "Payment Trace: किसी भी ID से पेमेंट ढूँढें"
+   },
+   "duration_seconds": {
+    "en": 94.73,
+    "hi": 99.6
+   },
+   "summary": {
+    "en": "Payment Trace follows one reference across the whole system. Paste a Duncit reference, an invoice number, or a Razorpay payment, order or refund ID, and it shows every payment the ID belongs to and every log it appears in. This video explains what to paste, the exact-match rule and how to read the result. All IDs and buyer details are blurred.",
+    "hi": "Payment Trace एक रेफ़रेंस को पूरे सिस्टम में फ़ॉलो करता है। Duncit रेफ़रेंस, इनवॉइस नंबर या Razorpay का payment, order या refund ID पेस्ट कीजिए, और यह दिखाता है कि वह ID किन पेमेंट का है और किन लॉग में आती है। इस वीडियो में समझाया गया है कि क्या पेस्ट करें, exact-match नियम क्या है और नतीजा कैसे पढ़ें। सभी ID और ख़रीदार की जानकारी ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "payment trace",
+    "search",
+    "razorpay id",
+    "support",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payment_trace",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.37,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.76,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 34.66,
+      "time": "0:34",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.07,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 87.65,
+      "time": "1:27",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.6,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.46,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36.34,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.4,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 92.86,
+      "time": "1:32",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Payment Trace is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why one search for every ID",
+      "start": 13.7,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Paste an ID and read the result",
+      "start": 35,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_trace",
+      "start": 72.4,
+      "time": "1:12",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Payment Trace क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "हर ID के लिए एक ही सर्च",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "इसे कौन इस्तेमाल करता है",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "ID पेस्ट करें और नतीजा पढ़ें",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payment_trace",
+      "start": 75.7,
+      "time": "1:15",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-026",
+   "playlist": "E",
+   "order": 1,
+   "path": "E-failed-payments/FIN-026",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Failed Payments: the queue and row colours",
+    "hi": "Failed Payments: क्यू और रो के रंग"
+   },
+   "duration_seconds": {
+    "en": 110.23,
+    "hi": 116.23
+   },
+   "summary": {
+    "en": "Failed Payments lists every Razorpay checkout that did not end in a booking, so a buyer who paid and got nothing can be found and answered. This video explains the columns (Reported, User, Checkout, Pod, Amount, Razorpay IDs, Error, Attempts, Claims, Verification, Review, Refund, Resolution, Ticket), the green and yellow row colours and how to open a case. Names and phone numbers are blurred.",
+    "hi": "Failed Payments उन सभी Razorpay चेकआउट की लिस्ट है जो बुकिंग में नहीं बदले, ताकि जिस ख़रीदार ने पैसे दिए और कुछ नहीं मिला उसे ढूँढकर जवाब दिया जा सके। इस वीडियो में कॉलम (Reported, User, Checkout, Pod, Amount, Razorpay IDs, Error, Attempts, Claims, Verification, Review, Refund, Resolution, Ticket), हरी और पीली पंक्तियों के रंग और केस खोलना समझाया गया है। नाम और फ़ोन नंबर ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "failed payments",
+    "razorpay",
+    "refund",
+    "queue",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_failed_payments_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.18,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.04,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.94,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 87.85,
+      "time": "1:27",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 102.38,
+      "time": "1:42",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.12,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.71,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36.91,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 93.06,
+      "time": "1:33",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 109.32,
+      "time": "1:49",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Failed Payments is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why finance hunts these",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who works the queue",
+      "start": 27.3,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns and row colours",
+      "start": 36.2,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_failed_payments_table",
+      "start": 88.2,
+      "time": "1:28",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Failed Payments क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Finance इन्हें क्यों ढूँढता है",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "क्यू पर कौन काम करता है",
+      "start": 28,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "कॉलम और पंक्तियों के रंग",
+      "start": 37.2,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_failed_payments_table",
+      "start": 93.4,
+      "time": "1:33",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-027",
+   "playlist": "E",
+   "order": 2,
+   "path": "E-failed-payments/FIN-027",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Failed Payment Detail: the AI recommendation",
+    "hi": "Failed Payment Detail: AI सिफ़ारिश"
+   },
+   "duration_seconds": {
+    "en": 123.43,
+    "hi": 127.3
+   },
+   "summary": {
+    "en": "A failed payment case can ask AI for a recommendation: refund, do not refund, or needs review, with reasons. This video shows the case header with its chips and the Refund and Re-verify buttons, the AI recommendation card and its Get AI recommendation button, and the Relevant links. The button was never pressed, because it spends AI usage.",
+    "hi": "किसी failed payment केस के लिए AI से सिफ़ारिश माँगी जा सकती है: रिफंड करें, रिफंड न करें, या review चाहिए, कारणों के साथ। इस वीडियो में chips वाला केस हेडर, Refund और Re-verify बटन, AI recommendation कार्ड और उसका Get AI recommendation बटन, और Relevant links दिखाए गए हैं। बटन कभी दबाया नहीं गया, क्योंकि इससे AI usage ख़र्च होता है।"
+   },
+   "tags": [
+    "Finance",
+    "failed payment",
+    "AI recommendation",
+    "refund",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_failed_payment",
+     "mode": "R"
+    },
+    {
+     "name": "finance_summarize_failed_payment",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.31,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.61,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 42.35,
+      "time": "0:42",
+      "title": "What you can do"
+     },
+     {
+      "start": 94.72,
+      "time": "1:34",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 114.8,
+      "time": "1:54",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.5,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.8,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 42.67,
+      "time": "0:42",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 97.98,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 118.87,
+      "time": "1:58",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The case page and the AI card",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "A fast first opinion",
+      "start": 19.6,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers decide",
+      "start": 31.9,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Chips, the card and the links",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_failed_payment",
+      "start": 95,
+      "time": "1:35",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "केस पेज और AI कार्ड",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "पहली राय जल्दी",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "फ़ैसला finance manager का",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Chips, कार्ड और लिंक",
+      "start": 43,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_failed_payment",
+      "start": 98.3,
+      "time": "1:38",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-028",
+   "playlist": "E",
+   "order": 3,
+   "path": "E-failed-payments/FIN-028",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Failed Payment Detail: evidence, verification and timeline",
+    "hi": "Failed Payment Detail: एविडेंस, वेरिफिकेशन और टाइमलाइन"
+   },
+   "duration_seconds": {
+    "en": 116.67,
+    "hi": 114.83
+   },
+   "summary": {
+    "en": "This video reads a failed payment case from top to bottom: payment and booking facts, the user, the Razorpay error response, the retry info, the buyer evidence, the AI verification fields, the refund, review and resolution blocks, the support ticket and the event timeline. The Re-verify button was only pointed at.",
+    "hi": "इस वीडियो में एक failed payment केस ऊपर से नीचे पढ़ा गया है: पेमेंट और बुकिंग के तथ्य, यूज़र, Razorpay का error response, retry जानकारी, ख़रीदार का सबूत, AI verification फ़ील्ड, refund, review और resolution ब्लॉक, support टिकट और event timeline। Re-verify बटन सिर्फ़ दिखाया गया।"
+   },
+   "tags": [
+    "Finance",
+    "failed payment",
+    "evidence",
+    "verification",
+    "timeline",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_failed_payment",
+     "mode": "R"
+    },
+    {
+     "name": "finance_failed_payment_events",
+     "mode": "R"
+    },
+    {
+     "name": "finance_reverify_failed_payment",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.62,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.28,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.83,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 93,
+      "time": "1:33",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 108.34,
+      "time": "1:48",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.18,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.23,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 34.14,
+      "time": "0:34",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 89.73,
+      "time": "1:29",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 106.95,
+      "time": "1:46",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The case from top to bottom",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Evidence before a refund",
+      "start": 15.9,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read each block",
+      "start": 36.1,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_failed_payment_events",
+      "start": 93.3,
+      "time": "1:33",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "केस ऊपर से नीचे",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "रिफंड से पहले सबूत",
+      "start": 14.5,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 27.5,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "हर ब्लॉक पढ़ें",
+      "start": 34.4,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_failed_payment_events",
+      "start": 90,
+      "time": "1:30",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-029",
+   "playlist": "E",
+   "order": 4,
+   "path": "E-failed-payments/FIN-029",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Failed Payments: refund, review and not refundable",
+    "hi": "Failed Payments: रिफंड, रिव्यू और Not Refundable"
+   },
+   "duration_seconds": {
+    "en": 100.87,
+    "hi": 124.47
+   },
+   "summary": {
+    "en": "A failed payment case ends in one of three decisions: refund the buyer, review it with a note, or mark it not refundable with a note. This video explains each, what the Refund button checks with Razorpay and the preview before it. No decision button was pressed on the live portal.",
+    "hi": "किसी failed payment केस का अंत तीन फ़ैसलों में से एक पर होता है: ख़रीदार को रिफंड, नोट के साथ review, या नोट के साथ not refundable मार्क करना। इस वीडियो में हर एक समझाया गया है, Refund बटन Razorpay से क्या जाँचता है और उससे पहले का preview। लाइव पोर्टल पर कोई फ़ैसले का बटन नहीं दबाया गया।"
+   },
+   "tags": [
+    "Finance",
+    "failed payment",
+    "refund",
+    "not refundable",
+    "review",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_failed_payment_refund_preview",
+     "mode": "R"
+    },
+    {
+     "name": "finance_initiate_failed_payment_refund",
+     "mode": "W"
+    },
+    {
+     "name": "finance_review_failed_payment",
+     "mode": "W"
+    },
+    {
+     "name": "finance_mark_failed_payment_not_refundable",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.52,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 27.44,
+      "time": "0:27",
+      "title": "Who uses it"
+     },
+     {
+      "start": 35.05,
+      "time": "0:35",
+      "title": "What you can do"
+     },
+     {
+      "start": 75.63,
+      "time": "1:15",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 94.87,
+      "time": "1:34",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 34.75,
+      "time": "0:34",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 46.01,
+      "time": "0:46",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 54.23,
+      "time": "0:54",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 98.08,
+      "time": "1:38",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 118.73,
+      "time": "1:58",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Three ways to close a case",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Every closure leaves a note",
+      "start": 16.8,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Only finance managers",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s03"
+     },
+     {
+      "topic": "Refund, Review and Not refundable",
+      "start": 35.4,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_failed_payment_refund_preview",
+      "start": 75.9,
+      "time": "1:15",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "केस बंद करने के तीन तरीके",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "हर क्लोज़र पर एक नोट",
+      "start": 35,
+      "time": "0:35",
+      "seg": "s02"
+     },
+     {
+      "topic": "सिर्फ़ finance manager",
+      "start": 46.3,
+      "time": "0:46",
+      "seg": "s03"
+     },
+     {
+      "topic": "Refund, Review और Not refundable",
+      "start": 54.5,
+      "time": "0:54",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_failed_payment_refund_preview",
+      "start": 98.4,
+      "time": "1:38",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-031",
+   "playlist": "F",
+   "order": 2,
+   "path": "F-cancellations-and-refunds/FIN-031",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Venue cancel and host cancel",
+    "hi": "Venue Cancel और Host Cancel"
+   },
+   "duration_seconds": {
+    "en": 104.4,
+    "hi": 116.97
+   },
+   "summary": {
+    "en": "Two views split cancellations by cause. Host Cancel lists pods cancelled by their host, where every successful payment is refunded at cancel time. Venue Cancel lists pods that ended because the venue declined, where attendee refunds should always be zero. This video explains both and what to check in each row.",
+    "hi": "दो व्यू कैंसलेशन को कारण के हिसाब से बाँटते हैं। Host Cancel में वे pods हैं जो host ने रद्द किए, जहाँ हर सफल पेमेंट cancel के समय रिफंड हो जाता है। Venue Cancel में वे pods हैं जो इसलिए ख़त्म हुए कि venue ने मना किया, जहाँ attendee refunds हमेशा शून्य होने चाहिए। इस वीडियो में दोनों और हर पंक्ति में क्या जाँचना है समझाया गया है।"
+   },
+   "tags": [
+    "Finance",
+    "host cancel",
+    "venue cancel",
+    "refunds",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_pod_cancellations",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.79,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 28.87,
+      "time": "0:28",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.95,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 84,
+      "time": "1:24",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 97.08,
+      "time": "1:37",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.32,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.45,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.17,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 95.56,
+      "time": "1:35",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 110.04,
+      "time": "1:50",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Host Cancel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why two views",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses them",
+      "start": 29.2,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read a row in each view",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_cancellations",
+      "start": 84.3,
+      "time": "1:24",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Host Cancel",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "दो व्यू क्यों",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "इन्हें कौन इस्तेमाल करता है",
+      "start": 30.7,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "हर व्यू में एक पंक्ति पढ़ें",
+      "start": 39.5,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_cancellations",
+      "start": 95.9,
+      "time": "1:35",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-032",
+   "playlist": "F",
+   "order": 3,
+   "path": "F-cancellations-and-refunds/FIN-032",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "User Backout Refunds: list and detail",
+    "hi": "User Backout Refunds: लिस्ट और डिटेल"
+   },
+   "duration_seconds": {
+    "en": 118.03,
+    "hi": 123.63
+   },
+   "summary": {
+    "en": "A backout is a member leaving a paid pod. The refund unlocks once the spot is filled by someone else. This video explains the Backout Refunds list (Backout ID, Member, Pod, Status, Backed out, Amount, Refund status) and the detail page: the pod, host and club, backout attempts, the member, the replacement, the payment, the refund with its deduction, and the timeline. Names are blurred.",
+    "hi": "Backout का मतलब है कोई सदस्य paid pod छोड़ देता है। रिफंड तब खुलता है जब उसकी जगह कोई और भर जाए। इस वीडियो में Backout Refunds लिस्ट (Backout ID, Member, Pod, Status, Backed out, Amount, Refund status) और डिटेल पेज समझाया गया है: pod, host और club, backout कोशिशें, सदस्य, replacement, पेमेंट, कटौती के साथ refund, और टाइमलाइन। नाम ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "backout",
+    "refund",
+    "spot filled",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_backout_refund_requests_table",
+     "mode": "R"
+    },
+    {
+     "name": "pods_backout_refund_request",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.82,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.98,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 40.81,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 92.8,
+      "time": "1:32",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 109.87,
+      "time": "1:49",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.27,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.04,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 43.37,
+      "time": "0:43",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 97.01,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 115.52,
+      "time": "1:55",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What a backout is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why the refund waits for the spot",
+      "start": 19.1,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 31.3,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "The list and the detail page",
+      "start": 41.1,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: pods_backout_refund_requests_table",
+      "start": 93.1,
+      "time": "1:33",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Backout क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "रिफंड जगह भरने तक क्यों रुकता है",
+      "start": 20.6,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "इसे कौन इस्तेमाल करता है",
+      "start": 33.3,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "लिस्ट और डिटेल पेज",
+      "start": 43.7,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: pods_backout_refund_requests_table",
+      "start": 97.3,
+      "time": "1:37",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-033",
+   "playlist": "F",
+   "order": 4,
+   "path": "F-cancellations-and-refunds/FIN-033",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Backout refund breakup: cash, coins and earn-revoke",
+    "hi": "Backout refund breakup: कैश, कॉइन और earn-revoke"
+   },
+   "duration_seconds": {
+    "en": 104.87,
+    "hi": 112.9
+   },
+   "summary": {
+    "en": "When a backout refund is processed it is split into cash, coins and a reversal of coins the member earned on that booking. This video explains the three parts, the deduction, and the Actions column where a refund is processed. No refund was processed on the live portal.",
+    "hi": "जब backout refund प्रोसेस होता है तो वह कैश, कॉइन और उस बुकिंग पर सदस्य के कमाए कॉइन के reversal में बँटता है। इस वीडियो में तीनों हिस्से, कटौती, और Actions कॉलम समझाए गए हैं जहाँ refund प्रोसेस होता है। लाइव पोर्टल पर कोई refund प्रोसेस नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "backout",
+    "refund breakup",
+    "coins",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_process_backout_refund",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.68,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 32.13,
+      "time": "0:32",
+      "title": "Who uses it"
+     },
+     {
+      "start": 41.22,
+      "time": "0:41",
+      "title": "What you can do"
+     },
+     {
+      "start": 81.45,
+      "time": "1:21",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 98.96,
+      "time": "1:38",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.55,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.34,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.88,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 86.55,
+      "time": "1:26",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 107.23,
+      "time": "1:47",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The three parts of a backout refund",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why split it",
+      "start": 19,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Only finance managers process",
+      "start": 32.4,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Deduction, parts and the Actions column",
+      "start": 41.5,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: pods_process_backout_refund",
+      "start": 81.8,
+      "time": "1:21",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Backout refund के तीन हिस्से",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "बाँटते क्यों हैं",
+      "start": 18.8,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "प्रोसेस सिर्फ़ finance manager करते हैं",
+      "start": 32.6,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "कटौती, हिस्से और Actions कॉलम",
+      "start": 42.2,
+      "time": "0:42",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: pods_process_backout_refund",
+      "start": 86.8,
+      "time": "1:26",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-034",
+   "playlist": "F",
+   "order": 5,
+   "path": "F-cancellations-and-refunds/FIN-034",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "User Refund Logs",
+    "hi": "User Refund Logs"
+   },
+   "duration_seconds": {
+    "en": 95.53,
+    "hi": 97.9
+   },
+   "summary": {
+    "en": "User Refund Logs lists every refund paid back to a buyer, from the admin console, a cancelled pod, or a backout whose spot was filled. This video explains the columns: Refunded on, When, Customer, Description, Subtotal, Fee, GST, Total, Refund amount, Kind, Reason, Status, Razorpay refund and IDs. Names and IDs are blurred.",
+    "hi": "User Refund Logs हर वह refund दिखाता है जो ख़रीदार को लौटाया गया: एडमिन कंसोल से, रद्द pod से, या ऐसे backout से जिसकी जगह भर गई। इस वीडियो में कॉलम समझाए गए हैं: Refunded on, When, Customer, Description, Subtotal, Fee, GST, Total, Refund amount, Kind, Reason, Status, Razorpay refund और IDs। नाम और ID ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "refund logs",
+    "refunds",
+    "razorpay",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_user_refunds_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.65,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.46,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.18,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 75.5,
+      "time": "1:15",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 88.28,
+      "time": "1:28",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 19.76,
+      "time": "0:19",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.92,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.47,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.97,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 90.75,
+      "time": "1:30",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the log is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "One record of money that went back",
+      "start": 19,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Accountants and finance staff",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read the columns",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_user_refunds_table",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "लॉग क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "वापस गए पैसे का एक रिकॉर्ड",
+      "start": 20.1,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "अकाउंटेंट और finance स्टाफ़",
+      "start": 30.2,
+      "time": "0:30",
+      "seg": "s03"
+     },
+     {
+      "topic": "कॉलम पढ़ें",
+      "start": 39.8,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_user_refunds_table",
+      "start": 76.3,
+      "time": "1:16",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-035",
+   "playlist": "G",
+   "order": 1,
+   "path": "G-pod-shop-and-ecomm/FIN-035",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Pod Shop: payment logs and order refunds",
+    "hi": "Pod Shop: पेमेंट लॉग और ऑर्डर रिफंड"
+   },
+   "duration_seconds": {
+    "en": 106.9,
+    "hi": 110.13
+   },
+   "summary": {
+    "en": "Pod Shop is the product store inside Duncit pods. This video shows its Payment Logs (totals, checkout type, coins used, cash paid, refund state) and its Order Refunds (refunded to the original payment, coins refunded, manual payout needed). Pet-store payments are never listed here. Names and IDs are blurred.",
+    "hi": "Pod Shop Duncit pods के अंदर का प्रोडक्ट स्टोर है। इस वीडियो में इसके Payment Logs (टोटल, checkout type, इस्तेमाल हुए कॉइन, चुकाया हुआ कैश, refund की स्थिति) और Order Refunds (मूल पेमेंट पर refund, लौटाए कॉइन, manual payout की ज़रूरत) दिखाए गए हैं। Pet-store के पेमेंट यहाँ कभी नहीं आते। नाम और ID ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "pod shop",
+    "payment logs",
+    "order refunds",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_shop_payments_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_shop_order_refunds_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.66,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 32.63,
+      "time": "0:32",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.07,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 83.25,
+      "time": "1:23",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.32,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.55,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.18,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 39.39,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 85.61,
+      "time": "1:25",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 102.71,
+      "time": "1:42",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Pod Shop money looks like",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why the shop is separate",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance and operations",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Payment logs, then order refunds",
+      "start": 38.4,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_shop_order_refunds_table",
+      "start": 83.6,
+      "time": "1:23",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Pod Shop का पैसा कैसा दिखता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "शॉप अलग क्यों",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance और operations",
+      "start": 33.5,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "पेमेंट लॉग, फिर ऑर्डर रिफंड",
+      "start": 39.7,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_shop_order_refunds_table",
+      "start": 85.9,
+      "time": "1:25",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-036",
+   "playlist": "G",
+   "order": 2,
+   "path": "G-pod-shop-and-ecomm/FIN-036",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Ecomm store: payment logs and order refunds",
+    "hi": "Ecomm स्टोर: पेमेंट लॉग और ऑर्डर रिफंड"
+   },
+   "duration_seconds": {
+    "en": 106.57,
+    "hi": 108.57
+   },
+   "summary": {
+    "en": "Ecomm (Pet Store) is the pet store checkout. This video shows its Payment Logs, where the payment method is Prepaid or Cash on Delivery, and its Order Refunds, where pet-store refunds are not sent to Razorpay and Finance pays them back to the original method by hand. Pod Shop payments and Partner Brand orders are never listed here.",
+    "hi": "Ecomm (Pet Store) pet store का चेकआउट है। इस वीडियो में इसके Payment Logs दिखाए गए हैं, जहाँ payment method Prepaid या Cash on Delivery है, और इसके Order Refunds, जहाँ pet-store के refund Razorpay को नहीं भेजे जाते और Finance उन्हें मूल तरीके पर हाथ से लौटाता है। Pod Shop के पेमेंट और Partner Brand के ऑर्डर यहाँ कभी नहीं आते।"
+   },
+   "tags": [
+    "Finance",
+    "ecomm",
+    "pet store",
+    "COD",
+    "prepaid",
+    "order refunds",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_shop_payments_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_shop_order_refunds_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.88,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 30.88,
+      "time": "0:30",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.76,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 79.51,
+      "time": "1:19",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 99.81,
+      "time": "1:39",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.34,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.39,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 40,
+      "time": "0:39",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 80.49,
+      "time": "1:20",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 101.99,
+      "time": "1:41",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Ecomm money looks like",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why the pet store is its own thing",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance staff",
+      "start": 31.2,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Payment method, then refunds",
+      "start": 39.1,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_shop_order_refunds_table",
+      "start": 79.8,
+      "time": "1:19",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Ecomm का पैसा कैसा दिखता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Pet store अलग क्यों",
+      "start": 17.6,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance स्टाफ़",
+      "start": 29.7,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Payment method, फिर refund",
+      "start": 40.3,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_shop_order_refunds_table",
+      "start": 80.8,
+      "time": "1:20",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-037",
+   "playlist": "H",
+   "order": 1,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-037",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Withdrawal Payments: pods and roles",
+    "hi": "Withdrawal Payments: pods और रोल"
+   },
+   "duration_seconds": {
+    "en": 109.5,
+    "hi": 114.2
+   },
+   "summary": {
+    "en": "Withdrawal Payments lists the withdrawal requests raised against each pod by hosts, venue owners, e-commerce brands and club admins. This video shows the role filter, the pod list and the detail table with withdrawer, method, role, schedule, amount, masked account, decision and payment status. Names and bank details are blurred.",
+    "hi": "Withdrawal Payments में हर pod पर hosts, venue owners, e-commerce brands और club admins द्वारा किए गए विड्रॉअल request की लिस्ट है। इस वीडियो में role फ़िल्टर, pod लिस्ट और डिटेल टेबल (withdrawer, method, role, schedule, रकम, मास्क किया अकाउंट, decision और payment की स्थिति) दिखाई गई है। नाम और बैंक जानकारी ब्लर हैं।"
+   },
+   "tags": [
+    "Finance",
+    "withdrawals",
+    "money out",
+    "payouts",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_pod_withdrawal_groups_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_pod_withdrawal_summary",
+     "mode": "R"
+    },
+    {
+     "name": "finance_pod_withdrawals_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_withdrawal_requests",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.71,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.87,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.91,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 84.68,
+      "time": "1:24",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 101.6,
+      "time": "1:41",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.62,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.45,
+      "time": "0:33",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 41.12,
+      "time": "0:41",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 87.77,
+      "time": "1:27",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 106.33,
+      "time": "1:46",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Withdrawal Payments is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why requests are grouped by pod",
+      "start": 20,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers decide",
+      "start": 32.2,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "Role filter, pod list and detail",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_withdrawal_groups_table",
+      "start": 85,
+      "time": "1:24",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Withdrawal Payments क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Request pod के हिसाब से क्यों",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager फ़ैसला करते हैं",
+      "start": 33.7,
+      "time": "0:33",
+      "seg": "s03"
+     },
+     {
+      "topic": "Role फ़िल्टर, pod लिस्ट और डिटेल",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_pod_withdrawal_groups_table",
+      "start": 88.1,
+      "time": "1:28",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-038",
+   "playlist": "H",
+   "order": 2,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-038",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Decide a withdrawal: approve, partial or reject",
+    "hi": "विड्रॉअल का फ़ैसला: अप्रूव, पार्शियल या रिजेक्ट"
+   },
+   "duration_seconds": {
+    "en": 103.73,
+    "hi": 109.33
+   },
+   "summary": {
+    "en": "A finance manager decides each withdrawal request: approve the full amount, approve a smaller amount with a reason, or reject it. This video shows the Decision and Review columns of a pod and explains the decision dialog and its rules. No decision was made on the live portal.",
+    "hi": "Finance manager हर विड्रॉअल request पर फ़ैसला लेता है: पूरी रकम अप्रूव, कारण के साथ कम रकम अप्रूव, या रिजेक्ट। इस वीडियो में pod के Decision और Review कॉलम दिखाए गए हैं और decision डायलॉग व उसके नियम समझाए गए हैं। लाइव पोर्टल पर कोई फ़ैसला नहीं लिया गया।"
+   },
+   "tags": [
+    "Finance",
+    "withdrawals",
+    "decision",
+    "approve",
+    "reject",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_withdrawal_review",
+     "mode": "R"
+    },
+    {
+     "name": "finance_decide_withdrawal",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.76,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.36,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 38.41,
+      "time": "0:38",
+      "title": "What you can do"
+     },
+     {
+      "start": 77.9,
+      "time": "1:17",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 95.61,
+      "time": "1:35",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.34,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 30.78,
+      "time": "0:30",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 37.85,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 80.71,
+      "time": "1:20",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 101.59,
+      "time": "1:41",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The decision on a withdrawal",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a person decides",
+      "start": 18.1,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers only",
+      "start": 31.7,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "The decision dialog and its rules",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_decide_withdrawal",
+      "start": 78.2,
+      "time": "1:18",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "विड्रॉअल पर फ़ैसला",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "व्यक्ति क्यों तय करता है",
+      "start": 17.6,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "सिर्फ़ finance manager",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "Decision डायलॉग और नियम",
+      "start": 38.1,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_decide_withdrawal",
+      "start": 81,
+      "time": "1:21",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-039",
+   "playlist": "H",
+   "order": 3,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-039",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Payout status: refresh, retry and reject",
+    "hi": "पेआउट स्टेटस: रिफ्रेश, रिट्राई और रिजेक्ट"
+   },
+   "duration_seconds": {
+    "en": 101.53,
+    "hi": 105.4
+   },
+   "summary": {
+    "en": "After a withdrawal is approved, the payout travels to the bank. This video explains the Payment, Razorpay payout and Bank reference columns, what the statuses mean, and the row actions to refresh a status, retry a failed payout or reject it. Nothing was retried on the live portal.",
+    "hi": "विड्रॉअल अप्रूव होने के बाद पेआउट बैंक तक जाता है। इस वीडियो में Payment, Razorpay payout और Bank reference कॉलम, स्टेटस के मतलब, और स्टेटस रिफ्रेश करने, फ़ेल पेआउट को retry करने या रिजेक्ट करने वाले row actions समझाए गए हैं। लाइव पोर्टल पर कुछ भी retry नहीं हुआ।"
+   },
+   "tags": [
+    "Finance",
+    "withdrawals",
+    "payout status",
+    "retry",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_pod_withdrawals_table",
+     "mode": "R"
+    },
+    {
+     "name": "finance_retry_withdrawal_payout",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.04,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 29.55,
+      "time": "0:29",
+      "title": "Who uses it"
+     },
+     {
+      "start": 36.27,
+      "time": "0:36",
+      "title": "What you can do"
+     },
+     {
+      "start": 76.82,
+      "time": "1:16",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 96,
+      "time": "1:36",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.25,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 29.44,
+      "time": "0:29",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 36.19,
+      "time": "0:36",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 78.18,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 100,
+      "time": "1:39",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Where the money is after approval",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why finance watches the status",
+      "start": 17.3,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "Statuses and row actions",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_retry_withdrawal_payout",
+      "start": 77.1,
+      "time": "1:17",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "अप्रूवल के बाद पैसा कहाँ",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Finance स्टेटस क्यों देखता है",
+      "start": 17.5,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 29.7,
+      "time": "0:29",
+      "seg": "s03"
+     },
+     {
+      "topic": "स्टेटस और row actions",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_retry_withdrawal_payout",
+      "start": 78.5,
+      "time": "1:18",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-040",
+   "playlist": "H",
+   "order": 4,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-040",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Withdrawal Logs",
+    "hi": "Withdrawal Logs"
+   },
+   "duration_seconds": {
+    "en": 88.47,
+    "hi": 93.27
+   },
+   "summary": {
+    "en": "Withdrawal Logs records every decision and payment step on a withdrawal: who acted, what was approved and why, and what Razorpay reported. Entries cannot be edited or removed. This video explains each column. The log is empty on production today, because no withdrawal activity has been recorded.",
+    "hi": "Withdrawal Logs विड्रॉअल पर हर decision और payment step दर्ज करता है: किसने क्या किया, क्या और क्यों अप्रूव हुआ, और Razorpay ने क्या बताया। एंट्री बदली या हटाई नहीं जा सकतीं। इस वीडियो में हर कॉलम समझाया गया है। आज production पर लॉग ख़ाली है, क्योंकि अभी तक कोई विड्रॉअल गतिविधि दर्ज नहीं हुई।"
+   },
+   "tags": [
+    "Finance",
+    "withdrawal logs",
+    "audit",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_payout_audit_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 16.4,
+      "time": "0:16",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.63,
+      "time": "0:26",
+      "title": "Who uses it"
+     },
+     {
+      "start": 33.97,
+      "time": "0:33",
+      "title": "What you can do"
+     },
+     {
+      "start": 67.38,
+      "time": "1:07",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 80.99,
+      "time": "1:20",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 16.22,
+      "time": "0:16",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 27.82,
+      "time": "0:27",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 35.56,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.34,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 85.72,
+      "time": "1:25",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the log keeps",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why an audit log",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance and auditors",
+      "start": 26.9,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "The columns",
+      "start": 34.3,
+      "time": "0:34",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payout_audit_table",
+      "start": 67.7,
+      "time": "1:07",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "लॉग क्या रखता है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "ऑडिट लॉग क्यों",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance और ऑडिटर",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "कॉलम",
+      "start": 35.9,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_payout_audit_table",
+      "start": 70.6,
+      "time": "1:10",
+      "seg": "s05"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "FIN-041",
+   "playlist": "H",
+   "order": 5,
+   "path": "H-money-out-withdrawals-bank-checks-send-money-payroll/FIN-041",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Withdrawal Settings: minimum balance per role",
+    "hi": "Withdrawal Settings: हर रोल का मिनिमम बैलेंस"
+   },
+   "duration_seconds": {
+    "en": 99.83,
+    "hi": 104.33
+   },
+   "summary": {
+    "en": "Withdrawal Settings sets the minimum withdrawable balance each partner role must reach before raising a withdrawal: host, venue owner, e-commerce brand and club admin. Each role is saved on its own. This video explains the fields and the rule that a change never affects a pending request. Nothing was saved.",
+    "hi": "Withdrawal Settings तय करता है कि हर पार्टनर role को विड्रॉअल डालने से पहले कितना न्यूनतम निकालने योग्य बैलेंस चाहिए: host, venue owner, e-commerce brand और club admin। हर role अलग सेव होता है। इस वीडियो में फ़ील्ड और यह नियम समझाया गया है कि बदलाव pending request पर असर नहीं डालता। कुछ सेव नहीं किया गया।"
+   },
+   "tags": [
+    "Finance",
+    "withdrawal settings",
+    "minimum balance",
+    "roles",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "finance_withdrawal_minimums",
+     "mode": "R"
+    },
+    {
+     "name": "finance_update_withdrawal_minimums",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.89,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 31.29,
+      "time": "0:31",
+      "title": "Who uses it"
+     },
+     {
+      "start": 37.19,
+      "time": "0:37",
+      "title": "What you can do"
+     },
+     {
+      "start": 75.3,
+      "time": "1:15",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 92.68,
+      "time": "1:32",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.58,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 32.59,
+      "time": "0:32",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 38.52,
+      "time": "0:38",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 78.72,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 97.48,
+      "time": "1:37",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The floor for each role",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why a minimum",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance managers",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s03"
+     },
+     {
+      "topic": "One role at a time",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_withdrawal_minimums",
+      "start": 75.6,
+      "time": "1:15",
+      "seg": "s05"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हर role की न्यूनतम सीमा",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "न्यूनतम सीमा क्यों",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s02"
+     },
+     {
+      "topic": "Finance manager",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s03"
+     },
+     {
+      "topic": "एक बार में एक role",
+      "start": 38.8,
+      "time": "0:38",
+      "seg": "s04"
+     },
+     {
+      "topic": "MCP: finance_withdrawal_minimums",
+      "start": 79,
+      "time": "1:19",
       "seg": "s05"
      }
     ]

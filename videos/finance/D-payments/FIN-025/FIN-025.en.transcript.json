@@ -1,0 +1,49 @@
+{
+  "id": "FIN-025",
+  "lang": "en",
+  "duration": 94.74,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.82,
+      "end": 13.01,
+      "text": "This is Payment Trace. It is one search box that follows a reference across the whole system."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.67,
+      "end": 23.4,
+      "text": "Why does it exist? Support hands you a Razorpay ID, a customer reads out an invoice number, and you need the full story either way."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.06,
+      "end": 34.3,
+      "text": "Finance and support staff use it. Every payment ID inside Finance opens this page, so it is also where links from other screens land."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 34.96,
+      "end": 71.72,
+      "text": "You can paste a Duncit reference, an invoice number, or a Razorpay payment, order or refund ID. It must be an exact match. Press Trace. The address now carries the reference, so you can share the link. The result starts with the payments the ID belongs to. Below them come the Steps the system ran, the Events, the Webhooks that Razorpay sent, any Cases, the Refunds, and any Shop or Food orders. If nothing matches, the page says so plainly, and does not guess."
+    },
+    {
+      "id": "s05",
+      "chapter": "mcp",
+      "start": 72.37,
+      "end": 86.29,
+      "text": "The MCP way: ask Claude to trace a Razorpay payment ID and summarise the steps, webhooks and refunds. It runs finance_payment_trace, read only, with the same exact-match rule."
+    },
+    {
+      "id": "s06",
+      "chapter": "outro",
+      "start": 87.95,
+      "end": 93.84,
+      "text": "Next, Failed Payments: the queue and row colours. Thanks for watching."
+    }
+  ]
+}

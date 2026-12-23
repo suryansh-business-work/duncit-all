@@ -1,0 +1,116 @@
+WEBVTT
+
+1
+00:00:05.846 --> 00:00:11.926
+The MCP portal Tools page lists every tool
+an AI app can call, with what it does,
+
+2
+00:00:11.946 --> 00:00:15.764
+its category, its risk,
+whether it needs your confirmation,
+
+3
+00:00:15.784 --> 00:00:17.696
+and whether you can use it.
+
+4
+00:00:18.417 --> 00:00:23.567
+An AI must never do more than the person
+signed in, and never invent values.
+
+5
+00:00:24.229 --> 00:00:28.572
+The server enforces this,
+not the screen, so hiding a button is
+
+6
+00:00:28.592 --> 00:00:30.242
+never the only protection.
+
+7
+00:00:31.043 --> 00:00:34.243
+Every agent should know this before the
+first write.
+
+8
+00:00:34.918 --> 00:00:37.768
+Managers review it in the activity log.
+
+9
+00:00:38.566 --> 00:00:40.041
+There are four rules.
+
+10
+00:00:40.716 --> 00:00:44.166
+Permissions are checked on the server for
+the signed in person.
+
+11
+00:00:44.854 --> 00:00:48.054
+Every write needs a reason,
+saved in the log.
+
+12
+00:00:48.704 --> 00:00:53.421
+Some tools also need an explicit
+confirmation, and the assistant must ask
+
+13
+00:00:53.441 --> 00:00:54.341
+you first.
+
+14
+00:00:55.004 --> 00:00:59.616
+And if a value is missing,
+the assistant asks, it never guesses.
+
+15
+00:01:00.409 --> 00:01:02.634
+Settings holds the kill switches.
+
+16
+00:01:03.297 --> 00:01:08.409
+Allow write tools can stop every write at
+once, while reading keeps working.
+
+17
+00:01:09.072 --> 00:01:13.709
+The injection guard blocks arguments that
+look like hidden instructions.
+
+18
+00:01:14.372 --> 00:01:18.209
+The Activity page then shows each call
+with the reason given.
+
+19
+00:01:19.007 --> 00:01:20.407
+Try it with MCP.
+
+20
+00:01:20.682 --> 00:01:24.382
+Ask the assistant to describe support
+delete faq.
+
+21
+00:01:25.045 --> 00:01:29.587
+It calls mcp describe tool,
+and tells you it is destructive and needs
+
+22
+00:01:29.607 --> 00:01:31.570
+a reason and a confirmation.
+
+23
+00:01:32.245 --> 00:01:37.375
+Mcp my usage shows your own calls,
+and mcp audit tools checks the tool
+
+24
+00:01:37.395 --> 00:01:38.495
+descriptions.
+
+25
+00:01:40.297 --> 00:01:41.735
+Thanks for watching.

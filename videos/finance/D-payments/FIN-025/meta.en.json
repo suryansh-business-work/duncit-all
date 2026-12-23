@@ -1,0 +1,158 @@
+{
+  "id": "FIN-025",
+  "portal": "Finance",
+  "portal_label": "Finance Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Payments"
+  },
+  "order": 8,
+  "language": "en",
+  "summary": "Payment Trace follows one reference across the whole system. Paste a Duncit reference, an invoice number, or a Razorpay payment, order or refund ID, and it shows every payment the ID belongs to and every log it appears in. This video explains what to paste, the exact-match rule and how to read the result. All IDs and buyer details are blurred.",
+  "covers": [
+    {
+      "topic": "What Payment Trace is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why one search for every ID",
+      "start": 13.7,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Paste an ID and read the result",
+      "start": 35,
+      "time": "0:34",
+      "seg": "s04"
+    },
+    {
+      "topic": "MCP: finance_payment_trace",
+      "start": 72.4,
+      "time": "1:12",
+      "seg": "s05"
+    }
+  ],
+  "duration_seconds": 94.73,
+  "title": "Payment Trace: find any payment by ID",
+  "description": "Payment Trace follows one reference across the whole system. Paste a Duncit reference, an invoice number, or a Razorpay payment, order or refund ID, and it shows every payment the ID belongs to and every log it appears in. This video explains what to paste, the exact-match rule and how to read the result. All IDs and buyer details are blurred.",
+  "labels": [
+    "Finance",
+    "payment trace",
+    "search",
+    "razorpay id",
+    "support",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.37,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.76,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 34.66,
+      "time": "0:34",
+      "title": "What you can do"
+    },
+    {
+      "start": 72.07,
+      "time": "1:12",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 87.65,
+      "time": "1:27",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "finance_payment_trace",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Trace reference <Razorpay payment id> and summarise steps, webhooks and refunds.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "FIN-025.en.1080p.mp4",
+    "FIN-025.en.720p.mp4",
+    "FIN-025.en.480p.mp4",
+    "FIN-025.en.360p.mp4",
+    "FIN-025.en.srt",
+    "FIN-025.en.vtt",
+    "FIN-025.en.transcript.txt",
+    "FIN-025.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "FIN-025.en.1080p.mp4",
+      "bytes": 8484543
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "FIN-025.en.720p.mp4",
+      "bytes": 4273562
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "FIN-025.en.480p.mp4",
+      "bytes": 2552064
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "FIN-025.en.360p.mp4",
+      "bytes": 1704198
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s04#0 type: not found: {\"selector\":\"input[placeholder=\\\"Payment, order, refund or invoice id\\\"]\",\"nth\":0,\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "needs_decision": null,
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T00:22:30.134Z",
+  "playlist_dir": "D-payments"
+}

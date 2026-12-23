@@ -75,7 +75,7 @@ function FormStage({ mock }: Readonly<{ mock: FormMock }>) {
         >
           <DialogTitle>{mock.title}</DialogTitle>
           <DialogContent>
-            <TextField autoFocus fullWidth margin="dense" label={mock.label} value={value} onChange={(event) => setValue(event.target.value)} />
+            <TextField fullWidth margin="dense" label={mock.label} value={value} onChange={(event) => setValue(event.target.value)} />
           </DialogContent>
           <FormDialogActions onCancel={() => setOpen(false)} />
         </form>

@@ -14,6 +14,10 @@ jest.mock('@/hooks/useHostsVenues', () => ({
 jest.mock('@/hooks/usePublicProfile', () => ({ usePublicProfile: jest.fn() }));
 // Venue pods load their own data + are covered by VenuePodsSection.test — stub here.
 jest.mock('@/components/details/VenuePodsSection', () => ({ VenuePodsSection: () => null }));
+// The Duncit rating card reads its own data + is covered by VenueDuncitRatingCard.test — stub here.
+jest.mock('@/components/venue-feedback/VenueDuncitRatingCard', () => ({
+  VenueDuncitRatingCard: () => null,
+}));
 jest.mock('@/hooks/useMyMeeting', () => ({
   useMyMeeting: () => ({ meeting: null, isLoading: false }),
 }));

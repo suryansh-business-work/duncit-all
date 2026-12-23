@@ -4,6 +4,7 @@ import { coreRoutes } from './coreRoutes';
 import { AddressBookPage, CartPage, ChatRoomPage, ChatsPage, CheckoutPage, ClubsPage, ContactsPage, DiscoverNearbyPage, ExplorePage, ForgotPasswordPage, HappeningNearbyPage, LoginPage, NotFoundPage, OrderDetailPage, OrdersHistoryPage, PreviousPodsPage, ProductCheckoutPage, ProductDetailPage, RegisterPage, SavedItemsPage, SearchPage, ShopTabsPage, VenueChatPage } from './lazyPages';
 import { partnerRoutes } from './partnerRoutes';
 import { redirectIfAuthed, withAuth, withProducts, type AppRoutesProps } from './routeGuards';
+import { venueFeedbackRoutes } from './venueFeedbackRoutes';
 
 export default function AppRoutes({ superCategory, locationId, zoneName }: Readonly<AppRoutesProps>) {
   // The Suspense boundary for these lazy pages lives in App, ABOVE the keyed
@@ -13,6 +14,7 @@ export default function AppRoutes({ superCategory, locationId, zoneName }: Reado
         {coreRoutes({ superCategory, locationId, zoneName })}
         {partnerRoutes({ locationId })}
         {accountRoutes()}
+        {venueFeedbackRoutes()}
         <Route path="/checkout" element={withAuth(<CheckoutPage />)} />
         <Route path="/checkout/:podId" element={withAuth(<CheckoutPage />)} />
         <Route path="/product-checkout" element={withProducts(<ProductCheckoutPage />)} />

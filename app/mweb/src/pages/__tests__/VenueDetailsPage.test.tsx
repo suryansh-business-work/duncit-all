@@ -24,6 +24,10 @@ vi.mock('../venues-page/VenuePodsSection', () => ({
     </div>
   ),
 }));
+// The Duncit rating card runs its own query and has its own suite; here it only has to be handed the venue.
+vi.mock('../VenueDetailsPage/VenueDuncitRatingCard', () => ({
+  default: ({ venueId }: { venueId: string }) => <div data-testid="duncit-rating-stub">rating-{venueId}</div>,
+}));
 // And the reels row, which runs its own pods query.
 vi.mock('../../components/public-page/PublicReelsSection', () => ({ default: () => null }));
 // Who is looking: a guest unless a test signs somebody in.
@@ -118,6 +122,8 @@ describe('VenueDetailsPage', () => {
     expect(screen.getByText('Images')).toBeInTheDocument();
     // pods stub — given the venue's name, so "nothing coming up" can offer "Request an event"
     expect(screen.getByTestId('venue-pods-stub')).toHaveTextContent('pods-v1|Grand Hall');
+    // the Duncit rating card, for this venue
+    expect(screen.getByTestId('duncit-rating-stub')).toHaveTextContent('rating-v1');
     // no videos → no Videos section
     expect(screen.queryByTestId('venue-videos-header')).not.toBeInTheDocument();
     // cover image present

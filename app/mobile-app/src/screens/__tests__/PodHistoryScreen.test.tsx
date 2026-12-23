@@ -78,6 +78,15 @@ describe('PodHistoryScreen', () => {
     expect(screen.queryByTestId('pod-history-filter-button')).toBeNull();
   });
 
+  it('opens the venue feedback the member gave, from their past pods', () => {
+    mockedUsePodHistory.mockReturnValue({ uniqueItems: [], isLoading: false });
+    renderWithProviders(<PodHistoryScreen />);
+    const link = screen.getByTestId('venue-feedback-history-link');
+    expect(link).toHaveProp('aria-label', 'Your venue feedback');
+    fireEvent.press(link);
+    expect(mockNavigate).toHaveBeenCalledWith('VenueFeedbackHistory');
+  });
+
   it('re-reads the history when the screen comes back to the front, not on first focus', () => {
     const refetch = jest.fn().mockResolvedValue(undefined);
     mockedUsePodHistory.mockReturnValue({ uniqueItems: [], isLoading: false, refetch });

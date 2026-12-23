@@ -1,6 +1,6 @@
 # SUPPORT portal: master video index
 
-38 of 44 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+39 of 44 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -11,7 +11,7 @@
 | D | Chat with Us | 0 | 5 |
 | E | FAQs | 4 | 4 |
 | F | Learnings admin | 11 | 11 |
-| G | Automation and reporting | 6 | 7 |
+| G | Automation and reporting | 7 | 7 |
 
 ## All videos
 
@@ -50,6 +50,7 @@
 | SUP-041 | G | Reported Problems: triage list | Reported Problems: triage list | 1:30 | 1:31 |
 | SUP-042 | G | Reported Problem detail and status | Reported Problem detail और status | 1:27 | 1:28 |
 | SUP-043 | G | Reported Problems Settings: the app form | Reported Problems Settings: app का form | 1:40 | 1:42 |
+| SUP-044 | G | Slack alerts: one channel per queue | Slack alerts: हर queue का channel | 1:35 | 1:38 |
 | SUP-003 | M | Connect the Support MCP in Claude or ChatGPT | Support MCP को Claude या ChatGPT में जोड़ें | 1:41 | 1:48 |
 | SUP-004 | M | MCP safety: permissions, reason, confirmation | MCP safety: permission, reason और confirmation | 1:44 | 1:53 |
 | SUP-005 | M | Flagship prompt 1: morning queue triage | Flagship prompt 1: सुबह की queue triage | 1:31 | 1:34 |
@@ -262,6 +263,12 @@
 | Categories, Shown switch, add and remove | SUP-043 | 0:35 |
 | The prompt, screenshot limit, Save, Slack route | SUP-043 | 0:53 |
 | MCP: pods_report_problem_config, pods_update_report_problem_config | SUP-043 | 1:19 |
+| Six events, one channel box each | SUP-044 | 0:05 |
+| Why: the right channel at once; records saved first | SUP-044 | 0:21 |
+| Who sets the routes | SUP-044 | 0:38 |
+| Off or a channel; one route is set | SUP-044 | 0:43 |
+| Send test and Save | SUP-044 | 0:57 |
+| MCP: communications_slack_alert_settings, communications_update_slack_alert_routes, communications_send_slack_alert_test | SUP-044 | 1:12 |
 | MCP Guide page: what MCP is for | SUP-003 | 0:05 |
 | Why: ask in plain words, every call is on record | SUP-003 | 0:19 |
 | Who: agents and managers with the MCP user role | SUP-003 | 0:31 |

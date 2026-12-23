@@ -1,0 +1,168 @@
+{
+  "id": "SUP-044",
+  "portal": "Support",
+  "portal_label": "Support Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "ऑटोमेशन और रिपोर्टिंग"
+  },
+  "order": 7,
+  "language": "hi",
+  "summary": "Slack alerts छह Support events को Slack channels तक पहुँचाता है। आप देखेंगे कि छह events, हर एक का channel box, Send test बटन, और Save सिर्फ़ वही क्यों भेजता है जो आपने बदला।",
+  "covers": [
+    {
+      "topic": "Six events, one channel box each",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: the right channel at once; records saved first",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who sets the routes",
+      "start": 38.9,
+      "time": "0:38",
+      "seg": "s03"
+    },
+    {
+      "topic": "Off or a channel; one route is set",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s04"
+    },
+    {
+      "topic": "Send test and Save",
+      "start": 59,
+      "time": "0:58",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: communications_slack_alert_settings, communications_update_slack_alert_routes, communications_send_slack_alert_test",
+      "start": 75.3,
+      "time": "1:15",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 98.7,
+  "title": "Slack alerts: हर queue का channel",
+  "description": "Slack alerts छह Support events को Slack channels तक पहुँचाता है। आप देखेंगे कि छह events, हर एक का channel box, Send test बटन, और Save सिर्फ़ वही क्यों भेजता है जो आपने बदला।",
+  "labels": [
+    "Support",
+    "Slack",
+    "alerts",
+    "channels"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 21.21,
+      "time": "0:21",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 38.61,
+      "time": "0:38",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 44.31,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.01,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 92.48,
+      "time": "1:32",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "communications_slack_alert_settings",
+      "mode": "R"
+    },
+    {
+      "name": "communications_update_slack_alert_routes",
+      "mode": "W"
+    },
+    {
+      "name": "communications_send_slack_alert_test",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the Slack channel for each Support event. Do not change anything.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "SUP-044.hi.1080p.mp4",
+    "SUP-044.hi.720p.mp4",
+    "SUP-044.hi.480p.mp4",
+    "SUP-044.hi.360p.mp4",
+    "SUP-044.hi.srt",
+    "SUP-044.hi.vtt",
+    "SUP-044.hi.transcript.txt",
+    "SUP-044.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "SUP-044.hi.1080p.mp4",
+      "bytes": 12907623
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "SUP-044.hi.720p.mp4",
+      "bytes": 5908424
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "SUP-044.hi.480p.mp4",
+      "bytes": 3309719
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "SUP-044.hi.360p.mp4",
+      "bytes": 2141876
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-23T03:51:40.771Z",
+  "playlist_dir": "G-automation-and-reporting",
+  "needs_decision": "No channel was changed and no test alert was sent: a test posts a real message to a real Slack channel. Send test is only pointed at."
+}

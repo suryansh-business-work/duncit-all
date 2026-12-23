@@ -1,0 +1,21 @@
+Slack alerts: one channel per queue
+SUP-044 · EN
+
+[0:05] What it is
+Slack alerts has six rows, one for each event: SOS Alerts, Callback Requests, Tickets, Chat with Us, FAQ Submissions and Reported Problems. Each row has a channel box and a Send test button.
+
+[0:21] Why it exists
+The right channel hears about the right queue at once. A new SOS can go to an emergency channel, and a reported problem to a bug channel. Records are always saved in the portal first, so nothing is lost if Slack is off.
+
+[0:37] Who uses it
+The Support manager sets the routes, and so can Communications staff.
+
+[0:43] What you can do
+Each box offers Off, or a channel from the connected workspace. Off means the alert is not posted. Here only Reported Problems is routed, to a report a problem channel.
+Send test posts a sample alert to that channel, so you can check the route works. Save sends only the events you changed, and stays disabled until you change one. I do not press anything here.
+
+[1:12] Do it with MCP
+With MCP, communications slack alert settings reads the route of each event. Update slack alert routes changes them and needs your confirmation. The test tool posts a real message in Slack, so say yes first.
+
+[1:29] Outro
+That is the last Support video. Thanks for watching.

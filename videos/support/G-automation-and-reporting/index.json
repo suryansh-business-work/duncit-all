@@ -1235,6 +1235,216 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "SUP-044",
+   "playlist": "G",
+   "order": 7,
+   "path": "G-automation-and-reporting/SUP-044",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Slack alerts: one channel per queue",
+    "hi": "Slack alerts: हर queue का channel"
+   },
+   "duration_seconds": {
+    "en": 95.23,
+    "hi": 98.7
+   },
+   "summary": {
+    "en": "Slack alerts routes six Support events to Slack channels. You see the six events, the channel box for each, the Send test button, and why Save sends only what you changed.",
+    "hi": "Slack alerts छह Support events को Slack channels तक पहुँचाता है। आप देखेंगे कि छह events, हर एक का channel box, Send test बटन, और Save सिर्फ़ वही क्यों भेजता है जो आपने बदला।"
+   },
+   "tags": [
+    "Support",
+    "Slack",
+    "alerts",
+    "channels"
+   ],
+   "mcp_tools": [
+    {
+     "name": "communications_slack_alert_settings",
+     "mode": "R"
+    },
+    {
+     "name": "communications_update_slack_alert_routes",
+     "mode": "W"
+    },
+    {
+     "name": "communications_send_slack_alert_test",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 21.36,
+      "time": "0:21",
+      "title": "Why it exists"
+     },
+     {
+      "start": 37.9,
+      "time": "0:37",
+      "title": "Who uses it"
+     },
+     {
+      "start": 43.57,
+      "time": "0:43",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.18,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 89.6,
+      "time": "1:29",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 21.21,
+      "time": "0:21",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 38.61,
+      "time": "0:38",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 44.31,
+      "time": "0:44",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.01,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 92.48,
+      "time": "1:32",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Six events, one channel box each",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the right channel at once; records saved first",
+      "start": 21.7,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who sets the routes",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s03"
+     },
+     {
+      "topic": "Off or a channel; one route is set",
+      "start": 43.9,
+      "time": "0:43",
+      "seg": "s04"
+     },
+     {
+      "topic": "Send test and Save",
+      "start": 57.7,
+      "time": "0:57",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_slack_alert_settings, communications_update_slack_alert_routes, communications_send_slack_alert_test",
+      "start": 72.5,
+      "time": "1:12",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Six events, one channel box each",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the right channel at once; records saved first",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who sets the routes",
+      "start": 38.9,
+      "time": "0:38",
+      "seg": "s03"
+     },
+     {
+      "topic": "Off or a channel; one route is set",
+      "start": 44.6,
+      "time": "0:44",
+      "seg": "s04"
+     },
+     {
+      "topic": "Send test and Save",
+      "start": 59,
+      "time": "0:58",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: communications_slack_alert_settings, communications_update_slack_alert_routes, communications_send_slack_alert_test",
+      "start": 75.3,
+      "time": "1:15",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -1955,6 +2165,126 @@
    "title": "Reported Problems Settings: app का form",
    "start": 81,
    "time": "1:20",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Six events, one channel box each",
+   "language": "en",
+   "video": "SUP-044",
+   "title": "Slack alerts: one channel per queue",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: the right channel at once; records saved first",
+   "language": "en",
+   "video": "SUP-044",
+   "title": "Slack alerts: one channel per queue",
+   "start": 21.7,
+   "time": "0:21",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who sets the routes",
+   "language": "en",
+   "video": "SUP-044",
+   "title": "Slack alerts: one channel per queue",
+   "start": 38.2,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Off or a channel; one route is set",
+   "language": "en",
+   "video": "SUP-044",
+   "title": "Slack alerts: one channel per queue",
+   "start": 43.9,
+   "time": "0:43",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Send test and Save",
+   "language": "en",
+   "video": "SUP-044",
+   "title": "Slack alerts: one channel per queue",
+   "start": 57.7,
+   "time": "0:57",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_slack_alert_settings, communications_update_slack_alert_routes, communications_send_slack_alert_test",
+   "language": "en",
+   "video": "SUP-044",
+   "title": "Slack alerts: one channel per queue",
+   "start": 72.5,
+   "time": "1:12",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Six events, one channel box each",
+   "language": "hi",
+   "video": "SUP-044",
+   "title": "Slack alerts: हर queue का channel",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Why: the right channel at once; records saved first",
+   "language": "hi",
+   "video": "SUP-044",
+   "title": "Slack alerts: हर queue का channel",
+   "start": 21.5,
+   "time": "0:21",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Who sets the routes",
+   "language": "hi",
+   "video": "SUP-044",
+   "title": "Slack alerts: हर queue का channel",
+   "start": 38.9,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Off or a channel; one route is set",
+   "language": "hi",
+   "video": "SUP-044",
+   "title": "Slack alerts: हर queue का channel",
+   "start": 44.6,
+   "time": "0:44",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "Send test and Save",
+   "language": "hi",
+   "video": "SUP-044",
+   "title": "Slack alerts: हर queue का channel",
+   "start": 59,
+   "time": "0:58",
+   "playlist": "G",
+   "playlist_name": "Automation and reporting"
+  },
+  {
+   "topic": "MCP: communications_slack_alert_settings, communications_update_slack_alert_routes, communications_send_slack_alert_test",
+   "language": "hi",
+   "video": "SUP-044",
+   "title": "Slack alerts: हर queue का channel",
+   "start": 75.3,
+   "time": "1:15",
    "playlist": "G",
    "playlist_name": "Automation and reporting"
   }

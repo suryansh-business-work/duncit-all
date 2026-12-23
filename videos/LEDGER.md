@@ -133,3 +133,4 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | SUP-041 | done | done | 4/4 of 4 | QA auto-checks pass; reporter and report text blurred in list |  |
 | SUP-042 | done | done | 4/4 of 4 | EN frames reviewed; email, phone, user id blurred; test reporter name TC Policies visible (QA test account); needs_decision: status not changed (write) |  |
 | SUP-043 | done | done | 4/4 of 4 | QA auto-checks pass; RP settings form read-only; needs_decision: no category/Slack change saved, no test sent |  |
+| SUP-044 | done | done | 4/4 of 4 | QA auto-checks pass; Slack alerts routing read-only; needs_decision: no channel changed, no test alert sent (real Slack post) |  |

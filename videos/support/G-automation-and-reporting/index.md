@@ -1,6 +1,6 @@
 # SUPPORT playlist G: Automation and reporting
 
-6 of 7 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+7 of 7 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -10,6 +10,7 @@
 | SUP-041 | Reported Problems: triage list | Reported Problems: triage list | 1:30 | 1:31 | Reported Problems lists what members send from the Report a Problem form in the app. You see the columns, the four statuses, the Slack column, and the filters you use to triage them. |
 | SUP-042 | Reported Problem detail and status | Reported Problem detail और status | 1:27 | 1:28 | One reported problem opens as a full detail page. You see the message, the reporter block, where it happened with device, app version and screen, the screenshots, and the status control. |
 | SUP-043 | Reported Problems Settings: the app form | Reported Problems Settings: app का form | 1:40 | 1:42 | Configure Report a Problem shapes the form members see in the app. You see the categories with their Shown switch, the prompt question and its minimum characters, the screenshot limit, and the Slack route for new reports. |
+| SUP-044 | Slack alerts: one channel per queue | Slack alerts: हर queue का channel | 1:35 | 1:38 | Slack alerts routes six Support events to Slack channels. You see the six events, the channel box for each, the Send test button, and why Save sends only what you changed. |
 
 ## What is covered where
 
@@ -51,6 +52,12 @@
 | Categories, Shown switch, add and remove | SUP-043 | 0:35 |
 | The prompt, screenshot limit, Save, Slack route | SUP-043 | 0:53 |
 | MCP: pods_report_problem_config, pods_update_report_problem_config | SUP-043 | 1:19 |
+| Six events, one channel box each | SUP-044 | 0:05 |
+| Why: the right channel at once; records saved first | SUP-044 | 0:21 |
+| Who sets the routes | SUP-044 | 0:38 |
+| Off or a channel; one route is set | SUP-044 | 0:43 |
+| Send test and Save | SUP-044 | 0:57 |
+| MCP: communications_slack_alert_settings, communications_update_slack_alert_routes, communications_send_slack_alert_test | SUP-044 | 1:12 |
 
 ## Videos
 
@@ -269,4 +276,40 @@ Shown where (EN):
 - 0:35 Categories, Shown switch, add and remove
 - 0:53 The prompt, screenshot limit, Save, Slack route
 - 1:19 MCP: pods_report_problem_config, pods_update_report_problem_config
+
+### SUP-044: Slack alerts: one channel per queue
+
+Hindi title: Slack alerts: हर queue का channel
+
+Length: EN 1:35, HI 1:38. Tags: Support, Slack, alerts, channels.
+
+Slack alerts routes six Support events to Slack channels. You see the six events, the channel box for each, the Send test button, and why Save sends only what you changed.
+
+MCP tools: communications_slack_alert_settings (R), communications_update_slack_alert_routes (W), communications_send_slack_alert_test (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:21 Why it exists
+- 0:37 Who uses it
+- 0:43 What you can do
+- 1:12 Do it with MCP
+- 1:29 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:21 यह क्यों है
+- 0:38 कौन इस्तेमाल करता है
+- 0:44 आप क्या कर सकते हैं
+- 1:15 MCP से कैसे करें
+- 1:32 समापन
+
+Shown where (EN):
+- 0:05 Six events, one channel box each
+- 0:21 Why: the right channel at once; records saved first
+- 0:38 Who sets the routes
+- 0:43 Off or a channel; one route is set
+- 0:57 Send test and Save
+- 1:12 MCP: communications_slack_alert_settings, communications_update_slack_alert_routes, communications_send_slack_alert_test
 

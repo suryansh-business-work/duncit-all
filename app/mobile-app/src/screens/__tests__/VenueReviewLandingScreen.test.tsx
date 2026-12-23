@@ -84,7 +84,9 @@ describe('VenueReviewLandingScreen', () => {
     expect(screen.getByTestId('venue-review-loading')).toBeOnTheScreen();
     expect(await screen.findByText('How was your time at Cafe Nook?')).toBeOnTheScreen();
     // The app's own copy read shares the client; the landing itself is asked once.
-    expect(request.mock.calls.filter(([doc]) => doc === VenueReviewLandingScreenDocument)).toHaveLength(1);
+    expect(
+      request.mock.calls.filter(([doc]) => doc === VenueReviewLandingScreenDocument),
+    ).toHaveLength(1);
     expect(request).toHaveBeenCalledWith(VenueReviewLandingScreenDocument, {
       venueId: 'v1',
       src: 'TABLE',

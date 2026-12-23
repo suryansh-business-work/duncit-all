@@ -632,6 +632,24 @@ export const OPENAI_TASKS = {
     description: 'Writes the one-paragraph answer above the results of an AI header search.',
     when_off: 'The AI search shows its results without the written answer.',
   },
+  'venue_reputation.reply': {
+    label: 'Venue review reply draft',
+    module: 'Venue Studio',
+    description: 'Drafts an owner reply to one Google review, when the venue asks, in the review\'s language. A person approves it before anything is posted.',
+    when_off: 'Venues write their review replies by hand; the rest of Reputation keeps working.',
+  },
+  'venue_reputation.resolution': {
+    label: 'Venue complaint next steps',
+    module: 'Venue Studio',
+    description: 'Suggests next steps for one low-rated Duncit feedback, for the venue\'s staff only.',
+    when_off: 'Complaints are handled without the suggestion.',
+  },
+  'venue_reputation.improvements': {
+    label: 'Venue improvement ideas',
+    module: 'Venue Studio',
+    description: 'Lists improvement ideas from a venue\'s last 90 days of Duncit feedback, when the venue asks. The same feedback answers from the saved result.',
+    when_off: 'The dashboard shows the categories to improve, worked out without AI.',
+  },
   'table.ai_search': {
     label: 'Table search: understand the words',
     module: 'Platform',

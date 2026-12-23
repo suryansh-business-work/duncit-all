@@ -197,6 +197,7 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
   venueTableTypeDefs: 'venues',
   venueCameraTypeDefs: 'venues',
   venueLiveTypeDefs: 'venues',
+  venueReputationTypeDefs: 'venues',
   // Venue Smart POS: the reads (menu, staff, registers, shifts, bills, Orders board, sales) and the staff
   // list are tools; the counter's money, PINs and settings are denied by name in denylist.ts.
   venuePosTypeDefs: 'venues',

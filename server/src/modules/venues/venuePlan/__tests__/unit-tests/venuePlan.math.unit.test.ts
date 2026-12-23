@@ -30,6 +30,9 @@ describe('what each plan holds', () => {
     expect(planForFeature(VENUE_SMART_FLAG.TABLE_QR)).toBe('BASIC');
     expect(planForFeature(VENUE_SMART_FLAG.POS)).toBe('SMART');
     expect(planForFeature(VENUE_SMART_FLAG.FOOTFALL)).toBe('AI_SMART_PLUS');
+    expect(planForFeature(VENUE_SMART_FLAG.REPUTATION)).toBe('AI_SMART_PLUS');
+    expect(planForFeature(VENUE_SMART_FLAG.REPUTATION_AI)).toBe('AI_SMART_PLUS');
+    expect(planFeatures('SMART')).not.toContain(VENUE_SMART_FLAG.REPUTATION);
     expect(planForFeature('studio_venue_pods')).toBeNull();
   });
 });

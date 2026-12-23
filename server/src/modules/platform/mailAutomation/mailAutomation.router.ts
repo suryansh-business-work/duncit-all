@@ -5,6 +5,7 @@ import { intelGmailAccounts } from '@modules/ai/intel/connectors/gmail/gmailAcco
 import { GOOGLE_DRIVE_PURPOSE, googleDriveAccounts } from '@modules/platform/googleDrive/googleDrive.accounts';
 import { warmupAccounts } from '@modules/platform/emailWarmup/warmup.accounts';
 import { EMAIL_WARMUP_PURPOSE } from '@modules/platform/emailWarmup/warmup.constants';
+import { isVenueGooglePurpose, venueGoogle } from '@modules/venues/venueReputation/reputation.googleService';
 import { INTEL_GMAIL_PURPOSE, oauthStatePurpose, trimTrailingSlash } from './gmail.oauth';
 import { mailAutomationService } from './mailAutomation.service';
 
@@ -42,6 +43,10 @@ export function buildGmailOAuthRouter(): Router {
     }
     if (purpose === GOOGLE_DRIVE_PURPOSE) {
       res.redirect(await googleDriveAccounts.callbackRedirect({ code, state, denied }));
+      return;
+    }
+    if (isVenueGooglePurpose(purpose)) {
+      res.redirect(await venueGoogle.callbackRedirect({ code, state, denied }));
       return;
     }
 

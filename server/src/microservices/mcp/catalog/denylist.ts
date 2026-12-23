@@ -79,6 +79,13 @@ const DENIED_FIELDS: ReadonlyMap<string, string> = new Map([
   ['claimVenueCameraCounter', 'reported by a venue’s paired device on its own session'],
   ['releaseVenueCameraCounter', 'reported by a venue’s paired device on its own session'],
   ['recordVenueFootfall', 'reported by a venue’s paired device on its own session'],
+  // Venue reputation: the review page counts its own scans and button presses; feedback is the
+  // guest's own words; Google is connected, and a reply approved, by the venue's own people.
+  ['venueReviewLanding', 'counted by the review page as a guest scans a review QR or presses its buttons'],
+  ['recordVenueReviewClick', 'counted by the review page as a guest scans a review QR or presses its buttons'],
+  ['submitVenueFeedback', 'feedback is given by the guest themselves, about their own visit'],
+  ['venueGoogleConnectUrl', 'the venue owner connects Google in their own browser'],
+  ['approveVenueReviewReply', 'a reply goes on Google only when the venue approves it in Venue Studio'],
   ['reportVenueStreamGap', 'reported by a venue’s paired device on its own session'],
   ['reportVenueTableOccupancy', 'reported by a venue’s paired device on its own session'],
   ['venueTableByQr', 'sent by a guest’s phone from a table’s QR sticker'],

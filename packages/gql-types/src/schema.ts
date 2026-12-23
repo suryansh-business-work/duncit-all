@@ -29719,6 +29719,8 @@ export type Mutation = {
   approveVenue: Venue;
   /** Approve a refund: UPI goes back through the venue's Razorpay, cash comes out of the open till. */
   approveVenuePosRefund: VenuePosOrder;
+  /** The venue (never Duncit staff) approves one reply, which sends it to Google now. */
+  approveVenueReviewReply: VenueReviewReply;
   /** Owner approves a pending booking request — the pod goes live. round: the offer round read (refused when the terms changed since). */
   approveVenueSlotRequest: VenueSlot;
   /** Products portal: approve a partner warehouse so it goes live (usable for shipping). */
@@ -29959,6 +29961,8 @@ export type Mutation = {
   checkTelephonyApps: TelephonyApps;
   /** Ask Razorpay about a waiting UPI payment. It is confirmed only on a capture of exactly the amount. */
   checkVenuePosUpiPayment: VenuePosPaymentResult;
+  /** Venue owner only: map a location of the connected Google account to this venue. */
+  chooseVenueGoogleLocation: VenueGoogleStatus;
   /** Owner or Venues console: note the plan picked. Nothing is switched on until it is paid for. */
   chooseVenuePlan: VenuePlanStatus;
   /** CI: a runner claims its shard of a dispatched run. */
@@ -30657,6 +30661,8 @@ export type Mutation = {
   deleteVenueChatMessage: Scalars['Boolean']['output'];
   /** Venue owner / venues console: delete a food coupon. Orders that used it keep their record of it. */
   deleteVenueFoodCoupon: Scalars['Boolean']['output'];
+  /** The venue (never Duncit staff) takes its reply off a Google review. */
+  deleteVenueGoogleReply: Scalars['Boolean']['output'];
   deleteVenueLead: Scalars['Boolean']['output'];
   deleteVenueSlot: Scalars['Boolean']['output'];
   /** Venue owner or a manager device: take a table off the floor plan. History stays; orders are untouched. */
@@ -30731,6 +30737,8 @@ export type Mutation = {
   disconnectMailAutomationAccount: Scalars['Boolean']['output'];
   /** Remove the account, its tokens and everything read from it; the network is asked to forget the token too. */
   disconnectSocialAccount: Scalars['Boolean']['output'];
+  /** Venue owner only: forget the Google account and withdraw Duncit's access. Replies already on Google stay. */
+  disconnectVenueGoogle: VenueGoogleStatus;
   disconnectWorkflowNodes: Workflow;
   /** Record that the signed-in user closed this popup, so it never returns. */
   dismissAppPopup: Scalars['Boolean']['output'];
@@ -30755,6 +30763,8 @@ export type Mutation = {
   draftIgLeadMessage: IgLead;
   /** Claude drafts the step's text, for one lead when lead_id is given. Nothing is saved. */
   draftSequenceStep: OutreachDraft;
+  /** AI: draft a reply to one Google review into the approval queue. Sends nothing to Google. */
+  draftVenueReviewReply: VenueReviewReply;
   dummyCheckout: Payment;
   /** Gift card purchase via the dummy gateway. */
   dummyGiftCardCheckout: Payment;
@@ -31514,6 +31524,8 @@ export type Mutation = {
   recordVenuePosCardPayment: VenuePosPaymentResult;
   /** Record cash taken at the counter; the change is worked out on the server. */
   recordVenuePosCashPayment: VenuePosPaymentResult;
+  /** Public: count a press of the Google or the Duncit feedback button on a review link. */
+  recordVenueReviewClick: Scalars['Boolean']['output'];
   recordWatchVideo: Scalars['Boolean']['output'];
   /** Counts what a page showed. Sent by the websites, only for visitors who allowed analytics. */
   recordWebsiteExperienceEvents: Scalars['Boolean']['output'];
@@ -31599,6 +31611,8 @@ export type Mutation = {
   rejectVenueCounterOffer: Scalars['Boolean']['output'];
   /** Turn a refund request down. No money moves. */
   rejectVenuePosRefund: VenuePosOrder;
+  /** Discard one reply waiting for approval. Nothing is sent to Google. */
+  rejectVenueReviewReply: VenueReviewReply;
   /** Rejoin a pod the caller previously backed out of — no payment, until the pod completes. */
   rejoinPod: PodMember;
   /** Finance: release an approved payroll for a pay date (today or up to 60 days ahead). Not by the person who approved it. Salaries are paid through RazorpayX on that day. */
@@ -32352,6 +32366,10 @@ export type Mutation = {
   saveVenueCameraSource: VenueCameraSource;
   /** Add or change a register: its name, place, the REGISTER device that runs it and its settings (manager approval, printer, card terminal). */
   saveVenueRegister: VenueRegister;
+  /** Venue owner, a manager device or Duncit staff: change the venue's reputation settings (review place, AI switch, brand voice, reply style, complaints). */
+  saveVenueReputationSettings: VenueReputationSettings;
+  /** Write or edit a reply into the approval queue. Sends nothing to Google. */
+  saveVenueReviewReply: VenueReviewReply;
   /** Add a counter or kitchen person, or change one's name, role or whether they are active. A PIN is set separately. */
   saveVenueStaffMember: VenueStaffMember;
   /** Venue owner or a manager device: add a table (no id) or change one. Status, QR and history are untouched. */
@@ -33121,6 +33139,8 @@ export type Mutation = {
   submitSurveyResponse: SurveyResponse;
   /** Leave a 1-5 satisfaction rating + optional comment on a resolved/closed ticket (owner-only, one-time). */
   submitTicketFeedback: Ticket;
+  /** Signed in: give or edit feedback on a pod at the venue the person checked in to. */
+  submitVenueFeedback: VenueFeedbackGiven;
   submitVenueFinal: Venue;
   /** Public: rate a served order. Once per order. */
   submitVenueFoodFeedback: VenueFoodOrder;
@@ -33148,6 +33168,10 @@ export type Mutation = {
   suggestSocialMessage: SocialReplySuggestion;
   /** Ask Claude for a draft reply. Nothing is sent: the person edits it and presses Send. */
   suggestSocialReply: SocialReplySuggestion;
+  /** AI: next steps for one complaint, for the venue's staff. */
+  suggestVenueComplaintResolution: Scalars['String']['output'];
+  /** AI: improvement ideas from the last 90 days of Duncit feedback. The same feedback answers from the saved result. */
+  suggestVenueImprovements: VenueAiText;
   /**
    * Generates (or regenerates) the AI summary of a CALL log from its transcript:
    * summary, key points, sentiment, outcome and follow-ups. A suggested
@@ -33645,6 +33669,8 @@ export type Mutation = {
   updateUser: User;
   /** Save a venue's banner kit: its owner, or a Venues console editor. */
   updateVenueBannerKit: Venue;
+  /** Move a complaint (open, in progress, resolved), assign it to a staff member or add an internal note. */
+  updateVenueComplaint: VenueOwnerFeedback;
   /** Venue owner / venues console: edit a food coupon. */
   updateVenueFoodCoupon: VenueFoodCoupon;
   /** Super Admin: change the Venue Kit plan every surface shows. */
@@ -33728,6 +33754,8 @@ export type Mutation = {
   venueDecidePodSeries: PodSeriesDecisionResult;
   /** Public: a one-shot pass to upload one feedback photo for a served, not yet rated order. */
   venueFoodFeedbackUploadPass: ImagekitAuth;
+  /** Venue owner only: Google's sign-in page. The owner authorises Google themselves. */
+  venueGoogleConnectUrl: Scalars['String']['output'];
   /** The venue takes its slot back while the offer is still enrolling; the offer returns to venues' lists and the venue pays the Pod Settings penalty. */
   venueWithdrawAutoPod: AutoPod;
   /** Verify the 6-digit Aadhaar OTP: APPROVED when the UIDAI name matches the profile, otherwise PENDING for an admin. */
@@ -34500,6 +34528,13 @@ export type MutationApproveVenuePosRefundArgs = {
 };
 
 
+export type MutationApproveVenueReviewReplyArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  reply_id: Scalars['ID']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type MutationApproveVenueSlotRequestArgs = {
   round?: InputMaybe<Scalars['Int']['input']>;
   slot_id: Scalars['ID']['input'];
@@ -35029,6 +35064,12 @@ export type MutationCheckSocialPostsQualityArgs = {
 export type MutationCheckVenuePosUpiPaymentArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   input: CheckVenuePosUpiPaymentInput;
+};
+
+
+export type MutationChooseVenueGoogleLocationArgs = {
+  location_name: Scalars['String']['input'];
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -36962,6 +37003,13 @@ export type MutationDeleteVenueFoodCouponArgs = {
 };
 
 
+export type MutationDeleteVenueGoogleReplyArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  review_name: Scalars['String']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteVenueLeadArgs = {
   id: Scalars['ID']['input'];
 };
@@ -37114,6 +37162,11 @@ export type MutationDisconnectSocialAccountArgs = {
 };
 
 
+export type MutationDisconnectVenueGoogleArgs = {
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type MutationDisconnectWorkflowNodesArgs = {
   exit?: InputMaybe<Scalars['String']['input']>;
   source: Scalars['String']['input'];
@@ -37172,6 +37225,14 @@ export type MutationDraftSequenceStepArgs = {
   lead_id?: InputMaybe<Scalars['ID']['input']>;
   sequence_id: Scalars['ID']['input'];
   step_index: Scalars['Int']['input'];
+};
+
+
+export type MutationDraftVenueReviewReplyArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  review_name: Scalars['String']['input'];
+  style?: InputMaybe<VenueReplyStyle>;
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -38834,6 +38895,13 @@ export type MutationRecordVenuePosCashPaymentArgs = {
 };
 
 
+export type MutationRecordVenueReviewClickArgs = {
+  src?: InputMaybe<Scalars['String']['input']>;
+  target: VenueReviewTarget;
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type MutationRecordWatchVideoArgs = {
   report: WatchVideoReport;
 };
@@ -39038,6 +39106,13 @@ export type MutationRejectVenueCounterOfferArgs = {
 export type MutationRejectVenuePosRefundArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   input: RejectVenuePosRefundInput;
+};
+
+
+export type MutationRejectVenueReviewReplyArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  reply_id: Scalars['ID']['input'];
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -40619,6 +40694,21 @@ export type MutationSaveVenueCameraSourceArgs = {
 export type MutationSaveVenueRegisterArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   input: SaveVenueRegisterInput;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSaveVenueReputationSettingsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  input: VenueReputationSettingsInput;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSaveVenueReviewReplyArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  review_name: Scalars['String']['input'];
+  text: Scalars['String']['input'];
   venue_id: Scalars['ID']['input'];
 };
 
@@ -42644,6 +42734,11 @@ export type MutationSubmitTicketFeedbackArgs = {
 };
 
 
+export type MutationSubmitVenueFeedbackArgs = {
+  input: VenueFeedbackInput;
+};
+
+
 export type MutationSubmitVenueFinalArgs = {
   venue_id?: InputMaybe<Scalars['ID']['input']>;
 };
@@ -42713,6 +42808,19 @@ export type MutationSuggestSocialMessageArgs = {
 
 export type MutationSuggestSocialReplyArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationSuggestVenueComplaintResolutionArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  feedback_id: Scalars['ID']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSuggestVenueImprovementsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -44287,6 +44395,14 @@ export type MutationUpdateVenueBannerKitArgs = {
 };
 
 
+export type MutationUpdateVenueComplaintArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  feedback_id: Scalars['ID']['input'];
+  input: VenueComplaintInput;
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type MutationUpdateVenueFoodCouponArgs = {
   coupon_id: Scalars['ID']['input'];
   input: UpdateVenueFoodCouponInput;
@@ -44554,6 +44670,12 @@ export type MutationVenueDecidePodSeriesArgs = {
 export type MutationVenueFoodFeedbackUploadPassArgs = {
   access_key?: InputMaybe<Scalars['String']['input']>;
   order_id: Scalars['ID']['input'];
+};
+
+
+export type MutationVenueGoogleConnectUrlArgs = {
+  login_hint?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
 };
 
 
@@ -45117,6 +45239,14 @@ export type MyReferral = {
    * written one, which the apps answer with their shipped default.
    */
   share_message: Scalars['String']['output'];
+};
+
+export type MyVenueFeedback = {
+  __typename?: 'MyVenueFeedback';
+  categories: Array<VenueFeedbackCategory>;
+  eligible: Array<VenueFeedbackEligible>;
+  given: Array<VenueFeedbackGiven>;
+  venue_id: Scalars['ID']['output'];
 };
 
 /** Which of the caller's own food orders to list. */
@@ -55907,6 +56037,10 @@ export type Query = {
   /** The venue owner's chats with the hosts of pods at their venues (one venue, or all of theirs). */
   myVenueChatThreads: VenueChatThreadPage;
   myVenueEarningsSummary: EarningsSummary;
+  /** Signed in: what the person may rate at this venue and what they already said. */
+  myVenueFeedback: MyVenueFeedback;
+  /** Signed in: every venue feedback the person gave. */
+  myVenueFeedbackHistory: Array<VenueFeedbackGiven>;
   /** Public: the caller's own food orders — placed by the signed-in account, or proven by a key from this device. Newest first. */
   myVenueFoodOrders: VenueFoodOrderTablePage;
   /**  Venue health for a venue owned by the signed-in user.  */
@@ -57410,6 +57544,8 @@ export type Query = {
   venueCounterQuote: VenueOfferQuoteResult;
   /** Venue owner or a manager device: the venue's paired devices, grouped, with who is online. */
   venueDevices: VenueDeviceList;
+  /** Public: the venue's Duncit rating and recent Duncit feedback. */
+  venueDuncitRating: VenueDuncitRating;
   /** Venue owner or a manager device: average stay and tables in use. */
   venueFloorStats: VenueFloorStats;
   /** Venue owner / venues console: the food coupons of one venue. */
@@ -57426,6 +57562,14 @@ export type Query = {
   venueFoodStats: VenueFoodStats;
   /** Venue owner or a manager device: people in and out over a range, by hour, with people inside now and the busiest hour. tz defaults to the admin's zone. */
   venueFootfall: VenueFootfall;
+  /** The locations the connected Google account manages, to map one to this venue. */
+  venueGoogleLocations: Array<VenueGoogleLocation>;
+  /** One Google review of the mapped location, live from Google. */
+  venueGoogleReview: VenueGoogleReview;
+  /** One page of the mapped location's Google reviews, live from Google. */
+  venueGoogleReviews: VenueGoogleReviewPage;
+  /** Venue owner, a manager device or Duncit staff: where the venue's Google Business Profile link stands. */
+  venueGoogleStatus: VenueGoogleStatus;
   /**  Admin-only: health for a specific venue.  */
   venueHealth?: Maybe<HealthScore>;
   /** Fees & Minimum Spend of the given APPROVED, active venues, in the order asked (at most 200 ids). Active hosts only — empty for anyone else. */
@@ -57454,6 +57598,8 @@ export type Query = {
   venueOfferQuote: VenueOfferQuoteResult;
   /** The kitchen's Orders board: paid QR food orders and counter kitchen tickets, with Active, Ready and Served-today counts and the oldest active age. */
   venueOrdersBoard: VenueOrdersBoard;
+  /** Duncit feedback on the venue, newest first, 20 a page; filter by stars or complaint status. */
+  venueOwnerFeedback: VenueOwnerFeedbackPage;
   venueOwnerStats: VenueOwnerStats;
   /** Every payment for a venue's plans, newest first. Its owner, or the Venues console. */
   venuePlanPurchases: Array<VenuePlanPurchase>;
@@ -57497,6 +57643,16 @@ export type Query = {
   venueRentalBookingsTable: RentalBookingTablePage;
   /** Venue owner or venues console: the venue's rental numbers. */
   venueRentalStats: RentalVenueStats;
+  /** Venue owner, a manager device or Duncit staff: the reputation dashboard for a period. */
+  venueReputationDashboard: VenueReputationDashboard;
+  /** Venue owner, a manager device or Duncit staff: the venue's reputation settings. */
+  venueReputationSettings: VenueReputationSettings;
+  /** Public: what a scanned review link shows. Counts the scan. */
+  venueReviewLanding: VenueReviewLanding;
+  /** A review link and its QR for one placement (table, receipt, NFC tag...). */
+  venueReviewLink: VenueReviewLink;
+  /** Owner replies waiting for approval (default), published or rejected. */
+  venueReviewReplies: Array<VenueReviewReply>;
   /** The venue's own sales (counter bills and paid QR food orders) between two days: total, paid orders, average bill, by method, by hour, against the days before. */
   venueSalesReport: VenueSalesReport;
   /** One shift with its takings by method, expected and counted cash, and the difference. An open shift's figures are live. */
@@ -61836,6 +61992,11 @@ export type QueryMyVenueChatThreadsArgs = {
 };
 
 
+export type QueryMyVenueFeedbackArgs = {
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type QueryMyVenueFoodOrdersArgs = {
   input: MyVenueFoodOrdersInput;
 };
@@ -64835,6 +64996,11 @@ export type QueryVenueDevicesArgs = {
 };
 
 
+export type QueryVenueDuncitRatingArgs = {
+  venue_id: Scalars['ID']['input'];
+};
+
+
 export type QueryVenueFloorStatsArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
   from: Scalars['String']['input'];
@@ -64884,6 +65050,34 @@ export type QueryVenueFootfallArgs = {
   source_id?: InputMaybe<Scalars['ID']['input']>;
   to: Scalars['String']['input'];
   tz?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueGoogleLocationsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueGoogleReviewArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  review_name: Scalars['String']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueGoogleReviewsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  page_token?: InputMaybe<Scalars['String']['input']>;
+  rating?: InputMaybe<Scalars['Int']['input']>;
+  unanswered_only?: InputMaybe<Scalars['Boolean']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueGoogleStatusArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
   venue_id: Scalars['ID']['input'];
 };
 
@@ -64959,6 +65153,15 @@ export type QueryVenueOfferQuoteArgs = {
 
 export type QueryVenueOrdersBoardArgs = {
   deviceSession?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueOwnerFeedbackArgs = {
+  complaint?: InputMaybe<VenueComplaintStatus>;
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  rating?: InputMaybe<Scalars['Int']['input']>;
   venue_id: Scalars['ID']['input'];
 };
 
@@ -65055,6 +65258,42 @@ export type QueryVenueRentalBookingsTableArgs = {
 
 
 export type QueryVenueRentalStatsArgs = {
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueReputationDashboardArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  from: Scalars['String']['input'];
+  to: Scalars['String']['input'];
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueReputationSettingsArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueReviewLandingArgs = {
+  ref?: InputMaybe<Scalars['String']['input']>;
+  src?: InputMaybe<Scalars['String']['input']>;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueReviewLinkArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  ref?: InputMaybe<Scalars['String']['input']>;
+  source: VenueReviewSource;
+  venue_id: Scalars['ID']['input'];
+};
+
+
+export type QueryVenueReviewRepliesArgs = {
+  deviceSession?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<VenueReplyStatus>;
   venue_id: Scalars['ID']['input'];
 };
 
@@ -83900,6 +84139,13 @@ export type VenueAgreementView = {
   venue_total: Scalars['Float']['output'];
 };
 
+export type VenueAiText = {
+  __typename?: 'VenueAiText';
+  at?: Maybe<Scalars['String']['output']>;
+  cached?: Maybe<Scalars['Boolean']['output']>;
+  text: Scalars['String']['output'];
+};
+
 export type VenueAutoExtend = {
   __typename?: 'VenueAutoExtend';
   enabled: Scalars['Boolean']['output'];
@@ -84289,6 +84535,13 @@ export type VenueCategory = {
   super_category_name: Scalars['String']['output'];
 };
 
+export type VenueCategoryAverage = {
+  __typename?: 'VenueCategoryAverage';
+  average: Scalars['Float']['output'];
+  category: VenueFeedbackCategory;
+  count: Scalars['Int']['output'];
+};
+
 export type VenueCategoryInput = {
   category_id: Scalars['ID']['input'];
   sub_category_id: Scalars['ID']['input'];
@@ -84435,6 +84688,39 @@ export type VenueClosedReason =
   | 'TOO_FAR'
   | 'WEEKLY_OFF';
 
+export type VenueComplaint = {
+  __typename?: 'VenueComplaint';
+  assignee: Scalars['String']['output'];
+  notes: Array<VenueComplaintNote>;
+  resolved_at?: Maybe<Scalars['String']['output']>;
+  status: VenueComplaintStatus;
+};
+
+export type VenueComplaintCounts = {
+  __typename?: 'VenueComplaintCounts';
+  in_progress: Scalars['Int']['output'];
+  open: Scalars['Int']['output'];
+  resolved: Scalars['Int']['output'];
+};
+
+export type VenueComplaintInput = {
+  assignee?: InputMaybe<Scalars['String']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<VenueComplaintStatus>;
+};
+
+export type VenueComplaintNote = {
+  __typename?: 'VenueComplaintNote';
+  at?: Maybe<Scalars['String']['output']>;
+  by: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+};
+
+export type VenueComplaintStatus =
+  | 'IN_PROGRESS'
+  | 'OPEN'
+  | 'RESOLVED';
+
 /** The doorway's counting line, in fractions of the picture (0 to 1). */
 export type VenueCountingLine = {
   __typename?: 'VenueCountingLine';
@@ -84563,6 +84849,106 @@ export type VenueDocument = {
 export type VenueDocumentInput = {
   type: Scalars['String']['input'];
   url: Scalars['String']['input'];
+};
+
+/** The Duncit rating: Duncit feedback and food-order ratings only. Google's rating is never part of it. */
+export type VenueDuncitRating = {
+  __typename?: 'VenueDuncitRating';
+  average: Scalars['Float']['output'];
+  count: Scalars['Int']['output'];
+  distribution: Array<VenueStarCount>;
+  feedback_count: Scalars['Int']['output'];
+  food_rating_count: Scalars['Int']['output'];
+  recent: Array<VenueFeedbackPublic>;
+  venue_id: Scalars['ID']['output'];
+};
+
+/** What a venue can rate. FOOD_BEVERAGE is asked only at a venue that serves food. */
+export type VenueFeedbackCategory =
+  | 'ACCESSIBILITY'
+  | 'AMBIENCE'
+  | 'CLEANLINESS'
+  | 'FOOD_BEVERAGE'
+  | 'SERVICE'
+  | 'VALUE';
+
+export type VenueFeedbackCategoryInput = {
+  category: VenueFeedbackCategory;
+  rating: Scalars['Int']['input'];
+};
+
+export type VenueFeedbackCategoryRating = {
+  __typename?: 'VenueFeedbackCategoryRating';
+  category: VenueFeedbackCategory;
+  rating: Scalars['Int']['output'];
+};
+
+export type VenueFeedbackEligible = {
+  __typename?: 'VenueFeedbackEligible';
+  at: Scalars['String']['output'];
+  experience: VenueFeedbackExperience;
+  experience_id: Scalars['ID']['output'];
+  title: Scalars['String']['output'];
+};
+
+/** The Duncit experience feedback is about: a pod at the venue the person checked in to. */
+export type VenueFeedbackExperience =
+  | 'ATTENDANCE';
+
+export type VenueFeedbackGiven = {
+  __typename?: 'VenueFeedbackGiven';
+  categories: Array<VenueFeedbackCategoryRating>;
+  comment: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  experience: VenueFeedbackExperience;
+  experience_id: Scalars['ID']['output'];
+  follow_up_consent: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  overall: Scalars['Int']['output'];
+  tags: Array<Scalars['String']['output']>;
+  updated_at?: Maybe<Scalars['String']['output']>;
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenueFeedbackInput = {
+  categories?: InputMaybe<Array<VenueFeedbackCategoryInput>>;
+  comment?: InputMaybe<Scalars['String']['input']>;
+  experience: VenueFeedbackExperience;
+  experience_id: Scalars['ID']['input'];
+  follow_up_consent?: InputMaybe<Scalars['Boolean']['input']>;
+  overall: Scalars['Int']['input'];
+  tags?: InputMaybe<Array<Scalars['String']['input']>>;
+  venue_id: Scalars['ID']['input'];
+};
+
+export type VenueFeedbackPublic = {
+  __typename?: 'VenueFeedbackPublic';
+  comment: Scalars['String']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  overall: Scalars['Int']['output'];
+  tags: Array<Scalars['String']['output']>;
+};
+
+export type VenueFeedbackStats = {
+  __typename?: 'VenueFeedbackStats';
+  average: Scalars['Float']['output'];
+  categories: Array<VenueCategoryAverage>;
+  complaints: VenueComplaintCounts;
+  count: Scalars['Int']['output'];
+  distribution: Array<VenueStarCount>;
+  /** Categories averaging under 3.5 from at least 3 ratings: worked out without AI. */
+  improve_categories: Array<VenueFeedbackCategory>;
+  issues: Array<VenueFeedbackTheme>;
+  positive_themes: Array<VenueFeedbackTheme>;
+  sentiment: VenueSentiment;
+  trend: Array<VenueRatingWeek>;
+};
+
+export type VenueFeedbackTheme = {
+  __typename?: 'VenueFeedbackTheme';
+  count: Scalars['Int']['output'];
+  tag: Scalars['String']['output'];
 };
 
 /** Seating over a range. */
@@ -85080,6 +85466,65 @@ export type VenueFootfallReceipt = {
   duplicate: Scalars['Boolean']['output'];
   in: Scalars['Int']['output'];
   out: Scalars['Int']['output'];
+};
+
+export type VenueGoogleLocation = {
+  __typename?: 'VenueGoogleLocation';
+  account_name: Scalars['String']['output'];
+  address: Scalars['String']['output'];
+  location_name: Scalars['String']['output'];
+  place_id: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  verified: Scalars['Boolean']['output'];
+};
+
+/** A Google review, read live from Google and not stored by Duncit. */
+export type VenueGoogleReview = {
+  __typename?: 'VenueGoogleReview';
+  comment: Scalars['String']['output'];
+  created_at: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  rating: Scalars['Int']['output'];
+  reply: Scalars['String']['output'];
+  reply_at?: Maybe<Scalars['String']['output']>;
+  /** A reply is waiting for approval in Duncit. */
+  reply_pending?: Maybe<Scalars['Boolean']['output']>;
+  reviewer: Scalars['String']['output'];
+  updated_at: Scalars['String']['output'];
+};
+
+export type VenueGoogleReviewPage = {
+  __typename?: 'VenueGoogleReviewPage';
+  average_rating?: Maybe<Scalars['Float']['output']>;
+  next_page_token?: Maybe<Scalars['String']['output']>;
+  reviews: Array<VenueGoogleReview>;
+  total_reviews?: Maybe<Scalars['Int']['output']>;
+};
+
+/** Where a venue's Google Business Profile link stands. Google numbers are shown only while CONNECTED or SYNC_FAILED. */
+export type VenueGoogleState =
+  | 'API_ACCESS_PENDING'
+  | 'AUTHORIZATION_EXPIRED'
+  | 'CONNECTED'
+  | 'NOT_CONNECTED'
+  | 'SYNC_FAILED'
+  | 'VERIFICATION_REQUIRED';
+
+export type VenueGoogleStatus = {
+  __typename?: 'VenueGoogleStatus';
+  google_email: Scalars['String']['output'];
+  /** Google's own average, as Google last reported it. Never mixed with Duncit's rating. */
+  google_rating?: Maybe<Scalars['Float']['output']>;
+  google_review_count?: Maybe<Scalars['Int']['output']>;
+  last_sync_at?: Maybe<Scalars['String']['output']>;
+  last_sync_error: Scalars['String']['output'];
+  location_chosen: Scalars['Boolean']['output'];
+  location_title: Scalars['String']['output'];
+  metrics_at?: Maybe<Scalars['String']['output']>;
+  /** Duncit has a Google OAuth client set up, so Connect Google can work. */
+  oauth_ready: Scalars['Boolean']['output'];
+  place_id: Scalars['String']['output'];
+  state: VenueGoogleState;
 };
 
 /** A venue's Fees & Minimum Spend as a host weighs it before picking the venue for a pod (rupees). */
@@ -85797,6 +86242,28 @@ export type VenueOrdersBoardSource =
   | 'POS'
   /** A guest's QR food order (moves on the kitchen screen). */
   | 'QR';
+
+/** Duncit feedback as the venue sees it. The customer's first name only, and follow-up only with their consent. */
+export type VenueOwnerFeedback = {
+  __typename?: 'VenueOwnerFeedback';
+  categories: Array<VenueFeedbackCategoryRating>;
+  comment: Scalars['String']['output'];
+  complaint?: Maybe<VenueComplaint>;
+  created_at?: Maybe<Scalars['String']['output']>;
+  customer_name: Scalars['String']['output'];
+  follow_up_consent: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  overall: Scalars['Int']['output'];
+  tags: Array<Scalars['String']['output']>;
+};
+
+export type VenueOwnerFeedbackPage = {
+  __typename?: 'VenueOwnerFeedbackPage';
+  items: Array<VenueOwnerFeedback>;
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  total: Scalars['Int']['output'];
+};
 
 /** Owner-scoped venue KPIs. venue_id narrows to one venue; omitted = all venues. */
 export type VenueOwnerStats = {
@@ -86600,6 +87067,13 @@ export type VenuePrinterType =
   | 'BLUETOOTH'
   | 'NETWORK';
 
+export type VenueRatingWeek = {
+  __typename?: 'VenueRatingWeek';
+  average: Scalars['Float']['output'];
+  count: Scalars['Int']['output'];
+  week_start: Scalars['String']['output'];
+};
+
 export type VenueReceiptPrinter = {
   __typename?: 'VenueReceiptPrinter';
   name: Scalars['String']['output'];
@@ -86739,6 +87213,117 @@ export type VenueRentalUnit =
   | 'HOUR'
   | 'SLOT';
 
+/** An owner reply waits for a person to approve it; approving sends it to Google. There is no auto-publish. */
+export type VenueReplyStatus =
+  | 'PENDING_APPROVAL'
+  | 'PUBLISHED'
+  | 'REJECTED';
+
+export type VenueReplyStyle =
+  | 'CONCISE'
+  | 'FRIENDLY'
+  | 'PROFESSIONAL';
+
+export type VenueReputationDashboard = {
+  __typename?: 'VenueReputationDashboard';
+  ai_insight?: Maybe<VenueAiText>;
+  feedback: VenueFeedbackStats;
+  from: Scalars['String']['output'];
+  google: VenueGoogleStatus;
+  links: VenueReviewLinkStats;
+  settings: VenueReputationSettings;
+  to: Scalars['String']['output'];
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenueReputationSettings = {
+  __typename?: 'VenueReputationSettings';
+  /** The venue's own AI switch. Off, everything still works by hand. */
+  ai_enabled: Scalars['Boolean']['output'];
+  brand_voice: Scalars['String']['output'];
+  changed_by: Scalars['String']['output'];
+  /** Open a complaint for Duncit feedback of 2 stars or less. */
+  complaints_enabled: Scalars['Boolean']['output'];
+  /** The Google place the review link opens. */
+  google_place_id: Scalars['String']['output'];
+  reply_style: VenueReplyStyle;
+  updated_at?: Maybe<Scalars['String']['output']>;
+  venue_id: Scalars['ID']['output'];
+};
+
+export type VenueReputationSettingsInput = {
+  ai_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  brand_voice?: InputMaybe<Scalars['String']['input']>;
+  complaints_enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  google_place_id?: InputMaybe<Scalars['String']['input']>;
+  reply_style?: InputMaybe<VenueReplyStyle>;
+};
+
+/** What a scanned review link shows: both Google's own review page and Duncit feedback, to everybody. */
+export type VenueReviewLanding = {
+  __typename?: 'VenueReviewLanding';
+  cover_image_url: Scalars['String']['output'];
+  google_review_url?: Maybe<Scalars['String']['output']>;
+  source: VenueReviewSource;
+  venue_id: Scalars['ID']['output'];
+  venue_name: Scalars['String']['output'];
+};
+
+export type VenueReviewLink = {
+  __typename?: 'VenueReviewLink';
+  /** PNG, ready to download or print. */
+  qr_data_url: Scalars['String']['output'];
+  ref: Scalars['String']['output'];
+  source: VenueReviewSource;
+  url: Scalars['String']['output'];
+};
+
+/** Review-link counters. A Google click is someone opening Google's page, not a posted review. */
+export type VenueReviewLinkStats = {
+  __typename?: 'VenueReviewLinkStats';
+  feedback_clicks: Scalars['Int']['output'];
+  google_clicks: Scalars['Int']['output'];
+  scans: Scalars['Int']['output'];
+  sources: Array<VenueReviewSourceStats>;
+};
+
+export type VenueReviewReply = {
+  __typename?: 'VenueReviewReply';
+  ai_drafted: Scalars['Boolean']['output'];
+  created_at?: Maybe<Scalars['String']['output']>;
+  created_by: Scalars['String']['output'];
+  decided_at?: Maybe<Scalars['String']['output']>;
+  decided_by: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  language: Scalars['String']['output'];
+  publish_error: Scalars['String']['output'];
+  review_name: Scalars['String']['output'];
+  status: VenueReplyStatus;
+  text: Scalars['String']['output'];
+};
+
+/** Where a review QR or link is placed. Scans and clicks are counted per placement. */
+export type VenueReviewSource =
+  | 'NFC'
+  | 'POD_COMPLETION'
+  | 'POS_RECEIPT'
+  | 'TABLE'
+  | 'VENUE'
+  | 'VISIT';
+
+export type VenueReviewSourceStats = {
+  __typename?: 'VenueReviewSourceStats';
+  feedback_clicks: Scalars['Int']['output'];
+  google_clicks: Scalars['Int']['output'];
+  scans: Scalars['Int']['output'];
+  source: VenueReviewSource;
+};
+
+/** A review-link button: Google's own review page, or Duncit feedback. */
+export type VenueReviewTarget =
+  | 'FEEDBACK'
+  | 'GOOGLE';
+
 export type VenueRules = {
   __typename?: 'VenueRules';
   allow_instant_booking: Scalars['Boolean']['output'];
@@ -86801,6 +87386,13 @@ export type VenueSalesReport = {
   venue_id: Scalars['ID']['output'];
   /** Against the same number of days just before; null with nothing to compare. */
   vs_previous_pct?: Maybe<Scalars['Float']['output']>;
+};
+
+export type VenueSentiment = {
+  __typename?: 'VenueSentiment';
+  negative_pct: Scalars['Float']['output'];
+  neutral_pct: Scalars['Float']['output'];
+  positive_pct: Scalars['Float']['output'];
 };
 
 export type VenueSettings = {
@@ -87122,6 +87714,12 @@ export type VenueStaffTaskStatus =
   | 'ACCEPTED'
   | 'DONE'
   | 'OPEN';
+
+export type VenueStarCount = {
+  __typename?: 'VenueStarCount';
+  count: Scalars['Int']['output'];
+  stars: Scalars['Int']['output'];
+};
 
 export type VenueStatus =
   | 'APPROVED'

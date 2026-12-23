@@ -191,6 +191,16 @@ describe('the Venue Smart seed', () => {
     expect(await publicSlugs()).toEqual(['venue-kit', 'table-qr-ordering']);
   });
 
+  it('offers Smart Reviews & Ratings AI last, only once Reputation is switched on', async () => {
+    await websiteContentService.seedDefaults();
+    expect(await publicSlugs()).not.toContain('smart-reviews-ratings-ai');
+    await flag('venue_smart_reputation', true);
+    invalidateFeatureFlagCache();
+    expect(await publicSlugs()).toEqual(['venue-kit', 'smart-reviews-ratings-ai']);
+    const all = await websiteContentService.list('SOLUTIONS', false);
+    expect(all.at(-1)?.slug).toBe('smart-reviews-ratings-ai');
+  });
+
   it('never overwrites an offering the Website portal changed', async () => {
     await websiteContentService.seedDefaults();
     const pos = await WebsiteContentModel.findOne({ type: 'SOLUTIONS', slug: 'cafe-pos-billing' });

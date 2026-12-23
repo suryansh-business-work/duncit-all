@@ -31,6 +31,7 @@ import { VIDEO_CAPTION_PROMPTS } from './videoCaptions.prompts';
 import { TABLE_AI_SEARCH_PROMPTS } from './tableAiSearch.prompts';
 import { SEARCH_PROMPTS } from './search.prompts';
 import { EMAIL_WARMUP_PROMPTS } from './emailWarmup.prompts';
+import { VENUE_REPUTATION_PROMPTS } from './venueReputation.prompts';
 
 /**
  * Every CODE prompt the product runs on — the "Code Inside Prompt" half of the
@@ -79,6 +80,7 @@ export const CODE_PROMPTS: readonly InAppPromptDef[] = [
   ...TABLE_AI_SEARCH_PROMPTS,
   ...SEARCH_PROMPTS,
   ...EMAIL_WARMUP_PROMPTS,
+  ...VENUE_REPUTATION_PROMPTS,
 ];
 
 export const CODE_PROMPT_BY_KEY = new Map(CODE_PROMPTS.map((p) => [p.key, p]));

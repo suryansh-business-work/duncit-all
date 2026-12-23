@@ -56,6 +56,7 @@ export const STUDIO_OPTION_ROWS: Readonly<Record<StudioFlagStudio, readonly Opti
     ["smart-devices", "smartDevices", "smartDevicesHint"],
     ["smart-cameras", "smartCameras", "smartCamerasHint"],
     ["smart-insights", "smartInsights", "smartInsightsHint"],
+    ["smart-reputation", "smartReputation", "smartReputationHint"],
     ["smart-pos-settings", "smartPosSettings", "smartPosSettingsHint"],
     ["earnings", "venueEarnings", "venueEarningsHint"],
     WITHDRAWAL,

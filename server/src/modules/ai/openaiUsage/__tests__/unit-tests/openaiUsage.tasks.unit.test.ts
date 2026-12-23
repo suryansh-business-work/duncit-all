@@ -42,6 +42,17 @@ describe('the Clickstream root cause reading', () => {
   });
 });
 
+describe('Venue Studio reputation', () => {
+  it.each(['venue_reputation.reply', 'venue_reputation.resolution', 'venue_reputation.improvements'] as const)(
+    '%s is a Venue Studio feature with its own switch',
+    (key) => {
+      expect(isOpenAiTaskKey(key)).toBe(true);
+      expect(OPENAI_TASKS[key].module).toBe('Venue Studio');
+      expect(openAiModules()).toContain('Venue Studio');
+    },
+  );
+});
+
 describe('isOpenAiTaskKey', () => {
   it('accepts every catalogue key', () => {
     expect(OPENAI_TASK_KEYS.every((key) => isOpenAiTaskKey(key))).toBe(true);

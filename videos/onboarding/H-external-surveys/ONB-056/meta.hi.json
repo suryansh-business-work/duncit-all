@@ -1,0 +1,164 @@
+{
+  "id": "ONB-056",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "एक्सटर्नल सर्वे"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "External Surveys उन public surveys की list है जिनके जवाब duncit.com पर दिए जाते हैं, बिना नाम के या confirmed email के साथ।",
+  "covers": [
+    {
+      "topic": "The External Surveys list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: publish and close on purpose",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Columns, status and audiences",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "The row menu and New survey",
+      "start": 51.4,
+      "time": "0:51",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_external_surveys_table, onboarding_external_survey",
+      "start": 57.2,
+      "time": "0:57",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 76.73,
+  "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+  "description": "External Surveys उन public surveys की list है जिनके जवाब duncit.com पर दिए जाते हैं, बिना नाम के या confirmed email के साथ।",
+  "labels": [
+    "Onboarding",
+    "external surveys",
+    "list",
+    "status",
+    "audiences"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.04,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.24,
+      "time": "0:23",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 26.2,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 56.87,
+      "time": "0:56",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 71.85,
+      "time": "1:11",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_external_surveys_table",
+      "mode": "R"
+    },
+    {
+      "name": "onboarding_external_survey",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "List published external surveys with views and completions.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-056.hi.1080p.mp4",
+    "ONB-056.hi.720p.mp4",
+    "ONB-056.hi.480p.mp4",
+    "ONB-056.hi.360p.mp4",
+    "ONB-056.hi.srt",
+    "ONB-056.hi.vtt",
+    "ONB-056.hi.transcript.txt",
+    "ONB-056.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-056.hi.1080p.mp4",
+      "bytes": 8557087
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-056.hi.720p.mp4",
+      "bytes": 4095591
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-056.hi.480p.mp4",
+      "bytes": 2364692
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-056.hi.360p.mp4",
+      "bytes": 1526391
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:37:17.261Z",
+  "playlist_dir": "H-external-surveys"
+}

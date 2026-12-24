@@ -7120,6 +7120,146 @@
    "time": "1:05",
    "playlist": "G",
    "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The badge grid",
+   "language": "en",
+   "video": "ADM-057",
+   "title": "Badges: create, edit and delete",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Engagement and membership"
+  },
+  {
+   "topic": "Why: rewards that bring members back",
+   "language": "en",
+   "video": "ADM-057",
+   "title": "Badges: create, edit and delete",
+   "start": 15.1,
+   "time": "0:15",
+   "playlist": "H",
+   "playlist_name": "Engagement and membership"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-057",
+   "title": "Badges: create, edit and delete",
+   "start": 20.3,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "Engagement and membership"
+  },
+  {
+   "topic": "Cards, conditions and thresholds",
+   "language": "en",
+   "video": "ADM-057",
+   "title": "Badges: create, edit and delete",
+   "start": 23.3,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "Engagement and membership"
+  },
+  {
+   "topic": "New badge dialog, cancelled",
+   "language": "en",
+   "video": "ADM-057",
+   "title": "Badges: create, edit and delete",
+   "start": 41.1,
+   "time": "0:41",
+   "playlist": "H",
+   "playlist_name": "Engagement and membership"
+  },
+  {
+   "topic": "Edit and delete",
+   "language": "en",
+   "video": "ADM-057",
+   "title": "Badges: create, edit and delete",
+   "start": 65.4,
+   "time": "1:05",
+   "playlist": "H",
+   "playlist_name": "Engagement and membership"
+  },
+  {
+   "topic": "MCP: engagement_badges, engagement_create_badge, engagement_update_badge, engagement_delete_badge",
+   "language": "en",
+   "video": "ADM-057",
+   "title": "Badges: create, edit and delete",
+   "start": 76.8,
+   "time": "1:16",
+   "playlist": "H",
+   "playlist_name": "Engagement and membership"
+  },
+  {
+   "topic": "The badge grid",
+   "language": "hi",
+   "video": "ADM-057",
+   "title": "Badges: बनाएँ, एडिट और डिलीट करें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "Engagement and membership"
+  },
+  {
+   "topic": "Why: rewards that bring members back",
+   "language": "hi",
+   "video": "ADM-057",
+   "title": "Badges: बनाएँ, एडिट और डिलीट करें",
+   "start": 16,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "Engagement and membership"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-057",
+   "title": "Badges: बनाएँ, एडिट और डिलीट करें",
+   "start": 21.5,
+   "time": "0:21",
+   "playlist": "H",
+   "playlist_name": "Engagement and membership"
+  },
+  {
+   "topic": "Cards, conditions and thresholds",
+   "language": "hi",
+   "video": "ADM-057",
+   "title": "Badges: बनाएँ, एडिट और डिलीट करें",
+   "start": 24.8,
+   "time": "0:24",
+   "playlist": "H",
+   "playlist_name": "Engagement and membership"
+  },
+  {
+   "topic": "New badge dialog, cancelled",
+   "language": "hi",
+   "video": "ADM-057",
+   "title": "Badges: बनाएँ, एडिट और डिलीट करें",
+   "start": 43.6,
+   "time": "0:43",
+   "playlist": "H",
+   "playlist_name": "Engagement and membership"
+  },
+  {
+   "topic": "Edit and delete",
+   "language": "hi",
+   "video": "ADM-057",
+   "title": "Badges: बनाएँ, एडिट और डिलीट करें",
+   "start": 67,
+   "time": "1:07",
+   "playlist": "H",
+   "playlist_name": "Engagement and membership"
+  },
+  {
+   "topic": "MCP: engagement_badges, engagement_create_badge, engagement_update_badge, engagement_delete_badge",
+   "language": "hi",
+   "video": "ADM-057",
+   "title": "Badges: बनाएँ, एडिट और डिलीट करें",
+   "start": 78.8,
+   "time": "1:18",
+   "playlist": "H",
+   "playlist_name": "Engagement and membership"
   }
  ]
 }

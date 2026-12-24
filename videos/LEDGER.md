@@ -419,3 +419,5 @@ Updated by the video pipeline after every video. Columns: ID, English, Hindi, re
 | ADM-056 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Send launch message is never pressed: on a launched city it sends a real WhatsApp message to every waiting person. The page itself notes that the WhatsApp scenario City launched needs its template and campaign in the Communications portal first..  |
 | ONB-057 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: Nothing was typed or saved in the builder: this survey would become a real draft..  |
 | PAR-031 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |
+| ADM-057 | done | done | 4/4 of 4 | auto-checks pass; visual review pending | needs_decision: The New badge dialog is filled with an example and cancelled, so no badge is created. Edit and Delete are pointed at, never pressed, because members already hold these badges..  |
+| ONB-056 | done | done | 4/4 of 4 | auto-checks pass; visual review pending |  |

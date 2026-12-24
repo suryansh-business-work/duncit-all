@@ -1,6 +1,6 @@
 {
  "portal": "admin",
- "recorded": 56,
+ "recorded": 57,
  "planned": 74,
  "playlists": [
   {
@@ -48,7 +48,7 @@
   {
    "letter": "H",
    "name": "Engagement and membership",
-   "recorded": 0,
+   "recorded": 1,
    "planned": 5
   },
   {
@@ -11908,6 +11908,232 @@
       "topic": "MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message",
       "start": 65.9,
       "time": "1:05",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-057",
+   "playlist": "H",
+   "order": 1,
+   "path": "H-engagement-and-membership/ADM-057",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Badges: create, edit and delete",
+    "hi": "Badges: बनाएँ, एडिट और डिलीट करें"
+   },
+   "duration_seconds": {
+    "en": 101.4,
+    "hi": 104.87
+   },
+   "summary": {
+    "en": "The badges members can earn. You see the card grid, the New badge dialog with its title, image, condition and threshold (filled with an example and cancelled), and the Edit and Delete icons on each card.",
+    "hi": "वे badges जो members कमा सकते हैं। आप card grid, New badge dialog (title, image, condition और threshold के साथ, एक example भरकर cancel किया), और हर card पर Edit तथा Delete icons देखेंगे।"
+   },
+   "tags": [
+    "Admin",
+    "badges",
+    "engagement",
+    "rewards"
+   ],
+   "mcp_tools": [
+    {
+     "name": "engagement_badges",
+     "mode": "R"
+    },
+    {
+     "name": "engagement_create_badge",
+     "mode": "W"
+    },
+    {
+     "name": "engagement_update_badge",
+     "mode": "W"
+    },
+    {
+     "name": "engagement_delete_badge",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.81,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.01,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.01,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 76.52,
+      "time": "1:16",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 96.48,
+      "time": "1:36",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.74,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.18,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.53,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 78.48,
+      "time": "1:18",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 99.96,
+      "time": "1:39",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The badge grid",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: rewards that bring members back",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.3,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Cards, conditions and thresholds",
+      "start": 23.3,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "New badge dialog, cancelled",
+      "start": 41.1,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "Edit and delete",
+      "start": 65.4,
+      "time": "1:05",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: engagement_badges, engagement_create_badge, engagement_update_badge, engagement_delete_badge",
+      "start": 76.8,
+      "time": "1:16",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The badge grid",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: rewards that bring members back",
+      "start": 16,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Cards, conditions and thresholds",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "New badge dialog, cancelled",
+      "start": 43.6,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "Edit and delete",
+      "start": 67,
+      "time": "1:07",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: engagement_badges, engagement_create_badge, engagement_update_badge, engagement_delete_badge",
+      "start": 78.8,
+      "time": "1:18",
       "seg": "s07"
      }
     ]

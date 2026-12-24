@@ -1,6 +1,6 @@
 # ADMIN portal: master video index
 
-56 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+57 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -11,7 +11,7 @@
 | E | Roles and access | 5 | 5 |
 | F | Partners and studio apps | 2 | 2 |
 | G | Catalog and locations | 9 | 9 |
-| H | Engagement and membership | 0 | 5 |
+| H | Engagement and membership | 1 | 5 |
 | I | System, branding and settings | 0 | 13 |
 
 ## All videos
@@ -74,6 +74,7 @@
 | ADM-054 | G | Localities and Fill with AI | Localities और Fill with AI | 1:14 | 1:19 |
 | ADM-055 | G | Launch settings and launch media | Launch settings और launch media | 1:37 | 1:43 |
 | ADM-056 | G | Subscribe for location: notify a launched city | Subscribe for location: लॉन्च हुए शहर को notify करें | 1:29 | 1:36 |
+| ADM-057 | H | Badges: create, edit and delete | Badges: बनाएँ, एडिट और डिलीट करें | 1:41 | 1:44 |
 
 ## What is covered where (all playlists)
 
@@ -435,3 +436,10 @@
 | One city subscribers | ADM-056 | 0:32 |
 | Send launch message | ADM-056 | 0:43 |
 | MCP: platform_location_subscription_cities, platform_location_subscriptions_table, platform_send_location_launch_message | ADM-056 | 1:00 |
+| The badge grid | ADM-057 | 0:05 |
+| Why: rewards that bring members back | ADM-057 | 0:15 |
+| Who uses it | ADM-057 | 0:20 |
+| Cards, conditions and thresholds | ADM-057 | 0:23 |
+| New badge dialog, cancelled | ADM-057 | 0:41 |
+| Edit and delete | ADM-057 | 1:05 |
+| MCP: engagement_badges, engagement_create_badge, engagement_update_badge, engagement_delete_badge | ADM-057 | 1:16 |

@@ -1,0 +1,17 @@
+Badges: बनाएँ, एडिट और डिलीट करें
+
+वे badges जो members कमा सकते हैं। आप card grid, New badge dialog (title, image, condition और threshold के साथ, एक example भरकर cancel किया), और हर card पर Edit तथा Delete icons देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:24 आप क्या कर सकते हैं
+1:18 MCP से कैसे करें
+1:39 समापन
+
+MCP tools: engagement_badges (सिर्फ़ पढ़ना), engagement_create_badge (बदलाव), engagement_update_badge (बदलाव), engagement_delete_badge (बदलाव)
+सैंपल प्रॉम्प्ट: "Create a badge 'Early Explorer' awarded after joining 3 pods."
+
+#Duncit #Admin #badges #engagement #rewards

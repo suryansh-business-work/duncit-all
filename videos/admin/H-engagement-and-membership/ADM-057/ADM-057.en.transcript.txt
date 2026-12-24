@@ -1,0 +1,22 @@
+Badges: create, edit and delete
+ADM-057 · EN
+
+[0:05] What it is
+Badges are the rewards members can earn on Duncit. This page is the grid of every badge, with what it asks for.
+
+[0:14] Why it exists
+Why? Rewards keep members coming back to pods.
+
+[0:20] Who uses it
+The engagement team uses it.
+
+[0:23] What you can do
+Each card shows the badge name, the condition and its threshold, and a short description. Legend asks for ten pods attended. Duncit Host Partner is given when a partner role is granted. An inactive badge carries a chip.
+New badge opens a dialog: a title, a description, a square badge image, a condition, a threshold and a sort order. The condition is one of eleven kinds, such as pods attended, pods in one category, or a partner role granted. Active badges are checked automatically. We fill an example and cancel.
+The pencil icon on a card opens the same dialog to edit it. The bin icon deletes it, and asks you to confirm. We only point at them.
+
+[1:16] Do it with MCP
+Do it with MCP. Ask the assistant to create a badge awarded after joining three pods. It reads engagement badges, then runs engagement create badge with a reason. Update badge works the same way. Delete badge also needs your yes.
+
+[1:36] Outro
+Thanks for watching.

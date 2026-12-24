@@ -1,9 +1,10 @@
 # ONBOARDING playlist H: External surveys
 
-10 of 11 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+11 of 11 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
+| ONB-056 | External surveys list and statuses | एक्सटर्नल सर्वे सूची और स्टेटस | 1:13 | 1:16 | External Surveys lists the public surveys answered on duncit.com, anonymously or with a confirmed email. |
 | ONB-057 | Builder: survey settings and thank-you page | बिल्डर: सर्वे सेटिंग और थैंक-यू पेज | 1:21 | 1:23 | The left column of the survey builder holds the survey settings: the title, description, who it is for, how people take it, a cover image, a progress bar, a close date and a response limit. Below them is the thank-you screen. |
 | ONB-058 | Question types (1): text and choice | प्रश्न प्रकार (1): टेक्स्ट और चॉइस | 1:17 | 1:19 | The first group of question types is Short answer, Paragraph, Single choice, Multiple choice, Dropdown, Picture choice and Yes or No. |
 | ONB-059 | Question types (2): scales, numbers and contact | प्रश्न प्रकार (2): स्केल, नंबर और संपर्क | 1:11 | 1:13 | The second group of question types is Section, Rating, Net Promoter Score, Number, Email, Phone and Date. |
@@ -19,6 +20,12 @@
 
 | Feature or topic | Video | At |
 |---|---|---|
+| The External Surveys list | ONB-056 | 0:05 |
+| Why: publish and close on purpose | ONB-056 | 0:14 |
+| Who uses it | ONB-056 | 0:21 |
+| Columns, status and audiences | ONB-056 | 0:24 |
+| The row menu and New survey | ONB-056 | 0:48 |
+| MCP: onboarding_external_surveys_table, onboarding_external_survey | ONB-056 | 0:54 |
 | The settings column | ONB-057 | 0:05 |
 | Why: who, until when, what at the end | ONB-057 | 0:22 |
 | Who uses it | ONB-057 | 0:28 |
@@ -81,6 +88,42 @@
 | MCP: onboarding_set_external_survey_status, onboarding_delete_external_survey | ONB-066 | 0:51 |
 
 ## Videos
+
+### ONB-056: External surveys list and statuses
+
+Hindi title: एक्सटर्नल सर्वे सूची और स्टेटस
+
+Length: EN 1:13, HI 1:16. Tags: Onboarding, external surveys, list, status, audiences.
+
+External Surveys lists the public surveys answered on duncit.com, anonymously or with a confirmed email.
+
+MCP tools: onboarding_external_surveys_table (R), onboarding_external_survey (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:13 Why it exists
+- 0:21 What it is used for
+- 0:23 What you can do
+- 0:53 Do it with MCP
+- 1:08 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:15 यह क्यों है
+- 0:23 किस काम आता है
+- 0:26 आप क्या कर सकते हैं
+- 0:56 MCP से कैसे करें
+- 1:11 समापन
+
+Shown where (EN):
+- 0:05 The External Surveys list
+- 0:14 Why: publish and close on purpose
+- 0:21 Who uses it
+- 0:24 Columns, status and audiences
+- 0:48 The row menu and New survey
+- 0:54 MCP: onboarding_external_surveys_table, onboarding_external_survey
 
 ### ONB-057: Builder: survey settings and thank-you page
 

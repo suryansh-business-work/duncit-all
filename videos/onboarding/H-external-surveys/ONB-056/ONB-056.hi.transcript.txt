@@ -1,0 +1,21 @@
+एक्सटर्नल सर्वे सूची और स्टेटस
+ONB-056 · HI
+
+[0:05] यह क्या है
+External Surveys उन public surveys की list है जिनके जवाब duncit.com पर दिए जाते हैं, बिना नाम के या confirmed email के साथ।
+
+[0:15] यह क्यों है
+Public surveys leads और feedback इकट्ठा करते हैं, इसलिए हर एक को सोच-समझकर publish या close करना चाहिए।
+
+[0:23] किस काम आता है
+Onboarding और marketing staff।
+
+[0:26] आप क्या कर सकते हैं
+Table में title, किसके लिए, कैसे लिया जाता है, बिना नाम या sign in के साथ, status Draft, Published या Closed, views, सवालों की संख्या और update होने का समय दिखता है। For column में audience का नाम होता है: Venues, Hosts, E-commerce brands, Club admins, Freelancers, Creators, Communities, Members या Everyone।
+हर row का एक actions menu है, और New survey नया survey शुरू करता है।
+
+[0:56] MCP से कैसे करें
+Published external surveys views और completions के साथ माँगिए। असिस्टेंट उन्हें onboarding external surveys table और onboarding external survey से पढ़ता है। दोनों सिर्फ़ पढ़ते हैं।
+
+[1:11] समापन
+देखने के लिए धन्यवाद।

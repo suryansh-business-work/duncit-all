@@ -1,0 +1,179 @@
+{
+  "id": "ADM-057",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Engagement and membership"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "The badges members can earn. You see the card grid, the New badge dialog with its title, image, condition and threshold (filled with an example and cancelled), and the Edit and Delete icons on each card.",
+  "covers": [
+    {
+      "topic": "The badge grid",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: rewards that bring members back",
+      "start": 15.1,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 20.3,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Cards, conditions and thresholds",
+      "start": 23.3,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "New badge dialog, cancelled",
+      "start": 41.1,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "Edit and delete",
+      "start": 65.4,
+      "time": "1:05",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: engagement_badges, engagement_create_badge, engagement_update_badge, engagement_delete_badge",
+      "start": 76.8,
+      "time": "1:16",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 101.4,
+  "title": "Badges: create, edit and delete",
+  "description": "The badges members can earn. You see the card grid, the New badge dialog with its title, image, condition and threshold (filled with an example and cancelled), and the Edit and Delete icons on each card.",
+  "labels": [
+    "Admin",
+    "badges",
+    "engagement",
+    "rewards"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.81,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.01,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 23.01,
+      "time": "0:23",
+      "title": "What you can do"
+    },
+    {
+      "start": 76.52,
+      "time": "1:16",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 96.48,
+      "time": "1:36",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "engagement_badges",
+      "mode": "R"
+    },
+    {
+      "name": "engagement_create_badge",
+      "mode": "W"
+    },
+    {
+      "name": "engagement_update_badge",
+      "mode": "W"
+    },
+    {
+      "name": "engagement_delete_badge",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Create a badge 'Early Explorer' awarded after joining 3 pods.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-057.en.1080p.mp4",
+    "ADM-057.en.720p.mp4",
+    "ADM-057.en.480p.mp4",
+    "ADM-057.en.360p.mp4",
+    "ADM-057.en.srt",
+    "ADM-057.en.vtt",
+    "ADM-057.en.transcript.txt",
+    "ADM-057.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-057.en.1080p.mp4",
+      "bytes": 12209347
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-057.en.720p.mp4",
+      "bytes": 5850785
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-057.en.480p.mp4",
+      "bytes": 3317353
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-057.en.360p.mp4",
+      "bytes": 2144212
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T06:37:09.484Z",
+  "playlist_dir": "H-engagement-and-membership",
+  "needs_decision": "The New badge dialog is filled with an example and cancelled, so no badge is created. Edit and Delete are pointed at, never pressed, because members already hold these badges."
+}

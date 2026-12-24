@@ -1682,6 +1682,126 @@
    "playlist_name": "Host onboarding"
   },
   {
+   "topic": "The External Surveys list",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: publish and close on purpose",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 14.3,
+   "time": "0:14",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 21.3,
+   "time": "0:21",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Columns, status and audiences",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 24.3,
+   "time": "0:24",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The row menu and New survey",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 48.8,
+   "time": "0:48",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_surveys_table, onboarding_external_survey",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 54.2,
+   "time": "0:54",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The External Surveys list",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: publish and close on purpose",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 15.3,
+   "time": "0:15",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Columns, status and audiences",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The row menu and New survey",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 51.4,
+   "time": "0:51",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_surveys_table, onboarding_external_survey",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 57.2,
+   "time": "0:57",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
    "topic": "The settings column",
    "language": "en",
    "video": "ONB-057",

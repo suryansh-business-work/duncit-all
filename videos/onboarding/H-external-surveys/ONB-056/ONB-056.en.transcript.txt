@@ -1,0 +1,21 @@
+External surveys list and statuses
+ONB-056 · EN
+
+[0:05] What it is
+External Surveys lists the public surveys answered on duncit.com, anonymously or with a confirmed email.
+
+[0:13] Why it exists
+Public surveys collect leads and feedback, so each one must be published or closed on purpose.
+
+[0:21] What it is used for
+Onboarding and marketing staff.
+
+[0:23] What you can do
+The table shows the title, who it is for, how it is taken, anonymous or signed in, the status Draft, Published or Closed, the views, the number of questions and when it was updated. The For column names the audience: Venues, Hosts, E-commerce brands, Club admins, Freelancers, Creators, Communities, Members or Everyone.
+Each row has an actions menu, and New survey starts a fresh one.
+
+[0:53] Do it with MCP
+Ask for the published external surveys with views and completions. The assistant reads them with onboarding external surveys table and onboarding external survey. Both only read.
+
+[1:08] Outro
+Thanks for watching.

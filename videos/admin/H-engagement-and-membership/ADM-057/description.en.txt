@@ -1,0 +1,17 @@
+Badges: create, edit and delete
+
+The badges members can earn. You see the card grid, the New badge dialog with its title, image, condition and threshold (filled with an example and cancelled), and the Edit and Delete icons on each card.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:20 Who uses it
+0:23 What you can do
+1:16 Do it with MCP
+1:36 Outro
+
+MCP tools: engagement_badges (read-only), engagement_create_badge (writes), engagement_update_badge (writes), engagement_delete_badge (writes)
+Sample prompt: "Create a badge 'Early Explorer' awarded after joining 3 pods."
+
+#Duncit #Admin #badges #engagement #rewards

@@ -1,0 +1,63 @@
+{
+  "id": "ADM-057",
+  "lang": "hi",
+  "duration": 104.86,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.38,
+      "text": "Badges वे rewards हैं जो members Duncit पर कमा सकते हैं। यह page हर badge का grid है, और यह कि उसके लिए क्या करना पड़ता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.04,
+      "end": 20.81,
+      "text": "क्यों? Rewards members को बार-बार pods में लौटाते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.48,
+      "end": 24.17,
+      "text": "Engagement team इसे इस्तेमाल करती है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.83,
+      "end": 42.9,
+      "text": "हर card पर badge का नाम, condition और उसकी threshold, और एक छोटा description दिखता है। Legend के लिए दस pods attend करना चाहिए। Duncit Host Partner तब मिलता है जब partner role दिया जाए। Inactive badge पर एक chip लगा होता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.55,
+      "end": 66.39,
+      "text": "New badge एक dialog खोलता है: title, description, square badge image, condition, threshold और sort order। Condition ग्यारह तरह के हैं, जैसे pods attended, किसी एक category के pods, या partner role granted। Active badges अपने आप जाँचे जाते हैं। हम एक example भरकर cancel करते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 67.04,
+      "end": 78.13,
+      "text": "Card का pencil icon वही dialog edit के लिए खोलता है। Bin icon उसे delete करता है, और confirm पूछता है। हम इन पर सिर्फ़ माउस रखते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 78.78,
+      "end": 98.59,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि तीन pods join करने पर मिलने वाला badge बनाए। वह engagement badges पढ़ता है, फिर reason के साथ engagement create badge चलाता है। Update badge भी इसी तरह चलता है। Delete badge के लिए आपकी हाँ भी चाहिए।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 100.26,
+      "end": 102.36,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

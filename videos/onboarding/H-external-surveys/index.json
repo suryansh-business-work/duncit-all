@@ -6,6 +6,213 @@
  },
  "videos": [
   {
+   "id": "ONB-056",
+   "playlist": "H",
+   "order": 1,
+   "path": "H-external-surveys/ONB-056",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "External surveys list and statuses",
+    "hi": "एक्सटर्नल सर्वे सूची और स्टेटस"
+   },
+   "duration_seconds": {
+    "en": 73.57,
+    "hi": 76.73
+   },
+   "summary": {
+    "en": "External Surveys lists the public surveys answered on duncit.com, anonymously or with a confirmed email.",
+    "hi": "External Surveys उन public surveys की list है जिनके जवाब duncit.com पर दिए जाते हैं, बिना नाम के या confirmed email के साथ।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "list",
+    "status",
+    "audiences"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_external_surveys_table",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_external_survey",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.95,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.04,
+      "time": "0:21",
+      "title": "What it is used for"
+     },
+     {
+      "start": 23.95,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 53.91,
+      "time": "0:53",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 68.68,
+      "time": "1:08",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.04,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.24,
+      "time": "0:23",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 26.2,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 56.87,
+      "time": "0:56",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 71.85,
+      "time": "1:11",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The External Surveys list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: publish and close on purpose",
+      "start": 14.3,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.3,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns, status and audiences",
+      "start": 24.3,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "The row menu and New survey",
+      "start": 48.8,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_surveys_table, onboarding_external_survey",
+      "start": 54.2,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The External Surveys list",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: publish and close on purpose",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Columns, status and audiences",
+      "start": 26.5,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "The row menu and New survey",
+      "start": 51.4,
+      "time": "0:51",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_surveys_table, onboarding_external_survey",
+      "start": 57.2,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
    "id": "ONB-057",
    "playlist": "H",
    "order": 2,
@@ -2062,6 +2269,126 @@
   }
  ],
  "topics": [
+  {
+   "topic": "The External Surveys list",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: publish and close on purpose",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 14.3,
+   "time": "0:14",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 21.3,
+   "time": "0:21",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Columns, status and audiences",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 24.3,
+   "time": "0:24",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The row menu and New survey",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 48.8,
+   "time": "0:48",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_surveys_table, onboarding_external_survey",
+   "language": "en",
+   "video": "ONB-056",
+   "title": "External surveys list and statuses",
+   "start": 54.2,
+   "time": "0:54",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The External Surveys list",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: publish and close on purpose",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 15.3,
+   "time": "0:15",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Columns, status and audiences",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 26.5,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The row menu and New survey",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 51.4,
+   "time": "0:51",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_surveys_table, onboarding_external_survey",
+   "language": "hi",
+   "video": "ONB-056",
+   "title": "एक्सटर्नल सर्वे सूची और स्टेटस",
+   "start": 57.2,
+   "time": "0:57",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
   {
    "topic": "The settings column",
    "language": "en",

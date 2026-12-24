@@ -1,0 +1,17 @@
+Responses table
+
+The Responses table lists everyone who started or finished one survey.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:38 Why it exists
+0:44 What it is used for
+0:46 What you can do
+1:10 Do it with MCP
+1:24 Outro
+
+MCP tools: onboarding_external_survey_responses_table (read-only)
+Sample prompt: "How many responses does SURVEY-DEMO-1 have and how many are completed and verified?"
+
+#Duncit #Onboarding #externalsurveys #responses #table

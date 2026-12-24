@@ -1,0 +1,17 @@
+Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी
+
+Category से जुड़ी pictures। आप gift card की front और back images और gallery box देखेंगे, जिसमें हर line में एक link होता है (एक example टाइप किया जाता है, फिर dialog cancel होता है)।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:18 कौन इस्तेमाल करता है
+0:22 आप क्या कर सकते हैं
+0:49 MCP से कैसे करें
+1:06 समापन
+
+MCP tools: pods_categories (सिर्फ़ पढ़ना), pods_update_category (बदलाव)
+सैंपल प्रॉम्प्ट: "Set the gift card front image of 'Pottery' to this link."
+
+#Duncit #Admin #categories #dialog #media #giftcard

@@ -1,0 +1,17 @@
+Type, capacity and opening hours
+
+The Type, Capacity and Hours page: venue type, capacity entries for each space, opening and closing time, and weekly off days.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:22 Who uses it
+0:27 What you can do
+0:57 Do it with MCP
+1:12 Outro
+
+MCP tools: venues_my_venue (read-only), venues_update_venue_setup (writes)
+Sample prompt: "Set the closing time to 11 pm on weekdays."
+
+#Duncit #PartnersApp #VenueStudio #capacity #openinghours

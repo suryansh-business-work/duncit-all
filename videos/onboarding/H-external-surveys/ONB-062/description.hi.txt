@@ -1,0 +1,17 @@
+शेयर, लिंक कॉपी और डुप्लिकेट
+
+Share survey का public link tracking hint के साथ दिखाता है। Copy link उसे copy करता है। Duplicate survey की copy बनाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:22 किस काम आता है
+0:25 आप क्या कर सकते हैं
+0:48 MCP से कैसे करें
+1:03 समापन
+
+MCP tools: onboarding_external_survey (सिर्फ़ पढ़ना), onboarding_duplicate_external_survey (बदलाव)
+सैंपल प्रॉम्प्ट: "Duplicate survey SURVEY-DEMO-1 as 'Host feedback v2' and give me its link."
+
+#Duncit #Onboarding #externalsurveys #share #copylink #duplicate

@@ -1,0 +1,94 @@
+# CRM playlist H: Analytics and reports
+
+2 of 8 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+
+| ID | Title (EN) | Title (HI) | EN | HI | Summary |
+|---|---|---|---|---|---|
+| CRM-069 | Leads Dashboard (1/2): filters and tiles | लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल | 1:29 | 1:30 | Read the health of every pipeline in one glance, plus the MCP dashboard tool. |
+| CRM-070 | Leads Dashboard (2/2): types, owners, trend, WhatsApp | लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp | 1:30 | 1:34 | Compare lead types and owners fairly on one page, plus the MCP dashboard tool. |
+
+## What is covered where
+
+| Feature or topic | Video | At |
+|---|---|---|
+| Lead type tabs | CRM-069 | 0:25 |
+| Filters | CRM-069 | 0:36 |
+| The tiles and Refresh | CRM-069 | 0:54 |
+| MCP: the dashboard | CRM-069 | 1:13 |
+| Weekly trend and lead types | CRM-070 | 0:23 |
+| Stages, priority, quality | CRM-070 | 0:34 |
+| Sources, cities, age, WhatsApp | CRM-070 | 0:43 |
+| By type and by owner | CRM-070 | 0:56 |
+| MCP: owners and overdue | CRM-070 | 1:11 |
+
+## Videos
+
+### CRM-069: Leads Dashboard (1/2): filters and tiles
+
+Hindi title: लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल
+
+Length: EN 1:29, HI 1:30. Tags: CRM, Leads Dashboard, filters, tiles, MCP.
+
+Read the health of every pipeline in one glance, plus the MCP dashboard tool.
+
+MCP tools: crm_crm_leads_dashboard (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:15 Why it exists
+- 0:20 Who uses it
+- 0:25 What you can do
+- 1:12 Do it with MCP
+- 1:23 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:15 यह क्यों है
+- 0:20 कौन इस्तेमाल करता है
+- 0:25 आप क्या कर सकते हैं
+- 1:13 MCP से कैसे करें
+- 1:23 समापन
+
+Shown where (EN):
+- 0:25 Lead type tabs
+- 0:36 Filters
+- 0:54 The tiles and Refresh
+- 1:13 MCP: the dashboard
+
+### CRM-070: Leads Dashboard (2/2): types, owners, trend, WhatsApp
+
+Hindi title: लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp
+
+Length: EN 1:30, HI 1:34. Tags: CRM, Leads Dashboard, charts, owners, WhatsApp, MCP.
+
+Compare lead types and owners fairly on one page, plus the MCP dashboard tool.
+
+MCP tools: crm_crm_leads_dashboard (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:14 Why it exists
+- 0:19 Who uses it
+- 0:23 What you can do
+- 1:11 Do it with MCP
+- 1:24 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:15 यह क्यों है
+- 0:21 कौन इस्तेमाल करता है
+- 0:25 आप क्या कर सकते हैं
+- 1:15 MCP से कैसे करें
+- 1:28 समापन
+
+Shown where (EN):
+- 0:23 Weekly trend and lead types
+- 0:34 Stages, priority, quality
+- 0:43 Sources, cities, age, WhatsApp
+- 0:56 By type and by owner
+- 1:11 MCP: owners and overdue
+

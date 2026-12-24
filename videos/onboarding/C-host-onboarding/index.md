@@ -1,6 +1,6 @@
 # ONBOARDING playlist C: Host onboarding
 
-4 of 13 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+5 of 13 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -8,6 +8,7 @@
 | ONB-010 | Acknowledge a host request | होस्ट अनुरोध को एकनॉलेज करें | 1:28 | 1:32 | Acknowledge is the first step on a host request. Staff confirm they have seen it and note who spoke to the host. |
 | ONB-011 | Approve or reject a host request | होस्ट अनुरोध को अप्रूव या रिजेक्ट करें | 1:32 | 1:36 | The decision on an acknowledged request: approve it, with optional notes shared with the host, or reject it with a reason. |
 | ONB-012 | Onboarded hosts table | ऑनबोर्डेड होस्ट्स टेबल | 1:21 | 1:22 | Onboarded Hosts is the master list of every host application and every host already onboarded. |
+| ONB-013 | Reviewing a host (1): application, contact and identity | होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान | 1:23 | 1:24 | The Review dialog is where a host application is checked. Its first half shows what the host submitted, how to reach them and who they say they are. |
 
 ## What is covered where
 
@@ -37,6 +38,12 @@
 | The columns | ONB-012 | 0:23 |
 | Search, sort and the row menu | ONB-012 | 0:40 |
 | MCP: hosts_hosts_table, hosts_hosts | ONB-012 | 1:01 |
+| Open the Review dialog | ONB-013 | 0:05 |
+| Why: every proof in one place | ONB-013 | 0:17 |
+| Who uses it | ONB-013 | 0:24 |
+| Application, contact and identity | ONB-013 | 0:28 |
+| Other ID documents and the address | ONB-013 | 0:41 |
+| MCP: hosts_host, crm_user_survey_responses | ONB-013 | 0:59 |
 
 ## Videos
 
@@ -183,4 +190,40 @@ Shown where (EN):
 - 0:23 The columns
 - 0:40 Search, sort and the row menu
 - 1:01 MCP: hosts_hosts_table, hosts_hosts
+
+### ONB-013: Reviewing a host (1): application, contact and identity
+
+Hindi title: होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान
+
+Length: EN 1:23, HI 1:24. Tags: Onboarding, hosts, review, identity, KYC.
+
+The Review dialog is where a host application is checked. Its first half shows what the host submitted, how to reach them and who they say they are.
+
+MCP tools: hosts_host (R), crm_user_survey_responses (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:17 Why it exists
+- 0:23 What it is used for
+- 0:27 What you can do
+- 0:59 Do it with MCP
+- 1:18 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:18 यह क्यों है
+- 0:25 किस काम आता है
+- 0:29 आप क्या कर सकते हैं
+- 1:00 MCP से कैसे करें
+- 1:19 समापन
+
+Shown where (EN):
+- 0:05 Open the Review dialog
+- 0:17 Why: every proof in one place
+- 0:24 Who uses it
+- 0:28 Application, contact and identity
+- 0:41 Other ID documents and the address
+- 0:59 MCP: hosts_host, crm_user_survey_responses
 

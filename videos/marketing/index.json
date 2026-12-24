@@ -1,6 +1,6 @@
 {
  "portal": "marketing",
- "recorded": 59,
+ "recorded": 75,
  "planned": 143,
  "playlists": [
   {
@@ -36,7 +36,7 @@
   {
    "letter": "F",
    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive",
-   "recorded": 3,
+   "recorded": 19,
    "planned": 22
   },
   {
@@ -12669,6 +12669,3570 @@
       "start": 56.2,
       "time": "0:56",
       "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-060",
+   "playlist": "F",
+   "order": 4,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-060",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Finish the reel: voiceover, subtitles and stock footage",
+    "hi": "Reel finish: voiceover, subtitles और stock footage"
+   },
+   "duration_seconds": {
+    "en": 73.83,
+    "hi": 74.63
+   },
+   "summary": {
+    "en": "Reel Studio finishing: a voiceover spoken by the server from your words (voice and language), subtitles from Captions, and stock footage searched from the Stock tab.",
+    "hi": "Reel Studio finishing: आपके शब्दों से server द्वारा बोला गया voiceover (voice और language), Captions से subtitles, और Stock tab से search की गई stock footage।"
+   },
+   "tags": [
+    "Marketing",
+    "reel studio",
+    "voiceover",
+    "subtitles",
+    "stock footage"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_generate_reel_voiceover",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_generate_reel_subtitles",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_add_reel_stock_assets",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 11.11,
+      "time": "0:11",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.18,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.67,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 44.51,
+      "time": "0:44",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 64.34,
+      "time": "1:04",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 6.2,
+      "time": "0:06",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.07,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.2,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.89,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 46.5,
+      "time": "0:46",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 65.33,
+      "time": "1:05",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why it matters",
+      "start": 11.4,
+      "time": "0:11",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.5,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "What you can do 1",
+      "start": 24,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "What you can do 2",
+      "start": 34.2,
+      "time": "0:34",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_generate_reel_voiceover",
+      "start": 44.8,
+      "time": "0:44",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "यह क्या है",
+      "start": 6.5,
+      "time": "0:06",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों ज़रूरी है",
+      "start": 12.4,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 1",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 2",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_generate_reel_voiceover",
+      "start": 46.8,
+      "time": "0:46",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-061",
+   "playlist": "F",
+   "order": 5,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-061",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Edit on the timeline: scenes, trim, split, motion, transitions",
+    "hi": "Timeline edit: scenes, trim, split, motion, transitions"
+   },
+   "duration_seconds": {
+    "en": 79.93,
+    "hi": 82.17
+   },
+   "summary": {
+    "en": "Reel Studio › the timeline: the player, the scenes, text, overlays and music tracks, selecting a scene to set its length, start, speed, volume, fit, motion and transition, and the split, duplicate, move, delete, undo and redo buttons.",
+    "hi": "Reel Studio › timeline: player, scenes, text, overlays और music tracks, किसी scene को चुनकर उसकी length, start, speed, volume, fit, motion और transition set करना, और split, duplicate, move, delete, undo और redo buttons।"
+   },
+   "tags": [
+    "Marketing",
+    "reel studio",
+    "timeline",
+    "scenes",
+    "trim"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_reel_project",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_save_reel_spec",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.02,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.66,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 21.95,
+      "time": "0:21",
+      "title": "What you can do"
+     },
+     {
+      "start": 55.41,
+      "time": "0:55",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 72.05,
+      "time": "1:12",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.28,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 19.45,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 22.13,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 58.2,
+      "time": "0:58",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 74.49,
+      "time": "1:14",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why it matters",
+      "start": 14.3,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "What you can do 1",
+      "start": 22.2,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "What you can do 2",
+      "start": 32.1,
+      "time": "0:32",
+      "seg": "s05"
+     },
+     {
+      "topic": "What you can do 3",
+      "start": 43.5,
+      "time": "0:43",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_reel_project",
+      "start": 55.7,
+      "time": "0:55",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों ज़रूरी है",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 1",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 2",
+      "start": 34.1,
+      "time": "0:34",
+      "seg": "s05"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 3",
+      "start": 46.5,
+      "time": "0:46",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_reel_project",
+      "start": 58.5,
+      "time": "0:58",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-062",
+   "playlist": "F",
+   "order": 6,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-062",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Text, captions, logo, music and the ending",
+    "hi": "Text, captions, logo, music और ending"
+   },
+   "duration_seconds": {
+    "en": 74,
+    "hi": 73.33
+   },
+   "summary": {
+    "en": "Reel Studio › Edit › Reel settings: frame, caption style (plain, pill or word by word), brand colour, watermark, name strips, the closing card (headline, button, address, background) and the logo, plus text and music on the timeline.",
+    "hi": "Reel Studio › Edit › Reel settings: frame, caption style (plain, pill या word by word), brand colour, watermark, name strips, closing card (headline, button, address, background) और logo, साथ में timeline पर text और music।"
+   },
+   "tags": [
+    "Marketing",
+    "reel studio",
+    "captions",
+    "closing card",
+    "brand"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_save_reel_spec",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_set_reel_cover",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 9.46,
+      "time": "0:09",
+      "title": "Why it exists"
+     },
+     {
+      "start": 16.07,
+      "time": "0:16",
+      "title": "Who uses it"
+     },
+     {
+      "start": 19.36,
+      "time": "0:19",
+      "title": "What you can do"
+     },
+     {
+      "start": 49.34,
+      "time": "0:49",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 63.3,
+      "time": "1:03",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 9.44,
+      "time": "0:09",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 16.37,
+      "time": "0:16",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 19.91,
+      "time": "0:19",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 49.08,
+      "time": "0:49",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 62.81,
+      "time": "1:02",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why it matters",
+      "start": 9.8,
+      "time": "0:09",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 16.4,
+      "time": "0:16",
+      "seg": "s03"
+     },
+     {
+      "topic": "What you can do 1",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s04"
+     },
+     {
+      "topic": "What you can do 2",
+      "start": 30.4,
+      "time": "0:30",
+      "seg": "s05"
+     },
+     {
+      "topic": "What you can do 3",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_save_reel_spec",
+      "start": 49.6,
+      "time": "0:49",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों ज़रूरी है",
+      "start": 9.7,
+      "time": "0:09",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 16.7,
+      "time": "0:16",
+      "seg": "s03"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 1",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s04"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 2",
+      "start": 30.3,
+      "time": "0:30",
+      "seg": "s05"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 3",
+      "start": 40.7,
+      "time": "0:40",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_save_reel_spec",
+      "start": 49.4,
+      "time": "0:49",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-063",
+   "playlist": "F",
+   "order": 7,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-063",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice",
+    "hi": "Sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice"
+   },
+   "duration_seconds": {
+    "en": 83.8,
+    "hi": 84.57
+   },
+   "summary": {
+    "en": "Reel Studio › the sources panel: footage already in the reel, and tabs to add more from the reel's Google Drive folder, the Media Library, Stock, Pixabay, Jamendo music, your own upload or a generated voice.",
+    "hi": "Reel Studio › sources panel: reel में पहले से मौजूद footage, और reel के Google Drive folder, Media Library, Stock, Pixabay, Jamendo music, अपने upload या generated voice से और जोड़ने के tabs।"
+   },
+   "tags": [
+    "Marketing",
+    "reel studio",
+    "sources",
+    "drive",
+    "music"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_reel_media_search",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_reel_drive_status",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_add_reel_drive_assets",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_remove_reel_asset",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 9.84,
+      "time": "0:09",
+      "title": "Why it exists"
+     },
+     {
+      "start": 15.89,
+      "time": "0:15",
+      "title": "Who uses it"
+     },
+     {
+      "start": 18.96,
+      "time": "0:18",
+      "title": "What you can do"
+     },
+     {
+      "start": 58.55,
+      "time": "0:58",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 75.33,
+      "time": "1:15",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 10.54,
+      "time": "0:10",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 16.2,
+      "time": "0:16",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 20.15,
+      "time": "0:20",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.61,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 76.29,
+      "time": "1:16",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why it matters",
+      "start": 10.1,
+      "time": "0:10",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s03"
+     },
+     {
+      "topic": "What you can do 1",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s04"
+     },
+     {
+      "topic": "What you can do 2",
+      "start": 32.3,
+      "time": "0:32",
+      "seg": "s05"
+     },
+     {
+      "topic": "What you can do 3",
+      "start": 43.2,
+      "time": "0:43",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_reel_media_search",
+      "start": 58.8,
+      "time": "0:58",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों ज़रूरी है",
+      "start": 10.8,
+      "time": "0:10",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 16.5,
+      "time": "0:16",
+      "seg": "s03"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 1",
+      "start": 20.4,
+      "time": "0:20",
+      "seg": "s04"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 2",
+      "start": 34.8,
+      "time": "0:34",
+      "seg": "s05"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 3",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_reel_media_search",
+      "start": 59.9,
+      "time": "0:59",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-064",
+   "playlist": "F",
+   "order": 8,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-064",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Validate for networks, Variants, Analytics and History",
+    "hi": "Networks के लिए Validate, Variants, Analytics और History"
+   },
+   "duration_seconds": {
+    "en": 77.6,
+    "hi": 79.23
+   },
+   "summary": {
+    "en": "Reel Studio › the checks around a reel: Validate (pre-export checks per network: duration, aspect, sound, text, hook, watermark), Analytics after posting with Recommend the next reel, and History with Restore.",
+    "hi": "Reel Studio › reel के आसपास की checks: Validate (हर network के लिए pre-export checks: duration, aspect, sound, text, hook, watermark), post करने के बाद Analytics और Recommend the next reel, और Restore के साथ History।"
+   },
+   "tags": [
+    "Marketing",
+    "reel studio",
+    "validate",
+    "analytics",
+    "history"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_validate_reel",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_generate_reel_variants",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_reel_analytics",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_restore_reel_version",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 10.89,
+      "time": "0:10",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.07,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.2,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 53.57,
+      "time": "0:53",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 70.79,
+      "time": "1:10",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 11.38,
+      "time": "0:11",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 19.05,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 22.45,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 55.21,
+      "time": "0:55",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 72.15,
+      "time": "1:12",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why it matters",
+      "start": 11.2,
+      "time": "0:11",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "What you can do 1",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "What you can do 2",
+      "start": 37.1,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "What you can do 3",
+      "start": 46.2,
+      "time": "0:46",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_validate_reel",
+      "start": 53.9,
+      "time": "0:53",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों ज़रूरी है",
+      "start": 11.7,
+      "time": "0:11",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 1",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 2",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 3",
+      "start": 47.9,
+      "time": "0:47",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_validate_reel",
+      "start": 55.5,
+      "time": "0:55",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-065",
+   "playlist": "F",
+   "order": 9,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-065",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Export a reel and post it to social",
+    "hi": "Reel export करें और social पर post करें"
+   },
+   "duration_seconds": {
+    "en": 84.23,
+    "hi": 86.1
+   },
+   "summary": {
+    "en": "Reel Studio › export: Export MP4 in the browser with file type, codec, quality, resolution, part of the reel and sound, Render in the cloud, the Exports list (download, copy link, open, delete) and posting from the composer.",
+    "hi": "Reel Studio › export: browser में Export MP4, file type, codec, quality, resolution, reel का हिस्सा और sound के साथ, Render in the cloud, Exports list (download, copy link, open, delete) और composer से post करना।"
+   },
+   "tags": [
+    "Marketing",
+    "reel studio",
+    "export",
+    "mp4",
+    "post to social"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_request_reel_export",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_reel_export",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_reel_exports",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_delete_reel_export",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 9.54,
+      "time": "0:09",
+      "title": "Why it exists"
+     },
+     {
+      "start": 17.12,
+      "time": "0:17",
+      "title": "Who uses it"
+     },
+     {
+      "start": 19.9,
+      "time": "0:19",
+      "title": "What you can do"
+     },
+     {
+      "start": 56.04,
+      "time": "0:56",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.45,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 9.67,
+      "time": "0:09",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 17.45,
+      "time": "0:17",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 20.68,
+      "time": "0:20",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 57.59,
+      "time": "0:57",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 78.55,
+      "time": "1:18",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why it matters",
+      "start": 9.8,
+      "time": "0:09",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s03"
+     },
+     {
+      "topic": "What you can do 1",
+      "start": 20.2,
+      "time": "0:20",
+      "seg": "s04"
+     },
+     {
+      "topic": "What you can do 2",
+      "start": 36,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "What you can do 3",
+      "start": 48.6,
+      "time": "0:48",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_request_reel_export",
+      "start": 56.3,
+      "time": "0:56",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों ज़रूरी है",
+      "start": 10,
+      "time": "0:09",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s03"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 1",
+      "start": 21,
+      "time": "0:20",
+      "seg": "s04"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 2",
+      "start": 37.1,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं 3",
+      "start": 49.8,
+      "time": "0:49",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_request_reel_export",
+      "start": 57.9,
+      "time": "0:57",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-066",
+   "playlist": "F",
+   "order": 10,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-066",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Video Generation: the list, guide and a new video",
+    "hi": "Video Generation: list, guide और नया video"
+   },
+   "duration_seconds": {
+    "en": 93.73,
+    "hi": 97.5
+   },
+   "summary": {
+    "en": "Create › Video Generation: AI video rendered on your own graphics card through ComfyUI, the four-step guide, the paired computer card, the New video dialog (idea, audience, platform, aspect) and the videos table.",
+    "hi": "Create › Video Generation: ComfyUI के ज़रिए आपके अपने graphics card पर बनने वाला AI video, चार steps का guide, paired computer card, New video dialog (idea, audience, platform, aspect) और videos table।"
+   },
+   "tags": [
+    "Marketing",
+    "video generation",
+    "comfyui",
+    "ai video",
+    "new video"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_video_gen_projects",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_video_gen_setup",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_create_video_gen_project",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_delete_video_gen_project",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.29,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.45,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 26.75,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 67.46,
+      "time": "1:07",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.86,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.26,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.59,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.59,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 71.24,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 88.23,
+      "time": "1:28",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Video Generation is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: no cloud video bill",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: marketers with an NVIDIA computer",
+      "start": 21.7,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "The four steps",
+      "start": 27.1,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "The computer card and the lock",
+      "start": 41.5,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "New video and the table",
+      "start": 52.6,
+      "time": "0:52",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_video_gen_setup",
+      "start": 67.8,
+      "time": "1:07",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Video Generation क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: cloud video का bill नहीं",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: NVIDIA computer वाले marketers",
+      "start": 23.9,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "चार steps",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Computer card और lock",
+      "start": 44.8,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "New video और table",
+      "start": 56.4,
+      "time": "0:56",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_video_gen_setup",
+      "start": 71.5,
+      "time": "1:11",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-067",
+   "playlist": "F",
+   "order": 11,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-067",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Set up your computer: ComfyUI, Node 22, pairing code",
+    "hi": "अपना computer set up करें: ComfyUI, Node 22, pairing code"
+   },
+   "duration_seconds": {
+    "en": 93.2,
+    "hi": 98.63
+   },
+   "summary": {
+    "en": "Video Generation › the paired computer: graphics card, graphics memory, processor, memory, compute power, ComfyUI and bridge status, why generating is locked, and the three setup steps with ComfyUI Desktop, Node.js 22 and a pairing code.",
+    "hi": "Video Generation › paired computer: graphics card, graphics memory, processor, memory, compute power, ComfyUI और bridge status, generating locked क्यों है, और ComfyUI Desktop, Node.js 22 व pairing code के साथ तीन setup steps।"
+   },
+   "tags": [
+    "Marketing",
+    "video generation",
+    "comfyui",
+    "pairing",
+    "setup"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_video_gen_setup",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_remove_video_gen_device",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.01,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.86,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 24.47,
+      "time": "0:24",
+      "title": "What you can do"
+     },
+     {
+      "start": 65.71,
+      "time": "1:05",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.44,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.82,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.87,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.95,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 70.66,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 90.13,
+      "time": "1:30",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the computer card is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: clips render locally",
+      "start": 13.3,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: one-time setup",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read the status",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Set up your computer",
+      "start": 40.4,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "Remove this computer",
+      "start": 55.2,
+      "time": "0:55",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_video_gen_setup",
+      "start": 66,
+      "time": "1:06",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Computer card क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: clips locally बनते हैं",
+      "start": 14.1,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: एक बार का setup",
+      "start": 23.2,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Status पढ़ें",
+      "start": 27.2,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Computer set up करें",
+      "start": 42.8,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "Remove this computer",
+      "start": 59.4,
+      "time": "0:59",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_video_gen_setup",
+      "start": 71,
+      "time": "1:10",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-068",
+   "playlist": "F",
+   "order": 12,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-068",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Models for this computer: recommended, installed, licence",
+    "hi": "इस computer के models: recommended, installed, licence"
+   },
+   "duration_seconds": {
+    "en": 97.3,
+    "hi": 101.47
+   },
+   "summary": {
+    "en": "Video Generation › Models for this computer: which model is recommended for your graphics memory, which are installed, the download size, clip length and licence of each, the files and folders a download needs, and models a manager keeps switched off.",
+    "hi": "Video Generation › Models for this computer: आपकी graphics memory के लिए कौन सा model recommended है, कौन से installed हैं, हर एक का download size, clip length और licence, download के लिए ज़रूरी files और folders, और manager द्वारा switched off models।"
+   },
+   "tags": [
+    "Marketing",
+    "video generation",
+    "models",
+    "licence",
+    "comfyui"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_video_gen_setup",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_calibrate_video_gen",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_update_video_gen_model",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.69,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.99,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.53,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 73.22,
+      "time": "1:13",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 88.86,
+      "time": "1:28",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.03,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.46,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.31,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 76.83,
+      "time": "1:16",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 93.14,
+      "time": "1:33",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the models list is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the right model for your memory",
+      "start": 14,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: on the first run",
+      "start": 23.3,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Recommended and installed",
+      "start": 27.8,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Licence and download",
+      "start": 44.5,
+      "time": "0:44",
+      "seg": "s05"
+     },
+     {
+      "topic": "Switched off by a manager",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_video_gen_setup",
+      "start": 73.5,
+      "time": "1:13",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Models list क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: memory के हिसाब से सही model",
+      "start": 14.3,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: पहली बार",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Recommended और installed",
+      "start": 29.6,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Licence और download",
+      "start": 47.3,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "Manager ने switched off किया",
+      "start": 63.5,
+      "time": "1:03",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_video_gen_setup",
+      "start": 77.1,
+      "time": "1:17",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-069",
+   "playlist": "F",
+   "order": 13,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-069",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Deep Think: strategy, scenes, caption, CTA",
+    "hi": "Deep Think: strategy, scenes, caption, CTA"
+   },
+   "duration_seconds": {
+    "en": 74.37,
+    "hi": 75.7
+   },
+   "summary": {
+    "en": "Video Generation › Deep Think: the AI plans a video before any clip is rendered: strategy and score, scenes, caption, call to action and pacing, and you can edit the scenes. Explained over the guide, because no video project exists on production yet.",
+    "hi": "Video Generation › Deep Think: कोई clip बनने से पहले AI video plan करता है: strategy और score, scenes, caption, call to action और pacing, और आप scenes edit कर सकते हैं। Guide पर समझाया गया है, क्योंकि production पर अभी कोई video project नहीं है।"
+   },
+   "tags": [
+    "Marketing",
+    "deep think",
+    "video plan",
+    "scenes",
+    "caption"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_plan_video_gen",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_video_gen_project",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_save_video_gen_scenes",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.34,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.64,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 24.3,
+      "time": "0:24",
+      "title": "What you can do"
+     },
+     {
+      "start": 46.32,
+      "time": "0:46",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 66.45,
+      "time": "1:06",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.99,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.09,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.17,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 47.2,
+      "time": "0:47",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 67.75,
+      "time": "1:07",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Deep Think is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why it matters",
+      "start": 14.6,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21.9,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "What you can do",
+      "start": 24.6,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "On this account",
+      "start": 37.3,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_plan_video_gen",
+      "start": 46.6,
+      "time": "0:46",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Deep Think क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों ज़रूरी है",
+      "start": 14.3,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "इस account पर",
+      "start": 38.2,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_plan_video_gen",
+      "start": 47.5,
+      "time": "0:47",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-070",
+   "playlist": "F",
+   "order": 14,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-070",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Clips: draft vs final, queue, pick a take",
+    "hi": "Clips: draft vs final, queue, take चुनें"
+   },
+   "duration_seconds": {
+    "en": 72.3,
+    "hi": 75.3
+   },
+   "summary": {
+    "en": "Video Generation › Clips: Draft or Final quality and the model, generate all scenes or one, live progress and queue position, use this clip, download, cancel and retry. Explained over the guide and the computer card, because no video project exists on production yet.",
+    "hi": "Video Generation › Clips: Draft या Final quality और model, सारे scenes या एक generate करें, live progress और queue position, use this clip, download, cancel और retry। Guide और computer card पर समझाया गया है, क्योंकि production पर अभी कोई video project नहीं है।"
+   },
+   "tags": [
+    "Marketing",
+    "clips",
+    "draft",
+    "final",
+    "queue"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_video_gen_estimate",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_generate_video_gen_clips",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_video_gen_jobs",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_cancel_video_gen_job",
+     "mode": "D"
+    },
+    {
+     "name": "marketing_retry_video_gen_job",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_pick_video_gen_take",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 10.6,
+      "time": "0:10",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.09,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 21.84,
+      "time": "0:21",
+      "title": "What you can do"
+     },
+     {
+      "start": 46.84,
+      "time": "0:46",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 64.54,
+      "time": "1:04",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 10.61,
+      "time": "0:10",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.23,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 23.17,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 49.65,
+      "time": "0:49",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 67.66,
+      "time": "1:07",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Clips is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why it matters",
+      "start": 10.9,
+      "time": "0:10",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.4,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "What you can do",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "On this account",
+      "start": 38,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_video_gen_estimate",
+      "start": 47.1,
+      "time": "0:47",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Clips क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों ज़रूरी है",
+      "start": 10.9,
+      "time": "0:10",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 20.5,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "इस account पर",
+      "start": 39.9,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_video_gen_estimate",
+      "start": 49.9,
+      "time": "0:49",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-071",
+   "playlist": "F",
+   "order": 15,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-071",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Edit and Final video: build the edit and export",
+    "hi": "Edit और Final video: edit बनाएँ और export"
+   },
+   "duration_seconds": {
+    "en": 65.77,
+    "hi": 66.53
+   },
+   "summary": {
+    "en": "Video Generation › Edit and Final video: join the chosen clips into one edit, open it in Reel Studio, and download the exported MP4. Explained over the guide, because no video project exists on production yet.",
+    "hi": "Video Generation › Edit और Final video: चुने हुए clips को एक edit में जोड़ें, उसे Reel Studio में खोलें, और export हुआ MP4 download करें। Guide पर समझाया गया है, क्योंकि production पर अभी कोई video project नहीं है।"
+   },
+   "tags": [
+    "Marketing",
+    "edit",
+    "final video",
+    "export",
+    "reel studio"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_build_video_gen_reel",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_request_reel_export",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_reel_exports",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.01,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 18.32,
+      "time": "0:18",
+      "title": "Who uses it"
+     },
+     {
+      "start": 21.61,
+      "time": "0:21",
+      "title": "What you can do"
+     },
+     {
+      "start": 42.62,
+      "time": "0:42",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 57.56,
+      "time": "0:57",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 11.54,
+      "time": "0:11",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 17.92,
+      "time": "0:17",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 21.15,
+      "time": "0:21",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 44.12,
+      "time": "0:44",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 58.94,
+      "time": "0:58",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Final video is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why it matters",
+      "start": 12.3,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 18.6,
+      "time": "0:18",
+      "seg": "s03"
+     },
+     {
+      "topic": "What you can do",
+      "start": 21.9,
+      "time": "0:21",
+      "seg": "s04"
+     },
+     {
+      "topic": "On this account",
+      "start": 31.1,
+      "time": "0:31",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_build_video_gen_reel",
+      "start": 42.9,
+      "time": "0:42",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Final video क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों ज़रूरी है",
+      "start": 11.8,
+      "time": "0:11",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s03"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s04"
+     },
+     {
+      "topic": "इस account पर",
+      "start": 31.7,
+      "time": "0:31",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_build_video_gen_reel",
+      "start": 44.4,
+      "time": "0:44",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-072",
+   "playlist": "F",
+   "order": 16,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-072",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Share page, public or private, and video insights",
+    "hi": "Share page, public या private और video insights"
+   },
+   "duration_seconds": {
+    "en": 68,
+    "hi": 69.33
+   },
+   "summary": {
+    "en": "Video Generation › Share: a watch page for a finished video, public or private with manager approval, the watch and short links, link stats and Insights (views, watch time, retention, clicks). Explained over the guide, because no video project exists on production yet.",
+    "hi": "Video Generation › Share: बने हुए video का watch page, manager approval के साथ public या private, watch और short links, link stats और Insights (views, watch time, retention, clicks)। Guide पर समझाया गया है, क्योंकि production पर अभी कोई video project नहीं है।"
+   },
+   "tags": [
+    "Marketing",
+    "share page",
+    "watch page",
+    "insights",
+    "short link"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_video_gen_shares",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_create_video_gen_share",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_set_video_gen_share_visibility",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_delete_video_gen_share",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 10.74,
+      "time": "0:10",
+      "title": "Why it exists"
+     },
+     {
+      "start": 17.07,
+      "time": "0:17",
+      "title": "Who uses it"
+     },
+     {
+      "start": 20.51,
+      "time": "0:20",
+      "title": "What you can do"
+     },
+     {
+      "start": 43.87,
+      "time": "0:43",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 60.62,
+      "time": "1:00",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 10.61,
+      "time": "0:10",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 16.86,
+      "time": "0:16",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 20.86,
+      "time": "0:20",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 46,
+      "time": "0:46",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 61.98,
+      "time": "1:01",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What A share page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why it matters",
+      "start": 11,
+      "time": "0:11",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s03"
+     },
+     {
+      "topic": "What you can do",
+      "start": 20.8,
+      "time": "0:20",
+      "seg": "s04"
+     },
+     {
+      "topic": "On this account",
+      "start": 32.9,
+      "time": "0:32",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_video_gen_shares",
+      "start": 44.2,
+      "time": "0:44",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "A share page क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों ज़रूरी है",
+      "start": 10.9,
+      "time": "0:10",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 17.2,
+      "time": "0:17",
+      "seg": "s03"
+     },
+     {
+      "topic": "आप क्या कर सकते हैं",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s04"
+     },
+     {
+      "topic": "इस account पर",
+      "start": 33.5,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_video_gen_shares",
+      "start": 46.3,
+      "time": "0:46",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-073",
+   "playlist": "F",
+   "order": 17,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-073",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Banners: make a pod banner and manage it",
+    "hi": "Banners: pod banner बनाएँ और manage करें"
+   },
+   "duration_seconds": {
+    "en": 233.5,
+    "hi": 237.73
+   },
+   "summary": {
+    "en": "Create › Banners: pod banners drawn by the server. The table, New banner (pick an upcoming pod or paste its link, size, look, headline, button, name and Media Library images) and a banner's page with Download, Post to social and Delete.",
+    "hi": "Create › Banners: server द्वारा बनाए pod banners। Table, New banner (upcoming pod चुनें या link paste करें, size, look, headline, button, name और Media Library images) और banner page पर Download, Post to social और Delete।"
+   },
+   "tags": [
+    "Marketing",
+    "banners",
+    "pod banner",
+    "media library",
+    "design"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_pod_banners_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_pod_banner_target",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_create_pod_banner",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_design_pod_banner",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_delete_pod_banner",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.69,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.2,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.26,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 210,
+      "time": "3:29",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 225.85,
+      "time": "3:45",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.14,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.15,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.46,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 214.34,
+      "time": "3:34",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 230.48,
+      "time": "3:50",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Banners is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: consistent artwork, fast",
+      "start": 14,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: whoever promotes pods",
+      "start": 20.5,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "The banners table",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "New banner: pod, size and look",
+      "start": 33.6,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "Your images",
+      "start": 61.9,
+      "time": "1:01",
+      "seg": "s06"
+     },
+     {
+      "topic": "A banner's page",
+      "start": 195.5,
+      "time": "3:15",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: marketing_create_pod_banner",
+      "start": 210.3,
+      "time": "3:30",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Banners क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: एक जैसा artwork, जल्दी",
+      "start": 14.4,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: जो pods promote करते हैं",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Banners table",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "New banner: pod, size और look",
+      "start": 35.9,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "आपकी images",
+      "start": 64.3,
+      "time": "1:04",
+      "seg": "s06"
+     },
+     {
+      "topic": "Banner का page",
+      "start": 198.5,
+      "time": "3:18",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: marketing_create_pod_banner",
+      "start": 214.6,
+      "time": "3:34",
+      "seg": "s08"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-074",
+   "playlist": "F",
+   "order": 18,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-074",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Media Library: tabs, upload and edit",
+    "hi": "Media Library: tabs, upload और edit"
+   },
+   "duration_seconds": {
+    "en": 100.7,
+    "hi": 100.17
+   },
+   "summary": {
+    "en": "Create › Media Library: the shared files banners and reels are made from, by kind (logos, backgrounds, photos, stickers, videos, sound), the table, and the Add a file form (name, what it is for, where it is kept, upload or link, tags).",
+    "hi": "Create › Media Library: वे shared files जिनसे banners और reels बनते हैं, kind के हिसाब से (logos, backgrounds, photos, stickers, videos, sound), table, और Add a file form (name, किसके लिए, कहाँ रखी है, upload या link, tags)।"
+   },
+   "tags": [
+    "Marketing",
+    "media library",
+    "assets",
+    "upload",
+    "logos"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_media_assets_table",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_media_asset",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_add_media_asset",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_update_media_asset",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_delete_media_asset",
+     "mode": "D"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.35,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.38,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.85,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.1,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 91.5,
+      "time": "1:31",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.5,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.69,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.37,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 73.89,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 91.29,
+      "time": "1:31",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the Media Library is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: approved assets in one place",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: designers and editors",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Tabs by kind",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "The files table",
+      "start": 41.1,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "Add a file",
+      "start": 56.2,
+      "time": "0:56",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_add_media_asset",
+      "start": 74.4,
+      "time": "1:14",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Media Library क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: approved assets एक जगह",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: designers और editors",
+      "start": 23,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Kind के हिसाब से tabs",
+      "start": 26.7,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Files table",
+      "start": 41.6,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "Add a file",
+      "start": 56.7,
+      "time": "0:56",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_add_media_asset",
+      "start": 74.2,
+      "time": "1:14",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "MKT-075",
+   "playlist": "F",
+   "order": 19,
+   "path": "F-create-reel-studio-video-generation-banners-media-library-google-drive/MKT-075",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Media Library folders and stores (ImageKit, VPS, Drive)",
+    "hi": "Media Library folders और stores (ImageKit, VPS, Drive)"
+   },
+   "duration_seconds": {
+    "en": 92.7,
+    "hi": 95.83
+   },
+   "summary": {
+    "en": "Media Library folders and stores: the Kept on filter (every store, ImageKit, the Duncit server), the folder bar, and New folder (name, library folder or Google Drive folder, where its files are kept).",
+    "hi": "Media Library folders और stores: Kept on filter (every store, ImageKit, Duncit server), folder bar, और New folder (name, library folder या Google Drive folder, उसकी files कहाँ रखी जाएँ)।"
+   },
+   "tags": [
+    "Marketing",
+    "media library",
+    "folders",
+    "imagekit",
+    "google drive"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_media_library_browse",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_create_media_folder",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_move_media_assets",
+     "mode": "W"
+    },
+    {
+     "name": "marketing_delete_media_folder",
+     "mode": "D"
+    },
+    {
+     "name": "marketing_media_library_drive_status",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.21,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.56,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.39,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 68.7,
+      "time": "1:08",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 85.43,
+      "time": "1:25",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.56,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.04,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.03,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 71.48,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 88.79,
+      "time": "1:28",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What folders and stores are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: files live in different stores",
+      "start": 14.5,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: admins",
+      "start": 24.9,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "The Kept on filter",
+      "start": 27.7,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "New folder",
+      "start": 37.8,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "Move and delete",
+      "start": 59,
+      "time": "0:58",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_create_media_folder",
+      "start": 69,
+      "time": "1:08",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Folders और stores क्या हैं",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "क्यों: files अलग stores में हैं",
+      "start": 14.9,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "कौन: admins",
+      "start": 25.3,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Kept on filter",
+      "start": 28.3,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "New folder",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "Move और delete",
+      "start": 60.9,
+      "time": "1:00",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: marketing_create_media_folder",
+      "start": 71.8,
+      "time": "1:11",
+      "seg": "s07"
      }
     ]
    },

@@ -1,0 +1,169 @@
+{
+  "id": "ADM-044",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "रोल्स और एक्सेस"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "हर request जो admin के फ़ैसले का इंतज़ार कर रही है। आप Pending, Approved, Denied और All views और subject, kind, source portal और requested by columns देखेंगे। Approve और Deny समझाए जाते हैं, दबाए कभी नहीं।",
+  "covers": [
+    {
+      "topic": "The approvals inbox",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one queue instead of mail",
+      "start": 13.9,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "Views and columns",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Review, approve or deny",
+      "start": 42.6,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_approval_requests_table, users_approve_request, users_deny_request",
+      "start": 59.1,
+      "time": "0:59",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 84.67,
+  "title": "Approvals इनबॉक्स: रिव्यू करें और फ़ैसला दें",
+  "description": "हर request जो admin के फ़ैसले का इंतज़ार कर रही है। आप Pending, Approved, Denied और All views और subject, kind, source portal और requested by columns देखेंगे। Approve और Deny समझाए जाते हैं, दबाए कभी नहीं।",
+  "labels": [
+    "Admin",
+    "approvals",
+    "inbox",
+    "requests"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.63,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.55,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.92,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 58.75,
+      "time": "0:58",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 79.77,
+      "time": "1:19",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_approval_requests_table",
+      "mode": "R"
+    },
+    {
+      "name": "users_approve_request",
+      "mode": "W"
+    },
+    {
+      "name": "users_deny_request",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "List pending approvals older than 3 days, oldest first.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-044.hi.1080p.mp4",
+    "ADM-044.hi.720p.mp4",
+    "ADM-044.hi.480p.mp4",
+    "ADM-044.hi.360p.mp4",
+    "ADM-044.hi.srt",
+    "ADM-044.hi.vtt",
+    "ADM-044.hi.transcript.txt",
+    "ADM-044.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-044.hi.1080p.mp4",
+      "bytes": 9291037
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-044.hi.720p.mp4",
+      "bytes": 4458915
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-044.hi.480p.mp4",
+      "bytes": 2603800
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-044.hi.360p.mp4",
+      "bytes": 1703946
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:46:54.438Z",
+  "playlist_dir": "E-roles-and-access",
+  "needs_decision": "There are no approval requests on production right now, so every view shows its empty state. Approve and Deny act on real requests, so they are explained only."
+}

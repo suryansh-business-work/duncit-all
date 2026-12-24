@@ -1,0 +1,63 @@
+{
+  "id": "PAR-024",
+  "lang": "en",
+  "duration": 89.29,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.56,
+      "text": "This is the venue registration form. A rail on the left shows five sections. Venue Details comes first."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.22,
+      "end": 22.25,
+      "text": "Why does it matter? These details become your public venue listing that hosts and members see."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.9,
+      "end": 26.76,
+      "text": "New venue owners, or an owner adding another venue."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.42,
+      "end": 38.57,
+      "text": "Type the venue name and a description of up to two thousand characters. Upload a cover image, add gallery images and a video or YouTube link through the media picker."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.22,
+      "end": 53.54,
+      "text": "Pick the super category, category and sub category, and add more with Add category. Then the address: line one, country, state, city and locality. Open in Maps checks the pin."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 54.19,
+      "end": 65.21,
+      "text": "Save and continue saves this section and moves to Venue Documents. You can come back to any section from the rail. We stop here without saving."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 65.86,
+      "end": 83.02,
+      "text": "Ask: start a venue called Demo Cafe. The assistant reads venues venue registration config for the allowed categories, then uses venues submit venue step1, a write. It asks you for every missing field and never invents an address."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 84.69,
+      "end": 86.27,
+      "text": "Thanks for watching."
+    }
+  ]
+}

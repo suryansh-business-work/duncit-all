@@ -1,0 +1,17 @@
+Approvals इनबॉक्स: रिव्यू करें और फ़ैसला दें
+
+हर request जो admin के फ़ैसले का इंतज़ार कर रही है। आप Pending, Approved, Denied और All views और subject, kind, source portal और requested by columns देखेंगे। Approve और Deny समझाए जाते हैं, दबाए कभी नहीं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+0:58 MCP से कैसे करें
+1:19 समापन
+
+MCP tools: users_approval_requests_table (सिर्फ़ पढ़ना), users_approve_request (बदलाव), users_deny_request (बदलाव)
+सैंपल प्रॉम्प्ट: "List pending approvals older than 3 days, oldest first."
+
+#Duncit #Admin #approvals #inbox #requests

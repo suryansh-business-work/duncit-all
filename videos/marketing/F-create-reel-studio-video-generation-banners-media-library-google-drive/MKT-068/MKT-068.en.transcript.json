@@ -1,0 +1,63 @@
+{
+  "id": "MKT-068",
+  "lang": "en",
+  "duration": 97.3,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.33,
+      "text": "Models for this computer lists the video models, what your graphics card can run, and what is already installed."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.99,
+      "end": 22.64,
+      "text": "Why? The right model depends on your graphics memory. A model too big for the card fails or crawls."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.29,
+      "end": 27.17,
+      "text": "You check it on the first run, and again after a new card."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.83,
+      "end": 43.82,
+      "text": "Wan 2.2 TI2V 5B is marked Recommended and Installed. Wan 2.1 T2V 1.3B is installed too: the safe choice for 8 GB cards. Each row shows the download size and the clip length."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.48,
+      "end": 60.18,
+      "text": "Read the licence before you post: Apache 2.0 allows commercial use, LTX-Video has its own licence. A model that is not installed lists each file, the ComfyUI folder it goes in, and a Download button."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 60.83,
+      "end": 72.86,
+      "text": "MiniMax H3 makes video with sound, but it is Switched off until a manager turns it on: its licence limits where a post may be seen, and it fills a 16 GB card."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 73.52,
+      "end": 87.48,
+      "text": "With MCP, ask: which video model should this computer use? It reads marketing_video_gen_setup. Measuring the computer and changing a model are writes, and both ask you to confirm."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 89.16,
+      "end": 96.4,
+      "text": "Next, Deep Think: strategy, scenes, caption, CTA. Thanks for watching."
+    }
+  ]
+}

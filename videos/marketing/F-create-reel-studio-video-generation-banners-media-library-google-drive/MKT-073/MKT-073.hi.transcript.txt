@@ -1,0 +1,23 @@
+Banners: pod banner बनाएँ और manage करें
+MKT-073 · HI
+
+[0:05] यह क्या है
+Banners pod के artwork हैं जो server बनाता है, Duncit style से या AI chat द्वारा design किए layout से।
+
+[0:14] यह क्यों है
+क्यों? हर pod को एक मिनट में brand वाला artwork मिलता है, designer के बिना।
+
+[0:21] कौन इस्तेमाल करता है
+यह pods promote करने वालों के लिए है।
+
+[0:24] आप क्या कर सकते हैं
+Table में हर banner उसके pod, size, किससे design हुआ और किसने बनाया, के साथ है। Search करें और size या design से filter करें।
+New banner: upcoming pods में से pod ढूँढें, या उसके page का link paste करें। हम पहला upcoming pod चुनते हैं। Size चुनें, जैसे feed posts के लिए Portrait, और look; automatic उसे pod की category से चुनता है। Headline और button text optional हैं, और हम इसका नाम Demo banner for the tutorial video रखते हैं।
+आपकी images Media Library से आती हैं: background, photo, sticker और तीन तक logos। हर slot optional है; खाली photo में pod की अपनी photo लगती है। हम इन्हें खाली छोड़कर Make banner दबाते हैं: server इसे बनाता है और नए banner का page खोलता है।
+Banner के page पर pod, size, इस्तेमाल हुई images, tracking link और किसने बनाया, दिखता है, साथ में Download, Post to social और Delete। AI chat से design हुआ banner chat से कहकर बदला जाता है।
+
+[3:34] MCP से कैसे करें
+MCP से कहिए: हमारे logo के साथ Sunday pod का Story banner बनाओ। marketing_pod_banner_target pod ढूँढता है और marketing_create_pod_banner उसे बनाता है; delete करने पर confirm माँगा जाता है।
+
+[3:50] समापन
+अगले वीडियो में Media Library: tabs, upload और edit। धन्यवाद।

@@ -1,0 +1,21 @@
+Chats टैब: व्यक्ति से मैच हुए सोशल DMs पढ़ें
+ADM-040 · HI
+
+[0:05] यह क्या है
+Chats tab उस व्यक्ति से मैच हुए social direct messages दिखाता है। यह read only है, और यहाँ से reply नहीं किया जा सकता।
+
+[0:15] यह क्यों है
+क्यों? Support को हर social inbox हाथ से खोजे बिना context मिल जाता है।
+
+[0:22] कौन इस्तेमाल करता है
+Support और marketing teams इसे इस्तेमाल करती हैं।
+
+[0:26] आप क्या कर सकते हैं
+Conversation account के social handle, phone number या email से मैच होती है। मैच मिलने पर conversations की list दिखती है, और एक खोलने पर उसके messages दिखते हैं।
+इस व्यक्ति की कोई chat मैच नहीं हुई, इसलिए tab यही बताता है। कुछ छिपा या टूटा नहीं है: tab के पास दिखाने को बस कुछ नहीं है।
+
+[0:49] MCP से कैसे करें
+MCP से करें। किसी व्यक्ति से मैच हुई social chats माँगिए, और आख़िरी thread का सार। असिस्टेंट marketing social chat history चलाता है, फिर marketing social chat history thread। दोनों सिर्फ़ पढ़ते हैं।
+
+[1:07] समापन
+देखने के लिए धन्यवाद।

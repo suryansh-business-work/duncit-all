@@ -1,0 +1,21 @@
+नज़दीकी मैपिंग: सेंटर और रेडियस
+ONB-068 · HI
+
+[0:05] यह क्या है
+हर anchor का अपना workspace है। Change address or radius से आप चुनते हैं कि कहाँ से नापना है, radius और क्या ढूँढना है तय करते हैं, और पास के matches ढूँढते हैं। सिर्फ़ मौजूदा CRM leads और partners इस्तेमाल होते हैं, कुछ नया नहीं जुड़ता।
+
+[0:25] यह क्यों है
+ग़लत centre ग़लत पड़ोसी देता है, इसलिए address सुझाए गए स्थानों में से व्यक्ति चुनता है, AI कभी टाइप नहीं करता।
+
+[0:33] किस काम आता है
+वे staff जो map manage कर सकते हैं।
+
+[0:37] आप क्या कर सकते हैं
+Change address or radius सुझाए गए addresses दिखाता है: onboarding address, CRM address, और Instagram posts से लिए गए स्थान। एक चुनिए। जब CRM address सिर्फ़ एक इलाक़ा हो, तो screen यह बताती है, और दूरियाँ अनुमानित होती हैं।
+फिर radius तय कीजिए, एक से पचास किलोमीटर, tick कीजिए कि क्या ढूँढना है, और Find Nearby Matches दबाइए। मैं Cancel दबाता हूँ, क्योंकि find एक असली anchor के लिए list लिखता है। अगर Duncit जगह नहीं ढूँढ पाता, तो list कहती है Location verification required, और यह एक सही जवाब है।
+
+[1:19] MCP से कैसे करें
+असिस्टेंट centre को strategic resolve mapping centre से सुझाता है, और address आप चुनते हैं। फिर वह strategic find nearby records चलाता है, और दोबारा बनाने को strategic refresh mapping। हर एक को सेव होने वाला reason चाहिए, और वह खुद address टाइप नहीं कर सकता।
+
+[1:40] समापन
+देखने के लिए धन्यवाद।

@@ -2960,6 +2960,746 @@
    "time": "0:59",
    "playlist": "C",
    "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What the form and its rail are",
+   "language": "en",
+   "video": "PAR-024",
+   "title": "Register a venue 1: details, photos, category, address",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: this is your public listing",
+   "language": "en",
+   "video": "PAR-024",
+   "title": "Register a venue 1: details, photos, category, address",
+   "start": 15.2,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: new owners",
+   "language": "en",
+   "video": "PAR-024",
+   "title": "Register a venue 1: details, photos, category, address",
+   "start": 22.9,
+   "time": "0:22",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Name, description and media",
+   "language": "en",
+   "video": "PAR-024",
+   "title": "Register a venue 1: details, photos, category, address",
+   "start": 27.4,
+   "time": "0:27",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Category tree and address",
+   "language": "en",
+   "video": "PAR-024",
+   "title": "Register a venue 1: details, photos, category, address",
+   "start": 39.2,
+   "time": "0:39",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Save and continue",
+   "language": "en",
+   "video": "PAR-024",
+   "title": "Register a venue 1: details, photos, category, address",
+   "start": 54.2,
+   "time": "0:54",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_venue_registration_config, venues_submit_venue_step1",
+   "language": "en",
+   "video": "PAR-024",
+   "title": "Register a venue 1: details, photos, category, address",
+   "start": 65.9,
+   "time": "1:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What the form and its rail are",
+   "language": "hi",
+   "video": "PAR-024",
+   "title": "Venue register 1: details, photos, category, address",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: this is your public listing",
+   "language": "hi",
+   "video": "PAR-024",
+   "title": "Venue register 1: details, photos, category, address",
+   "start": 15.4,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: new owners",
+   "language": "hi",
+   "video": "PAR-024",
+   "title": "Venue register 1: details, photos, category, address",
+   "start": 23.9,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Name, description and media",
+   "language": "hi",
+   "video": "PAR-024",
+   "title": "Venue register 1: details, photos, category, address",
+   "start": 29.1,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Category tree and address",
+   "language": "hi",
+   "video": "PAR-024",
+   "title": "Venue register 1: details, photos, category, address",
+   "start": 41,
+   "time": "0:40",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Save and continue",
+   "language": "hi",
+   "video": "PAR-024",
+   "title": "Venue register 1: details, photos, category, address",
+   "start": 56.6,
+   "time": "0:56",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_venue_registration_config, venues_submit_venue_step1",
+   "language": "hi",
+   "video": "PAR-024",
+   "title": "Venue register 1: details, photos, category, address",
+   "start": 69,
+   "time": "1:08",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What Venue Documents is",
+   "language": "en",
+   "video": "PAR-025",
+   "title": "Register a venue 2: documents, GSTIN and PAN",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: approval needs paperwork",
+   "language": "en",
+   "video": "PAR-025",
+   "title": "Register a venue 2: documents, GSTIN and PAN",
+   "start": 14,
+   "time": "0:13",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: every new owner",
+   "language": "en",
+   "video": "PAR-025",
+   "title": "Register a venue 2: documents, GSTIN and PAN",
+   "start": 22.1,
+   "time": "0:22",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Document type and file rows",
+   "language": "en",
+   "video": "PAR-025",
+   "title": "Register a venue 2: documents, GSTIN and PAN",
+   "start": 29.9,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "GSTIN and PAN switches",
+   "language": "en",
+   "video": "PAR-025",
+   "title": "Register a venue 2: documents, GSTIN and PAN",
+   "start": 39.3,
+   "time": "0:39",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_submit_venue_step2",
+   "language": "en",
+   "video": "PAR-025",
+   "title": "Register a venue 2: documents, GSTIN and PAN",
+   "start": 52.3,
+   "time": "0:52",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What Venue Documents is",
+   "language": "hi",
+   "video": "PAR-025",
+   "title": "Venue register 2: documents, GSTIN और PAN",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: approval needs paperwork",
+   "language": "hi",
+   "video": "PAR-025",
+   "title": "Venue register 2: documents, GSTIN और PAN",
+   "start": 15,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: every new owner",
+   "language": "hi",
+   "video": "PAR-025",
+   "title": "Venue register 2: documents, GSTIN और PAN",
+   "start": 24.8,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Document type and file rows",
+   "language": "hi",
+   "video": "PAR-025",
+   "title": "Venue register 2: documents, GSTIN और PAN",
+   "start": 32.8,
+   "time": "0:32",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "GSTIN and PAN switches",
+   "language": "hi",
+   "video": "PAR-025",
+   "title": "Venue register 2: documents, GSTIN और PAN",
+   "start": 42,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_submit_venue_step2",
+   "language": "hi",
+   "video": "PAR-025",
+   "title": "Venue register 2: documents, GSTIN और PAN",
+   "start": 55.4,
+   "time": "0:55",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What owner and payout sections are",
+   "language": "en",
+   "video": "PAR-026",
+   "title": "Register a venue 3: owner details and payout method",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: requests and money reach the right place",
+   "language": "en",
+   "video": "PAR-026",
+   "title": "Register a venue 3: owner details and payout method",
+   "start": 15.4,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: new owners",
+   "language": "en",
+   "video": "PAR-026",
+   "title": "Register a venue 3: owner details and payout method",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Owner name, contact and address",
+   "language": "en",
+   "video": "PAR-026",
+   "title": "Register a venue 3: owner details and payout method",
+   "start": 25.8,
+   "time": "0:25",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Bank or UPI, locked after approval",
+   "language": "en",
+   "video": "PAR-026",
+   "title": "Register a venue 3: owner details and payout method",
+   "start": 35.8,
+   "time": "0:35",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_submit_venue_step3",
+   "language": "en",
+   "video": "PAR-026",
+   "title": "Register a venue 3: owner details and payout method",
+   "start": 49.2,
+   "time": "0:49",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What owner and payout sections are",
+   "language": "hi",
+   "video": "PAR-026",
+   "title": "Venue register 3: owner details और payout method",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: requests and money reach the right place",
+   "language": "hi",
+   "video": "PAR-026",
+   "title": "Venue register 3: owner details और payout method",
+   "start": 16.1,
+   "time": "0:16",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: new owners",
+   "language": "hi",
+   "video": "PAR-026",
+   "title": "Venue register 3: owner details और payout method",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Owner name, contact and address",
+   "language": "hi",
+   "video": "PAR-026",
+   "title": "Venue register 3: owner details और payout method",
+   "start": 26.4,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Bank or UPI, locked after approval",
+   "language": "hi",
+   "video": "PAR-026",
+   "title": "Venue register 3: owner details और payout method",
+   "start": 36.4,
+   "time": "0:36",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_submit_venue_step3",
+   "language": "hi",
+   "video": "PAR-026",
+   "title": "Venue register 3: owner details और payout method",
+   "start": 52.1,
+   "time": "0:52",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What Review and Submit is",
+   "language": "en",
+   "video": "PAR-027",
+   "title": "Register a venue 4: review, submit, resubmit",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: one check, one submit",
+   "language": "en",
+   "video": "PAR-027",
+   "title": "Register a venue 4: review, submit, resubmit",
+   "start": 12.6,
+   "time": "0:12",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: owners finishing or fixing",
+   "language": "en",
+   "video": "PAR-027",
+   "title": "Register a venue 4: review, submit, resubmit",
+   "start": 20.7,
+   "time": "0:20",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Read, fix and submit",
+   "language": "en",
+   "video": "PAR-027",
+   "title": "Register a venue 4: review, submit, resubmit",
+   "start": 25.4,
+   "time": "0:25",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Statuses, notes and resubmit",
+   "language": "en",
+   "video": "PAR-027",
+   "title": "Register a venue 4: review, submit, resubmit",
+   "start": 36.6,
+   "time": "0:36",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_submit_venue_final, venues_my_venue",
+   "language": "en",
+   "video": "PAR-027",
+   "title": "Register a venue 4: review, submit, resubmit",
+   "start": 57.4,
+   "time": "0:57",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What Review and Submit is",
+   "language": "hi",
+   "video": "PAR-027",
+   "title": "Venue register 4: review, submit, resubmit",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: one check, one submit",
+   "language": "hi",
+   "video": "PAR-027",
+   "title": "Venue register 4: review, submit, resubmit",
+   "start": 12.9,
+   "time": "0:12",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: owners finishing or fixing",
+   "language": "hi",
+   "video": "PAR-027",
+   "title": "Venue register 4: review, submit, resubmit",
+   "start": 21.2,
+   "time": "0:21",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Read, fix and submit",
+   "language": "hi",
+   "video": "PAR-027",
+   "title": "Venue register 4: review, submit, resubmit",
+   "start": 26.6,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Statuses, notes and resubmit",
+   "language": "hi",
+   "video": "PAR-027",
+   "title": "Venue register 4: review, submit, resubmit",
+   "start": 38.8,
+   "time": "0:38",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_submit_venue_final, venues_my_venue",
+   "language": "hi",
+   "video": "PAR-027",
+   "title": "Venue register 4: review, submit, resubmit",
+   "start": 60.1,
+   "time": "1:00",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What this page is",
+   "language": "en",
+   "video": "PAR-028",
+   "title": "Type, capacity and opening hours",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: hosts filter by it",
+   "language": "en",
+   "video": "PAR-028",
+   "title": "Type, capacity and opening hours",
+   "start": 14.4,
+   "time": "0:14",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: approved venue owners",
+   "language": "en",
+   "video": "PAR-028",
+   "title": "Type, capacity and opening hours",
+   "start": 22.4,
+   "time": "0:22",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Venue type and capacity entries",
+   "language": "en",
+   "video": "PAR-028",
+   "title": "Type, capacity and opening hours",
+   "start": 28.1,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Opening hours and weekly off days",
+   "language": "en",
+   "video": "PAR-028",
+   "title": "Type, capacity and opening hours",
+   "start": 43.7,
+   "time": "0:43",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_my_venue, venues_update_venue_setup",
+   "language": "en",
+   "video": "PAR-028",
+   "title": "Type, capacity and opening hours",
+   "start": 58,
+   "time": "0:58",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What this page is",
+   "language": "hi",
+   "video": "PAR-028",
+   "title": "Type, capacity और opening hours",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: hosts filter by it",
+   "language": "hi",
+   "video": "PAR-028",
+   "title": "Type, capacity और opening hours",
+   "start": 15.3,
+   "time": "0:15",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: approved venue owners",
+   "language": "hi",
+   "video": "PAR-028",
+   "title": "Type, capacity और opening hours",
+   "start": 24.3,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Venue type and capacity entries",
+   "language": "hi",
+   "video": "PAR-028",
+   "title": "Type, capacity और opening hours",
+   "start": 29.8,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Opening hours and weekly off days",
+   "language": "hi",
+   "video": "PAR-028",
+   "title": "Type, capacity और opening hours",
+   "start": 45.7,
+   "time": "0:45",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_my_venue, venues_update_venue_setup",
+   "language": "hi",
+   "video": "PAR-028",
+   "title": "Type, capacity और opening hours",
+   "start": 60.8,
+   "time": "1:00",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What this page is",
+   "language": "en",
+   "video": "PAR-029",
+   "title": "Amenities and security",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: hosts compare venues",
+   "language": "en",
+   "video": "PAR-029",
+   "title": "Amenities and security",
+   "start": 13,
+   "time": "0:13",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: approved venues",
+   "language": "en",
+   "video": "PAR-029",
+   "title": "Amenities and security",
+   "start": 23.3,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Amenities, Facilities and Venue Security",
+   "language": "en",
+   "video": "PAR-029",
+   "title": "Amenities and security",
+   "start": 26.1,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Search, add your own, save",
+   "language": "en",
+   "video": "PAR-029",
+   "title": "Amenities and security",
+   "start": 47.8,
+   "time": "0:47",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_update_venue_setup",
+   "language": "en",
+   "video": "PAR-029",
+   "title": "Amenities and security",
+   "start": 61.2,
+   "time": "1:01",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "What this page is",
+   "language": "hi",
+   "video": "PAR-029",
+   "title": "Amenities और security",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Why: hosts compare venues",
+   "language": "hi",
+   "video": "PAR-029",
+   "title": "Amenities और security",
+   "start": 13.7,
+   "time": "0:13",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Who: approved venues",
+   "language": "hi",
+   "video": "PAR-029",
+   "title": "Amenities और security",
+   "start": 23.9,
+   "time": "0:23",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Amenities, Facilities and Venue Security",
+   "language": "hi",
+   "video": "PAR-029",
+   "title": "Amenities और security",
+   "start": 26.8,
+   "time": "0:26",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "Search, add your own, save",
+   "language": "hi",
+   "video": "PAR-029",
+   "title": "Amenities और security",
+   "start": 47.3,
+   "time": "0:47",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
+  },
+  {
+   "topic": "MCP: venues_update_venue_setup",
+   "language": "hi",
+   "video": "PAR-029",
+   "title": "Amenities और security",
+   "start": 60.1,
+   "time": "1:00",
+   "playlist": "C",
+   "playlist_name": "Venue Studio: register and set up"
   }
  ]
 }

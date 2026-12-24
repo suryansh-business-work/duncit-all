@@ -1,0 +1,183 @@
+{
+  "id": "MKT-074",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  "order": 18,
+  "language": "en",
+  "summary": "Create › Media Library: the shared files banners and reels are made from, by kind (logos, backgrounds, photos, stickers, videos, sound), the table, and the Add a file form (name, what it is for, where it is kept, upload or link, tags).",
+  "covers": [
+    {
+      "topic": "What the Media Library is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: approved assets in one place",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: designers and editors",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Tabs by kind",
+      "start": 26.2,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "The files table",
+      "start": 41.1,
+      "time": "0:41",
+      "seg": "s05"
+    },
+    {
+      "topic": "Add a file",
+      "start": 56.2,
+      "time": "0:56",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_add_media_asset",
+      "start": 74.4,
+      "time": "1:14",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 100.7,
+  "title": "Media Library: tabs, upload and edit",
+  "description": "Create › Media Library: the shared files banners and reels are made from, by kind (logos, backgrounds, photos, stickers, videos, sound), the table, and the Add a file form (name, what it is for, where it is kept, upload or link, tags).",
+  "labels": [
+    "Marketing",
+    "media library",
+    "assets",
+    "upload",
+    "logos"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.35,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.38,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 25.85,
+      "time": "0:25",
+      "title": "What you can do"
+    },
+    {
+      "start": 74.1,
+      "time": "1:14",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 91.5,
+      "time": "1:31",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_media_assets_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_media_asset",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_add_media_asset",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_update_media_asset",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_media_asset",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Add this logo to the Media Library: https://example.com/logo.png",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-074.en.1080p.mp4",
+    "MKT-074.en.720p.mp4",
+    "MKT-074.en.480p.mp4",
+    "MKT-074.en.360p.mp4",
+    "MKT-074.en.srt",
+    "MKT-074.en.vtt",
+    "MKT-074.en.transcript.txt",
+    "MKT-074.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-074.en.1080p.mp4",
+      "bytes": 16819898
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-074.en.720p.mp4",
+      "bytes": 7548031
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-074.en.480p.mp4",
+      "bytes": 4129577
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-074.en.360p.mp4",
+      "bytes": 2607291
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Adding, editing, moving or deleting a file writes to the shared library, so the video opens the Add a file form and closes it without saving. Record on a test file if a live upload is wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:26:08.655Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

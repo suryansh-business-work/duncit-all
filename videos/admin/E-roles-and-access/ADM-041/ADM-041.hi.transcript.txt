@@ -1,0 +1,22 @@
+Roles टेबल: रोल बनाएँ, एडिट और डिलीट करें
+ADM-041 · HI
+
+[0:05] यह क्या है
+Roles page Duncit के हर role की list है: built in system roles और वे custom roles जो आप जोड़ते हैं।
+
+[0:13] यह क्यों है
+क्यों? Role तय करता है कि कौन-सा portal कौन खोल सकता है, इसलिए access यहीं design होता है।
+
+[0:21] कौन इस्तेमाल करता है
+Super Admins इसे इस्तेमाल करते हैं।
+
+[0:24] आप क्या कर सकते हैं
+हर row में key, name, वह portal जो role खोलता है, description, और type है: System या Custom। System roles locked हैं, इन्हें delete नहीं किया जा सकता।
+New Role एक dialog खोलता है। Key capital letters में एक slug है, शब्दों के बीच underscore के साथ। Name दो से एक सौ बीस characters का है, और description पाँच सौ तक हो सकती है। हम एक example भरकर cancel करते हैं।
+Custom role पर Edit से name, portal link और description बदलते हैं, पर key locked रहती है। Delete पर confirm पूछा जाता है। जिन लोगों के पास deleted role पहले से है, उनके account पर key बनी रहती है।
+
+[1:10] MCP से कैसे करें
+MCP से करें। असिस्टेंट से कहिए कि Admin portal के लिए description के साथ एक custom role बनाए। वह users roles table पढ़ता है, फिर reason के साथ users create role चलाता है। नया role तब तक कुछ नहीं देता जब तक उसे लोगों को न दिया जाए। Update और delete role के लिए भी आपकी हाँ चाहिए।
+
+[1:35] समापन
+देखने के लिए धन्यवाद।

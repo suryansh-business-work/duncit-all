@@ -1,0 +1,22 @@
+Text, captions, logo, music and the ending
+MKT-062 · EN
+
+[0:05] What it is
+Reel settings control the look of the whole reel.
+
+[0:09] Why it exists
+Why? Every reel stays on brand: the same colour, logo and ending.
+
+[0:16] Who uses it
+It is the polish step before export.
+
+[0:19] What you can do
+Choose the frame, such as Portrait 9 by 16, the caption style, plain, pill or word by word, and the brand colour used for pills and highlights.
+Further down: the watermark, name strips that show a line of text on one side, and the closing card with a headline, a button, an address and the logo.
+On the timeline, Add text places words on screen with a style and animation, and Music lays a track under the reel.
+
+[0:49] Do it with MCP
+With MCP, say: use the Duncit logo in the closing card and pill captions. marketing_save_reel_spec saves it, and marketing_set_reel_cover sets the cover picture.
+
+[1:03] Outro
+Next, The sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice. Thanks for watching.

@@ -1,0 +1,159 @@
+{
+  "id": "PAR-029",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: register and set up"
+  },
+  "order": 8,
+  "language": "en",
+  "summary": "The Amenities and Security page: search, the Amenities, Facilities and Venue Security chips, adding your own, and Save.",
+  "covers": [
+    {
+      "topic": "What this page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: hosts compare venues",
+      "start": 13,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: approved venues",
+      "start": 23.3,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Amenities, Facilities and Venue Security",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Search, add your own, save",
+      "start": 47.8,
+      "time": "0:47",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: venues_update_venue_setup",
+      "start": 61.2,
+      "time": "1:01",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 77.23,
+  "title": "Amenities and security",
+  "description": "The Amenities and Security page: search, the Amenities, Facilities and Venue Security chips, adding your own, and Save.",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "amenities",
+    "security"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.72,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.98,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 25.85,
+      "time": "0:25",
+      "title": "What you can do"
+    },
+    {
+      "start": 60.94,
+      "time": "1:00",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 72.34,
+      "time": "1:12",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_update_venue_setup",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add Wi-Fi and CCTV to my venue.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-029.en.1080p.mp4",
+    "PAR-029.en.720p.mp4",
+    "PAR-029.en.480p.mp4",
+    "PAR-029.en.360p.mp4",
+    "PAR-029.en.srt",
+    "PAR-029.en.vtt",
+    "PAR-029.en.transcript.txt",
+    "PAR-029.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-029.en.1080p.mp4",
+      "bytes": 13261784
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-029.en.720p.mp4",
+      "bytes": 5780861
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-029.en.480p.mp4",
+      "bytes": 3122624
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-029.en.360p.mp4",
+      "bytes": 1992289
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:47:20.788Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up"
+}

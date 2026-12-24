@@ -1,0 +1,21 @@
+Portal App Setting: हर पोर्टल के लिए Chat और Apps बटन
+ADM-045 · HI
+
+[0:05] यह क्या है
+Portal App Settings हर registered portal, website और app की table है। यह तय करती है कि हर console में header के कौन-से buttons दिखें।
+
+[0:15] यह क्यों है
+क्यों? एक ही जगह से पूरे console के लिए chat button या Apps drawer चालू या बंद हो जाता है।
+
+[0:23] कौन इस्तेमाल करता है
+Super Admins इसे इस्तेमाल करते हैं।
+
+[0:27] आप क्या कर सकते हैं
+हर row एक portal है, उसकी key, type और link के साथ। Member app, mWeb, में कोई console header नहीं है, इसलिए दोनों switches की जगह no console header लिखा है।
+Chat with a coworker switch portal header में वह button दिखाता या छिपाता है। Chat बंद करने पर वह Apps drawer से भी हट जाता है। App switch Apps drawer दिखाता या छिपाता है। बदलाव उस console के अगली बार खुलने या reload होने पर लागू होता है।
+
+[0:59] MCP से कैसे करें
+MCP से करें। असिस्टेंट से कहिए कि किसी एक portal का Apps button बंद कर दे। वह platform portal modes table पढ़ता है, फिर reason के साथ platform set portal app features चलाता है। हर switch अलग से बदला जा सकता है, और यह सबका header बदल देता है।
+
+[1:20] समापन
+देखने के लिए धन्यवाद।

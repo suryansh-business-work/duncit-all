@@ -1,0 +1,22 @@
+Discoveries tab: progress, cancel, retry
+CRM-068 · EN
+
+[0:05] What it is
+The Discoveries tab lists every discovery job, newest first, with its progress and its failures.
+
+[0:13] Why it exists
+A discovery can run for a while; you follow it here, even after changing pages.
+
+[0:19] Who uses it
+Sales ops watching a long-running job.
+
+[0:23] What you can do
+Each card shows what was asked, when it started and finished, and qualifying leads found against the target. Below are the counts: found, queued, qualifying, duplicates, already queued, refused and searches run.
+The chips repeat the request. Planned searches opens the exact searches it ran. Failed searches are listed with the reason from the search provider.
+Show candidates opens the review queue filtered to this job. Run again repeats the same request. While a job runs, Cancel stops it after the current search and keeps what it found.
+
+[1:11] Do it with MCP
+With MCP, ask how your discovery is going. get_lead_search_job_status and crm_crm_lead_discovery_jobs read progress. cancel_lead_search_job asks for your confirmation; retry_lead_search_job runs it again.
+
+[1:30] Outro
+Next, the Leads Dashboard. Thanks for watching.

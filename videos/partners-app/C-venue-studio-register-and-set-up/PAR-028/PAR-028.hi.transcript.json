@@ -1,0 +1,56 @@
+{
+  "id": "PAR-028",
+  "lang": "hi",
+  "duration": 80,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.63,
+      "text": "Type, Capacity and Hours बताता है कि यह किस तरह का venue है, हर जगह में कितने लोग आ सकते हैं, और यह कब खुला रहता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.29,
+      "end": 23.59,
+      "text": "क्यों? Hosts venues को type और size से छाँटते हैं, और आपके समय के बाहर कोई pod book नहीं हो सकता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.25,
+      "end": 29.16,
+      "text": "Approved venues के owners, setup के समय और जब भी जगह बदले।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.82,
+      "end": 45.04,
+      "text": "Venue type चुनिए। Capacity में हर entry बताती है capacity किसके लिए है, जैसे बैठकर या खड़े होकर, और कितने लोग। Add capacity entry एक और जगह जोड़ता है, और total अपने आप गिना जाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.7,
+      "end": 60.14,
+      "text": "Opening hours में Opens at और Closes at set कीजिए। Weekly off days में वे दिन चुनिए जब आप हमेशा बंद रहते हैं, जैसे Monday। Save सब कुछ रखता है। हम यहाँ save नहीं करते।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.8,
+      "end": 73.73,
+      "text": "पूछिए: weekdays पर बंद होने का समय 11 pm कर दो। Assistant venues my venue से venue पढ़ता है, फिर venues update venue setup चलाता है, एक write जिसे reason चाहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 75.4,
+      "end": 77.5,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

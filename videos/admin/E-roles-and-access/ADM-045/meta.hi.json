@@ -1,0 +1,165 @@
+{
+  "id": "ADM-045",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "रोल्स और एक्सेस"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "हर registered portal, website और app की table, Chat with a coworker button और Apps drawer के switch के साथ। आप table और उसके switches देखेंगे। कोई switch पलटा नहीं जाता।",
+  "covers": [
+    {
+      "topic": "Portal App Settings",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one place for header buttons",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 24.1,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Portals, keys and types",
+      "start": 27.5,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Chat and App switches",
+      "start": 40.5,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: platform_portal_modes_table, platform_set_portal_app_features",
+      "start": 59.5,
+      "time": "0:59",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 85.33,
+  "title": "Portal App Setting: हर पोर्टल के लिए Chat और Apps बटन",
+  "description": "हर registered portal, website और app की table, Chat with a coworker button और Apps drawer के switch के साथ। आप table और उसके switches देखेंगे। कोई switch पलटा नहीं जाता।",
+  "labels": [
+    "Admin",
+    "portal app settings",
+    "chat",
+    "apps drawer"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.92,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.78,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 27.2,
+      "time": "0:27",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 59.18,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 80.43,
+      "time": "1:20",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "platform_portal_modes_table",
+      "mode": "R"
+    },
+    {
+      "name": "platform_set_portal_app_features",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Turn off the Apps button on the Marketing portal.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-045.hi.1080p.mp4",
+    "ADM-045.hi.720p.mp4",
+    "ADM-045.hi.480p.mp4",
+    "ADM-045.hi.360p.mp4",
+    "ADM-045.hi.srt",
+    "ADM-045.hi.vtt",
+    "ADM-045.hi.transcript.txt",
+    "ADM-045.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-045.hi.1080p.mp4",
+      "bytes": 10306697
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-045.hi.720p.mp4",
+      "bytes": 5006106
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-045.hi.480p.mp4",
+      "bytes": 2855670
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-045.hi.360p.mp4",
+      "bytes": 1853869
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:52:54.436Z",
+  "playlist_dir": "E-roles-and-access",
+  "needs_decision": "Read only: no switch is pressed, because a switch changes the header of a console for everyone who uses it."
+}

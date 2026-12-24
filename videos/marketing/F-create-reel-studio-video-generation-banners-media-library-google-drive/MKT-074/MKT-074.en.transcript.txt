@@ -1,0 +1,22 @@
+Media Library: tabs, upload and edit
+MKT-074 · EN
+
+[0:05] What it is
+The Media Library keeps the logos, backgrounds, photos, stickers, videos and sound files that banners and reels are made from.
+
+[0:15] Why it exists
+Why? Everyone uses the same approved files, so the brand stays consistent.
+
+[0:22] Who uses it
+Designers and editors look after it.
+
+[0:25] What you can do
+The tabs filter by kind: All, Logos, Backgrounds, Photos, Stickers, Videos and Sound.
+Each file shows what it is for, its size in pixels and file size, its tags, where it was added from, where it is kept, and who added it. Open one to edit its details, move it or delete it.
+Add file asks for a name, what it is for, such as a logo, where to keep it, ImageKit up to 20 MB or the Duncit server for larger files, then the file itself: upload it, or paste a public link. Add tags so it is easy to find.
+
+[1:14] Do it with MCP
+With MCP, give a public https link of up to 10 MB and say add this logo. marketing_add_media_asset adds it, marketing_media_assets_table lists the library, and deleting asks you to confirm.
+
+[1:31] Outro
+Next, Media Library folders and stores (ImageKit, VPS, Drive). Thanks for watching.

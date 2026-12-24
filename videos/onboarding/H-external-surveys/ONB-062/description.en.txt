@@ -1,0 +1,17 @@
+Share, copy link and duplicate a survey
+
+Share shows the public link of a survey with a tracking hint. Copy link copies it. Duplicate clones a survey.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:15 Why it exists
+0:20 What it is used for
+0:23 What you can do
+0:44 Do it with MCP
+0:58 Outro
+
+MCP tools: onboarding_external_survey (read-only), onboarding_duplicate_external_survey (writes)
+Sample prompt: "Duplicate survey SURVEY-DEMO-1 as 'Host feedback v2' and give me its link."
+
+#Duncit #Onboarding #externalsurveys #share #copylink #duplicate

@@ -1,0 +1,173 @@
+{
+  "id": "ADM-048",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "कैटलॉग और लोकेशन"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Super category, Category और Sub-category का tree जो हर pod, host और filter इस्तेमाल करता है। आप तीन columns देखेंगे, एक category में drill करेंगे, और edit तथा delete icons (दिखाए जाते हैं, दबाए कभी नहीं)।",
+  "covers": [
+    {
+      "topic": "The category tree",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one tree for everything",
+      "start": 18.1,
+      "time": "0:18",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 24.4,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Pick a super category",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+    },
+    {
+      "topic": "Drill into a category",
+      "start": 40.7,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: pods_categories, pods_create_category, pods_update_category, pods_delete_category",
+      "start": 59.7,
+      "time": "0:59",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 85.23,
+  "title": "Categories: तीन-कॉलम ट्री",
+  "description": "Super category, Category और Sub-category का tree जो हर pod, host और filter इस्तेमाल करता है। आप तीन columns देखेंगे, एक category में drill करेंगे, और edit तथा delete icons (दिखाए जाते हैं, दबाए कभी नहीं)।",
+  "labels": [
+    "Admin",
+    "categories",
+    "catalog",
+    "tree"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 17.76,
+      "time": "0:17",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.11,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.21,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 59.43,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 80.34,
+      "time": "1:20",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_categories",
+      "mode": "R"
+    },
+    {
+      "name": "pods_create_category",
+      "mode": "W"
+    },
+    {
+      "name": "pods_update_category",
+      "mode": "W"
+    },
+    {
+      "name": "pods_delete_category",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the For You super category with its categories and subcategories.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-048.hi.1080p.mp4",
+    "ADM-048.hi.720p.mp4",
+    "ADM-048.hi.480p.mp4",
+    "ADM-048.hi.360p.mp4",
+    "ADM-048.hi.srt",
+    "ADM-048.hi.vtt",
+    "ADM-048.hi.transcript.txt",
+    "ADM-048.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-048.hi.1080p.mp4",
+      "bytes": 11048932
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-048.hi.720p.mp4",
+      "bytes": 5209087
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-048.hi.480p.mp4",
+      "bytes": 2901070
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-048.hi.360p.mp4",
+      "bytes": 1868250
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:40:02.290Z",
+  "playlist_dir": "G-catalog-and-locations",
+  "needs_decision": "Read only: New, Edit and Delete are pointed at, never pressed, because every pod, host and filter uses these categories. The page subtitle says Human / Pet while the two super categories are named For You and For Your Pet (ADM-B09)."
+}

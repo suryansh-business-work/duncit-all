@@ -1,0 +1,21 @@
+Categories: the three-column tree
+ADM-048 · EN
+
+[0:05] What it is
+Categories is a tree in three columns: Super categories, then Categories, then Sub-categories. Every pod, host and filter in the apps uses this tree.
+
+[0:17] Why it exists
+Why? One tree keeps the apps, the hosts and the badges in step.
+
+[0:23] Who uses it
+The catalog and onboarding teams use it.
+
+[0:27] What you can do
+Pick a super category, here For You. The second column shows its categories. An inactive chip means members cannot see that category.
+Pick a category, here Creative, and the third column lists its sub-categories: Art, Dance, Music and more. Each item has Edit and Delete icons, and the New button adds one at the level you are on. We only point at them.
+
+[0:55] Do it with MCP
+Do it with MCP. Ask the assistant to show a super category with its categories and sub-categories. It calls pods categories. Create and update category need only a reason. Delete category also needs your yes.
+
+[1:14] Outro
+Thanks for watching.

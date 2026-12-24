@@ -1,0 +1,167 @@
+{
+  "id": "PAR-027",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: रजिस्टर और सेटअप"
+  },
+  "order": 6,
+  "language": "hi",
+  "summary": "Review and Submit section, Submit for review, status chip और under-review, approved और notes के साथ rejected स्थितियाँ, और ठीक करके resubmit करना।",
+  "covers": [
+    {
+      "topic": "What Review and Submit is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one check, one submit",
+      "start": 12.9,
+      "time": "0:12",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: owners finishing or fixing",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Read, fix and submit",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Statuses, notes and resubmit",
+      "start": 38.8,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: venues_submit_venue_final, venues_my_venue",
+      "start": 60.1,
+      "time": "1:00",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 78.8,
+  "title": "Venue register 4: review, submit, resubmit",
+  "description": "Review and Submit section, Submit for review, status chip और under-review, approved और notes के साथ rejected स्थितियाँ, और ठीक करके resubmit करना।",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "register venue",
+    "submit",
+    "review"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 12.6,
+      "time": "0:12",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.88,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 26.27,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 59.78,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 73.89,
+      "time": "1:13",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_submit_venue_final",
+      "mode": "W"
+    },
+    {
+      "name": "venues_my_venue",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Submit my draft venue for review.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-027.hi.1080p.mp4",
+    "PAR-027.hi.720p.mp4",
+    "PAR-027.hi.480p.mp4",
+    "PAR-027.hi.360p.mp4",
+    "PAR-027.hi.srt",
+    "PAR-027.hi.vtt",
+    "PAR-027.hi.transcript.txt",
+    "PAR-027.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-027.hi.1080p.mp4",
+      "bytes": 13134891
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-027.hi.720p.mp4",
+      "bytes": 5841586
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-027.hi.480p.mp4",
+      "bytes": 3179791
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-027.hi.360p.mp4",
+      "bytes": 1982346
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s05#3 zoom: not found: {\"text\":\"Status\",\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:15:08.797Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up",
+  "needs_decision": "Submit is not pressed on production; the review section is shown on a new form and statuses on the Your Venues table."
+}

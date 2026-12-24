@@ -1,0 +1,22 @@
+Leads Dashboard (1/2): filters and tiles
+CRM-069 · EN
+
+[0:05] What it is
+The Leads Dashboard shows every lead in the CRM at a glance: how many, where they come from, where they stand and who works on them.
+
+[0:15] Why it exists
+Managers see the health of every pipeline in one glance.
+
+[0:20] Who uses it
+Managers checking open, won, lost and overdue each morning.
+
+[0:25] What you can do
+The tabs pick a lead type, or all of them together. Here, venue leads only, then back to all.
+Filter by created dates, lead source, city, who it is assigned to and priority, then Apply. Clear filters goes back to everything.
+The tiles: total leads adds every type and the WhatsApp leads. Then open, won, lost, conversion and win rate, the average quality score, qualified, unassigned, high priority and overdue follow-ups. Refresh reloads the numbers.
+
+[1:12] Do it with MCP
+With MCP, crm_crm_leads_dashboard returns the same numbers for the same filters. It only reads.
+
+[1:23] Outro
+Next, the charts and tables of the dashboard. Thanks for watching.

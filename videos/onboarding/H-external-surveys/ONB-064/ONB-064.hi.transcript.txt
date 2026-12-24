@@ -1,0 +1,21 @@
+रिस्पॉन्स ड्रॉअर
+ONB-064 · HI
+
+[0:05] यह क्या है
+Response drawer एक response दिखाता है: summary, CRM और user matches, tracking और जवाब।
+
+[0:17] यह क्यों है
+Staff जवाब को Duncit में पहले से मौजूद व्यक्ति से जोड़ते हैं और देखते हैं कि वह कहाँ से आया।
+
+[0:25] किस काम आता है
+Onboarding और marketing staff।
+
+[0:28] आप क्या कर सकते हैं
+Response को deep link से सीधे खोला जा सकता है। Summary पढ़िए, फिर CRM और user matches, जो पहले से मौजूद lead या account दिखाते हैं। फिर UTM values के साथ यह कहाँ से आया, और जवाब।
+Response को confirm dialog से delete किया जा सकता है। मैं उसे cancel करता हूँ, क्योंकि वह असली जवाब हटा देता है।
+
+[0:55] MCP से कैसे करें
+असिस्टेंट response और उसके CRM match को onboarding external survey response से पढ़ता है। उसे delete करना onboarding delete external survey response है, जो रुककर पहले आपकी हाँ माँगता है।
+
+[1:10] समापन
+देखने के लिए धन्यवाद।

@@ -1,0 +1,162 @@
+{
+  "id": "PAR-025",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: रजिस्टर और सेटअप"
+  },
+  "order": 4,
+  "language": "hi",
+  "summary": "Venue Documents section: document type और file rows, number और proof के साथ GSTIN switch, और number और proof के साथ PAN switch।",
+  "covers": [
+    {
+      "topic": "What Venue Documents is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: approval needs paperwork",
+      "start": 15,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: every new owner",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Document type and file rows",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s04"
+    },
+    {
+      "topic": "GSTIN and PAN switches",
+      "start": 42,
+      "time": "0:42",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: venues_submit_venue_step2",
+      "start": 55.4,
+      "time": "0:55",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 77.37,
+  "title": "Venue register 2: documents, GSTIN और PAN",
+  "description": "Venue Documents section: document type और file rows, number और proof के साथ GSTIN switch, और number और proof के साथ PAN switch।",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "register venue",
+    "documents",
+    "GSTIN",
+    "PAN"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.73,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 24.54,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 32.53,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 55.09,
+      "time": "0:55",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 72.48,
+      "time": "1:12",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_submit_venue_step2",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add a licence document to my draft venue.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-025.hi.1080p.mp4",
+    "PAR-025.hi.720p.mp4",
+    "PAR-025.hi.480p.mp4",
+    "PAR-025.hi.360p.mp4",
+    "PAR-025.hi.srt",
+    "PAR-025.hi.vtt",
+    "PAR-025.hi.transcript.txt",
+    "PAR-025.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-025.hi.1080p.mp4",
+      "bytes": 13197383
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-025.hi.720p.mp4",
+      "bytes": 5788260
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-025.hi.480p.mp4",
+      "bytes": 3145055
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-025.hi.360p.mp4",
+      "bytes": 1984319
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:37:48.232Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up",
+  "needs_decision": "The section is shown on an unsaved new form; no document is uploaded and nothing is saved on production."
+}

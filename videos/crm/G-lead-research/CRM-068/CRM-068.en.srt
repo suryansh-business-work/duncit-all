@@ -1,0 +1,98 @@
+1
+00:00:05,846 --> 00:00:11,551
+The Discoveries tab lists every discovery
+job, newest first, with its progress and
+
+2
+00:00:11,571 --> 00:00:12,646
+its failures.
+
+3
+00:00:13,440 --> 00:00:18,370
+A discovery can run for a while;
+you follow it here, even after changing
+
+4
+00:00:18,390 --> 00:00:19,290
+pages.
+
+5
+00:00:19,972 --> 00:00:22,734
+Sales ops watching a long-running job.
+
+6
+00:00:23,535 --> 00:00:27,403
+Each card shows what was asked,
+when it started and finished,
+
+7
+00:00:27,423 --> 00:00:30,385
+and qualifying leads found against the
+target.
+
+8
+00:00:31,048 --> 00:00:35,690
+Below are the counts: found,
+queued, qualifying, duplicates,
+
+9
+00:00:35,710 --> 00:00:38,848
+already queued, refused and searches run.
+
+10
+00:00:46,261 --> 00:00:48,361
+The chips repeat the request.
+
+11
+00:00:49,024 --> 00:00:52,324
+Planned searches opens the exact searches
+it ran.
+
+12
+00:00:52,986 --> 00:00:57,049
+Failed searches are listed with the reason
+from the search provider.
+
+13
+00:00:57,840 --> 00:01:01,590
+Show candidates opens the review queue
+filtered to this job.
+
+14
+00:01:02,240 --> 00:01:04,915
+Run again repeats the same request.
+
+15
+00:01:05,578 --> 00:01:10,445
+While a job runs, Cancel stops it after
+the current search and keeps what it
+
+16
+00:01:10,465 --> 00:01:11,365
+found.
+
+17
+00:01:11,958 --> 00:01:15,483
+With MCP, ask how your discovery is going.
+
+18
+00:01:16,146 --> 00:01:22,083
+get_lead_search_job_status and
+crm_crm_lead_discovery_jobs read progress.
+
+19
+00:01:22,746 --> 00:01:28,325
+cancel_lead_search_job asks for your
+confirmation; retry_lead_search_job runs
+
+20
+00:01:28,345 --> 00:01:29,246
+it again.
+
+21
+00:01:31,037 --> 00:01:33,337
+Next, the Leads Dashboard.
+
+22
+00:01:34,012 --> 00:01:35,450
+Thanks for watching.

@@ -1,0 +1,22 @@
+Roles table: create, edit and delete a role
+ADM-041 · EN
+
+[0:05] What it is
+The Roles page lists every role Duncit knows, the built in system roles and the custom ones you add.
+
+[0:12] Why it exists
+Why? A role decides who can open which portal, so this is where access is designed.
+
+[0:20] Who uses it
+Super Admins use it.
+
+[0:22] What you can do
+Each row has a key, a name, the portal it opens, a description, and a type: System or Custom. System roles are locked, so they cannot be deleted.
+New Role opens a dialog. The key is a slug in capital letters, with an underscore between words. The name is two to a hundred and twenty characters, and the description can be up to five hundred. We fill an example and cancel.
+On a custom role, Edit changes the name, portal link and description, but the key is locked. Delete asks you to confirm. People who already hold a deleted role keep the key on their account.
+
+[1:06] Do it with MCP
+Do it with MCP. Ask the assistant to create a custom role for the Admin portal, with a description. It reads users roles table, then runs users create role with a reason. A new role grants nothing until it is given to people. Update and delete role also need your yes.
+
+[1:28] Outro
+Thanks for watching.

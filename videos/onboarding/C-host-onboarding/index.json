@@ -835,6 +835,213 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "ONB-013",
+   "playlist": "C",
+   "order": 5,
+   "path": "C-host-onboarding/ONB-013",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reviewing a host (1): application, contact and identity",
+    "hi": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान"
+   },
+   "duration_seconds": {
+    "en": 83.17,
+    "hi": 84.77
+   },
+   "summary": {
+    "en": "The Review dialog is where a host application is checked. Its first half shows what the host submitted, how to reach them and who they say they are.",
+    "hi": "Review dialog में host application की जाँच होती है। इसके पहले हिस्से में host ने क्या भेजा, उनसे कैसे बात करें और वे अपनी पहचान क्या बताते हैं, यह दिखता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "hosts",
+    "review",
+    "identity",
+    "KYC"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_host",
+     "mode": "R"
+    },
+    {
+     "name": "crm_user_survey_responses",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.05,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.89,
+      "time": "0:23",
+      "title": "What it is used for"
+     },
+     {
+      "start": 27.82,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.42,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 78.25,
+      "time": "1:18",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.37,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.06,
+      "time": "0:25",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 29.06,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 60.33,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 79.85,
+      "time": "1:19",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Open the Review dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: every proof in one place",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Application, contact and identity",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Other ID documents and the address",
+      "start": 42,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_host, crm_user_survey_responses",
+      "start": 59.7,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Open the Review dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: every proof in one place",
+      "start": 18.7,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Application, contact and identity",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Other ID documents and the address",
+      "start": 42.5,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_host, crm_user_survey_responses",
+      "start": 60.6,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -1315,6 +1522,126 @@
    "title": "ऑनबोर्डेड होस्ट्स टेबल",
    "start": 62,
    "time": "1:01",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Open the Review dialog",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: every proof in one place",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 24.2,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Application, contact and identity",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 28.1,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Other ID documents and the address",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 42,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_host, crm_user_survey_responses",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 59.7,
+   "time": "0:59",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Open the Review dialog",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: every proof in one place",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 18.7,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 25.4,
+   "time": "0:25",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Application, contact and identity",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 29.4,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Other ID documents and the address",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 42.5,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_host, crm_user_survey_responses",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 60.6,
+   "time": "1:00",
    "playlist": "C",
    "playlist_name": "Host onboarding"
   }

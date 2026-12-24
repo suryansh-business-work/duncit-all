@@ -1,0 +1,17 @@
+स्ट्रैटेजिक ऑनबोर्डिंग: एंकर और टैब
+
+Strategic Onboarding दिखाता है कि किसी host, venue या community के पास Duncit के पास पहले से कौन है। यह सिर्फ़ CRM, onboarded partners और Google Maps इस्तेमाल करता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:28 किस काम आता है
+0:35 आप क्या कर सकते हैं
+1:11 MCP से कैसे करें
+1:26 समापन
+
+MCP tools: strategic_list_anchors (सिर्फ़ पढ़ना), onboarding_strategic_nearby_anchors_table (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "List my host anchors whose nearby status is Never."
+
+#Duncit #Onboarding #StrategicOnboarding #anchors #nearby #tabs

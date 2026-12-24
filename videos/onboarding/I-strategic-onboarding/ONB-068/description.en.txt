@@ -1,0 +1,17 @@
+Nearby mapping: centre and radius
+
+Each anchor has its own workspace. Change address or radius lets you choose where to measure from, set the radius and what to look for, and find the nearby matches. Only existing CRM leads and partners are used, nothing new is added.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:28 Why it exists
+0:37 What it is used for
+0:40 What you can do
+1:20 Do it with MCP
+1:40 Outro
+
+MCP tools: strategic_resolve_mapping_centre (writes), strategic_find_nearby_records (writes), strategic_refresh_mapping (writes)
+Sample prompt: "Find CRM leads and partners within 2 km of host anchor ANCHOR-DEMO-1. Let me pick the centre address."
+
+#Duncit #Onboarding #StrategicOnboarding #nearby #centre #radius

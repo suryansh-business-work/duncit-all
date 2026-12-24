@@ -1,6 +1,6 @@
 {
  "portal": "partners-app",
- "recorded": 23,
+ "recorded": 29,
  "planned": null,
  "playlists": [
   {
@@ -18,7 +18,7 @@
   {
    "letter": "C",
    "name": "Venue Studio: register and set up",
-   "recorded": 2,
+   "recorded": 8,
    "planned": null
   }
  ],
@@ -4862,6 +4862,1246 @@
       "topic": "MCP: venues_my_venues_table",
       "start": 59.9,
       "time": "0:59",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-024",
+   "playlist": "C",
+   "order": 3,
+   "path": "C-venue-studio-register-and-set-up/PAR-024",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Register a venue 1: details, photos, category, address",
+    "hi": "Venue register 1: details, photos, category, address"
+   },
+   "duration_seconds": {
+    "en": 89.3,
+    "hi": 92.87
+   },
+   "summary": {
+    "en": "Step one of the venue registration form: the section rail, venue name and description, cover image, gallery and video, the category tree, the address with state, city and locality, and Save and continue.",
+    "hi": "Venue registration form का पहला step: section rail, venue का नाम और description, cover image, gallery और video, category tree, state, city और locality वाला address, और Save and continue।"
+   },
+   "tags": [
+    "Partners App",
+    "Venue Studio",
+    "register venue",
+    "venue details"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_venue_registration_config",
+     "mode": "R"
+    },
+    {
+     "name": "venues_submit_venue_step1",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.92,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.6,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.12,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 65.56,
+      "time": "1:05",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.39,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.08,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.61,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.8,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 68.68,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 87.98,
+      "time": "1:27",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What the form and its rail are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: this is your public listing",
+      "start": 15.2,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: new owners",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Name, description and media",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Category tree and address",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "Save and continue",
+      "start": 54.2,
+      "time": "0:54",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: venues_venue_registration_config, venues_submit_venue_step1",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What the form and its rail are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: this is your public listing",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: new owners",
+      "start": 23.9,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Name, description and media",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Category tree and address",
+      "start": 41,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "Save and continue",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: venues_venue_registration_config, venues_submit_venue_step1",
+      "start": 69,
+      "time": "1:08",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-025",
+   "playlist": "C",
+   "order": 4,
+   "path": "C-venue-studio-register-and-set-up/PAR-025",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Register a venue 2: documents, GSTIN and PAN",
+    "hi": "Venue register 2: documents, GSTIN और PAN"
+   },
+   "duration_seconds": {
+    "en": 73.4,
+    "hi": 77.37
+   },
+   "summary": {
+    "en": "The Venue Documents section: document type and file rows, the GSTIN switch with number and proof, and the PAN switch with number and proof.",
+    "hi": "Venue Documents section: document type और file rows, number और proof के साथ GSTIN switch, और number और proof के साथ PAN switch।"
+   },
+   "tags": [
+    "Partners App",
+    "Venue Studio",
+    "register venue",
+    "documents",
+    "GSTIN",
+    "PAN"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_submit_venue_step2",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.67,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 21.78,
+      "time": "0:21",
+      "title": "Who uses it"
+     },
+     {
+      "start": 29.59,
+      "time": "0:29",
+      "title": "What you can do"
+     },
+     {
+      "start": 52.03,
+      "time": "0:52",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 68.48,
+      "time": "1:08",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.73,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.54,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 32.53,
+      "time": "0:32",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 55.09,
+      "time": "0:55",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 72.48,
+      "time": "1:12",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Venue Documents is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: approval needs paperwork",
+      "start": 14,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: every new owner",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Document type and file rows",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "GSTIN and PAN switches",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_submit_venue_step2",
+      "start": 52.3,
+      "time": "0:52",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What Venue Documents is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: approval needs paperwork",
+      "start": 15,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: every new owner",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Document type and file rows",
+      "start": 32.8,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "GSTIN and PAN switches",
+      "start": 42,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_submit_venue_step2",
+      "start": 55.4,
+      "time": "0:55",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-026",
+   "playlist": "C",
+   "order": 5,
+   "path": "C-venue-studio-register-and-set-up/PAR-026",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Register a venue 3: owner details and payout method",
+    "hi": "Venue register 3: owner details और payout method"
+   },
+   "duration_seconds": {
+    "en": 70.97,
+    "hi": 74.7
+   },
+   "summary": {
+    "en": "The Owner Details section, where slot requests arrive, and the Payout method section with bank or UPI, locked after approval.",
+    "hi": "Owner Details section, जहाँ slot requests आते हैं, और bank या UPI वाला Payout method section, जो approval के बाद lock हो जाता है।"
+   },
+   "tags": [
+    "Partners App",
+    "Venue Studio",
+    "register venue",
+    "owner",
+    "payout"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_submit_venue_step3",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.15,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.84,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.54,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 48.86,
+      "time": "0:48",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 66.06,
+      "time": "1:06",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.77,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.77,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.08,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 51.85,
+      "time": "0:51",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 69.82,
+      "time": "1:09",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What owner and payout sections are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: requests and money reach the right place",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: new owners",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Owner name, contact and address",
+      "start": 25.8,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Bank or UPI, locked after approval",
+      "start": 35.8,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_submit_venue_step3",
+      "start": 49.2,
+      "time": "0:49",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What owner and payout sections are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: requests and money reach the right place",
+      "start": 16.1,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: new owners",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Owner name, contact and address",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Bank or UPI, locked after approval",
+      "start": 36.4,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_submit_venue_step3",
+      "start": 52.1,
+      "time": "0:52",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-027",
+   "playlist": "C",
+   "order": 6,
+   "path": "C-venue-studio-register-and-set-up/PAR-027",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Register a venue 4: review, submit, resubmit",
+    "hi": "Venue register 4: review, submit, resubmit"
+   },
+   "duration_seconds": {
+    "en": 75,
+    "hi": 78.8
+   },
+   "summary": {
+    "en": "The Review and Submit section, Submit for review, the status chip and the under-review, approved and rejected-with-notes states, and fixing and resubmitting.",
+    "hi": "Review and Submit section, Submit for review, status chip और under-review, approved और notes के साथ rejected स्थितियाँ, और ठीक करके resubmit करना।"
+   },
+   "tags": [
+    "Partners App",
+    "Venue Studio",
+    "register venue",
+    "submit",
+    "review"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_submit_venue_final",
+     "mode": "W"
+    },
+    {
+     "name": "venues_my_venue",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.33,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.38,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.07,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 57.07,
+      "time": "0:57",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 70.1,
+      "time": "1:10",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.6,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.88,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.27,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.78,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 73.89,
+      "time": "1:13",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Review and Submit is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one check, one submit",
+      "start": 12.6,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: owners finishing or fixing",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read, fix and submit",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Statuses, notes and resubmit",
+      "start": 36.6,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_submit_venue_final, venues_my_venue",
+      "start": 57.4,
+      "time": "0:57",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What Review and Submit is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one check, one submit",
+      "start": 12.9,
+      "time": "0:12",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: owners finishing or fixing",
+      "start": 21.2,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "Read, fix and submit",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Statuses, notes and resubmit",
+      "start": 38.8,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_submit_venue_final, venues_my_venue",
+      "start": 60.1,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-028",
+   "playlist": "C",
+   "order": 7,
+   "path": "C-venue-studio-register-and-set-up/PAR-028",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Type, capacity and opening hours",
+    "hi": "Type, capacity और opening hours"
+   },
+   "duration_seconds": {
+    "en": 77.13,
+    "hi": 80
+   },
+   "summary": {
+    "en": "The Type, Capacity and Hours page: venue type, capacity entries for each space, opening and closing time, and weekly off days.",
+    "hi": "Type, Capacity and Hours पेज: venue type, हर जगह की capacity entries, खुलने और बंद होने का समय, और weekly off days।"
+   },
+   "tags": [
+    "Partners App",
+    "Venue Studio",
+    "capacity",
+    "opening hours"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_my_venue",
+     "mode": "R"
+    },
+    {
+     "name": "venues_update_venue_setup",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.13,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.1,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.79,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 57.7,
+      "time": "0:57",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 72.22,
+      "time": "1:12",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 14.99,
+      "time": "0:14",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.95,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 29.52,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 60.5,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 75.1,
+      "time": "1:15",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What this page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: hosts filter by it",
+      "start": 14.4,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: approved venue owners",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "Venue type and capacity entries",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Opening hours and weekly off days",
+      "start": 43.7,
+      "time": "0:43",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_my_venue, venues_update_venue_setup",
+      "start": 58,
+      "time": "0:58",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What this page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: hosts filter by it",
+      "start": 15.3,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: approved venue owners",
+      "start": 24.3,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Venue type and capacity entries",
+      "start": 29.8,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Opening hours and weekly off days",
+      "start": 45.7,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_my_venue, venues_update_venue_setup",
+      "start": 60.8,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "PAR-029",
+   "playlist": "C",
+   "order": 8,
+   "path": "C-venue-studio-register-and-set-up/PAR-029",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Amenities and security",
+    "hi": "Amenities और security"
+   },
+   "duration_seconds": {
+    "en": 77.23,
+    "hi": 76.43
+   },
+   "summary": {
+    "en": "The Amenities and Security page: search, the Amenities, Facilities and Venue Security chips, adding your own, and Save.",
+    "hi": "Amenities and Security पेज: search, Amenities, Facilities और Venue Security chips, अपना खुद का जोड़ना, और Save।"
+   },
+   "tags": [
+    "Partners App",
+    "Venue Studio",
+    "amenities",
+    "security"
+   ],
+   "mcp_tools": [
+    {
+     "name": "venues_update_venue_setup",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 12.72,
+      "time": "0:12",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.98,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.85,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 60.94,
+      "time": "1:00",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 72.34,
+      "time": "1:12",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.41,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.63,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.5,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.77,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 71.54,
+      "time": "1:11",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What this page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: hosts compare venues",
+      "start": 13,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: approved venues",
+      "start": 23.3,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Amenities, Facilities and Venue Security",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search, add your own, save",
+      "start": 47.8,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_update_venue_setup",
+      "start": 61.2,
+      "time": "1:01",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What this page is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: hosts compare venues",
+      "start": 13.7,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who: approved venues",
+      "start": 23.9,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Amenities, Facilities and Venue Security",
+      "start": 26.8,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search, add your own, save",
+      "start": 47.3,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: venues_update_venue_setup",
+      "start": 60.1,
+      "time": "1:00",
       "seg": "s06"
      }
     ]

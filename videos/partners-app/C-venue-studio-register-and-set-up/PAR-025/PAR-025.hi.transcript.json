@@ -1,0 +1,56 @@
+{
+  "id": "PAR-025",
+  "lang": "hi",
+  "duration": 77.38,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.37,
+      "text": "Venue Documents registration form का दूसरा step है: वे कागज़ जो साबित करते हैं कि venue आपका है और वहाँ events हो सकते हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.03,
+      "end": 24.19,
+      "text": "क्यों? Duncit किसी venue को सिर्फ़ कागज़ों के साथ approve करता है, ताकि members सुरक्षित रहें और payouts कानूनी हों।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.84,
+      "end": 32.17,
+      "text": "हर नया owner। जिनका GST registration है या business PAN है, वे वह हिस्सा भी भरते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.83,
+      "end": 41.35,
+      "text": "हर row एक document type और एक file है, जैसे trade licence या rent agreement। हर proof के लिए एक row जोड़िए।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 42.01,
+      "end": 54.73,
+      "text": "अगर आपका registration है तो GSTIN on कीजिए, फिर number लिखिए और certificate लगाइए। PAN भी ऐसे ही on कीजिए। ये numbers कभी AI chat में नहीं लिखे जाते।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 55.39,
+      "end": 71.11,
+      "text": "पूछिए: मेरे draft venue में licence document जोड़ो। Assistant venues submit venue step2 चलाता है, एक write। Files upload करना और GSTIN या PAN लिखना console में खुद कीजिए, chat में कभी नहीं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 72.78,
+      "end": 74.88,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+Media Library: tabs, upload और edit
+MKT-074 · HI
+
+[0:05] यह क्या है
+Media Library में वे logos, backgrounds, photos, stickers, videos और sound files हैं जिनसे banners और reels बनते हैं।
+
+[0:15] यह क्यों है
+क्यों? सब वही approved files इस्तेमाल करते हैं, इसलिए brand एक जैसा रहता है।
+
+[0:22] कौन इस्तेमाल करता है
+Designers और editors इसे संभालते हैं।
+
+[0:26] आप क्या कर सकते हैं
+Tabs kind से filter करते हैं: All, Logos, Backgrounds, Photos, Stickers, Videos और Sound।
+हर file बताती है कि वह किसके लिए है, pixels में size और file size, tags, कहाँ से जोड़ी गई, कहाँ रखी है, और किसने जोड़ी। Details edit करने, move या delete करने के लिए उसे खोलें।
+Add file एक नाम माँगता है, यह किसके लिए है, जैसे logo, इसे कहाँ रखें, 20 MB तक ImageKit या बड़ी files के लिए Duncit server, फिर file: upload करें, या public link paste करें। Tags जोड़ें ताकि आसानी से मिले।
+
+[1:13] MCP से कैसे करें
+MCP को 10 MB तक का public https link दीजिए और कहिए यह logo जोड़ो। marketing_add_media_asset इसे जोड़ता है, marketing_media_assets_table library list करता है, और delete करने पर confirm माँगा जाता है।
+
+[1:31] समापन
+अगले वीडियो में Media Library folders और stores (ImageKit, VPS, Drive)। धन्यवाद।

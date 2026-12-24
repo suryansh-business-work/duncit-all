@@ -1,0 +1,63 @@
+{
+  "id": "CRM-068",
+  "lang": "en",
+  "duration": 96.45,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.75,
+      "text": "The Discoveries tab lists every discovery job, newest first, with its progress and its failures."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.4,
+      "end": 19.28,
+      "text": "A discovery can run for a while; you follow it here, even after changing pages."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.93,
+      "end": 22.83,
+      "text": "Sales ops watching a long-running job."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.5,
+      "end": 38.95,
+      "text": "Each card shows what was asked, when it started and finished, and qualifying leads found against the target. Below are the counts: found, queued, qualifying, duplicates, already queued, refused and searches run."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 46.22,
+      "end": 57.15,
+      "text": "The chips repeat the request. Planned searches opens the exact searches it ran. Failed searches are listed with the reason from the search provider."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 57.8,
+      "end": 71.25,
+      "text": "Show candidates opens the review queue filtered to this job. Run again repeats the same request. While a job runs, Cancel stops it after the current search and keeps what it found."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 71.92,
+      "end": 89.33,
+      "text": "With MCP, ask how your discovery is going. get_lead_search_job_status and crm_crm_lead_discovery_jobs read progress. cancel_lead_search_job asks for your confirmation; retry_lead_search_job runs it again."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 91,
+      "end": 95.55,
+      "text": "Next, the Leads Dashboard. Thanks for watching."
+    }
+  ]
+}

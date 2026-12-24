@@ -1,0 +1,17 @@
+Share page, public or private, and video insights
+
+Video Generation › Share: a watch page for a finished video, public or private with manager approval, the watch and short links, link stats and Insights (views, watch time, retention, clicks). Explained over the guide, because no video project exists on production yet.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:10 Why it exists
+0:17 Who uses it
+0:20 What you can do
+0:43 Do it with MCP
+1:00 Outro
+
+MCP tools: marketing_video_gen_shares (read-only), marketing_create_video_gen_share (writes), marketing_set_video_gen_share_visibility (writes), marketing_delete_video_gen_share (writes)
+Sample prompt: "How is the shared Diwali teaser doing?"
+
+#Duncit #Marketing #sharepage #watchpage #insights #shortlink

@@ -1,0 +1,56 @@
+{
+  "id": "PAR-027",
+  "lang": "hi",
+  "duration": 78.79,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.24,
+      "text": "Review and Submit आखिरी section है। यह आपकी भरी हर चीज़ का summary दिखाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.9,
+      "end": 20.52,
+      "text": "क्यों? एक submit से पहले एक जाँच। Submit करने पर venue Duncit के review में जाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.18,
+      "end": 25.91,
+      "text": "नया venue पूरा करने वाले owners, या rejected venue ठीक करने वाले।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.57,
+      "end": 38.17,
+      "text": "Summary पढ़िए, rail से कोई भी section ठीक कीजिए, फिर Submit for review दबाइए। Status chip submitted हो जाती है और banner बताता है कि review चल रहा है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.82,
+      "end": 53.47,
+      "text": "Your Venues पर वापस, status approved या rejected दिखता है। Rejected venue admin का note और Edit and resubmit दिखाता है। Approved venue अपनी details का एक सुरक्षित हिस्सा अभी भी edit कर सकता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.08,
+      "end": 72.53,
+      "text": "पूछिए: मेरा draft venue review के लिए submit करो। Assistant venues my venue से उसे पढ़ता है, फिर venues submit venue final चलाता है, एक write जिसे reason चाहिए।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 74.19,
+      "end": 76.29,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

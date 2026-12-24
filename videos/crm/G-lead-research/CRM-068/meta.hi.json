@@ -1,0 +1,167 @@
+{
+  "id": "CRM-068",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "लीड रिसर्च"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "लंबी चलने वाली discoveries एक जगह फ़ॉलो करना, और MCP जॉब tool।",
+  "covers": [
+    {
+      "topic": "जॉब कार्ड और गिनतियाँ",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "Planned searches और failures",
+      "start": 49.7,
+      "time": "0:49",
+      "seg": "s05"
+    },
+    {
+      "topic": "Show candidates, Run again, Cancel",
+      "start": 61.2,
+      "time": "1:01",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: जॉब status",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 99.97,
+  "title": "डिस्कवरीज टैब: प्रोग्रेस, कैंसल, रिट्राई",
+  "description": "हर discovery जॉब एक कार्ड के रूप में: उसने क्या खोजा, कब शुरू और ख़त्म हुई, टारगेट के मुक़ाबले कितनी qualifying लीड मिलीं, गिनतियाँ, planned searches, कारण के साथ failures, और Show candidates, Run again या Cancel।",
+  "labels": [
+    "CRM",
+    "Lead Research",
+    "discoveries",
+    "jobs",
+    "retry",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.44,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.57,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.77,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 75.53,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 94.59,
+      "time": "1:34",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "get_lead_search_job_status",
+      "mode": "R"
+    },
+    {
+      "name": "crm_crm_lead_discovery_jobs",
+      "mode": "R"
+    },
+    {
+      "name": "cancel_lead_search_job",
+      "mode": "W"
+    },
+    {
+      "name": "retry_lead_search_job",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "How is my discovery job going?",
+  "mcp_confirm_shown": true,
+  "files": [
+    "CRM-068.hi.1080p.mp4",
+    "CRM-068.hi.720p.mp4",
+    "CRM-068.hi.480p.mp4",
+    "CRM-068.hi.360p.mp4",
+    "CRM-068.hi.srt",
+    "CRM-068.hi.vtt",
+    "CRM-068.hi.transcript.txt",
+    "CRM-068.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-068.hi.1080p.mp4",
+      "bytes": 16416823
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-068.hi.720p.mp4",
+      "bytes": 7316085
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-068.hi.480p.mp4",
+      "bytes": 3947246
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-068.hi.360p.mp4",
+      "bytes": 2482080
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": [
+      "s04#2 hover: not found: {\"text\":\"Already queued\",\"nth\":0,\"exact\":true}"
+    ]
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only. Run again is only pointed at; no job is running, so Cancel is described. The jobs shown failed because discovery search is not set up on production (B-012). MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:09:26.549Z",
+  "playlist_dir": "G-lead-research"
+}

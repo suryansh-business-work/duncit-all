@@ -1,0 +1,194 @@
+{
+  "id": "MKT-073",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "क्रिएट: Reel Studio, वीडियो जनरेशन, बैनर, मीडिया लाइब्रेरी, Google Drive"
+  },
+  "order": 17,
+  "language": "hi",
+  "summary": "Create › Banners: server द्वारा बनाए pod banners। Table, New banner (upcoming pod चुनें या link paste करें, size, look, headline, button, name और Media Library images) और banner page पर Download, Post to social और Delete।",
+  "covers": [
+    {
+      "topic": "Banners क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों: एक जैसा artwork, जल्दी",
+      "start": 14.4,
+      "time": "0:14",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन: जो pods promote करते हैं",
+      "start": 21.5,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Banners table",
+      "start": 24.8,
+      "time": "0:24",
+      "seg": "s04"
+    },
+    {
+      "topic": "New banner: pod, size और look",
+      "start": 35.9,
+      "time": "0:35",
+      "seg": "s05"
+    },
+    {
+      "topic": "आपकी images",
+      "start": 64.3,
+      "time": "1:04",
+      "seg": "s06"
+    },
+    {
+      "topic": "Banner का page",
+      "start": 198.5,
+      "time": "3:18",
+      "seg": "s07"
+    },
+    {
+      "topic": "MCP: marketing_create_pod_banner",
+      "start": 214.6,
+      "time": "3:34",
+      "seg": "s08"
+    }
+  ],
+  "duration_seconds": 237.73,
+  "title": "Banners: pod banner बनाएँ और manage करें",
+  "description": "Create › Banners: server द्वारा बनाए pod banners। Table, New banner (upcoming pod चुनें या link paste करें, size, look, headline, button, name और Media Library images) और banner page पर Download, Post to social और Delete।",
+  "labels": [
+    "Marketing",
+    "banners",
+    "pod banner",
+    "media library",
+    "design"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 14.14,
+      "time": "0:14",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.15,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 24.46,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 214.34,
+      "time": "3:34",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 230.48,
+      "time": "3:50",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_pod_banners_table",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_pod_banner_target",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_create_pod_banner",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_design_pod_banner",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_delete_pod_banner",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Make a Story banner for the Sunday pod using our logo.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-073.hi.1080p.mp4",
+    "MKT-073.hi.720p.mp4",
+    "MKT-073.hi.480p.mp4",
+    "MKT-073.hi.360p.mp4",
+    "MKT-073.hi.srt",
+    "MKT-073.hi.vtt",
+    "MKT-073.hi.transcript.txt",
+    "MKT-073.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-073.hi.1080p.mp4",
+      "bytes": 32463567
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-073.hi.720p.mp4",
+      "bytes": 15325120
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-073.hi.480p.mp4",
+      "bytes": 8454794
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-073.hi.360p.mp4",
+      "bytes": 5409316
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "s05#3 click: not found: {\"selector\":\"[data-testid^=pod-candidate-]\",\"nth\":0,\"exact\":false}",
+      "s06#5 waitFor: not found: {\"text\":\"Tracking link\",\"exact\":false}"
+    ]
+  },
+  "notes": [],
+  "needs_decision": "Each take (EN and HI) makes one banner named \"Demo banner for the tutorial video\" for the first upcoming pod, so two demo banners stay in Banners. Neither was downloaded, posted to social or deleted.",
+  "validation": {
+    "ok": false,
+    "errors": [
+      "duration 237.7 > 180"
+    ]
+  },
+  "generated_at": "2026-12-24T05:06:49.160Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

@@ -1,0 +1,179 @@
+{
+  "id": "MKT-065",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "क्रिएट: Reel Studio, वीडियो जनरेशन, बैनर, मीडिया लाइब्रेरी, Google Drive"
+  },
+  "order": 9,
+  "language": "hi",
+  "summary": "Reel Studio › export: browser में Export MP4, file type, codec, quality, resolution, reel का हिस्सा और sound के साथ, Render in the cloud, Exports list (download, copy link, open, delete) और composer से post करना।",
+  "covers": [
+    {
+      "topic": "यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों ज़रूरी है",
+      "start": 10,
+      "time": "0:09",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s03"
+    },
+    {
+      "topic": "आप क्या कर सकते हैं 1",
+      "start": 21,
+      "time": "0:20",
+      "seg": "s04"
+    },
+    {
+      "topic": "आप क्या कर सकते हैं 2",
+      "start": 37.1,
+      "time": "0:37",
+      "seg": "s05"
+    },
+    {
+      "topic": "आप क्या कर सकते हैं 3",
+      "start": 49.8,
+      "time": "0:49",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_request_reel_export",
+      "start": 57.9,
+      "time": "0:57",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 86.1,
+  "title": "Reel export करें और social पर post करें",
+  "description": "Reel Studio › export: browser में Export MP4, file type, codec, quality, resolution, reel का हिस्सा और sound के साथ, Render in the cloud, Exports list (download, copy link, open, delete) और composer से post करना।",
+  "labels": [
+    "Marketing",
+    "reel studio",
+    "export",
+    "mp4",
+    "post to social"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 9.67,
+      "time": "0:09",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 17.45,
+      "time": "0:17",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 20.68,
+      "time": "0:20",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 57.59,
+      "time": "0:57",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 78.55,
+      "time": "1:18",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_request_reel_export",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_reel_export",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_reel_exports",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_delete_reel_export",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Render this reel in the cloud and give me the MP4 link.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-065.hi.1080p.mp4",
+    "MKT-065.hi.720p.mp4",
+    "MKT-065.hi.480p.mp4",
+    "MKT-065.hi.360p.mp4",
+    "MKT-065.hi.srt",
+    "MKT-065.hi.vtt",
+    "MKT-065.hi.transcript.txt",
+    "MKT-065.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-065.hi.1080p.mp4",
+      "bytes": 17292607
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-065.hi.720p.mp4",
+      "bytes": 7595323
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-065.hi.480p.mp4",
+      "bytes": 4004743
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-065.hi.360p.mp4",
+      "bytes": 2498133
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Starting an export renders on the server or in the browser and posting reaches a social network, so the video shows the export options, the cloud Exports list and Post to social without starting or posting. Record on a test reel if a live export is wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:10:18.314Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

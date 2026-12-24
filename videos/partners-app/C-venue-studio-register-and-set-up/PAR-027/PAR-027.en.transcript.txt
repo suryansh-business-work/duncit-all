@@ -1,0 +1,21 @@
+Register a venue 4: review, submit, resubmit
+PAR-027 · EN
+
+[0:05] What it is
+Review and Submit is the last section. It shows a summary of everything you entered.
+
+[0:12] Why it exists
+Why? One check before one submit. Submitting sends the venue to Duncit for review.
+
+[0:20] Who uses it
+Owners finishing a new venue, or fixing a rejected one.
+
+[0:25] What you can do
+Read the summary, fix any section from the rail, then press Submit for review. The status chip changes to submitted and a banner says it is under review.
+Back on Your Venues, the status shows approved or rejected. A rejected venue shows the admin's note and Edit and resubmit. An approved venue can still edit a safe subset of its details.
+
+[0:57] Do it with MCP
+Ask: submit my draft venue for review. The assistant reads it with venues my venue, then uses venues submit venue final, a write that needs a reason.
+
+[1:10] Outro
+Thanks for watching.

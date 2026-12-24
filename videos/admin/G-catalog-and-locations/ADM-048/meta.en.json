@@ -1,0 +1,173 @@
+{
+  "id": "ADM-048",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Catalog and locations"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "The Super category, Category and Sub-category tree that every pod, host and filter uses. You see the three columns, drill into a category, and the edit and delete icons (pointed at, never pressed).",
+  "covers": [
+    {
+      "topic": "The category tree",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: one tree for everything",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 24,
+      "time": "0:24",
+      "seg": "s03"
+    },
+    {
+      "topic": "Pick a super category",
+      "start": 27.6,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Drill into a category",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: pods_categories, pods_create_category, pods_update_category, pods_delete_category",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 79,
+  "title": "Categories: the three-column tree",
+  "description": "The Super category, Category and Sub-category tree that every pod, host and filter uses. You see the three columns, drill into a category, and the edit and delete icons (pointed at, never pressed).",
+  "labels": [
+    "Admin",
+    "categories",
+    "catalog",
+    "tree"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 17.55,
+      "time": "0:17",
+      "title": "Why it exists"
+    },
+    {
+      "start": 23.73,
+      "time": "0:23",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.32,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 55.56,
+      "time": "0:55",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 74.1,
+      "time": "1:14",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_categories",
+      "mode": "R"
+    },
+    {
+      "name": "pods_create_category",
+      "mode": "W"
+    },
+    {
+      "name": "pods_update_category",
+      "mode": "W"
+    },
+    {
+      "name": "pods_delete_category",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the For You super category with its categories and subcategories.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-048.en.1080p.mp4",
+    "ADM-048.en.720p.mp4",
+    "ADM-048.en.480p.mp4",
+    "ADM-048.en.360p.mp4",
+    "ADM-048.en.srt",
+    "ADM-048.en.vtt",
+    "ADM-048.en.transcript.txt",
+    "ADM-048.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-048.en.1080p.mp4",
+      "bytes": 10432353
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-048.en.720p.mp4",
+      "bytes": 4894224
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-048.en.480p.mp4",
+      "bytes": 2720839
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-048.en.360p.mp4",
+      "bytes": 1752246
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:39:59.639Z",
+  "playlist_dir": "G-catalog-and-locations",
+  "needs_decision": "Read only: New, Edit and Delete are pointed at, never pressed, because every pod, host and filter uses these categories. The page subtitle says Human / Pet while the two super categories are named For You and For Your Pet (ADM-B09)."
+}

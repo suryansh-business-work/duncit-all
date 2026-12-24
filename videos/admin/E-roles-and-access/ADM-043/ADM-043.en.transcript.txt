@@ -1,0 +1,21 @@
+Portal Access: approve or deny Jump-to-portal requests
+ADM-043 · EN
+
+[0:05] What it is
+Portal Access is the inbox of staff who asked to open another console, using Jump to portal.
+
+[0:12] Why it exists
+Why? Access is given by a person who decides, not by a click on a link.
+
+[0:19] Who uses it
+Super Admins use it.
+
+[0:22] What you can do
+Four buttons switch the view: Pending, Approved, Denied and All. The table shows who asked, for which portal, when, and the status.
+On a pending row, Approve gives the person the role for that portal and emails them. Deny turns the request down. Both ask you to confirm first. There are no requests right now, so the table says so.
+
+[0:54] Do it with MCP
+Do it with MCP. Ask for the pending portal access requests, and who asked for what. The assistant reads users approval requests table. Approve and deny are separate tools, users approve request and users deny request, and both wait for your yes.
+
+[1:14] Outro
+Thanks for watching.

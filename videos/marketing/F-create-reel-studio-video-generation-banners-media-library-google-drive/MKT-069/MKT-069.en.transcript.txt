@@ -1,0 +1,21 @@
+Deep Think: strategy, scenes, caption, CTA
+MKT-069 · EN
+
+[0:05] What it is
+Deep Think is the planning step. You describe the video, and the AI writes a plan before any clip is rendered.
+
+[0:14] Why it exists
+Why? Rendering costs time on your computer, so it pays to get the plan right first.
+
+[0:21] Who uses it
+Every video starts here.
+
+[0:24] What you can do
+In a video, the Deep Think tab gives a strategy with a score, the list of scenes, a caption, a call to action and the pacing. You can edit any scene before rendering.
+Start a video with New video. No video exists here yet, so the plan itself is not shown on this account.
+
+[0:46] Do it with MCP
+With MCP, ask: plan the Diwali teaser with Deep Think. marketing_plan_video_gen runs on Duncit's AI key, so it asks you to confirm; it answers at once, then marketing_video_gen_project reads the plan. Saving edited scenes is a write.
+
+[1:06] Outro
+Next, Clips: draft vs final, queue, pick a take. Thanks for watching.

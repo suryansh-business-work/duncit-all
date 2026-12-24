@@ -1,0 +1,56 @@
+{
+  "id": "ONB-066",
+  "lang": "en",
+  "duration": 70.18,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.01,
+      "text": "A survey moves through Publish, Close, Reopen and Back to draft, and it can be deleted. These actions sit in the row menu."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.67,
+      "end": 22.83,
+      "text": "A closed survey stops taking answers. A delete removes the survey together with its data."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.48,
+      "end": 25.73,
+      "text": "Onboarding and marketing staff."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.4,
+      "end": 38.93,
+      "text": "A draft can be published. A published survey can be closed, which asks you to confirm. A closed survey can be reopened, and a published one can go back to a draft."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.58,
+      "end": 50.48,
+      "text": "Delete also asks you to confirm, and it cannot be undone. I only open the menu here, because each of these changes what real visitors can answer."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 51.14,
+      "end": 63.93,
+      "text": "The assistant changes the status with onboarding set external survey status, with a saved reason. Deleting with onboarding delete external survey stops and asks for your yes first."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 65.58,
+      "end": 67.16,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # ADMIN playlist D: Users (list, create, 17 user tabs)
 
-22 of 23 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+23 of 23 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
@@ -26,6 +26,7 @@
 | ADM-037 | Payment and refund logs with coin ledger | Payment और Refund लॉग्स, कॉइन लेजर के साथ | 1:37 | 1:42 | Money in, money back and Duncit Coins for one person. You see the four summary tiles, the Payments and Refunds tables and the coin ledger. Nothing here can move money. |
 | ADM-038 | Shop orders tab | Shop orders टैब | 1:07 | 1:10 | The pod shop product orders a person placed. You see the table with the order number, items, total, status, delivery, refund and cancel reason, and the search by order number. |
 | ADM-039 | Change logs and Admin change logs | Change logs और Admin change logs | 1:21 | 1:25 | Who changed which field of an account, and when. You see the User Change Logs table with old and new data, action, actor and source, then the Admin Change Logs tab. |
+| ADM-040 | Chats tab: read social DMs matched to a person | Chats टैब: व्यक्ति से मैच हुए सोशल DMs पढ़ें | 1:10 | 1:12 | Read only social direct messages matched to this person by handle, phone or email. You see the Chats tab and its empty state, and how a matched thread would open. |
 
 ## What is covered where
 
@@ -170,6 +171,12 @@
 | Search and filters | ADM-039 | 0:42 |
 | Admin Change Logs | ADM-039 | 0:51 |
 | MCP: users_user_change_logs_table | ADM-039 | 1:02 |
+| Matched social chats | ADM-040 | 0:05 |
+| Why: context without searching inboxes | ADM-040 | 0:15 |
+| Who uses it | ADM-040 | 0:22 |
+| How a chat is matched | ADM-040 | 0:25 |
+| The empty state | ADM-040 | 0:39 |
+| MCP: marketing_social_chat_history, marketing_social_chat_history_thread | ADM-040 | 0:48 |
 
 ## Videos
 
@@ -971,4 +978,40 @@ Shown where (EN):
 - 0:42 Search and filters
 - 0:51 Admin Change Logs
 - 1:02 MCP: users_user_change_logs_table
+
+### ADM-040: Chats tab: read social DMs matched to a person
+
+Hindi title: Chats टैब: व्यक्ति से मैच हुए सोशल DMs पढ़ें
+
+Length: EN 1:10, HI 1:12. Tags: Admin, user details, chats, social, direct messages.
+
+Read only social direct messages matched to this person by handle, phone or email. You see the Chats tab and its empty state, and how a matched thread would open.
+
+MCP tools: marketing_social_chat_history (R), marketing_social_chat_history_thread (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:15 Why it exists
+- 0:22 Who uses it
+- 0:25 What you can do
+- 0:48 Do it with MCP
+- 1:05 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:15 यह क्यों है
+- 0:22 कौन इस्तेमाल करता है
+- 0:26 आप क्या कर सकते हैं
+- 0:49 MCP से कैसे करें
+- 1:07 समापन
+
+Shown where (EN):
+- 0:05 Matched social chats
+- 0:15 Why: context without searching inboxes
+- 0:22 Who uses it
+- 0:25 How a chat is matched
+- 0:39 The empty state
+- 0:48 MCP: marketing_social_chat_history, marketing_social_chat_history_thread
 

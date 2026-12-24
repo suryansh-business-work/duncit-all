@@ -1,0 +1,80 @@
+1
+00:00:05,847 --> 00:00:11,277
+The Approvals page is the inbox of every
+request that waits for an admin decision,
+
+2
+00:00:11,297 --> 00:00:13,084
+from across the portals.
+
+3
+00:00:13,874 --> 00:00:14,774
+Why?
+
+4
+00:00:15,249 --> 00:00:20,337
+One queue is easier than mail threads,
+and every decision is on record.
+
+5
+00:00:21,140 --> 00:00:23,840
+Admins who approve requests use it.
+
+6
+00:00:24,571 --> 00:00:28,059
+Switch between Pending,
+Approved, Denied and All.
+
+7
+00:00:28,721 --> 00:00:33,101
+The columns show the subject,
+the kind of request, the portal it came
+
+8
+00:00:33,121 --> 00:00:36,234
+from, who asked, when, and the status.
+
+9
+00:00:41,880 --> 00:00:44,180
+Open a pending row to review it.
+
+10
+00:00:44,755 --> 00:00:47,118
+Approve carries out the request.
+
+11
+00:00:47,780 --> 00:00:51,543
+Deny needs a reason, which the person who
+asked can read.
+
+12
+00:00:52,205 --> 00:00:55,705
+Nothing is waiting right now,
+so the table says so.
+
+13
+00:00:56,469 --> 00:00:57,719
+Do it with MCP.
+
+14
+00:00:57,956 --> 00:01:02,232
+Ask for pending approvals older than three
+days, oldest first.
+
+15
+00:01:02,894 --> 00:01:06,394
+The assistant reads users approval
+requests table.
+
+16
+00:01:07,069 --> 00:01:13,287
+To decide, it uses users approve request
+or users deny request, and both wait for
+
+17
+00:01:13,307 --> 00:01:14,207
+your yes.
+
+18
+00:01:16,012 --> 00:01:17,450
+Thanks for watching.

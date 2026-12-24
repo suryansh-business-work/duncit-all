@@ -1,16 +1,16 @@
 # ADMIN portal: master video index
 
-39 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+50 of 74 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal tour and MCP track | 5 | 5 |
 | B | Getting started tools | 4 | 4 |
 | C | Dashboards and analytics | 8 | 8 |
-| D | Users (list, create, 17 user tabs) | 22 | 23 |
-| E | Roles and access | 0 | 5 |
-| F | Partners and studio apps | 0 | 2 |
-| G | Catalog and locations | 0 | 9 |
+| D | Users (list, create, 17 user tabs) | 23 | 23 |
+| E | Roles and access | 5 | 5 |
+| F | Partners and studio apps | 2 | 2 |
+| G | Catalog and locations | 3 | 9 |
 | H | Engagement and membership | 0 | 5 |
 | I | System, branding and settings | 0 | 13 |
 
@@ -57,6 +57,17 @@
 | ADM-037 | D | Payment and refund logs with coin ledger | Payment और Refund लॉग्स, कॉइन लेजर के साथ | 1:37 | 1:42 |
 | ADM-038 | D | Shop orders tab | Shop orders टैब | 1:07 | 1:10 |
 | ADM-039 | D | Change logs and Admin change logs | Change logs और Admin change logs | 1:21 | 1:25 |
+| ADM-040 | D | Chats tab: read social DMs matched to a person | Chats टैब: व्यक्ति से मैच हुए सोशल DMs पढ़ें | 1:10 | 1:12 |
+| ADM-041 | E | Roles table: create, edit and delete a role | Roles टेबल: रोल बनाएँ, एडिट और डिलीट करें | 1:33 | 1:40 |
+| ADM-042 | E | Super Admins panel: grant and revoke | Super Admins पैनल: Grant और Revoke | 1:31 | 1:39 |
+| ADM-043 | E | Portal Access: approve or deny Jump-to-portal requests | Portal Access: Jump-to-portal रिक्वेस्ट Approve या Deny करें | 1:19 | 1:21 |
+| ADM-044 | E | Approvals inbox: review and decide | Approvals इनबॉक्स: रिव्यू करें और फ़ैसला दें | 1:20 | 1:24 |
+| ADM-045 | E | Portal App Setting: chat and Apps buttons per portal | Portal App Setting: हर पोर्टल के लिए Chat और Apps बटन | 1:21 | 1:25 |
+| ADM-046 | F | Partners list: hosts, venues, sellers and club admins | Partners लिस्ट: होस्ट, वेन्यू, सेलर और क्लब एडमिन | 1:12 | 1:17 |
+| ADM-047 | F | Studio apps: Play Store and App Store status | Studio apps: Play Store और App Store स्टेटस | 1:15 | 1:18 |
+| ADM-048 | G | Categories: the three-column tree | Categories: तीन-कॉलम ट्री | 1:19 | 1:25 |
+| ADM-049 | G | Category dialog: general, icons and layout | Category डायलॉग: जनरल, आइकन और लेआउट | 1:21 | 1:26 |
+| ADM-050 | G | Category dialog: media, gift card art and gallery | Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी | 1:08 | 1:11 |
 
 ## What is covered where (all playlists)
 
@@ -307,3 +318,73 @@
 | Search and filters | ADM-039 | 0:42 |
 | Admin Change Logs | ADM-039 | 0:51 |
 | MCP: users_user_change_logs_table | ADM-039 | 1:02 |
+| Matched social chats | ADM-040 | 0:05 |
+| Why: context without searching inboxes | ADM-040 | 0:15 |
+| Who uses it | ADM-040 | 0:22 |
+| How a chat is matched | ADM-040 | 0:25 |
+| The empty state | ADM-040 | 0:39 |
+| MCP: marketing_social_chat_history, marketing_social_chat_history_thread | ADM-040 | 0:48 |
+| The roles table | ADM-041 | 0:05 |
+| Why: roles decide portal access | ADM-041 | 0:13 |
+| Who uses it | ADM-041 | 0:20 |
+| Key, name, portal and type | ADM-041 | 0:23 |
+| New Role dialog, cancelled | ADM-041 | 0:34 |
+| Edit and delete | ADM-041 | 0:52 |
+| MCP: users_roles_table, users_create_role, users_update_role, users_delete_role | ADM-041 | 1:06 |
+| The Super Admins panel | ADM-042 | 0:05 |
+| Why: highest power, kept visible | ADM-042 | 0:15 |
+| Who uses it | ADM-042 | 0:22 |
+| Root admin and the warning | ADM-042 | 0:27 |
+| Search a person to grant | ADM-042 | 0:42 |
+| Revoke with confirm | ADM-042 | 0:54 |
+| MCP: users_users, users_grant_admin_access, users_revoke_admin_access | ADM-042 | 1:05 |
+| Portal access requests | ADM-043 | 0:05 |
+| Why: a person decides | ADM-043 | 0:13 |
+| Who uses it | ADM-043 | 0:19 |
+| Pending, Approved, Denied and All | ADM-043 | 0:22 |
+| Approve and Deny | ADM-043 | 0:38 |
+| MCP: users_approval_requests_table, users_approve_request, users_deny_request | ADM-043 | 0:54 |
+| The approvals inbox | ADM-044 | 0:05 |
+| Why: one queue instead of mail | ADM-044 | 0:13 |
+| Who uses it | ADM-044 | 0:21 |
+| Views and columns | ADM-044 | 0:24 |
+| Review, approve or deny | ADM-044 | 0:41 |
+| MCP: users_approval_requests_table, users_approve_request, users_deny_request | ADM-044 | 0:56 |
+| Portal App Settings | ADM-045 | 0:05 |
+| Why: one place for header buttons | ADM-045 | 0:15 |
+| Who uses it | ADM-045 | 0:23 |
+| Portals, keys and types | ADM-045 | 0:25 |
+| Chat and App switches | ADM-045 | 0:37 |
+| MCP: platform_portal_modes_table, platform_set_portal_app_features | ADM-045 | 0:56 |
+| The partner list | ADM-046 | 0:05 |
+| Why: a quick roster | ADM-046 | 0:14 |
+| Who uses it | ADM-046 | 0:21 |
+| Partner types, phone and joined | ADM-046 | 0:24 |
+| Search and filter | ADM-046 | 0:36 |
+| Open the user | ADM-046 | 0:48 |
+| MCP: users_partners_table | ADM-046 | 0:54 |
+| The Studio apps | ADM-047 | 0:05 |
+| Why: which app is live where | ADM-047 | 0:15 |
+| Who uses it | ADM-047 | 0:25 |
+| Google Play and App Store status | ADM-047 | 0:29 |
+| Filter and Manage builds | ADM-047 | 0:42 |
+| MCP: tech_studio_apps | ADM-047 | 0:57 |
+| The category tree | ADM-048 | 0:05 |
+| Why: one tree for everything | ADM-048 | 0:17 |
+| Who uses it | ADM-048 | 0:24 |
+| Pick a super category | ADM-048 | 0:27 |
+| Drill into a category | ADM-048 | 0:38 |
+| MCP: pods_categories, pods_create_category, pods_update_category, pods_delete_category | ADM-048 | 0:55 |
+| The category dialog | ADM-049 | 0:05 |
+| Why: name, order and look | ADM-049 | 0:13 |
+| Who uses it | ADM-049 | 0:20 |
+| General: name, order, status | ADM-049 | 0:23 |
+| Icon: Material or image | ADM-049 | 0:30 |
+| Contrast check and icon layout | ADM-049 | 0:40 |
+| MCP: pods_categories, pods_update_category | ADM-049 | 0:59 |
+| Category media | ADM-050 | 0:05 |
+| Why: right artwork | ADM-050 | 0:14 |
+| Who uses it | ADM-050 | 0:19 |
+| Gift card front and back | ADM-050 | 0:22 |
+| Gallery links | ADM-050 | 0:33 |
+| MCP: pods_categories, pods_update_category | ADM-050 | 0:48 |

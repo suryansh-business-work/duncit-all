@@ -1,0 +1,56 @@
+{
+  "id": "MKT-072",
+  "lang": "en",
+  "duration": 68,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.39,
+      "text": "A share page is a watch page for a finished video, with its own link."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 11.04,
+      "end": 16.72,
+      "text": "Why? You can share a video with partners without uploading it anywhere."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 17.37,
+      "end": 20.14,
+      "text": "It is for sharing with partners and the team."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 20.81,
+      "end": 32.19,
+      "text": "Create a share, then set it public or private; going public needs a manager's approval. Copy the watch link or the short link, and see each link's stats."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 32.85,
+      "end": 43.52,
+      "text": "Insights shows views, watch time, retention and clicks, and you can remove a share. No video exists here yet, so no share page is shown."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 44.17,
+      "end": 59.25,
+      "text": "With MCP, ask how the shared teaser is doing: marketing_video_gen_shares reads the pages with insights. Making a page public reaches people outside, so it asks you to confirm, and so does removing one."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 60.92,
+      "end": 67.09,
+      "text": "Next, Banners: make a pod banner and manage it. Thanks for watching."
+    }
+  ]
+}

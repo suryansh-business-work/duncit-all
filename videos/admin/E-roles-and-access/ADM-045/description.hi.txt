@@ -1,0 +1,17 @@
+Portal App Setting: हर पोर्टल के लिए Chat और Apps बटन
+
+हर registered portal, website और app की table, Chat with a coworker button और Apps drawer के switch के साथ। आप table और उसके switches देखेंगे। कोई switch पलटा नहीं जाता।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:27 आप क्या कर सकते हैं
+0:59 MCP से कैसे करें
+1:20 समापन
+
+MCP tools: platform_portal_modes_table (सिर्फ़ पढ़ना), platform_set_portal_app_features (बदलाव)
+सैंपल प्रॉम्प्ट: "Turn off the Apps button on the Marketing portal."
+
+#Duncit #Admin #portalappsettings #chat #appsdrawer

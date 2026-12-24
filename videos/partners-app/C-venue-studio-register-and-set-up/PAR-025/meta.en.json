@@ -1,0 +1,162 @@
+{
+  "id": "PAR-025",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: register and set up"
+  },
+  "order": 4,
+  "language": "en",
+  "summary": "The Venue Documents section: document type and file rows, the GSTIN switch with number and proof, and the PAN switch with number and proof.",
+  "covers": [
+    {
+      "topic": "What Venue Documents is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: approval needs paperwork",
+      "start": 14,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: every new owner",
+      "start": 22.1,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Document type and file rows",
+      "start": 29.9,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "GSTIN and PAN switches",
+      "start": 39.3,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: venues_submit_venue_step2",
+      "start": 52.3,
+      "time": "0:52",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 73.4,
+  "title": "Register a venue 2: documents, GSTIN and PAN",
+  "description": "The Venue Documents section: document type and file rows, the GSTIN switch with number and proof, and the PAN switch with number and proof.",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "register venue",
+    "documents",
+    "GSTIN",
+    "PAN"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.67,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 21.78,
+      "time": "0:21",
+      "title": "Who uses it"
+    },
+    {
+      "start": 29.59,
+      "time": "0:29",
+      "title": "What you can do"
+    },
+    {
+      "start": 52.03,
+      "time": "0:52",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 68.48,
+      "time": "1:08",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_submit_venue_step2",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Add a licence document to my draft venue.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-025.en.1080p.mp4",
+    "PAR-025.en.720p.mp4",
+    "PAR-025.en.480p.mp4",
+    "PAR-025.en.360p.mp4",
+    "PAR-025.en.srt",
+    "PAR-025.en.vtt",
+    "PAR-025.en.transcript.txt",
+    "PAR-025.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-025.en.1080p.mp4",
+      "bytes": 12570109
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-025.en.720p.mp4",
+      "bytes": 5575392
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-025.en.480p.mp4",
+      "bytes": 3036474
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-025.en.360p.mp4",
+      "bytes": 1902978
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:36:15.665Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up",
+  "needs_decision": "The section is shown on an unsaved new form; no document is uploaded and nothing is saved on production."
+}

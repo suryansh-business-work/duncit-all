@@ -1,0 +1,56 @@
+{
+  "id": "ONB-068",
+  "lang": "en",
+  "duration": 105.06,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 23.61,
+      "text": "Each anchor has its own workspace. Change address or radius lets you choose where to measure from, set the radius and what to look for, and find the nearby matches. Only existing CRM leads and partners are used, nothing new is added."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 28.79,
+      "end": 36.88,
+      "text": "A wrong centre gives wrong neighbours, so the address is picked by a person from proposed places, never typed by an AI."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 37.54,
+      "end": 39.69,
+      "text": "Staff who may manage the map."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 40.35,
+      "end": 59.59,
+      "text": "Change address or radius lists the proposed addresses: the onboarding address, the CRM address, and places taken from Instagram posts. Pick one. When the CRM address is only an area, the screen says so, and the distances are approximate."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 60.25,
+      "end": 80.27,
+      "text": "Then set the radius, from one to fifty kilometres, tick what to look for, and press Find Nearby Matches. I press Cancel, because finding writes a list for a real anchor. If Duncit cannot find the place, the list says Location verification required, and that is a valid answer."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 80.93,
+      "end": 98.79,
+      "text": "The assistant proposes the centre with strategic resolve mapping centre, and you pick the address. It then runs strategic find nearby records, and strategic refresh mapping to rebuild. Each needs a saved reason, and it may not type an address itself."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 100.46,
+      "end": 102.04,
+      "text": "Thanks for watching."
+    }
+  ]
+}

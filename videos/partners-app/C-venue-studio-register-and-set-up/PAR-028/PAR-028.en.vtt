@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:05.853 --> 00:00:11.558
+Type, Capacity and Hours says what kind of
+venue this is, how many people each space
+
+2
+00:00:11.578 --> 00:00:13.678
+holds, and when it is open.
+
+3
+00:00:14.475 --> 00:00:15.375
+Why?
+
+4
+00:00:15.850 --> 00:00:20.943
+Hosts filter venues by type and size,
+and no pod can be booked outside your
+
+5
+00:00:20.963 --> 00:00:21.863
+hours.
+
+6
+00:00:22.442 --> 00:00:26.485
+Owners of approved venues,
+once at setup and whenever the space
+
+7
+00:00:26.505 --> 00:00:27.405
+changes.
+
+8
+00:00:28.131 --> 00:00:29.444
+Pick the venue type.
+
+9
+00:00:30.119 --> 00:00:35.711
+Under Capacity, each entry says what the
+capacity is for, like seated or standing,
+
+10
+00:00:35.731 --> 00:00:37.244
+and how many people.
+
+11
+00:00:37.906 --> 00:00:42.956
+Add capacity entry adds another space,
+and the total is counted for you.
+
+12
+00:00:43.699 --> 00:00:46.712
+Opening hours sets Opens at and Closes at.
+
+13
+00:00:47.374 --> 00:00:52.499
+Under Weekly off days, tap the days you
+are always closed, such as Monday.
+
+14
+00:00:53.162 --> 00:00:55.037
+Save keeps all of it.
+
+15
+00:00:55.649 --> 00:00:57.249
+We do not save here.
+
+16
+00:00:58.042 --> 00:01:02.142
+Ask: set the closing time to 11 pm on
+weekdays.
+
+17
+00:01:02.805 --> 00:01:08.010
+The assistant reads the venue with venues
+my venue, then uses venues update venue
+
+18
+00:01:08.030 --> 00:01:10.742
+setup, a write that needs a reason.
+
+19
+00:01:12.558 --> 00:01:13.996
+Thanks for watching.

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-067",
+  "lang": "hi",
+  "duration": 91.59,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 18.6,
+      "text": "Strategic Onboarding दिखाता है कि किसी host, venue या community के पास Duncit के पास पहले से कौन है। यह सिर्फ़ CRM, onboarded partners और Google Maps इस्तेमाल करता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 19.25,
+      "end": 28.16,
+      "text": "यह AI research पर पैसे खर्च किए बिना partners के clusters की योजना बनाने में मदद करता है, और अपने आप कोई lead नहीं जोड़ता।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 28.81,
+      "end": 34.72,
+      "text": "Onboarding managers, CRM managers, और city admins अपने शहर के लिए।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 35.37,
+      "end": 46.11,
+      "text": "तीन tabs हैं: Hosts, Venues और Communities। हर एक anchors की list है, यानी वे लोग या जगहें जिनके आसपास आप योजना बनाते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.72,
+      "end": 71.46,
+      "text": "Table में name, city, area, category, onboarding status, list का status, address, radius, matches की संख्या और आख़िरी update दिखता है। Ready का मतलब list बन चुकी है। Location verification required का मतलब जगह confirm नहीं हो पाई। Row menu nearby matches, partner या CRM lead खोलता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 72.12,
+      "end": 85.33,
+      "text": "पूछिए कि किन host anchors की nearby list कभी नहीं बनी। असिस्टेंट उन्हें strategic list anchors और onboarding strategic nearby anchors table से पढ़ता है। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 86.99,
+      "end": 89.09,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

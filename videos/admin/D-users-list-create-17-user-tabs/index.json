@@ -4654,6 +4654,213 @@
      "360p"
     ]
    }
+  },
+  {
+   "id": "ADM-040",
+   "playlist": "D",
+   "order": 23,
+   "path": "D-users-list-create-17-user-tabs/ADM-040",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Chats tab: read social DMs matched to a person",
+    "hi": "Chats टैब: व्यक्ति से मैच हुए सोशल DMs पढ़ें"
+   },
+   "duration_seconds": {
+    "en": 70.53,
+    "hi": 72.57
+   },
+   "summary": {
+    "en": "Read only social direct messages matched to this person by handle, phone or email. You see the Chats tab and its empty state, and how a matched thread would open.",
+    "hi": "Handle, phone या email से इस व्यक्ति से मैच हुए social direct messages, सिर्फ़ पढ़ने के लिए। आप Chats tab और उसकी खाली स्थिति देखेंगे, और मैच हुआ thread कैसे खुलता है।"
+   },
+   "tags": [
+    "Admin",
+    "user details",
+    "chats",
+    "social",
+    "direct messages"
+   ],
+   "mcp_tools": [
+    {
+     "name": "marketing_social_chat_history",
+     "mode": "R"
+    },
+    {
+     "name": "marketing_social_chat_history_thread",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.27,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 22.36,
+      "time": "0:22",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.61,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 48.52,
+      "time": "0:48",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 65.63,
+      "time": "1:05",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.46,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.28,
+      "time": "0:22",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 26.34,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 49.46,
+      "time": "0:49",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 67.66,
+      "time": "1:07",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Matched social chats",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: context without searching inboxes",
+      "start": 15.6,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "How a chat is matched",
+      "start": 25.9,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "The empty state",
+      "start": 39,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_social_chat_history, marketing_social_chat_history_thread",
+      "start": 48.8,
+      "time": "0:48",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Matched social chats",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: context without searching inboxes",
+      "start": 15.8,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 22.6,
+      "time": "0:22",
+      "seg": "s03"
+     },
+     {
+      "topic": "How a chat is matched",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "The empty state",
+      "start": 39,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: marketing_social_chat_history, marketing_social_chat_history_thread",
+      "start": 49.8,
+      "time": "0:49",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
   }
  ],
  "topics": [
@@ -7434,6 +7641,126 @@
    "title": "Change logs और Admin change logs",
    "start": 65.7,
    "time": "1:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Matched social chats",
+   "language": "en",
+   "video": "ADM-040",
+   "title": "Chats tab: read social DMs matched to a person",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: context without searching inboxes",
+   "language": "en",
+   "video": "ADM-040",
+   "title": "Chats tab: read social DMs matched to a person",
+   "start": 15.6,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-040",
+   "title": "Chats tab: read social DMs matched to a person",
+   "start": 22.7,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "How a chat is matched",
+   "language": "en",
+   "video": "ADM-040",
+   "title": "Chats tab: read social DMs matched to a person",
+   "start": 25.9,
+   "time": "0:25",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The empty state",
+   "language": "en",
+   "video": "ADM-040",
+   "title": "Chats tab: read social DMs matched to a person",
+   "start": 39,
+   "time": "0:39",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: marketing_social_chat_history, marketing_social_chat_history_thread",
+   "language": "en",
+   "video": "ADM-040",
+   "title": "Chats tab: read social DMs matched to a person",
+   "start": 48.8,
+   "time": "0:48",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Matched social chats",
+   "language": "hi",
+   "video": "ADM-040",
+   "title": "Chats टैब: व्यक्ति से मैच हुए सोशल DMs पढ़ें",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Why: context without searching inboxes",
+   "language": "hi",
+   "video": "ADM-040",
+   "title": "Chats टैब: व्यक्ति से मैच हुए सोशल DMs पढ़ें",
+   "start": 15.8,
+   "time": "0:15",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-040",
+   "title": "Chats टैब: व्यक्ति से मैच हुए सोशल DMs पढ़ें",
+   "start": 22.6,
+   "time": "0:22",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "How a chat is matched",
+   "language": "hi",
+   "video": "ADM-040",
+   "title": "Chats टैब: व्यक्ति से मैच हुए सोशल DMs पढ़ें",
+   "start": 26.6,
+   "time": "0:26",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "The empty state",
+   "language": "hi",
+   "video": "ADM-040",
+   "title": "Chats टैब: व्यक्ति से मैच हुए सोशल DMs पढ़ें",
+   "start": 39,
+   "time": "0:39",
+   "playlist": "D",
+   "playlist_name": "Users (list, create, 17 user tabs)"
+  },
+  {
+   "topic": "MCP: marketing_social_chat_history, marketing_social_chat_history_thread",
+   "language": "hi",
+   "video": "ADM-040",
+   "title": "Chats टैब: व्यक्ति से मैच हुए सोशल DMs पढ़ें",
+   "start": 49.8,
+   "time": "0:49",
    "playlist": "D",
    "playlist_name": "Users (list, create, 17 user tabs)"
   }

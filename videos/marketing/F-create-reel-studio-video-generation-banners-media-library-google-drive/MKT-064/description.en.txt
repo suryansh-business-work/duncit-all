@@ -1,0 +1,17 @@
+Validate for networks, Variants, Analytics and History
+
+Reel Studio › the checks around a reel: Validate (pre-export checks per network: duration, aspect, sound, text, hook, watermark), Analytics after posting with Recommend the next reel, and History with Restore.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:10 Why it exists
+0:19 Who uses it
+0:22 What you can do
+0:53 Do it with MCP
+1:10 Outro
+
+MCP tools: marketing_validate_reel (read-only), marketing_generate_reel_variants (writes), marketing_reel_analytics (read-only), marketing_restore_reel_version (writes)
+Sample prompt: "Will this reel pass on Instagram and Facebook?"
+
+#Duncit #Marketing #reelstudio #validate #analytics #history

@@ -1,0 +1,56 @@
+{
+  "id": "PAR-026",
+  "lang": "hi",
+  "duration": 74.72,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.4,
+      "text": "Step तीन Owner Details है, और step चार Payout method। साथ में ये बताते हैं कि venue किसका है और उसका पैसा कहाँ जाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.07,
+      "end": 22.41,
+      "text": "क्यों? Slot requests सही व्यक्ति तक और payouts सही account तक पहुँचने चाहिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.07,
+      "end": 25.72,
+      "text": "नए owners इसे एक बार भरते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.38,
+      "end": 35.75,
+      "text": "Owner Details में owner का नाम, email, phone, date of birth और address पूछा जाता है। यही slot requests का contact है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 36.4,
+      "end": 51.5,
+      "text": "Payout method में venue payouts के लिए bank account या UPI चुनते हैं। Venue approve होने के बाद यह lock हो जाता है, और बदलाव Duncit के ज़रिए होते हैं ताकि कोई आपका पैसा दूसरी तरफ न मोड़ सके।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 52.15,
+      "end": 68.44,
+      "text": "पूछिए: मेरे draft venue पर owner contact save करो। Assistant venues submit venue step3 चलाता है, एक write जिसे reason चाहिए। Bank और UPI details सिर्फ़ console में लिखी जाती हैं, chat में कभी नहीं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 70.12,
+      "end": 72.21,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

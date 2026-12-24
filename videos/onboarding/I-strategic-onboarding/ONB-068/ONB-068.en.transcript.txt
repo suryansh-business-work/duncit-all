@@ -1,0 +1,21 @@
+Nearby mapping: centre and radius
+ONB-068 · EN
+
+[0:05] What it is
+Each anchor has its own workspace. Change address or radius lets you choose where to measure from, set the radius and what to look for, and find the nearby matches. Only existing CRM leads and partners are used, nothing new is added.
+
+[0:28] Why it exists
+A wrong centre gives wrong neighbours, so the address is picked by a person from proposed places, never typed by an AI.
+
+[0:37] What it is used for
+Staff who may manage the map.
+
+[0:40] What you can do
+Change address or radius lists the proposed addresses: the onboarding address, the CRM address, and places taken from Instagram posts. Pick one. When the CRM address is only an area, the screen says so, and the distances are approximate.
+Then set the radius, from one to fifty kilometres, tick what to look for, and press Find Nearby Matches. I press Cancel, because finding writes a list for a real anchor. If Duncit cannot find the place, the list says Location verification required, and that is a valid answer.
+
+[1:20] Do it with MCP
+The assistant proposes the centre with strategic resolve mapping centre, and you pick the address. It then runs strategic find nearby records, and strategic refresh mapping to rebuild. Each needs a saved reason, and it may not type an address itself.
+
+[1:40] Outro
+Thanks for watching.

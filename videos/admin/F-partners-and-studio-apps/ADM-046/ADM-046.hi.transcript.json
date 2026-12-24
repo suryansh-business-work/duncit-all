@@ -1,0 +1,63 @@
+{
+  "id": "ADM-046",
+  "lang": "hi",
+  "duration": 77.68,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.34,
+      "text": "Partners page उन सभी की list है जिनके पास partner role है: hosts, venue partners, product sellers और club admins।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.99,
+      "end": 22.24,
+      "text": "क्यों? यह जल्दी से देखने की roster है कि Duncit पर कौन events चलाता है और कौन बेचता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.9,
+      "end": 26.22,
+      "text": "Onboarding और support teams इसे इस्तेमाल करती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.87,
+      "end": 37.82,
+      "text": "हर row एक partner है: नाम और email, हर partner type का एक badge, phone number और joined date। कुछ लोगों के पास एक से ज़्यादा type होते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.48,
+      "end": 50.88,
+      "text": "नाम, email या phone से search कीजिए, और किसी column के filter का इस्तेमाल कीजिए, जैसे Partner type। Columns button और Download बाक़ी हर table की तरह काम करते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 51.54,
+      "end": 58.85,
+      "text": "किसी partner पर click करने से उसका user page खुलता है, जहाँ वे सभी tabs मिलते हैं जो हमने देखे।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 59.51,
+      "end": 71.41,
+      "text": "MCP से करें। इस महीने जुड़े नए host और venue partner accounts माँगिए। असिस्टेंट users partners table चलाता है। यह सिर्फ़ पढ़ता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 73.08,
+      "end": 75.18,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

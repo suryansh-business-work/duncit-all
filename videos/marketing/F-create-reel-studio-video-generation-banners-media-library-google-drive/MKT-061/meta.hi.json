@@ -1,0 +1,171 @@
+{
+  "id": "MKT-061",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "क्रिएट: Reel Studio, वीडियो जनरेशन, बैनर, मीडिया लाइब्रेरी, Google Drive"
+  },
+  "order": 5,
+  "language": "hi",
+  "summary": "Reel Studio › timeline: player, scenes, text, overlays और music tracks, किसी scene को चुनकर उसकी length, start, speed, volume, fit, motion और transition set करना, और split, duplicate, move, delete, undo और redo buttons।",
+  "covers": [
+    {
+      "topic": "यह क्या है",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "क्यों ज़रूरी है",
+      "start": 13.6,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "कौन इस्तेमाल करता है",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "आप क्या कर सकते हैं 1",
+      "start": 22.4,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "आप क्या कर सकते हैं 2",
+      "start": 34.1,
+      "time": "0:34",
+      "seg": "s05"
+    },
+    {
+      "topic": "आप क्या कर सकते हैं 3",
+      "start": 46.5,
+      "time": "0:46",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_reel_project",
+      "start": 58.5,
+      "time": "0:58",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 82.17,
+  "title": "Timeline edit: scenes, trim, split, motion, transitions",
+  "description": "Reel Studio › timeline: player, scenes, text, overlays और music tracks, किसी scene को चुनकर उसकी length, start, speed, volume, fit, motion और transition set करना, और split, duplicate, move, delete, undo और redo buttons।",
+  "labels": [
+    "Marketing",
+    "reel studio",
+    "timeline",
+    "scenes",
+    "trim"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.28,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 19.45,
+      "time": "0:19",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 22.13,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 58.2,
+      "time": "0:58",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 74.49,
+      "time": "1:14",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_reel_project",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_save_reel_spec",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show the scenes of the Diwali teaser with their lengths.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-061.hi.1080p.mp4",
+    "MKT-061.hi.720p.mp4",
+    "MKT-061.hi.480p.mp4",
+    "MKT-061.hi.360p.mp4",
+    "MKT-061.hi.srt",
+    "MKT-061.hi.vtt",
+    "MKT-061.hi.transcript.txt",
+    "MKT-061.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-061.hi.1080p.mp4",
+      "bytes": 18947201
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-061.hi.720p.mp4",
+      "bytes": 8283815
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-061.hi.480p.mp4",
+      "bytes": 4354399
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-061.hi.360p.mp4",
+      "bytes": 2717020
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Every timeline change is saved to the live reel at once, so the video selects scenes and shows their settings, trim, split and transitions without changing anything. Record on a test reel if live edits are wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:56:50.014Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

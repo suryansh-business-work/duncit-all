@@ -1,0 +1,56 @@
+{
+  "id": "ADM-045",
+  "lang": "hi",
+  "duration": 85.33,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.56,
+      "text": "Portal App Settings हर registered portal, website और app की table है। यह तय करती है कि हर console में header के कौन-से buttons दिखें।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.22,
+      "end": 23.42,
+      "text": "क्यों? एक ही जगह से पूरे console के लिए chat button या Apps drawer चालू या बंद हो जाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.08,
+      "end": 26.84,
+      "text": "Super Admins इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.5,
+      "end": 39.84,
+      "text": "हर row एक portal है, उसकी key, type और link के साथ। Member app, mWeb, में कोई console header नहीं है, इसलिए दोनों switches की जगह no console header लिखा है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 40.49,
+      "end": 58.82,
+      "text": "Chat with a coworker switch portal header में वह button दिखाता या छिपाता है। Chat बंद करने पर वह Apps drawer से भी हट जाता है। App switch Apps drawer दिखाता या छिपाता है। बदलाव उस console के अगली बार खुलने या reload होने पर लागू होता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 59.48,
+      "end": 79.06,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि किसी एक portal का Apps button बंद कर दे। वह platform portal modes table पढ़ता है, फिर reason के साथ platform set portal app features चलाता है। हर switch अलग से बदला जा सकता है, और यह सबका header बदल देता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 80.73,
+      "end": 82.83,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

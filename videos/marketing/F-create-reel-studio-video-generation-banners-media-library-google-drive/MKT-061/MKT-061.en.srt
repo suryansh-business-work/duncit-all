@@ -1,0 +1,89 @@
+1
+00:00:05,851 --> 00:00:10,669
+The timeline is the cutting table:
+scenes in order, then rows for text,
+
+2
+00:00:10,689 --> 00:00:13,564
+overlays and music, with the player above.
+
+3
+00:00:14,356 --> 00:00:15,256
+Why?
+
+4
+00:00:15,731 --> 00:00:19,206
+It gives you fine control that words alone
+cannot.
+
+5
+00:00:20,004 --> 00:00:21,517
+Editors work here.
+
+6
+00:00:22,288 --> 00:00:24,138
+Click a scene to select it.
+
+7
+00:00:24,738 --> 00:00:29,268
+Edit then shows that scene:
+its footage, length, where it starts in
+
+8
+00:00:29,288 --> 00:00:31,388
+the clip, speed and volume.
+
+9
+00:00:32,188 --> 00:00:35,526
+Fit fills the frame or fits the clip
+inside it.
+
+10
+00:00:36,138 --> 00:00:41,468
+Motion adds a slow zoom or keeps it still,
+and Arrives with sets the transition,
+
+11
+00:00:41,488 --> 00:00:42,713
+such as a cut.
+
+12
+00:00:43,516 --> 00:00:47,221
+The toolbar splits a scene at the
+playhead, duplicates it,
+
+13
+00:00:47,241 --> 00:00:51,891
+moves it earlier or later,
+deletes it, and undoes or redoes.
+
+14
+00:00:52,554 --> 00:00:54,954
+Every change is saved at once.
+
+15
+00:00:55,750 --> 00:01:00,188
+With MCP, ask to show the scenes with
+their lengths: marketing_reel_project
+
+16
+00:01:00,750 --> 00:01:01,650
+reads them.
+
+17
+00:01:02,312 --> 00:01:06,213
+The AI may also write the whole reel
+itself with marketing_save_reel_spec.
+
+18
+00:01:08,000 --> 00:01:10,587
+Dragging on the timeline has no tool.
+
+19
+00:01:12,392 --> 00:01:16,817
+Next, Text, captions, logo,
+music and the ending.
+
+20
+00:01:17,492 --> 00:01:18,930
+Thanks for watching.

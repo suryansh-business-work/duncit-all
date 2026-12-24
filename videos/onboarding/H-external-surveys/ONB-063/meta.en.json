@@ -1,0 +1,162 @@
+{
+  "id": "ONB-063",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "External surveys"
+  },
+  "order": 8,
+  "language": "en",
+  "summary": "The Responses table lists everyone who started or finished one survey.",
+  "covers": [
+    {
+      "topic": "Open the Responses table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: follow up and see drop-off",
+      "start": 38.8,
+      "time": "0:38",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s03"
+    },
+    {
+      "topic": "The columns",
+      "start": 47.2,
+      "time": "0:47",
+      "seg": "s04"
+    },
+    {
+      "topic": "Search, sort and open a row",
+      "start": 62.6,
+      "time": "1:02",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: onboarding_external_survey_responses_table",
+      "start": 70.6,
+      "time": "1:10",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 89.33,
+  "title": "Responses table",
+  "description": "The Responses table lists everyone who started or finished one survey.",
+  "labels": [
+    "Onboarding",
+    "external surveys",
+    "responses",
+    "table"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 38.46,
+      "time": "0:38",
+      "title": "Why it exists"
+    },
+    {
+      "start": 44.02,
+      "time": "0:44",
+      "title": "What it is used for"
+    },
+    {
+      "start": 46.93,
+      "time": "0:46",
+      "title": "What you can do"
+    },
+    {
+      "start": 70.33,
+      "time": "1:10",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 84.43,
+      "time": "1:24",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "onboarding_external_survey_responses_table",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "How many responses does SURVEY-DEMO-1 have and how many are completed and verified?",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-063.en.1080p.mp4",
+    "ONB-063.en.720p.mp4",
+    "ONB-063.en.480p.mp4",
+    "ONB-063.en.360p.mp4",
+    "ONB-063.en.srt",
+    "ONB-063.en.vtt",
+    "ONB-063.en.transcript.txt",
+    "ONB-063.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-063.en.1080p.mp4",
+      "bytes": 8694265
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-063.en.720p.mp4",
+      "bytes": 4328031
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-063.en.480p.mp4",
+      "bytes": 2599195
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-063.en.360p.mp4",
+      "bytes": 1773280
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": [
+      "ready after click {\"text\":\"Responses\",\"nth\":0,\"exact\":true}: page not ready after 20000 ms {\"inflight\":0,\"sk\":1,\"cp\":0,\"lp\":2,\"busy\":1,\"fonts\":\"loaded\",\"rs\":\"complete\",\"url\":\"https://onboarding.duncit.com/surveys/external/6b1fbe663e6a122a10952949/responses\"}",
+      "s01#3 ready: page not ready after 25000 ms {\"inflight\":2,\"sk\":1,\"cp\":0,\"lp\":2,\"busy\":1,\"fonts\":\"loaded\",\"rs\":\"complete\",\"url\":\"https://onboarding.duncit.com/surveys/external/6b1fbe663e6a122a10952949/responses\"}"
+    ]
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:40:08.692Z",
+  "playlist_dir": "H-external-surveys"
+}

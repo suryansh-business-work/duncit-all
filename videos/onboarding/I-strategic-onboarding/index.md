@@ -1,9 +1,11 @@
 # ONBOARDING playlist I: Strategic Onboarding
 
-5 of 7 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
+7 of 7 videos recorded. Every video has English and Hindi versions, each 3:00 or shorter.
 
 | ID | Title (EN) | Title (HI) | EN | HI | Summary |
 |---|---|---|---|---|---|
+| ONB-067 | Strategic Onboarding: anchors and tabs | स्ट्रैटेजिक ऑनबोर्डिंग: एंकर और टैब | 1:29 | 1:31 | Strategic Onboarding shows who Duncit already has near a host, a venue or a community. It uses only the CRM, the onboarded partners and Google Maps. |
+| ONB-068 | Nearby mapping: centre and radius | नज़दीकी मैपिंग: सेंटर और रेडियस | 1:45 | 1:45 | Each anchor has its own workspace. Change address or radius lets you choose where to measure from, set the radius and what to look for, and find the nearby matches. Only existing CRM leads and partners are used, nothing new is added. |
 | ONB-069 | The map and measuring distance | मैप और दूरी नापना | 1:28 | 1:36 | In an anchor's nearby workspace a map shows the search circle and a pin for every match. A match panel shows the straight line, driving and walking distance. |
 | ONB-070 | Matches table and shortlists | मैच टेबल और शॉर्टलिस्ट | 1:35 | 1:47 | The matches table lists the nearby records with their type, distance, CRM status, who is working on them, contact, category and two scores. Tick rows to measure routes or to save them as a shortlist. |
 | ONB-071 | The contact drawer | कॉन्टैक्ट ड्रॉअर | 1:33 | 1:36 | The contact drawer of a match shows its phone, its source, the address, the Instagram link and the CRM status, with buttons to open the CRM lead and the directions. |
@@ -14,6 +16,18 @@
 
 | Feature or topic | Video | At |
 |---|---|---|
+| What Strategic Onboarding is | ONB-067 | 0:05 |
+| Why: plan clusters, no AI cost | ONB-067 | 0:18 |
+| Who uses it | ONB-067 | 0:26 |
+| Hosts, Venues and Communities tabs | ONB-067 | 0:32 |
+| Columns and the row menu | ONB-067 | 0:45 |
+| MCP: strategic_list_anchors, onboarding_strategic_nearby_anchors_table | ONB-067 | 1:10 |
+| Open an anchor workspace | ONB-068 | 0:05 |
+| Why: the centre is picked, never typed | ONB-068 | 0:28 |
+| Who uses it | ONB-068 | 0:37 |
+| Pick the address | ONB-068 | 0:40 |
+| Radius, look for, and Cancel | ONB-068 | 1:00 |
+| MCP: strategic_resolve_mapping_centre, strategic_find_nearby_records, strategic_refresh_mapping | ONB-068 | 1:20 |
 | The map and the distances | ONB-069 | 0:05 |
 | Why: real travel distance | ONB-069 | 0:22 |
 | Who uses it | ONB-069 | 0:29 |
@@ -46,6 +60,78 @@
 | MCP: onboarding_strategic_nearby_settings, onboarding_update_strategic_nearby_settings | ONB-073 | 0:54 |
 
 ## Videos
+
+### ONB-067: Strategic Onboarding: anchors and tabs
+
+Hindi title: स्ट्रैटेजिक ऑनबोर्डिंग: एंकर और टैब
+
+Length: EN 1:29, HI 1:31. Tags: Onboarding, Strategic Onboarding, anchors, nearby, tabs.
+
+Strategic Onboarding shows who Duncit already has near a host, a venue or a community. It uses only the CRM, the onboarded partners and Google Maps.
+
+MCP tools: strategic_list_anchors (R), onboarding_strategic_nearby_anchors_table (R)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:18 Why it exists
+- 0:26 What it is used for
+- 0:32 What you can do
+- 1:10 Do it with MCP
+- 1:24 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:18 यह क्यों है
+- 0:28 किस काम आता है
+- 0:35 आप क्या कर सकते हैं
+- 1:11 MCP से कैसे करें
+- 1:26 समापन
+
+Shown where (EN):
+- 0:05 What Strategic Onboarding is
+- 0:18 Why: plan clusters, no AI cost
+- 0:26 Who uses it
+- 0:32 Hosts, Venues and Communities tabs
+- 0:45 Columns and the row menu
+- 1:10 MCP: strategic_list_anchors, onboarding_strategic_nearby_anchors_table
+
+### ONB-068: Nearby mapping: centre and radius
+
+Hindi title: नज़दीकी मैपिंग: सेंटर और रेडियस
+
+Length: EN 1:45, HI 1:45. Tags: Onboarding, Strategic Onboarding, nearby, centre, radius.
+
+Each anchor has its own workspace. Change address or radius lets you choose where to measure from, set the radius and what to look for, and find the nearby matches. Only existing CRM leads and partners are used, nothing new is added.
+
+MCP tools: strategic_resolve_mapping_centre (W), strategic_find_nearby_records (W), strategic_refresh_mapping (W)
+
+Chapters (EN):
+- 0:00 Intro
+- 0:05 What it is
+- 0:28 Why it exists
+- 0:37 What it is used for
+- 0:40 What you can do
+- 1:20 Do it with MCP
+- 1:40 Outro
+
+Chapters (HI):
+- 0:00 परिचय
+- 0:05 यह क्या है
+- 0:25 यह क्यों है
+- 0:33 किस काम आता है
+- 0:37 आप क्या कर सकते हैं
+- 1:19 MCP से कैसे करें
+- 1:40 समापन
+
+Shown where (EN):
+- 0:05 Open an anchor workspace
+- 0:28 Why: the centre is picked, never typed
+- 0:37 Who uses it
+- 0:40 Pick the address
+- 1:00 Radius, look for, and Cancel
+- 1:20 MCP: strategic_resolve_mapping_centre, strategic_find_nearby_records, strategic_refresh_mapping
 
 ### ONB-069: The map and measuring distance
 

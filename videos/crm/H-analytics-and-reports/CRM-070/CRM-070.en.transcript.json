@@ -1,0 +1,70 @@
+{
+  "id": "CRM-070",
+  "lang": "en",
+  "duration": 90.15,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.14,
+      "text": "Below the tiles, the dashboard breaks leads down by type, stage, owner and time, and adds a WhatsApp leads widget."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.79,
+      "end": 19.07,
+      "text": "You compare owners and lead types fairly, on one page."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.72,
+      "end": 22.92,
+      "text": "Managers coaching the team in a weekly review."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 23.58,
+      "end": 33.77,
+      "text": "Leads added over time has a bar per week, coloured by lead type. Leads by type shows the share of each type, WhatsApp leads included."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 34.42,
+      "end": 42.52,
+      "text": "Where leads stand counts leads in each stage. Next to it, the priority split and the quality score bands."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 43.17,
+      "end": 55.98,
+      "text": "Then lead sources, top cities and follow-ups, the age of open leads, how many have a phone, email, Instagram or website, and WhatsApp leads by stage, with how many have replied."
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 56.63,
+      "end": 71.17,
+      "text": "Last, two tables. Leads by type shows leads, open, won, lost, conversion and average score per type. Leads by owner shows each person's leads, open, won and overdue."
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 71.82,
+      "end": 82.76,
+      "text": "With MCP, ask which owner has the most overdue leads. crm_crm_leads_dashboard reads the same tables. It only reads."
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 84.43,
+      "end": 89.25,
+      "text": "Next, the CRM Leads Funnel. Thanks for watching."
+    }
+  ]
+}

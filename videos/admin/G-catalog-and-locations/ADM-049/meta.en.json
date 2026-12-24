@@ -1,0 +1,172 @@
+{
+  "id": "ADM-049",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "G",
+    "name": "Catalog and locations"
+  },
+  "order": 2,
+  "language": "en",
+  "summary": "The first two sections of a category: the basics and how the category looks in the apps. You see the Edit Category dialog, the icon choices, the colour contrast check and the icon layout (closed without saving).",
+  "covers": [
+    {
+      "topic": "The category dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: name, order and look",
+      "start": 13.8,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s03"
+    },
+    {
+      "topic": "General: name, order, status",
+      "start": 23.7,
+      "time": "0:23",
+      "seg": "s04"
+    },
+    {
+      "topic": "Icon: Material or image",
+      "start": 30.9,
+      "time": "0:30",
+      "seg": "s05"
+    },
+    {
+      "topic": "Contrast check and icon layout",
+      "start": 40.9,
+      "time": "0:40",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: pods_categories, pods_update_category",
+      "start": 59.6,
+      "time": "0:59",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 81.3,
+  "title": "Category dialog: general, icons and layout",
+  "description": "The first two sections of a category: the basics and how the category looks in the apps. You see the Edit Category dialog, the icon choices, the colour contrast check and the icon layout (closed without saving).",
+  "labels": [
+    "Admin",
+    "categories",
+    "dialog",
+    "icons",
+    "layout"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 13.49,
+      "time": "0:13",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.59,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 23.35,
+      "time": "0:23",
+      "title": "What you can do"
+    },
+    {
+      "start": 59.32,
+      "time": "0:59",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 76.39,
+      "time": "1:16",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "pods_categories",
+      "mode": "R"
+    },
+    {
+      "name": "pods_update_category",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Rename the subcategory 'Pottery' to 'Pottery and Clay' and set sort order 3.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-049.en.1080p.mp4",
+    "ADM-049.en.720p.mp4",
+    "ADM-049.en.480p.mp4",
+    "ADM-049.en.360p.mp4",
+    "ADM-049.en.srt",
+    "ADM-049.en.vtt",
+    "ADM-049.en.transcript.txt",
+    "ADM-049.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-049.en.1080p.mp4",
+      "bytes": 11665995
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-049.en.720p.mp4",
+      "bytes": 5347942
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-049.en.480p.mp4",
+      "bytes": 2966215
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-049.en.360p.mp4",
+      "bytes": 1913708
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:45:52.896Z",
+  "playlist_dir": "G-catalog-and-locations",
+  "needs_decision": "The Edit Category dialog is opened on the real Creative category and cancelled without any change."
+}

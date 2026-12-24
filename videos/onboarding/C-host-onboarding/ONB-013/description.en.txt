@@ -1,0 +1,17 @@
+Reviewing a host (1): application, contact and identity
+
+The Review dialog is where a host application is checked. Its first half shows what the host submitted, how to reach them and who they say they are.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:23 What it is used for
+0:27 What you can do
+0:59 Do it with MCP
+1:18 Outro
+
+MCP tools: hosts_host (read-only), crm_user_survey_responses (read-only)
+Sample prompt: "Open host HOST-DEMO-1 and tell me which identity proofs are missing. Do not show full ID numbers."
+
+#Duncit #Onboarding #hosts #review #identity #KYC

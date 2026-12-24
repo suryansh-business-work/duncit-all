@@ -1,0 +1,56 @@
+{
+  "id": "ONB-065",
+  "lang": "hi",
+  "duration": 68.78,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.9,
+      "text": "Survey Insights एक survey का funnel और हर सवाल का विश्लेषण दिखाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.82,
+      "end": 19.33,
+      "text": "यह बताता है कि कौन से सवाल काम करते हैं और कौन से लोगों को खो देते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.99,
+      "end": 22.29,
+      "text": "Onboarding और marketing staff।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.95,
+      "end": 36.67,
+      "text": "Date range चुनिए। Funnel tiles में views, starts, completions, verified, average time और कितने अभी in progress हैं, यह दिखता है। Daily chart completions दिखाता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.32,
+      "end": 45.27,
+      "text": "नीचे हर सवाल के cards हैं: हर option के bars, average rating, NPS split और text जवाबों के नमूने।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 45.93,
+      "end": 62.52,
+      "text": "तीस दिनों के लिए किसी survey के insights माँगिए। असिस्टेंट उन्हें onboarding external survey insights और onboarding external survey से पढ़ता है, और वह सवाल बताता है जिस पर सबसे ज़्यादा लोग छूटते हैं। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 64.18,
+      "end": 66.28,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

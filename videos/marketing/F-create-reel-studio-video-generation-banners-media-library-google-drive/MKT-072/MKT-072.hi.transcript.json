@@ -1,0 +1,56 @@
+{
+  "id": "MKT-072",
+  "lang": "hi",
+  "duration": 69.33,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.25,
+      "text": "Share page बने हुए video का watch page है, अपने link के साथ।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 10.91,
+      "end": 16.51,
+      "text": "क्यों? Video को कहीं upload किए बिना partners के साथ share कर सकते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 17.16,
+      "end": 20.51,
+      "text": "यह partners और team के साथ share करने के लिए है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 21.16,
+      "end": 32.87,
+      "text": "Share बनाइए, फिर public या private set कीजिए; public करने के लिए manager की approval चाहिए। Watch link या short link copy करें, और हर link के stats देखें।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 33.52,
+      "end": 45.64,
+      "text": "Insights में views, watch time, retention और clicks दिखते हैं, और आप share हटा सकते हैं। यहाँ अभी कोई video नहीं है, इसलिए कोई share page नहीं दिखाया गया।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 46.3,
+      "end": 60.62,
+      "text": "MCP से पूछिए कि shared teaser कैसा चल रहा है: marketing_video_gen_shares insights के साथ pages पढ़ता है। Page public करना बाहर तक पहुँचता है, इसलिए confirm माँगता है, और हटाने पर भी।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 62.28,
+      "end": 68.43,
+      "text": "अगले वीडियो में Banners: pod banner बनाएँ और manage करें। धन्यवाद।"
+    }
+  ]
+}

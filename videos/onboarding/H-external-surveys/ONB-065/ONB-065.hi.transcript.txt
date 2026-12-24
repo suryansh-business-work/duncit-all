@@ -1,0 +1,21 @@
+सर्वे इनसाइट्स
+ONB-065 · HI
+
+[0:05] यह क्या है
+Survey Insights एक survey का funnel और हर सवाल का विश्लेषण दिखाता है।
+
+[0:13] यह क्यों है
+यह बताता है कि कौन से सवाल काम करते हैं और कौन से लोगों को खो देते हैं।
+
+[0:19] किस काम आता है
+Onboarding और marketing staff।
+
+[0:22] आप क्या कर सकते हैं
+Date range चुनिए। Funnel tiles में views, starts, completions, verified, average time और कितने अभी in progress हैं, यह दिखता है। Daily chart completions दिखाता है।
+नीचे हर सवाल के cards हैं: हर option के bars, average rating, NPS split और text जवाबों के नमूने।
+
+[0:45] MCP से कैसे करें
+तीस दिनों के लिए किसी survey के insights माँगिए। असिस्टेंट उन्हें onboarding external survey insights और onboarding external survey से पढ़ता है, और वह सवाल बताता है जिस पर सबसे ज़्यादा लोग छूटते हैं। दोनों सिर्फ़ पढ़ते हैं।
+
+[1:03] समापन
+देखने के लिए धन्यवाद।

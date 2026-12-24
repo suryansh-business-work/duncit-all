@@ -1,0 +1,17 @@
+Clips: draft vs final, queue, pick a take
+
+Video Generation › Clips: Draft or Final quality and the model, generate all scenes or one, live progress and queue position, use this clip, download, cancel and retry. Explained over the guide and the computer card, because no video project exists on production yet.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:10 Why it exists
+0:19 Who uses it
+0:21 What you can do
+0:46 Do it with MCP
+1:04 Outro
+
+MCP tools: marketing_video_gen_estimate (read-only), marketing_generate_video_gen_clips (writes), marketing_video_gen_jobs (read-only), marketing_cancel_video_gen_job (writes), marketing_retry_video_gen_job (writes), marketing_pick_video_gen_take (writes)
+Sample prompt: "How long will the draft clips take? Then generate them."
+
+#Duncit #Marketing #clips #draft #final #queue

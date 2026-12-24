@@ -1,0 +1,63 @@
+{
+  "id": "ADM-046",
+  "lang": "en",
+  "duration": 72.74,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.09,
+      "text": "The Partners page lists everyone who holds a partner role: hosts, venue partners, product sellers and club admins."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.76,
+      "end": 20.64,
+      "text": "Why? It is a quick roster of who runs events and who sells on Duncit."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.3,
+      "end": 23.91,
+      "text": "Onboarding and support teams use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.57,
+      "end": 36.28,
+      "text": "Each row is one partner, with name and email, one badge for every partner type they hold, a phone number and the joined date. Some people hold more than one type."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 36.93,
+      "end": 48.1,
+      "text": "Search by name, email or phone, and use the filter on a column, for example Partner type. The Columns button and Download work like every other table."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 48.76,
+      "end": 54.28,
+      "text": "Click a partner to open their user page, where every tab we have seen is available."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 54.95,
+      "end": 66.46,
+      "text": "Do it with MCP. Ask for new host and venue partner accounts that joined this month. The assistant calls users partners table. It only reads."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 68.14,
+      "end": 69.71,
+      "text": "Thanks for watching."
+    }
+  ]
+}

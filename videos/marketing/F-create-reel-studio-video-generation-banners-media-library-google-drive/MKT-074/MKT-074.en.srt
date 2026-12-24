@@ -1,0 +1,88 @@
+1
+00:00:05,851 --> 00:00:10,844
+The Media Library keeps the logos,
+backgrounds, photos, stickers,
+
+2
+00:00:10,864 --> 00:00:14,888
+videos and sound files that banners and
+reels are made from.
+
+3
+00:00:15,690 --> 00:00:16,590
+Why?
+
+4
+00:00:17,065 --> 00:00:21,915
+Everyone uses the same approved files,
+so the brand stays consistent.
+
+5
+00:00:22,717 --> 00:00:25,455
+Designers and editors look after it.
+
+6
+00:00:26,192 --> 00:00:30,260
+The tabs filter by kind:
+All, Logos, Backgrounds,
+
+7
+00:00:30,280 --> 00:00:33,267
+Photos, Stickers, Videos and Sound.
+
+8
+00:00:41,190 --> 00:00:45,732
+Each file shows what it is for,
+its size in pixels and file size,
+
+9
+00:00:45,753 --> 00:00:50,915
+its tags, where it was added from,
+where it is kept, and who added it.
+
+10
+00:00:51,552 --> 00:00:55,490
+Open one to edit its details,
+move it or delete it.
+
+11
+00:00:56,244 --> 00:01:00,474
+Add file asks for a name,
+what it is for, such as a logo,
+
+12
+00:01:00,494 --> 00:01:06,224
+where to keep it, ImageKit up to 20 MB or
+the Duncit server for larger files,
+
+13
+00:01:06,244 --> 00:01:10,482
+then the file itself: upload it,
+or paste a public link.
+
+14
+00:01:11,144 --> 00:01:13,644
+Add tags so it is easy to find.
+
+15
+00:01:14,436 --> 00:01:20,936
+With MCP, give a public https link of up
+to 10 MB and say add this logo.
+
+16
+00:01:21,736 --> 00:01:26,779
+marketing_add_media_asset adds it,
+marketing_media_assets_table lists the
+
+17
+00:01:26,799 --> 00:01:30,049
+library, and deleting asks you to confirm.
+
+18
+00:01:31,843 --> 00:01:37,593
+Next, Media Library folders and stores
+(ImageKit, VPS, Drive).
+
+19
+00:01:38,256 --> 00:01:39,693
+Thanks for watching.

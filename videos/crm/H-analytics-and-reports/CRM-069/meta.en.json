@@ -1,0 +1,152 @@
+{
+  "id": "CRM-069",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "Analytics and reports"
+  },
+  "order": 1,
+  "language": "en",
+  "summary": "Read the health of every pipeline in one glance, plus the MCP dashboard tool.",
+  "covers": [
+    {
+      "topic": "Lead type tabs",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "Filters",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s05"
+    },
+    {
+      "topic": "The tiles and Refresh",
+      "start": 54.3,
+      "time": "0:54",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: the dashboard",
+      "start": 73.1,
+      "time": "1:13",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 89.73,
+  "title": "Leads Dashboard (1/2): filters and tiles",
+  "description": "The Leads Dashboard shows every lead in the CRM at a glance. Tabs pick a lead type, filters narrow by created date, source, city, owner and priority, and the tiles count total, CRM and WhatsApp leads, open, won, lost, conversion, win rate, average quality score, qualified, unassigned, high priority and overdue follow-ups.",
+  "labels": [
+    "CRM",
+    "Leads Dashboard",
+    "filters",
+    "tiles",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.35,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 20.01,
+      "time": "0:20",
+      "title": "Who uses it"
+    },
+    {
+      "start": 25.25,
+      "time": "0:25",
+      "title": "What you can do"
+    },
+    {
+      "start": 72.83,
+      "time": "1:12",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 83.02,
+      "time": "1:23",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_leads_dashboard",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Give me the leads dashboard for the last 30 days.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-069.en.1080p.mp4",
+    "CRM-069.en.720p.mp4",
+    "CRM-069.en.480p.mp4",
+    "CRM-069.en.360p.mp4",
+    "CRM-069.en.srt",
+    "CRM-069.en.vtt",
+    "CRM-069.en.transcript.txt",
+    "CRM-069.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-069.en.1080p.mp4",
+      "bytes": 15189131
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-069.en.720p.mp4",
+      "bytes": 6720322
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-069.en.480p.mp4",
+      "bytes": 3752694
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-069.en.360p.mp4",
+      "bytes": 2382010
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only: a filter is applied and cleared, nothing is changed. Numbers are the live production numbers on the day of recording. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:17:41.828Z",
+  "playlist_dir": "H-analytics-and-reports"
+}

@@ -1,0 +1,22 @@
+Models for this computer: recommended, installed, licence
+MKT-068 · EN
+
+[0:05] What it is
+Models for this computer lists the video models, what your graphics card can run, and what is already installed.
+
+[0:13] Why it exists
+Why? The right model depends on your graphics memory. A model too big for the card fails or crawls.
+
+[0:22] Who uses it
+You check it on the first run, and again after a new card.
+
+[0:27] What you can do
+Wan 2.2 TI2V 5B is marked Recommended and Installed. Wan 2.1 T2V 1.3B is installed too: the safe choice for 8 GB cards. Each row shows the download size and the clip length.
+Read the licence before you post: Apache 2.0 allows commercial use, LTX-Video has its own licence. A model that is not installed lists each file, the ComfyUI folder it goes in, and a Download button.
+MiniMax H3 makes video with sound, but it is Switched off until a manager turns it on: its licence limits where a post may be seen, and it fills a 16 GB card.
+
+[1:13] Do it with MCP
+With MCP, ask: which video model should this computer use? It reads marketing_video_gen_setup. Measuring the computer and changing a model are writes, and both ask you to confirm.
+
+[1:28] Outro
+Next, Deep Think: strategy, scenes, caption, CTA. Thanks for watching.

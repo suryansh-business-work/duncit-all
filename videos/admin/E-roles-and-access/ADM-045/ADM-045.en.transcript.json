@@ -1,0 +1,56 @@
+{
+  "id": "ADM-045",
+  "lang": "en",
+  "duration": 81.28,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 14.87,
+      "text": "Portal App Settings is a table of every registered portal, website and app. It decides which header buttons each console shows."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.53,
+      "end": 22.44,
+      "text": "Why? One place turns the chat button or the Apps drawer on or off for a whole console."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.11,
+      "end": 25.1,
+      "text": "Super Admins use it."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 25.76,
+      "end": 37.11,
+      "text": "Each row is one portal, with its key, its type and its link. The member app, mWeb, has no console header, so both switches show no console header."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.77,
+      "end": 55.87,
+      "text": "The Chat with a coworker switch shows or hides that button in the portal header. Turning chat off also removes it from the Apps drawer. The App switch shows or hides the Apps drawer. A change applies the next time that console is opened or reloaded."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 56.53,
+      "end": 75,
+      "text": "Do it with MCP. Ask the assistant to turn off the Apps button on one portal. It reads platform portal modes table, and then runs platform set portal app features with a reason. Each switch can be changed on its own, and it changes the header for everyone."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 76.68,
+      "end": 78.25,
+      "text": "Thanks for watching."
+    }
+  ]
+}

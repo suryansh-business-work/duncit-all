@@ -1,0 +1,70 @@
+{
+  "id": "CRM-070",
+  "lang": "hi",
+  "duration": 93.99,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.8,
+      "end": 14.93,
+      "text": "टाइल के नीचे डैशबोर्ड लीड को टाइप, स्टेज, owner और समय के हिसाब से बाँटता है, और एक WhatsApp लीड widget जोड़ता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.58,
+      "end": 20.93,
+      "text": "आप owner और लीड टाइप की तुलना, एक ही पेज पर, बराबरी से करते हैं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.58,
+      "end": 25.63,
+      "text": "मैनेजर, जो हफ़्ते की समीक्षा में टीम को समझाते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.28,
+      "end": 36.4,
+      "text": "Leads added over time में हर हफ़्ते का एक बार है, लीड टाइप के रंग में। Leads by type हर टाइप का हिस्सा दिखाता है, WhatsApp लीड समेत।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.06,
+      "end": 44.72,
+      "text": "Where leads stand हर स्टेज की लीड गिनता है। उसके बगल में priority का बँटवारा और quality score के बैंड।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 45.38,
+      "end": 59.65,
+      "text": "फिर लीड source, टॉप शहर और follow-ups, open लीड की उम्र, कितनों के पास फ़ोन, ईमेल, Instagram या वेबसाइट है, और स्टेज के हिसाब से WhatsApp लीड, कितनों ने जवाब दिया उसके साथ।"
+    },
+    {
+      "id": "s07",
+      "chapter": "do",
+      "start": 60.31,
+      "end": 75.25,
+      "text": "आख़िर में दो टेबल। Leads by type हर टाइप की लीड, open, won, lost, conversion और औसत स्कोर दिखाता है। Leads by owner हर व्यक्ति की लीड, open, won और overdue दिखाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "mcp",
+      "start": 75.91,
+      "end": 86.83,
+      "text": "MCP में पूछिए कि किस owner की सबसे ज़्यादा overdue लीड हैं। crm_crm_leads_dashboard वही टेबल पढ़ता है। यह सिर्फ़ पढ़ता है।"
+    },
+    {
+      "id": "s09",
+      "chapter": "outro",
+      "start": 88.51,
+      "end": 93.09,
+      "text": "अगले वीडियो में CRM Leads Funnel। धन्यवाद।"
+    }
+  ]
+}

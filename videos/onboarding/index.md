@@ -1,18 +1,18 @@
 # ONBOARDING portal: master video index
 
-38 of 95 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+46 of 95 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal basics and MCP track | 5 | 5 |
 | B | Dashboard and profile | 3 | 3 |
-| C | Host onboarding | 4 | 13 |
+| C | Host onboarding | 5 | 13 |
 | D | Venue onboarding | 0 | 10 |
 | E | Brands and club admins | 0 | 8 |
 | F | Meetings | 0 | 10 |
 | G | Internal surveys | 0 | 6 |
-| H | External surveys | 0 | 11 |
-| I | Strategic Onboarding | 5 | 7 |
+| H | External surveys | 5 | 11 |
+| I | Strategic Onboarding | 7 | 7 |
 | J | External Lead Discovery | 8 | 8 |
 | K | Verification, content and settings | 7 | 7 |
 | L | APIs and integrations | 6 | 6 |
@@ -34,6 +34,14 @@
 | ONB-010 | C | Acknowledge a host request | होस्ट अनुरोध को एकनॉलेज करें | 1:28 | 1:32 |
 | ONB-011 | C | Approve or reject a host request | होस्ट अनुरोध को अप्रूव या रिजेक्ट करें | 1:32 | 1:36 |
 | ONB-012 | C | Onboarded hosts table | ऑनबोर्डेड होस्ट्स टेबल | 1:21 | 1:22 |
+| ONB-013 | C | Reviewing a host (1): application, contact and identity | होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान | 1:23 | 1:24 |
+| ONB-062 | H | Share, copy link and duplicate a survey | शेयर, लिंक कॉपी और डुप्लिकेट | 1:03 | 1:08 |
+| ONB-063 | H | Responses table | रिस्पॉन्स टेबल | 1:29 | 1:06 |
+| ONB-064 | H | Response drawer | रिस्पॉन्स ड्रॉअर | 1:14 | 1:15 |
+| ONB-065 | H | Survey insights | सर्वे इनसाइट्स | 1:06 | 1:08 |
+| ONB-066 | H | Close, reopen, back to draft and delete | क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट | 1:10 | 1:13 |
+| ONB-067 | I | Strategic Onboarding: anchors and tabs | स्ट्रैटेजिक ऑनबोर्डिंग: एंकर और टैब | 1:29 | 1:31 |
+| ONB-068 | I | Nearby mapping: centre and radius | नज़दीकी मैपिंग: सेंटर और रेडियस | 1:45 | 1:45 |
 | ONB-069 | I | The map and measuring distance | मैप और दूरी नापना | 1:28 | 1:36 |
 | ONB-070 | I | Matches table and shortlists | मैच टेबल और शॉर्टलिस्ट | 1:35 | 1:47 |
 | ONB-071 | I | The contact drawer | कॉन्टैक्ट ड्रॉअर | 1:33 | 1:36 |
@@ -137,6 +145,54 @@
 | The columns | ONB-012 | 0:23 |
 | Search, sort and the row menu | ONB-012 | 0:40 |
 | MCP: hosts_hosts_table, hosts_hosts | ONB-012 | 1:01 |
+| Open the Review dialog | ONB-013 | 0:05 |
+| Why: every proof in one place | ONB-013 | 0:17 |
+| Who uses it | ONB-013 | 0:24 |
+| Application, contact and identity | ONB-013 | 0:28 |
+| Other ID documents and the address | ONB-013 | 0:41 |
+| MCP: hosts_host, crm_user_survey_responses | ONB-013 | 0:59 |
+| The row menu of a survey | ONB-062 | 0:05 |
+| Why: a link, and no rebuilding | ONB-062 | 0:15 |
+| Who uses it | ONB-062 | 0:20 |
+| Share and Copy link | ONB-062 | 0:23 |
+| Duplicate with a new title | ONB-062 | 0:34 |
+| MCP: onboarding_external_survey, onboarding_duplicate_external_survey | ONB-062 | 0:44 |
+| Open the Responses table | ONB-063 | 0:05 |
+| Why: follow up and see drop-off | ONB-063 | 0:38 |
+| Who uses it | ONB-063 | 0:44 |
+| The columns | ONB-063 | 0:47 |
+| Search, sort and open a row | ONB-063 | 1:02 |
+| MCP: onboarding_external_survey_responses_table | ONB-063 | 1:10 |
+| Open one response | ONB-064 | 0:05 |
+| Why: match the answer to a person | ONB-064 | 0:19 |
+| Who uses it | ONB-064 | 0:25 |
+| Summary, matches, tracking and answers | ONB-064 | 0:28 |
+| Delete with a confirm dialog | ONB-064 | 0:46 |
+| MCP: onboarding_external_survey_response, onboarding_delete_external_survey_response | ONB-064 | 0:54 |
+| Open the Insights page | ONB-065 | 0:05 |
+| Why: which questions lose people | ONB-065 | 0:13 |
+| Who uses it | ONB-065 | 0:18 |
+| Range, funnel tiles and the chart | ONB-065 | 0:21 |
+| Per question cards | ONB-065 | 0:35 |
+| MCP: onboarding_external_survey_insights, onboarding_external_survey | ONB-065 | 0:44 |
+| The status actions in the row menu | ONB-066 | 0:05 |
+| Why: close stops answers, delete removes data | ONB-066 | 0:15 |
+| Who uses it | ONB-066 | 0:23 |
+| Publish, Close, Reopen and Back to draft | ONB-066 | 0:26 |
+| Delete is permanent | ONB-066 | 0:39 |
+| MCP: onboarding_set_external_survey_status, onboarding_delete_external_survey | ONB-066 | 0:51 |
+| What Strategic Onboarding is | ONB-067 | 0:05 |
+| Why: plan clusters, no AI cost | ONB-067 | 0:18 |
+| Who uses it | ONB-067 | 0:26 |
+| Hosts, Venues and Communities tabs | ONB-067 | 0:32 |
+| Columns and the row menu | ONB-067 | 0:45 |
+| MCP: strategic_list_anchors, onboarding_strategic_nearby_anchors_table | ONB-067 | 1:10 |
+| Open an anchor workspace | ONB-068 | 0:05 |
+| Why: the centre is picked, never typed | ONB-068 | 0:28 |
+| Who uses it | ONB-068 | 0:37 |
+| Pick the address | ONB-068 | 0:40 |
+| Radius, look for, and Cancel | ONB-068 | 1:00 |
+| MCP: strategic_resolve_mapping_centre, strategic_find_nearby_records, strategic_refresh_mapping | ONB-068 | 1:20 |
 | The map and the distances | ONB-069 | 0:05 |
 | Why: real travel distance | ONB-069 | 0:22 |
 | Who uses it | ONB-069 | 0:29 |

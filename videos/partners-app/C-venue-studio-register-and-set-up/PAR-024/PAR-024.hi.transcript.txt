@@ -1,0 +1,22 @@
+Venue register 1: details, photos, category, address
+PAR-024 · HI
+
+[0:05] यह क्या है
+यह venue registration form है। बाईं तरफ rail पाँच sections दिखाती है। सबसे पहले Venue Details आता है।
+
+[0:15] यह क्यों है
+यह क्यों ज़रूरी है? ये details आपकी public venue listing बनती हैं जिसे hosts और members देखते हैं।
+
+[0:23] कौन इस्तेमाल करता है
+नए venue owners, या कोई owner जो एक और venue जोड़ रहा है।
+
+[0:28] आप क्या कर सकते हैं
+Venue का नाम और दो हज़ार characters तक का description लिखिए। Media picker से cover image upload कीजिए, gallery images और video या YouTube link जोड़िए।
+Super category, category और sub category चुनिए, और Add category से और जोड़िए। फिर address: line one, country, state, city और locality। Open in Maps pin की जाँच करता है।
+Save and continue इस section को save करके Venue Documents पर ले जाता है। Rail से आप किसी भी section पर वापस आ सकते हैं। हम यहाँ save किए बिना रुकते हैं।
+
+[1:08] MCP से कैसे करें
+पूछिए: Demo Cafe नाम का venue शुरू करो। Assistant venues venue registration config से allowed categories पढ़ता है, फिर venues submit venue step1 चलाता है, एक write। यह हर खाली field आपसे पूछता है और कभी address नहीं बनाता।
+
+[1:27] समापन
+देखने के लिए धन्यवाद।

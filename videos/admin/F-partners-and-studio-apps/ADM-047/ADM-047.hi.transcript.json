@@ -1,0 +1,56 @@
+{
+  "id": "ADM-047",
+  "lang": "hi",
+  "duration": 78.94,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.35,
+      "text": "Studio apps Duncit के partner apps और वे stores दिखाता है जहाँ हर एक live है: Venue, Host, Club Admin, Brand और Gig Jobs।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16,
+      "end": 26.25,
+      "text": "क्यों? आप एक नज़र में देखते हैं कि कौन-सा app किस store पर live है। Store तभी live दिखता है जब वहाँ कोई version आ चुका हो।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.91,
+      "end": 30.07,
+      "text": "Operations और tech team इसे इस्तेमाल करती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 30.73,
+      "end": 43.11,
+      "text": "हर row एक app है: वह studio जिससे जुड़ा है, Google Play status और App Store status। अभी पाँचों Google Play पर live हैं और कोई भी App Store पर अभी live नहीं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 43.77,
+      "end": 59.92,
+      "text": "Store live होने पर उसका status एक link होता है जो store page खोलता है। Studio से filter कीजिए, या Manage builds in Tech खोलिए, जहाँ builds, releases और store listings रहती हैं। हम उस button पर सिर्फ़ माउस रखते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 60.57,
+      "end": 72.67,
+      "text": "MCP से करें। पूछिए कि कौन-से studio apps Google Play और App Store पर live हैं। असिस्टेंट tech studio apps चलाता है। यह सिर्फ़ पढ़ता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 74.34,
+      "end": 76.44,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ADM-050",
+  "lang": "hi",
+  "duration": 71.36,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 12.59,
+      "text": "Category dialog का Media section category की pictures रखता है: gift card की art और एक gallery।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 13.32,
+      "end": 18.54,
+      "text": "क्यों? Gift cards और category page को सही artwork चाहिए।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.2,
+      "end": 22.03,
+      "text": "Catalog admins इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.69,
+      "end": 32.35,
+      "text": "Gift card artwork के दो faces हैं: front image और back image। दोनों खाली छोड़ें तो app generated gradient card ही रखता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 33.01,
+      "end": 48.71,
+      "text": "Gallery box हर line में एक link लेता है, category page की photos और clips के लिए। हम एक example टाइप करते हैं, फिर cancel करते हैं, इसलिए कुछ सेव नहीं होता। असली save के बाद एक toast confirm करता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 49.36,
+      "end": 65.08,
+      "text": "MCP से करें। असिस्टेंट को एक link दीजिए और कहिए कि किसी category की gift card front image वही कर दे। वह pods categories से category खोजता है, और reason के साथ pods update category से सेव करता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 66.76,
+      "end": 68.86,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

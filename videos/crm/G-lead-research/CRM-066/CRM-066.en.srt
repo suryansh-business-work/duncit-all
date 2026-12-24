@@ -1,0 +1,84 @@
+1
+00:00:05,845 --> 00:00:10,300
+Review opens one candidate in a drawer,
+with its score, sources,
+
+2
+00:00:10,320 --> 00:00:12,020
+breakdown and evidence.
+
+3
+00:00:21,063 --> 00:00:24,563
+You trust a score when you can see the
+proof behind it.
+
+4
+00:00:25,283 --> 00:00:29,758
+Sales ops, deciding on one candidate with
+the proof in hand.
+
+5
+00:00:30,558 --> 00:00:35,301
+At the top, the score and qualification,
+then details: location,
+
+6
+00:00:35,321 --> 00:00:39,246
+category, phone, email,
+website and Instagram.
+
+7
+00:00:39,921 --> 00:00:44,046
+Found on lists the pages where it was
+found, each with a link.
+
+8
+00:00:47,158 --> 00:00:51,525
+The score breakdown shows each criterion
+with its points and status:
+
+9
+00:00:51,546 --> 00:00:55,721
+Verified, Partial or Pending,
+and the items inside it.
+
+10
+00:01:02,351 --> 00:01:06,969
+Below, every piece of evidence with its
+source link and who recorded it:
+
+11
+00:01:06,989 --> 00:01:11,151
+the AI assistant, a person,
+or an automatic check.
+
+12
+00:01:11,801 --> 00:01:14,714
+Missing evidence lists what is still
+unproven.
+
+13
+00:01:35,912 --> 00:01:40,012
+With MCP, ask why a candidate scored 85.
+
+14
+00:01:40,675 --> 00:01:45,292
+crm_crm_lead_candidate and
+get_lead_quality_details read the same
+
+15
+00:01:45,312 --> 00:01:46,212
+breakdown.
+
+16
+00:01:46,850 --> 00:01:51,275
+verify_lead_evidence records new proof,
+with a public link.
+
+17
+00:01:53,091 --> 00:01:55,479
+Next, starting a discovery.
+
+18
+00:01:56,166 --> 00:01:57,604
+Thanks for watching.

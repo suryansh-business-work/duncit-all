@@ -1,0 +1,21 @@
+Type, capacity और opening hours
+PAR-028 · HI
+
+[0:05] यह क्या है
+Type, Capacity and Hours बताता है कि यह किस तरह का venue है, हर जगह में कितने लोग आ सकते हैं, और यह कब खुला रहता है।
+
+[0:14] यह क्यों है
+क्यों? Hosts venues को type और size से छाँटते हैं, और आपके समय के बाहर कोई pod book नहीं हो सकता।
+
+[0:23] कौन इस्तेमाल करता है
+Approved venues के owners, setup के समय और जब भी जगह बदले।
+
+[0:29] आप क्या कर सकते हैं
+Venue type चुनिए। Capacity में हर entry बताती है capacity किसके लिए है, जैसे बैठकर या खड़े होकर, और कितने लोग। Add capacity entry एक और जगह जोड़ता है, और total अपने आप गिना जाता है।
+Opening hours में Opens at और Closes at set कीजिए। Weekly off days में वे दिन चुनिए जब आप हमेशा बंद रहते हैं, जैसे Monday। Save सब कुछ रखता है। हम यहाँ save नहीं करते।
+
+[1:00] MCP से कैसे करें
+पूछिए: weekdays पर बंद होने का समय 11 pm कर दो। Assistant venues my venue से venue पढ़ता है, फिर venues update venue setup चलाता है, एक write जिसे reason चाहिए।
+
+[1:15] समापन
+देखने के लिए धन्यवाद।

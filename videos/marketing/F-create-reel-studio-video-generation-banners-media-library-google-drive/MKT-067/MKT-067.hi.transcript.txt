@@ -1,0 +1,22 @@
+अपना computer set up करें: ComfyUI, Node 22, pairing code
+MKT-067 · HI
+
+[0:05] यह क्या है
+यह card वह computer है जो आपके clips बनाता है, bridge नाम के एक छोटे program से Duncit से जुड़ा हुआ।
+
+[0:13] यह क्यों है
+क्यों? Clips आपके अपने hardware पर बनते हैं, इसलिए portal को पता होना चाहिए कि वह computer क्या कर सकता है।
+
+[0:22] कौन इस्तेमाल करता है
+जिसका computer है, वह यह एक बार करता है।
+
+[0:26] आप क्या कर सकते हैं
+Status पढ़िए: graphics card और उसकी free memory, processor, computer memory, compute power, ComfyUI connected है या नहीं, और bridge। यहाँ bridge connected नहीं है, इसलिए generating locked है।
+Set up के लिए: ComfyUI Desktop install करके एक बार खोलें; Node.js 22 या नया install करें; फिर pairing code लें और जो command दिखे उसे उस computer पर चलाएँ, और clips बनते समय window खुली रखें।
+Remove this computer उसे unpair करता है; यह पहले पूछता है। Browser note याद दिलाता है कि generating paired computer पर होता है, browser पर नहीं।
+
+[1:10] MCP से कैसे करें
+MCP से पूछिए: क्या मेरा video computer तैयार है, और क्या कमी है? marketing_video_gen_setup इसे पढ़ता है। Pairing का कोई tool नहीं: code उसी computer पर बैठे व्यक्ति के लिए है। Computer हटाने पर confirm माँगा जाता है।
+
+[1:30] समापन
+अगले वीडियो में इस computer के models: recommended, installed, licence। धन्यवाद।

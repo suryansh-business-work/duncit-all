@@ -1,0 +1,90 @@
+WEBVTT
+
+1
+00:00:05.848 --> 00:00:10.903
+Categories is a tree in three columns:
+Super categories, then Categories,
+
+2
+00:00:10.923 --> 00:00:12.436
+then Sub-categories.
+
+3
+00:00:13.098 --> 00:00:17.086
+Every pod, host and filter in the apps
+uses this tree.
+
+4
+00:00:17.885 --> 00:00:18.785
+Why?
+
+5
+00:00:19.260 --> 00:00:23.273
+One tree keeps the apps,
+the hosts and the badges in step.
+
+6
+00:00:24.075 --> 00:00:26.888
+The catalog and onboarding teams use it.
+
+7
+00:00:27.655 --> 00:00:30.293
+Pick a super category, here For You.
+
+8
+00:00:30.880 --> 00:00:33.555
+The second column shows its categories.
+
+9
+00:00:34.218 --> 00:00:37.968
+An inactive chip means members cannot see
+that category.
+
+10
+00:00:38.763 --> 00:00:42.693
+Pick a category, here Creative,
+and the third column lists its
+
+11
+00:00:42.713 --> 00:00:46.413
+sub-categories: Art, Dance,
+Music and more.
+
+12
+00:00:47.063 --> 00:00:51.805
+Each item has Edit and Delete icons,
+and the New button adds one at the level
+
+13
+00:00:51.826 --> 00:00:52.788
+you are on.
+
+14
+00:00:53.451 --> 00:00:55.113
+We only point at them.
+
+15
+00:00:55.905 --> 00:00:57.130
+Do it with MCP.
+
+16
+00:00:57.355 --> 00:01:02.530
+Ask the assistant to show a super category
+with its categories and sub-categories.
+
+17
+00:01:03.192 --> 00:01:05.242
+It calls pods categories.
+
+18
+00:01:05.905 --> 00:01:09.118
+Create and update category need only a
+reason.
+
+19
+00:01:09.780 --> 00:01:12.630
+Delete category also needs your yes.
+
+20
+00:01:14.441 --> 00:01:15.879
+Thanks for watching.

@@ -1,0 +1,63 @@
+{
+  "id": "ADM-049",
+  "lang": "hi",
+  "duration": 86.65,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.39,
+      "text": "किसी category पर Edit दबाने से उसका dialog खुलता है। पहले sections General और Icon and look हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.05,
+      "end": 20.4,
+      "text": "क्यों? Name, order और look तय करते हैं कि category members को कैसी दिखे।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 21.05,
+      "end": 23.88,
+      "text": "Catalog admins इसे इस्तेमाल करते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 24.54,
+      "end": 30.97,
+      "text": "General में name, sort order, status Active है या नहीं, और एक छोटा description है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 31.62,
+      "end": 41.75,
+      "text": "Icon and look में Material icon चुनिए, या एक image। Image का एक dark mode version हो सकता है, जो dark mode और selected tab में दिखता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 42.41,
+      "end": 60.48,
+      "text": "Colour contrast check बताता है कि हर image उस हर colour theme पर कितनी उभरती है जो members चुन सकते हैं। Icon को कम से कम तीन से एक चाहिए। उसके नीचे Icon layout name के पास width और height तय करता है, mWeb और native app के लिए अलग-अलग।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 61.13,
+      "end": 80.38,
+      "text": "MCP से करें। असिस्टेंट से कहिए कि किसी sub-category का नाम बदले और उसका sort order तय करे। वह उसे खोजने के लिए pods categories पढ़ता है, फिर reason के साथ pods update category चलाता है। सिर्फ़ वही fields बदलते हैं जो आप बताते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 82.05,
+      "end": 84.15,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

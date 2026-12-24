@@ -1,0 +1,22 @@
+Edit on the timeline: scenes, trim, split, motion, transitions
+MKT-061 · EN
+
+[0:05] What it is
+The timeline is the cutting table: scenes in order, then rows for text, overlays and music, with the player above.
+
+[0:14] Why it exists
+Why? It gives you fine control that words alone cannot.
+
+[0:19] Who uses it
+Editors work here.
+
+[0:21] What you can do
+Click a scene to select it. Edit then shows that scene: its footage, length, where it starts in the clip, speed and volume.
+Fit fills the frame or fits the clip inside it. Motion adds a slow zoom or keeps it still, and Arrives with sets the transition, such as a cut.
+The toolbar splits a scene at the playhead, duplicates it, moves it earlier or later, deletes it, and undoes or redoes. Every change is saved at once.
+
+[0:55] Do it with MCP
+With MCP, ask to show the scenes with their lengths: marketing_reel_project reads them. The AI may also write the whole reel itself with marketing_save_reel_spec. Dragging on the timeline has no tool.
+
+[1:12] Outro
+Next, Text, captions, logo, music and the ending. Thanks for watching.

@@ -1,0 +1,17 @@
+होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान
+
+Review dialog में host application की जाँच होती है। इसके पहले हिस्से में host ने क्या भेजा, उनसे कैसे बात करें और वे अपनी पहचान क्या बताते हैं, यह दिखता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:18 यह क्यों है
+0:25 किस काम आता है
+0:29 आप क्या कर सकते हैं
+1:00 MCP से कैसे करें
+1:19 समापन
+
+MCP tools: hosts_host (सिर्फ़ पढ़ना), crm_user_survey_responses (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Open host HOST-DEMO-1 and tell me which identity proofs are missing. Do not show full ID numbers."
+
+#Duncit #Onboarding #hosts #review #identity #KYC

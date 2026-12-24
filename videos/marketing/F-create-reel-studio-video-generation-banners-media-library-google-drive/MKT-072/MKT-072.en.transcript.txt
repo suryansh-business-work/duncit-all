@@ -1,0 +1,21 @@
+Share page, public or private, and video insights
+MKT-072 · EN
+
+[0:05] What it is
+A share page is a watch page for a finished video, with its own link.
+
+[0:10] Why it exists
+Why? You can share a video with partners without uploading it anywhere.
+
+[0:17] Who uses it
+It is for sharing with partners and the team.
+
+[0:20] What you can do
+Create a share, then set it public or private; going public needs a manager's approval. Copy the watch link or the short link, and see each link's stats.
+Insights shows views, watch time, retention and clicks, and you can remove a share. No video exists here yet, so no share page is shown.
+
+[0:43] Do it with MCP
+With MCP, ask how the shared teaser is doing: marketing_video_gen_shares reads the pages with insights. Making a page public reaches people outside, so it asks you to confirm, and so does removing one.
+
+[1:00] Outro
+Next, Banners: make a pod banner and manage it. Thanks for watching.

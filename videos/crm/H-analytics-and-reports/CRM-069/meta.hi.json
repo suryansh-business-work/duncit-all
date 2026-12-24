@@ -1,0 +1,152 @@
+{
+  "id": "CRM-069",
+  "portal": "CRM",
+  "portal_label": "CRM Portal",
+  "playlist": {
+    "letter": "H",
+    "name": "एनालिटिक्स और रिपोर्ट"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "हर पाइपलाइन की हालत एक नज़र में, और MCP डैशबोर्ड tool।",
+  "covers": [
+    {
+      "topic": "लीड टाइप टैब",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s04"
+    },
+    {
+      "topic": "फ़िल्टर",
+      "start": 37.2,
+      "time": "0:37",
+      "seg": "s05"
+    },
+    {
+      "topic": "टाइल और Refresh",
+      "start": 55.4,
+      "time": "0:55",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: डैशबोर्ड",
+      "start": 74.1,
+      "time": "1:14",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 90.27,
+  "title": "लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल",
+  "description": "Leads Dashboard CRM की हर लीड एक नज़र में दिखाता है। टैब लीड टाइप चुनते हैं, फ़िल्टर बनने की तारीख़, source, शहर, owner और priority से छाँटते हैं, और टाइल कुल, CRM और WhatsApp लीड, open, won, lost, conversion, win rate, औसत quality score, qualified, unassigned, high priority और overdue follow-ups गिनती हैं।",
+  "labels": [
+    "CRM",
+    "Leads Dashboard",
+    "filters",
+    "tiles",
+    "MCP"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.58,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 20.04,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 25.95,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 73.81,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 83.83,
+      "time": "1:23",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "crm_crm_leads_dashboard",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Give me the leads dashboard for the last 30 days.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "CRM-069.hi.1080p.mp4",
+    "CRM-069.hi.720p.mp4",
+    "CRM-069.hi.480p.mp4",
+    "CRM-069.hi.360p.mp4",
+    "CRM-069.hi.srt",
+    "CRM-069.hi.vtt",
+    "CRM-069.hi.transcript.txt",
+    "CRM-069.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "CRM-069.hi.1080p.mp4",
+      "bytes": 14981512
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "CRM-069.hi.720p.mp4",
+      "bytes": 6669617
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "CRM-069.hi.480p.mp4",
+      "bytes": 3734523
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "CRM-069.hi.360p.mp4",
+      "bytes": 2369115
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {
+      "ReportCrmVoipStatus": 6
+    },
+    "step_warnings": []
+  },
+  "notes": [
+    "Recorded on the live production portal, read-only: a filter is applied and cleared, nothing is changed. Numbers are the live production numbers on the day of recording. MCP tool names were checked against the live tool list."
+  ],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T05:17:51.577Z",
+  "playlist_dir": "H-analytics-and-reports"
+}

@@ -1,0 +1,21 @@
+Approvals inbox: review and decide
+ADM-044 · EN
+
+[0:05] What it is
+The Approvals page is the inbox of every request that waits for an admin decision, from across the portals.
+
+[0:13] Why it exists
+Why? One queue is easier than mail threads, and every decision is on record.
+
+[0:20] Who uses it
+Admins who approve requests use it.
+
+[0:24] What you can do
+Switch between Pending, Approved, Denied and All. The columns show the subject, the kind of request, the portal it came from, who asked, when, and the status.
+Open a pending row to review it. Approve carries out the request. Deny needs a reason, which the person who asked can read. Nothing is waiting right now, so the table says so.
+
+[0:56] Do it with MCP
+Do it with MCP. Ask for pending approvals older than three days, oldest first. The assistant reads users approval requests table. To decide, it uses users approve request or users deny request, and both wait for your yes.
+
+[1:15] Outro
+Thanks for watching.

@@ -1,0 +1,56 @@
+{
+  "id": "MKT-060",
+  "lang": "hi",
+  "duration": 74.65,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 6.5,
+      "end": 11.71,
+      "text": "ये finishing touches हैं: एक आवाज़, subtitles और अतिरिक्त footage।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 12.37,
+      "end": 21.85,
+      "text": "क्यों? ज़्यादातर लोग बिना sound के देखते हैं, इसलिए subtitles ज़रूरी हैं, और जब सुनते हैं तो आवाज़ कहानी बताती है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.5,
+      "end": 25.52,
+      "text": "Export से पहले हर reel को ये मिलते हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.19,
+      "end": 35.13,
+      "text": "Voice tab में लिखिए क्या बोला जाए, voice और language चुनिए, और Generate voiceover: server इसे बोलकर sound reel में जोड़ देता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 35.78,
+      "end": 46.13,
+      "text": "Stock tab footage के लिए stock videos और photos search करता है। ऊपर Captions आवाज़ से subtitles बनाता है और तय करता है कि वे कैसे दिखें।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 46.8,
+      "end": 63.97,
+      "text": "MCP से script से English voiceover, फिर subtitles माँगिए। marketing_generate_reel_voiceover और marketing_generate_reel_subtitles Duncit की AI key पर चलते हैं, इसलिए confirm माँगते हैं; marketing_add_reel_stock_assets stock clips जोड़ता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 65.63,
+      "end": 73.75,
+      "text": "अगले वीडियो में Timeline edit: scenes, trim, split, motion, transitions। धन्यवाद।"
+    }
+  ]
+}

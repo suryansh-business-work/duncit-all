@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:05.848 --> 00:00:11.216
+The Leads Dashboard shows every lead in
+the CRM at a glance: how many,
+
+2
+00:00:11.236 --> 00:00:14.910
+where they come from, where they stand and
+who works on them.
+
+3
+00:00:15.692 --> 00:00:19.542
+Managers see the health of every pipeline
+in one glance.
+
+4
+00:00:20.348 --> 00:00:24.786
+Managers checking open,
+won, lost and overdue each morning.
+
+5
+00:00:25.586 --> 00:00:28.936
+The tabs pick a lead type,
+or all of them together.
+
+6
+00:00:29.611 --> 00:00:32.961
+Here, venue leads only,
+then back to all.
+
+7
+00:00:36.581 --> 00:00:41.111
+Filter by created dates,
+lead source, city, who it is assigned to
+
+8
+00:00:41.131 --> 00:00:43.219
+and priority, then Apply.
+
+9
+00:00:43.893 --> 00:00:46.631
+Clear filters goes back to everything.
+
+10
+00:00:54.379 --> 00:00:58.704
+The tiles: total leads adds every type and
+the WhatsApp leads.
+
+11
+00:00:59.367 --> 00:01:05.097
+Then open, won, lost, conversion and win
+rate, the average quality score,
+
+12
+00:01:05.117 --> 00:01:09.592
+qualified, unassigned, high priority and
+overdue follow-ups.
+
+13
+00:01:10.267 --> 00:01:12.367
+Refresh reloads the numbers.
+
+14
+00:01:13.168 --> 00:01:19.593
+With MCP, crm_crm_leads_dashboard returns
+the same numbers for the same filters.
+
+15
+00:01:20.256 --> 00:01:21.556
+It only reads.
+
+16
+00:01:23.362 --> 00:01:26.612
+Next, the charts and tables of the
+dashboard.
+
+17
+00:01:27.287 --> 00:01:28.725
+Thanks for watching.

@@ -1,0 +1,17 @@
+Venue register 4: review, submit, resubmit
+
+Review and Submit section, Submit for review, status chip और under-review, approved और notes के साथ rejected स्थितियाँ, और ठीक करके resubmit करना।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:20 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+0:59 MCP से कैसे करें
+1:13 समापन
+
+MCP tools: venues_submit_venue_final (बदलाव), venues_my_venue (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Submit my draft venue for review."
+
+#Duncit #PartnersApp #VenueStudio #registervenue #submit #review

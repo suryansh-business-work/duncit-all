@@ -1,0 +1,1031 @@
+{
+ "portal": "admin",
+ "playlist": {
+  "letter": "G",
+  "name": "Catalog and locations"
+ },
+ "videos": [
+  {
+   "id": "ADM-048",
+   "playlist": "G",
+   "order": 1,
+   "path": "G-catalog-and-locations/ADM-048",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Categories: the three-column tree",
+    "hi": "Categories: तीन-कॉलम ट्री"
+   },
+   "duration_seconds": {
+    "en": 79,
+    "hi": 85.23
+   },
+   "summary": {
+    "en": "The Super category, Category and Sub-category tree that every pod, host and filter uses. You see the three columns, drill into a category, and the edit and delete icons (pointed at, never pressed).",
+    "hi": "Super category, Category और Sub-category का tree जो हर pod, host और filter इस्तेमाल करता है। आप तीन columns देखेंगे, एक category में drill करेंगे, और edit तथा delete icons (दिखाए जाते हैं, दबाए कभी नहीं)।"
+   },
+   "tags": [
+    "Admin",
+    "categories",
+    "catalog",
+    "tree"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_categories",
+     "mode": "R"
+    },
+    {
+     "name": "pods_create_category",
+     "mode": "W"
+    },
+    {
+     "name": "pods_update_category",
+     "mode": "W"
+    },
+    {
+     "name": "pods_delete_category",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.55,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.73,
+      "time": "0:23",
+      "title": "Who uses it"
+     },
+     {
+      "start": 27.32,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 55.56,
+      "time": "0:55",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 74.1,
+      "time": "1:14",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.76,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 24.11,
+      "time": "0:24",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 28.21,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 59.43,
+      "time": "0:59",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 80.34,
+      "time": "1:20",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The category tree",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one tree for everything",
+      "start": 17.8,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pick a super category",
+      "start": 27.6,
+      "time": "0:27",
+      "seg": "s04"
+     },
+     {
+      "topic": "Drill into a category",
+      "start": 38.7,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_categories, pods_create_category, pods_update_category, pods_delete_category",
+      "start": 55.9,
+      "time": "0:55",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The category tree",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: one tree for everything",
+      "start": 18.1,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.4,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pick a super category",
+      "start": 28.5,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Drill into a category",
+      "start": 40.7,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_categories, pods_create_category, pods_update_category, pods_delete_category",
+      "start": 59.7,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-049",
+   "playlist": "G",
+   "order": 2,
+   "path": "G-catalog-and-locations/ADM-049",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Category dialog: general, icons and layout",
+    "hi": "Category डायलॉग: जनरल, आइकन और लेआउट"
+   },
+   "duration_seconds": {
+    "en": 81.3,
+    "hi": 86.63
+   },
+   "summary": {
+    "en": "The first two sections of a category: the basics and how the category looks in the apps. You see the Edit Category dialog, the icon choices, the colour contrast check and the icon layout (closed without saving).",
+    "hi": "Category के पहले दो sections: basics और apps में category कैसी दिखती है। आप Edit Category dialog, icon के विकल्प, colour contrast check और icon layout देखेंगे (बिना सेव किए बंद)।"
+   },
+   "tags": [
+    "Admin",
+    "categories",
+    "dialog",
+    "icons",
+    "layout"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_categories",
+     "mode": "R"
+    },
+    {
+     "name": "pods_update_category",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.49,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.59,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.35,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.32,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 76.39,
+      "time": "1:16",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.75,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.75,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 24.24,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 60.83,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 81.75,
+      "time": "1:21",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The category dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: name, order and look",
+      "start": 13.8,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.9,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "General: name, order, status",
+      "start": 23.7,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Icon: Material or image",
+      "start": 30.9,
+      "time": "0:30",
+      "seg": "s05"
+     },
+     {
+      "topic": "Contrast check and icon layout",
+      "start": 40.9,
+      "time": "0:40",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: pods_categories, pods_update_category",
+      "start": 59.6,
+      "time": "0:59",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The category dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: name, order and look",
+      "start": 14.1,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 21,
+      "time": "0:21",
+      "seg": "s03"
+     },
+     {
+      "topic": "General: name, order, status",
+      "start": 24.5,
+      "time": "0:24",
+      "seg": "s04"
+     },
+     {
+      "topic": "Icon: Material or image",
+      "start": 31.6,
+      "time": "0:31",
+      "seg": "s05"
+     },
+     {
+      "topic": "Contrast check and icon layout",
+      "start": 42.4,
+      "time": "0:42",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: pods_categories, pods_update_category",
+      "start": 61.1,
+      "time": "1:01",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ADM-050",
+   "playlist": "G",
+   "order": 3,
+   "path": "G-catalog-and-locations/ADM-050",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Category dialog: media, gift card art and gallery",
+    "hi": "Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी"
+   },
+   "duration_seconds": {
+    "en": 68.73,
+    "hi": 71.37
+   },
+   "summary": {
+    "en": "The pictures that belong to a category. You see the gift card front and back images and the gallery box with one link per line (an example is typed, then the dialog is cancelled).",
+    "hi": "Category से जुड़ी pictures। आप gift card की front और back images और gallery box देखेंगे, जिसमें हर line में एक link होता है (एक example टाइप किया जाता है, फिर dialog cancel होता है)।"
+   },
+   "tags": [
+    "Admin",
+    "categories",
+    "dialog",
+    "media",
+    "gift card"
+   ],
+   "mcp_tools": [
+    {
+     "name": "pods_categories",
+     "mode": "R"
+    },
+    {
+     "name": "pods_update_category",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.84,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.59,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.34,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 48.32,
+      "time": "0:48",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 63.83,
+      "time": "1:03",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.02,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 18.9,
+      "time": "0:18",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 22.39,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 49.06,
+      "time": "0:49",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 66.46,
+      "time": "1:06",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Category media",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: right artwork",
+      "start": 14.1,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.9,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Gift card front and back",
+      "start": 22.6,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Gallery links",
+      "start": 33.2,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_categories, pods_update_category",
+      "start": 48.6,
+      "time": "0:48",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Category media",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: right artwork",
+      "start": 13.3,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 19.2,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Gift card front and back",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Gallery links",
+      "start": 33,
+      "time": "0:33",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: pods_categories, pods_update_category",
+      "start": 49.4,
+      "time": "0:49",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  }
+ ],
+ "topics": [
+  {
+   "topic": "The category tree",
+   "language": "en",
+   "video": "ADM-048",
+   "title": "Categories: the three-column tree",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: one tree for everything",
+   "language": "en",
+   "video": "ADM-048",
+   "title": "Categories: the three-column tree",
+   "start": 17.8,
+   "time": "0:17",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-048",
+   "title": "Categories: the three-column tree",
+   "start": 24,
+   "time": "0:24",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Pick a super category",
+   "language": "en",
+   "video": "ADM-048",
+   "title": "Categories: the three-column tree",
+   "start": 27.6,
+   "time": "0:27",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Drill into a category",
+   "language": "en",
+   "video": "ADM-048",
+   "title": "Categories: the three-column tree",
+   "start": 38.7,
+   "time": "0:38",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_create_category, pods_update_category, pods_delete_category",
+   "language": "en",
+   "video": "ADM-048",
+   "title": "Categories: the three-column tree",
+   "start": 55.9,
+   "time": "0:55",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The category tree",
+   "language": "hi",
+   "video": "ADM-048",
+   "title": "Categories: तीन-कॉलम ट्री",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: one tree for everything",
+   "language": "hi",
+   "video": "ADM-048",
+   "title": "Categories: तीन-कॉलम ट्री",
+   "start": 18.1,
+   "time": "0:18",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-048",
+   "title": "Categories: तीन-कॉलम ट्री",
+   "start": 24.4,
+   "time": "0:24",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Pick a super category",
+   "language": "hi",
+   "video": "ADM-048",
+   "title": "Categories: तीन-कॉलम ट्री",
+   "start": 28.5,
+   "time": "0:28",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Drill into a category",
+   "language": "hi",
+   "video": "ADM-048",
+   "title": "Categories: तीन-कॉलम ट्री",
+   "start": 40.7,
+   "time": "0:40",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_create_category, pods_update_category, pods_delete_category",
+   "language": "hi",
+   "video": "ADM-048",
+   "title": "Categories: तीन-कॉलम ट्री",
+   "start": 59.7,
+   "time": "0:59",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The category dialog",
+   "language": "en",
+   "video": "ADM-049",
+   "title": "Category dialog: general, icons and layout",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: name, order and look",
+   "language": "en",
+   "video": "ADM-049",
+   "title": "Category dialog: general, icons and layout",
+   "start": 13.8,
+   "time": "0:13",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-049",
+   "title": "Category dialog: general, icons and layout",
+   "start": 20.9,
+   "time": "0:20",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "General: name, order, status",
+   "language": "en",
+   "video": "ADM-049",
+   "title": "Category dialog: general, icons and layout",
+   "start": 23.7,
+   "time": "0:23",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Icon: Material or image",
+   "language": "en",
+   "video": "ADM-049",
+   "title": "Category dialog: general, icons and layout",
+   "start": 30.9,
+   "time": "0:30",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Contrast check and icon layout",
+   "language": "en",
+   "video": "ADM-049",
+   "title": "Category dialog: general, icons and layout",
+   "start": 40.9,
+   "time": "0:40",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_update_category",
+   "language": "en",
+   "video": "ADM-049",
+   "title": "Category dialog: general, icons and layout",
+   "start": 59.6,
+   "time": "0:59",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "The category dialog",
+   "language": "hi",
+   "video": "ADM-049",
+   "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: name, order and look",
+   "language": "hi",
+   "video": "ADM-049",
+   "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+   "start": 14.1,
+   "time": "0:14",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-049",
+   "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+   "start": 21,
+   "time": "0:21",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "General: name, order, status",
+   "language": "hi",
+   "video": "ADM-049",
+   "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+   "start": 24.5,
+   "time": "0:24",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Icon: Material or image",
+   "language": "hi",
+   "video": "ADM-049",
+   "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+   "start": 31.6,
+   "time": "0:31",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Contrast check and icon layout",
+   "language": "hi",
+   "video": "ADM-049",
+   "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+   "start": 42.4,
+   "time": "0:42",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_update_category",
+   "language": "hi",
+   "video": "ADM-049",
+   "title": "Category डायलॉग: जनरल, आइकन और लेआउट",
+   "start": 61.1,
+   "time": "1:01",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Category media",
+   "language": "en",
+   "video": "ADM-050",
+   "title": "Category dialog: media, gift card art and gallery",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: right artwork",
+   "language": "en",
+   "video": "ADM-050",
+   "title": "Category dialog: media, gift card art and gallery",
+   "start": 14.1,
+   "time": "0:14",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ADM-050",
+   "title": "Category dialog: media, gift card art and gallery",
+   "start": 19.9,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Gift card front and back",
+   "language": "en",
+   "video": "ADM-050",
+   "title": "Category dialog: media, gift card art and gallery",
+   "start": 22.6,
+   "time": "0:22",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Gallery links",
+   "language": "en",
+   "video": "ADM-050",
+   "title": "Category dialog: media, gift card art and gallery",
+   "start": 33.2,
+   "time": "0:33",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_update_category",
+   "language": "en",
+   "video": "ADM-050",
+   "title": "Category dialog: media, gift card art and gallery",
+   "start": 48.6,
+   "time": "0:48",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Category media",
+   "language": "hi",
+   "video": "ADM-050",
+   "title": "Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Why: right artwork",
+   "language": "hi",
+   "video": "ADM-050",
+   "title": "Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी",
+   "start": 13.3,
+   "time": "0:13",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ADM-050",
+   "title": "Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी",
+   "start": 19.2,
+   "time": "0:19",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Gift card front and back",
+   "language": "hi",
+   "video": "ADM-050",
+   "title": "Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी",
+   "start": 22.7,
+   "time": "0:22",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "Gallery links",
+   "language": "hi",
+   "video": "ADM-050",
+   "title": "Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी",
+   "start": 33,
+   "time": "0:33",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  },
+  {
+   "topic": "MCP: pods_categories, pods_update_category",
+   "language": "hi",
+   "video": "ADM-050",
+   "title": "Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी",
+   "start": 49.4,
+   "time": "0:49",
+   "playlist": "G",
+   "playlist_name": "Catalog and locations"
+  }
+ ]
+}

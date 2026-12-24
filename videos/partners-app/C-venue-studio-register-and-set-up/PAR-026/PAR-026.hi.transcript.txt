@@ -1,0 +1,21 @@
+Venue register 3: owner details और payout method
+PAR-026 · HI
+
+[0:05] यह क्या है
+Step तीन Owner Details है, और step चार Payout method। साथ में ये बताते हैं कि venue किसका है और उसका पैसा कहाँ जाता है।
+
+[0:15] यह क्यों है
+क्यों? Slot requests सही व्यक्ति तक और payouts सही account तक पहुँचने चाहिए।
+
+[0:22] कौन इस्तेमाल करता है
+नए owners इसे एक बार भरते हैं।
+
+[0:26] आप क्या कर सकते हैं
+Owner Details में owner का नाम, email, phone, date of birth और address पूछा जाता है। यही slot requests का contact है।
+Payout method में venue payouts के लिए bank account या UPI चुनते हैं। Venue approve होने के बाद यह lock हो जाता है, और बदलाव Duncit के ज़रिए होते हैं ताकि कोई आपका पैसा दूसरी तरफ न मोड़ सके।
+
+[0:51] MCP से कैसे करें
+पूछिए: मेरे draft venue पर owner contact save करो। Assistant venues submit venue step3 चलाता है, एक write जिसे reason चाहिए। Bank और UPI details सिर्फ़ console में लिखी जाती हैं, chat में कभी नहीं।
+
+[1:09] समापन
+देखने के लिए धन्यवाद।

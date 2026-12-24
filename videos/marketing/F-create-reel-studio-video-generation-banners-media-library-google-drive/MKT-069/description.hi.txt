@@ -1,0 +1,17 @@
+Deep Think: strategy, scenes, caption, CTA
+
+Video Generation › Deep Think: कोई clip बनने से पहले AI video plan करता है: strategy और score, scenes, caption, call to action और pacing, और आप scenes edit कर सकते हैं। Guide पर समझाया गया है, क्योंकि production पर अभी कोई video project नहीं है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:25 आप क्या कर सकते हैं
+0:47 MCP से कैसे करें
+1:07 समापन
+
+MCP tools: marketing_plan_video_gen (बदलाव), marketing_video_gen_project (सिर्फ़ पढ़ना), marketing_save_video_gen_scenes (बदलाव)
+सैंपल प्रॉम्प्ट: "Plan the Diwali teaser video with Deep Think."
+
+#Duncit #Marketing #deepthink #videoplan #scenes #caption

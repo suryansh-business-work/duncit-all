@@ -1,0 +1,56 @@
+{
+  "id": "ONB-063",
+  "lang": "en",
+  "duration": 89.33,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 10.61,
+      "text": "The Responses table lists everyone who started or finished one survey."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 38.76,
+      "end": 43.67,
+      "text": "Staff follow up with completed respondents and see where people drop off."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 44.32,
+      "end": 46.58,
+      "text": "Onboarding and marketing staff."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 47.23,
+      "end": 61.98,
+      "text": "The columns show when it started, the status In progress or Completed, the progress, the name and email, whether the email is verified, matched leads, the time taken, when it was completed, the device and the UTM source."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 62.64,
+      "end": 69.97,
+      "text": "Search and sort narrow the table, and a click on a row opens the response drawer, which the next video shows."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 70.63,
+      "end": 83.06,
+      "text": "Ask how many responses a survey has and how many are completed and verified. The assistant reads them with onboarding external survey responses table, which only reads."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 84.73,
+      "end": 86.3,
+      "text": "Thanks for watching."
+    }
+  ]
+}

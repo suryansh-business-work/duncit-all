@@ -1,0 +1,75 @@
+WEBVTT
+
+1
+00:00:05.852 --> 00:00:09.076
+Reel settings पूरे reel का look control
+करती हैं।
+
+2
+00:00:09.784 --> 00:00:10.684
+क्यों?
+
+3
+00:00:11.111 --> 00:00:15.918
+हर reel brand के मुताबिक रहता है:
+वही रंग, logo और ending।
+
+4
+00:00:16.712 --> 00:00:19.519
+यह export से पहले का polish step है।
+
+5
+00:00:20.247 --> 00:00:26.338
+Frame चुनिए, जैसे Portrait 9 by 16,
+caption style, plain, pill या word by
+
+6
+00:00:26.358 --> 00:00:29.591
+word, और pills व highlights के लिए brand
+colour।
+
+7
+00:00:30.383 --> 00:00:35.490
+नीचे: watermark, name strips जो एक तरफ़
+text की line दिखाते हैं,
+
+8
+00:00:35.510 --> 00:00:39.912
+और closing card headline,
+button, address और logo के साथ।
+
+9
+00:00:40.712 --> 00:00:45.495
+Timeline पर Add text screen पर style और
+animation के साथ शब्द रखता है,
+
+10
+00:00:45.515 --> 00:00:48.704
+और Music reel के नीचे एक track बिछाता है।
+
+11
+00:00:49.420 --> 00:00:54.574
+MCP से कहिए: closing card में Duncit logo
+और pill captions लगाओ।
+
+12
+00:00:55.169 --> 00:01:00.253
+marketing_save_reel_spec इसे save करता है,
+और marketing_set_reel_cover cover picture
+
+13
+00:01:00.273 --> 00:01:01.425
+set करता है।
+
+14
+00:01:03.151 --> 00:01:08.316
+अगले वीडियो में Sources panel:
+Drive, Library, Stock, Pixabay,
+
+15
+00:01:08.336 --> 00:01:10.562
+Music, Upload, Voice।
+
+16
+00:01:11.157 --> 00:01:12.317
+धन्यवाद।

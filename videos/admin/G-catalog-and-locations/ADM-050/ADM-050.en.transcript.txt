@@ -1,0 +1,21 @@
+Category dialog: media, gift card art and gallery
+ADM-050 · EN
+
+[0:05] What it is
+The Media section of the category dialog holds the pictures that belong to a category: the gift card art and a gallery.
+
+[0:13] Why it exists
+Why? Gift cards and the category page need the right artwork.
+
+[0:19] Who uses it
+Catalog admins use it.
+
+[0:22] What you can do
+Gift card artwork has two faces: a front image and a back image. Leave both empty and the app keeps the generated gradient card.
+The gallery box takes one link per line, for the photos and clips on the category page. We type an example, and then cancel, so nothing is saved. After a real save, a toast confirms it.
+
+[0:48] Do it with MCP
+Do it with MCP. Give the assistant a link and ask it to set the gift card front image of a category. It finds the category with pods categories, and saves it with pods update category and a reason.
+
+[1:03] Outro
+Thanks for watching.

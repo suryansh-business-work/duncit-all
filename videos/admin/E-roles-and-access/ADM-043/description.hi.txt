@@ -1,0 +1,17 @@
+Portal Access: Jump-to-portal रिक्वेस्ट Approve या Deny करें
+
+उन staff का inbox जो दूसरा console खोलने की request करते हैं। आप Pending, Approved, Denied और All views और table columns देखेंगे। Approve और Deny समझाए जाते हैं, दबाए कभी नहीं।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:12 यह क्यों है
+0:19 कौन इस्तेमाल करता है
+0:23 आप क्या कर सकते हैं
+0:54 MCP से कैसे करें
+1:16 समापन
+
+MCP tools: users_approval_requests_table (सिर्फ़ पढ़ना), users_approve_request (बदलाव), users_deny_request (बदलाव)
+सैंपल प्रॉम्प्ट: "Show pending portal access requests and tell me who asked for what."
+
+#Duncit #Admin #portalaccess #approvals #jumptoportal

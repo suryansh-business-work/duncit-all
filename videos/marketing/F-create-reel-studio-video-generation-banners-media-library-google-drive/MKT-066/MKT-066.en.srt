@@ -1,0 +1,102 @@
+1
+00:00:05,851 --> 00:00:11,006
+Video Generation plans a marketing video
+and renders its clips on your own graphics
+
+2
+00:00:11,026 --> 00:00:12,826
+card, through ComfyUI.
+
+3
+00:00:13,626 --> 00:00:14,526
+Why?
+
+4
+00:00:15,001 --> 00:00:18,781
+Clips are rendered on the computer you
+pair, never in the cloud,
+
+5
+00:00:18,801 --> 00:00:20,989
+so there is no cloud video bill.
+
+6
+00:00:21,786 --> 00:00:26,286
+It is for marketers who have a computer
+with an NVIDIA graphics card.
+
+7
+00:00:27,090 --> 00:00:31,420
+The guide has four steps:
+pair the computer ComfyUI runs on;
+
+8
+00:00:31,440 --> 00:00:35,945
+describe the video and let Deep Think plan
+the scenes; generate drafts,
+
+9
+00:00:35,965 --> 00:00:40,740
+then final clips of the scenes you like;
+and edit, export and share.
+
+10
+00:00:41,542 --> 00:00:43,555
+Below is the paired computer.
+
+11
+00:00:44,217 --> 00:00:48,622
+Here it says Generating is locked:
+the bridge on that computer is not
+
+12
+00:00:48,642 --> 00:00:51,867
+running, so start it again before you
+generate.
+
+13
+00:00:52,671 --> 00:00:56,776
+New video asks for the idea,
+the audience, the platform,
+
+14
+00:00:56,796 --> 00:01:00,634
+such as Reels, Shorts or LinkedIn,
+and the aspect.
+
+15
+00:01:01,309 --> 00:01:05,509
+Your videos then appear in the table with
+their scenes and prompt score;
+
+16
+00:01:05,546 --> 00:01:07,009
+none exist yet.
+
+17
+00:01:07,803 --> 00:01:13,203
+With MCP, ask: can I generate a video now,
+and if not, why?
+
+18
+00:01:13,866 --> 00:01:17,633
+The assistant reads
+marketing_video_gen_setup and the projects
+
+19
+00:01:17,653 --> 00:01:18,553
+list.
+
+20
+00:01:18,978 --> 00:01:23,390
+Creating a video is a write,
+and deleting one asks you to confirm.
+
+21
+00:01:25,201 --> 00:01:30,614
+Next, Set up your computer:
+ComfyUI, Node 22, pairing code.
+
+22
+00:01:31,289 --> 00:01:32,726
+Thanks for watching.

@@ -1,0 +1,63 @@
+{
+  "id": "MKT-075",
+  "lang": "en",
+  "duration": 92.69,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.85,
+      "text": "Folders organise the library, and each file is kept in a store: ImageKit, the Duncit server, or Google Drive."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.51,
+      "end": 24.2,
+      "text": "Why? Small pictures fit ImageKit, large videos are better on the Duncit server, and raw footage often already lives on Drive."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.86,
+      "end": 27.04,
+      "text": "Admins set the folders up."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 27.69,
+      "end": 37.11,
+      "text": "Kept on filters the library by store, or shows every store at once. The table's Kept on column says where each file is."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 37.77,
+      "end": 58.34,
+      "text": "New folder asks for a name of up to 60 characters and what it is: a library folder that holds files you add, or a Google Drive folder. Keep it on sets where its files are kept. We make an empty library folder called Demo folder for the tutorial video, and it appears in the folder bar."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 58.99,
+      "end": 68.34,
+      "text": "Open a folder from the bar to work inside it, move files between folders, or rename and delete a folder; deleting asks you first."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 69,
+      "end": 84.05,
+      "text": "With MCP, say: make a folder called Diwali 2026 and move our logos into it. marketing_create_media_folder and marketing_move_media_assets do it; deleting a folder asks you to confirm."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 85.73,
+      "end": 91.79,
+      "text": "Next, Google Drive: browse, search and share. Thanks for watching."
+    }
+  ]
+}

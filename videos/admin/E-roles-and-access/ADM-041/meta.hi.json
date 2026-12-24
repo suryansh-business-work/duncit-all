@@ -1,0 +1,179 @@
+{
+  "id": "ADM-041",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "रोल्स और एक्सेस"
+  },
+  "order": 1,
+  "language": "hi",
+  "summary": "Duncit के हर role की list, system और custom। आप key, name, portal और type वाली table देखेंगे, और New Role dialog (एक example भरकर cancel किया, सेव कभी नहीं)।",
+  "covers": [
+    {
+      "topic": "The roles table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: roles decide portal access",
+      "start": 13.3,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 21.6,
+      "time": "0:21",
+      "seg": "s03"
+    },
+    {
+      "topic": "Key, name, portal and type",
+      "start": 25.1,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "New Role dialog, cancelled",
+      "start": 37.6,
+      "time": "0:37",
+      "seg": "s05"
+    },
+    {
+      "topic": "Edit and delete",
+      "start": 55.6,
+      "time": "0:55",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: users_roles_table, users_create_role, users_update_role, users_delete_role",
+      "start": 71.3,
+      "time": "1:11",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 100.53,
+  "title": "Roles टेबल: रोल बनाएँ, एडिट और डिलीट करें",
+  "description": "Duncit के हर role की list, system और custom। आप key, name, portal और type वाली table देखेंगे, और New Role dialog (एक example भरकर cancel किया, सेव कभी नहीं)।",
+  "labels": [
+    "Admin",
+    "roles",
+    "access",
+    "rbac"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 13.04,
+      "time": "0:13",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 21.34,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 24.76,
+      "time": "0:24",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 70.95,
+      "time": "1:10",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 95.63,
+      "time": "1:35",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_roles_table",
+      "mode": "R"
+    },
+    {
+      "name": "users_create_role",
+      "mode": "W"
+    },
+    {
+      "name": "users_update_role",
+      "mode": "W"
+    },
+    {
+      "name": "users_delete_role",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Create a custom role 'REGIONAL_REVIEWER' for the Admin portal, description 'Reviews city data'.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-041.hi.1080p.mp4",
+    "ADM-041.hi.720p.mp4",
+    "ADM-041.hi.480p.mp4",
+    "ADM-041.hi.360p.mp4",
+    "ADM-041.hi.srt",
+    "ADM-041.hi.vtt",
+    "ADM-041.hi.transcript.txt",
+    "ADM-041.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-041.hi.1080p.mp4",
+      "bytes": 12861863
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-041.hi.720p.mp4",
+      "bytes": 6166005
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-041.hi.480p.mp4",
+      "bytes": 3504147
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-041.hi.360p.mp4",
+      "bytes": 2261694
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:27:17.346Z",
+  "playlist_dir": "E-roles-and-access",
+  "needs_decision": "The New Role dialog is filled with an example and cancelled, so no role is created. Delete all matching rows is never pressed. Editing and deleting a role are explained on screen and on the MCP card, and are not done on production."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-066",
+  "lang": "hi",
+  "duration": 73.88,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.6,
+      "text": "Survey Publish, Close, Reopen और Back to draft से गुज़रता है, और उसे delete भी किया जा सकता है। ये actions row menu में हैं।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 16.26,
+      "end": 23.09,
+      "text": "Closed survey जवाब लेना बंद कर देता है। Delete survey को उसके data के साथ हटा देता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.74,
+      "end": 26.04,
+      "text": "Onboarding और marketing staff।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.69,
+      "end": 40.72,
+      "text": "Draft को publish किया जा सकता है। Published survey को close किया जा सकता है, जो confirm माँगता है। Closed survey दोबारा खोला जा सकता है, और published को वापस draft किया जा सकता है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 41.37,
+      "end": 54,
+      "text": "Delete भी confirm माँगता है, और उसे वापस नहीं किया जा सकता। मैं यहाँ सिर्फ़ menu खोलता हूँ, क्योंकि इनमें से हर एक बदलता है कि असली visitors क्या जवाब दे सकते हैं।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 54.65,
+      "end": 67.63,
+      "text": "असिस्टेंट status को onboarding set external survey status से बदलता है, सेव होने वाले reason के साथ। onboarding delete external survey से delete करना रुककर पहले आपकी हाँ माँगता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 69.28,
+      "end": 71.38,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

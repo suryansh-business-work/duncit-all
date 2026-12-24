@@ -1,0 +1,22 @@
+Export a reel and post it to social
+MKT-065 · EN
+
+[0:05] What it is
+Export turns the reel into an MP4 file.
+
+[0:09] Why it exists
+Why? There are two ways to render: in your browser, or in the cloud while you close the tab.
+
+[0:17] Who uses it
+It is the step before publishing.
+
+[0:19] What you can do
+Export MP4 opens the options. The defaults make an MP4 every network accepts; change the file type, codec, quality, resolution, a part of the reel, or leave out the sound only when you need to.
+Exports lists the cloud renders. Render in the cloud takes a few minutes and you may close the tab. Each Ready file has Download, Copy link, Open and Delete.
+To publish, attach the exported MP4 in the post composer under Publishing, after the checks pass.
+
+[0:56] Do it with MCP
+With MCP, say: render this reel in the cloud and give me the MP4 link. marketing_request_reel_export starts it and marketing_reel_export is read until it is READY. The browser export has no tool. Deleting an export asks you to confirm.
+
+[1:16] Outro
+Next, Video Generation: the list, guide and a new video. Thanks for watching.

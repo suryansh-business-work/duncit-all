@@ -1,0 +1,17 @@
+सर्वे इनसाइट्स
+
+Survey Insights एक survey का funnel और हर सवाल का विश्लेषण दिखाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:19 किस काम आता है
+0:22 आप क्या कर सकते हैं
+0:45 MCP से कैसे करें
+1:03 समापन
+
+MCP tools: onboarding_external_survey_insights (सिर्फ़ पढ़ना), onboarding_external_survey (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Summarise insights for SURVEY-DEMO-1 over 30 days: biggest drop-off question and the NPS split."
+
+#Duncit #Onboarding #externalsurveys #insights #funnel #NPS

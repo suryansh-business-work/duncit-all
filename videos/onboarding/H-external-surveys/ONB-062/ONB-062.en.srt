@@ -1,0 +1,69 @@
+1
+00:00:05,845 --> 00:00:09,657
+Share shows the public link of a survey
+with a tracking hint.
+
+2
+00:00:10,345 --> 00:00:12,145
+Copy link copies it.
+
+3
+00:00:12,745 --> 00:00:14,733
+Duplicate clones a survey.
+
+4
+00:00:15,529 --> 00:00:19,892
+Surveys reach people by link,
+and a duplicate saves rebuilding.
+
+5
+00:00:20,697 --> 00:00:22,810
+Onboarding and marketing staff.
+
+6
+00:00:23,611 --> 00:00:28,079
+Share opens a dialog with the public link
+and a hint on adding tracking,
+
+7
+00:00:28,099 --> 00:00:30,724
+such as a source, to the end of the link.
+
+8
+00:00:31,386 --> 00:00:33,699
+Copy link puts it on your clipboard.
+
+9
+00:00:34,499 --> 00:00:39,029
+Duplicate asks for a new title,
+and the copy starts as a Draft,
+
+10
+00:00:39,049 --> 00:00:41,824
+so nothing becomes public by accident.
+
+11
+00:00:42,499 --> 00:00:43,937
+I cancel it here.
+
+12
+00:00:44,718 --> 00:00:48,948
+The assistant duplicates with onboarding
+duplicate external survey,
+
+13
+00:00:48,968 --> 00:00:53,023
+which needs a saved reason,
+and reads the link back with onboarding
+
+14
+00:00:53,043 --> 00:00:54,343
+external survey.
+
+15
+00:00:55,031 --> 00:00:56,693
+The copy is a draft.
+
+16
+00:00:58,499 --> 00:00:59,936
+Thanks for watching.

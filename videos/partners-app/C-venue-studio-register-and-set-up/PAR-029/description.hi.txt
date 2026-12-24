@@ -1,0 +1,17 @@
+Amenities और security
+
+Amenities and Security पेज: search, Amenities, Facilities और Venue Security chips, अपना खुद का जोड़ना, और Save।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:23 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+0:59 MCP से कैसे करें
+1:11 समापन
+
+MCP tools: venues_update_venue_setup (बदलाव)
+सैंपल प्रॉम्प्ट: "Add Wi-Fi and CCTV to my venue."
+
+#Duncit #PartnersApp #VenueStudio #amenities #security

@@ -1,0 +1,56 @@
+{
+  "id": "ONB-067",
+  "lang": "en",
+  "duration": 89.69,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 17.8,
+      "text": "Strategic Onboarding shows who Duncit already has near a host, a venue or a community. It uses only the CRM, the onboarded partners and Google Maps."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 18.46,
+      "end": 25.98,
+      "text": "It helps plan clusters of partners without paying for AI research, and it never adds a lead by itself."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 26.63,
+      "end": 32.3,
+      "text": "Onboarding managers, CRM managers, and city admins for their own city."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 32.96,
+      "end": 42.22,
+      "text": "There are three tabs: Hosts, Venues and Communities. Each lists the anchors, the people or places you plan around."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 45.01,
+      "end": 69.65,
+      "text": "The table shows the name, city, area, category, onboarding status, the list status, the address, the radius, the number of matches and the last update. Ready means the list exists. Location verification required means the place could not be confirmed. The row menu opens the nearby matches, the partner or the CRM lead."
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 70.31,
+      "end": 83.44,
+      "text": "Ask for the host anchors whose nearby list was never made. The assistant reads them with strategic list anchors and onboarding strategic nearby anchors table. Both only read."
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 85.09,
+      "end": 86.67,
+      "text": "Thanks for watching."
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "PAR-024",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: register and set up"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "Step one of the venue registration form: the section rail, venue name and description, cover image, gallery and video, the category tree, the address with state, city and locality, and Save and continue.",
+  "covers": [
+    {
+      "topic": "What the form and its rail are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: this is your public listing",
+      "start": 15.2,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: new owners",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "Name, description and media",
+      "start": 27.4,
+      "time": "0:27",
+      "seg": "s04"
+    },
+    {
+      "topic": "Category tree and address",
+      "start": 39.2,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "Save and continue",
+      "start": 54.2,
+      "time": "0:54",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: venues_venue_registration_config, venues_submit_venue_step1",
+      "start": 65.9,
+      "time": "1:05",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 89.3,
+  "title": "Register a venue 1: details, photos, category, address",
+  "description": "Step one of the venue registration form: the section rail, venue name and description, cover image, gallery and video, the category tree, the address with state, city and locality, and Save and continue.",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "register venue",
+    "venue details"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 14.92,
+      "time": "0:14",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.6,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 27.12,
+      "time": "0:27",
+      "title": "What you can do"
+    },
+    {
+      "start": 65.56,
+      "time": "1:05",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 84.39,
+      "time": "1:24",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_venue_registration_config",
+      "mode": "R"
+    },
+    {
+      "name": "venues_submit_venue_step1",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Start a venue called Demo Cafe.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-024.en.1080p.mp4",
+    "PAR-024.en.720p.mp4",
+    "PAR-024.en.480p.mp4",
+    "PAR-024.en.360p.mp4",
+    "PAR-024.en.srt",
+    "PAR-024.en.vtt",
+    "PAR-024.en.transcript.txt",
+    "PAR-024.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-024.en.1080p.mp4",
+      "bytes": 13128043
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-024.en.720p.mp4",
+      "bytes": 5937037
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-024.en.480p.mp4",
+      "bytes": 3296437
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-024.en.360p.mp4",
+      "bytes": 2090793
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:58:24.958Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up",
+  "needs_decision": "Nothing is saved: Save and continue would create a real draft venue on production, so the form is filled with demo text and left."
+}

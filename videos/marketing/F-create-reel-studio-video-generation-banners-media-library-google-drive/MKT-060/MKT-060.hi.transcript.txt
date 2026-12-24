@@ -1,0 +1,21 @@
+Reel finish: voiceover, subtitles और stock footage
+MKT-060 · HI
+
+[0:06] यह क्या है
+ये finishing touches हैं: एक आवाज़, subtitles और अतिरिक्त footage।
+
+[0:12] यह क्यों है
+क्यों? ज़्यादातर लोग बिना sound के देखते हैं, इसलिए subtitles ज़रूरी हैं, और जब सुनते हैं तो आवाज़ कहानी बताती है।
+
+[0:22] कौन इस्तेमाल करता है
+Export से पहले हर reel को ये मिलते हैं।
+
+[0:25] आप क्या कर सकते हैं
+Voice tab में लिखिए क्या बोला जाए, voice और language चुनिए, और Generate voiceover: server इसे बोलकर sound reel में जोड़ देता है।
+Stock tab footage के लिए stock videos और photos search करता है। ऊपर Captions आवाज़ से subtitles बनाता है और तय करता है कि वे कैसे दिखें।
+
+[0:46] MCP से कैसे करें
+MCP से script से English voiceover, फिर subtitles माँगिए। marketing_generate_reel_voiceover और marketing_generate_reel_subtitles Duncit की AI key पर चलते हैं, इसलिए confirm माँगते हैं; marketing_add_reel_stock_assets stock clips जोड़ता है।
+
+[1:05] समापन
+अगले वीडियो में Timeline edit: scenes, trim, split, motion, transitions। धन्यवाद।

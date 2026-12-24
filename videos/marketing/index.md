@@ -1,6 +1,6 @@
 # MARKETING portal: master video index
 
-59 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+75 of 143 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -9,7 +9,7 @@
 | C | Social accounts and integrations | 15 | 15 |
 | D | Publishing and Pod promotions | 11 | 11 |
 | E | Direct Messages, Comments, Followers and DM Automation | 18 | 18 |
-| F | Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive | 3 | 22 |
+| F | Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive | 19 | 22 |
 | G | Outreach and Automation | 0 | 4 |
 | H | Campaigns | 0 | 23 |
 | I | Website experience: Website Campaigns and Website Occasions | 0 | 10 |
@@ -81,6 +81,22 @@
 | MKT-057 | F | Reel Studio: the reels list and a new reel | Reel Studio: reels list और नया reel | 1:30 | 1:31 |
 | MKT-058 | F | Reel Studio Chat: describe the reel to the AI editor | Reel Studio Chat: AI editor को reel बताएँ | 1:32 | 1:35 |
 | MKT-059 | F | Create with AI: brief, concepts, script, storyboard | Create with AI: brief, concepts, script, storyboard | 1:22 | 1:22 |
+| MKT-060 | F | Finish the reel: voiceover, subtitles and stock footage | Reel finish: voiceover, subtitles और stock footage | 1:13 | 1:14 |
+| MKT-061 | F | Edit on the timeline: scenes, trim, split, motion, transitions | Timeline edit: scenes, trim, split, motion, transitions | 1:19 | 1:22 |
+| MKT-062 | F | Text, captions, logo, music and the ending | Text, captions, logo, music और ending | 1:14 | 1:13 |
+| MKT-063 | F | The sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice | Sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice | 1:23 | 1:24 |
+| MKT-064 | F | Validate for networks, Variants, Analytics and History | Networks के लिए Validate, Variants, Analytics और History | 1:17 | 1:19 |
+| MKT-065 | F | Export a reel and post it to social | Reel export करें और social पर post करें | 1:24 | 1:26 |
+| MKT-066 | F | Video Generation: the list, guide and a new video | Video Generation: list, guide और नया video | 1:33 | 1:37 |
+| MKT-067 | F | Set up your computer: ComfyUI, Node 22, pairing code | अपना computer set up करें: ComfyUI, Node 22, pairing code | 1:33 | 1:38 |
+| MKT-068 | F | Models for this computer: recommended, installed, licence | इस computer के models: recommended, installed, licence | 1:37 | 1:41 |
+| MKT-069 | F | Deep Think: strategy, scenes, caption, CTA | Deep Think: strategy, scenes, caption, CTA | 1:14 | 1:15 |
+| MKT-070 | F | Clips: draft vs final, queue, pick a take | Clips: draft vs final, queue, take चुनें | 1:12 | 1:15 |
+| MKT-071 | F | Edit and Final video: build the edit and export | Edit और Final video: edit बनाएँ और export | 1:05 | 1:06 |
+| MKT-072 | F | Share page, public or private, and video insights | Share page, public या private और video insights | 1:08 | 1:09 |
+| MKT-073 | F | Banners: make a pod banner and manage it | Banners: pod banner बनाएँ और manage करें | 3:53 | 3:57 |
+| MKT-074 | F | Media Library: tabs, upload and edit | Media Library: tabs, upload और edit | 1:40 | 1:40 |
+| MKT-075 | F | Media Library folders and stores (ImageKit, VPS, Drive) | Media Library folders और stores (ImageKit, VPS, Drive) | 1:32 | 1:35 |
 
 ## What is covered where (all playlists)
 
@@ -448,3 +464,111 @@
 | What you can do 1 | MKT-059 | 0:24 |
 | What you can do 2 | MKT-059 | 0:39 |
 | MCP: marketing_generate_reel_ideas | MKT-059 | 0:55 |
+| What it is | MKT-060 | 0:05 |
+| Why it matters | MKT-060 | 0:11 |
+| Who uses it | MKT-060 | 0:20 |
+| What you can do 1 | MKT-060 | 0:23 |
+| What you can do 2 | MKT-060 | 0:34 |
+| MCP: marketing_generate_reel_voiceover | MKT-060 | 0:44 |
+| What it is | MKT-061 | 0:05 |
+| Why it matters | MKT-061 | 0:14 |
+| Who uses it | MKT-061 | 0:19 |
+| What you can do 1 | MKT-061 | 0:22 |
+| What you can do 2 | MKT-061 | 0:32 |
+| What you can do 3 | MKT-061 | 0:43 |
+| MCP: marketing_reel_project | MKT-061 | 0:55 |
+| What it is | MKT-062 | 0:05 |
+| Why it matters | MKT-062 | 0:09 |
+| Who uses it | MKT-062 | 0:16 |
+| What you can do 1 | MKT-062 | 0:19 |
+| What you can do 2 | MKT-062 | 0:30 |
+| What you can do 3 | MKT-062 | 0:41 |
+| MCP: marketing_save_reel_spec | MKT-062 | 0:49 |
+| What it is | MKT-063 | 0:05 |
+| Why it matters | MKT-063 | 0:10 |
+| Who uses it | MKT-063 | 0:16 |
+| What you can do 1 | MKT-063 | 0:19 |
+| What you can do 2 | MKT-063 | 0:32 |
+| What you can do 3 | MKT-063 | 0:43 |
+| MCP: marketing_reel_media_search | MKT-063 | 0:58 |
+| What it is | MKT-064 | 0:05 |
+| Why it matters | MKT-064 | 0:11 |
+| Who uses it | MKT-064 | 0:19 |
+| What you can do 1 | MKT-064 | 0:22 |
+| What you can do 2 | MKT-064 | 0:37 |
+| What you can do 3 | MKT-064 | 0:46 |
+| MCP: marketing_validate_reel | MKT-064 | 0:53 |
+| What it is | MKT-065 | 0:05 |
+| Why it matters | MKT-065 | 0:09 |
+| Who uses it | MKT-065 | 0:17 |
+| What you can do 1 | MKT-065 | 0:20 |
+| What you can do 2 | MKT-065 | 0:35 |
+| What you can do 3 | MKT-065 | 0:48 |
+| MCP: marketing_request_reel_export | MKT-065 | 0:56 |
+| What Video Generation is | MKT-066 | 0:05 |
+| Why: no cloud video bill | MKT-066 | 0:13 |
+| Who: marketers with an NVIDIA computer | MKT-066 | 0:21 |
+| The four steps | MKT-066 | 0:27 |
+| The computer card and the lock | MKT-066 | 0:41 |
+| New video and the table | MKT-066 | 0:52 |
+| MCP: marketing_video_gen_setup | MKT-066 | 1:07 |
+| What the computer card is | MKT-067 | 0:05 |
+| Why: clips render locally | MKT-067 | 0:13 |
+| Who: one-time setup | MKT-067 | 0:21 |
+| Read the status | MKT-067 | 0:24 |
+| Set up your computer | MKT-067 | 0:40 |
+| Remove this computer | MKT-067 | 0:55 |
+| MCP: marketing_video_gen_setup | MKT-067 | 1:06 |
+| What the models list is | MKT-068 | 0:05 |
+| Why: the right model for your memory | MKT-068 | 0:13 |
+| Who: on the first run | MKT-068 | 0:23 |
+| Recommended and installed | MKT-068 | 0:27 |
+| Licence and download | MKT-068 | 0:44 |
+| Switched off by a manager | MKT-068 | 1:00 |
+| MCP: marketing_video_gen_setup | MKT-068 | 1:13 |
+| What Deep Think is | MKT-069 | 0:05 |
+| Why it matters | MKT-069 | 0:14 |
+| Who uses it | MKT-069 | 0:21 |
+| What you can do | MKT-069 | 0:24 |
+| On this account | MKT-069 | 0:37 |
+| MCP: marketing_plan_video_gen | MKT-069 | 0:46 |
+| What Clips is | MKT-070 | 0:05 |
+| Why it matters | MKT-070 | 0:10 |
+| Who uses it | MKT-070 | 0:19 |
+| What you can do | MKT-070 | 0:22 |
+| On this account | MKT-070 | 0:37 |
+| MCP: marketing_video_gen_estimate | MKT-070 | 0:47 |
+| What Final video is | MKT-071 | 0:05 |
+| Why it matters | MKT-071 | 0:12 |
+| Who uses it | MKT-071 | 0:18 |
+| What you can do | MKT-071 | 0:21 |
+| On this account | MKT-071 | 0:31 |
+| MCP: marketing_build_video_gen_reel | MKT-071 | 0:42 |
+| What A share page is | MKT-072 | 0:05 |
+| Why it matters | MKT-072 | 0:11 |
+| Who uses it | MKT-072 | 0:17 |
+| What you can do | MKT-072 | 0:20 |
+| On this account | MKT-072 | 0:32 |
+| MCP: marketing_video_gen_shares | MKT-072 | 0:44 |
+| What Banners is | MKT-073 | 0:05 |
+| Why: consistent artwork, fast | MKT-073 | 0:13 |
+| Who: whoever promotes pods | MKT-073 | 0:20 |
+| The banners table | MKT-073 | 0:23 |
+| New banner: pod, size and look | MKT-073 | 0:33 |
+| Your images | MKT-073 | 1:01 |
+| A banner's page | MKT-073 | 3:15 |
+| MCP: marketing_create_pod_banner | MKT-073 | 3:30 |
+| What the Media Library is | MKT-074 | 0:05 |
+| Why: approved assets in one place | MKT-074 | 0:15 |
+| Who: designers and editors | MKT-074 | 0:22 |
+| Tabs by kind | MKT-074 | 0:26 |
+| The files table | MKT-074 | 0:41 |
+| Add a file | MKT-074 | 0:56 |
+| MCP: marketing_add_media_asset | MKT-074 | 1:14 |
+| What folders and stores are | MKT-075 | 0:05 |
+| Why: files live in different stores | MKT-075 | 0:14 |
+| Who: admins | MKT-075 | 0:24 |
+| The Kept on filter | MKT-075 | 0:27 |
+| New folder | MKT-075 | 0:37 |
+| Move and delete | MKT-075 | 0:58 |
+| MCP: marketing_create_media_folder | MKT-075 | 1:08 |

@@ -1,0 +1,87 @@
+1
+00:00:05,850 --> 00:00:10,275
+Strategic Onboarding shows who Duncit
+already has near a host,
+
+2
+00:00:10,350 --> 00:00:12,200
+a venue or a community.
+
+3
+00:00:12,875 --> 00:00:17,700
+It uses only the CRM, the onboarded
+partners and Google Maps.
+
+4
+00:00:18,496 --> 00:00:23,233
+It helps plan clusters of partners without
+paying for AI research,
+
+5
+00:00:23,284 --> 00:00:25,883
+and it never adds a lead by itself.
+
+6
+00:00:26,674 --> 00:00:32,199
+Onboarding managers, CRM managers,
+and city admins for their own city.
+
+7
+00:00:32,997 --> 00:00:37,222
+There are three tabs: Hosts,
+Venues and Communities.
+
+8
+00:00:37,884 --> 00:00:42,122
+Each lists the anchors,
+the people or places you plan around.
+
+9
+00:00:45,052 --> 00:00:50,119
+The table shows the name,
+city, area, category, onboarding status,
+
+10
+00:00:50,140 --> 00:00:54,595
+the list status, the address,
+the radius, the number of matches and the
+
+11
+00:00:54,615 --> 00:00:55,765
+last update.
+
+12
+00:00:56,440 --> 00:00:58,677
+Ready means the list exists.
+
+13
+00:00:59,340 --> 00:01:03,865
+Location verification required means the
+place could not be confirmed.
+
+14
+00:01:04,552 --> 00:01:09,552
+The row menu opens the nearby matches,
+the partner or the CRM lead.
+
+15
+00:01:10,349 --> 00:01:14,187
+Ask for the host anchors whose nearby list
+was never made.
+
+16
+00:01:14,861 --> 00:01:19,429
+The assistant reads them with strategic
+list anchors and onboarding strategic
+
+17
+00:01:19,449 --> 00:01:21,212
+nearby anchors table.
+
+18
+00:01:21,887 --> 00:01:23,336
+Both only read.
+
+19
+00:01:25,132 --> 00:01:26,570
+Thanks for watching.

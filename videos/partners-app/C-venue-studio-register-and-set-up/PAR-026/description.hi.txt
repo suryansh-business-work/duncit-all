@@ -1,0 +1,17 @@
+Venue register 3: owner details और payout method
+
+Owner Details section, जहाँ slot requests आते हैं, और bank या UPI वाला Payout method section, जो approval के बाद lock हो जाता है।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:22 कौन इस्तेमाल करता है
+0:26 आप क्या कर सकते हैं
+0:51 MCP से कैसे करें
+1:09 समापन
+
+MCP tools: venues_submit_venue_step3 (बदलाव)
+सैंपल प्रॉम्प्ट: "Save the owner contact on my draft venue."
+
+#Duncit #PartnersApp #VenueStudio #registervenue #owner #payout

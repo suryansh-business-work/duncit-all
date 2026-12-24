@@ -1,0 +1,21 @@
+रिस्पॉन्स टेबल
+ONB-063 · HI
+
+[0:05] यह क्या है
+Responses table उन सभी को दिखाती है जिन्होंने एक survey शुरू या पूरा किया।
+
+[0:13] यह क्यों है
+Staff पूरा करने वालों से बात करते हैं और देखते हैं कि लोग कहाँ छोड़ देते हैं।
+
+[0:20] किस काम आता है
+Onboarding और marketing staff।
+
+[0:23] आप क्या कर सकते हैं
+Columns में दिखता है कि कब शुरू हुआ, status In progress या Completed, progress, name और email, email verified है या नहीं, matched leads, लगा समय, कब पूरा हुआ, device और UTM source।
+Search और sort table को छोटा करते हैं, और row पर क्लिक करने से response drawer खुलता है, जो अगला वीडियो दिखाता है।
+
+[0:46] MCP से कैसे करें
+पूछिए कि किसी survey के कितने responses हैं और कितने completed और verified हैं। असिस्टेंट उन्हें onboarding external survey responses table से पढ़ता है, जो सिर्फ़ पढ़ता है।
+
+[1:01] समापन
+देखने के लिए धन्यवाद।

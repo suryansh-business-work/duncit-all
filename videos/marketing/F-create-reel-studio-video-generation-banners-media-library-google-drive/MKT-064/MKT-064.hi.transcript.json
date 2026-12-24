@@ -1,0 +1,63 @@
+{
+  "id": "MKT-064",
+  "lang": "hi",
+  "duration": 79.24,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 11.03,
+      "text": "Reel के आसपास उसकी checks हैं: Validate, Analytics और History।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 11.68,
+      "end": 18.7,
+      "text": "क्यों? ताकि network upload reject न करे, या reel पहले ही second में लोगों को न खो दे।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 19.35,
+      "end": 22.09,
+      "text": "हर export से पहले इन्हें चलाइए।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 22.75,
+      "end": 37.55,
+      "text": "Validate बताता है कि हर network पर इस reel को क्या रोकेगा। Networks tick करें और Run checks। यहाँ 7 में से 6 pass हैं: hook fail है, क्योंकि पहले scene की शुरुआत में text नहीं है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 38.2,
+      "end": 47.23,
+      "text": "Analytics बताता है कि post होने के बाद reel कैसा चला, और अगला reel recommend कर सकता है। यह अभी post नहीं हुआ।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 47.89,
+      "end": 54.86,
+      "text": "History हर version को Restore के साथ दिखाता है। Variants उसी reel के अलग cuts बनाता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 55.51,
+      "end": 70.79,
+      "text": "MCP से पूछिए: क्या यह reel Instagram और Facebook पर pass होगा? marketing_validate_reel इसे check करता है, और marketing_reel_analytics numbers पढ़ता है। Variants और version restore confirm माँगते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 72.45,
+      "end": 78.34,
+      "text": "अगले वीडियो में Reel export करें और social पर post करें। धन्यवाद।"
+    }
+  ]
+}

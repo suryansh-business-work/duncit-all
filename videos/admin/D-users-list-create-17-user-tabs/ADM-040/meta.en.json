@@ -1,0 +1,166 @@
+{
+  "id": "ADM-040",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "D",
+    "name": "Users (list, create, 17 user tabs)"
+  },
+  "order": 23,
+  "language": "en",
+  "summary": "Read only social direct messages matched to this person by handle, phone or email. You see the Chats tab and its empty state, and how a matched thread would open.",
+  "covers": [
+    {
+      "topic": "Matched social chats",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: context without searching inboxes",
+      "start": 15.6,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 22.7,
+      "time": "0:22",
+      "seg": "s03"
+    },
+    {
+      "topic": "How a chat is matched",
+      "start": 25.9,
+      "time": "0:25",
+      "seg": "s04"
+    },
+    {
+      "topic": "The empty state",
+      "start": 39,
+      "time": "0:39",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: marketing_social_chat_history, marketing_social_chat_history_thread",
+      "start": 48.8,
+      "time": "0:48",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 70.53,
+  "title": "Chats tab: read social DMs matched to a person",
+  "description": "Read only social direct messages matched to this person by handle, phone or email. You see the Chats tab and its empty state, and how a matched thread would open.",
+  "labels": [
+    "Admin",
+    "user details",
+    "chats",
+    "social",
+    "direct messages"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 15.27,
+      "time": "0:15",
+      "title": "Why it exists"
+    },
+    {
+      "start": 22.36,
+      "time": "0:22",
+      "title": "Who uses it"
+    },
+    {
+      "start": 25.61,
+      "time": "0:25",
+      "title": "What you can do"
+    },
+    {
+      "start": 48.52,
+      "time": "0:48",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 65.63,
+      "time": "1:05",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_social_chat_history",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_social_chat_history_thread",
+      "mode": "R"
+    }
+  ],
+  "mcp_sample_prompt": "Show the social chats matched to Asha and summarise the last thread.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ADM-040.en.1080p.mp4",
+    "ADM-040.en.720p.mp4",
+    "ADM-040.en.480p.mp4",
+    "ADM-040.en.360p.mp4",
+    "ADM-040.en.srt",
+    "ADM-040.en.vtt",
+    "ADM-040.en.transcript.txt",
+    "ADM-040.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-040.en.1080p.mp4",
+      "bytes": 9778507
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-040.en.720p.mp4",
+      "bytes": 4551773
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-040.en.480p.mp4",
+      "bytes": 2376869
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-040.en.360p.mp4",
+      "bytes": 1495043
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:50:26.476Z",
+  "playlist_dir": "D-users-list-create-17-user-tabs",
+  "needs_decision": "Read only. The owner account has no matched social chats, so only the empty state is on screen and the narration explains what appears when a thread matches. Private messages are never shown on a screen recording."
+}

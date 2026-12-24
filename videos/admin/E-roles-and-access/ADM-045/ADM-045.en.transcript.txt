@@ -1,0 +1,21 @@
+Portal App Setting: chat and Apps buttons per portal
+ADM-045 · EN
+
+[0:05] What it is
+Portal App Settings is a table of every registered portal, website and app. It decides which header buttons each console shows.
+
+[0:15] Why it exists
+Why? One place turns the chat button or the Apps drawer on or off for a whole console.
+
+[0:22] Who uses it
+Super Admins use it.
+
+[0:25] What you can do
+Each row is one portal, with its key, its type and its link. The member app, mWeb, has no console header, so both switches show no console header.
+The Chat with a coworker switch shows or hides that button in the portal header. Turning chat off also removes it from the Apps drawer. The App switch shows or hides the Apps drawer. A change applies the next time that console is opened or reloaded.
+
+[0:56] Do it with MCP
+Do it with MCP. Ask the assistant to turn off the Apps button on one portal. It reads platform portal modes table, and then runs platform set portal app features with a reason. Each switch can be changed on its own, and it changes the header for everyone.
+
+[1:16] Outro
+Thanks for watching.

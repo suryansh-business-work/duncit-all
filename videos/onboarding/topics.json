@@ -1442,6 +1442,966 @@
    "playlist_name": "Host onboarding"
   },
   {
+   "topic": "Open the Review dialog",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: every proof in one place",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 17.4,
+   "time": "0:17",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 24.2,
+   "time": "0:24",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Application, contact and identity",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 28.1,
+   "time": "0:28",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Other ID documents and the address",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 42,
+   "time": "0:41",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_host, crm_user_survey_responses",
+   "language": "en",
+   "video": "ONB-013",
+   "title": "Reviewing a host (1): application, contact and identity",
+   "start": 59.7,
+   "time": "0:59",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Open the Review dialog",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Why: every proof in one place",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 18.7,
+   "time": "0:18",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 25.4,
+   "time": "0:25",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Application, contact and identity",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 29.4,
+   "time": "0:29",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "Other ID documents and the address",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 42.5,
+   "time": "0:42",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "MCP: hosts_host, crm_user_survey_responses",
+   "language": "hi",
+   "video": "ONB-013",
+   "title": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान",
+   "start": 60.6,
+   "time": "1:00",
+   "playlist": "C",
+   "playlist_name": "Host onboarding"
+  },
+  {
+   "topic": "The row menu of a survey",
+   "language": "en",
+   "video": "ONB-062",
+   "title": "Share, copy link and duplicate a survey",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: a link, and no rebuilding",
+   "language": "en",
+   "video": "ONB-062",
+   "title": "Share, copy link and duplicate a survey",
+   "start": 15.5,
+   "time": "0:15",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-062",
+   "title": "Share, copy link and duplicate a survey",
+   "start": 20.7,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Share and Copy link",
+   "language": "en",
+   "video": "ONB-062",
+   "title": "Share, copy link and duplicate a survey",
+   "start": 23.6,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Duplicate with a new title",
+   "language": "en",
+   "video": "ONB-062",
+   "title": "Share, copy link and duplicate a survey",
+   "start": 34.5,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey, onboarding_duplicate_external_survey",
+   "language": "en",
+   "video": "ONB-062",
+   "title": "Share, copy link and duplicate a survey",
+   "start": 44.7,
+   "time": "0:44",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The row menu of a survey",
+   "language": "hi",
+   "video": "ONB-062",
+   "title": "शेयर, लिंक कॉपी और डुप्लिकेट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: a link, and no rebuilding",
+   "language": "hi",
+   "video": "ONB-062",
+   "title": "शेयर, लिंक कॉपी और डुप्लिकेट",
+   "start": 16.3,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-062",
+   "title": "शेयर, लिंक कॉपी और डुप्लिकेट",
+   "start": 23.1,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Share and Copy link",
+   "language": "hi",
+   "video": "ONB-062",
+   "title": "शेयर, लिंक कॉपी और डुप्लिकेट",
+   "start": 26,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Duplicate with a new title",
+   "language": "hi",
+   "video": "ONB-062",
+   "title": "शेयर, लिंक कॉपी और डुप्लिकेट",
+   "start": 37.5,
+   "time": "0:37",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey, onboarding_duplicate_external_survey",
+   "language": "hi",
+   "video": "ONB-062",
+   "title": "शेयर, लिंक कॉपी और डुप्लिकेट",
+   "start": 49.2,
+   "time": "0:49",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Open the Responses table",
+   "language": "en",
+   "video": "ONB-063",
+   "title": "Responses table",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: follow up and see drop-off",
+   "language": "en",
+   "video": "ONB-063",
+   "title": "Responses table",
+   "start": 38.8,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-063",
+   "title": "Responses table",
+   "start": 44.3,
+   "time": "0:44",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The columns",
+   "language": "en",
+   "video": "ONB-063",
+   "title": "Responses table",
+   "start": 47.2,
+   "time": "0:47",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Search, sort and open a row",
+   "language": "en",
+   "video": "ONB-063",
+   "title": "Responses table",
+   "start": 62.6,
+   "time": "1:02",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey_responses_table",
+   "language": "en",
+   "video": "ONB-063",
+   "title": "Responses table",
+   "start": 70.6,
+   "time": "1:10",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Open the Responses table",
+   "language": "hi",
+   "video": "ONB-063",
+   "title": "रिस्पॉन्स टेबल",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: follow up and see drop-off",
+   "language": "hi",
+   "video": "ONB-063",
+   "title": "रिस्पॉन्स टेबल",
+   "start": 14,
+   "time": "0:14",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-063",
+   "title": "रिस्पॉन्स टेबल",
+   "start": 20.5,
+   "time": "0:20",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The columns",
+   "language": "hi",
+   "video": "ONB-063",
+   "title": "रिस्पॉन्स टेबल",
+   "start": 23.4,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Search, sort and open a row",
+   "language": "hi",
+   "video": "ONB-063",
+   "title": "रिस्पॉन्स टेबल",
+   "start": 38.3,
+   "time": "0:38",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey_responses_table",
+   "language": "hi",
+   "video": "ONB-063",
+   "title": "रिस्पॉन्स टेबल",
+   "start": 46.9,
+   "time": "0:46",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Open one response",
+   "language": "en",
+   "video": "ONB-064",
+   "title": "Response drawer",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: match the answer to a person",
+   "language": "en",
+   "video": "ONB-064",
+   "title": "Response drawer",
+   "start": 19.7,
+   "time": "0:19",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-064",
+   "title": "Response drawer",
+   "start": 25.7,
+   "time": "0:25",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Summary, matches, tracking and answers",
+   "language": "en",
+   "video": "ONB-064",
+   "title": "Response drawer",
+   "start": 28.6,
+   "time": "0:28",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Delete with a confirm dialog",
+   "language": "en",
+   "video": "ONB-064",
+   "title": "Response drawer",
+   "start": 46.2,
+   "time": "0:46",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey_response, onboarding_delete_external_survey_response",
+   "language": "en",
+   "video": "ONB-064",
+   "title": "Response drawer",
+   "start": 54.6,
+   "time": "0:54",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Open one response",
+   "language": "hi",
+   "video": "ONB-064",
+   "title": "रिस्पॉन्स ड्रॉअर",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: match the answer to a person",
+   "language": "hi",
+   "video": "ONB-064",
+   "title": "रिस्पॉन्स ड्रॉअर",
+   "start": 18.2,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-064",
+   "title": "रिस्पॉन्स ड्रॉअर",
+   "start": 26.1,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Summary, matches, tracking and answers",
+   "language": "hi",
+   "video": "ONB-064",
+   "title": "रिस्पॉन्स ड्रॉअर",
+   "start": 29,
+   "time": "0:29",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Delete with a confirm dialog",
+   "language": "hi",
+   "video": "ONB-064",
+   "title": "रिस्पॉन्स ड्रॉअर",
+   "start": 45.7,
+   "time": "0:45",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey_response, onboarding_delete_external_survey_response",
+   "language": "hi",
+   "video": "ONB-064",
+   "title": "रिस्पॉन्स ड्रॉअर",
+   "start": 55.4,
+   "time": "0:55",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Open the Insights page",
+   "language": "en",
+   "video": "ONB-065",
+   "title": "Survey insights",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: which questions lose people",
+   "language": "en",
+   "video": "ONB-065",
+   "title": "Survey insights",
+   "start": 13.7,
+   "time": "0:13",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-065",
+   "title": "Survey insights",
+   "start": 18.2,
+   "time": "0:18",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Range, funnel tiles and the chart",
+   "language": "en",
+   "video": "ONB-065",
+   "title": "Survey insights",
+   "start": 21.1,
+   "time": "0:21",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Per question cards",
+   "language": "en",
+   "video": "ONB-065",
+   "title": "Survey insights",
+   "start": 35.2,
+   "time": "0:35",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey_insights, onboarding_external_survey",
+   "language": "en",
+   "video": "ONB-065",
+   "title": "Survey insights",
+   "start": 44.7,
+   "time": "0:44",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Open the Insights page",
+   "language": "hi",
+   "video": "ONB-065",
+   "title": "सर्वे इनसाइट्स",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: which questions lose people",
+   "language": "hi",
+   "video": "ONB-065",
+   "title": "सर्वे इनसाइट्स",
+   "start": 13.8,
+   "time": "0:13",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-065",
+   "title": "सर्वे इनसाइट्स",
+   "start": 20,
+   "time": "0:19",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Range, funnel tiles and the chart",
+   "language": "hi",
+   "video": "ONB-065",
+   "title": "सर्वे इनसाइट्स",
+   "start": 22.9,
+   "time": "0:22",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Per question cards",
+   "language": "hi",
+   "video": "ONB-065",
+   "title": "सर्वे इनसाइट्स",
+   "start": 37.3,
+   "time": "0:37",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_external_survey_insights, onboarding_external_survey",
+   "language": "hi",
+   "video": "ONB-065",
+   "title": "सर्वे इनसाइट्स",
+   "start": 45.9,
+   "time": "0:45",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The status actions in the row menu",
+   "language": "en",
+   "video": "ONB-066",
+   "title": "Close, reopen, back to draft and delete",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: close stops answers, delete removes data",
+   "language": "en",
+   "video": "ONB-066",
+   "title": "Close, reopen, back to draft and delete",
+   "start": 15.7,
+   "time": "0:15",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-066",
+   "title": "Close, reopen, back to draft and delete",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Publish, Close, Reopen and Back to draft",
+   "language": "en",
+   "video": "ONB-066",
+   "title": "Close, reopen, back to draft and delete",
+   "start": 26.4,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Delete is permanent",
+   "language": "en",
+   "video": "ONB-066",
+   "title": "Close, reopen, back to draft and delete",
+   "start": 39.6,
+   "time": "0:39",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_set_external_survey_status, onboarding_delete_external_survey",
+   "language": "en",
+   "video": "ONB-066",
+   "title": "Close, reopen, back to draft and delete",
+   "start": 51.1,
+   "time": "0:51",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "The status actions in the row menu",
+   "language": "hi",
+   "video": "ONB-066",
+   "title": "क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Why: close stops answers, delete removes data",
+   "language": "hi",
+   "video": "ONB-066",
+   "title": "क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट",
+   "start": 16.3,
+   "time": "0:16",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-066",
+   "title": "क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट",
+   "start": 23.7,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Publish, Close, Reopen and Back to draft",
+   "language": "hi",
+   "video": "ONB-066",
+   "title": "क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट",
+   "start": 26.7,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "Delete is permanent",
+   "language": "hi",
+   "video": "ONB-066",
+   "title": "क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट",
+   "start": 41.4,
+   "time": "0:41",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "MCP: onboarding_set_external_survey_status, onboarding_delete_external_survey",
+   "language": "hi",
+   "video": "ONB-066",
+   "title": "क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट",
+   "start": 54.7,
+   "time": "0:54",
+   "playlist": "H",
+   "playlist_name": "External surveys"
+  },
+  {
+   "topic": "What Strategic Onboarding is",
+   "language": "en",
+   "video": "ONB-067",
+   "title": "Strategic Onboarding: anchors and tabs",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Why: plan clusters, no AI cost",
+   "language": "en",
+   "video": "ONB-067",
+   "title": "Strategic Onboarding: anchors and tabs",
+   "start": 18.5,
+   "time": "0:18",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-067",
+   "title": "Strategic Onboarding: anchors and tabs",
+   "start": 26.6,
+   "time": "0:26",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Hosts, Venues and Communities tabs",
+   "language": "en",
+   "video": "ONB-067",
+   "title": "Strategic Onboarding: anchors and tabs",
+   "start": 33,
+   "time": "0:32",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Columns and the row menu",
+   "language": "en",
+   "video": "ONB-067",
+   "title": "Strategic Onboarding: anchors and tabs",
+   "start": 45,
+   "time": "0:45",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "MCP: strategic_list_anchors, onboarding_strategic_nearby_anchors_table",
+   "language": "en",
+   "video": "ONB-067",
+   "title": "Strategic Onboarding: anchors and tabs",
+   "start": 70.3,
+   "time": "1:10",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "What Strategic Onboarding is",
+   "language": "hi",
+   "video": "ONB-067",
+   "title": "स्ट्रैटेजिक ऑनबोर्डिंग: एंकर और टैब",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Why: plan clusters, no AI cost",
+   "language": "hi",
+   "video": "ONB-067",
+   "title": "स्ट्रैटेजिक ऑनबोर्डिंग: एंकर और टैब",
+   "start": 19.3,
+   "time": "0:19",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-067",
+   "title": "स्ट्रैटेजिक ऑनबोर्डिंग: एंकर और टैब",
+   "start": 28.8,
+   "time": "0:28",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Hosts, Venues and Communities tabs",
+   "language": "hi",
+   "video": "ONB-067",
+   "title": "स्ट्रैटेजिक ऑनबोर्डिंग: एंकर और टैब",
+   "start": 35.4,
+   "time": "0:35",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Columns and the row menu",
+   "language": "hi",
+   "video": "ONB-067",
+   "title": "स्ट्रैटेजिक ऑनबोर्डिंग: एंकर और टैब",
+   "start": 47.7,
+   "time": "0:47",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "MCP: strategic_list_anchors, onboarding_strategic_nearby_anchors_table",
+   "language": "hi",
+   "video": "ONB-067",
+   "title": "स्ट्रैटेजिक ऑनबोर्डिंग: एंकर और टैब",
+   "start": 72.1,
+   "time": "1:12",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Open an anchor workspace",
+   "language": "en",
+   "video": "ONB-068",
+   "title": "Nearby mapping: centre and radius",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Why: the centre is picked, never typed",
+   "language": "en",
+   "video": "ONB-068",
+   "title": "Nearby mapping: centre and radius",
+   "start": 28.8,
+   "time": "0:28",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "en",
+   "video": "ONB-068",
+   "title": "Nearby mapping: centre and radius",
+   "start": 37.5,
+   "time": "0:37",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Pick the address",
+   "language": "en",
+   "video": "ONB-068",
+   "title": "Nearby mapping: centre and radius",
+   "start": 40.4,
+   "time": "0:40",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Radius, look for, and Cancel",
+   "language": "en",
+   "video": "ONB-068",
+   "title": "Nearby mapping: centre and radius",
+   "start": 60.2,
+   "time": "1:00",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "MCP: strategic_resolve_mapping_centre, strategic_find_nearby_records, strategic_refresh_mapping",
+   "language": "en",
+   "video": "ONB-068",
+   "title": "Nearby mapping: centre and radius",
+   "start": 80.9,
+   "time": "1:20",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Open an anchor workspace",
+   "language": "hi",
+   "video": "ONB-068",
+   "title": "नज़दीकी मैपिंग: सेंटर और रेडियस",
+   "start": 5.8,
+   "time": "0:05",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Why: the centre is picked, never typed",
+   "language": "hi",
+   "video": "ONB-068",
+   "title": "नज़दीकी मैपिंग: सेंटर और रेडियस",
+   "start": 25.4,
+   "time": "0:25",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Who uses it",
+   "language": "hi",
+   "video": "ONB-068",
+   "title": "नज़दीकी मैपिंग: सेंटर और रेडियस",
+   "start": 34,
+   "time": "0:34",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Pick the address",
+   "language": "hi",
+   "video": "ONB-068",
+   "title": "नज़दीकी मैपिंग: सेंटर और रेडियस",
+   "start": 37.3,
+   "time": "0:37",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "Radius, look for, and Cancel",
+   "language": "hi",
+   "video": "ONB-068",
+   "title": "नज़दीकी मैपिंग: सेंटर और रेडियस",
+   "start": 56.4,
+   "time": "0:56",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
+   "topic": "MCP: strategic_resolve_mapping_centre, strategic_find_nearby_records, strategic_refresh_mapping",
+   "language": "hi",
+   "video": "ONB-068",
+   "title": "नज़दीकी मैपिंग: सेंटर और रेडियस",
+   "start": 79.4,
+   "time": "1:19",
+   "playlist": "I",
+   "playlist_name": "Strategic Onboarding"
+  },
+  {
    "topic": "The map and the distances",
    "language": "en",
    "video": "ONB-069",

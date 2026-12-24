@@ -1,0 +1,21 @@
+Reviewing a host (1): application, contact and identity
+ONB-013 · EN
+
+[0:05] What it is
+The Review dialog is where a host application is checked. Its first half shows what the host submitted, how to reach them and who they say they are.
+
+[0:17] Why it exists
+Approval depends on a clean identity check, so the dialog puts every proof in one place.
+
+[0:23] What it is used for
+Onboarding managers doing the identity review.
+
+[0:27] What you can do
+Read the application and the contact block first. Then the identity block: date of birth, the Aadhaar and PAN numbers, and the document images, which open in a viewer when you click them.
+Below are the other ID documents, Driving Licence, Voter ID, Passport and Electricity bill, which are preferred over Aadhaar, and the address. Anything not collected says Not collected.
+
+[0:59] Do it with MCP
+Ask which identity proofs are missing for a host, and tell the assistant to keep full ID numbers out of the answer. It reads the host with hosts host, and the Earn with Duncit answers with crm user survey responses. Both only read.
+
+[1:18] Outro
+Thanks for watching.

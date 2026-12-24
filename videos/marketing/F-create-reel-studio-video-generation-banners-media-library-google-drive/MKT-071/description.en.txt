@@ -1,0 +1,17 @@
+Edit and Final video: build the edit and export
+
+Video Generation › Edit and Final video: join the chosen clips into one edit, open it in Reel Studio, and download the exported MP4. Explained over the guide, because no video project exists on production yet.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:12 Why it exists
+0:18 Who uses it
+0:21 What you can do
+0:42 Do it with MCP
+0:57 Outro
+
+MCP tools: marketing_build_video_gen_reel (writes), marketing_request_reel_export (writes), marketing_reel_exports (read-only)
+Sample prompt: "Build the edit from the chosen clips and export it."
+
+#Duncit #Marketing #edit #finalvideo #export #reelstudio

@@ -1,6 +1,6 @@
 # CRM portal: master video index
 
-85 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+90 of 119 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
@@ -10,8 +10,8 @@
 | D | Inside a lead (detail page) | 18 | 18 |
 | E | Calling and communication | 9 | 9 |
 | F | Lead quality | 9 | 9 |
-| G | Lead Research | 2 | 5 |
-| H | Pipeline analytics | 0 | 8 |
+| G | Lead Research | 5 | 5 |
+| H | Analytics and reports | 2 | 8 |
 | I | WhatsApp Leads | 0 | 12 |
 | J | Tools | 3 | 10 |
 | K | Reminders | 2 | 2 |
@@ -85,6 +85,11 @@
 | CRM-063 | F | Settings: draft, publish, discard and restore | सेटिंग: ड्राफ्ट, पब्लिश, डिसकार्ड और रिस्टोर | 1:45 | 1:49 |
 | CRM-064 | G | Lead Research: the review queue | लीड रिसर्च: रिव्यू क्यू | 1:14 | 1:19 |
 | CRM-065 | G | Approve or reject candidates | कैंडिडेट अप्रूव या रिजेक्ट करें | 1:19 | 1:21 |
+| CRM-066 | G | The candidate drawer: evidence and score | कैंडिडेट ड्रॉअर: एविडेंस और स्कोर | 1:58 | 2:00 |
+| CRM-067 | G | Start a discovery job | डिस्कवरी जॉब शुरू करें | 1:38 | 1:38 |
+| CRM-068 | G | Discoveries tab: progress, cancel, retry | डिस्कवरीज टैब: प्रोग्रेस, कैंसल, रिट्राई | 1:36 | 1:39 |
+| CRM-069 | H | Leads Dashboard (1/2): filters and tiles | लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल | 1:29 | 1:30 |
+| CRM-070 | H | Leads Dashboard (2/2): types, owners, trend, WhatsApp | लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp | 1:30 | 1:34 |
 | CRM-096 | J | Email Verifier: single check | ईमेल वेरिफायर: सिंगल चेक | 2:01 | 2:12 |
 | CRM-097 | J | Email Verifier: bulk upload and history | ईमेल वेरिफायर: बल्क अपलोड और हिस्ट्री | 1:46 | 1:48 |
 | CRM-098 | J | Move leads between types | लीड एक टाइप से दूसरे में मूव करें | 1:54 | 2:02 |
@@ -409,6 +414,27 @@
 | Add to CRM dialog | CRM-065 | 0:30 |
 | Reject with a reason | CRM-065 | 0:47 |
 | MCP: approve, reject | CRM-065 | 0:59 |
+| Details and sources | CRM-066 | 0:30 |
+| Score breakdown | CRM-066 | 0:47 |
+| Evidence and missing evidence | CRM-066 | 1:02 |
+| MCP: explain a score | CRM-066 | 1:35 |
+| Lead type and place | CRM-067 | 0:22 |
+| Target and minimum score | CRM-067 | 0:39 |
+| Sources and AI evidence | CRM-067 | 0:55 |
+| MCP: discover leads | CRM-067 | 1:14 |
+| A job card and its counts | CRM-068 | 0:23 |
+| Planned searches and failures | CRM-068 | 0:46 |
+| Show candidates, Run again, Cancel | CRM-068 | 0:57 |
+| MCP: job status | CRM-068 | 1:11 |
+| Lead type tabs | CRM-069 | 0:25 |
+| Filters | CRM-069 | 0:36 |
+| The tiles and Refresh | CRM-069 | 0:54 |
+| MCP: the dashboard | CRM-069 | 1:13 |
+| Weekly trend and lead types | CRM-070 | 0:23 |
+| Stages, priority, quality | CRM-070 | 0:34 |
+| Sources, cities, age, WhatsApp | CRM-070 | 0:43 |
+| By type and by owner | CRM-070 | 0:56 |
+| MCP: owners and overdue | CRM-070 | 1:11 |
 | What Email Verifier does | CRM-096 | 0:05 |
 | Check one email and Verify | CRM-096 | 0:27 |
 | Verification history | CRM-096 | 0:49 |

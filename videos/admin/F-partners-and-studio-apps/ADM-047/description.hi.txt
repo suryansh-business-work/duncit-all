@@ -1,0 +1,17 @@
+Studio apps: Play Store और App Store स्टेटस
+
+पाँच partner Studio apps और वे stores जहाँ हर एक live है। आप Google Play और App Store columns वाली table और Manage builds in Tech button देखेंगे।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:15 यह क्यों है
+0:26 कौन इस्तेमाल करता है
+0:30 आप क्या कर सकते हैं
+1:00 MCP से कैसे करें
+1:14 समापन
+
+MCP tools: tech_studio_apps (सिर्फ़ पढ़ना)
+सैंपल प्रॉम्प्ट: "Which studio apps are live on Google Play and the App Store?"
+
+#Duncit #Admin #studioapps #playstore #appstore

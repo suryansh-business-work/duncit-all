@@ -1,0 +1,17 @@
+Categories: the three-column tree
+
+The Super category, Category and Sub-category tree that every pod, host and filter uses. You see the three columns, drill into a category, and the edit and delete icons (pointed at, never pressed).
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:17 Why it exists
+0:23 Who uses it
+0:27 What you can do
+0:55 Do it with MCP
+1:14 Outro
+
+MCP tools: pods_categories (read-only), pods_create_category (writes), pods_update_category (writes), pods_delete_category (writes)
+Sample prompt: "Show the For You super category with its categories and subcategories."
+
+#Duncit #Admin #categories #catalog #tree

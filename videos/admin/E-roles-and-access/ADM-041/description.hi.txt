@@ -1,0 +1,17 @@
+Roles टेबल: रोल बनाएँ, एडिट और डिलीट करें
+
+Duncit के हर role की list, system और custom। आप key, name, portal और type वाली table देखेंगे, और New Role dialog (एक example भरकर cancel किया, सेव कभी नहीं)।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:13 यह क्यों है
+0:21 कौन इस्तेमाल करता है
+0:24 आप क्या कर सकते हैं
+1:10 MCP से कैसे करें
+1:35 समापन
+
+MCP tools: users_roles_table (सिर्फ़ पढ़ना), users_create_role (बदलाव), users_update_role (बदलाव), users_delete_role (बदलाव)
+सैंपल प्रॉम्प्ट: "Create a custom role 'REGIONAL_REVIEWER' for the Admin portal, description 'Reviews city data'."
+
+#Duncit #Admin #roles #access #rbac

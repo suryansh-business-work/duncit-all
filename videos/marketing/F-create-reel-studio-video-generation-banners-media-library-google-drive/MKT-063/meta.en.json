@@ -1,0 +1,179 @@
+{
+  "id": "MKT-063",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  "order": 7,
+  "language": "en",
+  "summary": "Reel Studio › the sources panel: footage already in the reel, and tabs to add more from the reel's Google Drive folder, the Media Library, Stock, Pixabay, Jamendo music, your own upload or a generated voice.",
+  "covers": [
+    {
+      "topic": "What it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why it matters",
+      "start": 10.1,
+      "time": "0:10",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 16.2,
+      "time": "0:16",
+      "seg": "s03"
+    },
+    {
+      "topic": "What you can do 1",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s04"
+    },
+    {
+      "topic": "What you can do 2",
+      "start": 32.3,
+      "time": "0:32",
+      "seg": "s05"
+    },
+    {
+      "topic": "What you can do 3",
+      "start": 43.2,
+      "time": "0:43",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_reel_media_search",
+      "start": 58.8,
+      "time": "0:58",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 83.8,
+  "title": "The sources panel: Drive, Library, Stock, Pixabay, Music, Upload, Voice",
+  "description": "Reel Studio › the sources panel: footage already in the reel, and tabs to add more from the reel's Google Drive folder, the Media Library, Stock, Pixabay, Jamendo music, your own upload or a generated voice.",
+  "labels": [
+    "Marketing",
+    "reel studio",
+    "sources",
+    "drive",
+    "music"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 9.84,
+      "time": "0:09",
+      "title": "Why it exists"
+    },
+    {
+      "start": 15.89,
+      "time": "0:15",
+      "title": "Who uses it"
+    },
+    {
+      "start": 18.96,
+      "time": "0:18",
+      "title": "What you can do"
+    },
+    {
+      "start": 58.55,
+      "time": "0:58",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 75.33,
+      "time": "1:15",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_reel_media_search",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_reel_drive_status",
+      "mode": "R"
+    },
+    {
+      "name": "marketing_add_reel_drive_assets",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_remove_reel_asset",
+      "mode": "D"
+    }
+  ],
+  "mcp_sample_prompt": "Find stock clips of friends at a cafe for this reel.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "MKT-063.en.1080p.mp4",
+    "MKT-063.en.720p.mp4",
+    "MKT-063.en.480p.mp4",
+    "MKT-063.en.360p.mp4",
+    "MKT-063.en.srt",
+    "MKT-063.en.vtt",
+    "MKT-063.en.transcript.txt",
+    "MKT-063.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-063.en.1080p.mp4",
+      "bytes": 19920624
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-063.en.720p.mp4",
+      "bytes": 8683554
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-063.en.480p.mp4",
+      "bytes": 4573772
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-063.en.360p.mp4",
+      "bytes": 2855553
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Adding or removing footage changes the live reel and uploads files, so the video opens each sources tab and shows what it offers without adding or removing anything. Record on a test reel if live adds are wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:05:19.554Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

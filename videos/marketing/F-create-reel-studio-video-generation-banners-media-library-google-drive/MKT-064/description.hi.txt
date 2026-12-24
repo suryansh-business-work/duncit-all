@@ -1,0 +1,17 @@
+Networks के लिए Validate, Variants, Analytics और History
+
+Reel Studio › reel के आसपास की checks: Validate (हर network के लिए pre-export checks: duration, aspect, sound, text, hook, watermark), post करने के बाद Analytics और Recommend the next reel, और Restore के साथ History।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:11 यह क्यों है
+0:19 कौन इस्तेमाल करता है
+0:22 आप क्या कर सकते हैं
+0:55 MCP से कैसे करें
+1:12 समापन
+
+MCP tools: marketing_validate_reel (सिर्फ़ पढ़ना), marketing_generate_reel_variants (बदलाव), marketing_reel_analytics (सिर्फ़ पढ़ना), marketing_restore_reel_version (बदलाव)
+सैंपल प्रॉम्प्ट: "Will this reel pass on Instagram and Facebook?"
+
+#Duncit #Marketing #reelstudio #validate #analytics #history

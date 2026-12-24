@@ -1,0 +1,17 @@
+Video Generation: the list, guide and a new video
+
+Create › Video Generation: AI video rendered on your own graphics card through ComfyUI, the four-step guide, the paired computer card, the New video dialog (idea, audience, platform, aspect) and the videos table.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:21 Who uses it
+0:26 What you can do
+1:07 Do it with MCP
+1:24 Outro
+
+MCP tools: marketing_video_gen_projects (read-only), marketing_video_gen_setup (read-only), marketing_create_video_gen_project (writes), marketing_delete_video_gen_project (writes)
+Sample prompt: "Can I generate a video now? If not, why?"
+
+#Duncit #Marketing #videogeneration #comfyui #aivideo #newvideo

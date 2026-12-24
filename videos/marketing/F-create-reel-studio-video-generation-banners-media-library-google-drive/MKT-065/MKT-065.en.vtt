@@ -1,0 +1,94 @@
+WEBVTT
+
+1
+00:00:05.852 --> 00:00:09.090
+Export turns the reel into an MP4 file.
+
+2
+00:00:09.885 --> 00:00:10.785
+Why?
+
+3
+00:00:11.260 --> 00:00:15.553
+There are two ways to render:
+in your browser, or in the cloud while you
+
+4
+00:00:15.573 --> 00:00:16.673
+close the tab.
+
+5
+00:00:17.463 --> 00:00:19.438
+It is the step before publishing.
+
+6
+00:00:20.237 --> 00:00:23.024
+Export MP4 opens the options.
+
+7
+00:00:23.687 --> 00:00:28.667
+The defaults make an MP4 every network
+accepts; change the file type,
+
+8
+00:00:28.687 --> 00:00:33.654
+codec, quality, resolution,
+a part of the reel, or leave out the sound
+
+9
+00:00:33.674 --> 00:00:35.250
+only when you need to.
+
+10
+00:00:35.998 --> 00:00:38.473
+Exports lists the cloud renders.
+
+11
+00:00:39.148 --> 00:00:42.948
+Render in the cloud takes a few minutes
+and you may close the tab.
+
+12
+00:00:43.611 --> 00:00:47.886
+Each Ready file has Download,
+Copy link, Open and Delete.
+
+13
+00:00:48.680 --> 00:00:53.935
+To publish, attach the exported MP4 in the
+post composer under Publishing,
+
+14
+00:00:53.955 --> 00:00:55.580
+after the checks pass.
+
+15
+00:00:56.383 --> 00:01:01.721
+With MCP, say: render this reel in the
+cloud and give me the MP4 link.
+
+16
+00:01:02.396 --> 00:01:07.563
+marketing_request_reel_export starts it
+and marketing_reel_export is read until it
+
+17
+00:01:07.583 --> 00:01:08.483
+is READY.
+
+18
+00:01:09.083 --> 00:01:11.446
+The browser export has no tool.
+
+19
+00:01:12.108 --> 00:01:14.996
+Deleting an export asks you to confirm.
+
+20
+00:01:16.794 --> 00:01:21.157
+Next, Video Generation:
+the list, guide and a new video.
+
+21
+00:01:21.807 --> 00:01:23.244
+Thanks for watching.

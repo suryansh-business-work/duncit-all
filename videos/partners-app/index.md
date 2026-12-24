@@ -1,12 +1,12 @@
 # PARTNERS-APP portal: master video index
 
-23 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
+29 videos recorded, English and Hindi, each 3:00 or shorter. Ask AI reads `topics.json` to answer "which video shows X".
 
 | Playlist | Name | Recorded | Planned |
 |---|---|---|---|
 | A | Portal tour and MCP track | 9 | - |
 | B | Shared: account, wallet, gigs and help | 12 | - |
-| C | Venue Studio: register and set up | 2 | - |
+| C | Venue Studio: register and set up | 8 | - |
 
 ## All videos
 
@@ -35,6 +35,12 @@
 | PAR-021 | B | Change requests 2: approve, pass, withdraw, takeover | Change requests 2: approve, pass, withdraw, takeover | 1:29 | 1:32 |
 | PAR-022 | C | Venue dashboard | Venue dashboard | 1:29 | 1:31 |
 | PAR-023 | C | Your venues and registration status | आपके venues और registration status | 1:16 | 1:18 |
+| PAR-024 | C | Register a venue 1: details, photos, category, address | Venue register 1: details, photos, category, address | 1:29 | 1:32 |
+| PAR-025 | C | Register a venue 2: documents, GSTIN and PAN | Venue register 2: documents, GSTIN और PAN | 1:13 | 1:17 |
+| PAR-026 | C | Register a venue 3: owner details and payout method | Venue register 3: owner details और payout method | 1:10 | 1:14 |
+| PAR-027 | C | Register a venue 4: review, submit, resubmit | Venue register 4: review, submit, resubmit | 1:15 | 1:18 |
+| PAR-028 | C | Type, capacity and opening hours | Type, capacity और opening hours | 1:17 | 1:20 |
+| PAR-029 | C | Amenities and security | Amenities और security | 1:17 | 1:16 |
 
 ## What is covered where (all playlists)
 
@@ -188,3 +194,40 @@
 | Columns, status and filters | PAR-023 | 0:27 |
 | Row actions and Register Venue | PAR-023 | 0:42 |
 | MCP: venues_my_venues_table | PAR-023 | 0:59 |
+| What the form and its rail are | PAR-024 | 0:05 |
+| Why: this is your public listing | PAR-024 | 0:15 |
+| Who: new owners | PAR-024 | 0:22 |
+| Name, description and media | PAR-024 | 0:27 |
+| Category tree and address | PAR-024 | 0:39 |
+| Save and continue | PAR-024 | 0:54 |
+| MCP: venues_venue_registration_config, venues_submit_venue_step1 | PAR-024 | 1:05 |
+| What Venue Documents is | PAR-025 | 0:05 |
+| Why: approval needs paperwork | PAR-025 | 0:13 |
+| Who: every new owner | PAR-025 | 0:22 |
+| Document type and file rows | PAR-025 | 0:29 |
+| GSTIN and PAN switches | PAR-025 | 0:39 |
+| MCP: venues_submit_venue_step2 | PAR-025 | 0:52 |
+| What owner and payout sections are | PAR-026 | 0:05 |
+| Why: requests and money reach the right place | PAR-026 | 0:15 |
+| Who: new owners | PAR-026 | 0:23 |
+| Owner name, contact and address | PAR-026 | 0:25 |
+| Bank or UPI, locked after approval | PAR-026 | 0:35 |
+| MCP: venues_submit_venue_step3 | PAR-026 | 0:49 |
+| What Review and Submit is | PAR-027 | 0:05 |
+| Why: one check, one submit | PAR-027 | 0:12 |
+| Who: owners finishing or fixing | PAR-027 | 0:20 |
+| Read, fix and submit | PAR-027 | 0:25 |
+| Statuses, notes and resubmit | PAR-027 | 0:36 |
+| MCP: venues_submit_venue_final, venues_my_venue | PAR-027 | 0:57 |
+| What this page is | PAR-028 | 0:05 |
+| Why: hosts filter by it | PAR-028 | 0:14 |
+| Who: approved venue owners | PAR-028 | 0:22 |
+| Venue type and capacity entries | PAR-028 | 0:28 |
+| Opening hours and weekly off days | PAR-028 | 0:43 |
+| MCP: venues_my_venue, venues_update_venue_setup | PAR-028 | 0:58 |
+| What this page is | PAR-029 | 0:05 |
+| Why: hosts compare venues | PAR-029 | 0:13 |
+| Who: approved venues | PAR-029 | 0:23 |
+| Amenities, Facilities and Venue Security | PAR-029 | 0:26 |
+| Search, add your own, save | PAR-029 | 0:47 |
+| MCP: venues_update_venue_setup | PAR-029 | 1:01 |

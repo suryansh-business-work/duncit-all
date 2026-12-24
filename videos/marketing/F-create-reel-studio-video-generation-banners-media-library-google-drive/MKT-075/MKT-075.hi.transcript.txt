@@ -1,0 +1,22 @@
+Media Library folders और stores (ImageKit, VPS, Drive)
+MKT-075 · HI
+
+[0:05] यह क्या है
+Folders library को व्यवस्थित करते हैं, और हर file एक store में रखी होती है: ImageKit, Duncit server, या Google Drive।
+
+[0:14] यह क्यों है
+क्यों? छोटी pictures ImageKit में ठीक हैं, बड़े videos Duncit server पर बेहतर हैं, और raw footage अक्सर पहले से Drive पर होती है।
+
+[0:25] कौन इस्तेमाल करता है
+Admins folders set up करते हैं।
+
+[0:28] आप क्या कर सकते हैं
+Kept on library को store से filter करता है, या सारे stores एक साथ दिखाता है। Table का Kept on column बताता है कि हर file कहाँ है।
+New folder 60 characters तक का नाम माँगता है और वह क्या है: library folder जो आपकी जोड़ी files रखता है, या Google Drive folder। Keep it on तय करता है कि उसकी files कहाँ रखी जाएँ। हम Demo folder for the tutorial video नाम का एक खाली library folder बनाते हैं, और वह folder bar में दिखता है।
+Bar से folder खोलकर उसके अंदर काम करें, files को folders के बीच move करें, या folder rename और delete करें; delete से पहले पूछा जाता है।
+
+[1:11] MCP से कैसे करें
+MCP से कहिए: Diwali 2026 नाम का folder बनाओ और हमारे logos उसमें move करो। marketing_create_media_folder और marketing_move_media_assets यह करते हैं; folder delete करने पर confirm माँगा जाता है।
+
+[1:28] समापन
+अगले वीडियो में Google Drive: browse, search और share। धन्यवाद।

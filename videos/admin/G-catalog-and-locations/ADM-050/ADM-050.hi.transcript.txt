@@ -1,0 +1,21 @@
+Category डायलॉग: मीडिया, गिफ़्ट कार्ड आर्ट और गैलरी
+ADM-050 · HI
+
+[0:05] यह क्या है
+Category dialog का Media section category की pictures रखता है: gift card की art और एक gallery।
+
+[0:13] यह क्यों है
+क्यों? Gift cards और category page को सही artwork चाहिए।
+
+[0:18] कौन इस्तेमाल करता है
+Catalog admins इसे इस्तेमाल करते हैं।
+
+[0:22] आप क्या कर सकते हैं
+Gift card artwork के दो faces हैं: front image और back image। दोनों खाली छोड़ें तो app generated gradient card ही रखता है।
+Gallery box हर line में एक link लेता है, category page की photos और clips के लिए। हम एक example टाइप करते हैं, फिर cancel करते हैं, इसलिए कुछ सेव नहीं होता। असली save के बाद एक toast confirm करता है।
+
+[0:49] MCP से कैसे करें
+MCP से करें। असिस्टेंट को एक link दीजिए और कहिए कि किसी category की gift card front image वही कर दे। वह pods categories से category खोजता है, और reason के साथ pods update category से सेव करता है।
+
+[1:06] समापन
+देखने के लिए धन्यवाद।

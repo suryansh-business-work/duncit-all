@@ -1,0 +1,22 @@
+The candidate drawer: evidence and score
+CRM-066 · EN
+
+[0:05] What it is
+Review opens one candidate in a drawer, with its score, sources, breakdown and evidence.
+
+[0:20] Why it exists
+You trust a score when you can see the proof behind it.
+
+[0:24] Who uses it
+Sales ops, deciding on one candidate with the proof in hand.
+
+[0:30] What you can do
+At the top, the score and qualification, then details: location, category, phone, email, website and Instagram. Found on lists the pages where it was found, each with a link.
+The score breakdown shows each criterion with its points and status: Verified, Partial or Pending, and the items inside it.
+Below, every piece of evidence with its source link and who recorded it: the AI assistant, a person, or an automatic check. Missing evidence lists what is still unproven.
+
+[1:35] Do it with MCP
+With MCP, ask why a candidate scored 85. crm_crm_lead_candidate and get_lead_quality_details read the same breakdown. verify_lead_evidence records new proof, with a public link.
+
+[1:52] Outro
+Next, starting a discovery. Thanks for watching.

@@ -1,0 +1,102 @@
+1
+00:00:05,846 --> 00:00:10,764
+The Roles page lists every role Duncit
+knows, the built in system roles and the
+
+2
+00:00:10,784 --> 00:00:12,333
+custom ones you add.
+
+3
+00:00:13,128 --> 00:00:14,028
+Why?
+
+4
+00:00:14,503 --> 00:00:19,616
+A role decides who can open which portal,
+so this is where access is designed.
+
+5
+00:00:20,407 --> 00:00:22,307
+Super Admins use it.
+
+6
+00:00:23,053 --> 00:00:27,571
+Each row has a key, a name,
+the portal it opens, a description,
+
+7
+00:00:27,591 --> 00:00:30,003
+and a type: System or Custom.
+
+8
+00:00:30,666 --> 00:00:34,128
+System roles are locked,
+so they cannot be deleted.
+
+9
+00:00:34,921 --> 00:00:37,046
+New Role opens a dialog.
+
+10
+00:00:37,709 --> 00:00:42,309
+The key is a slug in capital letters,
+with an underscore between words.
+
+11
+00:00:42,971 --> 00:00:47,276
+The name is two to a hundred and twenty
+characters, and the description can be up
+
+12
+00:00:47,296 --> 00:00:48,459
+to five hundred.
+
+13
+00:00:49,171 --> 00:00:51,446
+We fill an example and cancel.
+
+14
+00:00:52,247 --> 00:00:56,839
+On a custom role, Edit changes the name,
+portal link and description,
+
+15
+00:00:56,860 --> 00:00:58,297
+but the key is locked.
+
+16
+00:00:58,972 --> 00:01:01,035
+Delete asks you to confirm.
+
+17
+00:01:01,697 --> 00:01:06,122
+People who already hold a deleted role
+keep the key on their account.
+
+18
+00:01:06,917 --> 00:01:08,217
+Do it with MCP.
+
+19
+00:01:08,455 --> 00:01:13,817
+Ask the assistant to create a custom role
+for the Admin portal, with a description.
+
+20
+00:01:14,480 --> 00:01:19,455
+It reads users roles table,
+then runs users create role with a reason.
+
+21
+00:01:20,117 --> 00:01:23,604
+A new role grants nothing until it is
+given to people.
+
+22
+00:01:24,267 --> 00:01:27,304
+Update and delete role also need your yes.
+
+23
+00:01:29,117 --> 00:01:30,555
+Thanks for watching.

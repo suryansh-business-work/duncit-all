@@ -1,6 +1,6 @@
 {
  "portal": "crm",
- "recorded": 85,
+ "recorded": 90,
  "planned": 119,
  "playlists": [
   {
@@ -42,13 +42,13 @@
   {
    "letter": "G",
    "name": "Lead Research",
-   "recorded": 2,
+   "recorded": 5,
    "planned": 5
   },
   {
    "letter": "H",
    "name": "Pipeline analytics",
-   "recorded": 0,
+   "recorded": 2,
    "planned": 8
   },
   {
@@ -12033,6 +12033,941 @@
       "start": 61.5,
       "time": "1:01",
       "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-066",
+   "playlist": "G",
+   "order": 3,
+   "path": "G-lead-research/CRM-066",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "The candidate drawer: evidence and score",
+    "hi": "कैंडिडेट ड्रॉअर: एविडेंस और स्कोर"
+   },
+   "duration_seconds": {
+    "en": 118.6,
+    "hi": 120.67
+   },
+   "summary": {
+    "en": "Trust a candidate score because you can see its proof, plus MCP tools.",
+    "hi": "कैंडिडेट के स्कोर पर भरोसा, क्योंकि उसका सबूत दिखता है, और MCP tool।"
+   },
+   "tags": [
+    "CRM",
+    "Lead Research",
+    "candidate",
+    "evidence",
+    "score breakdown",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_lead_candidate",
+     "mode": "R"
+    },
+    {
+     "name": "get_lead_quality_details",
+     "mode": "R"
+    },
+    {
+     "name": "verify_lead_evidence",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 20.72,
+      "time": "0:20",
+      "title": "Why it exists"
+     },
+     {
+      "start": 24.94,
+      "time": "0:24",
+      "title": "Who uses it"
+     },
+     {
+      "start": 30.22,
+      "time": "0:30",
+      "title": "What you can do"
+     },
+     {
+      "start": 95.57,
+      "time": "1:35",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 112.75,
+      "time": "1:52",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 20.75,
+      "time": "0:20",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.72,
+      "time": "0:25",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 31.41,
+      "time": "0:31",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 97.37,
+      "time": "1:37",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 115.04,
+      "time": "1:55",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Details and sources",
+      "start": 30.5,
+      "time": "0:30",
+      "seg": "s04"
+     },
+     {
+      "topic": "Score breakdown",
+      "start": 47.1,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "Evidence and missing evidence",
+      "start": 62.3,
+      "time": "1:02",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: explain a score",
+      "start": 95.9,
+      "time": "1:35",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "विवरण और source",
+      "start": 31.7,
+      "time": "0:31",
+      "seg": "s04"
+     },
+     {
+      "topic": "स्कोर ब्रेकडाउन",
+      "start": 48.3,
+      "time": "0:48",
+      "seg": "s05"
+     },
+     {
+      "topic": "सबूत और बाक़ी सबूत",
+      "start": 63.5,
+      "time": "1:03",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: स्कोर समझाएँ",
+      "start": 97.7,
+      "time": "1:37",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-067",
+   "playlist": "G",
+   "order": 4,
+   "path": "G-lead-research/CRM-067",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Start a discovery job",
+    "hi": "डिस्कवरी जॉब शुरू करें"
+   },
+   "duration_seconds": {
+    "en": 98.43,
+    "hi": 98.93
+   },
+   "summary": {
+    "en": "Fill the pipeline without searching by hand, plus the MCP discovery tools.",
+    "hi": "हाथ से खोजे बिना पाइपलाइन भरना, और MCP discovery tool।"
+   },
+   "tags": [
+    "CRM",
+    "Lead Research",
+    "discovery",
+    "Instagram",
+    "Google Maps",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "discover_external_leads",
+     "mode": "W"
+    },
+    {
+     "name": "crm_start_crm_lead_discovery",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.06,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 16.9,
+      "time": "0:16",
+      "title": "Who uses it"
+     },
+     {
+      "start": 22.58,
+      "time": "0:22",
+      "title": "What you can do"
+     },
+     {
+      "start": 74.13,
+      "time": "1:14",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 91.34,
+      "time": "1:31",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 12.1,
+      "time": "0:12",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 15.99,
+      "time": "0:15",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 23.15,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 74.89,
+      "time": "1:14",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 92.05,
+      "time": "1:32",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Lead type and place",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Target and minimum score",
+      "start": 39.7,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sources and AI evidence",
+      "start": 55.1,
+      "time": "0:55",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: discover leads",
+      "start": 74.4,
+      "time": "1:14",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "लीड टाइप और जगह",
+      "start": 23.4,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "टारगेट और न्यूनतम स्कोर",
+      "start": 40.1,
+      "time": "0:40",
+      "seg": "s05"
+     },
+     {
+      "topic": "Source और AI सबूत",
+      "start": 55.8,
+      "time": "0:55",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: लीड खोजें",
+      "start": 75.2,
+      "time": "1:15",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-068",
+   "playlist": "G",
+   "order": 5,
+   "path": "G-lead-research/CRM-068",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Discoveries tab: progress, cancel, retry",
+    "hi": "डिस्कवरीज टैब: प्रोग्रेस, कैंसल, रिट्राई"
+   },
+   "duration_seconds": {
+    "en": 96.43,
+    "hi": 99.97
+   },
+   "summary": {
+    "en": "Follow long-running discoveries in one place, plus the MCP job tools.",
+    "hi": "लंबी चलने वाली discoveries एक जगह फ़ॉलो करना, और MCP जॉब tool।"
+   },
+   "tags": [
+    "CRM",
+    "Lead Research",
+    "discoveries",
+    "jobs",
+    "retry",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "get_lead_search_job_status",
+     "mode": "R"
+    },
+    {
+     "name": "crm_crm_lead_discovery_jobs",
+     "mode": "R"
+    },
+    {
+     "name": "cancel_lead_search_job",
+     "mode": "W"
+    },
+    {
+     "name": "retry_lead_search_job",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.1,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.63,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.2,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 71.62,
+      "time": "1:11",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 90.7,
+      "time": "1:30",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.44,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.57,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.77,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.53,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 94.59,
+      "time": "1:34",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "A job card and its counts",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Planned searches and failures",
+      "start": 46.2,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "Show candidates, Run again, Cancel",
+      "start": 57.8,
+      "time": "0:57",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: job status",
+      "start": 71.9,
+      "time": "1:11",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "जॉब कार्ड और गिनतियाँ",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Planned searches और failures",
+      "start": 49.7,
+      "time": "0:49",
+      "seg": "s05"
+     },
+     {
+      "topic": "Show candidates, Run again, Cancel",
+      "start": 61.2,
+      "time": "1:01",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: जॉब status",
+      "start": 75.8,
+      "time": "1:15",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-069",
+   "playlist": "H",
+   "order": 1,
+   "path": "H-analytics-and-reports/CRM-069",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Leads Dashboard (1/2): filters and tiles",
+    "hi": "लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल"
+   },
+   "duration_seconds": {
+    "en": 89.73,
+    "hi": 90.27
+   },
+   "summary": {
+    "en": "Read the health of every pipeline in one glance, plus the MCP dashboard tool.",
+    "hi": "हर पाइपलाइन की हालत एक नज़र में, और MCP डैशबोर्ड tool।"
+   },
+   "tags": [
+    "CRM",
+    "Leads Dashboard",
+    "filters",
+    "tiles",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_leads_dashboard",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.35,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.01,
+      "time": "0:20",
+      "title": "Who uses it"
+     },
+     {
+      "start": 25.25,
+      "time": "0:25",
+      "title": "What you can do"
+     },
+     {
+      "start": 72.83,
+      "time": "1:12",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 83.02,
+      "time": "1:23",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.58,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.04,
+      "time": "0:20",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.95,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 73.81,
+      "time": "1:13",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 83.83,
+      "time": "1:23",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Lead type tabs",
+      "start": 25.5,
+      "time": "0:25",
+      "seg": "s04"
+     },
+     {
+      "topic": "Filters",
+      "start": 36.5,
+      "time": "0:36",
+      "seg": "s05"
+     },
+     {
+      "topic": "The tiles and Refresh",
+      "start": 54.3,
+      "time": "0:54",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: the dashboard",
+      "start": 73.1,
+      "time": "1:13",
+      "seg": "s07"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "लीड टाइप टैब",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "फ़िल्टर",
+      "start": 37.2,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "टाइल और Refresh",
+      "start": 55.4,
+      "time": "0:55",
+      "seg": "s06"
+     },
+     {
+      "topic": "MCP: डैशबोर्ड",
+      "start": 74.1,
+      "time": "1:14",
+      "seg": "s07"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "CRM-070",
+   "playlist": "H",
+   "order": 2,
+   "path": "H-analytics-and-reports/CRM-070",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Leads Dashboard (2/2): types, owners, trend, WhatsApp",
+    "hi": "लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp"
+   },
+   "duration_seconds": {
+    "en": 90.17,
+    "hi": 94
+   },
+   "summary": {
+    "en": "Compare lead types and owners fairly on one page, plus the MCP dashboard tool.",
+    "hi": "लीड टाइप और owner की एक पेज पर तुलना, और MCP डैशबोर्ड tool।"
+   },
+   "tags": [
+    "CRM",
+    "Leads Dashboard",
+    "charts",
+    "owners",
+    "WhatsApp",
+    "MCP"
+   ],
+   "mcp_tools": [
+    {
+     "name": "crm_crm_leads_dashboard",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 14.49,
+      "time": "0:14",
+      "title": "Why it exists"
+     },
+     {
+      "start": 19.42,
+      "time": "0:19",
+      "title": "Who uses it"
+     },
+     {
+      "start": 23.28,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 71.52,
+      "time": "1:11",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.13,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.28,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 21.28,
+      "time": "0:21",
+      "title": "कौन इस्तेमाल करता है"
+     },
+     {
+      "start": 25.98,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 75.61,
+      "time": "1:15",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 88.21,
+      "time": "1:28",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Weekly trend and lead types",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Stages, priority, quality",
+      "start": 34.4,
+      "time": "0:34",
+      "seg": "s05"
+     },
+     {
+      "topic": "Sources, cities, age, WhatsApp",
+      "start": 43.2,
+      "time": "0:43",
+      "seg": "s06"
+     },
+     {
+      "topic": "By type and by owner",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: owners and overdue",
+      "start": 71.8,
+      "time": "1:11",
+      "seg": "s08"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "हफ़्तेवार ट्रेंड और लीड टाइप",
+      "start": 26.3,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "स्टेज, priority, quality",
+      "start": 37.1,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "Source, शहर, उम्र, WhatsApp",
+      "start": 45.4,
+      "time": "0:45",
+      "seg": "s06"
+     },
+     {
+      "topic": "टाइप और owner के हिसाब से",
+      "start": 60.3,
+      "time": "1:00",
+      "seg": "s07"
+     },
+     {
+      "topic": "MCP: owner और overdue",
+      "start": 75.9,
+      "time": "1:15",
+      "seg": "s08"
      }
     ]
    },

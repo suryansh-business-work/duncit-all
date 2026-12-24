@@ -1,0 +1,22 @@
+Super Admins पैनल: Grant और Revoke
+ADM-042 · HI
+
+[0:05] यह क्या है
+Roles page के सबसे ऊपर Super Admins panel है। यह उन लोगों की छोटी list है जिनके लिए Duncit का हर console खुला है।
+
+[0:15] यह क्यों है
+क्यों? यह सबसे ऊँची power है, इसलिए इसे सामने रखा जाता है और हर बदलाव audit होता है।
+
+[0:23] कौन इस्तेमाल करता है
+इसे सिर्फ़ root super admin और दूसरे Super Admins इस्तेमाल करते हैं।
+
+[0:29] आप क्या कर सकते हैं
+हर chip एक Super Admin है। जिस chip पर root लिखा है वह पहला है, और उसे revoke नहीं किया जा सकता। Warning याद दिलाती है कि admin account कभी साझा मत कीजिए: हर admin अपने login से sign in करे।
+Grant करने के लिए नाम या email से व्यक्ति खोजिए और उन्हें चुनिए। उन्हें welcome email मिलता है। हम सिर्फ़ box में टाइप करते हैं और clear करते हैं, इसलिए कोई चुना नहीं जाता।
+Revoke करने के लिए chip के cross को दबाइए। यह confirm पूछता है, Super Admin हटा देता है, उनके बाक़ी roles रखता है, और उन्हें email भेजता है।
+
+[1:11] MCP से कैसे करें
+MCP से करें। पूछिए कि अभी Super Admins कौन हैं। असिस्टेंट users users पढ़ता है। किसी को Super Admin बनाने के लिए वह users grant admin access चलाता है, और हटाने के लिए users revoke admin access। दोनों आपकी हाँ का इंतज़ार करते हैं, और दोनों email भेजते हैं।
+
+[1:34] समापन
+देखने के लिए धन्यवाद।

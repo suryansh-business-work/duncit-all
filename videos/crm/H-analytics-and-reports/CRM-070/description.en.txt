@@ -1,0 +1,17 @@
+Leads Dashboard (2/2): types, owners, trend, WhatsApp
+
+Below the tiles: leads added per week by type, leads by type, where leads stand by stage, priority and quality score, sources and top cities, follow-ups and age of open leads, contact details, WhatsApp leads by stage, and the tables of leads by type and by owner.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:14 Why it exists
+0:19 Who uses it
+0:23 What you can do
+1:11 Do it with MCP
+1:24 Outro
+
+MCP tools: crm_crm_leads_dashboard (read-only)
+Sample prompt: "Which owner has the most overdue leads?"
+
+#Duncit #CRM #LeadsDashboard #charts #owners #WhatsApp #MCP

@@ -1,0 +1,169 @@
+{
+  "id": "ONB-068",
+  "portal": "Onboarding",
+  "portal_label": "Onboarding Portal",
+  "playlist": {
+    "letter": "I",
+    "name": "स्ट्रैटेजिक ऑनबोर्डिंग"
+  },
+  "order": 2,
+  "language": "hi",
+  "summary": "हर anchor का अपना workspace है। Change address or radius से आप चुनते हैं कि कहाँ से नापना है, radius और क्या ढूँढना है तय करते हैं, और पास के matches ढूँढते हैं। सिर्फ़ मौजूदा CRM leads और partners इस्तेमाल होते हैं, कुछ नया नहीं जुड़ता।",
+  "covers": [
+    {
+      "topic": "Open an anchor workspace",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: the centre is picked, never typed",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 34,
+      "time": "0:34",
+      "seg": "s03"
+    },
+    {
+      "topic": "Pick the address",
+      "start": 37.3,
+      "time": "0:37",
+      "seg": "s04"
+    },
+    {
+      "topic": "Radius, look for, and Cancel",
+      "start": 56.4,
+      "time": "0:56",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: strategic_resolve_mapping_centre, strategic_find_nearby_records, strategic_refresh_mapping",
+      "start": 79.4,
+      "time": "1:19",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 105.03,
+  "title": "नज़दीकी मैपिंग: सेंटर और रेडियस",
+  "description": "हर anchor का अपना workspace है। Change address or radius से आप चुनते हैं कि कहाँ से नापना है, radius और क्या ढूँढना है तय करते हैं, और पास के matches ढूँढते हैं। सिर्फ़ मौजूदा CRM leads और partners इस्तेमाल होते हैं, कुछ नया नहीं जुड़ता।",
+  "labels": [
+    "Onboarding",
+    "Strategic Onboarding",
+    "nearby",
+    "centre",
+    "radius"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 25.09,
+      "time": "0:25",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 33.71,
+      "time": "0:33",
+      "title": "किस काम आता है"
+    },
+    {
+      "start": 37.04,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 79.09,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 100.14,
+      "time": "1:40",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "strategic_resolve_mapping_centre",
+      "mode": "W"
+    },
+    {
+      "name": "strategic_find_nearby_records",
+      "mode": "W"
+    },
+    {
+      "name": "strategic_refresh_mapping",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Find CRM leads and partners within 2 km of host anchor ANCHOR-DEMO-1. Let me pick the centre address.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "ONB-068.hi.1080p.mp4",
+    "ONB-068.hi.720p.mp4",
+    "ONB-068.hi.480p.mp4",
+    "ONB-068.hi.360p.mp4",
+    "ONB-068.hi.srt",
+    "ONB-068.hi.vtt",
+    "ONB-068.hi.transcript.txt",
+    "ONB-068.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ONB-068.hi.1080p.mp4",
+      "bytes": 23260480
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ONB-068.hi.720p.mp4",
+      "bytes": 9857456
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ONB-068.hi.480p.mp4",
+      "bytes": 5056467
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ONB-068.hi.360p.mp4",
+      "bytes": 3110841
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:00:31.998Z",
+  "playlist_dir": "I-strategic-onboarding",
+  "needs_decision": "Find Nearby Matches was not pressed: finding nearby records asks Google and writes a list for a real anchor."
+}

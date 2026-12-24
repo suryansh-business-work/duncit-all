@@ -1,0 +1,63 @@
+{
+  "id": "MKT-063",
+  "lang": "en",
+  "duration": 83.81,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 9.48,
+      "text": "The sources panel on the left is where clips come from."
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 10.14,
+      "end": 15.54,
+      "text": "Why? All footage is in one place, with its licence beside it."
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 16.19,
+      "end": 18.61,
+      "text": "You use it while building scenes."
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 19.26,
+      "end": 31.65,
+      "text": "In this reel lists the clips, pictures and sounds the editor can cut from; the cross removes one. Google Drive reads the reel's folder once you share it with the studio and add its link."
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 32.31,
+      "end": 41.35,
+      "text": "Media Library and Stock bring in your brand files and stock videos or photos. Pixabay is another free stock source."
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 43.24,
+      "end": 54.86,
+      "text": "Music searches Jamendo for tracks whose licence allows a marketing reel; keep the credit in the caption. Upload adds your own files, and Voice records a voiceover."
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 58.85,
+      "end": 73.95,
+      "text": "With MCP, ask for stock clips of friends at a cafe: marketing_reel_media_search finds them, and marketing_reel_drive_status checks the Drive folder. Adding is a write; removing a clip asks you to confirm."
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 75.63,
+      "end": 82.91,
+      "text": "Next, Validate for networks, Variants, Analytics and History. Thanks for watching."
+    }
+  ]
+}

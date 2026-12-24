@@ -1,0 +1,21 @@
+Amenities and security
+PAR-029 · EN
+
+[0:05] What it is
+Amenities and Security lists what your venue offers: comfort, facilities and safety.
+
+[0:12] Why it exists
+Why? Hosts compare venues before they ask for a slot. A projector, parking or a security guard can decide it.
+
+[0:22] Who uses it
+Owners of approved venues.
+
+[0:25] What you can do
+Amenities covers AC, Wi-Fi, seating, washroom, food, music and lighting. Facilities covers parking, wheelchair access, a green room and storage. Venue Security covers CCTV, guards, first aid, emergency exits and women safety trained staff.
+Search at the top finds a chip fast. Tap chips to select them. Missing something? Type it and press Add to add your own. Save keeps the list.
+
+[1:00] Do it with MCP
+Ask: add Wi-Fi and CCTV to my venue. The assistant uses venues update venue setup, a write that needs a reason.
+
+[1:12] Outro
+Thanks for watching.

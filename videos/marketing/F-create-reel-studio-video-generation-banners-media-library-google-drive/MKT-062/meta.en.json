@@ -1,0 +1,171 @@
+{
+  "id": "MKT-062",
+  "portal": "Marketing",
+  "portal_label": "Marketing Portal",
+  "playlist": {
+    "letter": "F",
+    "name": "Create: Reel Studio, Video Generation, Banners, Media Library, Google Drive"
+  },
+  "order": 6,
+  "language": "en",
+  "summary": "Reel Studio › Edit › Reel settings: frame, caption style (plain, pill or word by word), brand colour, watermark, name strips, the closing card (headline, button, address, background) and the logo, plus text and music on the timeline.",
+  "covers": [
+    {
+      "topic": "What it is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why it matters",
+      "start": 9.8,
+      "time": "0:09",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 16.4,
+      "time": "0:16",
+      "seg": "s03"
+    },
+    {
+      "topic": "What you can do 1",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s04"
+    },
+    {
+      "topic": "What you can do 2",
+      "start": 30.4,
+      "time": "0:30",
+      "seg": "s05"
+    },
+    {
+      "topic": "What you can do 3",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: marketing_save_reel_spec",
+      "start": 49.6,
+      "time": "0:49",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 74,
+  "title": "Text, captions, logo, music and the ending",
+  "description": "Reel Studio › Edit › Reel settings: frame, caption style (plain, pill or word by word), brand colour, watermark, name strips, the closing card (headline, button, address, background) and the logo, plus text and music on the timeline.",
+  "labels": [
+    "Marketing",
+    "reel studio",
+    "captions",
+    "closing card",
+    "brand"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 9.46,
+      "time": "0:09",
+      "title": "Why it exists"
+    },
+    {
+      "start": 16.07,
+      "time": "0:16",
+      "title": "Who uses it"
+    },
+    {
+      "start": 19.36,
+      "time": "0:19",
+      "title": "What you can do"
+    },
+    {
+      "start": 49.34,
+      "time": "0:49",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 63.3,
+      "time": "1:03",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "marketing_save_reel_spec",
+      "mode": "W"
+    },
+    {
+      "name": "marketing_set_reel_cover",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Use the Duncit logo in the closing card and pill captions.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "MKT-062.en.1080p.mp4",
+    "MKT-062.en.720p.mp4",
+    "MKT-062.en.480p.mp4",
+    "MKT-062.en.360p.mp4",
+    "MKT-062.en.srt",
+    "MKT-062.en.vtt",
+    "MKT-062.en.transcript.txt",
+    "MKT-062.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "MKT-062.en.1080p.mp4",
+      "bytes": 16589662
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "MKT-062.en.720p.mp4",
+      "bytes": 7171282
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "MKT-062.en.480p.mp4",
+      "bytes": 3773715
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "MKT-062.en.360p.mp4",
+      "bytes": 2364158
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "needs_decision": "Changing a setting saves the live reel at once, so the video shows the Reel settings without changing them. Record on a test reel if live changes are wanted.",
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T03:52:06.734Z",
+  "playlist_dir": "F-create-reel-studio-video-generation-banners-media-library-google-drive"
+}

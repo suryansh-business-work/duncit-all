@@ -1,0 +1,22 @@
+Partners list: hosts, venues, sellers and club admins
+ADM-046 · EN
+
+[0:05] What it is
+The Partners page lists everyone who holds a partner role: hosts, venue partners, product sellers and club admins.
+
+[0:14] Why it exists
+Why? It is a quick roster of who runs events and who sells on Duncit.
+
+[0:21] Who uses it
+Onboarding and support teams use it.
+
+[0:24] What you can do
+Each row is one partner, with name and email, one badge for every partner type they hold, a phone number and the joined date. Some people hold more than one type.
+Search by name, email or phone, and use the filter on a column, for example Partner type. The Columns button and Download work like every other table.
+Click a partner to open their user page, where every tab we have seen is available.
+
+[0:54] Do it with MCP
+Do it with MCP. Ask for new host and venue partner accounts that joined this month. The assistant calls users partners table. It only reads.
+
+[1:07] Outro
+Thanks for watching.

@@ -1,0 +1,56 @@
+{
+  "id": "ADM-040",
+  "lang": "hi",
+  "duration": 72.56,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 15.1,
+      "text": "Chats tab उस व्यक्ति से मैच हुए social direct messages दिखाता है। यह read only है, और यहाँ से reply नहीं किया जा सकता।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 15.76,
+      "end": 21.92,
+      "text": "क्यों? Support को हर social inbox हाथ से खोजे बिना context मिल जाता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 22.58,
+      "end": 25.98,
+      "text": "Support और marketing teams इसे इस्तेमाल करती हैं।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 26.64,
+      "end": 38.39,
+      "text": "Conversation account के social handle, phone number या email से मैच होती है। मैच मिलने पर conversations की list दिखती है, और एक खोलने पर उसके messages दिखते हैं।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 39.04,
+      "end": 49.1,
+      "text": "इस व्यक्ति की कोई chat मैच नहीं हुई, इसलिए tab यही बताता है। कुछ छिपा या टूटा नहीं है: tab के पास दिखाने को बस कुछ नहीं है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "mcp",
+      "start": 49.76,
+      "end": 66.29,
+      "text": "MCP से करें। किसी व्यक्ति से मैच हुई social chats माँगिए, और आख़िरी thread का सार। असिस्टेंट marketing social chat history चलाता है, फिर marketing social chat history thread। दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    {
+      "id": "s07",
+      "chapter": "outro",
+      "start": 67.96,
+      "end": 70.06,
+      "text": "देखने के लिए धन्यवाद।"
+    }
+  ]
+}

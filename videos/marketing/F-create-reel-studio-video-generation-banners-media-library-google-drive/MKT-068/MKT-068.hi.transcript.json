@@ -1,0 +1,63 @@
+{
+  "id": "MKT-068",
+  "lang": "hi",
+  "duration": 101.48,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.66,
+      "text": "Models for this computer में video models हैं, आपका graphics card क्या चला सकता है, और क्या पहले से installed है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.33,
+      "end": 24.11,
+      "text": "क्यों? सही model आपकी graphics memory पर निर्भर है। Card के लिए बहुत बड़ा model fail होता है या बहुत धीरे चलता है।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 24.76,
+      "end": 28.95,
+      "text": "पहली बार इसे देखें, और नया card लगाने के बाद फिर।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.61,
+      "end": 46.68,
+      "text": "Wan 2.2 TI2V 5B पर Recommended और Installed लिखा है। Wan 2.1 T2V 1.3B भी installed है: 8 GB cards के लिए सुरक्षित choice। हर row में download size और clip length दिखती है।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 47.33,
+      "end": 62.89,
+      "text": "Post करने से पहले licence पढ़ें: Apache 2.0 commercial use allow करता है, LTX-Video का अपना licence है। जो model installed नहीं है उसकी हर file, उसका ComfyUI folder और Download button दिखता है।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 63.55,
+      "end": 76.47,
+      "text": "MiniMax H3 sound के साथ video बनाता है, पर manager के चालू करने तक यह Switched off है: इसका licence सीमित करता है कि post कहाँ दिख सकती है, और यह 16 GB card भर देता है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 77.13,
+      "end": 91.77,
+      "text": "MCP से पूछिए: इस computer को कौन सा video model इस्तेमाल करना चाहिए? यह marketing_video_gen_setup पढ़ता है। Computer measure करना और model बदलना writes हैं, और दोनों confirm माँगते हैं।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 93.44,
+      "end": 100.58,
+      "text": "अगले वीडियो में Deep Think: strategy, scenes, caption, CTA। धन्यवाद।"
+    }
+  ]
+}

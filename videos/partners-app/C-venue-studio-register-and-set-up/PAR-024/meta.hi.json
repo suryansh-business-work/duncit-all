@@ -1,0 +1,170 @@
+{
+  "id": "PAR-024",
+  "portal": "Partners App",
+  "portal_label": "Partners App",
+  "playlist": {
+    "letter": "C",
+    "name": "Venue Studio: रजिस्टर और सेटअप"
+  },
+  "order": 3,
+  "language": "hi",
+  "summary": "Venue registration form का पहला step: section rail, venue का नाम और description, cover image, gallery और video, category tree, state, city और locality वाला address, और Save and continue।",
+  "covers": [
+    {
+      "topic": "What the form and its rail are",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: this is your public listing",
+      "start": 15.4,
+      "time": "0:15",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who: new owners",
+      "start": 23.9,
+      "time": "0:23",
+      "seg": "s03"
+    },
+    {
+      "topic": "Name, description and media",
+      "start": 29.1,
+      "time": "0:29",
+      "seg": "s04"
+    },
+    {
+      "topic": "Category tree and address",
+      "start": 41,
+      "time": "0:40",
+      "seg": "s05"
+    },
+    {
+      "topic": "Save and continue",
+      "start": 56.6,
+      "time": "0:56",
+      "seg": "s06"
+    },
+    {
+      "topic": "MCP: venues_venue_registration_config, venues_submit_venue_step1",
+      "start": 69,
+      "time": "1:08",
+      "seg": "s07"
+    }
+  ],
+  "duration_seconds": 92.87,
+  "title": "Venue register 1: details, photos, category, address",
+  "description": "Venue registration form का पहला step: section rail, venue का नाम और description, cover image, gallery और video, category tree, state, city और locality वाला address, और Save and continue।",
+  "labels": [
+    "Partners App",
+    "Venue Studio",
+    "register venue",
+    "venue details"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+    },
+    {
+      "start": 15.08,
+      "time": "0:15",
+      "title": "यह क्यों है"
+    },
+    {
+      "start": 23.61,
+      "time": "0:23",
+      "title": "कौन इस्तेमाल करता है"
+    },
+    {
+      "start": 28.8,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+    },
+    {
+      "start": 68.68,
+      "time": "1:08",
+      "title": "MCP से कैसे करें"
+    },
+    {
+      "start": 87.98,
+      "time": "1:27",
+      "title": "समापन"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "venues_venue_registration_config",
+      "mode": "R"
+    },
+    {
+      "name": "venues_submit_venue_step1",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Start a venue called Demo Cafe.",
+  "mcp_confirm_shown": false,
+  "files": [
+    "PAR-024.hi.1080p.mp4",
+    "PAR-024.hi.720p.mp4",
+    "PAR-024.hi.480p.mp4",
+    "PAR-024.hi.360p.mp4",
+    "PAR-024.hi.srt",
+    "PAR-024.hi.vtt",
+    "PAR-024.hi.transcript.txt",
+    "PAR-024.hi.transcript.json",
+    "chapters.hi.json",
+    "thumbnail.hi.jpg",
+    "description.hi.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "PAR-024.hi.1080p.mp4",
+      "bytes": 13536242
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "PAR-024.hi.720p.mp4",
+      "bytes": 6159380
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "PAR-024.hi.480p.mp4",
+      "bytes": 3429990
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "PAR-024.hi.360p.mp4",
+      "bytes": 2181761
+    }
+  ],
+  "fps": 30,
+  "voice": "hi-IN-SwaraNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:00:10.542Z",
+  "playlist_dir": "C-venue-studio-register-and-set-up",
+  "needs_decision": "Nothing is saved: Save and continue would create a real draft venue on production, so the form is filled with demo text and left."
+}

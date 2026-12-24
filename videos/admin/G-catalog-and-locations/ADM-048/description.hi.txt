@@ -1,0 +1,17 @@
+Categories: तीन-कॉलम ट्री
+
+Super category, Category और Sub-category का tree जो हर pod, host और filter इस्तेमाल करता है। आप तीन columns देखेंगे, एक category में drill करेंगे, और edit तथा delete icons (दिखाए जाते हैं, दबाए कभी नहीं)।
+
+अध्याय
+0:00 परिचय
+0:05 यह क्या है
+0:17 यह क्यों है
+0:24 कौन इस्तेमाल करता है
+0:28 आप क्या कर सकते हैं
+0:59 MCP से कैसे करें
+1:20 समापन
+
+MCP tools: pods_categories (सिर्फ़ पढ़ना), pods_create_category (बदलाव), pods_update_category (बदलाव), pods_delete_category (बदलाव)
+सैंपल प्रॉम्प्ट: "Show the For You super category with its categories and subcategories."
+
+#Duncit #Admin #categories #catalog #tree

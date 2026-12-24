@@ -5902,6 +5902,426 @@
    "playlist_name": "Lead Research"
   },
   {
+   "topic": "Details and sources",
+   "language": "en",
+   "video": "CRM-066",
+   "title": "The candidate drawer: evidence and score",
+   "start": 30.5,
+   "time": "0:30",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Score breakdown",
+   "language": "en",
+   "video": "CRM-066",
+   "title": "The candidate drawer: evidence and score",
+   "start": 47.1,
+   "time": "0:47",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Evidence and missing evidence",
+   "language": "en",
+   "video": "CRM-066",
+   "title": "The candidate drawer: evidence and score",
+   "start": 62.3,
+   "time": "1:02",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "MCP: explain a score",
+   "language": "en",
+   "video": "CRM-066",
+   "title": "The candidate drawer: evidence and score",
+   "start": 95.9,
+   "time": "1:35",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "विवरण और source",
+   "language": "hi",
+   "video": "CRM-066",
+   "title": "कैंडिडेट ड्रॉअर: एविडेंस और स्कोर",
+   "start": 31.7,
+   "time": "0:31",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "स्कोर ब्रेकडाउन",
+   "language": "hi",
+   "video": "CRM-066",
+   "title": "कैंडिडेट ड्रॉअर: एविडेंस और स्कोर",
+   "start": 48.3,
+   "time": "0:48",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "सबूत और बाक़ी सबूत",
+   "language": "hi",
+   "video": "CRM-066",
+   "title": "कैंडिडेट ड्रॉअर: एविडेंस और स्कोर",
+   "start": 63.5,
+   "time": "1:03",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "MCP: स्कोर समझाएँ",
+   "language": "hi",
+   "video": "CRM-066",
+   "title": "कैंडिडेट ड्रॉअर: एविडेंस और स्कोर",
+   "start": 97.7,
+   "time": "1:37",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Lead type and place",
+   "language": "en",
+   "video": "CRM-067",
+   "title": "Start a discovery job",
+   "start": 22.9,
+   "time": "0:22",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Target and minimum score",
+   "language": "en",
+   "video": "CRM-067",
+   "title": "Start a discovery job",
+   "start": 39.7,
+   "time": "0:39",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Sources and AI evidence",
+   "language": "en",
+   "video": "CRM-067",
+   "title": "Start a discovery job",
+   "start": 55.1,
+   "time": "0:55",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "MCP: discover leads",
+   "language": "en",
+   "video": "CRM-067",
+   "title": "Start a discovery job",
+   "start": 74.4,
+   "time": "1:14",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "लीड टाइप और जगह",
+   "language": "hi",
+   "video": "CRM-067",
+   "title": "डिस्कवरी जॉब शुरू करें",
+   "start": 23.4,
+   "time": "0:23",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "टारगेट और न्यूनतम स्कोर",
+   "language": "hi",
+   "video": "CRM-067",
+   "title": "डिस्कवरी जॉब शुरू करें",
+   "start": 40.1,
+   "time": "0:40",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Source और AI सबूत",
+   "language": "hi",
+   "video": "CRM-067",
+   "title": "डिस्कवरी जॉब शुरू करें",
+   "start": 55.8,
+   "time": "0:55",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "MCP: लीड खोजें",
+   "language": "hi",
+   "video": "CRM-067",
+   "title": "डिस्कवरी जॉब शुरू करें",
+   "start": 75.2,
+   "time": "1:15",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "A job card and its counts",
+   "language": "en",
+   "video": "CRM-068",
+   "title": "Discoveries tab: progress, cancel, retry",
+   "start": 23.5,
+   "time": "0:23",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Planned searches and failures",
+   "language": "en",
+   "video": "CRM-068",
+   "title": "Discoveries tab: progress, cancel, retry",
+   "start": 46.2,
+   "time": "0:46",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Show candidates, Run again, Cancel",
+   "language": "en",
+   "video": "CRM-068",
+   "title": "Discoveries tab: progress, cancel, retry",
+   "start": 57.8,
+   "time": "0:57",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "MCP: job status",
+   "language": "en",
+   "video": "CRM-068",
+   "title": "Discoveries tab: progress, cancel, retry",
+   "start": 71.9,
+   "time": "1:11",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "जॉब कार्ड और गिनतियाँ",
+   "language": "hi",
+   "video": "CRM-068",
+   "title": "डिस्कवरीज टैब: प्रोग्रेस, कैंसल, रिट्राई",
+   "start": 26.1,
+   "time": "0:26",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Planned searches और failures",
+   "language": "hi",
+   "video": "CRM-068",
+   "title": "डिस्कवरीज टैब: प्रोग्रेस, कैंसल, रिट्राई",
+   "start": 49.7,
+   "time": "0:49",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Show candidates, Run again, Cancel",
+   "language": "hi",
+   "video": "CRM-068",
+   "title": "डिस्कवरीज टैब: प्रोग्रेस, कैंसल, रिट्राई",
+   "start": 61.2,
+   "time": "1:01",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "MCP: जॉब status",
+   "language": "hi",
+   "video": "CRM-068",
+   "title": "डिस्कवरीज टैब: प्रोग्रेस, कैंसल, रिट्राई",
+   "start": 75.8,
+   "time": "1:15",
+   "playlist": "G",
+   "playlist_name": "Lead Research"
+  },
+  {
+   "topic": "Lead type tabs",
+   "language": "en",
+   "video": "CRM-069",
+   "title": "Leads Dashboard (1/2): filters and tiles",
+   "start": 25.5,
+   "time": "0:25",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Filters",
+   "language": "en",
+   "video": "CRM-069",
+   "title": "Leads Dashboard (1/2): filters and tiles",
+   "start": 36.5,
+   "time": "0:36",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "The tiles and Refresh",
+   "language": "en",
+   "video": "CRM-069",
+   "title": "Leads Dashboard (1/2): filters and tiles",
+   "start": 54.3,
+   "time": "0:54",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "MCP: the dashboard",
+   "language": "en",
+   "video": "CRM-069",
+   "title": "Leads Dashboard (1/2): filters and tiles",
+   "start": 73.1,
+   "time": "1:13",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "लीड टाइप टैब",
+   "language": "hi",
+   "video": "CRM-069",
+   "title": "लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल",
+   "start": 26.3,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "फ़िल्टर",
+   "language": "hi",
+   "video": "CRM-069",
+   "title": "लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल",
+   "start": 37.2,
+   "time": "0:37",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "टाइल और Refresh",
+   "language": "hi",
+   "video": "CRM-069",
+   "title": "लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल",
+   "start": 55.4,
+   "time": "0:55",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "MCP: डैशबोर्ड",
+   "language": "hi",
+   "video": "CRM-069",
+   "title": "लीड्स डैशबोर्ड (1/2): फ़िल्टर और टाइल",
+   "start": 74.1,
+   "time": "1:14",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Weekly trend and lead types",
+   "language": "en",
+   "video": "CRM-070",
+   "title": "Leads Dashboard (2/2): types, owners, trend, WhatsApp",
+   "start": 23.6,
+   "time": "0:23",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Stages, priority, quality",
+   "language": "en",
+   "video": "CRM-070",
+   "title": "Leads Dashboard (2/2): types, owners, trend, WhatsApp",
+   "start": 34.4,
+   "time": "0:34",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Sources, cities, age, WhatsApp",
+   "language": "en",
+   "video": "CRM-070",
+   "title": "Leads Dashboard (2/2): types, owners, trend, WhatsApp",
+   "start": 43.2,
+   "time": "0:43",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "By type and by owner",
+   "language": "en",
+   "video": "CRM-070",
+   "title": "Leads Dashboard (2/2): types, owners, trend, WhatsApp",
+   "start": 56.6,
+   "time": "0:56",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "MCP: owners and overdue",
+   "language": "en",
+   "video": "CRM-070",
+   "title": "Leads Dashboard (2/2): types, owners, trend, WhatsApp",
+   "start": 71.8,
+   "time": "1:11",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "हफ़्तेवार ट्रेंड और लीड टाइप",
+   "language": "hi",
+   "video": "CRM-070",
+   "title": "लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp",
+   "start": 26.3,
+   "time": "0:26",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "स्टेज, priority, quality",
+   "language": "hi",
+   "video": "CRM-070",
+   "title": "लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp",
+   "start": 37.1,
+   "time": "0:37",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "Source, शहर, उम्र, WhatsApp",
+   "language": "hi",
+   "video": "CRM-070",
+   "title": "लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp",
+   "start": 45.4,
+   "time": "0:45",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "टाइप और owner के हिसाब से",
+   "language": "hi",
+   "video": "CRM-070",
+   "title": "लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp",
+   "start": 60.3,
+   "time": "1:00",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
+   "topic": "MCP: owner और overdue",
+   "language": "hi",
+   "video": "CRM-070",
+   "title": "लीड्स डैशबोर्ड (2/2): टाइप, ओनर, ट्रेंड, WhatsApp",
+   "start": 75.9,
+   "time": "1:15",
+   "playlist": "H",
+   "playlist_name": "Analytics and reports"
+  },
+  {
    "topic": "What Email Verifier does",
    "language": "en",
    "video": "CRM-096",

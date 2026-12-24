@@ -1,0 +1,76 @@
+WEBVTT
+
+1
+00:00:05.853 --> 00:00:10.141
+Clips is the rendering step:
+each planned scene becomes a short clip.
+
+2
+00:00:10.942 --> 00:00:11.842
+Why?
+
+3
+00:00:12.317 --> 00:00:16.672
+Draft clips are quick and rough;
+you render Final only for the scenes you
+
+4
+00:00:16.692 --> 00:00:18.630
+like, which saves hours.
+
+5
+00:00:19.426 --> 00:00:21.376
+You come here after the plan.
+
+6
+00:00:22.180 --> 00:00:27.043
+Choose Draft or Final and the model,
+then generate all scenes or one.
+
+7
+00:00:27.705 --> 00:00:31.230
+Each clip shows live progress and its
+place in the queue.
+
+8
+00:00:31.893 --> 00:00:37.205
+Pick the take you like with Use this clip,
+download it, or cancel and retry.
+
+9
+00:00:37.997 --> 00:00:41.235
+Rendering needs the bridge running on the
+paired computer.
+
+10
+00:00:41.897 --> 00:00:46.385
+Here it is not, so generating is locked,
+and no clip is shown.
+
+11
+00:00:47.182 --> 00:00:51.957
+With MCP, ask how long the draft clips
+will take: marketing_video_gen_estimate
+
+12
+00:00:53.045 --> 00:00:53.945
+reads it.
+
+13
+00:00:54.519 --> 00:00:58.932
+marketing_generate_video_gen_clips asks
+you to confirm, marketing_video_gen_jobs
+
+14
+00:00:59.845 --> 00:01:03.070
+shows the queue, and cancelling asks
+again.
+
+15
+00:01:04.883 --> 00:01:09.196
+Next, Edit and Final video:
+build the edit and export.
+
+16
+00:01:09.858 --> 00:01:11.296
+Thanks for watching.

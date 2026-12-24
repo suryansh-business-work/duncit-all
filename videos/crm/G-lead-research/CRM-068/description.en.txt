@@ -1,0 +1,17 @@
+Discoveries tab: progress, cancel, retry
+
+Every discovery job as a card: what it searched for, when it started and finished, how many qualifying leads it found against the target, the counts, the planned searches, the failures with their reasons, and Show candidates, Run again or Cancel.
+
+Chapters
+0:00 Intro
+0:05 What it is
+0:13 Why it exists
+0:19 Who uses it
+0:23 What you can do
+1:11 Do it with MCP
+1:30 Outro
+
+MCP tools: get_lead_search_job_status (read-only), crm_crm_lead_discovery_jobs (read-only), cancel_lead_search_job (writes), retry_lead_search_job (writes)
+Sample prompt: "How is my discovery job going?"
+
+#Duncit #CRM #LeadResearch #discoveries #jobs #retry #MCP

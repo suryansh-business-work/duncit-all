@@ -1,0 +1,63 @@
+{
+  "id": "MKT-066",
+  "lang": "hi",
+  "duration": 97.52,
+  "segments": [
+    {
+      "id": "s01",
+      "chapter": "what",
+      "start": 5.81,
+      "end": 13.91,
+      "text": "Video Generation एक marketing video की planning करता है और उसके clips ComfyUI के ज़रिए आपके अपने graphics card पर बनाता है।"
+    },
+    {
+      "id": "s02",
+      "chapter": "why",
+      "start": 14.56,
+      "end": 23.23,
+      "text": "क्यों? Clips आपके pair किए computer पर बनते हैं, cloud में कभी नहीं, इसलिए cloud video का कोई bill नहीं।"
+    },
+    {
+      "id": "s03",
+      "chapter": "who",
+      "start": 23.89,
+      "end": 29.23,
+      "text": "यह उन marketers के लिए है जिनके पास NVIDIA graphics card वाला computer है।"
+    },
+    {
+      "id": "s04",
+      "chapter": "do",
+      "start": 29.89,
+      "end": 44.15,
+      "text": "Guide में चार steps हैं: ComfyUI वाला computer pair करें; video बताइए और Deep Think से scenes plan कराइए; drafts बनाइए, फिर पसंद के scenes के final clips; और edit, export और share।"
+    },
+    {
+      "id": "s05",
+      "chapter": "do",
+      "start": 44.81,
+      "end": 55.78,
+      "text": "नीचे paired computer है। यहाँ लिखा है Generating is locked: उस computer पर bridge नहीं चल रहा, इसलिए generate करने से पहले उसे फिर से चालू करें।"
+    },
+    {
+      "id": "s06",
+      "chapter": "do",
+      "start": 56.44,
+      "end": 70.88,
+      "text": "New video में idea, audience, platform, जैसे Reels, Shorts या LinkedIn, और aspect पूछा जाता है। फिर आपके videos table में scenes और prompt score के साथ दिखते हैं; अभी कोई नहीं है।"
+    },
+    {
+      "id": "s07",
+      "chapter": "mcp",
+      "start": 71.54,
+      "end": 86.86,
+      "text": "MCP से पूछिए: क्या मैं अभी video generate कर सकता हूँ, नहीं तो क्यों? असिस्टेंट marketing_video_gen_setup और projects list पढ़ता है। Video बनाना एक write है, और delete करने पर confirm माँगा जाता है।"
+    },
+    {
+      "id": "s08",
+      "chapter": "outro",
+      "start": 88.53,
+      "end": 96.62,
+      "text": "अगले वीडियो में अपना computer set up करें: ComfyUI, Node 22, pairing code। धन्यवाद।"
+    }
+  ]
+}

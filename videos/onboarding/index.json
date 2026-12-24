@@ -1,6 +1,6 @@
 {
  "portal": "onboarding",
- "recorded": 38,
+ "recorded": 46,
  "planned": 95,
  "playlists": [
   {
@@ -18,7 +18,7 @@
   {
    "letter": "C",
    "name": "Host onboarding",
-   "recorded": 4,
+   "recorded": 5,
    "planned": 13
   },
   {
@@ -48,13 +48,13 @@
   {
    "letter": "H",
    "name": "External surveys",
-   "recorded": 0,
+   "recorded": 5,
    "planned": 11
   },
   {
    "letter": "I",
    "name": "Strategic Onboarding",
-   "recorded": 5,
+   "recorded": 7,
    "planned": 7
   },
   {
@@ -2591,6 +2591,1662 @@
       "topic": "MCP: hosts_hosts_table, hosts_hosts",
       "start": 62,
       "time": "1:01",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-013",
+   "playlist": "C",
+   "order": 5,
+   "path": "C-host-onboarding/ONB-013",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Reviewing a host (1): application, contact and identity",
+    "hi": "होस्ट रिव्यू (1): आवेदन, संपर्क और पहचान"
+   },
+   "duration_seconds": {
+    "en": 83.17,
+    "hi": 84.77
+   },
+   "summary": {
+    "en": "The Review dialog is where a host application is checked. Its first half shows what the host submitted, how to reach them and who they say they are.",
+    "hi": "Review dialog में host application की जाँच होती है। इसके पहले हिस्से में host ने क्या भेजा, उनसे कैसे बात करें और वे अपनी पहचान क्या बताते हैं, यह दिखता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "hosts",
+    "review",
+    "identity",
+    "KYC"
+   ],
+   "mcp_tools": [
+    {
+     "name": "hosts_host",
+     "mode": "R"
+    },
+    {
+     "name": "crm_user_survey_responses",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 17.05,
+      "time": "0:17",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.89,
+      "time": "0:23",
+      "title": "What it is used for"
+     },
+     {
+      "start": 27.82,
+      "time": "0:27",
+      "title": "What you can do"
+     },
+     {
+      "start": 59.42,
+      "time": "0:59",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 78.25,
+      "time": "1:18",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.37,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.06,
+      "time": "0:25",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 29.06,
+      "time": "0:29",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 60.33,
+      "time": "1:00",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 79.85,
+      "time": "1:19",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Open the Review dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: every proof in one place",
+      "start": 17.4,
+      "time": "0:17",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 24.2,
+      "time": "0:24",
+      "seg": "s03"
+     },
+     {
+      "topic": "Application, contact and identity",
+      "start": 28.1,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Other ID documents and the address",
+      "start": 42,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_host, crm_user_survey_responses",
+      "start": 59.7,
+      "time": "0:59",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Open the Review dialog",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: every proof in one place",
+      "start": 18.7,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Application, contact and identity",
+      "start": 29.4,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Other ID documents and the address",
+      "start": 42.5,
+      "time": "0:42",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: hosts_host, crm_user_survey_responses",
+      "start": 60.6,
+      "time": "1:00",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-062",
+   "playlist": "H",
+   "order": 7,
+   "path": "H-external-surveys/ONB-062",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Share, copy link and duplicate a survey",
+    "hi": "शेयर, लिंक कॉपी और डुप्लिकेट"
+   },
+   "duration_seconds": {
+    "en": 63.07,
+    "hi": 68.5
+   },
+   "summary": {
+    "en": "Share shows the public link of a survey with a tracking hint. Copy link copies it. Duplicate clones a survey.",
+    "hi": "Share survey का public link tracking hint के साथ दिखाता है। Copy link उसे copy करता है। Duplicate survey की copy बनाता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "share",
+    "copy link",
+    "duplicate"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_external_survey",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_duplicate_external_survey",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.19,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 20.36,
+      "time": "0:20",
+      "title": "What it is used for"
+     },
+     {
+      "start": 23.27,
+      "time": "0:23",
+      "title": "What you can do"
+     },
+     {
+      "start": 44.38,
+      "time": "0:44",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 58.16,
+      "time": "0:58",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.99,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 22.78,
+      "time": "0:22",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 25.73,
+      "time": "0:25",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 48.87,
+      "time": "0:48",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 63.61,
+      "time": "1:03",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The row menu of a survey",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a link, and no rebuilding",
+      "start": 15.5,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.7,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "Share and Copy link",
+      "start": 23.6,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Duplicate with a new title",
+      "start": 34.5,
+      "time": "0:34",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey, onboarding_duplicate_external_survey",
+      "start": 44.7,
+      "time": "0:44",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The row menu of a survey",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: a link, and no rebuilding",
+      "start": 16.3,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.1,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Share and Copy link",
+      "start": 26,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Duplicate with a new title",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey, onboarding_duplicate_external_survey",
+      "start": 49.2,
+      "time": "0:49",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-063",
+   "playlist": "H",
+   "order": 8,
+   "path": "H-external-surveys/ONB-063",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Responses table",
+    "hi": "रिस्पॉन्स टेबल"
+   },
+   "duration_seconds": {
+    "en": 89.33,
+    "hi": 66
+   },
+   "summary": {
+    "en": "The Responses table lists everyone who started or finished one survey.",
+    "hi": "Responses table उन सभी को दिखाती है जिन्होंने एक survey शुरू या पूरा किया।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "responses",
+    "table"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_external_survey_responses_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 38.46,
+      "time": "0:38",
+      "title": "Why it exists"
+     },
+     {
+      "start": 44.02,
+      "time": "0:44",
+      "title": "What it is used for"
+     },
+     {
+      "start": 46.93,
+      "time": "0:46",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.33,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.43,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.71,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 20.19,
+      "time": "0:20",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 23.14,
+      "time": "0:23",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 46.63,
+      "time": "0:46",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 61.1,
+      "time": "1:01",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Open the Responses table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: follow up and see drop-off",
+      "start": 38.8,
+      "time": "0:38",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 44.3,
+      "time": "0:44",
+      "seg": "s03"
+     },
+     {
+      "topic": "The columns",
+      "start": 47.2,
+      "time": "0:47",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search, sort and open a row",
+      "start": 62.6,
+      "time": "1:02",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey_responses_table",
+      "start": 70.6,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Open the Responses table",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: follow up and see drop-off",
+      "start": 14,
+      "time": "0:14",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20.5,
+      "time": "0:20",
+      "seg": "s03"
+     },
+     {
+      "topic": "The columns",
+      "start": 23.4,
+      "time": "0:23",
+      "seg": "s04"
+     },
+     {
+      "topic": "Search, sort and open a row",
+      "start": 38.3,
+      "time": "0:38",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey_responses_table",
+      "start": 46.9,
+      "time": "0:46",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-064",
+   "playlist": "H",
+   "order": 9,
+   "path": "H-external-surveys/ONB-064",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Response drawer",
+    "hi": "रिस्पॉन्स ड्रॉअर"
+   },
+   "duration_seconds": {
+    "en": 74.37,
+    "hi": 75.03
+   },
+   "summary": {
+    "en": "The response drawer shows one response: a summary, the CRM and user matches, the tracking and the answers.",
+    "hi": "Response drawer एक response दिखाता है: summary, CRM और user matches, tracking और जवाब।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "responses",
+    "drawer",
+    "CRM match"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_external_survey_response",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_delete_external_survey_response",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 19.37,
+      "time": "0:19",
+      "title": "Why it exists"
+     },
+     {
+      "start": 25.35,
+      "time": "0:25",
+      "title": "What it is used for"
+     },
+     {
+      "start": 28.26,
+      "time": "0:28",
+      "title": "What you can do"
+     },
+     {
+      "start": 54.28,
+      "time": "0:54",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 69.45,
+      "time": "1:09",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 17.92,
+      "time": "0:17",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 25.77,
+      "time": "0:25",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 28.73,
+      "time": "0:28",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 55.08,
+      "time": "0:55",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 70.13,
+      "time": "1:10",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Open one response",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: match the answer to a person",
+      "start": 19.7,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 25.7,
+      "time": "0:25",
+      "seg": "s03"
+     },
+     {
+      "topic": "Summary, matches, tracking and answers",
+      "start": 28.6,
+      "time": "0:28",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete with a confirm dialog",
+      "start": 46.2,
+      "time": "0:46",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey_response, onboarding_delete_external_survey_response",
+      "start": 54.6,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Open one response",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: match the answer to a person",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.1,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Summary, matches, tracking and answers",
+      "start": 29,
+      "time": "0:29",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete with a confirm dialog",
+      "start": 45.7,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey_response, onboarding_delete_external_survey_response",
+      "start": 55.4,
+      "time": "0:55",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-065",
+   "playlist": "H",
+   "order": 10,
+   "path": "H-external-surveys/ONB-065",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Survey insights",
+    "hi": "सर्वे इनसाइट्स"
+   },
+   "duration_seconds": {
+    "en": 66.2,
+    "hi": 68.77
+   },
+   "summary": {
+    "en": "Survey Insights shows a funnel and a per question analysis of one survey.",
+    "hi": "Survey Insights एक survey का funnel और हर सवाल का विश्लेषण दिखाता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "insights",
+    "funnel",
+    "NPS"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_external_survey_insights",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_external_survey",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.5,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 13.45,
+      "time": "0:13",
+      "title": "Why it exists"
+     },
+     {
+      "start": 17.93,
+      "time": "0:17",
+      "title": "What it is used for"
+     },
+     {
+      "start": 20.83,
+      "time": "0:20",
+      "title": "What you can do"
+     },
+     {
+      "start": 44.35,
+      "time": "0:44",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 61.3,
+      "time": "1:01",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 13.52,
+      "time": "0:13",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 19.69,
+      "time": "0:19",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 22.65,
+      "time": "0:22",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 45.63,
+      "time": "0:45",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 63.88,
+      "time": "1:03",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Open the Insights page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: which questions lose people",
+      "start": 13.7,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 18.2,
+      "time": "0:18",
+      "seg": "s03"
+     },
+     {
+      "topic": "Range, funnel tiles and the chart",
+      "start": 21.1,
+      "time": "0:21",
+      "seg": "s04"
+     },
+     {
+      "topic": "Per question cards",
+      "start": 35.2,
+      "time": "0:35",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey_insights, onboarding_external_survey",
+      "start": 44.7,
+      "time": "0:44",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Open the Insights page",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: which questions lose people",
+      "start": 13.8,
+      "time": "0:13",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 20,
+      "time": "0:19",
+      "seg": "s03"
+     },
+     {
+      "topic": "Range, funnel tiles and the chart",
+      "start": 22.9,
+      "time": "0:22",
+      "seg": "s04"
+     },
+     {
+      "topic": "Per question cards",
+      "start": 37.3,
+      "time": "0:37",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_external_survey_insights, onboarding_external_survey",
+      "start": 45.9,
+      "time": "0:45",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-066",
+   "playlist": "H",
+   "order": 11,
+   "path": "H-external-surveys/ONB-066",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Close, reopen, back to draft and delete",
+    "hi": "क्लोज़, रीओपन, ड्राफ्ट में वापस और डिलीट"
+   },
+   "duration_seconds": {
+    "en": 70.2,
+    "hi": 73.9
+   },
+   "summary": {
+    "en": "A survey moves through Publish, Close, Reopen and Back to draft, and it can be deleted. These actions sit in the row menu.",
+    "hi": "Survey Publish, Close, Reopen और Back to draft से गुज़रता है, और उसे delete भी किया जा सकता है। ये actions row menu में हैं।"
+   },
+   "tags": [
+    "Onboarding",
+    "external surveys",
+    "close",
+    "reopen",
+    "delete",
+    "status"
+   ],
+   "mcp_tools": [
+    {
+     "name": "onboarding_set_external_survey_status",
+     "mode": "W"
+    },
+    {
+     "name": "onboarding_delete_external_survey",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 15.37,
+      "time": "0:15",
+      "title": "Why it exists"
+     },
+     {
+      "start": 23.18,
+      "time": "0:23",
+      "title": "What it is used for"
+     },
+     {
+      "start": 26.1,
+      "time": "0:26",
+      "title": "What you can do"
+     },
+     {
+      "start": 50.84,
+      "time": "0:50",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 65.28,
+      "time": "1:05",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 15.96,
+      "time": "0:15",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 23.44,
+      "time": "0:23",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 26.39,
+      "time": "0:26",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 54.35,
+      "time": "0:54",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 68.98,
+      "time": "1:08",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "The status actions in the row menu",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: close stops answers, delete removes data",
+      "start": 15.7,
+      "time": "0:15",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.5,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Publish, Close, Reopen and Back to draft",
+      "start": 26.4,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete is permanent",
+      "start": 39.6,
+      "time": "0:39",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_set_external_survey_status, onboarding_delete_external_survey",
+      "start": 51.1,
+      "time": "0:51",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "The status actions in the row menu",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: close stops answers, delete removes data",
+      "start": 16.3,
+      "time": "0:16",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 23.7,
+      "time": "0:23",
+      "seg": "s03"
+     },
+     {
+      "topic": "Publish, Close, Reopen and Back to draft",
+      "start": 26.7,
+      "time": "0:26",
+      "seg": "s04"
+     },
+     {
+      "topic": "Delete is permanent",
+      "start": 41.4,
+      "time": "0:41",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: onboarding_set_external_survey_status, onboarding_delete_external_survey",
+      "start": 54.7,
+      "time": "0:54",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-067",
+   "playlist": "I",
+   "order": 1,
+   "path": "I-strategic-onboarding/ONB-067",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Strategic Onboarding: anchors and tabs",
+    "hi": "स्ट्रैटेजिक ऑनबोर्डिंग: एंकर और टैब"
+   },
+   "duration_seconds": {
+    "en": 89.7,
+    "hi": 91.6
+   },
+   "summary": {
+    "en": "Strategic Onboarding shows who Duncit already has near a host, a venue or a community. It uses only the CRM, the onboarded partners and Google Maps.",
+    "hi": "Strategic Onboarding दिखाता है कि किसी host, venue या community के पास Duncit के पास पहले से कौन है। यह सिर्फ़ CRM, onboarded partners और Google Maps इस्तेमाल करता है।"
+   },
+   "tags": [
+    "Onboarding",
+    "Strategic Onboarding",
+    "anchors",
+    "nearby",
+    "tabs"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_list_anchors",
+     "mode": "R"
+    },
+    {
+     "name": "onboarding_strategic_nearby_anchors_table",
+     "mode": "R"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 18.16,
+      "time": "0:18",
+      "title": "Why it exists"
+     },
+     {
+      "start": 26.33,
+      "time": "0:26",
+      "title": "What it is used for"
+     },
+     {
+      "start": 32.66,
+      "time": "0:32",
+      "title": "What you can do"
+     },
+     {
+      "start": 70.01,
+      "time": "1:10",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 84.79,
+      "time": "1:24",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 18.95,
+      "time": "0:18",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 28.51,
+      "time": "0:28",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 35.07,
+      "time": "0:35",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 71.82,
+      "time": "1:11",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 86.69,
+      "time": "1:26",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "What Strategic Onboarding is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: plan clusters, no AI cost",
+      "start": 18.5,
+      "time": "0:18",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 26.6,
+      "time": "0:26",
+      "seg": "s03"
+     },
+     {
+      "topic": "Hosts, Venues and Communities tabs",
+      "start": 33,
+      "time": "0:32",
+      "seg": "s04"
+     },
+     {
+      "topic": "Columns and the row menu",
+      "start": 45,
+      "time": "0:45",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_list_anchors, onboarding_strategic_nearby_anchors_table",
+      "start": 70.3,
+      "time": "1:10",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "What Strategic Onboarding is",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: plan clusters, no AI cost",
+      "start": 19.3,
+      "time": "0:19",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s03"
+     },
+     {
+      "topic": "Hosts, Venues and Communities tabs",
+      "start": 35.4,
+      "time": "0:35",
+      "seg": "s04"
+     },
+     {
+      "topic": "Columns and the row menu",
+      "start": 47.7,
+      "time": "0:47",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_list_anchors, onboarding_strategic_nearby_anchors_table",
+      "start": 72.1,
+      "time": "1:12",
+      "seg": "s06"
+     }
+    ]
+   },
+   "renditions": {
+    "en": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ],
+    "hi": [
+     "1080p",
+     "720p",
+     "480p",
+     "360p"
+    ]
+   }
+  },
+  {
+   "id": "ONB-068",
+   "playlist": "I",
+   "order": 2,
+   "path": "I-strategic-onboarding/ONB-068",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "title": {
+    "en": "Nearby mapping: centre and radius",
+    "hi": "नज़दीकी मैपिंग: सेंटर और रेडियस"
+   },
+   "duration_seconds": {
+    "en": 105.07,
+    "hi": 105.03
+   },
+   "summary": {
+    "en": "Each anchor has its own workspace. Change address or radius lets you choose where to measure from, set the radius and what to look for, and find the nearby matches. Only existing CRM leads and partners are used, nothing new is added.",
+    "hi": "हर anchor का अपना workspace है। Change address or radius से आप चुनते हैं कि कहाँ से नापना है, radius और क्या ढूँढना है तय करते हैं, और पास के matches ढूँढते हैं। सिर्फ़ मौजूदा CRM leads और partners इस्तेमाल होते हैं, कुछ नया नहीं जुड़ता।"
+   },
+   "tags": [
+    "Onboarding",
+    "Strategic Onboarding",
+    "nearby",
+    "centre",
+    "radius"
+   ],
+   "mcp_tools": [
+    {
+     "name": "strategic_resolve_mapping_centre",
+     "mode": "W"
+    },
+    {
+     "name": "strategic_find_nearby_records",
+     "mode": "W"
+    },
+    {
+     "name": "strategic_refresh_mapping",
+     "mode": "W"
+    }
+   ],
+   "chapters": {
+    "en": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+     },
+     {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+     },
+     {
+      "start": 28.49,
+      "time": "0:28",
+      "title": "Why it exists"
+     },
+     {
+      "start": 37.24,
+      "time": "0:37",
+      "title": "What it is used for"
+     },
+     {
+      "start": 40.05,
+      "time": "0:40",
+      "title": "What you can do"
+     },
+     {
+      "start": 80.63,
+      "time": "1:20",
+      "title": "Do it with MCP"
+     },
+     {
+      "start": 100.16,
+      "time": "1:40",
+      "title": "Outro"
+     }
+    ],
+    "hi": [
+     {
+      "start": 0,
+      "time": "0:00",
+      "title": "परिचय"
+     },
+     {
+      "start": 5.52,
+      "time": "0:05",
+      "title": "यह क्या है"
+     },
+     {
+      "start": 25.09,
+      "time": "0:25",
+      "title": "यह क्यों है"
+     },
+     {
+      "start": 33.71,
+      "time": "0:33",
+      "title": "किस काम आता है"
+     },
+     {
+      "start": 37.04,
+      "time": "0:37",
+      "title": "आप क्या कर सकते हैं"
+     },
+     {
+      "start": 79.09,
+      "time": "1:19",
+      "title": "MCP से कैसे करें"
+     },
+     {
+      "start": 100.14,
+      "time": "1:40",
+      "title": "समापन"
+     }
+    ]
+   },
+   "covers": {
+    "en": [
+     {
+      "topic": "Open an anchor workspace",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the centre is picked, never typed",
+      "start": 28.8,
+      "time": "0:28",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 37.5,
+      "time": "0:37",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pick the address",
+      "start": 40.4,
+      "time": "0:40",
+      "seg": "s04"
+     },
+     {
+      "topic": "Radius, look for, and Cancel",
+      "start": 60.2,
+      "time": "1:00",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_resolve_mapping_centre, strategic_find_nearby_records, strategic_refresh_mapping",
+      "start": 80.9,
+      "time": "1:20",
+      "seg": "s06"
+     }
+    ],
+    "hi": [
+     {
+      "topic": "Open an anchor workspace",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+     },
+     {
+      "topic": "Why: the centre is picked, never typed",
+      "start": 25.4,
+      "time": "0:25",
+      "seg": "s02"
+     },
+     {
+      "topic": "Who uses it",
+      "start": 34,
+      "time": "0:34",
+      "seg": "s03"
+     },
+     {
+      "topic": "Pick the address",
+      "start": 37.3,
+      "time": "0:37",
+      "seg": "s04"
+     },
+     {
+      "topic": "Radius, look for, and Cancel",
+      "start": 56.4,
+      "time": "0:56",
+      "seg": "s05"
+     },
+     {
+      "topic": "MCP: strategic_resolve_mapping_centre, strategic_find_nearby_records, strategic_refresh_mapping",
+      "start": 79.4,
+      "time": "1:19",
       "seg": "s06"
      }
     ]

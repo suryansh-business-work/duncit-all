@@ -1,0 +1,86 @@
+WEBVTT
+
+1
+00:00:05.853 --> 00:00:07.891
+Deep Think is the planning step.
+
+2
+00:00:08.566 --> 00:00:12.896
+You describe the video,
+and the AI writes a plan before any clip
+
+3
+00:00:12.916 --> 00:00:13.878
+is rendered.
+
+4
+00:00:14.681 --> 00:00:15.581
+Why?
+
+5
+00:00:16.056 --> 00:00:21.194
+Rendering costs time on your computer,
+so it pays to get the plan right first.
+
+6
+00:00:21.985 --> 00:00:23.848
+Every video starts here.
+
+7
+00:00:24.643 --> 00:00:29.923
+In a video, the Deep Think tab gives a
+strategy with a score, the list of scenes,
+
+8
+00:00:29.943 --> 00:00:33.193
+a caption, a call to action and the
+pacing.
+
+9
+00:00:33.856 --> 00:00:36.556
+You can edit any scene before rendering.
+
+10
+00:00:37.361 --> 00:00:39.561
+Start a video with New video.
+
+11
+00:00:40.224 --> 00:00:45.041
+No video exists here yet,
+so the plan itself is not shown on this
+
+12
+00:00:45.061 --> 00:00:45.961
+account.
+
+13
+00:00:46.659 --> 00:00:51.109
+With MCP, ask: plan the Diwali teaser with
+Deep Think.
+
+14
+00:00:51.784 --> 00:00:57.384
+marketing_plan_video_gen runs on Duncit's
+AI key, so it asks you to confirm;
+
+15
+00:00:57.434 --> 00:01:01.439
+it answers at once, then
+marketing_video_gen_project reads the
+
+16
+00:01:01.459 --> 00:01:02.359
+plan.
+
+17
+00:01:02.772 --> 00:01:04.984
+Saving edited scenes is a write.
+
+18
+00:01:06.795 --> 00:01:11.270
+Next, Clips: draft vs final,
+queue, pick a take.
+
+19
+00:01:11.945 --> 00:01:13.383
+Thanks for watching.

@@ -1,0 +1,169 @@
+{
+  "id": "ADM-043",
+  "portal": "Admin",
+  "portal_label": "Admin Portal",
+  "playlist": {
+    "letter": "E",
+    "name": "Roles and access"
+  },
+  "order": 3,
+  "language": "en",
+  "summary": "The inbox of staff asking to open another console. You see the Pending, Approved, Denied and All views and the table columns. Approve and Deny are explained, never pressed.",
+  "covers": [
+    {
+      "topic": "Portal access requests",
+      "start": 5.8,
+      "time": "0:05",
+      "seg": "s01"
+    },
+    {
+      "topic": "Why: a person decides",
+      "start": 13.1,
+      "time": "0:13",
+      "seg": "s02"
+    },
+    {
+      "topic": "Who uses it",
+      "start": 19.8,
+      "time": "0:19",
+      "seg": "s03"
+    },
+    {
+      "topic": "Pending, Approved, Denied and All",
+      "start": 22.5,
+      "time": "0:22",
+      "seg": "s04"
+    },
+    {
+      "topic": "Approve and Deny",
+      "start": 38.5,
+      "time": "0:38",
+      "seg": "s05"
+    },
+    {
+      "topic": "MCP: users_approval_requests_table, users_approve_request, users_deny_request",
+      "start": 54.6,
+      "time": "0:54",
+      "seg": "s06"
+    }
+  ],
+  "duration_seconds": 79.5,
+  "title": "Portal Access: approve or deny Jump-to-portal requests",
+  "description": "The inbox of staff asking to open another console. You see the Pending, Approved, Denied and All views and the table columns. Approve and Deny are explained, never pressed.",
+  "labels": [
+    "Admin",
+    "portal access",
+    "approvals",
+    "jump to portal"
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "time": "0:00",
+      "title": "Intro"
+    },
+    {
+      "start": 5.51,
+      "time": "0:05",
+      "title": "What it is"
+    },
+    {
+      "start": 12.75,
+      "time": "0:12",
+      "title": "Why it exists"
+    },
+    {
+      "start": 19.54,
+      "time": "0:19",
+      "title": "Who uses it"
+    },
+    {
+      "start": 22.19,
+      "time": "0:22",
+      "title": "What you can do"
+    },
+    {
+      "start": 54.32,
+      "time": "0:54",
+      "title": "Do it with MCP"
+    },
+    {
+      "start": 74.6,
+      "time": "1:14",
+      "title": "Outro"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "users_approval_requests_table",
+      "mode": "R"
+    },
+    {
+      "name": "users_approve_request",
+      "mode": "W"
+    },
+    {
+      "name": "users_deny_request",
+      "mode": "W"
+    }
+  ],
+  "mcp_sample_prompt": "Show pending portal access requests and tell me who asked for what.",
+  "mcp_confirm_shown": true,
+  "files": [
+    "ADM-043.en.1080p.mp4",
+    "ADM-043.en.720p.mp4",
+    "ADM-043.en.480p.mp4",
+    "ADM-043.en.360p.mp4",
+    "ADM-043.en.srt",
+    "ADM-043.en.vtt",
+    "ADM-043.en.transcript.txt",
+    "ADM-043.en.transcript.json",
+    "chapters.en.json",
+    "thumbnail.en.jpg",
+    "description.en.txt"
+  ],
+  "resolution": "1920x1080",
+  "renditions": [
+    {
+      "label": "1080p",
+      "height": 1080,
+      "file": "ADM-043.en.1080p.mp4",
+      "bytes": 8355231
+    },
+    {
+      "label": "720p",
+      "height": 720,
+      "file": "ADM-043.en.720p.mp4",
+      "bytes": 4065768
+    },
+    {
+      "label": "480p",
+      "height": 480,
+      "file": "ADM-043.en.480p.mp4",
+      "bytes": 2396342
+    },
+    {
+      "label": "360p",
+      "height": 360,
+      "file": "ADM-043.en.360p.mp4",
+      "bytes": 1572881
+    }
+  ],
+  "fps": 30,
+  "voice": "en-IN-NeerjaNeural",
+  "recording": {
+    "target": "prod",
+    "read_only": true,
+    "allowed_demo_writes": [],
+    "mutations_blocked": {},
+    "step_warnings": []
+  },
+  "notes": [],
+  "validation": {
+    "ok": true,
+    "errors": []
+  },
+  "generated_at": "2026-12-24T04:41:02.841Z",
+  "playlist_dir": "E-roles-and-access",
+  "needs_decision": "There are no portal access requests on production right now, so every view shows its empty state. Approve gives a real role and sends an email, so it is explained only. Owner decision: if you want to film a real approve, create a test request first."
+}

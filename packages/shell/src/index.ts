@@ -120,17 +120,37 @@ export {
 // The Learning player — video, controls, subtitles, speed, EN/HI audio, chapters,
 // playlist and watched marks — one copy for the Partners app and the Learning console.
 export {
+  DOWNLOAD_LEARNING,
   LEARNING_CAPTIONS,
   LEARNING_PAGE_SIZE,
   LearningChapters,
+  LearningCountChips,
+  LearningDownloadMenu,
+  LearningMiniPlayerHost,
   LearningPlayer,
+  LearningShareMenu,
   LearningWatch,
   MARK_LEARNING_WATCHED,
   RECORD_LEARNING_PLAY,
+  RECORD_LEARNING_SHARE,
+  REPORT_LEARNING_HEARTBEAT,
+  compactCount,
   learningKeyHandler,
+  useLearningHeartbeat,
   useLearningList,
+  type DownloadLearningData,
   type LearningCaptionsData,
   type LearningChapter,
+  type LearningCounts,
+  type LearningDownloadMenuProps,
+  type LearningHeartbeatInput,
+  type LearningHeartbeatOptions,
+  type LearningLanguageVersion,
+  type LearningMiniPlayerHostProps,
+  type LearningMyProgress,
+  type LearningRendition,
+  type LearningShareMenuProps,
+  type LearningWatchTab,
   type LearningKeyActions,
   type LearningList,
   type LearningListSource,
@@ -142,7 +162,40 @@ export {
   type LearningWatchProps,
   type MarkLearningWatchedData,
   type RecordLearningPlayData,
+  type RecordLearningShareData,
+  type ReportLearningHeartbeatData,
 } from './learning-player';
+// The thread under a Learning (comments, replies, likes, shares, moderation) and the
+// like / save / share / download bar under its player.
+export {
+  ADD_LEARNING_COMMENT,
+  LEARNING_COMMENT_FIELDS,
+  LEARNING_COMMENT_LIST,
+  LEARNING_ENGAGEMENT_FIELDS,
+  RECORD_LEARNING_COMMENT_SHARE,
+  RECORD_ENGAGEMENT_SHARE,
+  TOGGLE_LEARNING_COMMENT_LIKE,
+  TOGGLE_ENGAGEMENT_LIKE,
+  TOGGLE_ENGAGEMENT_SAVE,
+  LearningComments,
+  LearningEngagementBar,
+  commentShareLink,
+  type LearningCommentItem,
+  type LearningCommentPage,
+  type LearningCommentSort,
+  type LearningCommentsProps,
+  type LearningEngagementBarProps,
+  type LearningEngagementSource,
+} from './learning-comments';
+// Ask AI over the Learning videos a person may watch: a chat whose answers cite the moment of the video they came from.
+export {
+  ASK_LEARNING_AI,
+  CLEAR_LEARNING_AI_THREAD,
+  LEARNING_AI_THREAD,
+  LearningAskAi,
+  type LearningAskAiProps,
+  type LearningAskSource,
+} from './learning-ask';
 // Studio Options — the Venues, Hosts, Club Admins and Products consoles show or
 // hide each option of their studio in the Partner app, mWeb and native.
 export { StudioOptionFlagsPage, type StudioOptionFlagsPageProps } from './studio-flags';

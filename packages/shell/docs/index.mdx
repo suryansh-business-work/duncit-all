@@ -118,6 +118,22 @@ exports:
   - 'RECORD_LEARNING_PLAY'
   - 'MARK_LEARNING_WATCHED'
   - 'LEARNING_PAGE_SIZE'
+  - 'LearningComments'
+  - 'LearningEngagementBar'
+  - 'LEARNING_COMMENT_FIELDS'
+  - 'LEARNING_COMMENT_LIST'
+  - 'LEARNING_ENGAGEMENT_FIELDS'
+  - 'ADD_LEARNING_COMMENT'
+  - 'TOGGLE_LEARNING_COMMENT_LIKE'
+  - 'RECORD_LEARNING_COMMENT_SHARE'
+  - 'TOGGLE_ENGAGEMENT_LIKE'
+  - 'TOGGLE_ENGAGEMENT_SAVE'
+  - 'RECORD_ENGAGEMENT_SHARE'
+  - 'commentShareLink'
+  - 'LearningAskAi'
+  - 'LEARNING_AI_THREAD'
+  - 'ASK_LEARNING_AI'
+  - 'CLEAR_LEARNING_AI_THREAD'
 ---
 
 ## Why this exists
@@ -376,13 +392,67 @@ call talks through.
 
 One copy of the Learning player for the Partners app (each studio's how-to videos) and the
 Learning console (staff training by portal). It plays a `Tutorial`: the video with its subtitle
-line over it, play / pause, the seek bar, Next, the EN / HI audio switch (carrying on from the same
-second), subtitles (`videoCaptions`, cycled EN → HI → off), the speed menu, the keyboard shortcuts of
-`@duncit/utils` `playerKeyAction` on the focused player, then the title, the description and,
-when asked for, the chapters (click one to jump to it; the one playing is marked, from
-`activeChapterIndex`). Beside it the playlist marks what was watched and counts done and left; the
-first play (`recordTutorialPlay`) and a play past 90 % or to the end (`markTutorialWatched`) are told
-to the server once each.
+line over it, the seek bar (chapter ticks, buffered part, time under the pointer), the EN / HI switch,
+subtitles, the gear menu, a mini player, then the title, the description and, when asked for, the chapters
+(click one to jump to it; the one playing is marked, from `activeChapterIndex`). Beside it the playlist
+marks what was watched and counts done and left; the first play (`recordTutorialPlay`) and a play past
+90 % or to the end (`markTutorialWatched`) are told to the server once each.
+
+What the player does, all on the one `<video>` (nothing remounts, so a switch never loses the place):
+
+- **Pointer and touch.** Click or tap the picture to play / pause (a centred icon flashes), double-click for
+  full screen, double-tap the left or right third to go back / forward 10 s (taps in a row keep skipping),
+  double-tap the middle for full screen. The controls fade after a moment of rest and come back on any move;
+  they stay while paused, while a menu is open and for keyboard users. Scrolling the page never toggles it.
+- **Seek bar and time.** Chapter ticks, a buffered strip, the time under the pointer, the elapsed / total (or
+  remaining) time, and a seek that is read out to screen readers.
+- **Speed.** 0.25x to 4x (menu, `<` and `>`), kept for the next video.
+- **Sound.** Volume, mute, boost up to 300 % (Web Audio), voice clarity, bass, treble, night mode, mono, a
+  5-band equalizer with presets, low-cut and high-cut. The effects need the video file to allow cross-origin
+  reads; when it does not, the menu says so and the plain volume still works.
+- **Picture.** Brightness, contrast, saturation and warmth; picture-in-picture; theater; full screen; a
+  snapshot (PNG of the frame, when the file allows it).
+- **A-B loop**, **sleep timer** (5 to 60 minutes or "end of video") and a **stats overlay** (picture
+  size, quality, language, position, speed, volume, dropped frames, how much is loaded ahead).
+- **Language.** The EN / HI switch loads the other recording (`language_versions`, else `audio_versions`)
+  and lands on the same moment: the same chapter and the same fraction of it, since the two timelines differ.
+- **Quality.** Auto or a rendition (`renditions`) or the original; a change keeps the second.
+- **Subtitles.** Track (EN / HI / off), size, colour, background and position; the transcript panel beside the
+  video is searchable (the match is marked) and a click on a line seeks to it.
+- **Share and download.** Share menu: copy the link, copy the link at the current time (`?t=<seconds>`),
+  WhatsApp, the device's share sheet; each one tells the server once a day (`recordTutorialShare`).
+  Download menu: the video (`downloadTutorial`), subtitles as SRT or VTT, the transcript as text.
+- **Resume and next.** Starts where the viewer stopped (`my_progress`, or `startAt` / `?t=`), with a "Start
+  over" action; at the end an up-next card counts down to the next video (cancel keeps the player where it is).
+- **Mini player.** When the video scrolls out of view while it plays it docks to the bottom-right corner
+  (a pure CSS move: it never restarts); close it to pause.
+- **Progress to the server.** `useLearningHeartbeat` reports the real watch time every few seconds
+  (`reportLearningHeartbeat`: position, seconds actually played, speed, seeks, hidden tab), once more on
+  pause, on leaving the page and at the end; the server decides what counts as watched.
+- **Preferences** (speed, volume, boost, language, quality, caption style, theater, auto-play next, audio and
+  picture settings) are kept in the browser (`localStorage`, key `duncit.learning.player.v1`).
+
+Keyboard (on the focused player; `?` opens the same list inside it):
+
+| Key | Does |
+| --- | --- |
+| Space, K | Play / pause |
+| Left, Right | Back / forward 5 s |
+| J, L | Back / forward 10 s |
+| Up, Down | Volume +/- 5 % |
+| Shift+Up, Shift+Down | Boost +/- 25 % |
+| M | Mute |
+| F, T, I | Full screen, theater, picture-in-picture |
+| C, E | Subtitles on / off and track, EN / HI |
+| < , > | Slower, faster |
+| Home, End | Start, end |
+| 0 to 9 | Jump to 0 % to 90 % |
+| , and . | One frame back / forward (while paused) |
+| [ , ] , \ | Set loop A, set loop B, clear the loop |
+| S | Snapshot |
+| N, P | Next, previous video |
+| V | Stats overlay |
+| ? | Shortcuts |
 
 A console keeps its own list query (and so its own filters and MCP operation) and hands the pages
 to `useLearningList`, which adds Retry and "Show more" (a failed next page keeps the rows and says
@@ -423,10 +493,39 @@ const list = useLearningList({
 />;
 ```
 
+`LearningWatch` is also what a page of its own (the Learning portal's watch page) builds on. Every prop below
+is optional; a console that gives none keeps working as before:
+
+```tsx
+<LearningWatch
+  list={list}
+  copy={copy}
+  currentId={videoId}                 // the page (the URL) decides which video plays
+  onNavigate={(id) => navigate(`/watch/${id}`)} // Next / Previous / the playlist ask the page to go
+  language={language}                 // and the page owns EN / HI too (`?lang=`)
+  onLanguageChange={setLanguage}
+  startAt={seconds}                   // `?t=`
+  listSlug="crm"                      // names the list in what the player tells the server
+  onCompleted={(id) => refetchCounts(id)}
+  sidebar={<WatchSidebar />}          // your own column; `null` draws none; left out draws the playlist
+  below={<WatchHeader />}             // your own title / actions / tabs: the player then draws none of its own
+  stats={{ views, likes, comments }}  // counts drawn under the title (only when `below` is not given)
+  extraTabs={[{ key: 'comments', label, content }]}
+/>
+```
+
+`extraTabs` are drawn with `DuncitTabs` and keep the open tab in the `selectedtab_watch` URL parameter, so a
+page that passes them needs a React Router. On a phone the built-in playlist becomes the first tab.
+
 | Export | Shape | Notes |
 | --- | --- | --- |
-| `LearningWatch` | `{ list: LearningList; copy: LearningWatchCopy }` | Player + playlist with loading / empty / failed states. Key it on whatever picks the list. |
-| `LearningPlayer` | `LearningPlayerProps` | One video on its own: `learning`, `autoPlay`, `onNext?`, `onPlay`, `onTime`, `onEnded`, `chaptersLabel?`. Mount it keyed on the video's id. |
+| `LearningWatch` | `{ list; copy; currentId?; onNavigate?; language?; onLanguageChange?; startAt?; listSlug?; onCompleted?; sidebar?; below?; stats?; extraTabs? }` | Player + playlist with loading / empty / failed states. Key it on whatever picks the list. |
+| `LearningPlayer` | `LearningPlayerProps` | One video on its own: `learning`, `autoPlay?`, `onNext?`, `onPrevious?`, `onPlay?`, `onTime?`, `onEnded?`, `chaptersLabel?`, `language?`, `onLanguageChange?`, `startAt?`, `listSlug?`, `onCompleted?`, `next?: { title; thumbnail_url? }` (the up-next card), `theater?`, `onTheater?`, `showActions?`, `trackProgress?`, `showDetails?`, `titleExtra?`. Mount it keyed on the video's id. |
+| `LearningMiniPlayerHost` | `LearningMiniPlayerHostProps` | The frame that docks the player to the corner; `LearningPlayer` uses it, you rarely do. |
+| `LearningShareMenu`, `LearningDownloadMenu` | `LearningShareMenuProps`, `LearningDownloadMenuProps` | The share and download menus, for a page that draws its own action row. |
+| `LearningCountChips`, `compactCount` | `{ counts: LearningCounts }`, `(count, locale) => string` | Views, likes and comments as three small counts (1200 reads "1.2K"; a screen reader gets the full number). |
+| `useLearningHeartbeat` | `(options: LearningHeartbeatOptions) => void` | The progress reporting alone, for a player that is not this one. |
+| `DOWNLOAD_LEARNING`, `RECORD_LEARNING_SHARE`, `REPORT_LEARNING_HEARTBEAT` | `DocumentNode` | `DownloadLearning`, `RecordLearningShare`, `ReportLearningHeartbeat`. |
 | `LearningChapters` | `{ label, chapters, position, onSeek }` | The chapter list the player draws. |
 | `useLearningList` | `(source: LearningListSource) => LearningList` | Retry and "Show more" over the console's own list query. |
 | `LEARNING_CAPTIONS`, `RECORD_LEARNING_PLAY`, `MARK_LEARNING_WATCHED` | `DocumentNode` | The player's operations (`LearningCaptions`, `RecordLearningPlay`, `MarkLearningWatched`). |
@@ -434,8 +533,54 @@ const list = useLearningList({
 | `learningKeyHandler` | `(actions) => (event) => void` | The shortcuts, run only for a key pressed on the player itself. |
 | `LearningVideo`, `LearningChapter`, `LearningVideoPage`, `LearningList` | types | `chapters` is typed here until `@duncit/gql-types` has it. |
 
+The player's own words live under `learning.player.*` (server first, then the shell's local fallback). Mounting
+`LearningWatch` or `LearningPlayer` needs an Apollo provider, and a React Router only when `extraTabs` are used.
+
 The demo **Learning player** in Tech › Package Documentation plays three sample CRM training videos
-with chapters.
+with chapters, an EN / HI pair, a quality choice, counts and an extra tab.
+
+### Learning comments and the engagement bar
+
+The thread under a Learning video and the like / save / share / download bar under its player, for the
+Learning console and any console that shows staff training videos.
+
+```tsx
+<LearningEngagementBar video={video} onOpenComments={() => commentsRef.current?.scrollIntoView()} />
+<LearningComments tutorialId={video.id} canModerate={canModerate} highlightCommentId={params.get("c") ?? undefined} commentCount={video.comment_count} />
+```
+
+Put `...LearningEngagementFields` (the `LEARNING_ENGAGEMENT_FIELDS` fragment) in the query that loads the video and pass that
+row as `video`. Posting or deleting a comment moves the video's `comment_count` in the Apollo cache, so every count that reads
+the same `Tutorial` follows the thread without a refetch.
+
+| Export | Shape | Notes |
+| --- | --- | --- |
+| `LearningComments` | `{ tutorialId; canModerate?; highlightCommentId?; commentCount? }` | Composer (1 to 1000 characters, live counter), sort Top / Newest / Oldest, paging, replies to depth 2 read when opened, like, share (copies `/watch/<id>?c=<comment>`), reply (a reply to a reply starts with `@name `), edit and delete your own, remove with a reason for a moderator, removed placeholder, `?c=` highlight and scroll. `commentCount` is the video's live `comment_count`; left out, the header counts the top-level comments it has read. |
+| `LearningEngagementBar` | `{ video: LearningEngagementSource; shareUrl?; onOpenComments? }` | Like and save (shown at once, put back on refusal), share (copies the link, records it once a day), download, and the live comment count with a spoken label; with `onOpenComments` the count becomes a button. |
+| `LEARNING_COMMENT_FIELDS`, `LEARNING_COMMENT_LIST`, `LEARNING_ENGAGEMENT_FIELDS` | `DocumentNode` | The fragments and the list query. |
+| `ADD_LEARNING_COMMENT`, `TOGGLE_LEARNING_COMMENT_LIKE`, `RECORD_LEARNING_COMMENT_SHARE`, `TOGGLE_ENGAGEMENT_LIKE`, `TOGGLE_ENGAGEMENT_SAVE`, `RECORD_ENGAGEMENT_SHARE` | `DocumentNode` | The mutations, exported so a demo or a test can answer them. |
+| `commentShareLink` | `(origin, tutorialId, commentId) => string` | The link a shared comment opens. |
+| `LearningCommentItem`, `LearningCommentPage`, `LearningCommentSort`, `LearningEngagementSource` | types | What the server sends. |
+
+The demo **Learning comments** in Tech › Package Documentation runs both over a mocked server.
+
+### Ask AI
+
+A chat over the Learning videos a person may watch, for the Learning console (a drawer on every page but the watch page, a tab beside the transcript on it) and any console that shows staff training videos. Answers are read from the videos' own subtitles, the ones the person has watched first. Each answer cites the moment of the video it came from, says plainly when the videos do not cover the question, and is kept as one chat per console or video until the person clears it.
+
+```tsx
+<LearningAskAi portal={portal} tutorialId={video?.id} language={language} onOpenSource={(s) => navigate(watchPath(s.tutorial_id, { t: s.start_sec }))} variant="drawer" />
+```
+
+| Export | Shape | Notes |
+| --- | --- | --- |
+| `LearningAskAi` | `{ portal?; tutorialId?; language?; onOpenSource; variant? }` | The chat. `portal` and `tutorialId` narrow it to one console or video (the chat starts again when either changes); `language` (`en` or `hi`) is the language the person reads the videos in, and the answer is written in the language of the question. Enter sends, Shift+Enter is a new line; a question is 3 to 1000 characters. The answer is shown as text only (paragraphs, lists, bold and code are read; HTML and links never are). A refused question says why (too many questions, usage limit, switched off, no access) and only a failure that can pass on its own offers Try again. Clearing asks first. `variant` is `panel` (a bordered box, the default) or `drawer`, which fills its parent and puts the cursor in the box. A crash inside it shows Retry and Report an issue in its place. |
+| `LEARNING_AI_THREAD`, `ASK_LEARNING_AI`, `CLEAR_LEARNING_AI_THREAD` | `DocumentNode` | The chat read, the question and the clear, exported so a demo or a test can answer them. |
+| `LearningAskAiProps`, `LearningAskSource` | types | `onOpenSource` gets `{ tutorial_id; start_sec }`. |
+
+Its words live under `learning.ask.*` (server first, then the Learning bundle fallback). Mounting it in a console other than Learning needs that branch in the console's own fallback. The same chat is available to AI tools through the `askLearningAi`, `learningAiThread` and `clearLearningAiThread` operations of the Learning connector.
+
+The demo **Ask AI** in Tech › Package Documentation runs it over a mocked server.
 
 ## Sample data
 

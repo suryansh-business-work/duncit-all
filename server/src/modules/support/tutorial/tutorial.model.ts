@@ -34,6 +34,14 @@ export interface ITutorialAudioVersion {
   duration_sec: number;
 }
 
+/** A lower-quality copy of the video, for slow connections. */
+export interface ITutorialRendition {
+  label: string;
+  height: number;
+  url: string;
+  size_bytes: number;
+}
+
 export interface ITutorial extends Document {
   title: string;
   description: string;
@@ -56,6 +64,12 @@ export interface ITutorial extends Document {
   /** The playlist it is grouped under in the Learning console; '' for none. */
   playlist?: string;
   chapters?: ITutorialChapter[];
+  /** Links the English and Hindi recordings of one video (e.g. CRM-001); missing on older rows. */
+  pair_key?: string | null;
+  /** Lower-quality copies of video_url, best first; missing on older rows. */
+  renditions?: ITutorialRendition[];
+  /** Bytes of video_url; 0 or missing when unknown. */
+  size_bytes?: number;
   created_by: Types.ObjectId | null;
   like_count: number;
   comment_count: number;
@@ -89,6 +103,16 @@ const tutorialChapterSchema = new Schema<ITutorialChapter>(
   { _id: false }
 );
 
+const tutorialRenditionSchema = new Schema<ITutorialRendition>(
+  {
+    label: { type: String, required: true, trim: true },
+    height: { type: Number, required: true, min: 1 },
+    url: { type: String, required: true, trim: true },
+    size_bytes: { type: Number, default: 0, min: 0 },
+  },
+  { _id: false }
+);
+
 const tutorialSchema = new Schema<ITutorial>(
   {
     title: { type: String, required: true, trim: true },
@@ -106,6 +130,9 @@ const tutorialSchema = new Schema<ITutorial>(
     portal: { type: String, default: null, trim: true },
     playlist: { type: String, default: '', trim: true },
     chapters: { type: [tutorialChapterSchema], default: [] },
+    pair_key: { type: String, trim: true },
+    renditions: { type: [tutorialRenditionSchema], default: [] },
+    size_bytes: { type: Number, default: 0, min: 0 },
     created_by: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     like_count: { type: Number, default: 0, min: 0 },
     comment_count: { type: Number, default: 0, min: 0 },
@@ -127,6 +154,10 @@ tutorialSchema.index({ status: 1, apps: 1, sort_order: 1, created_at: -1 });
 
 // The Learning console: a portal's published staff videos, by playlist, in curated order.
 tutorialSchema.index({ audience: 1, status: 1, portal: 1, playlist: 1, sort_order: 1 });
+// The same list whatever the audience (a member video can be filed under a portal too), and the Learning reports' catalog.
+tutorialSchema.index({ status: 1, portal: 1, playlist: 1, sort_order: 1 });
+// The other-language recording of a video: every row of one pair_key.
+tutorialSchema.index({ pair_key: 1 });
 
 export const TutorialModel = model<ITutorial>('Tutorial', tutorialSchema);
 

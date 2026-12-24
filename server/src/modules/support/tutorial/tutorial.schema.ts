@@ -31,7 +31,7 @@ export const tutorialTypeDefs = /* GraphQL */ `
     portal: String!
     "The console's name; the Learning console localises it by key when it can."
     label: String
-    "Its published staff-only videos."
+    "Its published VIDEOS: the English and Hindi recordings of one video (same pair_key) count once."
     count: Int!
   }
 
@@ -71,7 +71,7 @@ export const tutorialTypeDefs = /* GraphQL */ `
     apps: [String!]!
     "PUBLIC for members; STAFF for the Learning console only. A tutorial saved before the field reads PUBLIC."
     audience: TutorialAudience!
-    "The staff portal key a STAFF tutorial is for (crm, finance, support, marketing, onboarding, admin, partners); null for PUBLIC."
+    "The staff portal key this tutorial is filed under in the Learning console (crm, finance, support, marketing, onboarding, admin, partners). Required for STAFF; a PUBLIC one has one only when it is also training for that portal's staff (the Partners videos)."
     portal: String
     "The playlist it is grouped under in the Learning console; null for none."
     playlist: String
@@ -375,7 +375,7 @@ export const tutorialTypeDefs = /* GraphQL */ `
     audio_versions: [TutorialAudioVersionInput!]
     "PUBLIC or STAFF; left out, an edit keeps the stored one and a new tutorial is PUBLIC. The Learning console's seat may only send STAFF."
     audience: TutorialAudience
-    "Required with STAFF, and only with STAFF: crm, finance, support, marketing, onboarding, admin or partners."
+    "Required with STAFF; optional for PUBLIC, whose video is then also listed in the Learning console under that portal: crm, finance, support, marketing, onboarding, admin or partners. Left out, an edit keeps the stored one; '' removes it."
     portal: String
     "Up to 120 characters; left out, an edit keeps the stored one, '' removes it."
     playlist: String
@@ -407,6 +407,8 @@ export const tutorialTypeDefs = /* GraphQL */ `
       focus: ID
       page: Int
       page_size: Int
+      "true: one row per video. The English and Hindi recordings of a video share a pair_key and count as one; the one in 'language' (English when left out) is returned, with view_count, like_count and comment_count of both recordings added together. false (the default): every recording, as before."
+      unique: Boolean
     ): TutorialPage!
     "Which actions the apps offer members on a tutorial."
     tutorialOptions: TutorialOptions!
@@ -416,8 +418,12 @@ export const tutorialTypeDefs = /* GraphQL */ `
     tutorialInsights(from: String!, to: String!, tutorial_id: ID): TutorialInsights!
     "Active topics (Support staff may ask for inactive ones too)."
     tutorialTopics(include_inactive: Boolean): [TutorialTopic!]!
-    "A published tutorial's comments, newest first. No sign-in needed; is_mine is false for a visitor."
-    tutorialComments(tutorial_id: ID!, page: Int, page_size: Int): TutorialCommentPage!
+    """
+    A published tutorial's comments, newest first unless sort says otherwise. No sign-in needed for a member
+    video; a staff-only one needs the staff of its portal. parent_id left out: the top-level comments;
+    given: the replies of that comment. is_mine is false for a visitor.
+    """
+    tutorialComments(tutorial_id: ID!, parent_id: ID, sort: TutorialCommentSort, page: Int, page_size: Int): TutorialCommentPage!
     "Server-side table page (search/filter/sort/paginate) over every tutorial."
     tutorialsTable(query: TableQueryInput): TutorialTablePage!
     "Server-side table page over tutorial topics."
@@ -437,6 +443,10 @@ export const tutorialTypeDefs = /* GraphQL */ `
       page: Int
       "1 to 100; 20 when left out."
       page_size: Int
+      "true: one row per video. The English and Hindi recordings of a video share a pair_key and count as one; the one in 'language' is returned, else the other, with view_count, like_count and comment_count of both recordings added together. false (the default): every recording, as before."
+      unique: Boolean
+      "The language 'unique' prefers; English when left out."
+      language: TutorialLanguage
     ): TutorialPage!
     "The staff portals the signed-in staff member may watch, each with its published staff-only tutorials counted."
     staffLearningPortals: [StaffLearningPortal!]!
@@ -453,7 +463,9 @@ export const tutorialTypeDefs = /* GraphQL */ `
     updateTutorialTopic(topic_id: ID!, input: TutorialTopicInput!): TutorialTopic!
     deleteTutorialTopic(topic_id: ID!): Boolean!
     toggleTutorialLike(tutorial_id: ID!): TutorialLikeResult!
-    addTutorialComment(tutorial_id: ID!, text: String!): TutorialComment!
+    "A comment (1 to 1000 characters, plain text), or a reply when parent_id names the comment it answers."
+    addTutorialComment(tutorial_id: ID!, text: String!, parent_id: ID): TutorialComment!
+    "The author takes their own comment down: gone, or shown as removed when it has replies. False when none of theirs was on show."
     deleteMyTutorialComment(comment_id: ID!): Boolean!
     """
     Idempotent: the first call per member counts one view; later calls change

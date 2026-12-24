@@ -344,6 +344,9 @@ export const MODULE_CATEGORY: Record<ModuleName, McpCategoryKey | null> = {
 
   faqTypeDefs: 'support',
   tutorialTypeDefs: 'support',
+  learningTypeDefs: 'support',
+  tutorialCommentTypeDefs: 'support',
+  learningAskTypeDefs: 'support',
   ticketTypeDefs: 'support',
   supportChatTypeDefs: 'support',
 

@@ -1021,6 +1021,28 @@ export {
 } from './website-banner';
 // Website › Apps › Subtitles: one caption track's cues (server twin: content/videoCaption/videoCaption.validator.ts).
 export { captionCueMessages, makeCaptionCuesSchema, type CaptionCueMessages, type CaptionCuesValues } from './video-captions';
+// Learning console › Video uploads and the comments under a video (the server and the `learning` MCP connector apply the same limits).
+export {
+  LEARNING_COMMENT_MAX,
+  LEARNING_COMMENT_REASON_MAX,
+  LEARNING_PORTAL_KEYS,
+  LEARNING_VIDEO_AUDIENCE,
+  LEARNING_VIDEO_LIMITS,
+  LEARNING_VIDEO_STATUSES,
+  LEARNING_VIDEO_TOPIC,
+  learningVideoMessages,
+  makeLearningCommentRemovalSchema,
+  makeLearningCommentSchema,
+  makeLearningVideoSchema,
+  type LearningCommentRemovalValues,
+  type LearningCommentValues,
+  type LearningPortalKey,
+  type LearningVideoMessages,
+  type LearningVideoOutput,
+  type LearningVideoValues,
+} from './learning-video';
+// Learning › Ask AI: the question box (the server and the `learning` MCP connector apply the same limits).
+export { LEARNING_ASK_MAX, LEARNING_ASK_MIN, makeLearningAskSchema, type LearningAskValues } from './learning-ask';
 // Venue Smart: a table, a device's name, a camera's name and a network camera's address (server twins: venueTable, venueDevice, venueCamera validators).
 export {
   addVenueCameraDefaults,

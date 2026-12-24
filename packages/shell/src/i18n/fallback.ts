@@ -8,6 +8,7 @@ import {
   AI_LIMITS_BUNDLE,
   WITHDRAW_BUNDLE,
   AVAILABILITY_BUNDLE,
+  LEARNING_BUNDLE,
   VENUE_PRICING_BUNDLE,
   PUBLIC_PAGE_BUNDLE,
   VENUE_SETTINGS_BUNDLE,
@@ -106,6 +107,8 @@ export const SHELL_FALLBACK: NestedCatalogue = {
   ...MAIL_PREFERENCE_BUNDLE,
   whatsappPreference: branch(WHATSAPP_BUNDLE, 'whatsappPreference'),
   ...PROFILE_MWEB_SLICE,
+  // learning.player.*: the Learning player, which the Learning console, the Partners app and mWeb all render.
+  learning: { player: branch(branch(LEARNING_BUNDLE, 'learning'), 'player') },
 };
 
 /** Flat, runtime-ready form of the bundle above. */

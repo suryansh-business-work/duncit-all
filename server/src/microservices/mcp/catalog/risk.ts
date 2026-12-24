@@ -78,6 +78,10 @@ const CONFIRM_WORDS = new Set([
  * `enableAiPromptPublicShare` makes a prompt readable by anyone with the link.
  */
 const CONFIRM_FIELDS = new Set([
+  // Learning: ticks a video as watched by hand (a claim about the person's own training that shows up
+  // in their report) and publishes or unpublishes up to 500 videos at once.
+  'setLearningCompleted',
+  'setLearningVideosStatus',
   // Sends ₹1 to a partner's saved bank account or UPI ID through Razorpay: real money leaves Duncit.
   'startRecordBankCheck',
   // Rings a partner's own phone through Duncit's line, recorded: a real call to a real person.

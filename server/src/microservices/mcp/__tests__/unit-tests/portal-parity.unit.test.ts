@@ -116,6 +116,10 @@ const STRATEGIC_NEARBY = `${STRATEGIC}/nearby`;
 
 // The Learning player (@duncit/shell): captions, play and watched, sent by the Partners app and the Learning console.
 const LEARNING_PLAYER = 'packages/shell/src/learning-player';
+// The comment thread under a Learning video (@duncit/shell): comments, replies, likes, shares, edit, delete and moderator remove.
+const LEARNING_COMMENTS = 'packages/shell/src/learning-comments';
+// The "Ask AI about what you learned" chat (@duncit/shell): ask, read the saved chat and clear it.
+const LEARNING_ASK = 'packages/shell/src/learning-ask';
 
 const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; atLeast: number; chrome?: ReadonlySet<string> }> = [
   // A user's Chats tab is the CRM console's own section, mounted from its source.
@@ -142,7 +146,7 @@ const CONSOLES: ReadonlyArray<{ connector: string; sources: readonly string[]; a
   { connector: 'hr', sources: ['portals/hr/src'], atLeast: 30 },
   { connector: 'intel', sources: ['portals/intel/src', MODEL_PICKERS], atLeast: 25 },
   // Staff-only Learnings: the portals list, the videos, their subtitles, a play and a watch.
-  { connector: 'learning', sources: ['portals/learning/src', LEARNING_PLAYER], atLeast: 5 },
+  { connector: 'learning', sources: ['portals/learning/src', LEARNING_PLAYER, LEARNING_COMMENTS, LEARNING_ASK], atLeast: 5 },
   { connector: 'legal', sources: ['portals/legal/src'], atLeast: 25 },
   { connector: 'localization', sources: ['portals/localization/src'], atLeast: 5 },
   { connector: 'logs', sources: ['portals/logs/src'], atLeast: 1 },

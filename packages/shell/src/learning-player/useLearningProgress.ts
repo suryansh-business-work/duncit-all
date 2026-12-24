@@ -52,7 +52,10 @@ export function useLearningProgress() {
     [onEnded],
   );
 
+  /** The server said this video is done (the heartbeat): tick it in the playlist now. */
+  const markDone = useCallback((id: string) => setWatchedNow((ids) => (ids.has(id) ? ids : new Set(ids).add(id))), []);
+
   const isWatched = useCallback((learning: Watchable) => learning.watched_by_me || watchedNow.has(learning.id), [watchedNow]);
 
-  return { onPlay, onTime, onEnded, isWatched };
+  return { onPlay, onTime, onEnded, isWatched, markDone };
 }

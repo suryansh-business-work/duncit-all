@@ -19,6 +19,9 @@ export const TUTORIAL_RW: readonly string[] = [...TUTORIAL_ADMIN, 'WEBSITE_MANAG
 /** The Learning console's own seat writes staff-only videos too, and only those. */
 export const TUTORIAL_STAFF_RW: readonly string[] = [...TUTORIAL_RW, 'LEARNING_MANAGER'];
 
+/** Who reads the Learnings settings (the formats and size an upload must meet): Support, and the Learning console's seat that uploads. */
+export const TUTORIAL_SETTINGS_READERS: readonly string[] = [...TUTORIAL_ADMIN, 'LEARNING_MANAGER'];
+
 /** Who may watch a stored video; null when the id names none (the service gives that answer). */
 async function storedAudience(id: string): Promise<TutorialAudience | null> {
   if (!Types.ObjectId.isValid(id)) return null;

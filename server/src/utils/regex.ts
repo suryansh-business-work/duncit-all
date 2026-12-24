@@ -64,3 +64,10 @@ export const BARCODE = /^[!-~]{1,64}$/;
 
 /** A calendar day as YYYY-MM-DD. Anchored, fixed length: linear. */
 export const YMD_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * An HTML tag, opening, closing or a comment, inside text that must stay plain
+ * (a comment under a Learning video). `a < b` and `x > y` are not tags: a letter,
+ * a slash or a bang must follow the `<`. Linear: the run stops at the next angle bracket.
+ */
+export const HTML_TAG_IN_TEXT = /<\/?[a-z!][^<>]*>/i;

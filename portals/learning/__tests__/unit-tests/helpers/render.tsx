@@ -18,6 +18,9 @@ export interface SentOperation {
   variables: Record<string, unknown>;
 }
 
+/** A refusal the server sends with its error code (FORBIDDEN, NOT_FOUND...). */
+export const codedError = (code: string): Error => Object.assign(new Error(code), { code });
+
 /** An answer that never arrives: the screen stays in its loading state. */
 export const STAY_PENDING = new Error('stay-pending');
 
@@ -26,7 +29,7 @@ function scriptedLink(answers: Readonly<Record<string, ScriptedAnswer>>, sent: S
     const name = operation.operationName ?? '';
     sent.push({ name, variables: operation.variables });
     return new Observable((observer) => {
-      const script = answers[name];
+      const script = answers[name] ?? (name === 'PublicAppSettings' ? { publicAppSettings: null } : undefined);
       const answer = typeof script === 'function' ? script(operation.variables) : script;
       if (answer === STAY_PENDING) return;
       Promise.resolve().then(() => {
@@ -34,8 +37,10 @@ function scriptedLink(answers: Readonly<Record<string, ScriptedAnswer>>, sent: S
           observer.error(new Error(`No scripted answer for ${name}`));
           return;
         }
-        if (answer instanceof Error) observer.next({ errors: [{ message: answer.message }] });
-        else observer.next({ data: answer });
+        if (answer instanceof Error) {
+          const code = (answer as Error & { code?: string }).code;
+          observer.next({ errors: [{ message: answer.message, ...(code ? { extensions: { code } } : {}) }] });
+        } else observer.next({ data: answer });
         observer.complete();
       });
     });

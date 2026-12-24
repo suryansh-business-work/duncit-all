@@ -7,11 +7,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { gql } from '@apollo/client';
+import { MemoryRouter } from 'react-router';
 import { useQuery } from '@apollo/client/react';
-import LearningWatch, { type LearningWatchCopy } from '../src/learning-player/LearningWatch';
+import LearningWatch, { type LearningWatchCopy, type LearningWatchProps } from '../src/learning-player/LearningWatch';
 import { LEARNING_LOGGER } from '../src/learning-player/learning';
 import { LEARNING_PAGE_SIZE } from '../src/learning-player/queries';
 import type { LearningVideo, LearningVideoPage } from '../src/learning-player/types';
+
 import { useLearningList } from '../src/learning-player/useLearningList';
 import {
   learningRow,
@@ -95,6 +97,7 @@ const BASE: Record<string, ScriptedAnswer> = {
   LearningCaptions: { videoCaptions: [] },
   RecordLearningPlay: { recordTutorialPlay: { __typename: 'TutorialActivityResult', tutorial_id: 'x' } },
   MarkLearningWatched: WATCHED,
+  ReportLearningHeartbeat: { reportLearningHeartbeat: { __typename: 'LearningHeartbeatResult', completed: false, watched_pct: 0, position_sec: 0 } },
 };
 
 const mount = (answers: Record<string, ScriptedAnswer>, sent: SentOperation[] = []) =>
@@ -268,5 +271,128 @@ describe('LearningWatch — what the viewer watched', () => {
 
     expect(await screen.findByTestId('learning-watched-b')).toBeTruthy();
     expect(sentNamed(sent, 'MarkLearningWatched')).toHaveLength(2);
+  });
+});
+
+/** The watch view over a list the page already has, as the Learning console's watch page mounts it. */
+const mountList = (rows: unknown[], props: Partial<LearningWatchProps> = {}, answers: Record<string, ScriptedAnswer> = {}) =>
+  renderWithLearningApollo(
+    <MemoryRouter>
+      <LearningWatch
+        list={{ rows: rows as unknown as LearningVideo[], loading: false, retry: vi.fn(), hasMore: false, loadingMore: false, loadMore: vi.fn() }}
+        copy={COPY}
+        {...props}
+      />
+    </MemoryRouter>,
+    { ...BASE, ...answers },
+  );
+
+describe('LearningWatch — a page that decides the video', () => {
+  const rows = [row('a'), row('b'), row('c')];
+
+  it('opens the video the page names and tells the page which one the viewer picks', async () => {
+    const onNavigate = vi.fn();
+    mountList(rows, { currentId: 'b', onNavigate });
+
+    expect(await screen.findByRole('heading', { name: 'Video b' })).toBeTruthy();
+    fireEvent.click(within(screen.getByRole('list', { name: 'Videos' })).getByText('Video c'));
+
+    expect(onNavigate).toHaveBeenCalledWith('c');
+    // The page decides: until it moves its address the video stays.
+    expect(screen.getByRole('heading', { name: 'Video b' })).toBeTruthy();
+  });
+
+  it('moves on to the next video with the Next button, through the page', async () => {
+    const onNavigate = vi.fn();
+    mountList(rows, { currentId: 'a', onNavigate });
+    await screen.findByRole('heading', { name: 'Video a' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next video' }));
+
+    expect(onNavigate).toHaveBeenCalledWith('b');
+  });
+
+  it('offers Previous from the second video on, and goes back through the page', async () => {
+    const onNavigate = vi.fn();
+    mountList(rows, { currentId: 'b', onNavigate });
+    await screen.findByRole('heading', { name: 'Video b' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Previous video' }));
+
+    expect(onNavigate).toHaveBeenCalledWith('a');
+  });
+
+  it('draws the page\'s own sidebar instead of the playlist, or no column at all', async () => {
+    mountList(rows, { sidebar: <p>Page sidebar</p> });
+    expect(await screen.findByText('Page sidebar')).toBeTruthy();
+    expect(screen.queryByRole('list', { name: 'Videos' })).toBeNull();
+    cleanup();
+
+    mountList(rows, { sidebar: null });
+    await screen.findByRole('heading', { name: 'Video a' });
+    expect(screen.queryByRole('list', { name: 'Videos' })).toBeNull();
+  });
+
+  it('leaves the title to a page that draws its own, and draws what it puts below the player', async () => {
+    mountList(rows, { below: <p>Page header and comments</p> });
+
+    expect(await screen.findByText('Page header and comments')).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Video a' })).toBeNull();
+  });
+
+  it('shows views, likes and comments under the title, as short numbers', async () => {
+    mountList(rows, { stats: { views: 1200, likes: 34, comments: 1 } });
+
+    expect(await screen.findByRole('listitem', { name: '1200 views' })).toHaveTextContent('1.2K');
+    expect(screen.getByRole('listitem', { name: '34 likes' })).toHaveTextContent('34');
+    expect(screen.getByRole('listitem', { name: '1 comment' })).toHaveTextContent('1');
+  });
+
+  it('starts at the second a link names', async () => {
+    mountList(rows, { startAt: 30 });
+    await screen.findByRole('heading', { name: 'Video a' });
+    const video = videoEl();
+
+    setReadOnly(video, 'duration', 125);
+    fireEvent.loadedMetadata(video);
+
+    expect(video.currentTime).toBe(30);
+  });
+
+  it('draws the tabs the page adds under the player, and switches between them', async () => {
+    mountList(rows, { extraTabs: [{ key: 'comments', label: 'Comments', content: <p>The comment thread</p> }, { key: 'ask', label: 'Ask AI', content: <p>The AI chat</p> }] });
+
+    expect(await screen.findByText('The comment thread')).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: 'Ask AI' }));
+    expect(screen.getByText('The AI chat')).toBeTruthy();
+    expect(screen.queryByText('The comment thread')).toBeNull();
+  });
+});
+
+describe('LearningWatch — what the server says is done', () => {
+  const DONE = { reportLearningHeartbeat: { __typename: 'LearningHeartbeatResult', completed: true, watched_pct: 100, position_sec: 125 } };
+
+  it('ticks the video in the playlist and tells the page, once the server says it is completed', async () => {
+    const onCompleted = vi.fn();
+    mountList([row('a'), row('b')], { onCompleted }, { ReportLearningHeartbeat: DONE });
+    await screen.findByRole('heading', { name: 'Video a' });
+    expect(screen.queryByTestId('learning-watched-a')).toBeNull();
+
+    fireEvent.ended(videoEl());
+
+    await waitFor(() => expect(onCompleted).toHaveBeenCalledTimes(1));
+    expect(onCompleted).toHaveBeenCalledWith('a');
+    expect(await screen.findByTestId('learning-watched-a')).toBeTruthy();
+  });
+
+  it('fetches the first bytes of the next video once this one has started', async () => {
+    mountList([row('a'), row('b')]);
+    await screen.findByRole('heading', { name: 'Video a' });
+    expect(screen.queryByTestId('learning-preload')).toBeNull();
+
+    fireEvent.play(videoEl());
+
+    expect(await screen.findByTestId('learning-preload')).toHaveAttribute('src', 'https://cdn.test/b.mp4');
+    expect(screen.getByTestId('learning-preload')).toHaveAttribute('preload', 'metadata');
   });
 });

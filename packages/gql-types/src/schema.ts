@@ -26087,6 +26087,309 @@ export type LeaderboardSettings = {
   updated_at?: Maybe<Scalars['String']['output']>;
 };
 
+export type LearningColleaguePage = {
+  __typename?: 'LearningColleaguePage';
+  average_percent_complete: Scalars['Float']['output'];
+  has_more: Scalars['Boolean']['output'];
+  /** The signed-in person's own row, whatever the page or the search. */
+  me: LearningColleagueRow;
+  median_percent_complete: Scalars['Float']['output'];
+  my_rank: Scalars['Int']['output'];
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<LearningColleagueRow>;
+  /** Everyone compared, the signed-in person included. */
+  team_size: Scalars['Int']['output'];
+  /** Colleagues matching the search. */
+  total: Scalars['Int']['output'];
+};
+
+/** One colleague in the comparison. Only figures of videos both of you may watch; never skip or speed flags. */
+export type LearningColleagueRow = {
+  __typename?: 'LearningColleagueRow';
+  /** Study days in the days asked for. */
+  active_days: Scalars['Int']['output'];
+  /** Shown to staff of the portal only. */
+  email?: Maybe<Scalars['String']['output']>;
+  /** Hours of video played in the days asked for. */
+  hours_watched: Scalars['Float']['output'];
+  is_me: Scalars['Boolean']['output'];
+  last_active_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  /** Videos completed out of the videos they may watch, 0 to 100 (a video in two languages counts once). */
+  percent_complete: Scalars['Float']['output'];
+  /** 1 is best: by percent_complete, then hours_watched; the same figures share a rank. */
+  rank: Scalars['Int']['output'];
+  roles: Array<Scalars['String']['output']>;
+  streak_days: Scalars['Int']['output'];
+  user_id: Scalars['ID']['output'];
+  videos_completed: Scalars['Int']['output'];
+  videos_total: Scalars['Int']['output'];
+};
+
+export type LearningContinueItem = {
+  __typename?: 'LearningContinueItem';
+  /** Comments and replies on show, never removed ones. */
+  comment_count: Scalars['Int']['output'];
+  duration_sec: Scalars['Int']['output'];
+  like_count: Scalars['Int']['output'];
+  playlist?: Maybe<Scalars['String']['output']>;
+  portal: Scalars['String']['output'];
+  position_sec: Scalars['Float']['output'];
+  thumbnail_url: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  tutorial_id: Scalars['ID']['output'];
+  /** People who watched the video (its English and Hindi recordings together). */
+  view_count: Scalars['Int']['output'];
+  watched_pct: Scalars['Float']['output'];
+};
+
+/** One day of study. date is yyyy-MM-dd in the admin-configured time zone. */
+export type LearningDailyPoint = {
+  __typename?: 'LearningDailyPoint';
+  date: Scalars['String']['output'];
+  /** Minutes of that played faster than 2x. */
+  fast_minutes: Scalars['Float']['output'];
+  /** Minutes of video played that day, speed applied. */
+  minutes: Scalars['Float']['output'];
+  videos_completed: Scalars['Int']['output'];
+};
+
+/** The signed-in person's own learning at a glance. */
+export type LearningDashboard = {
+  __typename?: 'LearningDashboard';
+  /** Study days in the window asked for. */
+  active_days: Scalars['Int']['output'];
+  bytes_total: Scalars['Float']['output'];
+  continue_watching: Array<LearningContinueItem>;
+  daily: Array<LearningDailyPoint>;
+  hours_total_content: Scalars['Float']['output'];
+  /** Hours of video played in total, replays included. */
+  hours_watched: Scalars['Float']['output'];
+  longest_streak_days: Scalars['Int']['output'];
+  percent_complete: Scalars['Float']['output'];
+  playlists: Array<LearningPlaylistProgress>;
+  portals: Array<LearningPortalProgress>;
+  recently_completed: Array<LearningContinueItem>;
+  /** Consecutive study days up to today (or yesterday while today has none). */
+  streak_days: Scalars['Int']['output'];
+  today_minutes: Scalars['Float']['output'];
+  videos_completed: Scalars['Int']['output'];
+  videos_in_progress: Scalars['Int']['output'];
+  videos_total: Scalars['Int']['output'];
+};
+
+/** One beat of the player while a video plays. Send one about every 5 seconds. */
+export type LearningHeartbeatInput = {
+  /** The video played to its end. */
+  ended?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The language being watched; the recording's own language is what counts. */
+  language?: InputMaybe<TutorialLanguage>;
+  /** The sound was off for this stretch. */
+  muted?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Seconds of VIDEO played since the previous beat, speed already applied: 0 to 30. */
+  played_sec: Scalars['Float']['input'];
+  /** Where the playhead is now, in seconds, no later than the video's length plus one. */
+  position_sec: Scalars['Float']['input'];
+  /** Set with seek_to_sec on the beat that follows a jump: where the playhead left. */
+  seek_from_sec?: InputMaybe<Scalars['Float']['input']>;
+  /** Set with seek_from_sec on the beat that follows a jump: where it landed. */
+  seek_to_sec?: InputMaybe<Scalars['Float']['input']>;
+  /** 0, 1, 2 ... one more for each beat of the session. The same (session_id, seq) twice changes nothing. */
+  seq: Scalars['Int']['input'];
+  /** A random id the player makes once per page load, 8 to 64 letters, digits, dashes or underscores. */
+  session_id: Scalars['String']['input'];
+  /** The playback speed: 0.25 to 4. */
+  speed: Scalars['Float']['input'];
+  /** The browser tab was hidden for this stretch. */
+  tab_hidden?: InputMaybe<Scalars['Boolean']['input']>;
+  tutorial_id: Scalars['ID']['input'];
+  /** Real clock seconds since the previous beat: 0 to 30. */
+  wall_sec: Scalars['Float']['input'];
+};
+
+export type LearningHeartbeatResult = {
+  __typename?: 'LearningHeartbeatResult';
+  /** Whether the video now counts as completed. */
+  completed: Scalars['Boolean']['output'];
+  position_sec: Scalars['Float']['output'];
+  /** The share of the video played so far, 0 to 100. */
+  watched_pct: Scalars['Float']['output'];
+};
+
+/** How far the signed-in person has got with one video. */
+export type LearningMyProgress = {
+  __typename?: 'LearningMyProgress';
+  /** Completed: played at least 90 % of it (or played to the end with 80 %), or ticked by hand. */
+  completed: Scalars['Boolean']['output'];
+  last_watched_at?: Maybe<Scalars['String']['output']>;
+  /** Where they stopped, in seconds: resume from here. */
+  position_sec: Scalars['Float']['output'];
+  /** Seconds of video played in total, replays included. */
+  watch_seconds: Scalars['Int']['output'];
+  /** The share of the video they have actually played, 0 to 100. Skipped parts do not count. */
+  watched_pct: Scalars['Float']['output'];
+};
+
+export type LearningPlaylistProgress = {
+  __typename?: 'LearningPlaylistProgress';
+  playlist: Scalars['String']['output'];
+  portal: Scalars['String']['output'];
+  seconds_total: Scalars['Int']['output'];
+  /** The playlist as it is written in a URL. */
+  slug: Scalars['String']['output'];
+  videos_completed: Scalars['Int']['output'];
+  videos_total: Scalars['Int']['output'];
+};
+
+export type LearningPortalProgress = {
+  __typename?: 'LearningPortalProgress';
+  bytes_total: Scalars['Float']['output'];
+  label?: Maybe<Scalars['String']['output']>;
+  portal: Scalars['String']['output'];
+  seconds_total: Scalars['Int']['output'];
+  /** Seconds of those videos actually covered. */
+  seconds_watched: Scalars['Int']['output'];
+  videos_completed: Scalars['Int']['output'];
+  /** Videos (a video in two languages counts once). */
+  videos_total: Scalars['Int']['output'];
+};
+
+/** What the library holds, over every recording the table could show (not just the page); seconds and bytes are of every recording. */
+export type LearningStorageTotals = {
+  __typename?: 'LearningStorageTotals';
+  drafts: Scalars['Int']['output'];
+  published: Scalars['Int']['output'];
+  recordings: Scalars['Int']['output'];
+  total_bytes: Scalars['Float']['output'];
+  total_seconds: Scalars['Int']['output'];
+  videos: Scalars['Int']['output'];
+};
+
+export type LearningTeamPage = {
+  __typename?: 'LearningTeamPage';
+  has_more: Scalars['Boolean']['output'];
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<LearningTeamRow>;
+  total: Scalars['Int']['output'];
+};
+
+export type LearningTeamRow = {
+  __typename?: 'LearningTeamRow';
+  active_days: Scalars['Int']['output'];
+  flags: Array<Scalars['String']['output']>;
+  hours_watched: Scalars['Float']['output'];
+  last_active_at?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  percent_complete: Scalars['Float']['output'];
+  roles: Array<Scalars['String']['output']>;
+  streak_days: Scalars['Int']['output'];
+  user_id: Scalars['ID']['output'];
+  videos_completed: Scalars['Int']['output'];
+  videos_total: Scalars['Int']['output'];
+};
+
+export type LearningUserReport = {
+  __typename?: 'LearningUserReport';
+  /** Study days in the period. */
+  active_days: Scalars['Int']['output'];
+  /** True when they studied on every day between their first and last study day in the period. */
+  continuous: Scalars['Boolean']['output'];
+  daily: Array<LearningDailyPoint>;
+  email?: Maybe<Scalars['String']['output']>;
+  flags: Array<Scalars['String']['output']>;
+  from: Scalars['String']['output'];
+  /** Hours of video played within the period. */
+  hours_watched: Scalars['Float']['output'];
+  /** The most days in a row without study between two study days in the period; the whole period when there was none. */
+  longest_gap_days: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  portals: Array<LearningPortalProgress>;
+  roles: Array<Scalars['String']['output']>;
+  /** Consecutive study days ending on the last day of the period. */
+  streak_days: Scalars['Int']['output'];
+  to: Scalars['String']['output'];
+  user_id: Scalars['ID']['output'];
+  /** One plain sentence: what they watched and whether they skipped or sped through it. */
+  verdict: Scalars['String']['output'];
+  videos: Array<LearningVideoReport>;
+  /** Videos they have completed, ever. */
+  videos_completed: Scalars['Int']['output'];
+  /** Videos the person may watch (a video in two languages counts once). */
+  videos_total: Scalars['Int']['output'];
+};
+
+/** One video in a person's report. Flags: skipped_ahead, sped_through, mostly_hidden, mostly_muted, manual_tick, too_quick. */
+export type LearningVideoReport = {
+  __typename?: 'LearningVideoReport';
+  avg_speed: Scalars['Float']['output'];
+  comment_count: Scalars['Int']['output'];
+  completed: Scalars['Boolean']['output'];
+  /** Everything they have ever covered of it, 0 to 100. */
+  coverage_pct: Scalars['Float']['output'];
+  duration_sec: Scalars['Int']['output'];
+  first_watched_at?: Maybe<Scalars['String']['output']>;
+  flags: Array<Scalars['String']['output']>;
+  last_watched_at?: Maybe<Scalars['String']['output']>;
+  like_count: Scalars['Int']['output'];
+  max_speed: Scalars['Float']['output'];
+  playlist?: Maybe<Scalars['String']['output']>;
+  portal: Scalars['String']['output'];
+  sessions: Scalars['Int']['output'];
+  skip_count: Scalars['Int']['output'];
+  skipped_seconds: Scalars['Int']['output'];
+  title: Scalars['String']['output'];
+  tutorial_id: Scalars['ID']['output'];
+  /** People who watched the video (its English and Hindi recordings together). */
+  view_count: Scalars['Int']['output'];
+  /** Seconds of video played within the period. */
+  watch_seconds: Scalars['Int']['output'];
+};
+
+/** One recording in the video library table. */
+export type LearningVideoRow = {
+  __typename?: 'LearningVideoRow';
+  audience: TutorialAudience;
+  chapters: Array<TutorialChapter>;
+  comment_count: Scalars['Int']['output'];
+  /** People who completed it, by watching it or by ticking it. */
+  completions: Scalars['Int']['output'];
+  created_at: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  duration_sec: Scalars['Int']['output'];
+  /** The signed-in person may edit, publish or delete it: a Learning manager only staff-only ones. */
+  editable: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  language: TutorialLanguage;
+  like_count: Scalars['Int']['output'];
+  pair_key?: Maybe<Scalars['String']['output']>;
+  /** Times it was played. */
+  play_count: Scalars['Int']['output'];
+  playlist?: Maybe<Scalars['String']['output']>;
+  portal?: Maybe<Scalars['String']['output']>;
+  size_bytes: Scalars['Float']['output'];
+  sort_order: Scalars['Int']['output'];
+  status: TutorialStatus;
+  thumbnail_url: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  /** Everything needed to edit it. */
+  tutorial: Tutorial;
+  updated_at: Scalars['String']['output'];
+  video_url: Scalars['String']['output'];
+  /** People who watched it: the number the member app shows. */
+  view_count: Scalars['Int']['output'];
+};
+
+export type LearningVideoTablePage = {
+  __typename?: 'LearningVideoTablePage';
+  page: Scalars['Int']['output'];
+  page_size: Scalars['Int']['output'];
+  rows: Array<LearningVideoRow>;
+  total: Scalars['Int']['output'];
+  totals: LearningStorageTotals;
+};
+
 export type LeaveRequestInput = {
   /** One id per press of Apply; a repeated press returns the request the first one made. */
   client_request_id?: InputMaybe<Scalars['String']['input']>;
@@ -29576,6 +29879,7 @@ export type Mutation = {
   addSimulatorVoiceNote: SimulatorRecording;
   /** Give a processed TestFlight build to a tester group: its testers can install it from then on. An external group is refused for Duncit CRM. Tech/Super admin only. */
   addTestFlightBuildToGroup: TestFlightPage;
+  /** A comment (1 to 1000 characters, plain text), or a reply when parent_id names the comment it answers. */
   addTutorialComment: TutorialComment;
   addUserRole: User;
   /** Adds one step, and the arrow to it. */
@@ -30578,6 +30882,7 @@ export type Mutation = {
   /** Partner: delete an OWN brand. Refused for an approved brand that still has products — deactivate it instead. */
   deleteMyEcommBrand: Scalars['Boolean']['output'];
   deleteMyProductListing: Scalars['Boolean']['output'];
+  /** The author takes their own comment down: gone, or shown as removed when it has replies. False when none of theirs was on show. */
   deleteMyTutorialComment: Scalars['Boolean']['output'];
   /** Delete the meeting with its audio, transcript and notes. */
   deleteNotetakerMeeting: Scalars['Boolean']['output'];
@@ -30821,6 +31126,8 @@ export type Mutation = {
   editManualCaseComment: ManualTestComment;
   /** Change your own words. Only the text — never the attachment. */
   editStaffMessage: StaffMessage;
+  /** The author rewrites their own comment (1 to 1000 characters, plain text). */
+  editTutorialComment: TutorialComment;
   /** The author rewrites their own text line; everyone sees it marked edited. */
   editVenueChatMessage: PodMessage;
   /** Either side changes its own latest counter before the other side has seen it in the chat (else OFFER_SEEN). Priced again; the round moves on. */
@@ -31528,6 +31835,8 @@ export type Mutation = {
   recordStoreDeclaration: StoreChecklist;
   /** Record that the signed-in viewer opened this story; idempotent (Bugs 2 & 4). */
   recordStoryView: Post;
+  /** The member shared the comment's link (…/watch/<video>?c=<comment id>). Counted once a day per member; count is the comment's total shares. */
+  recordTutorialCommentShare: TutorialActivityResult;
   /** The video started playing. Counted once a day per member. */
   recordTutorialPlay: TutorialActivityResult;
   /** The member shared the video. Counted once a day per member. */
@@ -31692,6 +32001,8 @@ export type Mutation = {
   removeRegionClubAdmin: Region;
   /** Back to the defaults (a role), or to nothing of their own (a person). */
   removeSimulatorAccess: Scalars['Boolean']['output'];
+  /** A moderator (Learning manager, Support, platform admin) takes any comment down, with a reason. A comment that has replies stays as removed. */
+  removeTutorialComment: Scalars['Boolean']['output'];
   removeUserRole: User;
   /** Venue owner / venues console: remove one role's screen login. Every screen of that role signs out. */
   removeVenueKitchenLogin: VenueKitchenLogin;
@@ -31722,6 +32033,8 @@ export type Mutation = {
   /** Re-open a resolved/closed ticket (owner within 3 days, or an agent). Reason logged to the thread. */
   reopenTicket: Ticket;
   reorderCrmDynamicFields: Array<CrmDynamicField>;
+  /** Puts the recordings of a portal's playlist in the order of ids (the first gets 0). Recordings of the playlist left out follow, in their old order. */
+  reorderLearningPlaylist: Scalars['Boolean']['output'];
   /** Set the board's order; ids must name every column once. */
   reorderManualTestColumns: Array<ManualTestColumn>;
   /** Apply a stored AiSensy webhook post again (one that FAILED or was UNMATCHED). Safe to repeat: a receipt already applied changes nothing. */
@@ -31769,6 +32082,13 @@ export type Mutation = {
    * written.
    */
   reportE2eScenarios: Scalars['Int']['output'];
+  /**
+   * The player's heartbeat. Records which part of a video was really played, how
+   * fast, with what skipped, and works out completion on the server (never taken
+   * from the client). Safe to send twice. The video must be published and
+   * watchable by the signed-in person.
+   */
+  reportLearningHeartbeat: LearningHeartbeatResult;
   /** Signed-in user records a Razorpay checkout failure on their own payment (idempotent per client_request_id). */
   reportPaymentFailure: PaymentFailureReceipt;
   /**
@@ -32620,6 +32940,14 @@ export type Mutation = {
   /** Staff: temporarily deactivate/reactivate any catalogue product (reversible is_active flip; archive/restore own the ARCHIVED lifecycle). */
   setInventoryProductActive: InventoryProduct;
   /**
+   * Ticks a video as done by hand, or takes that tick back. A tick is marked
+   * manual_tick in the reports. A video completed by watching it cannot be
+   * un-completed.
+   */
+  setLearningCompleted: LearningMyProgress;
+  /** Publishes or unpublishes up to 500 recordings in one go; none changes unless the signed-in person may change every one. Returns how many changed. */
+  setLearningVideosStatus: Scalars['Int']['output'];
+  /**
    * Show or hide a document without editing it.
    *
    * Works on a SIGNED document, unlike updateLegalDocument: taking something
@@ -33329,6 +33657,8 @@ export type Mutation = {
   togglePodLike: Pod;
   togglePostLike: Post;
   toggleSavedPod: SavedPodState;
+  /** Like the comment, or take the like back. The count moves only when a like was really added or removed. */
+  toggleTutorialCommentLike: TutorialCommentLikeResult;
   toggleTutorialLike: TutorialLikeResult;
   toggleTutorialSave: TutorialSaveResult;
   /** Transcribe an uploaded sound file. Answers at once with the job; read it with transcriptionStatus. */
@@ -34239,6 +34569,7 @@ export type MutationAddTestFlightBuildToGroupArgs = {
 
 
 export type MutationAddTutorialCommentArgs = {
+  parent_id?: InputMaybe<Scalars['ID']['input']>;
   text: Scalars['String']['input'];
   tutorial_id: Scalars['ID']['input'];
 };
@@ -37430,6 +37761,12 @@ export type MutationEditStaffMessageArgs = {
 };
 
 
+export type MutationEditTutorialCommentArgs = {
+  comment_id: Scalars['ID']['input'];
+  text: Scalars['String']['input'];
+};
+
+
 export type MutationEditVenueChatMessageArgs = {
   message_id: Scalars['ID']['input'];
   text: Scalars['String']['input'];
@@ -38937,6 +39274,11 @@ export type MutationRecordStoryViewArgs = {
 };
 
 
+export type MutationRecordTutorialCommentShareArgs = {
+  comment_id: Scalars['ID']['input'];
+};
+
+
 export type MutationRecordTutorialPlayArgs = {
   tutorial_id: Scalars['ID']['input'];
 };
@@ -39362,6 +39704,12 @@ export type MutationRemoveSimulatorAccessArgs = {
 };
 
 
+export type MutationRemoveTutorialCommentArgs = {
+  comment_id: Scalars['ID']['input'];
+  reason?: InputMaybe<Scalars['String']['input']>;
+};
+
+
 export type MutationRemoveUserRoleArgs = {
   role_key: Scalars['String']['input'];
   user_id: Scalars['ID']['input'];
@@ -39464,6 +39812,13 @@ export type MutationReorderCrmDynamicFieldsArgs = {
 };
 
 
+export type MutationReorderLearningPlaylistArgs = {
+  ids: Array<Scalars['ID']['input']>;
+  playlist: Scalars['String']['input'];
+  portal: Scalars['String']['input'];
+};
+
+
 export type MutationReorderManualTestColumnsArgs = {
   ids: Array<Scalars['ID']['input']>;
 };
@@ -39532,6 +39887,11 @@ export type MutationReportE2eRunArgs = {
 
 export type MutationReportE2eScenariosArgs = {
   input: ReportE2eScenariosInput;
+};
+
+
+export type MutationReportLearningHeartbeatArgs = {
+  input: LearningHeartbeatInput;
 };
 
 
@@ -41413,6 +41773,18 @@ export type MutationSetInventoryProductActiveArgs = {
 };
 
 
+export type MutationSetLearningCompletedArgs = {
+  completed: Scalars['Boolean']['input'];
+  tutorial_id: Scalars['ID']['input'];
+};
+
+
+export type MutationSetLearningVideosStatusArgs = {
+  ids: Array<Scalars['ID']['input']>;
+  status: TutorialStatus;
+};
+
+
 export type MutationSetLegalDocumentActiveArgs = {
   id: Scalars['ID']['input'];
   is_active: Scalars['Boolean']['input'];
@@ -43213,6 +43585,11 @@ export type MutationTogglePostLikeArgs = {
 
 export type MutationToggleSavedPodArgs = {
   pod_doc_id: Scalars['ID']['input'];
+};
+
+
+export type MutationToggleTutorialCommentLikeArgs = {
+  comment_id: Scalars['ID']['input'];
 };
 
 
@@ -56079,6 +56456,37 @@ export type Query = {
   leaderboardPointsTable: LeaderboardAdminPointTablePage;
   /** Admin > Leaderboard > Settings & Rewards. */
   leaderboardSettings: LeaderboardSettings;
+  /**
+   * Compare with colleagues: the staff who may watch the same portal as you, each
+   * with the share of videos they completed, hours, study days, streak and when
+   * they were last active, ranked, with the team's average and median and your own
+   * row. Any staff member may ask for a portal they work in (all of theirs when
+   * portal is left out); members and partners are refused. Email is shown to that
+   * portal's staff only. No skip or speed figures: those stay with the managers.
+   */
+  learningColleagues: LearningColleaguePage;
+  /**
+   * Managers only (Super Admin, Learning manager). The whole team's learning over
+   * a period, one row per staff member with the videos they completed, hours
+   * watched, study days, streak, when they were last active and any flags.
+   */
+  learningTeamOverview: LearningTeamPage;
+  /**
+   * Managers only (Super Admin, Learning manager). One person's learning over a
+   * period: did they study on which days, how long, did they skip ahead, play
+   * faster than 2x, keep the tab hidden or the sound off, tick videos by hand or
+   * finish them far quicker than they last. Gives plain facts and one sentence
+   * (verdict), never a score. Use it for questions like "did Asha study
+   * continuously yesterday?" (from = to = yesterday) or "did she skip ahead?".
+   */
+  learningUserReport: LearningUserReport;
+  /**
+   * The video library: every recording, staff-only and member, draft and
+   * published, with its portal, playlist, language, pair key, length, size, plays,
+   * completions, likes and comments. For Learning managers, Support and Website
+   * seats; editable says which rows the signed-in person may change.
+   */
+  learningVideosTable: LearningVideoTablePage;
   legalDocument?: Maybe<LegalDocument>;
   /**
    * The contract as a PDF (base64) — the same document before and after
@@ -56494,6 +56902,12 @@ export type Query = {
   /** Employee console: your own HR record. Null until HR has added you. */
   myHrProfile?: Maybe<MyHrProfile>;
   myInterviews: Array<Interview>;
+  /**
+   * The signed-in person's own learning: videos completed and in progress, hours
+   * watched, study streak, a minutes-per-day chart, progress per portal and
+   * playlist, what to continue and what they finished lately. Staff only.
+   */
+  myLearningDashboard: LearningDashboard;
   /** Employee console: your leave balances, types and upcoming leave. Null until HR has added you. */
   myLeaveOverview?: Maybe<MyLeaveOverview>;
   /** Employee console: what a request would cost before you send it. */
@@ -58000,7 +58414,11 @@ export type Query = {
   translationsTable: TranslationTablePage;
   /** Mobile web: has Truecaller answered the request this page started? Public. */
   truecallerWebState: TruecallerWebState;
-  /** A published tutorial's comments, newest first. No sign-in needed; is_mine is false for a visitor. */
+  /**
+   * A published tutorial's comments, newest first unless sort says otherwise. No sign-in needed for a member
+   * video; a staff-only one needs the staff of its portal. parent_id left out: the top-level comments;
+   * given: the replies of that comment. is_mine is false for a visitor.
+   */
   tutorialComments: TutorialCommentPage;
   /** Views, plays, likes, comments, saves, shares, downloads, ratings and tracked link clicks from one day to another (yyyy-MM-dd, both included), for every video or one. */
   tutorialInsights: TutorialInsights;
@@ -61816,6 +62234,40 @@ export type QueryLeaderboardPointsTableArgs = {
 };
 
 
+export type QueryLearningColleaguesArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  portal?: InputMaybe<Scalars['String']['input']>;
+  search?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryLearningTeamOverviewArgs = {
+  from: Scalars['String']['input'];
+  page?: InputMaybe<Scalars['Int']['input']>;
+  page_size?: InputMaybe<Scalars['Int']['input']>;
+  portal?: InputMaybe<Scalars['String']['input']>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  to: Scalars['String']['input'];
+};
+
+
+export type QueryLearningUserReportArgs = {
+  from: Scalars['String']['input'];
+  portal?: InputMaybe<Scalars['String']['input']>;
+  to: Scalars['String']['input'];
+  user_id: Scalars['ID']['input'];
+};
+
+
+export type QueryLearningVideosTableArgs = {
+  portal?: InputMaybe<Scalars['String']['input']>;
+  query?: InputMaybe<TableQueryInput>;
+  status?: InputMaybe<TutorialStatus>;
+};
+
+
 export type QueryLegalDocumentArgs = {
   id: Scalars['ID']['input'];
 };
@@ -62438,6 +62890,11 @@ export type QueryMyHostPodsTableArgs = {
 
 export type QueryMyHrCalendarArgs = {
   month: Scalars['String']['input'];
+};
+
+
+export type QueryMyLearningDashboardArgs = {
+  days?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -64620,10 +65077,12 @@ export type QueryStaffCallsArgs = {
 
 
 export type QueryStaffLearningsArgs = {
+  language?: InputMaybe<TutorialLanguage>;
   page?: InputMaybe<Scalars['Int']['input']>;
   page_size?: InputMaybe<Scalars['Int']['input']>;
   portal?: InputMaybe<Scalars['String']['input']>;
   search?: InputMaybe<Scalars['String']['input']>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -65296,6 +65755,8 @@ export type QueryTruecallerWebStateArgs = {
 export type QueryTutorialCommentsArgs = {
   page?: InputMaybe<Scalars['Int']['input']>;
   page_size?: InputMaybe<Scalars['Int']['input']>;
+  parent_id?: InputMaybe<Scalars['ID']['input']>;
+  sort?: InputMaybe<TutorialCommentSort>;
   tutorial_id: Scalars['ID']['input'];
 };
 
@@ -65326,6 +65787,7 @@ export type QueryTutorialsArgs = {
   saved?: InputMaybe<Scalars['Boolean']['input']>;
   search?: InputMaybe<Scalars['String']['input']>;
   topic?: InputMaybe<Scalars['String']['input']>;
+  unique?: InputMaybe<Scalars['Boolean']['input']>;
   unwatched?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
@@ -75649,12 +76111,18 @@ export type StaffIceServer = {
 /** A staff portal the signed-in person may watch the staff-only Learnings of. */
 export type StaffLearningPortal = {
   __typename?: 'StaffLearningPortal';
-  /** Its published staff-only videos. */
+  /** Its published VIDEOS: the English and Hindi recordings of one video (same pair_key) count once. */
   count: Scalars['Int']['output'];
   /** The console's name; the Learning console localises it by key when it can. */
   label?: Maybe<Scalars['String']['output']>;
   /** The portal key: crm, finance, support, marketing, onboarding, admin or partners. */
   portal: Scalars['String']['output'];
+  /** Its published recordings: a video in two languages is two. */
+  row_count: Scalars['Int']['output'];
+  /** The size of its videos together, a video in two languages counted once. */
+  total_bytes: Scalars['Float']['output'];
+  /** The length of its videos together, a video in two languages counted once. */
+  total_seconds: Scalars['Int']['output'];
 };
 
 /**
@@ -82078,23 +82546,33 @@ export type Tutorial = {
   helpful_count: Scalars['Int']['output'];
   id: Scalars['ID']['output'];
   language: TutorialLanguage;
+  /** The other-language recordings of the same video that the signed-in person may watch (never this one). */
+  language_versions: Array<TutorialLanguageVersion>;
   like_count: Scalars['Int']['output'];
   /** The signed-in member liked it (always false on the Support table). */
   liked_by_me: Scalars['Boolean']['output'];
+  /** The signed-in person's progress on it; null before they have played it. */
+  my_progress?: Maybe<LearningMyProgress>;
   /** Members whose answer to 'was this helpful?' is no. */
   not_helpful_count: Scalars['Int']['output'];
+  /** Links the English and Hindi recordings of one video, e.g. CRM-001. Null on older rows. */
+  pair_key?: Maybe<Scalars['String']['output']>;
   /** Members who started it, counted once a day each. */
   play_count: Scalars['Int']['output'];
   /** The playlist it is grouped under in the Learning console; null for none. */
   playlist?: Maybe<Scalars['String']['output']>;
-  /** The staff portal key a STAFF tutorial is for (crm, finance, support, marketing, onboarding, admin, partners); null for PUBLIC. */
+  /** The staff portal key this tutorial is filed under in the Learning console (crm, finance, support, marketing, onboarding, admin, partners). Required for STAFF; a PUBLIC one has one only when it is also training for that portal's staff (the Partners videos). */
   portal?: Maybe<Scalars['String']['output']>;
+  /** Lower-quality copies of video_url, best first. Empty when there are none. */
+  renditions: Array<TutorialRendition>;
   /** Members who have it saved now. */
   save_count: Scalars['Int']['output'];
   /** The signed-in member saved it (always false on the Support table). */
   saved_by_me: Scalars['Boolean']['output'];
   /** Members who shared it, counted once a day each. */
   share_count: Scalars['Int']['output'];
+  /** Bytes of video_url; 0 when unknown. */
+  size_bytes: Scalars['Float']['output'];
   sort_order: Scalars['Int']['output'];
   status: TutorialStatus;
   thumbnail_url: Scalars['String']['output'];
@@ -82157,12 +82635,39 @@ export type TutorialChapterInput = {
 export type TutorialComment = {
   __typename?: 'TutorialComment';
   author?: Maybe<User>;
+  author_avatar?: Maybe<Scalars['String']['output']>;
   author_id: Scalars['ID']['output'];
+  /** The author's name; empty for a removed comment. */
+  author_name: Scalars['String']['output'];
   created_at: Scalars['String']['output'];
+  /** 0 a comment, 1 a reply, 2 a reply to a reply. A reply to a depth-2 comment is stored beside it, starting with the name it answers. */
+  depth: Scalars['Int']['output'];
+  /** The author changed the text after posting it. */
+  edited: Scalars['Boolean']['output'];
   id: Scalars['ID']['output'];
   /** The signed-in member wrote it, so may delete it. */
   is_mine: Scalars['Boolean']['output'];
+  like_count: Scalars['Int']['output'];
+  liked_by_me: Scalars['Boolean']['output'];
+  /** The signed-in member wrote it (and it is not removed), so may edit or delete it. */
+  mine: Scalars['Boolean']['output'];
+  /** The comment this answers; null for a top-level comment. */
+  parent_id?: Maybe<Scalars['ID']['output']>;
+  /** Its author or a moderator took it down. The text is empty and the replies stay. */
+  removed: Scalars['Boolean']['output'];
+  /** Replies on show under this comment. */
+  reply_count: Scalars['Int']['output'];
+  share_count: Scalars['Int']['output'];
   text: Scalars['String']['output'];
+  tutorial_id: Scalars['ID']['output'];
+  updated_at: Scalars['String']['output'];
+};
+
+export type TutorialCommentLikeResult = {
+  __typename?: 'TutorialCommentLikeResult';
+  comment_id: Scalars['ID']['output'];
+  like_count: Scalars['Int']['output'];
+  liked: Scalars['Boolean']['output'];
   tutorial_id: Scalars['ID']['output'];
 };
 
@@ -82174,6 +82679,13 @@ export type TutorialCommentPage = {
   rows: Array<TutorialComment>;
   total: Scalars['Int']['output'];
 };
+
+/** The order a page of comments comes in. */
+export type TutorialCommentSort =
+  | 'NEWEST'
+  | 'OLDEST'
+  /** Most liked first. */
+  | 'TOP';
 
 export type TutorialDownload = {
   __typename?: 'TutorialDownload';
@@ -82195,10 +82707,16 @@ export type TutorialInput = {
   description?: InputMaybe<Scalars['String']['input']>;
   duration_sec?: InputMaybe<Scalars['Int']['input']>;
   language: TutorialLanguage;
+  /** Links the English and Hindi recordings of one video, e.g. CRM-001 (stored upper-case). Left out, an edit keeps the stored one; '' removes it. */
+  pair_key?: InputMaybe<Scalars['String']['input']>;
   /** Up to 120 characters; left out, an edit keeps the stored one, '' removes it. */
   playlist?: InputMaybe<Scalars['String']['input']>;
-  /** Required with STAFF, and only with STAFF: crm, finance, support, marketing, onboarding, admin or partners. */
+  /** Required with STAFF; optional for PUBLIC, whose video is then also listed in the Learning console under that portal: crm, finance, support, marketing, onboarding, admin or partners. Left out, an edit keeps the stored one; '' removes it. */
   portal?: InputMaybe<Scalars['String']['input']>;
+  /** Up to 6 lower-quality copies, each with its own name and height. Left out, an edit keeps them; [] removes them. A new video_url without them clears them. */
+  renditions?: InputMaybe<Array<TutorialRenditionInput>>;
+  /** Bytes of video_url. Left out, an edit keeps the stored size; a new video_url without it resets it to 0. */
+  size_bytes?: InputMaybe<Scalars['Float']['input']>;
   sort_order?: InputMaybe<Scalars['Int']['input']>;
   status?: InputMaybe<TutorialStatus>;
   thumbnail_url?: InputMaybe<Scalars['String']['input']>;
@@ -82293,6 +82811,19 @@ export type TutorialLanguage =
   | 'en'
   | 'hi';
 
+/** The other-language recording of the same video, for a player that changes language at the playhead. */
+export type TutorialLanguageVersion = {
+  __typename?: 'TutorialLanguageVersion';
+  chapters: Array<TutorialChapter>;
+  duration_sec: Scalars['Int']['output'];
+  id: Scalars['ID']['output'];
+  language: TutorialLanguage;
+  renditions: Array<TutorialRendition>;
+  thumbnail_url: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+  video_url: Scalars['String']['output'];
+};
+
 export type TutorialLikeResult = {
   __typename?: 'TutorialLikeResult';
   like_count: Scalars['Int']['output'];
@@ -82329,6 +82860,30 @@ export type TutorialRatingResult = {
   helpful_count: Scalars['Int']['output'];
   not_helpful_count: Scalars['Int']['output'];
   tutorial_id: Scalars['ID']['output'];
+};
+
+/** A lower-quality copy of a video, for slow connections. */
+export type TutorialRendition = {
+  __typename?: 'TutorialRendition';
+  /** The picture height in pixels. */
+  height: Scalars['Int']['output'];
+  /** How it is named: 1080p, 720p, 480p. */
+  label: Scalars['String']['output'];
+  /** Its size in bytes; 0 when unknown. */
+  size_bytes: Scalars['Float']['output'];
+  /** An https link to the copy. */
+  url: Scalars['String']['output'];
+};
+
+export type TutorialRenditionInput = {
+  /** 144 to 4320 pixels, each height once. */
+  height: Scalars['Int']['input'];
+  /** Up to 12 characters, each quality named once. */
+  label: Scalars['String']['input'];
+  /** The size in bytes; 0 when left out. */
+  size_bytes?: InputMaybe<Scalars['Float']['input']>;
+  /** An https link. */
+  url: Scalars['String']['input'];
 };
 
 export type TutorialSaveResult = {

@@ -5,6 +5,7 @@ import { CMS_SLUG_PATTERN as URL_SLUG } from '@modules/content/cms/cms.constants
 import { isAppPageAppId } from '@modules/content/appPage/appPage.apps';
 import { TUTORIAL_AUDIENCES, TUTORIAL_LANGUAGES, TUTORIAL_STATUSES } from './tutorial.model';
 import { isStaffLearningPortal } from './tutorial.audience';
+import { pairKey, renditions, videoBytes } from './learningVideo.validator';
 
 export const isHttpsUrl = (value: string) => {
   try {
@@ -39,7 +40,10 @@ const durationSec = () => num(finite().check(int(), gte(0), lte(TUTORIAL_MAX_DUR
 
 /** Longest tutorial the feed accepts — the format is "2–3 minutes", with room. */
 export const TUTORIAL_MAX_DURATION_SEC = 15 * 60;
-export const TUTORIAL_COMMENT_MAX = 500;
+/** Longest comment or reply; mirrors `TUTORIAL_COMMENT_MAX` in @duncit/utils (server/src imports no `@duncit/*`). */
+export const TUTORIAL_COMMENT_MAX = 1000;
+/** Longest reason a moderator gives when removing a comment. */
+export const TUTORIAL_COMMENT_REASON_MAX = 300;
 
 /** The same video in other languages, each named once. Left out, an edit keeps what is stored. */
 const audioVersions = arr(
@@ -94,7 +98,6 @@ const withinDuration = (list: unknown, duration: unknown) =>
 /** Who may watch it, and the chapters against the video's length. */
 const TUTORIAL_INPUT_TESTS = [
   { message: 'Pick the portal this staff video is for', test: (v: Record<string, unknown>) => v.audience !== 'STAFF' || !!v.portal },
-  { message: 'Only a staff video is filed under a portal', test: (v: Record<string, unknown>) => !v.portal || v.audience === 'STAFF' },
   { message: 'Each chapter must start before the video ends', test: (v: Record<string, unknown>) => withinDuration(v.chapters, v.duration_sec) },
 ];
 
@@ -129,6 +132,9 @@ export const tutorialInputSchema = obj(
     ),
     playlist: str(z.string().check(maxLen(TUTORIAL_PLAYLIST_MAX)).optional(), { transforms: [trim] }),
     chapters,
+    pair_key: pairKey,
+    renditions,
+    size_bytes: videoBytes,
   }, { tests: TUTORIAL_INPUT_TESTS })
 );
 

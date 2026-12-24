@@ -1,6 +1,18 @@
 import { MockedProvider } from '@apollo/client/testing/react';
+import { MemoryRouter } from 'react-router';
 import type { MockedResponse } from '@apollo/client/testing';
-import { fallbackT, LEARNING_CAPTIONS, LearningWatch, MARK_LEARNING_WATCHED, RECORD_LEARNING_PLAY, type LearningVideo } from '@duncit/shell';
+import {
+  DOWNLOAD_LEARNING,
+  fallbackT,
+  LEARNING_CAPTIONS,
+  LearningWatch,
+  MARK_LEARNING_WATCHED,
+  RECORD_LEARNING_PLAY,
+  RECORD_LEARNING_SHARE,
+  REPORT_LEARNING_HEARTBEAT,
+  type LearningCounts,
+  type LearningVideo,
+} from '@duncit/shell';
 import { defineDemo } from '../../types';
 
 export interface LearningPlayerMock {
@@ -8,6 +20,10 @@ export interface LearningPlayerMock {
   /** One subtitle line shown over every video from 1 s to 6 s. */
   captionLine: string;
   hasMore: boolean;
+  /** The numbers drawn under the title (a console reads them from its own queries). */
+  stats: LearningCounts;
+  /** The text of the extra "Notes" tab a page can add under the player. */
+  notes: string;
 }
 
 const SAMPLE_VIDEO = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
@@ -16,6 +32,8 @@ const SAMPLE_POSTER = 'https://images.pexels.com/photos/5905709/pexels-photo-590
 export const LEARNING_PLAYER_MOCK: LearningPlayerMock = {
   captionLine: 'Open the lead, then press Call.',
   hasMore: false,
+  stats: { views: 1280, likes: 96, comments: 14 },
+  notes: 'A page adds its own tabs (comments, Ask AI, notes) under the player with extraTabs.',
   rows: [
     {
       id: '6763a1f0c2b4e91d3a5f0a11',
@@ -32,6 +50,23 @@ export const LEARNING_PLAYER_MOCK: LearningPlayerMock = {
         { start_sec: 2, title: 'Place the call' },
         { start_sec: 4, title: 'Log the call' },
       ],
+      renditions: [{ label: '480p', height: 480, url: SAMPLE_VIDEO, size_bytes: 1_048_576 }],
+      language_versions: [
+        {
+          id: '6763a1f0c2b4e91d3a5f0a21',
+          language: 'hi',
+          title: 'CRM se lead ko call karna',
+          video_url: SAMPLE_VIDEO,
+          thumbnail_url: SAMPLE_POSTER,
+          duration_sec: 5,
+          chapters: [
+            { start_sec: 0, title: 'Lead dhundho' },
+            { start_sec: 3, title: 'Call lagao' },
+          ],
+          renditions: [],
+        },
+      ],
+      my_progress: { position_sec: 2, watched_pct: 40, completed: false, watch_seconds: 2 },
     },
     {
       id: '6763a1f0c2b4e91d3a5f0a12',
@@ -86,6 +121,21 @@ const mocksFor = (mock: LearningPlayerMock): MockedResponse[] => [
     result: { data: { markTutorialWatched: { __typename: 'TutorialWatchResult', tutorial_id: 'demo', watched: true } } },
     maxUsageCount: Number.POSITIVE_INFINITY,
   },
+  {
+    request: { query: REPORT_LEARNING_HEARTBEAT, variables: () => true },
+    result: { data: { reportLearningHeartbeat: { __typename: 'LearningHeartbeatResult', completed: false, watched_pct: 40, position_sec: 2 } } },
+    maxUsageCount: Number.POSITIVE_INFINITY,
+  },
+  {
+    request: { query: RECORD_LEARNING_SHARE, variables: () => true },
+    result: { data: { recordTutorialShare: { __typename: 'TutorialActivityResult', tutorial_id: 'demo' } } },
+    maxUsageCount: Number.POSITIVE_INFINITY,
+  },
+  {
+    request: { query: DOWNLOAD_LEARNING, variables: () => true },
+    result: { data: { downloadTutorial: { __typename: 'TutorialDownload', tutorial_id: 'demo', url: SAMPLE_VIDEO, file_name: 'demo.mp4' } } },
+    maxUsageCount: Number.POSITIVE_INFINITY,
+  },
 ];
 
 const noop = () => undefined;
@@ -94,23 +144,27 @@ export const learningPlayerDemo = defineDemo<LearningPlayerMock>({
   id: 'learning-player',
   title: 'The Learning player: subtitles, speed, EN / HI audio, chapters and a playlist',
   note:
-    'LearningWatch over three sample CRM training videos, as the Learning console and the Partners app draw it. Click a chapter to jump to it; play one to the end to see it marked watched. Set hasMore to true to see "Show more", give a row an empty chapters list to hide its chapters.',
+    'LearningWatch over three sample CRM training videos, as the Learning console and the Partners app draw it. Click the picture to play or pause, double-click for full screen, press ? for every shortcut, open the gear for speed, sound, picture, subtitles, quality and the EN / HI switch (the first video has both, and carries on from the same moment). Click a chapter to jump to it; play one to the end to see it marked watched. Set hasMore to true to see "Show more", change stats to move the counts, or give a row an empty chapters list to hide its chapters.',
   mock: LEARNING_PLAYER_MOCK,
   render: (mock) => (
     <MockedProvider mocks={mocksFor(mock)}>
-      <LearningWatch
-        key={mock.rows.map((row) => row.id).join()}
-        list={{ rows: mock.rows, loading: false, retry: noop, hasMore: mock.hasMore, loadingMore: false, loadMore: noop }}
-        copy={{
-          heading: fallbackT('learning.portal.playlistLabel'),
-          nowPlaying: fallbackT('learning.portal.nowPlaying'),
-          showMore: fallbackT('learning.portal.showMore'),
-          loading: fallbackT('learning.portal.loading'),
-          empty: fallbackT('learning.portal.empty'),
-          progress: ({ done, remaining }) => fallbackT('learning.portal.progress', { vars: { done, remaining } }),
-          chapters: fallbackT('learning.portal.chapters'),
-        }}
-      />
+      <MemoryRouter>
+        <LearningWatch
+          key={mock.rows.map((row) => row.id).join()}
+          list={{ rows: mock.rows, loading: false, retry: noop, hasMore: mock.hasMore, loadingMore: false, loadMore: noop }}
+          stats={mock.stats}
+          extraTabs={[{ key: 'notes', label: 'Notes', content: <p>{mock.notes}</p> }]}
+          copy={{
+            heading: fallbackT('learning.portal.playlistLabel'),
+            nowPlaying: fallbackT('learning.portal.nowPlaying'),
+            showMore: fallbackT('learning.portal.showMore'),
+            loading: fallbackT('learning.portal.loading'),
+            empty: fallbackT('learning.portal.empty'),
+            progress: ({ done, remaining }) => fallbackT('learning.portal.progress', { vars: { done, remaining } }),
+            chapters: fallbackT('learning.portal.chapters'),
+          }}
+        />
+      </MemoryRouter>
     </MockedProvider>
   ),
 });

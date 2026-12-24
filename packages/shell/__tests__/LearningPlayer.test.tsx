@@ -601,6 +601,20 @@ describe('LearningPlayer — what is drawn over the picture', () => {
     expect(screen.queryByTestId('learning-stats')).toBeNull();
   });
 
+  it('shows the volume as 0% in those numbers while the sound is muted, and 100% once it is back', () => {
+    mount();
+    const volumeRow = () => within(screen.getByTestId('learning-stats')).getByText('Volume').nextElementSibling?.textContent;
+
+    fireEvent.keyDown(player(), { key: 'v' });
+    expect(volumeRow()).toBe('100%');
+
+    fireEvent.keyDown(player(), { key: 'm' });
+    expect(volumeRow()).toBe('0%');
+
+    fireEvent.keyDown(player(), { key: 'm' });
+    expect(volumeRow()).toBe('100%');
+  });
+
   it('names the smaller copy in those numbers when Auto picked one', () => {
     mount({ video: learning({ renditions: [{ label: '720p', height: 720, url: 'https://cdn.test/l1-720.mp4', size_bytes: 1000 }] }) });
 
